@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "none",
  "council_unread": {
   "read": null,
@@ -7,7 +7,7 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Hallingdal vil dele utgifter til sengeplasser på nytt og drøfter felles legevakt. Gol må svare.",
+  "text": "Regionrådet vil dele utgiftene til sengeplasser på nytt og har felles legevakt på høring",
   "facts": [
    "g-ima",
    "g-legevakt"
@@ -16,7 +16,7 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "Regionrådet for Hallingdal anbefaler en ny fordeling av utgiftene til de kommunale sengene ved Hallingdal sjukestugu fra 1. januar 2027. Det har også sendt en rapport om felles legevakt på høring i kommunene.",
+   "text": "Regionrådet for Hallingdal anbefaler en ny fordeling av utgiftene til de kommunale sengene ved Hallingdal sjukestugu fra 1. januar 2027. En rapport om felles legevakt er på høring i kommunene.",
    "facts": [
     "g-ima",
     "g-legevakt"
@@ -48,7 +48,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "I dag betaler kommunene ulikt. Forslaget fordeler det meste etter folketall og litt etter nærhet. Gol skal betale litt under en firedel av totalbudsjettet hvis alle seks kommunene er med, og litt over en firedel uten Nesbyen.",
+    "text": "I dag betaler kommunene ulikt. Forslaget fordeler det meste etter folketall og litt etter nærhet og bruk. Gol skal betale litt under en firedel av totalbudsjettet hvis alle seks kommunene er med, og litt over en firedel uten Nesbyen.",
     "facts": [
      "g-ulik",
      "g-andel"
@@ -56,8 +56,9 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Hver kommune må selv vedta fordelingen. Vi har ikke funnet ut hva Gol har svart.",
+    "text": "Ål betalte nesten halvparten i 2025, men skal etter forslaget betale om lag en firedel. Da må de andre til sammen betale mer. Vi har ikke funnet ut hva Gol har svart.",
     "facts": [
+     "g-aal",
      "g-ima"
     ]
    }
@@ -78,7 +79,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Rapporten sier at legene i Gol og Nesbyen jobber alene på vakt, men kan be om hjelp fra hjemmetjenesten eller sykepleiere. Fra sentrum i Gol til Ål er det under en halv time.",
+    "text": "Rapporten sier at legene i Gol og Nesbyen jobber alene på vakt, men kan be om hjelp. Fra sentrum i Gol til Ål er det under en halv time.",
     "facts": [
      "g-alene",
      "g-reise"
@@ -100,7 +101,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Gol har {pop:all:2026} innbyggere. Administrasjonen i Regionrådet foreslår et felles svar fra Hallingdal, men skriver at det ikke er politisk enighet i dalen om sammenslåing. Dere kan også svare selv.",
+    "text": "Gol har {pop:all:2026} innbyggere. Administrasjonen i Regionrådet foreslo et felles svar fra Hallingdal, men skrev at det ikke er politisk enighet i dalen om sammenslåing.",
     "facts": [
      "pop:all:2026",
      "g-nou",
@@ -111,9 +112,9 @@
  ],
  "patterns": [
   {
-   "title": "Flere innbyggere er ventet, men vassdraget tåler lite mer",
+   "title": "SSB venter flere innbyggere, men Krøderen har for mye fosfor",
    "kind": "analyse",
-   "text": "SSB venter at Gol går fra {pop:all:2026} innbyggere i 2026 til {pop:all:2040} i 2040. Samtidig har innsjøen Krøderen for mye fosfor. Statsforvalteren har sagt nei til et landbasert oppdrettsanlegg og varslet en lavere ramme for renseanlegget på Geilo. Vekst i Gol kan møte samme grense.",
+   "text": "SSB venter at Gol går fra {pop:all:2026} innbyggere i 2026 til {pop:all:2040} i 2040. Samtidig har innsjøen Krøderen for mye fosfor. Statsforvalteren har sagt nei til et landbasert oppdrettsanlegg og varslet en lavere ramme enn det ble søkt om for renseanlegget på Geilo. Vekst i Gol kan møte samme grense.",
    "facts": [
     "pop:all:2026",
     "pop:all:2040",
@@ -121,9 +122,9 @@
    ]
   },
   {
-   "title": "Mange flere eldre, men få flere i yrkesaktiv alder",
+   "title": "SSB venter mange flere eldre, men få flere voksne under 67 år",
    "kind": "analyse",
-   "text": "SSB venter {diff:80+:2026:2040} flere innbyggere på 80 år og eldre fra 2026 til 2040, men {diff:19-66:2026:2040} flere voksne i yrkesaktiv alder. Regionrådet skriver at bruken av vikarbyrå øker kraftig i Hallingdal. Å skaffe folk kan bli vel så vanskelig som å skaffe penger.",
+   "text": "SSB venter {diff:80+:2026:2040} flere innbyggere på 80 år og eldre fra 2026 til 2040, men {diff:19-66:2026:2040} flere voksne under 67 år. Administrasjonen i Regionrådet skriver at bruken av vikarbyrå øker kraftig i Hallingdal.",
    "facts": [
     "diff:80+:2026:2040",
     "diff:19-66:2026:2040",
@@ -133,7 +134,7 @@
   {
    "title": "Betalingen for sengene gjelder også sykehustilbudet i dalen",
    "kind": "analyse",
-   "text": "Regionrådet skriver at sykehuset har varslet at tilbud kan bli borte hvis kommunene ikke betaler. Det nevner cellegift og dialyse. Gol hadde i 2025 mindre igjen av inntektene enn landet. Da kan en fast utgift merkes, selv om den gir et tilbud nær hjemmet.",
+   "text": "Administrasjonen i Regionrådet skriver at direktøren ved Ringerike sykehus har varslet at tilbud vil forsvinne hvis kommunene ikke betaler. Den nevner cellegift og dialyse. Gol hadde i 2025 mindre igjen av inntektene enn landet. Da kan en høyere utgift merkes.",
    "facts": [
     "g-trussel",
     "key:net_operating_result:2025",
@@ -144,10 +145,10 @@
  "decisions": [
   {
    "title": "Hvordan vil Gol betale for sengene ved sjukestugu?",
-   "when": "Tidlig i 2027",
+   "when": "2027",
    "why": {
     "kind": "analyse",
-    "text": "Regionrådet vil ha samme sak opp i alle kommunene. I forslaget avhenger det Gol skal betale, av om Nesbyen er med.",
+    "text": "I forslaget avhenger det Gol skal betale, av om Nesbyen er med.",
     "facts": [
      "g-ima",
      "g-andel"
@@ -166,7 +167,7 @@
     },
     {
      "field": "Økonomi",
-     "title": "Si ja for ett år, og be om ny vurdering når Nesbyen har bestemt seg",
+     "title": "Si ja for ett år, og be om ny vurdering når det er klart om Nesbyen blir med",
      "gives": "Kan gi bedre oversikt før dere binder dere.",
      "costs": "Kan gi uro om sykehustilbudet.",
      "facts": [
@@ -176,9 +177,9 @@
     },
     {
      "field": "Helse",
-     "title": "Be om at faktisk bruk fortsatt skal telle",
-     "gives": "Kan gi betaling som følger behovet.",
-     "costs": "Regionrådet advarer mot at økonomi da styrer hvem som får plass.",
+     "title": "Be om at faktisk bruk skal telle mer",
+     "gives": "Kan gi betaling som følger bruken.",
+     "costs": "Administrasjonen i Regionrådet mener at økonomi da kan styre hvem som får plass.",
      "facts": [
       "g-fast",
       "g-ulik"
@@ -212,17 +213,18 @@
      "field": "Organisering",
      "title": "Støtt en felles legevakt på Ål kveld, natt og helg",
      "gives": "Kan gi et sterkere fagmiljø.",
-     "costs": "Innbyggerne får lengre vei på kveld og i helg.",
+     "costs": "Innbyggerne får lengre vei på kveld og i helg. Det trengs også flere folk og mer plass.",
      "facts": [
       "g-modell",
-      "g-reise"
+      "g-reise",
+      "g-flere"
      ]
     },
     {
      "field": "Teknologi",
      "title": "Prøv video mellom legen på vakt og fagfolk på Ål",
      "gives": "Kan gi støtte til legen uten at pasienten må reise.",
-     "costs": "Video erstatter ikke lokal beredskap. Utstyr og opplæring koster.",
+     "costs": "Video erstatter ikke lokal beredskap.",
      "facts": [
       "g-video"
      ]
@@ -231,10 +233,10 @@
   },
   {
    "title": "Hvordan skal Gol bidra til et renere vassdrag?",
-   "when": "Våren 2027",
+   "when": "2027",
    "why": {
     "kind": "analyse",
-    "text": "Private avløp slipper ut langt mer fosfor enn de kommunale anleggene i Hallingdal. Kontoret for avløp peker på Gol som et sted der flere kan kobles til det kommunale nettet.",
+    "text": "Beregninger viser at private avløp slipper ut langt mer fosfor enn de kommunale anleggene i Hallingdal. Kontoret for avløp peker på Gol som et sted der flere kan kobles til det kommunale nettet.",
     "facts": [
      "g-kilder",
      "g-kobling"
@@ -244,7 +246,7 @@
     {
      "field": "Teknikk",
      "title": "Lag en plan for å koble private anlegg til nettet",
-     "gives": "Kan gi mindre fosfor og plass til flere boliger.",
+     "gives": "Kan gi mindre fosfor i vassdraget.",
      "costs": "Kan bli dyrt for eiere, og nettet må ha plass.",
      "facts": [
       "g-kobling"
@@ -263,8 +265,8 @@
   }
  ],
  "unsure": [
-  "Vi har ikke lest Gols budsjett for 2027. Kommunens nettsider er stengt for programmer. Vi vet ikke hva kommunen selv sparer på, eller hva den bygger.",
-  "Vi har ikke funnet referatet fra Regionrådets møte 18. desember 2026. Der skulle det felles svaret om helsereformen behandles.",
+  "Kommunens nettsider er stengt for programmer, så vi har ikke lest Gols budsjett for 2027. Vi vet ikke hva kommunen sparer på eller bygger, eller hva den betaler for sengene i dag.",
+  "Vi har ikke funnet referatet fra Regionrådets møte 18. desember 2026. Der skulle det avgjøres om Hallingdal skal gi et felles svar om helsereformen.",
   "Statusrapporten til Regionrådet i desember reiser spørsmål ved målingene i Krøderen."
  ],
  "own_facts": {
@@ -375,8 +377,9 @@
   },
   "g-kilder": {
    "source": "fos",
-   "statement": "Private avløp tilfører vassdraget i Hallingdal om lag ti ganger så mye fosfor som kommunale avløp.",
+   "statement": "Beregnede tall viser at private avløp tilfører vassdraget i Hallingdal om lag ti ganger så mye fosfor som kommunale avløp.",
    "quotes": [
+    "Tabell 1 viser teoretisk beregnet og modellert menge fosfor fra ulike kilder tilført Hallingdalsvassdraget oppstrøms Krøderen.",
     "Kommunalt Privat   Samferdsel og Skog og Vann-\n Tiltaksområde Jordbruk avløp      Avløp   bebyggelse     utmark deposisjon Total\n Hallingdal 1-10 11 646       1 444 14 470            399   17 544     5 730      51 233\nTabell 1. Tilførsler av totalfosfor (kg/år) fra ulike kilder"
    ]
   },
@@ -399,6 +402,22 @@
    "statement": "Regionrådets saksframlegg sier at bruken av vikarbyrå øker kraftig i Hallingdal, og kaller det et tidlig varsel om knapphet på arbeidskraft.",
    "quotes": [
     "Bruken av vikarbyrå aukar kraftig, eit tidleg varsel om framtidig knappheit på arbeidskraft"
+   ]
+  },
+  "g-aal": {
+   "source": "ima",
+   "statement": "Ål betalte nesten halvparten av kostnadene for sengene i 2025. I forslaget for 2027 er andelen til Ål om lag en firedel.",
+   "quotes": [
+    "I 2025 betalte Ål kommune nesten halvparten av dei 18 millionane tiltaket kostar.",
+    "Totalbudsjett 19 000 000",
+    "Ål 4876 4 085 463 500 000 4 585 463"
+   ]
+  },
+  "g-flere": {
+   "source": "rap",
+   "statement": "Rapporten sier at en felles legevakt på kveld, natt og helg krever flere helsepersonell og mer plass enn i dag.",
+   "quotes": [
+    "Det innebærer økt bemanning på helsepersonellsiden, samt økt arealbehov sammenlignet med dagens ordning."
    ]
   }
  },
@@ -452,7 +471,7 @@
    "read_on": "2026-12-29"
   }
  },
- "written_on": "2026-12-29",
+ "written_on": "2026-12-30",
  "generated_by": {
   "model": "Claude Opus",
   "version": "5.6"

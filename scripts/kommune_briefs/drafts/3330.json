@@ -1,9 +1,9 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "council",
  "headline": {
   "kind": "analyse",
-  "text": "Gjelden i Hol vokser forbi kommunens egen grense, og helse og omsorg skal spare i 2028.",
+  "text": "I planen vokser gjelden i Hol forbi kommunens egen grense, og helse og omsorg skal spare i 2028",
   "facts": [
    "h-mal",
    "h-gjeld",
@@ -52,7 +52,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Samtidig blir det færre ansatte. Planen tar bort nesten tre stillinger i skolene og over fem i barnehagene. Kommunen forklarer kuttet i barnehagene med færre barn og med at bemanningen er høyere enn minstekravet.",
+    "text": "Planen tar bort nesten tre stillinger i skolene og over fem i barnehagene. Kommunen forklarer kuttet i barnehagene med færre barn og med at bemanningen er høyere enn minstekravet.",
     "facts": [
      "h-stillinger"
     ]
@@ -95,7 +95,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Hol har {pop:all:2026} innbyggere. Administrasjonen i Regionrådet foreslår et felles svar fra Hallingdal, men skriver at det ikke er politisk enighet i dalen om sammenslåing. Dere kan også svare selv.",
+    "text": "Hol har {pop:all:2026} innbyggere. Administrasjonen i Regionrådet foreslo et felles svar fra Hallingdal, men skrev at det ikke er politisk enighet i dalen om sammenslåing.",
     "facts": [
      "pop:all:2026",
      "h-nou",
@@ -106,9 +106,9 @@
  ],
  "patterns": [
   {
-   "title": "Gjelden var lavere enn i landet, men vokser raskt",
+   "title": "Gjelden var lavere enn i landet, men skal vokse raskt i planen",
    "kind": "analyse",
-   "text": "SSBs tall for 2025 viser en netto lånegjeld på {key:net_loan_debt:2025} prosent av inntektene i Hol og {land:net_loan_debt:2025} prosent i landet. I kommunens egen plan er gjelden mer enn dobbelt så høy i 2030 som i 2025. Noe av den er lån til vann og avløp, som innbyggerne betaler gjennom gebyr.",
+   "text": "SSBs tall for 2025 viser en netto lånegjeld på {key:net_loan_debt:2025} prosent av inntektene i Hol og {land:net_loan_debt:2025} prosent i landet. I kommunens egen plan er gjelden mer enn dobbelt så høy i 2030 som i 2025. Noe av den er lån til vann og avløp, som betales med gebyr.",
    "facts": [
     "key:net_loan_debt:2025",
     "land:net_loan_debt:2025",
@@ -117,9 +117,9 @@
    ]
   },
   {
-   "title": "Plassene mangler nå, men de nye byggene kommer sent",
+   "title": "Det mangler plasser, og pengene til nye helsebygg kommer sent",
    "kind": "analyse",
-   "text": "Kommunen venter større utgifter til pasienter som er klare for å reise hjem fra sykehus, fordi det mangler kommunale plasser. Det meste av pengene til nye helsebygg står i 2029 og 2030. SSB venter {diff:80+:2026:2030} flere innbyggere på 80 år og eldre fra 2026 til 2030.",
+   "text": "Kommunen skriver at det mest sannsynlig blir større utgifter i perioder til pasienter som er ferdige på sykehuset, fordi det mangler kommunale plasser. Det meste av pengene til nye helsebygg står i 2029 og 2030. SSB venter {diff:80+:2026:2030} flere innbyggere på 80 år og eldre fra 2026 til 2030.",
    "facts": [
     "h-plass",
     "h-bygg",
@@ -127,9 +127,9 @@
    ]
   },
   {
-   "title": "Renseanlegget på Geilo blir dyrere og kan få en strengere grense",
+   "title": "Rensingen på Geilo koster mye, og utslippsrammen kan bli lavere enn ønsket",
    "kind": "analyse",
-   "text": "Den nye rensingen av nitrogen er en av de største investeringene i planen. Regionrådet skriver at Statsforvalteren også har varslet en lavere ramme for utslipp enn kommunen søkte om. Da kan rensingen bli både en utgift og en grense for ny bygging.",
+   "text": "Den nye rensingen av nitrogen er en av de største investeringene i planen. En rapport til Regionrådet i september 2026 sier at Statsforvalteren har varslet en lavere ramme for utslipp enn det ble søkt om. Da kan avløpet bli både en utgift og en grense for ny bygging.",
    "facts": [
     "h-rens",
     "h-ramme"
@@ -139,7 +139,7 @@
  "decisions": [
   {
    "title": "Hvilke investeringer kan vente?",
-   "when": "Våren 2027",
+   "when": "2027",
    "why": {
     "kind": "analyse",
     "text": "Rådmannen skriver at det bør vurderes om noen prosjekter kan justeres eller utsettes.",
@@ -161,9 +161,9 @@
     },
     {
      "field": "Bygg",
-     "title": "Se på gamle Geilo skole og andre bygg før dere bygger nytt til helse",
-     "gives": "Kan gi mindre å låne.",
-     "costs": "Gamle bygg passer ikke alltid til omsorg, og ombygging koster også.",
+     "title": "Se om ombyggingen av gamle Geilo skole gir ledige lokaler som helse kan bruke",
+     "gives": "Kan gi mindre å låne til nye bygg.",
+     "costs": "Lokalene passer kanskje ikke til omsorg, og ombygging koster også.",
      "facts": [
       "h-etterbruk",
       "h-bygg"
@@ -171,9 +171,9 @@
     },
     {
      "field": "Teknikk",
-     "title": "Del arbeidet på renseanlegget i trinn fram mot kravet i 2033",
+     "title": "Fordel arbeidet på renseanlegget på flere år, fram mot det varslede kravet i 2033",
      "gives": "Kan spre utgiftene og økningen i gebyr.",
-     "costs": "Mindre tid til å rette feil før kravet gjelder.",
+     "costs": "Gir mindre tid til å rette feil.",
      "facts": [
       "h-rens"
      ]
@@ -182,10 +182,10 @@
   },
   {
    "title": "Hvordan skal helse og omsorg spare i 2028?",
-   "when": "Før sommeren 2027",
+   "when": "2027",
    "why": {
     "kind": "analyse",
-    "text": "Kuttet kommer mens SSB venter flere eldre. Uten en plan i 2027 kan det bli kutt der det er lettest, og ikke der det er klokest.",
+    "text": "Kuttet kommer mens SSB venter flere eldre.",
     "facts": [
      "h-kutt",
      "diff:80+:2026:2030"
@@ -206,7 +206,7 @@
      "field": "Teknologi",
      "title": "Bruk mer digitalt tilsyn og alarmer hos dem som bor hjemme",
      "gives": "Kan gi færre faste besøk.",
-     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler. Kommunen kan ikke ta betalt for trygghetsalarm som er nødvendig helsehjelp.",
      "facts": [
       "h-turnus",
       "h-alarm"
@@ -216,7 +216,7 @@
      "field": "Fagfolk",
      "title": "Gjør om innleie til faste stillinger",
      "gives": "Kan gi lavere utgifter og tryggere hjelp.",
-     "costs": "Kommunen skriver at stillingene er vanskelige å fylle.",
+     "costs": "Kommunen skrev i 2026 at stillingene er vanskelige å fylle.",
      "facts": [
       "h-vikar"
      ]
@@ -228,8 +228,9 @@
    "when": "Før budsjettet for 2028",
    "why": {
     "kind": "analyse",
-    "text": "Formannskapet foreslo at nye takster skal gjelde fra 2028. Kommunen skriver at dagens takster er på 2012-nivå. Nye takster kan gi en annen skatt selv om satsen er den samme.",
+    "text": "Den vedtatte planen har penger til ny taksering i 2027. Formannskapet foreslo at de nye takstene skal gjelde fra 2028. Kommunen skriver at dagens takster er på 2012-nivå. Nye takster kan gi en annen skatt selv om satsen er den samme.",
     "facts": [
+     "h-omtakst",
      "h-takst",
      "h-niva"
     ]
@@ -238,7 +239,7 @@
     {
      "field": "Skatt",
      "title": "Sett ned satsen hvis takstene øker, så samlet skatt blir den samme",
-     "gives": "Kan gi en rettferdigere fordeling uten høyere samlet skatt.",
+     "gives": "Kan gi en fordeling etter dagens verdier uten høyere samlet skatt.",
      "costs": "Gir ikke mer penger til drift eller gjeld.",
      "facts": [
       "h-takst"
@@ -259,7 +260,7 @@
  ],
  "unsure": [
   "Vi har lest den vedtatte planen, men ikke protokollen fra kommunestyret. Nye takster fra 2028 står i formannskapets innstilling.",
-  "Planen har to ulike tall for netto lånegjeld. Teksten sier lavere tall for 2027 og 2028 enn tabellen. Begge er over grensen. Vi bruker tabellen når vi sammenligner år.",
+  "Planen har to tall for netto lånegjeld. Teksten har lavere tall for 2027 og 2028 enn tabellen, men begge er over grensen. Vi bruker tabellen.",
   "Budsjettet bruker regjeringens forslag fra oktober. Rammetilskuddet ble høyere etter Stortingets vedtak."
  ],
  "own_facts": {
@@ -421,6 +422,13 @@
     "1. Regionrådet vedtek at det blir utarbeid felles høyringsuttale frå Hallingdal på NOU 2026:12 Éi\n   helseteneste",
     "Utvalet meiner at samanslåing av små kommunar er naudsynt for å gi betre føresetnader for stabile\nog fagleg robuste helse- og omsorgstenester i framtida. Dette er det ikkje politisk semje om i\nHallingdal"
    ]
+  },
+  "h-omtakst": {
+   "source": "plan",
+   "statement": "Den vedtatte planen har tre millioner kroner i 2027 til ny taksering for eiendomsskatten.",
+   "quotes": [
+    "I driftsbudsjettet er det budsjettert å bruke 3 mill. kr til omtaksering for eiendomsskattetakter"
+   ]
   }
  },
  "own_sources": {
@@ -461,7 +469,7 @@
    "read_on": "2026-12-29"
   }
  },
- "written_on": "2026-12-29",
+ "written_on": "2026-12-30",
  "generated_by": {
   "model": "Claude Opus",
   "version": "5.6"

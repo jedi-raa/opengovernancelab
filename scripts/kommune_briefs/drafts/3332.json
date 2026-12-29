@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "kommunedirektørens forslag til budsjett for 2027",
@@ -7,7 +7,7 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Sigdal går med minus i forslaget for 2027, og prisen på nye skoler mangler i lånetallene.",
+  "text": "Sigdal får minus i forslaget for 2027, og vi finner ikke nye skoler blant investeringene",
   "facts": [
    "s-res",
    "s-skolepris",
@@ -27,9 +27,10 @@
   },
   {
    "kind": "fakta",
-   "text": "Gjelden er over kommunens egen grense i hele planen. Reserven er stor, om lag dobbelt så høy som målet.",
+   "text": "Gjelden er over kommunens egen grense i hele planen. Den største investeringen er ny barnehage i Prestfoss. Reserven er om lag dobbelt så høy som målet.",
    "facts": [
     "s-gjeld",
+    "s-barnehage",
     "s-fond"
    ]
   },
@@ -72,7 +73,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kommunedirektøren foreslo å øke satsen for næring fra fire til sju promille. Boliger og hytter får samme sats som før.",
+    "text": "Kommunedirektøren foreslo å øke satsen for næring fra fire til sju promille. Satsen for boliger og hytter er ikke foreslått endret.",
     "facts": [
      "s-skatt"
     ]
@@ -101,7 +102,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Sigdal har {pop:all:2026} innbyggere. Kommunedirektøren skriver at det blir stadig mer krevende å ha nok spesialister alene. Hva vil dere svare?",
+    "text": "Sigdal har {pop:all:2026} innbyggere. Kommunedirektøren skriver at det blir stadig mer krevende å ha nok spesialisert kompetanse alene.",
     "facts": [
      "pop:all:2026",
      "s-alene",
@@ -114,16 +115,18 @@
   {
    "title": "Gjelden kan bli høyere enn planen viser",
    "kind": "analyse",
-   "text": "Omstillingsplanen regner med store investeringer i nye skoler. Rehabilitering av ungdomsskolen står blant ønskene som ikke er med i økonomiplanen. Kommunen har anslått den til om lag hundre millioner kroner. Gjelden er over grensen allerede før dette.",
+   "text": "Omstillingsplanen regner med store investeringer i en ny skolestruktur. Vi har lest alle investeringstabellene i forslaget og finner den ikke der. Det kan være fordi saken ikke er avgjort. Et stort beløp til eldreboliger står i 2031, rett etter planen. Kommunen har beregnet om lag hundre millioner kroner til å sette i stand ungdomsskolen, og bare prosjekteringen står i budsjettforslaget, blant ønskene. Gjelden er over grensen allerede før dette.",
    "facts": [
     "s-skolepris",
-    "s-ikke",
+    "s-utred",
+    "s-eldrebolig",
     "s-hundre",
+    "s-ikke",
     "s-gjeld"
    ]
   },
   {
-   "title": "Færre elever og flere eldre trekker hver sin vei",
+   "title": "SSB venter færre elever og flere eldre",
    "kind": "analyse",
    "text": "SSB venter {diff:6-15:2026:2030} færre barn i skolealder og {diff:80+:2026:2030} flere innbyggere på 80 år og eldre fra 2026 til 2030. Kommunen skriver at inntekten til skole faller med elevtallet. Forslaget gir mer til helse og omsorg fra 2027, men tar først bort stillinger i skolen fra 2028.",
    "facts": [
@@ -135,12 +138,13 @@
    ]
   },
   {
-   "title": "Rensekravet er ikke oppfylt for mange, og prøvene må også bli bedre",
+   "title": "En høyere andel enn i landet er uten oppfylt rensekrav, og prøvene må bli bedre",
    "kind": "analyse",
-   "text": "I 2025 bodde en høyere andel enn i landet på anlegg der rensekravet ikke var oppfylt. Ingen del av avløpsnettet ble fornyet. Forslaget nevner en ombygging ved Prestfoss renseanlegg, så prøvene blir riktige. Finn ut om problemet er selve rensingen eller prøvene.",
+   "text": "I 2025 bodde en høyere andel enn i landet på anlegg der rensekravet ikke var oppfylt. Ingen del av avløpsnettet ble fornyet. Forslaget har penger til ledninger for vann og avløp hvert år. Det nevner også en ombygging ved Prestfoss renseanlegg, så prøvene blir riktige. Vi vet ikke om problemet er rensingen eller prøvene.",
    "facts": [
     "ikkerens",
     "ror",
+    "s-ledning",
     "s-prove"
    ]
   }
@@ -151,7 +155,7 @@
    "when": "Når utredningen er ferdig",
    "why": {
     "kind": "analyse",
-    "text": "Rehabiliteringen av ungdomsskolen er lagt inn i alle alternativene, men ikke i økonomiplanen. Valget bør derfor tas sammen med et tak for lån.",
+    "text": "Utbedring av ungdomsskolen er regnet med i alternativene, men i budsjettforslaget står bare prosjekteringen, blant ønskene. Valget henger sammen med hvor mye dere vil låne, og gjelden er alt over grensen.",
     "facts": [
      "s-alle",
      "s-ikke",
@@ -163,7 +167,7 @@
      "field": "Struktur",
      "title": "Slå sammen Nerstad og Prestfoss barneskoler",
      "gives": "Kan gi større fagmiljø og lavere drift.",
-     "costs": "Noen barn får lengre vei, og et tettsted mister skolen.",
+     "costs": "Noen barn kan få lengre vei, og et tettsted kan miste barneskolen.",
      "facts": [
       "s-eggedal",
       "s-elevpenger"
@@ -182,7 +186,7 @@
      "field": "Teknologi",
      "title": "Prøv felles undervisning på nett mellom skolene i noen fag",
      "gives": "Kan gi flere elever å lære sammen med.",
-     "costs": "Krever utstyr og opplæring, og de yngste trenger en voksen i rommet.",
+     "costs": "Krever utstyr og opplæring.",
      "facts": [
       "s-smaa"
      ]
@@ -236,7 +240,7 @@
    "when": "2027",
    "why": {
     "kind": "analyse",
-    "text": "Kommunen skriver at mange helgestillinger står tomme, og at det gir dyr overtid. En prosjektleder for ny turnus er foreslått, men ikke tatt med i planen.",
+    "text": "Kommunen skriver at det er særlig vanskelig å fylle helgestillinger. Sammen med sykefravær og mangel på vikarer gir det dyr overtid. En prosjektleder for ny turnus er foreslått, men ikke tatt med i planen.",
     "facts": [
      "s-vakans",
      "s-turnus"
@@ -256,7 +260,7 @@
      "field": "Helse",
      "title": "Tilpass bemanningen på Sigdalsheimen til plassene som er i bruk",
      "gives": "Kan gi folk til hjemmetjenesten.",
-     "costs": "Mindre å gå på når flere trenger plass.",
+     "costs": "Mindre å gå på hvis flere trenger plass, og SSB venter flere på 80 år og eldre.",
      "facts": [
       "s-heim",
       "diff:80+:2026:2030"
@@ -305,14 +309,14 @@
   },
   "s-skolepris": {
    "source": "bud",
-   "statement": "Omstillingsplanen legger til grunn en ny skolestruktur med et foreløpig investeringsnivå på mange titalls millioner kroner, i tillegg til en ny barnehage.",
+   "statement": "Omstillingsplanen legger til grunn en ny skolestruktur med et foreløpig investeringsnivå på mellom åttifem og hundre og femti millioner kroner, i tillegg til en ny barnehage.",
    "quotes": [
     "Planen legger til grunn\ninvestering i ny barnehage i Prestfoss på om lag 65 mill. kroner og en ny skolestruktur med et foreløpig\ninvesteringsnivå på 85–150 mill. kroner."
    ]
   },
   "s-ikke": {
    "source": "bud",
-   "statement": "Penger til å prosjektere rehabiliteringen av Sigdal ungdomsskole står blant ønskede investeringer, ikke i investeringstabellen. Kommunen skriver at bygget er i generelt dårlig stand.",
+   "statement": "Penger til å prosjektere rehabiliteringen av Sigdal ungdomsskole står blant ønskede investeringer. Kommunen skriver at bygget er i generelt dårlig stand.",
    "quotes": [
     "Ønskede investeringer",
     "Prosjektering av helhetlig\n                                                                       4 400      0       0       0\ntekniske tjenester             rehabilitering Sigdal ungdomsskole",
@@ -328,8 +332,9 @@
   },
   "s-alle": {
    "source": "skole",
-   "statement": "Ungdomsskolen er med i alle de seks alternativene til skolestruktur.",
+   "statement": "Vedlikehold og utbedring av Sigdal ungdomsskole er tatt med som investeringsbehov i alternativene til skolestruktur. Skolen er med i alle de seks alternativene.",
    "quotes": [
+    "Den er tatt med som investeringsbehov i alternativene.",
     "Drift av Sigdal ungdomsskole er lagt inn som skole i alle de seks alternativene til fremtidig struktur."
    ]
   },
@@ -445,6 +450,29 @@
     "Bemanningen er beregnet med utgangspunkt i 40 plasser (makstak)",
     "Dersom bruk av plasser\n                    fortsetter å ligge på et lavere nivå i 2027 (snitt 35-36), må bemanning også\n                    justeres ned i tråd med dette."
    ]
+  },
+  "s-barnehage": {
+   "source": "bud",
+   "statement": "Ny barnehage i Prestfoss er den største investeringen i forslaget for 2027–2030. Den skal være klar i august 2028.",
+   "quotes": [
+    "Investeringsprosjekter 2027 2028 2029 2030 2027-30",
+    "Prosjektet har vært på anbud og er tildelt til leverandør. Planlagt ferdistillelse av bygget skjer sommeren 2028 med innflytting i den nye barnehagen i august 2028.",
+    "Prosjektering og bygging av ny 48 000 16 500 0 0 64 500"
+   ]
+  },
+  "s-eldrebolig": {
+   "source": "bud",
+   "statement": "Investeringstabellen har et stort beløp til eldreboliger ved Sigdalsheimen i 2031, året etter økonomiplanen.",
+   "quotes": [
+    "Eldreboliger i bofellesskap 0 0 0 4 000 4 000 82 000"
+   ]
+  },
+  "s-ledning": {
+   "source": "bud",
+   "statement": "Forslaget setter av penger til å rehabilitere ledningsnettet for vann og avløp hvert år fra 2027 til 2030.",
+   "quotes": [
+    "Rehab ledningsnett VA 2 000 2 000 5 000 5 000 14 000"
+   ]
   }
  },
  "own_sources": {
@@ -467,7 +495,7 @@
    "read_on": "2026-12-29"
   }
  },
- "written_on": "2026-12-29",
+ "written_on": "2026-12-30",
  "generated_by": {
   "model": "Claude Opus",
   "version": "5.6"
