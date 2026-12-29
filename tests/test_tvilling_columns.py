@@ -128,7 +128,7 @@ YEARS = {
     "pyramide.js": set(),
     # the days AI found the faults, wrote the drafts and made the assumptions, and the year the climate act counts cuts in emissions from
     "strommer.js": {'"Kutt i utslipp siden 1990"', '"27. desember 2026"'},
-    "flere-valg.js": set(), "roller.js": set(),
+    "flere-valg.js": set(), "roller.js": set(), "verktoy.js": set(),
     # when AI tied the services to the pages and rules and found the faults, and the year of the projection the kommuner plan for
     "kommune.js": {'"http://www.w3.org/2000/svg"', '"27. desember 2026"', '"2040"', '" % til 2040"', '"er 80 år eller eldre i 2040, "'},
     "samme-tid.js": {'"http://www.w3.org/2000/svg"'},
@@ -226,9 +226,11 @@ def test_a_layer_on_the_map_says_when_it_was_read():
     assert "dayRead(fare[code]?.read || MAP.read)" in page and 'lagRead("flood")' in page
     # where the days come from, and what is said when a layer did not come
     assert 'lagRead = (k) => dayRead(HAZ4.includes(k) ? MAP?.read : ABOUT?.outside_files?.["lag-" + k + ".json"] || ABOUT?.outside_read_on);' in layers and "read: m.read," in page
-    assert 'NOLAG.has(k) ? "Dette laget mangler akkurat nå. Vi fikk det ikke fra kilden da dataene ble hentet. " : "Henter … "' in layers and "NOLAG.add(k);" in layers
-    state = _code("tilstand.js")   # what is missing is named with its source, and why it is not there
-    assert 'm.what + (m.source ? " (" + m.source + ")" : "")' in state and '"Mangler akkurat nå: " + gone.length + " kartlag og tall"' in state and '" Vi fikk ikke dette fra kilden da dataene ble hentet."' in state
+    assert 'NOLAG.has(k) ? "Dette laget kom ikke fram. Slå det av og på for å prøve igjen. " : "Henter … "' in layers and "NOLAG.add(k);" in layers
+    state = _code("tilstand.js")   # what is missing is named with its source, and with a reason only when the build has one
+    assert 'm.what + (m.source ? " (" + m.source + ")" : "")' in state and '(layers ? " kartlag" : " kartlag og tall")' in state and '/lag-(?!ref|folk)|krets-|farekart/.test(m.file || "")' in state   # those two are figures
+    assert 'const D = k === "oil" || KR[k] ? { L: [] } : LAG[k];' in layers, "the neighbourhoods say what to do, and not that they are on their way"
+    assert 'not_read: "Vi fikk ikke dette fra kilden da dataene ble hentet.",' in state and '"": "Dette er ikke med i denne utgaven.",' in state
     assert "mx = wide ? most(\"k\") : lev === \"b\" ? most(\"b\")" in page, "the size of a sign follows the largest kommune in the data"
 
 
@@ -533,8 +535,26 @@ def test_the_power_across_the_border_has_the_years_and_the_day_of_the_file():
         pytest.skip("comes with a later part")
     code = _code("om.js")
     assert 'if (!/^\\d{4}-01$/.test(raw.m0 || "")) throw new Error(' in code and "kY0 = () => +LAG.kabel.m0.slice(0, 4)," in code
+    assert 'LAG.kabel.by = raw.by || KBY; LAG.kabel.since = raw.since || null;' in code and 'out(LAG.kabel.by[1], LAG.kabel.by[0] + " (målt flyt)")' in code
+    assert 'const src = (k === "kabel" && LAG.kabel?.by) || src0;' in _code("kart-lag.js"), "the source under the map is the one the file names"
     assert '"Tilgjengelig for handel" + (l.av_y ? " i " + l.av_y : ""),' in code
     assert 'l.now == null ? "Ikke målt"' in code and "if (kNow() && l.now == null) return null;" in code, "a figure that did not come is not a cable that stands still"
+
+
+def test_a_year_with_a_month_that_was_not_measured_says_which():
+    if not (SRC / "om.js").is_file():
+        pytest.skip("comes with a later part")
+    if not shutil.which("node"):
+        pytest.skip("no node")
+    source = (SRC / "om.js").read_text("utf-8")
+    hole = source[source.index("function kHole("): source.index("function kLoad(")]
+    program = """const M = [...Array(12)].map((_, i) => "m" + (i + 1)), kY0 = () => 2024, x = [1, 1];
+""" + hole + """
+const l = {m: [null, x, x, null, x, x, x, x, x, x, x, x, x, x, null]};
+console.log(JSON.stringify([kHole(l, 2024), kHole(l, 2025)]));"""
+    done = run_node(program, timeout=30)
+    assert done.returncode == 0, done.stderr[-800:]
+    assert json.loads(done.stdout) == [", uten m4", ""], "not the month before the first one, and not the one after the last"
 
 
 def test_a_file_that_did_not_come_is_said():

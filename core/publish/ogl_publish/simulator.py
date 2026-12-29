@@ -405,7 +405,7 @@ def floor_faults(lines: Iterable[Mapping[str, Any]]) -> list[str]:
     return found
 
 
-MAP_ABOUT = ("challenge", "happening")
+MAP_ABOUT = ("challenge", "happening", "measure", "choice")
 MAP_SORTS = {"challenge": ("fixed", "adopted", "trend"), "happening": ("opening", "crisis")}
 MAP_GOALS = ("needs", "resources", "environment", "trade", "value")      # the owner's five goals, as in scenario_choice
 # What a happening or an answer to it does to the country, a year at a time from the year it comes. Every number is the language model's judgement. The last one stays for an answer, and for a happening that says so.
@@ -415,6 +415,15 @@ MAP_EFFECTS = {
 }
 # An answer may also say how much of the happening still hits (scale), what it puts into large and small watches of the sea or the air (few and many, billions a year) and the share of tries it stops (arms), and that a medicine is open to all.
 MAP_ANSWERS = {*MAP_EFFECTS, "scale", "few", "many", "arms", "open"}
+# What a measure does, for each time it is chosen: a list gives the first year, the second and so on, and the last one stays. The same words as above, and these. All of it is the language model's judgement.
+MAP_MEASURE_EFFECTS = {
+    **MAP_EFFECTS,
+    "ai": "tusen årsverk KI gjør", "frees": "tusen ansatte som blir fri til noe annet", "lack": "tusen flere som strever uten hjelp til psykisk helse (mind) eller slutter på skolen i året (school)",
+    "take": "tusen uten jobb på grunn av KI som får noe å gjøre, unge (young) og kontorfolk (office)", "will": "andel av dem uten jobb som vil over i helse og omsorg (care) eller bygg, industri og teknikk (trade)",
+    "pay": "mill. kroner staten betaler i året for hver av dem", "new": "andel av det de lager som gir inntekter", "exports": "mill. kroner mer solgt til andre land i året for hver av dem", "keep": "mill. kroner staten får i året for hver jobb maskinene tar",
+    "cleanFarm": "endring i utslippene fra jordbruket, som andel", "dmg": "endring i skadene fra flom og skred, som andel", "pace": "andel av arbeidet med rørene fram til 2045 som blir gjort i tillegg",
+    "watch": "andel som er under oppsyn, av gassrørene (sea) eller viktige steder (air)", "arms": "andel av dem vi ser, som kan stanses, til havs (sea) eller i lufta (air)", "fix": "tiden en reparasjon tar, som andel av i dag",
+}
 _NUMBER = re.compile(r"\d+(?:[ \u00a0]\d{3})*(?:,\d+)?")
 
 
@@ -441,8 +450,25 @@ def _map_words(line: Mapping[str, Any]) -> list[Any]:
     shape = line["shape"]
     ways = [way.get(k) for way in shape.get("ways", []) for k in ("title", "gains", "against", "after")]
     rule, watch = shape.get("rule") or {}, shape.get("watch") or {}
-    return [line.get("title"), line.get("text"), line.get("gains"), line.get("against"), *(shape.get(k) for k in ("principle", "why", "sure", "unsure", "ai", "note")), *shape.get("steps", []), *ways, rule.get("title"), rule.get("text"),
+    return [line.get("title"), line.get("text"), line.get("gains"), line.get("against"), *(shape.get(k) for k in ("principle", "why", "sure", "unsure", "ai", "note", "how")), *shape.get("steps", []), *ways, rule.get("title"), rule.get("text"),
             watch.get("averted"), *(law.get("why") for law in line.get("laws", []))]
+
+
+def _measure_faults(line: Mapping[str, Any], ways_of: Mapping[str, int]) -> list[str]:
+    """What is wrong with something the player can do: a measure, which is built or started, or a choice, which is a rule that is changed a step at a time."""
+    name, shape, found = str(line.get("id")), line["shape"], []
+    if not all(line.get(k) for k in ("title", "text", "gains", "against")):
+        found.append(f"{name}: does not say what it is and what speaks for and against it")
+    answers = shape.get("answers") or [{}]
+    found += [f"{name}: {a.get('challenge')} is no challenge in the game, or has no such way" for a in answers if not 0 <= a.get("way", 0) < ways_of.get(a.get("challenge"), 0)]
+    if (line["about"] == "choice") != str(line.get("key")).startswith("L:"):
+        found.append(f"{name}: a choice is named with L: before it, and nothing else is")
+    if line["about"] == "choice":
+        return found if shape.get("step") else [*found, f"{name}: a choice without a step"]
+    if "KI antar" not in str(shape.get("how")) or not shape.get("effects") or not isinstance(shape.get("max"), int):
+        found.append(f"{name}: does not say what the AI assumes, what it does or how many times it can be chosen")
+    found += [f"{name}: {key} is no effect of a measure" for key in shape.get("effects") or {} if key not in MAP_MEASURE_EFFECTS]
+    return found
 
 
 def map_faults(lines: Iterable[Mapping[str, Any]]) -> list[str]:
@@ -450,13 +476,16 @@ def map_faults(lines: Iterable[Mapping[str, Any]]) -> list[str]:
     lines = list(lines)
     found = [f"{key} is there twice" for key, n in Counter((line.get("about"), line.get("key")) for line in lines).items() if n > 1]
     challenges = {line.get("key") for line in lines if line.get("about") == "challenge"}
+    ways_of = {line.get("key"): len((line.get("shape") or {}).get("ways") or []) for line in lines if line.get("about") == "challenge"}
     linked = lambda k: bool(k.get("text") and k.get("links") and all(x.get("words") and str(x.get("url")).startswith("https://") and urlsplit(x["url"]).path.strip("/") for x in k["links"]))  # noqa: E731
     for line in lines:
         name, about, shape = str(line.get("id")), line.get("about"), line.get("shape") or {}
-        if about not in MAP_ABOUT or shape.get("sort") not in MAP_SORTS[about] or not isinstance(shape.get("order"), int):
+        if about not in MAP_ABOUT or shape.get("sort") not in MAP_SORTS.get(about, (None,)) or not isinstance(shape.get("order"), int):
             found.append(f"{name}: about nothing the game has, or in no order")
             continue
-        if not (line.get("title") and line.get("text")) or len(shape.get("ways") or []) < 2 or not all(w.get("title") and w.get("gains") and w.get("against") for w in shape["ways"]):
+        if about in ("measure", "choice"):
+            found += _measure_faults(line, ways_of)
+        elif not (line.get("title") and line.get("text")) or len(shape.get("ways") or []) < 2 or not all(w.get("title") and w.get("gains") and w.get("against") for w in shape["ways"]):
             found.append(f"{name}: no title or text, or fewer than two ways to answer it with what speaks for and against each")
         found += [f"{name}: something is said to be known without a source or its words" for k in line.get("known", []) if not (linked(k) and k.get("passages") and all(k["passages"]))]
         found += [f"{name}: a year without a source" for d in shape.get("dates", []) if not (isinstance(d.get("year"), int) and linked(d))]
@@ -465,7 +494,7 @@ def map_faults(lines: Iterable[Mapping[str, Any]]) -> list[str]:
                 found.append(f"{name}: does not say what is known, how it follows, what is sure and what is not")
             if not all(len(span := shape.get(k) or []) == 2 and BASE <= span[0] < span[1] <= LAST for k in ("decide", "bite")):
                 found.append(f"{name}: does not say when to decide or when it bites")
-        else:
+        elif about == "happening":
             if not (line.get("gains") and line.get("against") and (shape.get("rule") or {}).get("text") and line.get("laws")):
                 found.append(f"{name}: does not say who gains and loses, which law it touches or a new way to steer")
             if not (len(span := shape.get("span") or []) == 2 and BASE < span[0] <= span[1] < LAST):
@@ -483,18 +512,18 @@ def map_faults(lines: Iterable[Mapping[str, Any]]) -> list[str]:
         found += [f"{name}: {n.get('number')} does not say what it rests on" for n in said if n.get("rests_on") not in RESTS_ON or not n.get("how")]
         named = [str(n.get("number")) for n in said]
         found += [f"{name}: {n} is said to be known, but the source's words do not have it" for k in line.get("known", []) for n in sorted(_figures_not_said(k.get("text"), [*k.get("passages", []), *named]))]
-        traced = numbers_in(*(k.get("text") for k in line.get("known", [])), *(d.get("text") for d in shape.get("dates", [])), *(d.get("year") for d in shape.get("dates", []))) | {n.get("number") for n in said}
+        traced = numbers_in(*(k.get("text") for k in line.get("known", [])), *(d.get("text") for d in shape.get("dates", [])), *(d.get("year") for d in shape.get("dates", [])), shape.get("how")) | {n.get("number") for n in said}
         found += [f"{name}: {n} has neither a source nor a way it was reckoned" for n in sorted(numbers_in(*_map_words(line)) - traced)]
     return found
 
 
 def map_of(rows_of: Callable[[str], list[dict[str, Any]] | None]) -> dict[str, Any] | None:
-    """The challenges and what may happen, for the game on the map, or None when the build has none. Apart from ``of``: no page but the game's own needs them."""
+    """The challenges, what may happen and what can be done, for the game on the map, or None when the build has none. Apart from ``of``: no page but the game's own needs them."""
     rows = [{k: json.loads(v) if k in _JSON and isinstance(v, str) else v for k, v in row.items()} for row in rows_of(MAP) or []]
     if not rows:
         return None
     of_kind = lambda about: sorted((r for r in rows if r["about"] == about), key=lambda r: r["shape"]["order"])  # noqa: E731
-    return {"base_year": BASE, "last_year": LAST, "effects": MAP_EFFECTS, "rests_on": RESTS_ON, "challenges": of_kind("challenge"), "happenings": of_kind("happening")}
+    return {"base_year": BASE, "last_year": LAST, "effects": MAP_EFFECTS, "rests_on": RESTS_ON, "challenges": of_kind("challenge"), "happenings": of_kind("happening"), "measure_effects": MAP_MEASURE_EFFECTS, "measures": of_kind("measure"), "choices": of_kind("choice")}
 
 
 def of(rows_of: Callable[[str], list[dict[str, Any]] | None], budget: Mapping[str, Any] | None) -> dict[str, Any] | None:

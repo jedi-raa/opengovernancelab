@@ -414,7 +414,7 @@ const MOVED = { "regelide-kommune": "service-types" };   // a page that is now a
 function route() {
   ownAddress();
   if (typeof api !== "function") { halfLoaded(); return; }
-  const [name, ...rest] = location.hash.replace(/^#/, "").split("/");
+  const [asked, ...rest] = location.hash.replace(/^#/, "").split("/"), name = asked === "forside" ? "" : asked;   // the front page by its name is the front page
   if (Object.hasOwn(MOVED, name)) { location.replace("#" + MOVED[name]); return; }
   const args = rest.map(decodeURIComponent);
   // A workbench stands under the menu item of what it is about. The feedback form lies under the view that is shown, which keeps its mark.

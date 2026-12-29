@@ -34,13 +34,13 @@ def served(tmp_path_factory):
 def test_the_file_and_the_route_say_the_same_and_the_other_pages_do_not_fetch_it(served):
     api, file, other = served
     body = get(api, "/v1/simulator-map")
-    assert body["data"] == file and body["caveats"][0].startswith("The challenges and what may happen are written by a language model")
-    assert (len(file["challenges"]), len(file["happenings"])) == (12, 18)
+    assert body["data"] == file and body["caveats"][0].startswith("The challenges, what may happen and what can be done are written by a language model")
+    assert [len(file[k]) for k in ("challenges", "happenings", "measures", "choices")] == [12, 18, 31, 16]
     assert "challenges" not in other and "happenings" not in other
 
 
 def test_every_row_is_marked_and_no_private_page_is_linked(served):
-    rows = [*served[1]["challenges"], *served[1]["happenings"]]
+    rows = [r for k in ("challenges", "happenings", "measures", "choices") for r in served[1][k]]
     assert all(r["review_status"] == "unreviewed" and "Claude Opus 5.6" in r["mark"] and r["mark"].endswith("Ikke validert.") for r in rows)
     assert "claude.ai" not in json.dumps(ROWS)
 
@@ -51,12 +51,13 @@ def test_a_challenge_shows_what_is_known_with_the_words_of_the_source(served):
 
 
 def test_every_law_a_happening_touches_has_an_address(served):
-    assert all(law["url"].startswith("https://lovdata.no/lov/") for r in served[1]["happenings"] for law in r["laws"])
+    assert all(law["url"].startswith("https://lovdata.no/lov/") for k in ("happenings", "measures") for r in served[1][k] for law in r["laws"])
 
 
 def test_every_effect_has_a_unit_and_every_event_is_one_the_model_has(served):
     file = served[1]
     assert {k for r in file["happenings"] for k in r["shape"].get("effects", {})} <= set(file["effects"])
+    assert {k for r in file["measures"] for k in r["shape"]["effects"]} <= set(file["measure_effects"])
     assert {r["shape"]["event"] for r in file["happenings"] if "event" in r["shape"]} == set(simulator.EVENTS)
 
 
@@ -87,6 +88,16 @@ def _first(rows: list[dict], about: str, has: str | None = None) -> dict:
     (lambda rows: _first(rows, "happening", "effects")["shape"]["effects"].update(gull=1), "gull is no effect"),
     (lambda rows: _first(rows, "happening")["shape"]["ways"][0]["effects"].update(gull=1), "gull is no effect of an answer"),
     (lambda rows: _first(rows, "happening")["shape"]["ways"][0].pop("after"), "does not say what follows"),
+    (lambda rows: _first(rows, "measure").update(against=""), "what speaks for and against it"),
+    (lambda rows: _first(rows, "choice").update(gains=""), "what speaks for and against it"),
+    (lambda rows: _first(rows, "measure")["shape"].update(how="Det virker."), "does not say what the AI assumes"),
+    (lambda rows: _first(rows, "measure")["shape"].update(effects={}), "does not say what the AI assumes"),
+    (lambda rows: _first(rows, "measure")["shape"]["effects"].update(gull=1), "gull is no effect of a measure"),
+    (lambda rows: _first(rows, "measure")["shape"].update(answers=[]), "is no challenge in the game"),
+    (lambda rows: _first(rows, "measure")["shape"].update(answers=[{"challenge": "strom", "way": 9}]), "has no such way"),
+    (lambda rows: _first(rows, "measure").update(gains="Gir 987 arbeidsplasser."), "987 has neither a source"),
+    (lambda rows: _first(rows, "choice").update(key="pension"), "is named with L:"),
+    (lambda rows: _first(rows, "choice")["shape"].pop("step"), "a choice without a step"),
 ])
 def test_a_row_that_lacks_what_the_page_must_say_is_named(change, said):
     rows = copy.deepcopy(ROWS)
@@ -139,15 +150,30 @@ def test_the_constitutions_words_are_looked_up_and_an_act_a_whole_build_lacks_is
     grounded = [{"id": r["key"], "laws": [law for law in r["laws"] if law["document_id"] == CONSTITUTION]} for r in ROWS]
     grounded = [r for r in grounded if r["laws"]]
     words = {law["place"]: law["quote"] for r in grounded for law in r["laws"]}
-    assert len(grounded) == 2 and not [law for r in ROWS for law in r["laws"] if law["document_id"] == "law:1814-05-17"]
+    assert {r["id"] for r in grounded} == {"usa", "hav", "uniai"} and not [law for r in ROWS for law in r["laws"] if law["document_id"] == "law:1814-05-17"]
 
     kept, changed = step._laws(Whole(words), grounded, every=True)
     assert changed == [] and all(law["section_id"] for laws in kept.values() for law in laws)
-    assert {law["url"] for laws in kept.values() for law in laws} == {"https://lovdata.no/lov/1814-05-17/§26", "https://lovdata.no/lov/1814-05-17/§112"}
+    assert {law["url"] for laws in kept.values() for law in laws} == {f"https://lovdata.no/lov/1814-05-17/§{n}" for n in (26, 109, 112)}
 
     kept, changed = step._laws(Whole(dict.fromkeys(words, "Andre ord.")), grounded, every=True)
-    assert len(changed) == 2 and not any(kept.values())
+    assert len(changed) == 3 and not any(kept.values())
 
     short = [{"id": "usa", "laws": [{**grounded[0]["laws"][0], "document_id": "law:1814-05-17"}]}]
     assert step._laws(Whole(words), short, every=True) == ({"usa": []}, [short[0]["laws"][0]["title"]])
     assert step._laws(Whole(words, ids=("law:2001-01-01-1",)), short, every=True)[1] == []      # a small build cannot tell
+
+
+def test_the_build_leaves_out_a_law_of_the_map_whose_act_a_whole_build_lacks(tmp_path, monkeypatch):
+    run = step.run
+
+    def whole(build, options):
+        build.tables["document"], build.tables["section"] = object(), object()
+        rows = build.rows
+        monkeypatch.setattr(build, "rows", lambda name: [{"id": CONSTITUTION}] if name == "document" else [] if name == "section" else rows(name))
+        run(build, options)
+        del build.tables["document"], build.tables["section"]
+
+    monkeypatch.setattr(step, "run", whole)
+    named = built(tmp_path).notes["simulator"]["map_laws_changed"]
+    assert sorted(named) == sorted(law["title"] for r in ROWS for law in r["laws"])

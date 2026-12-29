@@ -347,9 +347,9 @@ def test_a_count_has_the_address_of_exactly_its_figures_at_ssb():
 LISTED, NAMED = issue("koe", audits=["storting:audit:7"], requests=[OLD], priority=f"{HOD}:koe", topics=TOPICS, sources=["antall"]), issue("bare-en", priority=f"{HOD}:koe")
 
 
-def with_issues(folder: Path, line: dict):
+def with_issues(folder: Path, line: dict, facts: list[dict] = FACTS):
     build = built(folder)
-    for name, rows in ((factwords.INPUT, words_read()), (step.REQUESTS, REQUESTS), (step.PROPOSALS, PROPOSALS), (step.FACTS, FACTS), (modeltext.INPUT, [AI_DRAFT, *REASONS, line])):
+    for name, rows in ((factwords.INPUT, words_read()), (step.REQUESTS, REQUESTS), (step.PROPOSALS, PROPOSALS), (step.FACTS, facts), (modeltext.INPUT, [AI_DRAFT, *REASONS, line])):
         path = folder / f"{name}.jsonl"
         path.write_text("".join(json.dumps(r) + "\n" for r in rows), "utf-8")
         build.inputs[:] = [i for i in build.inputs if i.name != name] + [Input(name=name, path=str(path), source="prøve", licence="NLOD", licence_verified=False, attribution="Prøve")]
@@ -380,6 +380,15 @@ def test_the_answer_and_the_file_have_the_issues_in_order_with_their_marks(serve
     assert all(r["review_status"] == "unreviewed" and r["generated_by"] == MADE and r["mark"].endswith("Ikke validert.") for r in body["data"]["issues"])
     assert all(json.loads(f.read_text("utf-8"))["issues"] is None for f in (dist / "data" / "ministry").glob("*") if not f.name.startswith("helse"))
     assert json.loads(next((dist / "data" / "ministry").glob("helse*")).read_text("utf-8"))["issues"] == body["data"]["issues"]
+
+
+def test_what_ai_retold_from_a_closed_source_is_in_the_export_with_its_mark(tmp_path: Path):
+    """The only export in the tests that has the field, so that ``conftest.py`` can look for its line in ogl_publish/tvilling/marks.py."""
+    build = with_issues(tmp_path, draft(issue("koe", priority=f"{HOD}:koe", topics=[{**TOPICS[0], "points": [{"text": "Dronene er raske.", "facts": ["stengt"]}]}])), [*FACTS, CLOSED])
+    assert failed(build) == []
+    export(load(build.write(tmp_path / "builds"), tmp_path / "served"), tmp_path / "dist")
+    (row,) = json.loads(next((tmp_path / "dist" / "data" / "ministry").glob("helse*")).read_text("utf-8"))["issues"]
+    assert row["topics"][0]["points"][0]["facts"][0]["retold"] == {"text": "Dronene er raske.", "generated_by": MADE, "written_on": "2026-12-28", "review_status": "unreviewed"}
 
 
 def test_a_line_without_its_mark_stops_the_build(tmp_path: Path):

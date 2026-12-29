@@ -17,8 +17,16 @@ from . import bodies, kommuner, lists, maps, marks, money, rules, texts, topics
 from .common import Files, Source, TvillingError
 from .pack import Pack
 
-__all__ = ["FOLDER", "TvillingError", "has_page", "write"]
+__all__ = ["FOLDER", "TvillingError", "has_page", "lead_front_here", "write"]
 FOLDER = "tvilling"
+# The front page is the one at /tvilling/. Only the browser knows what stands after #, so the portal's own page looks: with nothing there it goes on, and with an
+# address there it stays, so that every link anyone has kept still opens what it opened before. The folder is found once, before the page puts an address of its own
+# in the bar. "Forside" in the menu takes away what stands after # without a new load, and leads there too.
+TO_FRONT = """<script>
+(() => { const front = new URL("tvilling/", location.href), go = () => { if (location.hash.length < 2) location.replace(front); }; go(); addEventListener("hashchange", go); })();
+</script>
+"""
+HEAD = '<meta charset="utf-8">\n'
 # Without one of these the page has nothing to stand on. A small build made for a test has not got them, and gets no /tvilling/.
 NEEDED = ("budget_ties.json", "build_basis.json", "coming_changes.json", "coming_words.json", "documents.json", "eu_acts.json", "form_links.json", "forms.json", "kommune_spending.json",
           "kostra_functions.json", "lab_cases.json", "law_stack.json", "ministries.json", "pyramid.json", "rule_faults.json", "section_services.json", "service_appeals.json",
@@ -43,6 +51,13 @@ def has_page(site: Path) -> bool:
     """Whether the page's source is there whole. Its parts come into the repository a few at a time, and ``page.html``, which names them all, comes last:
     until then nothing is written and nothing is served at ``/tvilling/``."""
     return (site / "src" / "page.html").is_file()
+
+
+def lead_front_here(page: str) -> str:
+    """The portal's page (``index.html``), leading on to ``/tvilling/``. Used when that page has been written, and only then."""
+    if page.count(HEAD) != 1:
+        raise TvillingError("index.html has no single place in its head for the way to the front page")
+    return page.replace(HEAD, HEAD + TO_FRONT)
 
 
 def write(out: Path, site: Path, portal_site: Path, pack_folder: Path | None = None) -> dict[str, Any]:
@@ -78,9 +93,9 @@ def write(out: Path, site: Path, portal_site: Path, pack_folder: Path | None = N
     topics.write_work_surface(files, every)
     missing = pack.missing()
     if not maps.write_map(files, source, bydeler.get("shapes", {})):
-        missing.append({"file": "map.json", "what": "Kartet: grensene til kommunene", "source": "Kartverket"})
+        missing.append({"file": "map.json", "what": "Kartet: grensene til kommunene", "source": "Kartverket", "why": None})
     if not source.has("farekart.json"):
-        missing.append({"file": "../data/farekart/*.json", "what": "Farekartet: flom, skred, kvikkleire og stormflo", "source": "NVE og Kartverket"})
+        missing.append({"file": "../data/farekart/*.json", "what": "Farekartet: flom, skred, kvikkleire og stormflo", "source": "NVE og Kartverket", "why": None})
     pack.copy(files, source)
     files.write("om.json", {"law_read_to": source.last_day.isoformat(), "outside_read_on": pack.read_on, "outside_files": pack.file_days, "read_on": read_on(source), "missing": missing, "sources": pack.sources, "ai": marks.of(source) + pack.ai, "read": sorted(source.seen)})
 

@@ -48,7 +48,7 @@ function showRole(key) {
   showRole(lens());
   button.addEventListener("click", () => open(menu.hidden));
   button.addEventListener("keydown", event => { if (event.key === "ArrowDown" || event.key === "ArrowUp") { event.preventDefault(); open(true, event.key === "ArrowUp" ? items[items.length - 1] : null); } });
-  button.addEventListener("change", () => { showRole(button.value); keep.set("rolle", button.value); if (location.hash.replace(/^#/, "") === "") { route(); sayArea(); } else { window.addEventListener("hashchange", sayArea, { once: true }); location.hash = ""; } });
+  button.addEventListener("change", () => { showRole(button.value); keep.set("rolle", button.value); if (/^#?(?:forside)?$/.test(location.hash)) { route(); sayArea(); } else { window.addEventListener("hashchange", sayArea, { once: true }); location.hash = "forside"; } });
   menu.addEventListener("keydown", event => {
     const at = items.indexOf(document.activeElement), go = { ArrowDown: at + 1, ArrowUp: at - 1, Home: 0, End: items.length - 1 }[event.key];
     if (go !== undefined) { event.preventDefault(); items[(go + items.length) % items.length].focus(); return; }

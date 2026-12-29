@@ -154,6 +154,10 @@ const WT2 = {
       name: L.n || L.t,
       sub: L.n && L.n !== L.t ? L.t : null,
       src: [ldUrl(L), "Åpne hos Lovdata"],
+      more: ["konsekvens", "duties-doc"].map((at, z) => [
+        old(at + "/" + encodeURIComponent((isLaw ? "law:" : "forskrift:") + x.k.slice(1))),
+        z ? "Mulige plikter for kommuner" : "Hvis " + (isLaw ? "loven" : "forskriften") + " endres",
+      ]),
       facts: [
         [
           "Gjelder fra",

@@ -116,7 +116,7 @@ function addAspects() {
       wd: 140,
       pr: 1,
       star: 1,
-      tip: "Paragrafer der et program har funnet at en kommune skal gjøre noe. Ikke komplett, og ikke kontrollert av noen.",
+      tip: "Paragrafer der et program har funnet at en kommune skal gjøre noe. Bare den første av to lister er talt opp. Begge står under «Mulige plikter for kommuner» i detaljene. Ikke komplett, og ikke kontrollert av noen.",
     }),
     num1(
       "Kommuner som bruker den",
@@ -300,7 +300,7 @@ function addAspects() {
         star: 1,
         pr: 1,
         wd: 140,
-        tip: "Paragrafer i lover og forskrifter departementet eier, der et program har funnet at en kommune skal gjøre noe. Ikke komplett, og ikke kontrollert.",
+        tip: "Paragrafer i lover og forskrifter departementet eier, der et program har funnet at en kommune skal gjøre noe. Bare den første av to lister er talt opp. Ikke komplett, og ikke kontrollert.",
       },
     ),
     num1("EU-regler som venter", "Lover", euD, 0, { star: 1, off: 0, wd: 140 }),

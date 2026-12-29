@@ -42,6 +42,7 @@ function omBody(t) {
         "div",
         { class: "acts" },
         out(REPO2, "Koden på GitHub"),
+        out("../#forside", "Den tidligere forsiden"),
         out(REPO2 + "/blob/main/Lovgraf_Norge_Digdir_Strategi.pdf", "Forslaget til Digdir, mars 2026 (PDF)"),
         out("https://www.youtube.com/watch?v=VBG6SRoD7wg", "Video om Jan Eivind, fra Cognite"),
       ),
@@ -94,6 +95,15 @@ function omBody(t) {
         out("https://forvaltningstvilling.no/#personvern", "Les alt om personvern"),
       ),
       el("div", { class: "acts" }, fb("Meld fra om en feil i dataene")),
+    ];
+  if (t === "verktoy")
+    return [
+      p("Her lager du et notat, et svar eller en plan, og ser hele landet samlet. Verktøyene åpnes i et nytt vindu."),
+      toolAll(),
+      h("Sider for hvert område"),
+      p("Hva som er på vei, og hva som må bestemmes, for den som arbeider med området."),
+      areaAll(),
+      p("Tekst KI har skrevet i verktøyene, er merket der den står. Du bestemmer hva som blir med."),
     ];
   if (t === "bidra")
     return [
@@ -404,9 +414,25 @@ function kVal(l) {
     days = new Date(Date.UTC(kY0(), i + 1, 0)).getUTCDate();
   return { v: (net * 1000) / days / 24, w: nf(Math.abs(net), Math.abs(net) < 10 ? 1 : 0) + " GWh " + (net >= 0 ? "ut" : "inn") };
 }
+/* Who measured the flow. There are two sources, and the file says which one it is from. The other can have less than a whole year, and then says since when. */
+const KBY = ["Energy-Charts, Fraunhofer ISE", "https://www.energy-charts.info/charts/power/chart.htm?c=NO"],
+  kSince = () => (LAG.kabel?.since ? "siden " + say(num(LAG.kabel.since)) : ""),
+  kFrom = () => kSince() || "siden " + kY0();
+/* The months of a year that were not measured whole, between the first and the last that were. A sum for the year is without them, and says so. */
+function kHole(l, y) {
+  const a = l.m.findIndex(Boolean),
+    b = l.m.findLastIndex(Boolean),
+    L = M.filter((_, i) => {
+      const j = (y - kY0()) * 12 + i;
+      return j > a && j < b && !l.m[j];
+    });
+  return L.length ? ", uten " + L.join(", ") : "";
+}
 function kLoad(raw) {
   if (!/^\d{4}-01$/.test(raw.m0 || "")) throw new Error("no first month"); // months that no one can date are not shown
   LAG.kabel.m0 = raw.m0;
+  LAG.kabel.by = raw.by || KBY;
+  LAG.kabel.since = raw.since || null;
   LAG.kabel.t = raw.t;
   LAG.kabel.h0 = raw.h0;
   LAG.kabel.links = raw.links;
@@ -611,7 +637,7 @@ function kBody(l) {
         "span",
         {},
         l.now == null
-          ? "Kilden har ikke tall for dette kvarteret"
+          ? "Kilden har ikke tall for akkurat nå"
           : kDir(l.now) +
               (Math.abs(l.now) < 1 ? "" : ", " + pc + " % av det " + (l.pts.length > 1 ? "linjene" : "forbindelsen") + " kan ta"),
       ),
@@ -628,10 +654,10 @@ function kBody(l) {
       (i, v) => HF(hr(i)) + ": " + nf(Math.abs(v)) + " MW" + (v > 0 ? " ut" : v < 0 ? " inn" : ""),
     ),
     leg(),
-    el("h3", {}, "Hver måned siden " + y0),
+    el("h3", {}, "Hver måned " + (kSince() || "siden " + y0)),
     kBars(
       V,
-      "Netto ut eller inn hver måned siden " + y0,
+      "Netto ut eller inn hver måned " + (kSince() || "siden " + y0),
       (i) => (i % (12 * Math.max(1, Math.ceil(Y.length / 6))) === 0 ? String(y0 + i / 12) : ""),
       (i, v) => M[i % 12] + " " + (y0 + Math.floor(i / 12)) + ": " + nf(Math.abs(v)) + " GWh netto " + (v > 0 ? "ut" : "inn"),
     ),
@@ -661,9 +687,11 @@ function kBody(l) {
               "td",
               {},
               y +
+                (LAG.kabel.since?.startsWith(y + "-") ? ", fra " + say(num(LAG.kabel.since)).replace(" " + y, "") : "") +
                 (y === new Date(LAG.kabel.t).getFullYear()
                   ? ", til " + new Date(LAG.kabel.t).toLocaleDateString("nb-NO", { timeZone: "Europe/Oslo", day: "numeric", month: "long" })
-                  : ""),
+                  : "") +
+                kHole(l, y),
             ),
             el("td", {}, tw(a)),
             el("td", {}, tw(b)),
@@ -691,8 +719,8 @@ function kBody(l) {
         l.cap[0] === l.cap[1] ? "Kan ta" : "Kan ta, ut og inn",
         l.cap[0] === l.cap[1] ? nf(l.cap[0]) + " MW" : nf(l.cap[0]) + " og " + nf(l.cap[1]) + " MW",
       ),
-      k5("Mest siste år", nf(l.top[0]) + " MW ut, " + nf(l.top[1]) + " MW inn"),
-      k5("Retning siste år", "ut " + l.ut + " % av tiden, inn " + l.inn + " %"),
+      k5("Mest " + (kSince() || "siste år"), nf(l.top[0]) + " MW ut, " + nf(l.top[1]) + " MW inn"),
+      k5("Retning " + (kSince() || "siste år"), "ut " + l.ut + " % av tiden, inn " + l.inn + " %"),
       l.av
         ? k5(
             "Tilgjengelig for handel" + (l.av_y ? " i " + l.av_y : ""),
@@ -704,14 +732,18 @@ function kBody(l) {
     el(
       "div",
       { class: "acts" },
-      out("https://www.energy-charts.info/charts/power/chart.htm?c=NO", "Energy-Charts (målt flyt)"),
-      out("https://www.statnett.no/for-aktorer-i-kraftbransjen/tall-og-data-fra-kraftsystemet/", "Statnett, akkurat nå"),
+      out(LAG.kabel.by[1], LAG.kabel.by[0] + " (målt flyt)"),
+      LAG.kabel.by[0] === "Statnett"
+        ? null
+        : out("https://www.statnett.no/for-aktorer-i-kraftbransjen/tall-og-data-fra-kraftsystemet/", "Statnett, akkurat nå"),
       ...l.src.map((s) => out(s[1], s[0])),
     ),
     el(
       "p",
       { class: "soft" },
-      "Flyten er målt hvert kvarter og samlet av Fraunhofer ISE fra ENTSO-E. Den kan avvike litt fra SSBs årstall. Linjen på kartet er forenklet.",
+      (LAG.kabel.by[0] === KBY[0]
+        ? "Flyten er målt hvert kvarter og samlet av Fraunhofer ISE fra ENTSO-E."
+        : "Flyten er målt av " + LAG.kabel.by[0] + ".") + " Den kan avvike litt fra SSBs årstall. Linjen på kartet er forenklet.",
     ),
   ].filter(Boolean);
 }
@@ -770,7 +802,7 @@ OVER.find((g) => g[1].some((l) => l[0] === "grid"))[1].splice(
   [
     "kabel",
     "Import og eksport av strøm",
-    ["Energy-Charts, Fraunhofer ISE", "https://www.energy-charts.info/charts/power/chart.htm?c=NO"],
+    KBY,
     () => {
       const L = KAP();
       if (!L.length) return "Henter tallene …";
@@ -781,8 +813,8 @@ OVER.find((g) => g[1].some((l) => l[0] === "grid"))[1].splice(
         ": Norge " +
         (n >= 0 ? "sender ut " : "tar inn ") +
         nf(Math.abs(n)) +
-        " MW til sammen. Blått er ut, oransje er inn. Trykk på en kabel for uke, måneder og år. Tidslinjen viser hver måned siden " +
-        kY0() +
+        " MW til sammen. Blått er ut, oransje er inn. Trykk på en kabel for uke, måneder og år. Tidslinjen viser hver måned " +
+        kFrom() +
         "."
       );
     },

@@ -2450,12 +2450,12 @@ SIMULATOR_STATEMENTS = {"link_class": "asserted", "review_status": "unreviewed",
                         "meaning": "figures of kind read are the sources' own, those of kind reckoned are this project's arithmetic, and the assumptions are an AI's, unreviewed"}
 
 
-SIMULATOR_MAP_IS = ("The challenges and what may happen are written by a language model for a game, and nobody has validated them. They are no forecast. What is said to be known has a link to its source and the words that stand there. "
-                    "Every effect in shape is the model's guess, with no source. A happening that has no sources behind it has an empty list of what is known.")
+SIMULATOR_MAP_IS = ("The challenges, what may happen and what can be done are written by a language model for a game, and nobody has validated them. They are no forecast. What is said to be known has a link to its source and the words that stand there. "
+                    "Every effect in shape is the model's guess, with no source. A happening or a measure that has no sources behind it has an empty list of what is known.")
 
 
 def simulator_map(request: Request) -> Answer:
-    """The challenges the country cannot get around and what may happen on the way, for the game on the map."""
+    """The challenges the country cannot get around, what may happen on the way and what can be done, for the game on the map."""
     found = simulator.map_of(ministry_figures.rows_of(request.db))
     if found is None:
         raise ApiError(404, "this build has no game on the map")

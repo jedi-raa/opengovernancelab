@@ -1205,6 +1205,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     new_surfaces: dict[str, Any] = {}
     if site is not None and tvilling.has_page(site.parent / tvilling.FOLDER):  # the new surfaces at /tvilling/ (issue #1153), made from the files above
         new_surfaces = {tvilling.FOLDER: tvilling.write(out, site.parent / tvilling.FOLDER, site, tvilling_pack)}
+        if "files" in new_surfaces[tvilling.FOLDER]:
+            (out / "index.html").write_text(tvilling.lead_front_here((out / "index.html").read_text("utf-8")), "utf-8")
         if writer.files + plain + new_surfaces[tvilling.FOLDER].get("files", 0) > MAX_FILES:
             raise ExportError(f"the folder would hold more than {MAX_FILES} files")
     links = outsidelinks.rows(outsidelinks.collect(out))  # after the site's own files, whose links count too

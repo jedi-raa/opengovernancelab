@@ -88,10 +88,10 @@ SIMULATOR_FLOOR = Table(
              Column("written_on", nullable=False), Column("generated_by", "json", nullable=False), Column("review_status", nullable=False), Column("mark", nullable=False)))
 SIMULATOR_MAP = Table(
     name=simulator.MAP, sources=(DRAFTS,),
-    description="SIM Norge on the map: the challenges the country cannot get around, and what may happen on the way. Written by a language model, and no forecast. What is known has a source and its words; every effect is a guess. Not reviewed by anyone.",
+    description="SIM Norge on the map: the challenges the country cannot get around, what may happen on the way, and what can be done. Written by a language model, and no forecast. What is known has a source and its words; every effect is a guess. Not reviewed by anyone.",
     key=("id",),
-    columns=(Column("id", nullable=False), Column("about", nullable=False, description="challenge or happening"), Column("key", nullable=False, description="its name in the game"), Column("title", nullable=False), Column("text", nullable=False),
-             Column("gains", description="for a happening: who gains"), Column("against", description="for a happening: who loses"),
+    columns=(Column("id", nullable=False), Column("about", nullable=False, description="challenge, happening, measure or choice"), Column("key", nullable=False, description="its name in the game"), Column("title", nullable=False), Column("text", nullable=False),
+             Column("gains", description="for a happening: who gains. For a measure or a choice: what speaks for it"), Column("against", description="for a happening: who loses. For a measure or a choice: what speaks against it"),
              Column("shape", "json", nullable=False, description="how it stands in the game: the contract lists what each kind has. numbers says how each number that has no source came about"),
              Column("known", "json", nullable=False, description="what is known, each with links and passages, the source's own words"),
              Column("laws", "json", nullable=False, description="as in simulator_event. A law whose words no longer stand there is left out and named in the build's notes"),
@@ -136,7 +136,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     not_whole = simulator.floor_faults(floor)
     build.check_none("simulator: every need has its law, every project what speaks against it, every law its proposed words, and nothing on top is said to meet a need", not_whole)
     not_traced = simulator.map_faults(on_map)
-    build.check_none("simulator: every challenge and happening on the map says what is known with the source's words, what speaks for and against each way, and where every number comes from", not_traced)
+    build.check_none("simulator: every challenge, happening and measure on the map says what is known with the source's words, what speaks for and against each way, and where every number comes from", not_traced)
     if wrong or not_whole or not_traced or any(marking_faults(a) for a in [*lines, *plans, *events, *floor, *on_map]):
         return
     records = [r for line in Path(build.input(SSB).path).read_text("utf-8").splitlines() if '"simulation_' in line for r in (json.loads(line),)]

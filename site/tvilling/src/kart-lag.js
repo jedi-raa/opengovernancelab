@@ -355,19 +355,20 @@ const lagFile = (k) =>
   };
 function lagInfo() {
   for (const [, L] of OVER)
-    for (const [k, , src, say, refs] of L) {
+    for (const [k, , src0, say, refs] of L) {
+      const src = (k === "kabel" && LAG.kabel?.by) || src0; // the cables have two sources, and the file says which one it is from
       const b = $("inf-" + k);
       if (!b) continue;
       b.hidden = !S.over.has(k);
       if (b.hidden) continue;
-      const D = k === "oil" ? { L: [] } : LAG[k];
+      const D = k === "oil" || KR[k] ? { L: [] } : LAG[k]; // these two have files of their own, and say what they show without them
       b.replaceChildren(
         ...[
           say
             ? D && !D.wait
               ? say(D.L) + " "
               : NOLAG.has(k)
-                ? "Dette laget mangler akkurat nå. Vi fikk det ikke fra kilden da dataene ble hentet. "
+                ? "Dette laget kom ikke fram. Slå det av og på for å prøve igjen. "
                 : "Henter … "
             : null,
           ...refs

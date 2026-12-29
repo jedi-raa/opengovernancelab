@@ -199,7 +199,7 @@ function sayArea() {
 // the page opens with what it says to that role. The buttons and the menu "Område" (rolemenu.js) are one choice, and the keyboard stays on what was pressed.
 function roleChoice(now) {
   const choose = key => { keep.set("rolle", key); showRole(key);
-    if (location.hash) history.pushState(null, "", location.pathname);   // from #for/<role> to the start page, which shows the role chosen now
+    if (location.hash && location.hash !== "#forside") history.pushState(null, "", location.pathname + "#forside");   // from #for/<role> to the start page, which shows the role chosen now
     route(); sayArea(); const b = document.getElementById("rolle-" + (key || "alle")), at = b && b.closest("details:not([open])") ? document.getElementById("rolle-bytt") : b; if (at) at.focus({ preventScroll: true }); };
   const button = (key, name) => el("button", { type: "button", id: "rolle-" + (key || "alle"), "aria-pressed": String(key === now), onclick: () => choose(key) }, name);
   if (now) { const all = el("div", { class: "areas" }, el("div", { role: "group", "aria-label": "Alle områder" }, button("", "Alle")), AREA_GROUPS.map(([g, name]) => el("div", { role: "group", "aria-label": name }, el("span", { class: "soft", "aria-hidden": "true" }, name), areasIn(g).map(([key, r]) => button(key, r.name)))));

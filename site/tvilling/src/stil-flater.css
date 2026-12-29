@@ -2868,7 +2868,8 @@ td .kiw,
   font-size: 13.5px;
 }
 .gone summary {
-  cursor: pointer;
+  display: list-item; /* with the arrow, so that it is seen to open */
+  min-height: 0;
 }
 .gone ul {
   margin: 6px 0;

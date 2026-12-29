@@ -49,6 +49,14 @@ PARTS = {
 }
 
 
+# The job of the connector that brings each of them, by the names in its ``not_read`` (tvilling_pack/__main__.py, ``jobs``).
+JOB_OF = {name: job for job, names in {
+    "ages": ("ages",), "money": ("money_by_age",), "administration": ("administration",), "groups": ("kostra_groups",), "names": ("earlier_names",), "kretser": ("krets-*.json", "bydel2.json", "bydeler"),
+    "base": ("base.json",), "places": ("lag-skole.json", "lag-bhg.json", "lag-brann.json", "lag-tilf.json"), "nve": ("lag-hydro.json", "lag-wind.json", "lag-grid.json"), "series": ("lag-ref.json",),
+    "areas": ("lag-zone.json",), "fish": ("lag-farm.json", "lag-area.json", "lag-fish.json", "lag-spawn.json"), "gear": ("lag-gear.json",), "rights": ("lag-right.json",), "critical": ("lag-min.json",),
+    "deposits": ("lag-dep.json",), "oil": ("oil.json",), "cables": ("lag-kabel.json",), "ks": ("ks",)}.items() for name in names}
+
+
 def _with_income(oil: dict[str, Any], source: Source) -> dict[str, Any]:
     """The state's income from oil and gas, in billions, from the state budget."""
     return {**oil, "money": {str(year["year"]): round(year["petroleum_income"] / 1e9, 1) for year in source.state_budget["balance"]}}
@@ -73,6 +81,9 @@ class Pack:
         self.parts: dict[str, Any] = content.get("parts", {})
         self.sources: list[dict[str, Any]] = content.get("sources", [])
         self.ai: list[dict[str, Any]] = content.get("ai", [])
+        rows = content.get("not_read", [])
+        self.taken_out = " ".join(row["why"] for row in rows if " named somebody" in row["why"])
+        self.failed = {row["job"] for row in rows if " named somebody" not in row["why"]}
         # A source that failed keeps what it gave before. The one day the page has for all of it is therefore the oldest, never the day the pack was made.
         jobs = content.get("jobs", {}).values()
         self.read_on: str | None = min((job["read_on"] for job in jobs), default=content.get("read_on"))
@@ -92,6 +103,8 @@ class Pack:
                 files.put(name, data)
 
     def missing(self) -> list[dict[str, str | None]]:
-        """What the page must say is not there. ``file`` is None for a part of a file that is there."""
-        return ([{"file": known, "what": what, "source": source} for known, (what, source) in FILES.items() if not fnmatch.filter(self.names, known)]
-                + [{"file": "lag-folk.json" if part == "ages" else None, "what": what, "source": source} for part, (what, source) in PARTS.items() if not self.parts.get(part)])
+        """What the page must say is not there, and why when the pack has a line about it: ``names_somebody`` was taken out, and ``not_read`` is from a source that could not
+        be fetched (``JOB_OF``). With no line, and without a pack, no reason is given. ``file`` is None for a part of a file that is there."""
+        why = lambda name: "names_somebody" if f"{name} named somebody" in self.taken_out else "not_read" if JOB_OF[name] in self.failed else None  # noqa: E731
+        return ([{"file": known, "what": what, "source": source, "why": why(known)} for known, (what, source) in FILES.items() if not fnmatch.filter(self.names, known)]
+                + [{"file": "lag-folk.json" if part == "ages" else None, "what": what, "source": source, "why": why(part)} for part, (what, source) in PARTS.items() if not self.parts.get(part)])

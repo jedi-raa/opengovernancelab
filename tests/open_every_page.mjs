@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url";
 const source = fileURLToPath(new URL("../site/portal/src/", import.meta.url));
 const code = readdirSync(source).filter(name => name.endsWith(".js")).map(name => readFileSync(source + name, "utf8")).join("\n");
 const surfaces = [.../\bNAV = \[([^]*?)\n  \],/.exec(readFileSync(fileURLToPath(new URL("../site/tvilling/src/pyramide.js", import.meta.url)), "utf8"))[1].matchAll(/"([a-z]+)"/g)].map(m => "tvilling/#" + m[1]);
-const pages = ["", ...new Set([...code.matchAll(/\blink\("([a-z0-9/_-]*[a-z0-9])"[,)]/g)].map(m => m[1]))].sort();
+const pages = ["", "forside", ...new Set([...code.matchAll(/\blink\("([a-z0-9/_-]*[a-z0-9])"[,)]/g)].map(m => m[1]))].sort();
 if (process.argv[2] === "--list") { console.log([...pages, ...surfaces].join("\n")); process.exit(0); }
 if (!/^https?:\/\//.test(process.argv[2] || "")) { console.error("node tests/open_every_page.mjs ADDRESS | --list"); process.exit(2); }
 
@@ -34,9 +34,10 @@ async function visit(name, width, look) {
 
 const open = hash => visit("#" + hash, 375, async page => {
     await page.goto(base.href + "#" + hash);
-    await page.waitForFunction(() => { const v = document.getElementById("view"), o = document.getElementById("xp"); return (o && o.innerText.length > 50) || (v && v.childElementCount && !/^\s*Henter …/.test(v.innerText)); }, null, { timeout: 30000 });
+    await page.waitForFunction(() => { const v = document.getElementById("view"), o = document.getElementById("xp"); return location.pathname.endsWith("/tvilling/") || (o && o.innerText.length > 50) || (v && v.childElementCount && !/^\s*Henter …/.test(v.innerText)); }, null, { timeout: 30000 });
     await page.waitForTimeout(1500);  // the parts that come after the first text
     const said = await page.evaluate(() => (/(Det gikk ikke|Vi fikk ikke hentet siden)[^]{0,160}/.exec(document.body.innerText) || [""])[0]);
+    if (!hash && new URL(page.url()).pathname.endsWith("/tvilling/")) await page.waitForFunction(() => !document.getElementById("load"), null, { timeout: 30000 });   // the front page leads there
     return said ? ["the page says: " + said.replace(/\s+/g, " ")] : [];
 });
 

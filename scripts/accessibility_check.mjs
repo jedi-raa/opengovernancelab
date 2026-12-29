@@ -40,7 +40,7 @@ import { pageOver } from "./page_over.mjs";
 // whose first link is followed, so that no id is written here and any build can be measured. `kind` is what the link leads
 // to when that is not the route itself; the id in it is then used under the route's own address.
 export const ROUTES = [
-  { name: "front", at: "" },
+  { name: "front", at: "forside" },   // the portal's own; with nothing after # the reader is led to /tvilling/ (issue #1153)
   { name: "lover", at: "lover" },
   { name: "search", at: "search/section/barnehage*" },
   { name: "section", from: "search" },

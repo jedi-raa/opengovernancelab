@@ -120,5 +120,5 @@ def test_the_role_is_a_button_with_an_icon_that_opens_a_menu_of_all_roles(used):
 
 
 def test_one_press_chooses_the_role_and_the_bar_shows_it_and_alle_takes_it_away(used):
-    assert used["picked"] == {"value": "folkevalgt", "label": "Område: Kommunalpolitikk", "words": "Kommunalpolitikk", "hidden": True, "hash": "", "kept": "folkevalgt", "focus": "vis-som"}
+    assert used["picked"] == {"value": "folkevalgt", "label": "Område: Kommunalpolitikk", "words": "Kommunalpolitikk", "hidden": True, "hash": "#forside", "kept": "folkevalgt", "focus": "vis-som"}
     assert used["all"] == ["", "Område", ""]
