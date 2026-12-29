@@ -1,20 +1,19 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "council",
  "written_on": "2026-12-29",
  "headline": {
   "kind": "analyse",
-  "text": "Øvre Eiker går bedre, men gjelden er over egen grense og kjøkkenet på Eikertun må oppgraderes",
+  "text": "Øvre Eiker venter overskudd i 2026, men gjelden er over kommunens egen grense",
   "facts": [
    "oe-prognose",
-   "oe-grense",
-   "oe-eikertun"
+   "oe-grense"
   ]
  },
  "summary": [
   {
    "kind": "fakta",
-   "text": "Kommunestyret vedtok budsjettet 17. desember 2026. Barnehagene får mer, og barnevernet får mindre. Mer penger til Eikertun-området er lagt inn i 2029 og 2030.",
+   "text": "Kommunestyret vedtok budsjettet 17. desember 2026. Det flyttet penger fra barnevernet til barnehagene. Det la også inn lån til Eikertun-området i 2029 og 2030.",
    "facts": [
     "oe-vedtak",
     "oe-bhg",
@@ -49,7 +48,7 @@
    "until": "2028-01-01",
    "fact": {
     "kind": "fakta",
-    "text": "Rådhuset blir i hovedsak stengt for publikum i hele 2027. Oppussingen er den største byggesaken i 2027 i planen til kommunens eiendomsforetak.",
+    "text": "Rådhuset blir i hovedsak stengt for publikum i hele 2027. Oppussingen er den største byggesaken i eiendomsforetakets plan for 2027.",
     "facts": [
      "oe-radhus",
      "oe-radhus-lan"
@@ -57,7 +56,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Lånene skal betales ved at kommunen slutter å leie lokaler hos andre. Det gjelder blant annet NAV-kontoret og familiesenteret, så flyttingen må være klar i tide.",
+    "text": "Lånene skal dekkes ved at kommunen slutter å leie lokaler hos andre.",
     "facts": [
      "oe-radhus-leie"
     ]
@@ -77,7 +76,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Kommunen skriver at det er krevende å kutte utgiftene like raskt, særlig til sosialhjelp. Den skriver også at oppsigelser kan bli nødvendig hvis ikke nok ansatte slutter av seg selv.",
+    "text": "Kommunen skriver at det er krevende å kutte utgiftene like raskt, særlig til sosialhjelp. Om omstillingen som helhet skriver kommunedirektøren at oppsigelser kan bli nødvendig hvis naturlig avgang og omplassering ikke er nok.",
     "facts": [
      "oe-oppsigelse",
      "oe-integrering-sakte",
@@ -92,7 +91,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Lederen skal samordne beredskapen og sørge for at sektorene øver sammen. Pengene skal finnes ved at seksjonene deler regningen.",
+    "text": "Lederen skal samordne beredskapen og sørge for at sektorene øver sammen. Seksjonene deler regningen.",
     "facts": [
      "oe-beredskap",
      "oe-beredskap-penger"
@@ -100,7 +99,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Kommunen svarer selv til DSB at den ikke har øvd på å nå innbyggerne når strøm, telefon og nett er borte lenge. Det kan være en tidlig oppgave for lederen.",
+    "text": "Kommunen svarer selv til DSB at den ikke har øvd på å nå innbyggerne når strøm, telefon og nett er borte lenge.",
     "facts": [
      "dsb-ku-outage-exercise",
      "oe-beredskap"
@@ -112,33 +111,36 @@
   {
    "title": "Gjelden er over grensen kommunen selv har satt",
    "kind": "analyse",
-   "text": "Kommunen regner gjeld over hundre prosent av inntektene som ikke akseptabelt. Planen ligger over i alle årene til 2030, men gjelden er ventet å gå ned etter 2027. SSBs tall for 2025 er {key:net_loan_debt:2025} prosent, mot {land:net_loan_debt:2025} i landet. Kommunestyret la likevel inn nye lån til Eikertun-området.",
+   "text": "Kommunen regner gjeld over hundre prosent av inntektene som ikke akseptabelt. Kommunedirektørens tabell viser mer enn det hvert år fra 2027 til 2030, men lavere gjeld etter 2027. SSBs tall for 2025 er {key:net_loan_debt:2025} prosent, mot {land:net_loan_debt:2025} i landet. Så la kommunestyret inn nye lån til Eikertun-området. Lånet i 2030 er større enn det forslaget skulle senke kommunens egen gjeld med det året.",
    "facts": [
     "oe-grense",
+    "oe-grense-forslag",
+    "oe-egen-gjeld",
     "oe-eikertun-penger",
     "key:net_loan_debt:2025",
     "land:net_loan_debt:2025"
    ]
   },
   {
-   "title": "Omsorgen skal spare på teknologi som er forsinket",
+   "title": "Flere eldre, men mindre til helse og velferd",
    "kind": "analyse",
-   "text": "SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. Digitalt tilsyn skal gi lavere behov for bemanning. Det er forsinket, blant annet fordi det krever elektrikerarbeid og nye låser. Kommunen har senket innsparingen den venter i 2027.",
+   "text": "SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. I den vedtatte planen går rammen til helse og velferd ned hvert år fra 2027 til 2030. Mer enn halvparten av nedgangen er lavere utgifter til integrering. Digitalt tilsyn skal gi lavere behov for bemanning, men er forsinket.",
    "facts": [
     "pop:80+:2026",
     "pop:80+:2030",
-    "oe-tilsyn",
-    "oe-tilsyn-krav"
+    "oe-ramme",
+    "oe-tilsyn"
    ]
   },
   {
    "title": "Barnevernet betaler for flere ansatte i barnehagene",
    "kind": "analyse",
-   "text": "Kommunestyret flyttet penger fra barnevern til barnehager. I november var det få nye plasseringer i barnevernet. Kommunens egen risikovurdering sier likevel at det er en stor risiko at budsjettet har lite rom for flere.",
+   "text": "Kommunestyret flyttet penger fra barnevern til barnehager. I november var det få nye plasseringer i barnevernet. Kommunens risikovurdering sier likevel at det er en stor risiko at budsjettet har lite rom for flere. Den ble skrevet før kommunestyret flyttet pengene.",
    "facts": [
     "oe-bhg",
     "oe-fa-plass",
-    "oe-bv-risiko"
+    "oe-bv-risiko",
+    "oe-tekst"
    ]
   }
  ],
@@ -168,7 +170,7 @@
      "field": "Bolig",
      "title": "Skaff leiligheter med bemanning i sentrum",
      "gives": "Kan gi flere et tilbud før sykehjem og mindre å bygge på Eikertun.",
-     "costs": "Passer ikke for de sykeste, og kjøp eller leie koster også.",
+     "costs": "Det er ikke satt av penger til kjøp, og boligene kan passe dårlig for de sykeste.",
      "facts": [
       "oe-bykvartal"
      ]
@@ -190,19 +192,20 @@
    "when": "Når saken om barnehagene kommer",
    "why": {
     "kind": "analyse",
-    "text": "Det er varslet at en privat barnehage legges ned. Kommunestyret har bedt om en sak om nok plasser hvis private barnehager slutter. Det ekstra tilskuddet er vedtatt for 2027.",
+    "text": "Det er varslet at en privat barnehage legges ned. Kommunestyret har bedt om en sak om nok plasser hvis private barnehager slutter. Det har også satt av penger til et ekstra tilskudd, men bare i 2027.",
     "facts": [
      "oe-varsel",
      "oe-bhg-sak",
-     "oe-tillegg"
+     "oe-tillegg",
+     "oe-reserve-bruk"
     ]
    },
    "options": [
     {
      "field": "Økonomi",
      "title": "Forleng det ekstra tilskuddet etter 2027",
-     "gives": "Kan holde små barnehager i gang der de trengs.",
-     "costs": "I 2027 tas pengene fra reserven. Varig støtte trenger en annen kilde.",
+     "gives": "Kan holde små barnehager i gang.",
+     "costs": "I 2027 tas pengene fra reserven. Varig støtte kan trenge en annen kilde.",
      "facts": [
       "oe-tillegg",
       "oe-reserve-bruk"
@@ -233,7 +236,7 @@
    "when": "Budsjettet for 2028",
    "why": {
     "kind": "analyse",
-    "text": "Kommunen skriver at den må betale ned mer enn den låner. Salg av eiendom er ikke lagt inn i tallene, fordi markedet er vanskelig.",
+    "text": "Kommunen har også en egen regel for renter og avdrag. Den skriver at den må betale ned mer enn den låner for å holde regelen. Salg av eiendom er ikke lagt inn i tallene.",
     "facts": [
      "oe-ned",
      "oe-salg"
@@ -254,7 +257,7 @@
      "field": "Kraft",
      "title": "Bruk ekstra utbytte til å betale ned lån",
      "gives": "Det kan gi lavere renteutgifter med en gang.",
-     "costs": "Slike utbytter er usikre, og tjenestene får ikke pengene.",
+     "costs": "Det er usikkert om slike utbytter kommer, og tjenestene får ikke pengene.",
      "facts": [
       "oe-utbytte"
      ]
@@ -273,9 +276,9 @@
   }
  ],
  "unsure": [
-  "Kommunen opplyser at den ikke har endret tekstene etter vedtaket. Noen forklaringer er derfor fra kommunedirektørens forslag.",
-  "Resultatet for 2026 er en prognose fra november. Regnskapet er ikke klart.",
-  "Vi har ikke funnet hvilken privat barnehage som har varslet nedleggelse, eller når den stenger."
+  "Kommunen opplyser at den ikke har endret tekstene etter vedtaket. Noen forklaringer, risikovurderingen og tabellen over gjelden er derfor fra kommunedirektørens forslag.",
+  "Resultatet for 2026 er en prognose fra november.",
+  "Vi har ikke funnet hvilken privat barnehage som har varslet nedleggelse."
  ],
  "own_facts": {
   "oe-vedtak": {
@@ -370,7 +373,7 @@
   },
   "oe-grense": {
    "source": "e-utvikling",
-   "statement": "Kommunen regner gjeld over hundre prosent av driftsinntektene som ikke akseptabelt. Planen viser høyere gjeld enn det i alle årene fra 2027 til 2030, og lavere gjeld for hvert år etter 2027.",
+   "statement": "Kommunen regner gjeld over hundre prosent av driftsinntektene som ikke akseptabelt. Kommunedirektørens tabell viser høyere gjeld enn det hvert år fra 2027 til 2030, og lavere gjeld for hvert år etter 2027.",
    "quotes": [
     "Ikke akseptabelt | Laveste akseptable resultat | Ønsket resultat | Resultat 2021 | Resultat 2022 | Resultat 2023 | Resultat 2024 | Resultat 2025 | Prognose 2026 | Øk.plan 2027 | Øk.plan 2028 | Øk.plan 2029 | Øk.plan 2030",
     "Gjeldsgrad | >100% | 75%-100% | | 69,5 % | 80,7 % | 95,4 % | 111,7 % | 111,4 % | 114,4 % | 120,8 % | 118,0 % | 111,4 % | 106,2 %"
@@ -466,10 +469,11 @@
   },
   "oe-radhus-lan": {
    "source": "e-inv",
-   "statement": "Oppussing av rådhuset er det største av tiltakene i 2027 i eiendomsforetakets plan. Den er delt på 2027 og 2028.",
+   "statement": "Oppussing av rådhuset er det største av tiltakene i 2027 i eiendomsforetakets plan, også i tabellen med kommunestyrets vedtak. Den er delt på 2027 og 2028.",
    "quotes": [
     "Tiltak | Grunnlag låneopptak | 2026 | 2027 | 2027 | 2028 | 2029 | 2030 | 2027-2030 | 2031-2036 | 2027-2036 |",
-    "Oppgradering Rådhuset | 5 000 | 25 000 | 50 000 | 35 000 | | | 85 000 | | 85 000 |"
+    "Oppgradering Rådhuset | 5 000 | 25 000 | 50 000 | 35 000 | | | 85 000 | | 85 000 |",
+    "Vedtak i kommunestyret - PS 134-26:"
    ]
   },
   "oe-radhus-leie": {
@@ -485,6 +489,37 @@
    "statement": "Kommunestyret har vedtatt å pusse opp rådhuset og fjerne asbest. Det blir i hovedsak stengt for publikum i hele 2027.",
    "quotes": [
     "Kommunestyret har vedtatt at rådhuset skal rehabiliteres. I dette inngår asbestsanering, og i hovedsak vil rådhuset være stengt for publikum i hele 2027."
+   ]
+  },
+  "oe-grense-forslag": {
+   "source": "e-utv-forslag",
+   "statement": "Tallene for gjelden er de samme i kommunedirektørens forslag, laget før kommunestyret la inn nye lån.",
+   "quotes": [
+    "Gjeldsgrad | >100% | 75%-100% | | 69,5 % | 80,7 % | 95,4 % | 111,7 % | 111,4 % | 114,4 % | 120,8 % | 118,0 % | 111,4 % | 106,2 %"
+   ]
+  },
+  "oe-egen-gjeld": {
+   "source": "e-sentral",
+   "statement": "Tabellen viser i tusen kroner hvor mye den gjelden kommunen selv skal betale, skulle synke hvert år etter forslaget.",
+   "quotes": [
+    "Beløp i 1000 | 2023 | 2024 | 2025 | 2026 | 2027 | 2028 | 2029 | 2030 |",
+    "Endring kommunens andel av gjeld (+ reduksjon / - økning) | | | | | -980 | 1 553 | 9 107 | 11 591 |"
+   ]
+  },
+  "oe-tekst": {
+   "source": "e-vedtak",
+   "statement": "Kommunen opplyser at tallene for driften er endret etter vedtaket, men ikke tekstene som hører til.",
+   "quotes": [
+    "Alle vedtak knyttet til driftsbudsjettet er innarbeidet i publikasjonen, men tekstene knyttet til tallene er ikke endret."
+   ]
+  },
+  "oe-ramme": {
+   "source": "e-helse",
+   "statement": "Rammen til helse og velferd går ned hvert år fra 2027 til 2030. Reduserte kostnader til integrering er mer enn halvparten av nedgangen.",
+   "quotes": [
+    "Beskrivelse tiltak | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Reduserte kostnader integreringLenke åpnes i sprettoppvindu | -3 020 | -8 130 | -12 470 | -14 640",
+    "Ramme 2027-2030 | 727 522 | 716 857 | 710 577 | 708 407"
    ]
   }
  },
@@ -541,6 +576,12 @@
    "publisher": "Øvre Eiker kommune",
    "title": "Rådhuset stengt for publikum fra 01.01.2027",
    "url": "https://ovre-eiker.kommune.no/nyheter/radhuset-stengt-for-publikum-fra-01-01-2027.6289.aspx",
+   "read_on": "2026-12-29"
+  },
+  "e-utv-forslag": {
+   "publisher": "Øvre Eiker kommune",
+   "title": "Kommuneplanens handlingsdel 2027–2030, kommunedirektørens forslag: Utvikling i planperioden",
+   "url": "https://pub.framsikt.net/2027/ovreeiker/bm-2027-khd-2027-2030#/generic/summary/bbc71e45-ccf4-4e49-9dcb-430fbf7f78ea-cn",
    "read_on": "2026-12-29"
   }
  }

@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "council",
  "written_on": "2026-12-29",
  "headline": {
@@ -14,10 +14,12 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "Et samlet kommunestyre vedtok budsjettet 17. desember 2026. Ny ungdomsskole skal etter planen stå klar i januar 2028.",
+   "text": "Et samlet kommunestyre vedtok budsjettet 17. desember 2026. Vedtaket bruker mindre av reserven i 2027 enn kommunedirektøren foreslo. Ny ungdomsskole skal etter planen stå klar i januar 2028.",
    "facts": [
     "kr-vedtak",
-    "kr-skole"
+    "kr-skole",
+    "kr-reserve-vedtak",
+    "kr-reserve-forslag"
    ]
   },
   {
@@ -42,7 +44,7 @@
  ],
  "changes": [
   {
-   "title": "Ny ungdomsskole på Krøderen",
+   "title": "Ny ungdomsskole",
    "when": "Januar 2028",
    "status": "ventet",
    "until": null,
@@ -55,7 +57,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "SSB venter at tallet på barn fra 6 til 15 år går fra {pop:6-15:2026} i 2026 til {pop:6-15:2030} i 2030. Skolen har plan om færre ansatte når elevtallet synker.",
+    "text": "SSB venter at tallet på barn fra 6 til 15 år går fra {pop:6-15:2026} i 2026 til {pop:6-15:2030} i 2030. Skolen tilpasser bemanningen til elevtallet og kan ha en stilling mindre fra høsten 2027.",
     "facts": [
      "pop:6-15:2026",
      "pop:6-15:2030",
@@ -66,7 +68,7 @@
   {
    "title": "Eiendommene får nye takster",
    "when": "2027, med virkning fra 2028",
-   "status": "pågår",
+   "status": "vedtatt",
    "until": null,
    "fact": {
     "kind": "fakta",
@@ -78,10 +80,9 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Fritidsboligene betaler mest av eiendomsskatten i dag. Eierne bør få vite tidlig hva nye takster kan bety.",
+    "text": "Fritidsboligene betaler mest av eiendomsskatten i dag.",
     "facts": [
-     "kr-hytter",
-     "kr-takst"
+     "kr-hytter"
     ]
    }
   },
@@ -133,7 +134,7 @@
   {
    "title": "Høy gjeld gjør kommunen sårbar for renten",
    "kind": "analyse",
-   "text": "Gjelden var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet. Den er ventet å øke til 2027 og så bli liggende høyt over kommunens egen regel til 2030. Nesten alle lånene har flytende rente. Kommunen har regnet ut at ett prosentpoeng høyere rente gir flere millioner kroner i ekstra utgifter i 2027.",
+   "text": "Gjelden var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet. Planen venter at den øker til 2027 og blir liggende høyt over kommunens egen regel til 2030. Med ett unntak har lånene flytende rente. Kommunen har regnet ut at ett prosentpoeng høyere rente gir flere millioner kroner i ekstra utgifter i 2027.",
    "facts": [
     "key:net_loan_debt:2025",
     "land:net_loan_debt:2025",
@@ -143,18 +144,20 @@
    ]
   },
   {
-   "title": "Planen gir mindre til livsløp mens flere blir gamle",
+   "title": "Livsløp får mindre i 2028, mens flere blir gamle",
    "kind": "analyse",
-   "text": "Sektoren livsløp har både skole, barnehage, helse og omsorg. Den får mindre i 2028 enn i 2027 i planen. SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. Færre barn kan gi noe rom, men det må flyttes til omsorgen.",
+   "text": "Sektoren livsløp har både skole, barnehage, helse og omsorg. Den får mindre i 2028 enn i 2027 i den vedtatte planen. Nesten hele nedgangen er ført som vedtak fra forrige periode. SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. Kommunen skriver samtidig at omsorgen skal styrkes.",
    "facts": [
     "kr-livslop",
     "kr-livslop-hva",
     "pop:80+:2026",
-    "pop:80+:2030"
+    "pop:80+:2030",
+    "kr-forrige",
+    "kr-omsorg"
    ]
   },
   {
-   "title": "Dere kartlegger behovet for omsorgsboliger og vurderer å selge",
+   "title": "Behovet for omsorgsboliger skal kartlegges, og et salg skal utredes",
    "kind": "analyse",
    "text": "Kommunestyret vil ha kartlagt behovet for flere omsorgsboliger nær sentrum. Det vil også ha utredet salg av en kommunal omsorgsbolig eller et annet bygg. I 2025 var andelen på 80 år og eldre på institusjon høyere enn i landet.",
    "facts": [
@@ -170,7 +173,7 @@
    "when": "Planen skal komme innen utgangen av august 2027",
    "why": {
     "kind": "analyse",
-    "text": "Mange eldre bor spredt og langt fra tjenestene. Kommunestyret vil at nye boliger skal avlaste hjemmetjenesten og sykehjemmet.",
+    "text": "Kommunestyret viser til at en stor andel eldre bor spredt og langt fra tjenestene. Det vil at boliger nær sentrum skal gjøre hjemmetjenesten mer effektiv og gi mindre behov for institusjonsplasser.",
     "facts": [
      "kr-spredt",
      "kr-boligplan"
@@ -181,7 +184,7 @@
      "field": "Bolig",
      "title": "Bygg omsorgsboliger i Noresund",
      "gives": "Kan gi kortere reisevei for ansatte og flere naboer for beboerne.",
-     "costs": "Kommunen har alt høy gjeld, og de som bor andre steder, må flytte.",
+     "costs": "Kommunen har alt høy gjeld, og noen kan måtte flytte.",
      "facts": [
       "kr-boligplan",
       "kr-noresund",
@@ -214,10 +217,11 @@
    "when": "Budsjettet for 2028",
    "why": {
     "kind": "analyse",
-    "text": "Kommunen skriver at investeringene må bli mer nøkterne etter 2027 for å få ned gjelden. Til 2030 går den ikke ned i planen.",
+    "text": "Kommunen regner med mer nøkterne investeringer etter 2027, for å få ned gjelden over tid. Til 2030 går den ikke ned i planen. Fra 2027 til 2028 øker netto finansutgifter, blant annet renter og avdrag, om lag like mye som pengene til tjenestene går ned.",
     "facts": [
      "kr-nokternt",
-     "kr-gjeld"
+     "kr-gjeld",
+     "kr-2028"
     ]
    },
    "options": [
@@ -289,9 +293,8 @@
   }
  ],
  "unsure": [
-  "Vi har lest vedtaket i den vedtatte planen og i kommunens nyhetssak, ikke i møteboken.",
-  "Teksten i planen sier at folketallet kan øke, men kommunens tabell viser nedgang. Her bruker vi SSBs tall.",
-  "Vi har ikke funnet hvorfor så få bor på anlegg som oppfyller rensekravet."
+  "Vi har lest vedtaket i den vedtatte planen og i kommunens nyhetssak, ikke i møteboken. Tabellene er endret etter vedtaket, men forklaringene er fra kommunedirektørens forslag.",
+  "Vi har ikke funnet hvorfor andelen på anlegg som oppfyller rensekravet, er lavere enn i landet."
  ],
  "own_facts": {
   "kr-vedtak": {
@@ -327,7 +330,7 @@
   },
   "kr-nokternt": {
    "source": "k-utv",
-   "statement": "Kommunen legger til grunn at investeringene må bli mer nøkterne etter 2027 for å redusere gjelden over tid.",
+   "statement": "Kommunen regner med at investeringene blir mer nøkterne etter 2027, for å redusere gjelden over tid.",
    "quotes": [
     "Det forutsettes at investeringsnivået i 2024-2027 er ekstraordinært og at påfølgende perioder vil preges av et mer nøkternt investeringsnivå for å redusere kommunens gjeld over tid."
    ]
@@ -454,6 +457,44 @@
     "03004 - VelferdsteknologiLenke åpnes i Sprettoppvindu | 375 | 375 | 375 | 375 | 1 500",
     "Velferdsteknologi er et viktig virkemiddel for å finne nye og effektive løsninger som kan bidra til å løse fremtidens økte behov innenfor omsorg."
    ]
+  },
+  "kr-reserve-vedtak": {
+   "source": "k-vedtak",
+   "statement": "Kommunestyrets vedtak bruker mindre av disposisjonsfondet i 2027 enn kommunedirektøren foreslo.",
+   "quotes": [
+    "Bruk av disposisjonsfond | -15 850 | -9 570 | -300 | -301 | -302"
+   ]
+  },
+  "kr-reserve-forslag": {
+   "source": "k-forslag",
+   "statement": "Kommunedirektøren foreslo å bruke mer av disposisjonsfondet i 2027 enn kommunestyret vedtok.",
+   "quotes": [
+    "Bruk av disposisjonsfond | -15 850 | -11 966 | -710 | -710 | -710"
+   ]
+  },
+  "kr-2028": {
+   "source": "k-vedtak",
+   "statement": "Fra 2027 til 2028 øker netto finansutgifter om lag like mye som pengene til tjenestene går ned i den vedtatte planen. Både renter og avdrag øker.",
+   "quotes": [
+    "Renteutgifter | 23 691 | 28 500 | 31 550 | 29 478 | 27 496\nAvdrag på lån | 17 309 | 17 000 | 18 550 | 20 450 | 18 750",
+    "Netto finansutgifter | 29 000 | 24 785 | 34 550 | 34 463 | 30 896",
+    "Sum bevilgninger drift, netto | 217 340 | 228 719 | 218 255 | 214 301 | 214 271"
+   ]
+  },
+  "kr-forrige": {
+   "source": "k-livslop",
+   "statement": "Nesten hele nedgangen for sektoren livsløp fra 2027 til 2028 er ført som vedtak fra forrige periode.",
+   "quotes": [
+    "Sum Vedtak forrige periode | 4 472 | -3 695 | -5 399 | -5 399",
+    "Ramme 2027-2030 | 167 924 | 159 375 | 157 671 | 157 641"
+   ]
+  },
+  "kr-omsorg": {
+   "source": "k-hoved",
+   "statement": "Kommunen skriver at det blir mange flere eldre, og at planen legger opp til å styrke omsorgen.",
+   "quotes": [
+    "Det forventes stor økning i antall eldre fremover. Det legges derfor opp til en styrking av omsorg."
+   ]
   }
  },
  "own_sources": {
@@ -515,6 +556,12 @@
    "publisher": "Krødsherad kommune",
    "title": "Folkemøte nr. 2 ga verdifulle bidrag til utviklingen av Noresund sentrum",
    "url": "https://www.krodsherad.kommune.no/tjenester/politikk-medvirkning-planer-og-prosjekter/kommunale-planer-og-prosjekter/kommunale-prosjekter/mulighetsstudie-noresund-2026/folkemote-nr-2-ga-verdifulle-bidrag-til-utviklingen-av-noresund-sentrum.35282.aspx",
+   "read_on": "2026-12-29"
+  },
+  "k-forslag": {
+   "publisher": "Krødsherad kommune",
+   "title": "Økonomi- og handlingsplan 2027–2030, kommunedirektørens forslag: Budsjettvedtak",
+   "url": "https://pub.framsikt.net/2027/krodsherad/bm-2027-ohp2730#/generic/summary/budprp",
    "read_on": "2026-12-29"
   }
  }
