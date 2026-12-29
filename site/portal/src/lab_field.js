@@ -70,10 +70,10 @@ const labField = (() => {
   }
 
   function bench(docs, laws) {
-    const { press, area, changedWords, fill, mark, upper, plural, STATE, linksOf, powersOf } = labBench;
+    const { press, area, changedWords, fill, mark, upper, plural, STATE, linksOf, powersOf, wordsOf, toRead, FIRST_DOCUMENTS } = labBench;
     const sections = laws.flatMap(l => l.sections), byId = new Map(sections.map(s => [s.id, s])), lawOf = new Map(laws.map(l => [l.id, l])), baseOf = new Map();
     const base = id => { if (!baseOf.has(id)) { const s = byId.get(id); baseOf.set(id, M.split(s.text, s.ledd)); } return baseOf.get(id); };
-    const st = readKept(docs) || freshState(), links = new Map(), changedLaw = [];
+    const st = readKept(docs) || freshState(), links = new Map(), texts = new Map(), changedLaw = [];
     let found = null, way = "talk";
     st.sections = st.sections.filter(id => byId.has(id));
     // A law that has changed since the reader was here: the try is set beside the new text, and the reader is told.
@@ -84,6 +84,10 @@ const labField = (() => {
     }
     const now = () => st.tries[st.now], titleOf = () => laws.length ? laws.slice(0, 2).map(l => short(l.name, 40)).join(", ") + (laws.length > 2 ? " og " + number(laws.length - 2) + " til" : "") : "";
     const save = () => keep.set(KEPT_AS + docs.join("+"), JSON.stringify({ ...st, title: titleOf() }));
+    // The changed sections whose ledd are not counted for sure: the page and every copy say so, as the page for one section does.
+    const uncounted = parts => [...parts.keys()].filter(id => !base(id).sure && base(id).ledd.length).map(id => "Vi kan ikke telle leddene i " + byId.get(id).name + " sikkert. Laben sier derfor ikke om en henvisning dit treffer feil ledd, og leddnumrene i endringen kan være feil.");
+    // The change as an amending act writes it, with those warnings first.
+    const amended = parts => { const text = F.amendment([...parts.values()]); return text ? [...uncounted(parts), text].join("\n\n") : text; };
     const rowsOf = id => base(id).ledd.map((words, i) => ({ from: i + 1, words }));
     const partOf = id => now().parts[id] || (now().parts[id] = { base: base(id).ledd, rows: rowsOf(id) });
     const changes = t => new Map(st.sections.filter(id => t.parts[id]).map(id => [id, { id, name: byId.get(id).short, law: lawOf.get(byId.get(id).document.id).formal, change: M.changeOf(base(id).ledd, t.parts[id].rows) }]).filter(([, p]) => p.change.any));
@@ -180,6 +184,13 @@ const labField = (() => {
         links.set(id, list);
       } catch (error) { links.set(id, "failed"); }
       drawEffects();
+      if (Array.isArray(links.get(id))) await readWords(id, FIRST_DOCUMENTS);
+    }
+    // The words of the places that refer to a section, since most references name the ledd in words only. A few documents first, the rest when asked for.
+    async function readWords(id, most) {
+      const list = links.get(id), state = { loading: true, missed: 0 }; texts.set(id, state); drawEffects();
+      await Promise.all(toRead(list, most).map(l => wordsOf(l).catch(error => { state.missed++; })));
+      state.loading = false; drawEffects();
     }
     // The links of every changed section, each judged by the same rules as in the lab for one section. A place that is changed in the same try is said to be.
     function touched(parts) {
@@ -190,15 +201,22 @@ const labField = (() => {
     const effects = el("div", {}), end = el("div", {}), taken = el("div", { role: "status" });
     const sayLeft = x => x.agrees ? "Nå har de samme tall: " + x.other.numbers.join(", ") + "." : !x.now ? "Du har fjernet regelen i " + byId.get(x.mine.section).name + ". Denne står fortsatt." : x.numbers.length && x.other.numbers.length ? "Tall her: " + x.other.numbers.join(", ") + ". Tall i forsøket ditt: " + x.numbers.join(", ") + "." : "Du har endret ordene i " + byId.get(x.mine.section).name + ". Denne står som før.";
     function reckon(t) { const parts = changes(t), all = touched(parts), left = found ? F.left(found, parts) : []; return { parts, all, left: left.filter(x => !x.agrees), agree: left.filter(x => x.agrees), count: state => all.filter(l => l.verdict.state === state).length }; }
+    // What the laboratory has not got for the changed sections: links or texts on their way, links that did not come, and texts it has not read.
+    function lacking(parts) {
+      const ids = [...parts.keys()], listed = ids.filter(id => Array.isArray(links.get(id)));
+      return { waiting: ids.some(id => !links.has(id) || links.get(id) === null || (texts.get(id) || {}).loading), failed: ids.filter(id => links.get(id) === "failed"),
+        missed: listed.reduce((n, id) => n + ((texts.get(id) || {}).missed || 0), 0), unread: listed.filter(id => links.get(id).some(l => l.doc && l.text === undefined)) };
+    }
     function drawEffects() {
       if (!effects.isConnected && effects.childNodes.length) return;   // the reader has gone to another page
-      const r = reckon(now()), waiting = [...r.parts.keys()].some(id => links.get(id) === null || !links.has(id)), failed = [...r.parts.keys()].filter(id => links.get(id) === "failed");
+      const r = reckon(now()), { waiting, failed, missed, unread } = lacking(r.parts);
       if (!r.parts.size) fill(effects, el("p", {}, "Endre teksten i steg 3, så ser du her hvilke andre regler som ligner, og hva som viser til det du har endret."));
       else {
         const similar = x => el("li", { class: "lab-effect" }, el("div", {}, sectionLink(x.other.section), ", " + M.leddName(x.other.ledd) + ". ", el("strong", {}, sayLeft(x)), " ", takeButton([x.other.section], "Ta med")), el("div", { class: "soft" }, "«" + short(x.other.text, 300) + "»"));
         const linked = l => el("li", { class: "lab-effect lab-" + l.verdict.state }, el("div", {}, mark(l.verdict.state), " ", el("strong", {}, STATE[l.verdict.state][1] + ": "), l.hash ? link(l.hash, l.label) : l.url ? outside(l.url, l.label) : l.label, l.sub ? el("span", { class: "soft" }, " " + l.sub) : null, " ", l.draft ? notReviewed() : null), el("div", {}, "Gjelder " + byId.get(l.from).name + ". " + l.verdict.why.join(" ") + (l.also ? " Du endrer også denne i forsøket." : "")));
         const due = r.all.filter(l => ["break", "read"].includes(l.verdict.state)), maybe = r.all.filter(l => l.verdict.state === "maybe"), some = (list, row) => [el("ul", { class: "lab-effects" }, list.slice(0, SHOWN).map(row)), list.length > SHOWN ? el("details", { "data-in-full": "" }, el("summary", {}, "Vis " + number(list.length - SHOWN) + " til"), el("ul", { class: "lab-effects" }, list.slice(SHOWN).map(row))) : null];
-        fill(effects, el("p", { role: "status" }, el("strong", {}, plural(r.parts.size, "paragraf er endret", "paragrafer er endret") + ". " + plural(r.left.length, "lignende regel står", "lignende regler står") + " som før. " + plural(r.count("break"), "kobling må rettes", "koblinger må rettes") + ", " + number(r.count("read")) + " må leses."), waiting ? " Laben henter fortsatt koblinger …" : "", failed.length ? " Vi fikk ikke hentet koblingene til " + failed.map(id => byId.get(id).name).join(", ") + "." : ""),
+        fill(effects, el("p", { role: "status" }, el("strong", {}, plural(r.parts.size, "paragraf er endret", "paragrafer er endret") + ". " + plural(r.left.length, "lignende regel står", "lignende regler står") + " som før. " + plural(r.count("break"), "kobling må rettes", "koblinger må rettes") + ", " + number(r.count("read")) + " må leses."), waiting ? " Laben henter fortsatt koblinger og tekster …" : "", failed.length ? " Vi fikk ikke hentet koblingene til " + failed.map(id => byId.get(id).name).join(", ") + "." : "", !waiting && missed ? " Vi fikk ikke hentet " + plural(missed, "tekst", "tekster") + " akkurat nå." : "", !waiting && unread.length ? [" ", press("Se etter ledd i resten av tekstene", () => unread.forEach(id => readWords(id, Infinity)), { class: "field-small not-in-note" })] : null),
+          uncounted(r.parts).map(words => el("p", { class: "note" }, words)),
           r.left.length ? [el("h3", {}, "Ligner på det du har endret, men står som før"), some(r.left, similar)] : null,
           r.agree.length ? [el("h3", {}, "Har nå samme tall som forsøket ditt"), some(r.agree, similar)] : null,
           due.length ? [el("h3", {}, "Viser til det du har endret"), some(due, linked)] : null,
@@ -236,21 +254,24 @@ const labField = (() => {
     const packed = el("div", { role: "status" });
     const copyPack = press("Kopier pakken til KI-en", async () => {
       if (!st.sections.length) { fill(packed, el("p", {}, "Ta med paragrafer i steg 2 først.")); return; }
-      const sources = sourcesFor(st.sections), text = F.pack({ way, goal: now().goal.trim(), sources, amended: F.amendment([...changes(now()).values()]), writtenBy: plainMark(now()), date: new Date().toLocaleDateString("nb-NO") });
+      const sources = sourcesFor(st.sections), text = F.pack({ way, goal: now().goal.trim(), sources, amended: amended(changes(now())), writtenBy: plainMark(now()), date: new Date().toLocaleDateString("nb-NO") });
       st.sent = [...st.sections]; save(); await copy(text, packed, "Kopiert, " + number(text.length) + " tegn. Lim den inn i KI-en du bruker, og kom tilbake med svaret når dere er enige.");
     }, { class: "primary" });
 
     // ---- 6. the tries beside each other, and the copy to take along ------------------------------------------------------------------------------------
     function paper() {
-      const t = now(), r = reckon(t), due = r.all.filter(l => ["break", "read"].includes(l.verdict.state));
-      return ["Forsøk i Lovlab: " + t.name, "Lover og forskrifter: " + laws.map(l => l.name).join("; "), plainMark(t) || null, t.goal ? "Mål: " + t.goal : null, "", t.by ? "Endringen, foreslått av KI og skrevet som i en endringslov (ikke validert):" : "Endringen, skrevet som i en endringslov (utkast, ikke validert):", "", F.amendment([...r.parts.values()]) || "Ingen endring.",
+      const t = now(), r = reckon(t), due = r.all.filter(l => ["break", "read"].includes(l.verdict.state)), maybe = r.count("maybe"), { waiting, failed, missed, unread } = lacking(r.parts);
+      return ["Forsøk i Lovlab: " + t.name, "Lover og forskrifter: " + laws.map(l => l.name).join("; "), plainMark(t) || null, t.goal ? "Mål: " + t.goal : null, "", t.by ? "Endringen, foreslått av KI og skrevet som i en endringslov (ikke validert):" : "Endringen, skrevet som i en endringslov (utkast, ikke validert):", "", amended(r.parts) || "Ingen endring.",
         ...(t.by && t.by.pro ? ["", "For, ifølge KI (ikke validert): " + t.by.pro] : []), ...(t.by && t.by.con ? ["Mot, ifølge KI (ikke validert): " + t.by.con] : []),
         ...(r.left.length ? ["", "Ligner på det som er endret, men står som før:", ...r.left.map(x => "- " + byId.get(x.other.section).name + ", " + M.leddName(x.other.ledd) + ". " + sayLeft(x))] : []),
-        "", "Koblinger som må rettes eller leses:", ...(due.length ? due.map(l => "- " + STATE[l.verdict.state][1] + ": " + l.label + (l.draft ? " [Ikke validert]" : "") + ". Gjelder " + byId.get(l.from).name + ". " + l.verdict.why.join(" ")) : ["Ingen funnet."]),
+        "", "Koblinger som må rettes eller leses:", ...(due.length ? due.map(l => "- " + STATE[l.verdict.state][1] + ": " + l.label + (l.draft ? " [Ikke validert]" : "") + ". Gjelder " + byId.get(l.from).name + ". " + l.verdict.why.join(" ")) : maybe || failed.length || waiting ? [] : ["Ingen funnet."]),
+        ...(maybe ? ["- " + plural(maybe, "kobling", "koblinger") + " kan være berørt og er ikke listet her."] : []),
+        ...(failed.length ? ["- Vi fikk ikke hentet koblingene til " + failed.map(id => byId.get(id).name).join(", ") + "."] : []),
+        ...(waiting || missed || unread.length ? ["- Laben har ikke lest alle tekstene som viser hit, så noe som må rettes, kan mangle her."] : []),
         ...(st.ai.length ? ["", "Det KI-en fant:", ...st.ai.map(f => "- Fra KI (" + f.model + ", " + day(f.on) + ", ikke validert): " + f.effect + " " + f.source + ": «" + f.quote + "»")] : []), "", sourceLine()].filter(l => l !== null).join("\n");
     }
     function drawEnd(r) {
-      const all = st.tries.map(t => ({ t, r: t === now() ? r : reckon(t) })), line = (head, cell) => el("tr", {}, el("th", { scope: "row" }, head), all.map(x => el("td", {}, cell(x.r)))), text = F.amendment([...r.parts.values()]);
+      const all = st.tries.map(t => ({ t, r: t === now() ? r : reckon(t) })), line = (head, cell) => el("tr", {}, el("th", { scope: "row" }, head), all.map(x => el("td", {}, cell(x.r)))), text = amended(r.parts);
       fill(end, st.tries.length > 1 ? el("div", { class: "lab-wide" }, el("table", { class: "rows plain" }, el("thead", {}, el("tr", {}, el("td"), all.map(x => el("th", { scope: "col" }, x.t.name, x.t.by ? [" ", el("span", { class: "lab-tried" }, writtenBy(x.t)), notReviewed()] : null)))),
           el("tbody", {}, line("Paragrafer endret", x => number(x.parts.size)), line("Lignende regler som står som før", x => number(x.left.length)), line("Koblinger som må rettes", x => number(x.count("break"))), line("Koblinger som må leses", x => number(x.count("read")))))) : null,
         text ? [el("h3", {}, now().name + ", skrevet som i en endringslov"), el("p", {}, now().by ? [el("strong", {}, writtenBy(now())), " ", notReviewed(), byHand(now()) ? " Du har endret ordlyden etterpå." : ""] : ["Satt sammen av et program ut fra det du har skrevet. ", notReviewed()]), el("div", { class: "text" }, text)] : el("p", {}, "Du har ikke endret noe i dette forsøket ennå."));

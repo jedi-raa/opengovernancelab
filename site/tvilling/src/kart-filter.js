@@ -274,7 +274,9 @@ OVER.unshift(
         "bhg",
         "Barnehager",
         UDIR,
-        (L) => nf(L.length) + " barnehager i landet. Sirklene er antall barn. Familiebarnehager vises uten navn og omtrent der de er.",
+        (L) =>
+          nf(L.length) +
+          " barnehager i landet. Sirklene er antall barn. Familiebarnehager og barnehager som én person eier, vises uten navn og omtrent der de er.",
         [],
       ],
       ["brann", "Brannstasjoner", DSBK, (L) => nf(L.length) + " stasjoner i landet.", []],
@@ -295,11 +297,12 @@ OVER.unshift(
 lagOrder.unshift(...Object.keys(KR));
 lagOrder.push("tilf", "brann", "bhg", "skole");
 const overOn = (k, on) => {
+  if (on && !ov(k)) return; // this build has no such layer
   if (on) {
     if (KR[k]) for (const q in KR) S.over.delete(q);
     S.over.add(k);
   } else S.over.delete(k);
-  if (on && k === "grid" && !S.over.has("kabel")) S.over.add("kabel");
+  if (on && k === "grid" && ov("kabel") && !S.over.has("kabel")) S.over.add("kabel");
   if (on && (k === "grid" || k === "kabel"))
     setTimeout(
       () => mapTo(W < 700 ? [-800000, 5350000, 1120000, 7960000] : [W < 1000 ? -1100000 : -560000, 5720000, 1120000, 7980000]),

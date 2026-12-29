@@ -22,7 +22,7 @@ from ogl_publish.export import export
 from ogl_publish.store import load
 
 from test_portal_layout import CHROME, Quiet
-from test_publish import make_build
+from test_publish import LAW, R1, REG, S1, S2, make_build, small_graph
 
 ROOT = Path(__file__).resolve().parents[1]
 NODE = shutil.which("node")
@@ -89,6 +89,11 @@ def used(tmp_path_factory) -> dict:
     law = json.loads((tmp / "dist" / "data" / "doc" / "law-2001-01-01-1.json").read_text("utf-8"))
     word = next(w for s in law["sections"] if s["text"] for w in re.findall(r"[^\W\d_]{5,}", s["text"]))
     page = (ROOT / "tests" / "portal_lab_field_run.html").read_text("utf-8").replace("#FIELD", "#lab/felt/" + FIELD.replace(":", "%3A").replace("+", "%2B")).replace('"WORD"', json.dumps(word))
+    return in_chrome(tmp, page)
+
+
+def in_chrome(tmp: Path, page: str) -> dict:
+    """The script in `page` on the exported build in tmp/dist, and what it wrote."""
     (tmp / "dist" / "run.html").write_text(page, "utf-8")
     server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(tmp / "dist")))
     threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -141,3 +146,34 @@ def test_an_ai_wording_keeps_its_mark_in_the_try_the_table_and_the_copy_also_aft
 
 def test_the_tries_are_there_when_the_reader_comes_back(used):
     assert used["kept"] == ["Forsøk 1", "Et forslag fra KI"]
+
+
+@pytest.fixture(scope="module")
+def linked(tmp_path_factory) -> dict:
+    """§ 2 has two ledd, and a regulation names "andre ledd" of it in its words only. § 1 has fewer ledd in the source than lines in its text."""
+    if CHROME is None and not os.environ.get("CI"):
+        pytest.skip("Chrome or Chromium is needed to use the page")
+    tmp, graph = tmp_path_factory.mktemp("field-links"), small_graph()
+    next(n for n in graph["nodes"] if n["id"] == f"paragraph:{R1}:1")["text"] = "Kommunen samordner opptak til barnehager etter prøveloven § 2 andre ledd."
+    next(e for e in graph["edges"] if e["id"] == "edge:HENVISER_TIL:2").update(to=S2, evidence="lov/2001-01-01-1/§2")
+    graph["nodes"] += [{"id": f"paragraph:{S2}:{n}", "type": "paragraph", "kind": "ledd", "section_id": S2, "ordinal": n, "text": words} for n, words in ((1, "Loven gjelder barnehager."), (2, "Den gjelder også skoler."))]
+    export(load(make_build(tmp, graph).write(tmp / "builds"), tmp / "served"), tmp / "dist", ROOT / "site" / "portal")
+    page = (ROOT / "tests" / "portal_lab_field_links_run.html").read_text("utf-8").replace("#FIELD", "#lab/felt/" + f"{LAW}+{REG}".replace(":", "%3A").replace("+", "%2B"))
+    return in_chrome(tmp, page.replace("DOCS.join", json.dumps([LAW, REG]) + ".join").replace("SECTIONS", json.dumps([S1, S2])))
+
+
+NOT_COUNTED = "Vi kan ikke telle leddene i Prøveloven § 1 sikkert."
+
+
+def test_the_copy_counts_the_links_that_may_be_affected_and_are_not_listed(linked):
+    assert "6 koblinger kan være berørt og er ikke listet her." in linked["paper"] and "Ingen funnet." not in linked["paper"]
+
+
+def test_ledd_that_are_not_counted_for_sure_are_said_on_the_page_and_in_both_copies(linked):
+    assert all(NOT_COUNTED in linked[place] for place in ("effects", "wording", "paper", "pack"))
+    assert "telle leddene i Prøveloven § 2 " not in linked["effects"] and linked["wide"] <= 375
+
+
+def test_a_reference_that_names_the_ledd_in_words_only_is_judged(linked):
+    assert "1 kobling må rettes" in linked["effects"] and "Viser til andre ledd, som er borte i forsøket." in linked["paper"]
+    assert "Laben har ikke lest alle tekstene" not in linked["paper"]

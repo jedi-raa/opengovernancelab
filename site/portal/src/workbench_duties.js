@@ -131,8 +131,8 @@ const CONTROL = "kommuneloven § 25-1";   // what a kommune's internal control m
 async function dutyBench(id) {
   const movedOn = pageWatch();
   if (!id) return dutyHome();
-  const path = "/documents/" + enc(id), [doc, first, more, control, changes] = await Promise.all([api(path).catch(notThere), all(path + "/duties").catch(notThere), all(path + "/more-duties").catch(notThere), api("/cite", { q: CONTROL }).then(r => r.data.sections.length === 1 ? api("/sections/" + enc(r.data.sections[0].id)) : null).catch(notThere),
-    kindOfId(id) === "law" ? api(path + "/changed-sections").catch(notThere) : null]);
+  const path = "/documents/" + enc(id), [doc, first, more, control, changes, soon] = await Promise.all([api(path).catch(notThere), all(path + "/duties").catch(notThere), all(path + "/more-duties").catch(notThere), api("/cite", { q: CONTROL }).then(r => r.data.sections.length === 1 ? api("/sections/" + enc(r.data.sections[0].id)) : null).catch(notThere),
+    kindOfId(id) === "law" ? api(path + "/changed-sections").catch(notThere) : null, api(path + "/coming-changes").catch(notThere)]);
   if (movedOn()) return;
   if (!doc) return dutyHome("Vi fant ikke loven i adressen.");
   if (!first) return dutyHome("Vi har ikke data om mulige plikter nå.");
@@ -142,7 +142,9 @@ async function dutyBench(id) {
   const loose = [...rows.program, ...rows.ai].some(r => !r.number.startsWith("§")), sections = loose ? await everyRow(path + "/sections").catch(notThere) : null, own = new Map((sections ? sections.data : []).map(s => [s.id, lovdataAddresses(d, s).own]));
   if (movedOn()) return;
   const at = r => !r.number.startsWith("§") ? own.get(r.id) || d.eli || "https://api.lovdata.no/" : d.eli ? "https://lovdata.no/" + (kind === "law" ? "lov/" : "forskrift/") + id.split(":")[1] + "/" + r.number.replace(/\s/g, "") : "https://api.lovdata.no/";
-  const news = changes ? D.changesOf([...rows.program, ...rows.ai].sort((a, b) => a.order - b.order), changes.data, [whole]) : [], changeOf = r => news.filter(c => c.of.has(r.id)).map(c => c.of.get(r.id)).join(" ");
+  // What is adopted and has not begun yet stands first (issue #999), then the last change.
+  const listed = [...rows.program, ...rows.ai].sort((a, b) => a.order - b.order), ahead = soon ? coming.facts(soon.data, listed, [whole], workbench.LABEL.fact) : [];
+  const news = [...ahead, ...(changes ? D.changesOf(listed, changes.data, [whole]) : [])], changeOf = r => news.filter(c => c.of.has(r.id)).map(c => c.of.get(r.id)).join(" ");
   const m = { changes: changes ? news : null, name, title: "Plikter i " + lowerFirst(name), kind, rows, hasMore: !!more, address: at, code: "", areas: [], figures: null, duties: null, lawSource: {},
     facts: [{ label: workbench.LABEL.fact, text: name + " har " + sectionReport.count(d.sections, "paragraf", "paragrafer") + " i dataene.", refs: [whole] }, ...news] };
   const quotes = ["ha nødvendige rutiner og prosedyrer", "avdekke og følge opp avvik og risiko for avvik"], rule = control && quotes.every(q => control.data.text.includes(q)) ? { label: workbench.LABEL.fact, text: "Kommunedirektøren skal etter kommuneloven § 25-1 blant annet «" + quotes[0] + "» og «" + quotes[1] + "».", refs: [{ publisher: "Lovdata", title: "Kommuneloven § 25-1", url: control.data.lovdata_url || "https://api.lovdata.no/", date: stands }] } : null;

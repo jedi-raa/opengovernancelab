@@ -616,13 +616,31 @@ BESIDE = {"run_asserted.py": "The legal bases of the forms and of the duties in 
 FAILS_BESIDE = RECORDING_PYTHON.replace('case "$2" in', 'if [ "$what" = "$FAILS" ]; then echo "a stand-in failure of $what"; exit 2; fi\ncase "$2" in', 1)
 
 
+# A stand-in waits for a line another command writes in $CALLS, and for no fixed time (issue #1186). After 20 seconds it goes
+# on, and so does every later wait, so that a script which runs the two one after the other fails the test and does not hang.
+AWAIT = """await() {
+  local until=$((SECONDS + 20))
+  while [ ! -e "$CALLS.gave-up" ] && ! grep -qxF "$1" "$CALLS"; do
+    if [ "$SECONDS" -ge "$until" ]; then : > "$CALLS.gave-up"; else sleep 0.05; fi
+  done
+}
+"""
+MADE_BESIDE = ("lovtidend repeals", "lovtidend origin", "lovtidend changes", "lovtidend in-force", "lovtidend local", "lexifina check")
+
+
 @needs_bash
 def test_what_needs_no_graph_is_made_beside_the_steps_that_do_and_is_there_before_the_build(tmp_path):
-    slow = RECORDING_PYTHON.replace('case "$2" in', 'case "$2" in\n  lovtidend|lexifina|kartverket) sleep 0.2 ;;\n  *) ;;\nesac\nif [ "$what" = "check_graph.py" ]; then sleep 0.5; fi\ncase "$2" in', 1)
-    run, calls = _recorded(tmp_path, python_code=slow, GRAPH_TAKES="2")
+    ends = " ".join(f'"end {what}"' for what in MADE_BESIDE)
+    waits = AWAIT + f"""case "$what" in
+  "lovtidend "*|"lexifina "*) await "start build_corpus_graph.py" ;;
+  build_corpus_graph.py) for line in {ends}; do await "$line"; done ;;
+  check_graph.py) await "start run_asserted.py" ;;
+esac
+"""
+    run, calls = _recorded(tmp_path, python_code=RECORDING_PYTHON.replace('case "$2" in', waits + 'case "$2" in', 1))
     assert run.returncode == 7, run.stderr
     began, ended, build = calls.index("start build_corpus_graph.py"), calls.index("end build_corpus_graph.py"), calls.index("start ogl_publish build")
-    for what in ("lovtidend repeals", "lovtidend origin", "lovtidend changes", "lovtidend in-force", "lovtidend local", "lexifina check"):
+    for what in MADE_BESIDE:
         assert calls.index(f"end {what}") > began and calls.index(f"end {what}") < ended, what
     assert calls.index("start run_asserted.py") < calls.index("end check_graph.py")
     assert calls[:build].count("end run_asserted.py") == 2

@@ -15,6 +15,8 @@ const onlyLinks = node => { const words = [...node.childNodes].map(n => n.nodeTy
 function shortGroups(root) {
   const always = [], groups = [{ lines: [] }], add = line => groups[groups.length - 1].lines.push(line);
   const told = [...root.querySelectorAll("[data-short]")].filter(n => !n.closest(LEFT_OUT));
+  // What an AI block says itself: the small print round it (`.soft`: a caveat, the closing line) and its headings are not its text (issue #1107). The mark is one of these lines.
+  const said = g => g.lines.filter(l => l.kind !== "head" && !l.soft).length;
   const boxWords = box => [...box.querySelectorAll(":scope > p")].map(oneLine).filter(Boolean);
   const h1 = root.querySelector("h1"), holds = node => node === root || Boolean(h1 && node.contains(h1));   // the page itself, or a part round its heading
   for (const box of [...root.querySelectorAll(".note")].filter(n => holds(n.parentNode) && !n.closest(LEFT_OUT))) for (const text of boxWords(box)) if (!always.includes(text)) always.push(text);
@@ -28,7 +30,9 @@ function shortGroups(root) {
       return; }
     if (node.matches("dl")) { for (const [name, said] of factRows(node)) if (said.length) add({ kind: "li", item: true, text: oneLine(name) + ": " + said.map(oneLine).join(" ") }); return; }
     if (kiHead(node)) {   // the mark is kept or cut together with the block's own text (issue #1026)
-      groups.push({ ki: true, lines: [] }); for (const child of node.children) walk(child); groups.push({ lines: [] }); return;
+      const at = groups.push({ ki: true, lines: [] }) - 1; for (const child of node.children) walk(child);
+      if (said(groups[at]) < 2) groups.splice(at, 1);   // nothing but the mark: a block with all its text closed is left out
+      groups.push({ lines: [] }); return;
     }
     if (node.matches("li.stat")) { const part = c => { const n = node.querySelector("." + c); return n ? oneLine(n) : ""; };
       add({ kind: "li", item: true, text: part("label") + ": " + part("figure") + (part("sub") ? " (" + part("sub") + ")" : "") }); return; }
@@ -38,10 +42,10 @@ function shortGroups(root) {
       if (node.matches("h2, h3, h4, summary")) {
         const here = groups[groups.length - 1];   // an AI block with only its mark so far takes the headings before its text
         const before = here.lines[here.lines.length - 1];   // and of two headings in a row only the last: what stood under the first is left out
-        if (!here.ki || here.lines.filter(l => l.kind !== "head").length > 1) groups.push({ head: text, lines: [] }); else if (!here.head) here.head = text; else if (before && before.kind === "head") before.text = text; else add({ kind: "head", text });
+        if (!here.ki || said(here) > 1) groups.push({ head: text, lines: [] }); else if (!here.head) here.head = text; else if (before && before.kind === "head") before.text = text; else add({ kind: "head", text });
         return;
       }
-      add(node.matches("li") ? { kind: "li", item: true, text } : { kind: "p", item: Boolean(node.closest(".text, .lawquote")), law: Boolean(node.closest(".text, .lawquote")), text, loose: node.parentNode === root && node.matches(".soft") });
+      add(node.matches("li") ? { kind: "li", item: true, text } : { kind: "p", item: Boolean(node.closest(".text, .lawquote")), law: Boolean(node.closest(".text, .lawquote")), text, soft: node.matches(".soft"), loose: node.parentNode === root && node.matches(".soft") });
       return;
     }
     for (const child of node.children) walk(child);
@@ -59,7 +63,7 @@ function shortGroups(root) {
   return { always, groups: groups.filter(g => g.lines.length) };
 }
 function shortSource() {
-  const pill = document.getElementById("status"), from = view.querySelector(".sources"), plain = plainAddress(location.hash, documentHere());
+  const pill = document.getElementById("status"), from = view.querySelector(SOURCE_LINE), plain = plainAddress(location.hash, documentHere());
   return (from ? oneLine(from).replace(/\.$/, "") + ". " : "") + "Hentet via Forvaltningstvilling Norge, et privat initiativ: " + hereIs() + " (" + new Date().toLocaleDateString("nb-NO") + (pill && !pill.hidden ? "; " + pill.textContent.replace(" · ", ", ") : "") +
     ")." + (plain ? " For en KI-assistent: " + plain + " ." : "") + " «Ikke validert» betyr at ingen fagperson har gått gjennom det. Notatet er ikke en juridisk vurdering.";
 }

@@ -86,3 +86,12 @@ def test_a_build_without_the_second_list_says_what_it_said_before():
     before = [{**document("law:1", "law", 2, 0), "more_duties": None}, {**document("law:2", "law", 0, 0), "more_duties": None}]
     said = shown(before)
     assert "2 paragrafer" in said and "ingen funnet" in said and "første listen" not in said and "senere" not in said
+
+
+def test_a_document_only_on_the_second_list_stands_before_those_with_none():
+    documents = [document("law:1", "law", 0, 0), document("law:2", "law", 0, 1), document("law:3", "law", 2, 0), document("forskrift:1", "forskrift", 0, 0), document("forskrift:2", "forskrift", 0, 3)]
+    node = render("ministryLaws", {"__args": [ministry(documents), OWN]})
+    names = [text(row).split("Prøving ")[1].split()[0] for body in find(node, "tbody") for row in find(body, "tr")]
+    assert names == ["law:3", "law:2", "law:1", "forskrift:2", "forskrift:1"]
+    assert text(node).count("Etter dem kommer de som bare har paragrafer funnet senere.") == 2
+    assert "Etter dem kommer" not in shown([document("law:1", "law", 2, 1), document("law:2", "law", 0, 0)])

@@ -337,6 +337,18 @@ def test_nothing_reads_data_past_the_note_of_what_was_read():
     assert {name: count for name, count in found.items() if count} == OPENED
 
 
+
+def test_every_export_in_the_tests_is_looked_through_for_marks_without_a_place(tmp_path: Path):
+    """``conftest.py`` does it. A field nobody thought of stops a publish, so it must stop the pull request that adds it."""
+    from conftest import without_a_place
+
+    from ogl_publish.export import export
+    assert export.__name__ == "export" and export.__wrapped__.__module__ == "ogl_publish.export"
+    put(tmp_path / "ministry", "a.json", {"issues": [{**MARK, "topics": [{"points": [{"facts": [{"retold": MARK}]}]}], "new": MARK}]})
+    put(tmp_path, "form_links.json", [{"repeal": MARK}])
+    assert without_a_place(tmp_path) == ["data/ministry/a.json /issues[]/new"]
+
+
 # --- nobody named, and no wider door than needed (rule 3)
 
 def test_a_case_worker_named_in_a_form_is_left_out_everywhere(tmp_path: Path):

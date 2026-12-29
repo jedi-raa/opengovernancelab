@@ -52,6 +52,11 @@ const labBench = (() => {
     return [];
   }
 
+  // Which of those texts to fetch now: at most `most` documents at once, and first the places whose address gives no ledd.
+  function toRead(links, most) {
+    const docs = new Set(), first = l => l.kind === "ref" && l.target && l.points.includes(null) ? 0 : 1;   // where the address gives no ledd, the words must say it
+    return links.slice().sort((a, b) => first(a) - first(b)).filter(l => { if (!l.doc || l.text !== undefined) return false; if (docs.has(l.doc)) return true; if (docs.size >= most) return false; docs.add(l.doc); return true; }).slice(0, most === Infinity ? 60 : 30);
+  }
   // ---- the tries, kept in the browser ----------------------------------------------------------------------------------------------
   const fresh = (base, name) => ({ name, goal: "", rows: base.map((words, i) => ({ from: i + 1, words })), judged: {}, ai: [] });
   function readKept(id, base) {
@@ -290,8 +295,7 @@ const labBench = (() => {
 
     // ---- fetching the words of the places that point here: a few documents at once, the rest when they are asked for ------------------------
     async function load(most) {
-      const docs = new Set(), first = l => l.kind === "ref" && l.target && l.points.includes(null) ? 0 : 1;   // where the address gives no ledd, the words must say it
-      const wanted = down.slice().sort((a, b) => first(a) - first(b)).filter(l => { if (!l.doc || l.text !== undefined) return false; if (docs.has(l.doc)) return true; if (docs.size >= most) return false; docs.add(l.doc); return true; }).slice(0, most === Infinity ? 60 : 30);
+      const wanted = toRead(down, most);
       loading = true; missed = 0;
       await Promise.all(wanted.map(l => wordsOf(l).catch(error => { missed++; })));
       loading = false; unread = down.some(l => l.doc && l.text === undefined);
@@ -319,5 +323,5 @@ const labBench = (() => {
     const start = () => { letIn(); powersOf(s, links).then(p => { if (p.length) for (const l of links) if (l.kind === "basis") l.powers = p; }).catch(error => { for (const l of links) if (l.kind === "basis") l.notFetched = true; }).then(() => load(FIRST_DOCUMENTS)); };
     return { node, start };
   }
-  return { bench, keptSections, linksOf, powersOf, STATE, press, area, changedWords, fill, mark, upper, plural };   // the last ones are also the field page's (lab_field.js)
+  return { bench, keptSections, linksOf, powersOf, wordsOf, toRead, FIRST_DOCUMENTS, STATE, press, area, changedWords, fill, mark, upper, plural };   // the last ones are also the field page's (lab_field.js)
 })();

@@ -145,5 +145,54 @@ const coming = (() => {
         undated ? el("li", {}, number(undated) + " er vedtatt uten dato.") : null),
       el("p", {}, link(ADDRESS, "Se hva som endres, og hva kommunen bør avklare")));
   }
-  return { view, card, overview, onKommune, forKommune: () => api("/coming-changes", { on: "kommune", limit: 200 }) };
+  // ---- above the text of a section or a law: that it changes on a known day, or that the day is not known (issue #999) ----
+  // Only a note under the section itself counts for a section; a note on a chapter or the whole document says nothing of which words change.
+  // The day is the one Lovdata's note gives, never a guess: without one, the line says that the day is not decided or not given.
+  const OWN = ["change", "add", "repeal", "heading"];
+  const ofSection = (entries, sectionId) => (entries || []).flatMap(e => e.parts.filter(p => p.section_id === sectionId && OWN.includes(p.change)).map(p => ({ e, p })));
+  const addressOf = e => ADDRESS + "/alle/" + enc(e.document_id) + "/" + enc(e.date || "");
+  const whenWords = (e, p) => !e.date ? (p.timing === "not_decided" ? ", men datoen er ikke bestemt" : ", men Lovdata oppgir ikke når")
+    : (p.timing === "effect" ? " med virkning fra " : p.change === "add" ? ", gjelder fra " : " fra ") + day(e.date) + (e.date <= today() ? " (datoen er passert)" : "");
+  const verbOf = p => p.change === "add" ? "Ny paragraf" : p.change === "repeal" ? "Oppheves" : p.change === "heading" ? "Får ny overskrift" : "Endres";
+  const byAct = e => e.act_id && e.act_id !== e.document_id ? [" ved ", act(e)] : "";
+  // Lovdata writes the future ("Endres ved") while the text shown is the old one, and the past ("Endret ved") when it already has the new words.
+  // Both are read case-blind and in nynorsk too («Vert endra ved», and «oppheves» after another act in the same note); a verb that is neither says nothing.
+  const ahead = p => /^(endres|tilføyes|oppheves|vert)\b/i.test(p.note || ""), done = p => /^(endret|endra|tilføyd|tilføydd|opphevet|oppheva)\b/i.test(p.note || "");
+  function sectionNotice(entries, s) {
+    const found = ofSection(entries, s.id);
+    if (!found.length) return null;
+    const added = found.some(x => x.p.change === "add"), shown = Boolean((s.text || "").trim()), old = shown && found.some(x => x.p.change !== "add" && ahead(x.p)), told = shown && found.some(x => x.p.change !== "add" && done(x.p));
+    return el("div", { class: "note coming-notice", role: "note" },
+      found.map(({ e, p }) => el("p", {}, el("strong", {}, verbOf(p) + (e.date ? whenWords(e, p) : "")), byAct(e), e.date ? "" : whenWords(e, p), ". ", link(addressOf(e), "Se hva som endres"), ".")),
+      added && !(s.text || "").trim() ? el("p", { class: "soft" }, "Paragrafen gjelder ikke ennå, og vi har ikke teksten i dataene. De nye ordene står i endringen.") : null,
+      old ? el("p", { class: "soft" }, "Teksten under er slik den er før endringen.") : null,
+      told ? el("p", { class: "soft" }, "Lovdatas note sier at teksten under allerede har de nye ordene.") : null);
+  }
+  // On the page of a law or regulation: one line for each act and day, with the sections it changes. The document's own start and end stand in its header line.
+  function documentNotice(entries) {
+    const rows = (entries || []).map(e => ({ e, parts: e.parts.filter(p => p.stands_under !== "header" && p.change !== "amending_act") })).filter(x => x.parts.length);
+    if (!rows.length) return null;
+    const named = parts => { const all = [...new Set(parts.map(p => titled(p)))], shown = all.slice(0, 5); const words = all.length > shown.length ? [...shown, number(all.length - shown.length) + " til"] : shown; return words.length > 1 ? words.slice(0, -1).join(", ") + " og " + words[words.length - 1] : words[0]; };
+    return el("div", { class: "note coming-notice", role: "note" }, el("p", {}, el("strong", {}, "Vedtatte endringer som ikke gjelder ennå")),
+      el("ul", {}, rows.map(({ e, parts }) => el("li", {}, el("strong", {}, e.date ? "Fra " + day(e.date) + (e.date <= today() ? " (datoen er passert)" : "") : "Dato ikke bestemt"),
+        ": " + named(parts), byAct(e), ". ", link(addressOf(e), "Se hva som endres"), "."))),
+      el("p", { class: "soft" }, "Teksten på siden er slik den var da dataene ble hentet."));
+  }
+  // For the jurist's workbench: one fact for each act and day that changes sections on the list, with a sentence for "Når" (`days`) and one for
+  // each section (`of`), in the shape of dutyList.changesOf; `rows` is empty, since the card's link to an announcement is for a change made. `label` is the workbench's mark for a fact, and `refs` its sources.
+  const SAYS = { change: "endres", add: "er ny", repeal: "oppheves", heading: "får ny overskrift" };
+  function facts(entries, rows, refs, label) {
+    const listed = new Map(rows.map(r => [r.id, r])), and = list => list.length > 1 ? list.slice(0, -1).join(", ") + " og " + list[list.length - 1] : list[0];
+    return (entries || []).map(e => {
+      const hit = e.parts.filter(p => listed.has(p.section_id) && OWN.includes(p.change));
+      if (!hit.length) return null;
+      const said = OWN.filter(c => hit.some(p => p.change === c)).map(c => and([...new Set(hit.filter(p => p.change === c).map(p => listed.get(p.section_id).number))]) + " " + SAYS[c]);
+      const when = e.date ? (hit.every(p => p.timing === "effect") ? "med virkning fra " : "fra ") + day(e.date) : hit.some(p => p.timing === "not_decided") ? "datoen er ikke bestemt" : "Lovdata oppgir ikke når";
+      const by = e.act_id && e.act_id !== e.document_id ? " ved " + actWords(hrefOf(e.act_id)) : "";
+      const text = e.date ? "Vedtatt endring " + when + ": " + and(said) + by + "." : "Vedtatt endring: " + and(said) + by + ", men " + when + ".";
+      const list = { publisher: "Forvaltningstvilling Norge", title: "Kommende endringer i " + nameOf(e), url: String(location.href || "").split("#")[0] + "#" + addressOf(e), date: "Lest fra Lovdatas note" };
+      return { label, text, refs: [...refs, list], days: [text], rows: new Map(), address: addressOf(e), of: new Map(hit.map(p => [p.section_id, text])) };
+    }).filter(Boolean);
+  }
+  return { view, card, overview, onKommune, sectionNotice, documentNotice, facts, forKommune: () => api("/coming-changes", { on: "kommune", limit: 200 }) };
 })();

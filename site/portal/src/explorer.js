@@ -232,6 +232,7 @@ async function section(id) {
   const s = body.data, d = s.document;
   // Many forms state a whole law or regulation as their legal basis and no section: they are counted for the document, and said to be so.
   const onDocument = await formsOn("/documents/" + enc(d.id) + "/forms");
+  const soon = await api("/documents/" + enc(d.id) + "/coming-changes").catch(notThere);   // null when the build has no coming changes (issue #999)
   if (movedOn()) return;
   const wholeForms = onDocument ? new Set(onDocument.data.filter(l => l.to_kind !== "section").map(l => l.form_id)).size : 0;
   const name = sectionNameWithTitle(s.number, s.title), law = docName(d.title, d.short_title);
@@ -342,6 +343,7 @@ async function section(id) {
     s.number_first ? el("p", { class: "soft" }, "Denne posten står for paragrafene " + s.number_first + " til " + s.number_last + ".") : null,
     // What the reader came for stands first (the owner, 22 Dec 2026): the section's own text, then what it means for a
     // kommune (duty, services, users and cost), then what hangs on it, then the lists, and the figure last.
+    soon ? coming.sectionNotice(soon.data, s) : null,
     pictureNote(d, s),
     el("details", { class: "lawtext", open: s.text && s.text.length < 2500 ? "" : null }, el("summary", {}, "Paragrafens tekst"),
       sectionText(d, s, "Ingen tekst i dataene våre for denne paragrafen.")),
@@ -489,6 +491,7 @@ async function documentView(id, part) {   // part: "eu" leads to the list of EU 
   const commented = comments && comments.data.length ? comments : null;
   const korHere = await api("/documents/" + enc(id) + "/kor-duties", { limit: 200 }).catch(notThere);   // null when the build does not have the register
   const meets = d.kind === "law" ? await dutyServicesOf(id) : null;
+  const soon = await api("/documents/" + enc(id) + "/coming-changes").catch(notThere);   // null when the build has no coming changes (issue #999)
   if (movedOn()) return;
   visit(short(docName(d.title, d.short_title), 30));
   const sectionList = el("ul", { class: "list" });
@@ -530,7 +533,7 @@ async function documentView(id, part) {   // part: "eu" leads to the list of EU 
   show(trailBar(),
     el("p", {}, el("span", { class: "tag strong" }, KIND[d.kind] || d.kind), d.lov_id ? el("span", { class: "tag" }, d.lov_id) : null, inForceTag(d.in_force_state, d.in_force_next, d.kind, d.in_force_decrees)),
     el("h1", { class: "small" }, d.title), d.short_title ? el("p", { class: "soft" }, d.short_title) : null, ministryLine(d),
-    inForceNote(d), repealNotes(d),
+    inForceNote(d), repealNotes(d), soon ? coming.documentNotice(soon.data) : null,
     d.eli ? el("p", { class: "soft" }, "Kjennemerke (ELI): ", d.eli) : null, atLovdata(d),
     d.sections ? el("p", {}, link("screening-doc/" + enc(id) + "/regulations_under", "Se tellinger per paragraf: hva som henger på hver av dem")) : null,
     formsOnDocument(d, forms), dutyServiceLine(meets, id),

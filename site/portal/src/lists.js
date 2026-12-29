@@ -539,9 +539,10 @@ const ministryAsks = (m, name) => m.own_page && m.documents.some(d => d.duty_can
 function ministryLaws(m, name) {
   const duties = m.law_duty_candidates !== null, later = m.documents.filter(laterFound);
   const table = (kind, head, id) => {
-    const rows = m.documents.filter(d => d.kind === kind);
+    // Most on the first list first; then those found only on the second list, before those with none (issue #1227). The table keeps this order among equals.
+    const rows = m.documents.filter(d => d.kind === kind).sort((a, b) => (b.duty_candidates || 0) - (a.duty_candidates || 0) || !!laterFound(b) - !!laterFound(a));
     return rows.length ? el("details", {}, el("summary", {}, (kind === "law" ? "Lover" : "Sentrale forskrifter") + " (" + number(rows.length) + ")"),
-      dataTable((kind === "law" ? "Lover" : "Sentrale forskrifter") + " der Lovdata oppgir " + name + "." + (duties ? " De med flest paragrafer " + (later.length ? "på den første listen over mulige plikter for" : "som kan legge en plikt på") + " kommunen eller fylkeskommunen, står først. "
+      dataTable((kind === "law" ? "Lover" : "Sentrale forskrifter") + " der Lovdata oppgir " + name + "." + (duties ? " De med flest paragrafer " + (later.length ? "på den første listen over mulige plikter for" : "som kan legge en plikt på") + " kommunen eller fylkeskommunen, står først. " + (rows.some(d => !d.duty_candidates && laterFound(d)) ? "Etter dem kommer de som bare har paragrafer funnet senere. " : "")
         + (later.length ? "«Funnet senere» er paragrafer funnet av " + laterBy(later) + ". De er ikke med i det første tallet. " : "") + "Paragrafene er ikke validert." : ""), [
         { head, value: d => docName(d.title, d.short_title), cell: d => [link("document/" + enc(d.id), docName(d.title, d.short_title)), " ", inForceTag(d.in_force_state, d.in_force_next, d.kind, d.in_force_decree)] },
         duties ? { head: "Kan gi plikt", number: true, value: d => d.duty_candidates, cell: ministryDutyCell } : null,

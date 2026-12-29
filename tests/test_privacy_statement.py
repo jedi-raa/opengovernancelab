@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "site" / "portal" / "src"
 STATEMENT = (SRC / "privacy.js").read_text("utf-8")
 PAGES = {p.name: p.read_text("utf-8") for p in [*SRC.glob("*.js"), SRC / "page.html", SRC.parent / "reader.js"] if p.name != "privacy.js"}
+NEW = {f"tvilling/{p.name}": p.read_text("utf-8") for p in sorted((ROOT / "site" / "tvilling" / "src").iterdir())}   # the page at /tvilling/ (issue #1153)
 FEEDBACK = (ROOT / "netlify" / "functions" / "feedback.mjs").read_text("utf-8")
 
 
@@ -20,7 +21,7 @@ def _list(name: str) -> str:
 def _kept_by_the_pages() -> set[str]:
     """The names under "lovgraf", with a constant followed to its words. A name made of a constant and more is known by how it begins."""
     names = set()
-    for page, text in PAGES.items():
+    for page, text in {**PAGES, **NEW}.items():
         constants = dict(re.findall(r'\b([A-Za-z_]+) ?= ?"([^"]*)"', text))
         for call, word, constant in re.findall(r'(keep\.set|(?:local|session)Storage\.setItem)\(\s*(?:"([^"]+)"|(\w+))', text):
             name = word or constants.get(constant)
@@ -60,14 +61,23 @@ def test_the_form_in_the_page_sends_only_what_is_told():
     assert share.count('fetch("/api/feedback"') == 1 and "body: JSON.stringify(report)" in share
 
 
+def test_the_form_at_tvilling_sends_only_what_is_told():
+    form = NEW["tvilling/om.js"]
+    report = re.search(r"\brep = \{(.*?)\n {10}\},", form, re.S).group(1)
+    sent = set(re.findall(r"(?:^|[{,])\s*(\w+)\s*:(?!:)", re.sub(r'"[^"]*"', '""', report), re.M)) - {"website"}
+    told = {a or b for a, b in re.findall(r'^  \["(\w+)"|, \["(\w+)"', _list("SENT"), re.M)}
+    assert {"kind", "message", "page", "view", "source", "says", "kommune"} <= sent <= told
+    assert "".join(NEW.values()).count('fetch("/api/') == 1 and "body: JSON.stringify(rep)" in form and not re.search(r"\brep(\.\w+|\[[^]]+\]) ?=[^=]|Object\.assign\(rep\b", form)
+
+
 def test_what_a_reader_may_not_expect_is_told():
     assert "søkeordene dine" in STATEMENT and "GitHub-brukernavnet ditt" in STATEMENT and "uten at du trykker på knappen" in STATEMENT
     opened = STATEMENT[STATEMENT.index("Noe lagres bare ved at du åpner en side"):].split("Resten lagres", 1)[0]
-    assert all(words in opened for words in ("de siste sidene", "hvor nye lovdataene var", "Kommunen din"))
+    assert all(words in opened for words in ("de siste sidene", "flaten du sist så på under /tvilling/", "hvor nye lovdataene var", "Kommunen din"))
 
 
 def test_the_pages_set_no_cookie_and_ask_no_one_else():
-    for name, text in PAGES.items():
+    for name, text in {**PAGES, **NEW}.items():
         assert not re.search(r"document\.cookie|sendBeacon|indexedDB|\bcaches\.|serviceWorker|cookieStore", text), name
         assert not re.search(r'fetch\(\s*["`]https?:', text), name
 

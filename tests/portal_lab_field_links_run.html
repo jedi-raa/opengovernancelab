@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><pre id="out"></pre><script>
+// One change over two laws where one section's ledd are not counted for sure and a reference names its ledd in words only.
+const out = {}, frame = document.createElement("iframe"); frame.style.cssText = "width:375px;height:800px";
+const wait = async (test, what) => { for (let i = 0; i < 400; i++) { if (test()) return; await new Promise(r => setTimeout(r, 25)); } throw new Error("waited for " + what); };
+const at = s => frame.contentDocument && frame.contentDocument.querySelector(s), every = s => [...frame.contentDocument.querySelectorAll(s)], words = n => n ? n.textContent.replace(/\s+/g, " ").trim() : null;
+const press = text => { const b = every("#view button").find(x => words(x).startsWith(text)); if (!b) throw new Error("no button " + text); b.click(); };
+const tell = (field, value) => { field.value = value; field.dispatchEvent(new frame.contentWindow.Event("input", { bubbles: true })); };
+const open = async hash => { frame.remove(); await new Promise(r => { frame.onload = r; frame.src = "index.html?" + Math.random() + hash; document.body.append(frame); }); };
+const field = async () => { await open("#FIELD"); await wait(() => at("#felt-finn") && !words(at("#view")).includes("Sammenligner"), "the field"); };
+const copied = async text => { let got = null; Object.defineProperty(frame.contentWindow.navigator, "clipboard", { configurable: true, value: { writeText: t => { got = t; return Promise.resolve(); } } }); press(text); await wait(() => got !== null, "the copy of " + text); return got; };
+async function run() {
+  localStorage.clear();
+  localStorage.setItem("lovgraf.labfelt." + DOCS.join("+"), JSON.stringify({ v: 1, now: 0, sections: SECTIONS, ai: [], ideas: [], tries: [{ name: "Forsøk 1", goal: "", parts: {} }] }));
+  await field(); await wait(() => every(".field-section textarea").length >= 3, "the words");
+  every("#felt-endre button").find(b => b.getAttribute("aria-label") === "Fjern andre ledd i Prøveloven § 2").click();
+  const box = every(".field-section")[0].querySelector("textarea"); tell(box, box.value + " Noe nytt.");
+  await wait(() => !words(at("#felt-igjen")).includes("henter"), "the texts");
+  out.effects = words(at("#felt-igjen")); out.wording = words(at("#felt-sammen .text")); out.wide = frame.contentDocument.documentElement.scrollWidth;
+  out.paper = await copied("Kopier forsøket"); out.pack = await copied("Kopier pakken");
+}
+run().catch(e => { out.error = String(e && e.stack || e); }).finally(() => { document.getElementById("out").textContent = JSON.stringify(out); document.title = "done"; });
+</script>

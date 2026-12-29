@@ -2,7 +2,7 @@
 // What is kept, where, for how long and how to have it deleted. Written from what the code does: the pages' use of the browser's
 // storage, and netlify/functions/feedback.mjs. tests/test_privacy_statement.py fails when a page keeps something under a name that
 // is not in KEPT, or when the feedback form sends a field that is not in SENT, so that the statement is changed with the code.
-const PRIVACY = { written: "2026-12-26", model: "Claude Opus 5.6" };
+const PRIVACY = { written: "2026-12-28", model: "Claude Opus 5.6" };
 const KEPT = [   // [the names in the browser's storage, without "lovgraf." in front; what the reader is told]
   [["tema"], "om du har valgt dag- eller nattvisning"],
   [["rolle"], "området du har valgt under «Område»"],
@@ -14,6 +14,8 @@ const KEPT = [   // [the names in the browser's storage, without "lovgraf." in f
   [["lab.", "labfelt."], "forsøkene dine i Lovlab: teksten du prøver, vurderingene dine og svar fra KI du har limt inn"],
   [["sim.ways", "sim.assumptions", "sim.events", "sim.floor"], "veiene dine i SIM Norge, planen for gulvet, antakelsene du har endret, og hendelsene du har lagt inn"],
   [["beslutning."], "beslutninger du har lagret under en sammenligning, med det du skrev om dem"],
+  [["tvilling-valg"], "valgene dine på de nye flatene (/tvilling/): flaten du sist så på, kommunen du har låst til, filtre, søk og kolonner, veien din i SIM Norge, og utkast du skriver i Lovlab der"],
+  [["tvilling-ruter"], "hvor store du har gjort rutene på de nye flatene"],
   [["ikke-tell"], "at du har bedt om at sidene du åpner, ikke telles"],
 ];
 const SENT = [   // [the field; what the reader is told]
@@ -68,7 +70,7 @@ async function privacyView() {
       "Det du sender med skjemaet «Si fra», blir offentlig."]),
     el("div", { class: "note", role: "note" }, el("strong", {}, "Skrevet av KI. "), "Teksten er skrevet av " + PRIVACY.model + " " + day(PRIVACY.written) + " ut fra hvordan koden virker. Ingen jurist har kontrollert den."),
     part("I nettleseren din",
-      el("p", {}, "Dette kan bli lagret i nettleseren på enheten du bruker. Noe lagres bare ved at du åpner en side: de siste sidene du så på, og hvor nye lovdataene var. Kommunen din kan også bli lagret når siden finner den med posisjonen, se «Når du åpner en side». Resten lagres når du velger eller skriver noe. Det som er lagret, sendes ikke til oss."),
+      el("p", {}, "Dette kan bli lagret i nettleseren på enheten du bruker. Noe lagres bare ved at du åpner en side: de siste sidene du så på, flaten du sist så på under /tvilling/, og hvor nye lovdataene var. Kommunen din kan også bli lagret når siden finner den med posisjonen, se «Når du åpner en side». Resten lagres når du velger eller skriver noe. Det som er lagret, sendes ikke til oss."),
       el("p", {}, "Har nettleseren din en innebygd KI som støtter WebMCP, kan den hente forsøket ditt i Lovlab, målet du har skrevet og tekstene som er koblet til paragrafen. Den kan også levere et svar på siden. Vi sender ingenting til den. Leverandøren av KI-en bestemmer hva som skjer med teksten."),
       items(KEPT.map(([, words]) => words)),
       el("p", {}, "Det ligger der til du sletter det. Bruker du en felles maskin, bør du slette det når du er ferdig."), forgetButton()),

@@ -32,6 +32,16 @@ async function run() {
       el("section", {}, el("p", {}, "Etter blokken.")));
     return { short: shortText(), all: asText(view) };
   })()`);
+  // A caveat first in an AI block, as on a topic page, and a block whose own text is all closed (issue #1107).
+  for (const [name, length, closed] of [["caveat", 100, false], ["caveatCut", 1200, false], ["closed", 100, true]]) out.parts[name] = w.eval(`(() => {
+    const row = { generated_by: { model: "Modell", version: "1" }, written_on: "2026-12-26", review_status: "unreviewed" };
+    const way = el("article", {}, el("h3", {}, "Omsorg"), el("p", {}, "En vei å gå. " + "y".repeat(200), el("a", { href: "#section/x" }, "Se paragrafen")), el("h4", {}, "For"), el("ul", {}, el("li", {}, "Det taler for.")));
+    view.replaceChildren(el("h1", {}, "Kommunen"),
+      el("section", {}, el("h2", {}, "Tallene"), el("p", {}, "Tall fra SSB. " + "x".repeat(${length}))),
+      kiBlock("proposal", row, {}, el("h2", {}, "Veier videre"), el("p", { class: "soft" }, "Rekkefølgen er ikke en rangering."), ${closed} ? el("details", {}, el("summary", {}, "Vis veiene"), way) : way),
+      el("section", {}, el("p", {}, "Etter blokken.")));
+    return { short: shortText(), all: asText(view) };
+  })()`);
   // An AI block where what stands under its first heading is closed, and so left out of the note.
   out.parts.emptied = w.eval(`(() => {
     const row = { generated_by: { model: "Modell", version: "1" }, written_on: "2026-12-26", review_status: "unreviewed" };

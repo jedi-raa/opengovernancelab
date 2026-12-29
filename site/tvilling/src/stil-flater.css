@@ -2867,6 +2867,13 @@ td .kiw,
   border-radius: 6px;
   font-size: 13.5px;
 }
+.gone summary {
+  cursor: pointer;
+}
+.gone ul {
+  margin: 6px 0;
+  padding-left: 18px;
+}
 #abt .kiw {
   display: block;
   margin-top: 5px;

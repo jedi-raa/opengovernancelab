@@ -226,7 +226,9 @@ def test_a_layer_on_the_map_says_when_it_was_read():
     assert "dayRead(fare[code]?.read || MAP.read)" in page and 'lagRead("flood")' in page
     # where the days come from, and what is said when a layer did not come
     assert 'lagRead = (k) => dayRead(HAZ4.includes(k) ? MAP?.read : ABOUT?.outside_files?.["lag-" + k + ".json"] || ABOUT?.outside_read_on);' in layers and "read: m.read," in page
-    assert 'NOLAG.has(k) ? "Dette laget mangler akkurat nå. " : "Henter … "' in layers and "NOLAG.add(k);" in layers
+    assert 'NOLAG.has(k) ? "Dette laget mangler akkurat nå. Vi fikk det ikke fra kilden da dataene ble hentet. " : "Henter … "' in layers and "NOLAG.add(k);" in layers
+    state = _code("tilstand.js")   # what is missing is named with its source, and why it is not there
+    assert 'm.what + (m.source ? " (" + m.source + ")" : "")' in state and '"Mangler akkurat nå: " + gone.length + " kartlag og tall"' in state and '" Vi fikk ikke dette fra kilden da dataene ble hentet."' in state
     assert "mx = wide ? most(\"k\") : lev === \"b\" ? most(\"b\")" in page, "the size of a sign follows the largest kommune in the data"
 
 
@@ -460,6 +462,9 @@ def test_robek_is_said_only_with_the_day_of_the_list():
     assert "M.rb == null || !rbOn() ? null : el(" in code["kommune.js"] and '"ROBEK-listen per " + rbOn() + ": "' in code["kommune.js"]
     # it is read from a copy, and the copy is named beside it (AGENTS.md rule 2)
     assert code["olje.js"].count("rbLink()") == 1 and code["olje.js"].count("rbFrom()") == 1 and code["kommune.js"].count("rbLink()") == 1 and 'tip: ROBEKIS + " " + rbFrom()' in code["temaer.js"]
+    begins = code["start.js"]
+    assert 'ROBEKBY = "Kommunal- og distriktsdepartementets liste";' in begins and 'ROBEKBY + ", lest fra kopien hos " + DATA.kom.robek_from[0]' in begins
+    assert 'out(DATA.kom.robek_from[2], ROBEKBY), ", lest fra ", out(DATA.kom.robek_from[1], "kopien hos "' in begins, "the ministry's own list first, then the copy"
     said = [(name, m[0]) for name, text in code.items() for m in re.finditer(r"ROBEK-listen[^,;]{0,14}", text)]
     assert len(said) == 3 and all("rbOn()" in words or name == "kommune.js" for name, words in said), said
     assert not re.search(r"ubalanse|står (?:ikke )?på (?:listen|ROBEK)|\"ROBEK\",", " ".join(code.values()))
@@ -516,7 +521,7 @@ def test_the_marks_get_their_models_and_dates_from_the_data():
 const before = madeBy('a.json x', 'da', 'M');
 ABOUT = {ai: [{file: 'a.json', part: 'x', written_on: '2027-01-02', generated_by: [{model: 'claude-opus-5-6'}, {model: 'Claude', version: 'Fable 5.2'}]},
               {file: 'a.json', part: 'x', written_on: '2027-02-03T10:00', generated_by: [{model: 'Claude Opus', version: '5.6'}, {model: 'program', version: '1'}]},
-              {file: 'a.json', part: 'y', written_on: null, generated_by: [{model: 'program', version: '1'}]}]};
+              {file: 'a.json', part: 'x', written_on: '2027-01-01'}, {file: 'a.json', part: 'y', written_on: null, generated_by: [{model: 'program', version: '1'}]}]};
 console.log(JSON.stringify([before, madeBy('a.json x', 'da', 'M'), madeBy('a.json y', 'da')]));""")
     done = run_node(program, timeout=30)
     assert done.returncode == 0, done.stderr[-800:]
@@ -569,7 +574,48 @@ def test_the_mark_beside_a_picture_is_there_on_a_small_screen():
     style = re.sub(r"\s+", " ", (SRC / "stil-flater.css").read_text("utf-8"))
     small = style[style.rindex("@media (max-width: 1100px) { #say:has(.saym),"):]
     assert small.startswith("@media (max-width: 1100px) { #say:has(.saym), .folk #say:has(.saym) { display: block;")
-    for rule in re.findall(r"([^{}]*(?:\.saym|\.kiw|\.kig)[^{}]*)\{([^{}]*)\}", style):
-        if "display: none" in rule[1]:   # what is left out: the longer words on a phone, the headings beside the mark, and in a table and on the page about the marks, where the words stand below
-            assert rule[0].strip().split("*/")[-1].strip() in {".saym .how", "#say:has(.saym) > :not(.saym)", "td .kiw, .omk .kiw"}, rule[0]
+    # Every way a rule could take a mark out of sight. What is left out: the longer words on a phone, the headings beside the mark (and the size of the text between
+    # them, which .kiw has its own of), and the words in a table and on the page about the marks, where they stand below.
+    hides = re.compile(r"display: ?none|visibility: ?(?:hidden|collapse)|content-visibility|opacity: ?(?:0?\.[0-6]|0(?![\d.]))|font-size: ?\d(?:\.\d+)?(?:px)?(?![\d.]|em|rem)|clip|filter|"
+                       r"(?:left|right|top|bottom|text-indent|inset): ?-\d{2,}|transform|(?:^|[ ;])(?:max-)?(?:width|height): ?[01](?:px)?(?![\d.])|color: ?(?:transparent|var\(--(?:bg|panel|stage|ai)\))")
+    found = set()
+    for sheet in sorted(SRC.glob("stil-*.css")):
+        for names, rule in re.findall(r"([^{}]*)\{([^{}]*)\}", re.sub(r"/\*.*?\*/|\s+", " ", sheet.read_text("utf-8"), flags=re.S)):
+            if re.search(r"\.(?:kib|kig|kiw|saym|kim)\b|#kip\b", names) and hides.search(rule):
+                found.add(re.sub(r"\s+", " ", names).strip())
+    assert found == {".saym .how", "#say:has(.saym) > :not(.saym)", "td .kiw, .omk .kiw", "#say:has(.saym), .folk #say:has(.saym)"}
     assert "#lead, .omd footer { flex-wrap: wrap;" in style, "the summary over a ministry stands beside its sign, with the words under both"
+
+
+def test_a_barnehage_one_person_owns_has_no_name():
+    """The file gives such a place its sort in place of a name, so two of them on the same spot are told apart by a number."""
+    if not (SRC / "samme-tid.js").is_file():
+        pytest.skip("comes with a later part")
+    assert '(q[0] === q[6] ? j : "")' in _code("samme-tid.js") and "Familiebarnehager og barnehager som én person eier, vises uten navn" in _code("kart-filter.js")
+
+
+def test_a_map_layer_the_build_lacks_cannot_be_chosen_and_comes_back_with_its_file():
+    """The menu follows ``missing`` in om.json. The menu and the lists are the page's own; only the functions around them are left out."""
+    if not shutil.which("node"):
+        pytest.skip("no node")
+    layers, bar = (SRC / "kart-lag.js").read_text("utf-8"), (SRC / "kart-filter.js").read_text("utf-8")
+    own = layers[layers.index("const lagFile = (k) =>"): layers.index("function lagInfo() {")]
+    menu = layers[layers.index("const OVER = ["): layers.index("const NOLAG = new Set()")]
+    quick = bar[bar.index("const MQ = ["): bar.index("function mapBar() {")]
+    program = """const NVE = [], FD = [], KR = {kold: 1, ksmall: 1, kpop: 1}, HAZ4 = ["flood", "slide", "clay", "surge"], lagOrder = ["zone", "gear", "fish", "spawn", "min", "dep", "farm", "kold", "skole"];
+let ABOUT = {missing: []};
+""" + menu + quick + own + """
+const now = () => [OVER.map((g) => [g[0], ...g[1].map((l) => l[0])]), lagOrder.join(), MQ.map((q) => q[0]).join()], whole = JSON.stringify(now());
+dropLags(); const none = JSON.stringify(now()) === whole;
+ABOUT = null; dropLags(); const unread = JSON.stringify(now()) === whole;
+ABOUT = {missing: ["lag-farm.json", "lag-fish.json", "lag-spawn.json", "lag-dep.json", "lag-min.json", "lag-right.json", "krets-*.json", null].map((file) => ({file}))};
+dropLags(); console.log(JSON.stringify([none, unread, ...now()]));"""
+    done = run_node(program, timeout=30)
+    assert done.returncode == 0, done.stderr[-800:]
+    none, unread, groups, order, quick_ones = json.loads(done.stdout)
+    assert none and unread, "with nothing missing, or with om.json not read, the menu is whole"
+    assert [g for g in groups if g[0] == "Fisk og hav"] == [["Fisk og hav", "gear"]] and "Mineraler" not in [g[0] for g in groups] and ["Fare", "flood", "slide", "clay", "surge"] in groups
+    assert order == "zone,gear,skole" and quick_ones == "skole,bhg,brann,tilf,flood,slide,clay,surge"
+    boot = _code("om.js")
+    assert boot.index("ABOUT = await aboutFile;") < boot.index("dropLags();") < boot.index("U = surfaces()"), "before the first surface asks which layers it opens with"
+    assert "if (on && !ov(k)) return;" in _code("kart-filter.js") and 'k === "grid" && ov("kabel") &&' in _code("kart-filter.js") and "new Set(A.over.filter(ov))" in _code("tilstand.js")

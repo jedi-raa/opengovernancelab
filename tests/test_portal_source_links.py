@@ -17,6 +17,7 @@ from pathlib import Path
 
 import pytest
 
+from node_script import run_node
 from test_accessibility_check import NODE, ROUTES, Quiet, needs_browser
 from test_rundskriv_comments_portal import find, render, text
 
@@ -181,3 +182,35 @@ def test_the_window_with_the_details_is_judged_and_not_only_the_panel_beside_the
     assert code == 1, said
     assert [f.split(" («")[0] for f in out["utforsk"]["faults"]] == [
         "itself: the details of a «Forskrift» has no link to the document at Lovdata", "way: the details of a «Forskrift» has no way to the document's page here"]
+
+
+FOOT = """const { chromium } = require("playwright"), { readFileSync } = require("fs"), [src, views] = %s;
+(async () => {
+  const browser = await chromium.launch(), page = await browser.newPage(), out = {};
+  try {
+    await page.setContent('<!doctype html><span id="status" hidden></span><main id="view"></main><footer id="foot"></footer>');
+    for (const part of ["core.js", "front.js"]) await page.addScriptTag({ content: readFileSync(src + "/" + part, "utf-8") });
+    for (const [name, html] of Object.entries(JSON.parse(views))) out[name] = await page.evaluate(html => {
+      view.innerHTML = html;
+      foot({ build: { id: "b", law_data_as_of: {} }, provenance: [{ source: "lovdata", attribution: "Lovdata" }] });
+      return [...view.querySelectorAll(".sources")].map(s => ({ tag: s.tagName, after_heading: s.previousElementSibling === view.querySelector("h1"),
+        drawn: [...s.querySelectorAll("a[href^='https:']")].some(a => a.checkVisibility() && a.getClientRects().length > 0) }));
+    }, html);
+  } finally { await browser.close(); }
+  console.log(JSON.stringify(out));
+})();
+"""
+
+
+@needs_browser
+def test_a_folded_source_under_one_claim_does_not_keep_the_line_of_sources_from_the_heading():
+    """A service type with a build basis has a folded list of sources under each claim; the line under the heading was left out (issue #1177)."""
+    folded = '<details class="sources"><summary>Kilde</summary><a href="https://example.org/a">A</a></details>'
+    views = {"folded": "<h1>Tjeneste</h1>" + folded * 3, "own": '<h1>Side</h1><p class="sources">Kilde: <a href="https://example.org/b">B</a></p>' + folded}
+    done = run_node(FOOT % json.dumps([str(SRC), json.dumps(views)]), cwd=ROOT / "scripts", timeout=120, check=True)
+    seen = json.loads(done.stdout)
+    # The line stands under the heading and can be opened; the folded ones are still there, folded.
+    assert seen["folded"][0] == {"tag": "P", "after_heading": True, "drawn": True}
+    assert [s["tag"] for s in seen["folded"][1:]] == ["DETAILS"] * 3 and not any(s["drawn"] for s in seen["folded"][1:])
+    # A view that writes its own line under the heading still gets no second one.
+    assert [s["tag"] for s in seen["own"]] == ["P", "DETAILS"] and seen["own"][0]["after_heading"]

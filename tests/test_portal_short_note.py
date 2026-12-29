@@ -200,6 +200,26 @@ def test_the_mark_of_an_ai_block_is_kept_or_cut_together_with_its_text(notes):
 
 
 @needs_chrome
+def test_a_caveat_first_in_an_ai_block_is_kept_or_cut_with_the_first_proposal(notes):
+    """Issue #1107: the caveat counted as the block's text, so the note kept the mark and the caveat and cut every proposal."""
+    mark, caveat = "Forslag fra KI Modell 1, 26.12.2026 [Ikke validert]", "Rekkefølgen er ikke en rangering."
+    lines = [line for line in notes["parts"]["caveat"]["short"].split("\n") if line]
+    at = lines.index("## Veier videre")
+    assert lines[at + 1:at + 4] == [mark, caveat, "## Omsorg"] and lines[at + 4].startswith("En vei å gå.")
+    cut = notes["parts"]["caveatCut"]["short"]
+    assert "Tall fra SSB." in cut and "Resten står på siden." in cut
+    assert not any(words in cut for words in ("Forslag fra KI", "Veier videre", caveat, "En vei å gå.", "Etter blokken."))
+
+
+@needs_chrome
+def test_an_ai_block_with_all_its_text_closed_leaves_no_mark_in_the_note(notes):
+    """Issue #1107: the closing line of the block is small print, and no text from AI."""
+    closed = notes["parts"]["closed"]
+    assert not any(words in closed["short"] for words in ("Forslag fra KI", "Veier videre", "rangering", "Ikke validert."))
+    assert "Tall fra SSB." in closed["short"] and "Etter blokken." in closed["short"] and "En vei å gå." in closed["all"]
+
+
+@needs_chrome
 def test_a_heading_of_an_ai_block_without_text_in_the_note_gives_way_to_the_next(notes):
     """QA on PR 1077: a heading whose text is in a closed box stood empty in the note, before the next heading."""
     lines = [line for line in notes["parts"]["emptied"]["short"].split("\n") if line]

@@ -305,6 +305,8 @@ function termsOf(p) {
   return [statesNone(p) ? null : "Lisens: " + (p.licence_verified ? bare + " (bekreftet)." : bare + " (" + licenceNote(p.licence) + ")."),
     ground ? "Vi kan bruke innholdet fordi " + ground + ". " + OUR_READING : null].filter(Boolean).join(" ");
 }
+// The view's own line of sources, as openableSources and the views that write their own draw it.
+const SOURCE_LINE = ".sources:not(details)";
 function foot(body, ...others) {
   const footer = document.getElementById("foot");
   footer.replaceChildren();
@@ -316,7 +318,9 @@ function foot(body, ...others) {
   const dates = body.build.law_data_as_of || {};
   const heading = view.querySelector("h1"), sources = openableSources([body, ...others.filter(Boolean)].flatMap(b => b.provenance));
   const place = view.querySelector("[data-sources-here]");   // where the text under the heading is this project's own, the line stands at what does come from there
-  if (heading && sources && !view.querySelector(".sources, [data-own-sources]")) { if (place) place.replaceChildren(sources); else heading.after(sources); }
+  // A folded list of sources under one claim (details.sources, buildbasis.js) is not the view's line of sources: the reader sees
+  // none of it until they open it, so the line still stands under the heading (issue #1177).
+  if (heading && sources && !view.querySelector(SOURCE_LINE + ", [data-own-sources]")) { if (place) place.replaceChildren(sources); else heading.after(sources); }
   footer.append(
     el("p", {}, el("strong", {}, "Betaversjon. Forvaltningstvilling Norge er et privat initiativ og et åpent kildekodeprosjekt, ikke en tjeneste fra en offentlig myndighet.")),
     el("p", {}, "Lovdata endret sist lovene ", (dates.laws || "ukjent").slice(0, 10), " og forskriftene ", (dates.regulations || "ukjent").slice(0, 10),

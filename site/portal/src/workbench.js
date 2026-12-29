@@ -35,24 +35,46 @@ const workbench = (() => {
     why: sheet.headline, options: sheet.options.map(courseOf), same: courseOf(sheet.as_today), facts: sheet.facts,
     who: sheet.who_decides, unknowns: sheet.unknowns });
   const notAssessed = o => o.blank && o.blank.length ? "Ikke vurdert: " + andList(o.blank) + "." : null;
+  // The cost paragraph carries the planning note. A count shown on its own needs the same note (issue #221).
+  const countAlone = g => g.limit ? { ...g, text: g.text + " " + g.limit, limit: null } : g;
   // What the area costs and whom it is for. Null for a figure SSB does not give: never a zero.
   function figuresOf(area, own, name) {
     const cost = costOf(own), out = { cost: null, people: [], change: null, none: null }, year = own.length ? own[0].year : null;
     if (!cost) out.none = "SSB har ikke et samlet tall for " + lower(area.label) + " i " + name + ".";
     else out.cost = { label: LABEL.fact, text: "Netto utgift til " + lower(area.label) + " i " + cost.year + ": " + kroner(cost.net) + (cost.share === null ? "" : ", " + number(cost.share) + " prosent av kommunens netto driftsutgifter") + ".", refs: [table("12367", "KOSTRA-regnskapet", cost.year)] };
-    const at = (l, alternative) => l.forecast.find(f => f.alternative === alternative && f.year === "2040"), seen = new Set();
+    const years = ["2030", "2040"], seen = new Set();
+    const group = own.map(l => l.group_id).find(g => planningGroup(area.links, g)), limit = group ? planningLimit(group) : null;
     for (const l of own) {
       if (!l.group_id || l.residents === null || l.residents === undefined || seen.has(l.group_id)) continue;
       seen.add(l.group_id);
-      const main = at(l, "MMMM"), low = at(l, "LLML"), high = at(l, "HHMH");
-      out.people.push({ label: LABEL.fact, text: "Innbyggere " + groupWords(l.group_id) + ": " + number(l.residents) + " i " + l.residents_year + (main ? " og " + number(main.residents) + " i 2040 i SSBs hovedalternativ" + (low && high ? " (" + number(low.residents) + " med lav vekst, " + number(high.residents) + " med høy)" : "") : "") + ".",
+      const ahead = [];
+      for (const y of years) {
+        const main = mainAt(l, y, "residents");
+        if (main === null) continue;
+        const at = alternative => l.forecast.find(f => f.year === y && f.alternative === alternative), low = at("LLML"), high = at("HHMH");
+        const range = low && high && Number.isFinite(low.residents) && Number.isFinite(high.residents) ? " (" + number(low.residents) + " med lav vekst, " + number(high.residents) + " med høy)" : "";
+        ahead.push(number(main) + " i " + y + range);
+      }
+      out.people.push({ label: LABEL.fact, limit: l.group_id === group ? limit : null, text: "Innbyggere " + groupWords(l.group_id) + ": " + number(l.residents) + " i " + l.residents_year + "." + (ahead.length ? " I SSBs hovedalternativ er det " + andList(ahead) + "." : ""),
         refs: [table("14746", "SSBs framskriving, hovedalternativet, og registrerte innbyggere")] });
     }
-    if (cost && own.every(l => at(l, "MMMM") && at(l, "MMMM").net_change !== null)) {
-      const change = own.reduce((n, l) => n + at(l, "MMMM").net_change, 0), size = kroner(Math.abs(change));
-      out.change = { label: LABEL.sum, text: "Med samme beløp per innbygger i aldersgruppen som i " + year + (Math.abs(change) < 50 ? " er utgiften om lag den samme i 2040." : " er utgiften " + size + (change > 0 ? " høyere i 2040." : " lavere i 2040. Det kommer av at det blir færre innbyggere, og er ikke en innsparing noen har funnet.")) +
-        " Dette er ikke en budsjettprognose. Priser, lønn og kommunens egne valg er holdt uendret.", refs: [table("12367", "KOSTRA-regnskapet", year), table("14746", "SSBs framskriving, hovedalternativet, og registrerte innbyggere")] };
+    // A missing line rules out a total for that year alone.
+    const changes = [];
+    let less = "";
+    for (const y of cost ? years : []) {
+      const amounts = own.map(l => mainAt(l, y, "net_change"));
+      if (amounts.includes(null)) continue;
+      const change = amounts.reduce((n, amount) => n + amount, 0);
+      if (Math.abs(change) < 50) changes.push("om lag den samme i " + y);
+      else {
+        changes.push(kroner(Math.abs(change)) + (change > 0 ? " høyere i " : " lavere i ") + y);
+        if (change < 0) less = " Et lavere beløp i regnestykket er ikke en innsparing kommunen har funnet.";
+      }
     }
+    if (changes.length) {
+      out.change = { label: LABEL.sum, text: "Med samme beløp per innbygger i aldersgruppen som i " + year + " er utgiften " + andList(changes) + "." + (limit ? " " + limit : "") + less +
+        " Dette er ikke en budsjettprognose. Priser, lønn og kommunens egne valg er holdt uendret.", refs: [table("12367", "KOSTRA-regnskapet", year), table("14746", "SSBs framskriving, hovedalternativet, og registrerte innbyggere")] };
+    } else out.people = out.people.map(countAlone);
     return out;
   }
   const dutyName = d => docName(d.document_title, d.document_short_title) + " " + sectionLabel(d.section_number, sectionOwnTitle(d.section_number, d.section_title));
@@ -159,7 +181,7 @@ const workbench = (() => {
     head("ØKONOMI", "kostnad");
     if (!area) p("Tjenesteområde er ikke valgt, så kostnad og innbyggere er ikke med.", "kostnad");
     else if (m.lost) p(LOST, "kostnad");
-    else { if (m.figures.cost) say(m.figures.cost, "kostnad"); else p(m.figures.none, "kostnad"); for (const g of m.figures.people) say(g, "kostnad"); }
+    else { if (m.figures.cost) say(m.figures.cost, "kostnad"); else p(m.figures.none, "kostnad"); for (const g of m.figures.people) say(countAlone(g), "kostnad"); }
     p("Hva det koster å gjøre bare det loven krever, har vi ikke tall for.", "kostnad");
     head("INNSTILLING", "valg");
     const chosen = alts.find(a => a.id === s.choice && a.on);

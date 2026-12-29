@@ -61,10 +61,20 @@ const PARTI = {
   };
 /* ROBEK is one dated edition of the register, so nothing is said of it without the day of that edition. */
 const ROBEKIS = "Statens register over kommuner der staten kontrollerer budsjettet og godkjenner lån.";
+const ROBEKBY = "Kommunal- og distriktsdepartementets liste";
 const rbOn = () => (DATA.kom.robek_on ? say(num(DATA.kom.robek_on)) : ""),
   /* The list is read from a copy, and the copy is named: [who has it, where, the register's own address] */
-  rbFrom = () => (DATA.kom.robek_from ? "Lest hos " + DATA.kom.robek_from[0] + "." : ""),
-  rbLink = () => (DATA.kom.robek_from ? out(DATA.kom.robek_from[1], "Lest hos " + DATA.kom.robek_from[0]) : null);
+  rbFrom = () => (DATA.kom.robek_from ? ROBEKBY + ", lest fra kopien hos " + DATA.kom.robek_from[0] + "." : ""),
+  rbLink = () =>
+    DATA.kom.robek_from
+      ? el(
+          "span",
+          {},
+          out(DATA.kom.robek_from[2], ROBEKBY),
+          ", lest fra ",
+          out(DATA.kom.robek_from[1], "kopien hos " + DATA.kom.robek_from[0]),
+        )
+      : null;
 // The budget year is the last one in the data. Text and column names say {Y} for it and {Y-1} for the year before; bY() puts the years in.
 // Lists that are written before the data is there get theirs from fillYears(), once.
 /* {EU}: from when EU's rules are read (trykk.js) */

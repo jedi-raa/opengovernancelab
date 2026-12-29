@@ -662,6 +662,109 @@ def test_the_short_of_it_is_right_for_one_basis_and_for_several(links: list[dict
     assert form_matter(links)["short"]["text"] == says
 
 
+# From service_areas.json and service_area_forecasts.json on the portal (build b91180969adcbcf40, issue #1010).
+NURSERY = {"id": "service_area:barnehage", "label": "Barnehage", "links": [{"group_id": "group:age:1-5", "basis": "age_in_law"}]}
+CARE = {"id": "service_area:omsorgstjenester", "label": "Helse- og omsorgstjenester i hjemmet og i institusjon",
+        "links": [{"group_id": "group:age:80+", "basis": "not_age_limited"}, {"group_id": "group:age:67+", "basis": "not_age_limited"}]}
+
+
+def service_line(group: str, residents: int, net: int, *rows) -> dict:
+    return {"group_id": "group:age:" + group, "residents_year": "2026", "residents": residents, "year": "2025", "net": net,
+            "forecast": [{"alternative": alt, "year": year, "residents": people, "net_change": change} for alt, year, people, change in rows]}
+
+
+def care_lines() -> list[dict]:
+    return [service_line("80+", 337, net, ("MMMM", "2030", 414, first), ("MMMM", "2040", 620, last))
+            for net, first, last in [(14831, 3389, 12455), (86535, 19772, 72669), (78659, 17973, 66055)]]
+
+
+def kommune_texts(area: dict, lines: list[dict], name: str = "Tynset", *, omit_same: bool = False) -> list[str]:
+    """The two texts as copied from the workbench, with the same area selected."""
+    meeting = (ROOT / "site/portal/src/workbench_case.js").read_text("utf-8")
+    node = render("((area, lines, name, out) => {" + PAGE + meeting + """
+      const m = { name, title: area.label, areas: [area], options: [], steps: [], figures: workbench.figuresOf(area, lines, name) };
+      const paper = { area: area.id, title: "", when: "", out, ideas: [], same: {}, own: { title: "" } };
+      const check = { ...caseCheck.empty(), area: area.id };
+      return [workbench.textOf(m, paper, "2026-12-27"), caseCheck.textOf(m, check, "2026-12-27")].map(workbench.plainOf);
+    })""", {"__args": [area, lines, name, ["same"] if omit_same else []]})
+    assert len(node["children"]) == 2
+    return node["children"]
+
+
+@needs_node
+def test_the_case_and_meeting_texts_give_the_peak_in_the_four_year_plan():
+    nursery = service_line("1-5", 294, 77863, ("MMMM", "2030", 343, 12977), ("MMMM", "2040", 299, 1324),
+                           ("LLML", "2030", 321, 7151), ("HHMH", "2030", 360, 17479), ("LLML", "2040", 209, -22511), ("HHMH", "2040", 362, 18009))
+    for words in kommune_texts(NURSERY, [nursery]):
+        assert "294 i 2026" in words and "343 i 2030 (321 med lav vekst, 360 med høy) og 299 i 2040 (209 med lav vekst, 362 med høy)" in words
+        assert "13 mill. kr høyere i 2030 og 1,3 mill. kr høyere i 2040" in words
+        assert "ikke en budsjettprognose" in words and "også yngre mottar tjenestene" not in words
+
+
+@needs_node
+def test_the_care_costs_add_all_three_lines_and_keep_the_caution_beside_the_sum():
+    paper, meeting = kommune_texts(CARE, care_lines())
+    for words in (paper, meeting):
+        assert words.count("Innbyggere 80 år og eldre") == 1 and "414 i 2030 og 620 i 2040" in words
+        assert "41,1 mill. kr høyere i 2030 og 151,2 mill. kr høyere i 2040. Loven setter ingen aldersgrense" in words
+        assert "80 år og eldre er prosjektets eget valg av planleggingsgruppe" in words
+        assert "også yngre mottar tjenestene, og kostnaden gjelder brukere i alle aldre" in words
+    assert "620 i 2040. Loven setter ingen aldersgrense" in paper   # the counts are in a different section
+    assert meeting.count("også yngre mottar tjenestene") == 1   # the counts and costs stand together
+
+
+@needs_node
+def test_the_care_count_keeps_the_caution_when_the_reader_leaves_out_the_alternative():
+    paper, _ = kommune_texts(CARE, care_lines(), omit_same=True)
+    assert "Fortsette som i dag" not in paper and "Med samme beløp" not in paper
+    assert "620 i 2040. Loven setter ingen aldersgrense" in paper and "også yngre mottar tjenestene" in paper
+
+
+@needs_node
+def test_the_care_count_keeps_the_caution_without_a_total_cost():
+    lines = care_lines()
+    lines[1]["net"] = None
+    for words in kommune_texts(CARE, lines):
+        assert "SSB har ikke et samlet tall" in words and "Med samme beløp" not in words
+        assert "620 i 2040. Loven setter ingen aldersgrense" in words and words.count("også yngre mottar tjenestene") == 1
+
+
+@needs_node
+@pytest.mark.parametrize(("missing", "kept"), [("2030", "151,2 mill. kr høyere i 2040"), ("2040", "41,1 mill. kr høyere i 2030")])
+def test_one_missing_care_amount_rules_out_the_total_for_that_year_only(missing: str, kept: str):
+    lines = care_lines()
+    if missing == "2030":
+        lines[1]["forecast"].pop(0)
+    else:
+        lines[1]["forecast"][1]["net_change"] = None
+    for words in kommune_texts(CARE, lines):
+        assert "414 i 2030 og 620 i 2040" in words
+        assert "er utgiften " + kept + ". Loven setter ingen aldersgrense" in words
+
+
+@needs_node
+def test_a_fall_in_2030_and_a_rise_in_2040_are_both_told():
+    school = {"id": "service_area:grunnskole", "label": "Grunnskole", "links": [{"group_id": "group:age:6-15", "basis": "age_from_grade"}]}
+    for words in kommune_texts(school, [service_line("6-15", 618, 116042, ("MMMM", "2030", 576, -7886), ("MMMM", "2040", 694, 14271))]):
+        assert "7,9 mill. kr lavere i 2030 og 14,3 mill. kr høyere i 2040" in words and "ikke en innsparing" in words
+
+
+@needs_node
+def test_a_lower_net_amount_does_not_always_mean_fewer_residents():
+    area = {"id": "service_area:helsestasjon-skolehelse", "label": "Helsestasjons- og skolehelsetjeneste", "links": [{"group_id": "group:age:0-20", "basis": "age_in_law"}]}
+    line = service_line("0-20", 166, -820, ("MMMM", "2030", 192, -128), ("MMMM", "2040", 198, -158))
+    for words in kommune_texts(area, [line], "Gamvik"):
+        assert "166 i 2026" in words and "192 i 2030 og 198 i 2040" in words
+        assert "0,1 mill. kr lavere i 2030 og 0,2 mill. kr lavere i 2040" in words
+        assert "færre innbyggere" not in words and words.count("ikke en innsparing") == 1
+
+
+@needs_node
+def test_a_zero_change_is_not_a_missing_figure():
+    for words in kommune_texts(NURSERY, [service_line("1-5", 632, 163453, ("MMMM", "2030", 632, 0), ("MMMM", "2040", 595, -9569))], "Vefsn"):
+        assert "om lag den samme i 2030 og 9,6 mill. kr lavere i 2040" in words and "ikke en innsparing" in words
+
+
 @needs_node
 @pytest.mark.parametrize(("picked", "found", "says"), [
     (0, 0, "Et program har ikke funnet mulige plikter for kommunen i Prøveloven. Det betyr ikke at det ikke finnes noen."),
@@ -956,6 +1059,101 @@ def test_a_form_without_an_estimate_is_not_told_to_the_client_as_sent_in_zero_ti
     assert "og at det er 3 innsendinger i året." in str(known)
     assert "at én innsending tar" in str(unknown) and "innsendinger" not in str(unknown)
 
+
+
+# --- coming changes on both workbenches (issue #1000) ----------------------------------------------------------------------
+
+SEVEN_THREE = "Endret ved lov 18 des 2015 nr. 102 (ikr. 1 jan 2016). Endres ved lov 21 des 2026 nr. 93 (i kraft 1 jan 2027)."
+
+
+def coming_part(act_id: str = "law:2026-12-21-93", date: str | None = "2027-01-01", **more) -> dict:
+    """A part of the list of coming changes for the section, as `comingOn` gives it: the entry's act, title and day with the part."""
+    return {"id": "cc-1", "section_id": "s1", "act_id": act_id, "act_title": "Lov om endringer i prøveloven", "date": date, "timing": "in_force" if date else "not_decided", "change": "change",
+            "note": SEVEN_THREE, "wording_by": "mark", "wording_cut": False, "wording": [{"says": "§ 7-3 første ledd skal lyde:", "words": ["Egenandelen er 20 prosent av full stønad."]}], **more}
+
+
+def seven_three(**more) -> dict:
+    return act(1, **{"act_id": "law:2026-12-21-93", "act_href": "lov/2026-12-21-93", "act_date": "2026-12-21", "note": SEVEN_THREE, **more})
+
+
+@needs_node
+def test_a_change_still_to_come_gives_its_day_and_that_it_does_not_apply_yet_in_the_facts_and_in_the_note():
+    old = act(1, act_id="law:2015-12-18-102", act_href="lov/2015-12-18-102", act_date="2015-12-18", note=SEVEN_THREE)
+    first, note = background("[n.changes[0].statement.text, note()]", [seven_three(), old], today="2026-12-29")
+    assert first == "Lov 21.12.2026 nr. 93. Den gjelder fra 1.1.2027, og gjelder ikke ennå. Vi har ikke hvilket vedtak som står bak."
+    assert "Fakta: " + first in note and "Fakta: Lov 18.12.2015 nr. 102. Den gjelder fra 1.1.2016. Vi har ikke hvilket vedtak som står bak." in note
+    # A day not set is not a day passed, and on the day itself the change applies.
+    kongen = seven_three(note="Endres ved lov 21 des 2026 nr. 93 (i kraft fra den tid Kongen bestemmer).")
+    assert "Datoen er ikke satt, så den gjelder ikke ennå." in background("n.changes[0].statement.text", [kongen], today="2026-12-29")
+    assert "gjelder ikke ennå" not in background("n.changes[0].statement.text", [seven_three()], today="2027-01-01")
+
+
+@needs_node
+def test_the_note_has_the_acts_own_words_where_the_list_of_coming_changes_has_them_and_says_so_where_not():
+    note = background("note()", [seven_three()], coming=[coming_part()], today="2026-12-29")
+    assert "Fakta: Lov 21.12.2026 nr. 93 skriver: «§ 7-3 første ledd skal lyde: Egenandelen er 20 prosent av full stønad.»" in note
+    assert not any("Dataene sier ikke hva" in line for line in note)
+    bare = background("note()", [seven_three()], coming=[coming_part(wording=[])], today="2026-12-29")
+    assert any(line.startswith("Dataene sier ikke hva hver endring gikk ut på.") for line in bare)
+    # A long text is cut in the note, and the note says so; the page has it whole.
+    long = coming_part(wording=[{"says": "§ 7-3 skal lyde:", "words": ["Ord " * 200]}])
+    short, whole = background("[note().find(l => l.includes('skriver: «')), n.changes[0].wording[0].text]", [seven_three()], coming=[long], today="2026-12-29")
+    assert "…». Teksten er kuttet her. Hele står i kilden." in short and len(short) < 520 and len(whole) > 800
+
+
+@needs_node
+def test_a_section_of_a_regulation_has_its_coming_changes_and_says_that_only_those_are_there():
+    rule = coming_part(act_id="forskrift:2026-12-20-3000", date="2027-07-01", note="Endres ved forskrift 20 des 2026 nr. 3000 (i kraft 1 juli 2027).", wording_by="heading")
+    note = background("note()", changes=None, isLaw=False, coming=[rule], today="2026-12-29")
+    assert "Fakta: Forskrift 20.12.2026 nr. 3000, «Lov om endringer i prøveloven». Den gjelder fra 1.7.2027, og gjelder ikke ennå. Den står i listen over endringer som kommer." in note
+    assert "Endringer av paragrafer i forskrifter er ikke med her." not in note and any("For paragrafer i forskrifter har vi bare endringer som ikke gjelder ennå." in line for line in note)
+    assert any("Et program har koblet ordene til paragrafen" in line for line in note)
+
+
+@needs_node
+def test_the_notice_has_the_acts_own_words_and_asks_only_what_the_change_means_where_it_has_them():
+    told = notice("letter()", [seven_three()], coming=[coming_part()], today="2026-12-29")
+    assert "Fakta: Lov 21.12.2026 nr. 93 skriver: «§ 7-3 første ledd skal lyde: Egenandelen er 20 prosent av full stønad.»" in told
+    assert "Må fylles ut av dere: hva endringen betyr for kunden, kort og med egne ord." in told and not any("Det sier ikke dataene" in line for line in told)
+    assert notice("clientNotice.unsaid(c)", [seven_three()], coming=[coming_part()], today="2026-12-29") == "Ordene er fra endringen selv. Les hele kunngjøringen før du varsler."
+    bare = notice("[letter(), clientNotice.unsaid(c)]", [seven_three()], coming=[coming_part(wording=[])], today="2026-12-29")
+    assert "Må fylles ut av dere: hva endringen går ut på. Det sier ikke dataene." in bare[0] and bare[1].startswith("Dataene sier ikke hva endringen går ut på.")
+    # A regulation: its coming change is told, with its day, and not that changes in regulations are not in the data.
+    rule = coming_part(act_id="forskrift:2026-12-20-3000", date="2027-07-01", note="Endres ved forskrift 20 des 2026 nr. 3000 (i kraft 1 juli 2027).")
+    told = notice("letter()", changes=None, isLaw=False, coming=[rule], today="2026-12-29")
+    assert "Fakta: Endringen gjelder fra 1.7.2027. Lovdata skriver: «i kraft 1 juli 2027»." in told and "Endringer av paragrafer i forskrifter er ikke med her." not in told
+
+
+
+@needs_node
+def test_when_on_the_notice_bench_is_built_from_every_change_it_tells_and_not_only_the_newest():
+    """QA on #1254: the newest act had no day, an older one 1.1.2027, and «Når» said only that the day was not set."""
+    note = "Endres ved lover 6 feb 2026 nr. 3 (i kraft 1 jan 2027), 18 des 2026 nr. 81 (i kraft fra den tid Kongen bestemmer)."
+    rows = [act(1, **{"act_id": "law:2026-12-18-81", "act_href": "lov/2026-12-18-81", "act_date": "2026-12-18", "note": note}), act(1, **{"act_id": "law:2026-02-06-3", "act_href": "lov/2026-02-06-3", "act_date": "2026-02-06", "note": note})]
+    assert notice("clientNotice.whenLine(c.told)", rows, today="2026-12-29") == "Endringen ved lov 6.2.2026 nr. 3 gjelder fra 1.1.2027. For endringen ved lov 18.12.2026 nr. 81 er datoen ikke satt."
+    assert notice("clientNotice.whenLine(c.told)", [seven_three()], today="2026-12-29") == "Endringen gjelder fra 1.1.2027."
+
+
+@needs_node
+def test_words_a_program_placed_are_its_finding_and_the_reader_is_asked_what_they_mean_for_the_client():
+    placed = background("n.changes[0].wording.map(x => x.label)", [seven_three()], coming=[coming_part(wording_by="heading")], today="2026-12-29")
+    assert placed == ["Funnet av et program"] and background("n.changes[0].wording.map(x => x.label)", [seven_three()], coming=[coming_part()], today="2026-12-29") == ["Fakta"]
+    assert "Må fylles ut av dere: hva endringen betyr for kunden." in notice("clientNotice.missingOf(c, v)", [seven_three()], coming=[coming_part()], today="2026-12-29")
+
+def notice_list(then: str, entries: list, links: list, changed: list, today: str = "2026-12-29"):
+    found = re.search(r"const noticeList = .+?\n}\)\(\);\n", (ROOT / "site/portal/src/workbench_notice.js").read_text("utf-8"), re.S).group(0)
+    return background(f"(() => {{ {found}\nconst items = noticeList.comingItems({json.dumps(entries)}, {json.dumps(links)}, {json.dumps(today)}), all = noticeList.together(items, {json.dumps(changed)}); return {then}; }})()")
+
+
+@needs_node
+def test_a_section_changed_ahead_by_an_act_that_is_not_the_laws_last_is_on_the_notice_list_once():
+    entry = lambda act_id, date, *ids: {"document_id": "law:x", "kind": "law", "title": "Prøveloven", "short_title": None, "date": date, "act_id": act_id, "act_title": None,
+                                        "parts": [{"section_id": i, "number": i[1:], "section_title": None, "timing": "in_force" if date else "not_decided"} for i in ids]}
+    entries = [entry("law:2026-06-19-40", "2027-01-01", "s82", "s84", "s9"), entry("law:2026-06-20-41", "2027-07-01", "s82"), entry("law:2026-06-21-42", None, "s10")]
+    links = [{"to_id": i, "form_id": "f" + i, "form_title": "Skjema " + i, "owner_name": "PRØVEETATEN"} for i in ("s82", "s84", "s10", "s1")]
+    changed = [{"r": {"section_id": "s1"}, "group": "now", "on": "2026-07-01"}, {"r": {"section_id": "s84"}, "group": "now", "on": "2026-07-01"}]
+    said = notice_list("all.map(i => [i.r.section_id, i.group, i.on, i.words])", entries, links, changed)
+    assert said == [["s82", "ahead", "2027-01-01", "lov 19.6.2026 nr. 40"], ["s84", "ahead", "2027-01-01", "lov 19.6.2026 nr. 40"], ["s10", "open", "", "lov 21.6.2026 nr. 42"], ["s1", "now", "2026-07-01", None]]
 
 # --- the check of a case paper, on the plain functions ---------------------------------------------------------------------
 

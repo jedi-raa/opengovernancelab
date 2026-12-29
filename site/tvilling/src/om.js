@@ -250,7 +250,7 @@ function feedback() {
             area: "",
             message: st.message,
             website: form.elements.website.value,
-            page: "#" + location.hash.slice(1, 80),
+            page: location.pathname.slice(1, 40) + "#" + location.hash.slice(1, 80),
             view: where,
             build: "",
             ...(need() ? { source: st.source, says: st.says } : {}),
@@ -296,7 +296,7 @@ function feedback() {
           ok = true;
         } catch {}
         res.replaceChildren(
-          el("b", {}, live ? "Meldingen kunne ikke sendes nå. " : "Prototypen kan ikke sende selv. "),
+          el("b", {}, live ? "Meldingen kunne ikke sendes nå. " : "Meldingen kan bare sendes fra forvaltningstvilling.no. "),
           ok
             ? "Teksten er kopiert. Lim den inn i skjemaet på nettstedet, så er den sendt."
             : "Kopier teksten under, og lim den inn i skjemaet på nettstedet.",
@@ -841,10 +841,12 @@ function setDay() {
     DATA = JSON.parse(await new Blob(p).text());
   } catch {
     $("lt").textContent = "Dataene kom ikke fram. Last siden på nytt.";
+    $("app").style.display = "none"; // nothing in it works, so nothing in it can be reached by the keyboard either
     return;
   }
   ABOUT = await aboutFile;
   if (ABOUT?.law_read_to) setToday(ABOUT.law_read_to);
+  dropLags();
   [WHEN, MIXED] = madeBy("data.json services", WHEN, MIXED);
   DEP = DATA.dep;
   CLOCK.money = DATA.money.years.map(String);

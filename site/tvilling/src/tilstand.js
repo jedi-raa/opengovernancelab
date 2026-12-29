@@ -156,10 +156,29 @@ const READ = [
   };
 function sources() {
   const first = A.src.match(/^.*?\.(?= |$)/)?.[0] || A.src,
-    gone = ABOUT ? [...new Set((ABOUT.missing || []).map((m) => m.what))] : ["Opplysninger om når dataene ble hentet"];
+    miss = ABOUT?.missing || [],
+    gone = ABOUT
+      ? [...new Set(miss.map((m) => m.what + (m.source ? " (" + m.source + ")" : "")))]
+      : ["Opplysninger om når dataene ble hentet"],
+    why = ABOUT ? " Vi fikk ikke dette fra kilden da dataene ble hentet." : "";
   $("kfrom").textContent = (/ (er|bygger|har) |:/.test(first) ? "" : "Kilder: ") + first + " " + readOn(A.src);
   $("gone").hidden = !gone.length;
-  $("gone").textContent = "Mangler akkurat nå: " + gone.join("; ") + ".";
+  // One line. What is missing, from whom and why stands under it when it is more than one thing.
+  $("gone").replaceChildren(
+    gone.length > 1
+      ? el(
+          "details",
+          { open: $("gone").querySelector("details")?.open ? "" : null },
+          el("summary", {}, "Mangler akkurat nå: " + gone.length + " kartlag og tall"),
+          el(
+            "ul",
+            {},
+            gone.map((g) => el("li", {}, g)),
+          ),
+          el("p", {}, why.trim()),
+        )
+      : "Mangler akkurat nå: " + gone.join("") + "." + why,
+  );
   $("src").textContent =
     A.src +
     (A.geo
@@ -226,7 +245,7 @@ function recall(k) {
   const s = fresh();
   if (A.geo) s.gm = A.geo[0];
   if (A.over && !(k && Array.isArray(k.over))) {
-    s.over = new Set(A.over);
+    s.over = new Set(A.over.filter(ov));
     Object.assign(s, sets(s.over));
   }
   if (!k) return s;
