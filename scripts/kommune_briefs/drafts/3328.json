@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "council",
  "written_on": "2026-12-29",
  "generated_by": {
@@ -8,7 +8,7 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "To skoler får penger til mellomtrinnet igjen fra 2028. Planen går i minus i 2030.",
+  "text": "To skoler får penger til mellomtrinnet fra 2028. Planen går i minus i 2030.",
   "facts": [
    "a-skole",
    "a-res"
@@ -17,15 +17,16 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "Kommunestyret vedtok budsjettet enstemmig 17. desember 2026. Skolen skal fryse inntil ti stillinger fra august 2027.",
+   "text": "Kommunestyret vedtok budsjettet enstemmig 17. desember 2026. Skolen skal fryse inntil ti stillinger fra august 2027. Hele kommunen skal fryse eller kutte mellom tretten og tjue årsverk i planperioden.",
    "facts": [
     "a-vedtak",
-    "a-eval"
+    "a-eval",
+    "a-arsverk"
    ]
   },
   {
    "kind": "fakta",
-   "text": "Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, synker i planen og er under null i 2030. I rådmannens forslag lå også 2029 under kommunens eget mål. Sparepengene i disposisjonsfondet var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet.",
+   "text": "Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, synker i planen og er under null i 2030. I rådmannens forslag nådde kommunen sitt eget mål bare i 2028 av de fire årene. Sparepengene i disposisjonsfondet var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet.",
    "facts": [
     "a-res",
     "a-mal",
@@ -35,13 +36,12 @@
   },
   {
    "kind": "analyse",
-   "text": "Sparepengene gir tid, men planen tærer på dem fra 2029. Dere må velge om skolene, sykehjemsplassene fra 2028 og svaret om legevakt og små kommuner.",
+   "text": "Planen bruker av sparepengene i 2027, 2029 og 2030. Dere må velge om skolene, sykehjemsplassene fra 2028 og svaret om legevakt og små kommuner.",
    "facts": [
     "a-fond",
     "a-eval",
     "a-seng",
-    "nou12",
-    "key:free_reserve:2025"
+    "nou12"
    ]
   }
  ],
@@ -61,7 +61,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Punktet i vedtaket nevner ikke høsten 2027. Rammen til oppvekst er høyere enn i rådmannens kapittel også i 2027. Gi foreldre og ansatte et tydelig svar.",
+    "text": "Punktet i vedtaket nevner ikke høsten 2027. Rammen til oppvekst er høyere enn i rådmannens kapittel også i 2027.",
     "facts": [
      "a-skole",
      "a-ramme"
@@ -82,7 +82,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Den vedtatte rammen til helse og omsorg er høyere igjen fra 2028. Langtidsavdelingen har hatt nesten fullt belegg, så det er viktig hvilke plasser som stenges.",
+    "text": "Den vedtatte rammen til helse og omsorg er høyere fra 2028. Langtidsavdelingen har hatt nesten fullt belegg de siste årene.",
     "facts": [
      "a-sengved",
      "a-belegg"
@@ -126,9 +126,9 @@
    ]
   },
   {
-   "title": "Framskrivingen starter høyere enn folketallet er nå",
+   "title": "Framskrivingen starter høyere enn folketallet i kommunens egen tabell",
    "kind": "analyse",
-   "text": "SSB venter at innbyggertallet går fra {pop:all:2026} i 2026 til {pop:all:2030} i 2030. Kommunens egen tabell viser at tallet falt til under fem tusen i løpet av 2026. Kontroller tallene før dere bruker dem til å planlegge skoler og barnehager.",
+   "text": "SSB venter at innbyggertallet går fra {pop:all:2026} i 2026 til {pop:all:2030} i 2030. Kommunens egen tabell viser at tallet falt til under fem tusen i løpet av 2026.",
    "facts": [
     "pop:all:2026",
     "pop:all:2030",
@@ -138,7 +138,7 @@
   {
    "title": "Plasser stenges mens flere blir gamle",
    "kind": "analyse",
-   "text": "SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. Samtidig stenger kommunen seks plasser i 2027 og halverer en stilling for velferdsteknologi og e-helse. Det kan gjøre det vanskeligere å gi mer hjelp hjemme.",
+   "text": "SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. Samtidig stenger kommunen seks plasser i 2027, og helse og omsorg har foreslått å halvere en stilling for velferdsteknologi og e-helse. Stillingen har stått delvis ledig. Sektoren skriver at kuttet kan gjøre det vanskelig å sette av nok ressurser til framtiden.",
    "facts": [
     "pop:80+:2026",
     "pop:80+:2030",
@@ -165,7 +165,7 @@
      "field": "Skole",
      "title": "Behold trinnene, og del lærere mellom skolene",
      "gives": "Elevene kan bli på skolen sin, og fagfolk kan brukes flere steder.",
-     "costs": "Den store innsparingen fra ny struktur uteblir. Ansatte må reise mer.",
+     "costs": "Innsparingen fra ny struktur uteblir. Ansatte kan måtte reise mer.",
      "facts": [
       "a-skole",
       "a-strukt"
@@ -174,7 +174,7 @@
     {
      "field": "Økonomi",
      "title": "Utred to barneskoler i stedet for tre",
-     "gives": "Rådmannen har regnet seg til at det gir størst innsparing.",
+     "gives": "Kan gi mer innsparing enn de andre løsningene rådmannen har regnet på.",
      "costs": "Elever kan få lengre vei, og ei bygd mister skolen. Klasserommene ved Nedre-Ål kan bli trange.",
      "facts": [
       "a-strukt",
@@ -198,7 +198,7 @@
    "when": "Før budsjettet for 2028",
    "why": {
     "kind": "analyse",
-    "text": "Plassene er stengt for ett år. Rådmannen venter behov for alle i nær framtid, men planen har underskudd i 2030.",
+    "text": "Plassene stenges for ett år. Rådmannen venter behov for alle i nær framtid, men planen har underskudd i 2030.",
     "facts": [
      "a-seng",
      "a-res"
@@ -207,9 +207,9 @@
    "options": [
     {
      "field": "Omsorg",
-     "title": "Åpne plassene igjen, og bruk ledige korttidsplasser bedre",
+     "title": "Åpne plassene fra 2028, og bruk ledige korttidsplasser bedre",
      "gives": "Kan møte behovet rådmannen venter.",
-     "costs": "Innsparingen i 2027 faller bort. Rom og bemanning må tilpasses.",
+     "costs": "Innsparingen varer ett år. Rom og bemanning må tilpasses.",
      "facts": [
       "a-seng",
       "a-belegg"
@@ -229,7 +229,7 @@
      "field": "Bygg",
      "title": "La forprosjektet i 2027 vise hvor mange plasser som trengs",
      "gives": "Kan gi ett svar om behovet før dere låner til et stort bygg.",
-     "costs": "Svaret kommer etter at plassene er stengt, og et bygg øker lånekostnadene.",
+     "costs": "Svaret kommer etter at plassene er stengt, og et bygg kan øke lånekostnadene.",
      "facts": [
       "a-forpro",
       "a-bygg",
@@ -364,14 +364,16 @@
   },
   "a-fond": {
    "source": "a-ved",
-   "statement": "I den vedtatte planen er avsetningen til disposisjonsfondet positiv i 2027 og 2028, men negativ i 2029 og 2030.",
+   "statement": "Planen bruker mer av disposisjonsfondet enn den setter av i 2027, mest til ombyggingen av Familiens hus. I 2028 setter den av mer enn den bruker. I 2029 og 2030 er avsetningen negativ.",
    "quotes": [
-    "Avsetningar til  3 592  1 032  22 942  7 911  2 890  -3 699  -7 544 disposisjonsfond"
+    "Avsetningar til  3 592  1 032  22 942  7 911  2 890  -3 699  -7 544 disposisjonsfond",
+    "Bruk av  -20 245  0  -5 471  -25 500  0  0  -253 disposisjonsfond",
+    "Bruk av disposisjonsfond inneheld bruk av utbyggingsfondet med 22 mill. kr for ombygging av Familiens hus."
    ]
   },
   "a-mal": {
    "source": "a-ved",
-   "statement": "Kommunen bruker som mål at netto driftsresultat over tid bør være minst 1,75 prosent. I rådmannens tabell ligger 2029 og 2030 under målet.",
+   "statement": "Kommunen har et mål for netto driftsresultat, regnet i prosent av driftsinntektene. I rådmannens tabell ligger 2028 over målet, mens 2027, 2029 og 2030 ligger under.",
    "quotes": [
     "Teknisk berekningsutval for kommunal og fylkeskommunal økonomi (TBU) tilrår at denne indikatoren over tid bør ligge på minst 1,75 %.",
     "Ål  9,2 %  21,9 %  17,5 %  3,9 %  0,9 %  1,7 %  2,1 %  1,3 %  0,8 %",
@@ -426,9 +428,10 @@
   },
   "a-ehelse": {
    "source": "a-ved",
-   "statement": "Helse- og omsorgssektoren halverer en stilling for velferdsteknologi og e-helse, og skriver at det kan gjøre det vanskelig å sette av nok ressurser til framtidens utfordringer.",
+   "statement": "Helse- og omsorgssektoren foreslår å halvere en stilling for velferdsteknologi og e-helse, og skriver at det kan gjøre det vanskelig å sette av nok ressurser til framtidens utfordringer. Stillingen har stått delvis ledig.",
    "quotes": [
-    "sektoren foreslår at denne  avsette nok ressursar stillinga blir redusert med 50 %  til å møte framtida"
+    "sektoren foreslår at denne  avsette nok ressursar stillinga blir redusert med 50 %  til å møte framtida",
+    "Stillinga har derfor blitt ståande delvis vakant."
    ]
   },
   "a-forpro": {
@@ -468,6 +471,13 @@
    "quotes": [
     "Interkommunale ansvar og samarbeidsområde der Ål er vertskommune:",
     "Legevaktsentral   Interkommunalt legevaktsamarbeid"
+   ]
+  },
+  "a-arsverk": {
+   "source": "a-ved",
+   "statement": "Budsjettet legger til grunn at mellom tretten og tjue årsverk fryses eller kuttes i planperioden.",
+   "quotes": [
+    "Det blir lagt til grunn ein reduksjon/frysing av 13–20 årsverk i planperioden."
    ]
   }
  },

@@ -1,14 +1,13 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "council",
  "written_on": "2026-12-29",
  "headline": {
   "kind": "analyse",
-  "text": "Omsorgssenteret sto med et lavere beløp i budsjettforslaget enn kommunen regnet med i juni. Tomten skal etter planen velges til våren.",
+  "text": "Budsjettforslaget har mindre til omsorgssenter enn anslaget for helsehus og sykehjem i juni",
   "facts": [
    "r-plan",
-   "r-juni",
-   "r-tomt"
+   "r-juni"
   ]
  },
  "summary": [
@@ -23,16 +22,17 @@
   },
   {
    "kind": "fakta",
-   "text": "I juni skrev kommunen at utgiftene vil bli større enn inntektene når et nytt sykehjem tas i bruk, hvis dagens tjenester i hovedsak videreføres. Fondet var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet.",
+   "text": "I juni skrev kommunen at utgiftene vil bli større enn inntektene når et nytt sykehjem tas i bruk, hvis dagens tjenester i hovedsak videreføres. Fondet var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Forslaget regnet med at det kommer over kommunens mål etter 2027.",
    "facts": [
     "r-drift",
     "key:free_reserve:2025",
-    "land:free_reserve:2025"
+    "land:free_reserve:2025",
+    "r-fond"
    ]
   },
   {
    "kind": "analyse",
-   "text": "Tre valg bør tas i 2027: hva omsorgssenteret kan koste, hva som skal vente når gjelden øker, og hvordan omsorgen skal hjelpe flere før senteret er bygget.",
+   "text": "Tre valg bør tas i 2027: hva omsorgssenteret kan koste, hva som skal vente når gjelden øker, og hvordan flere skal få hjelp før senteret er bygget.",
    "facts": [
     "r-plan",
     "r-juni",
@@ -58,14 +58,14 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Alle tre krever regulering eller planendring. Be om samlet kostnad fram til byggeklar tomt, ikke bare prisen på tomten.",
+    "text": "Alle tre krever regulering eller planendring. Be om samlet kostnad fram til byggeklar tomt.",
     "facts": [
      "r-regul"
     ]
    }
   },
   {
-   "title": "Innsparingen er ikke fordelt på tjenestene",
+   "title": "Forslaget fordelte ikke innsparingen på tjenestene",
    "when": "2027 til 2030",
    "status": "foreslått",
    "until": null,
@@ -79,7 +79,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Spør tidlig i 2027 hvilke tjenester som skal bruke mindre, og hvem som har ansvaret.",
+    "text": "Spør tidlig i 2027 hvilke tjenester som skal bruke mindre.",
     "facts": [
      "r-uford"
     ]
@@ -110,36 +110,34 @@
  ],
  "patterns": [
   {
-   "title": "To kostnader for omsorgssenteret",
+   "title": "Beløpet i planen er lavere enn anslaget fra juni",
    "kind": "analyse",
-   "text": "Investeringsplanen i budsjettforslaget fører opp en milliard kroner. I juni økte kommunen anslaget for helsehus og sykehjem til en halv gang mer. Vi har ikke funnet en forklaring på forskjellen. Det meste av pengene i planen kommer fra 2030. Et for lavt beløp vil derfor merkes sent.",
+   "text": "Investeringsplanen i budsjettforslaget fører opp en milliard kroner. I juni økte kommunen anslaget for helsehus og sykehjem til en halv gang mer. Vi har ikke funnet en forklaring på forskjellen.",
    "facts": [
     "r-plan",
     "r-juni"
    ]
   },
   {
-   "title": "Gjelden går over deres eget tak før omsorgssenteret er ferdig",
+   "title": "Tabellen viser gjeld over deres eget tak før omsorgssenteret er ferdig",
    "kind": "analyse",
-   "text": "Tabellen i forslaget viser gjeld over taket fra 2028. Teksten under sier at den holder seg under i hele perioden. Be om å få vite hva som gjelder. Renter og avdrag er over kommunens eget måltall hvert år til 2030. SSB viser at netto lånegjeld var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet.",
+   "text": "Tabellen i forslaget viser gjeld over taket fra 2028. Teksten under sier at den holder seg under i hele perioden. Spør hva som gjelder. I juni ventet kommunen at gjelden blir langt over taket når et nytt sykehjem er ferdig. Renter og avdrag er over kommunens eget måltall hvert år til 2030.",
    "facts": [
     "r-gjeld",
     "r-gjeldtekst",
     "r-renter",
     "r-plan",
-    "key:net_loan_debt:2025",
-    "land:net_loan_debt:2025"
+    "r-120"
    ]
   },
   {
-   "title": "Budsjettet regner med sparing etter et år med merforbruk i store sektorer",
+   "title": "Budsjettforslaget regner med sparing mens store sektorer ventet merforbruk",
    "kind": "analyse",
-   "text": "Etter august 2026 ventet kommunen merforbruk i utdanning og familie, helse og omsorg og teknisk. Andre poster gjorde at kommunen samlet var ventet å gå litt i pluss. I 2027 skal det i tillegg spares, og avsetningen til fondet er redusert. Forslaget ventet at fondet når målet etter 2027. Be om et nytt anslag.",
+   "text": "Etter august 2026 ventet kommunen merforbruk i utdanning og familie, helse og omsorg og teknisk. Samlet var kommunen likevel ventet å bruke litt mindre enn budsjettert. Forslaget for 2027 regnet i tillegg med sparing, og vedtaket setter av mindre til fondet enn foreslått.",
    "facts": [
     "r-t2",
     "r-spar",
-    "r-fondkutt",
-    "r-fondmal"
+    "r-fondkutt"
    ]
   }
  ],
@@ -149,7 +147,7 @@
    "when": "Før tomten velges våren 2027",
    "why": {
     "kind": "analyse",
-    "text": "Kommunen har brukt to ulike beløp, og ventet i juni at utgiftene går over inntektene når senteret er i drift.",
+    "text": "Anslaget fra juni er høyere enn beløpet i planen. I juni ventet kommunen at utgiftene går over inntektene når et nytt sykehjem er i drift, hvis tjenestene i hovedsak er som nå.",
     "facts": [
      "r-plan",
      "r-juni",
@@ -171,7 +169,7 @@
      "field": "Bygg",
      "title": "Bygg i trinn, og velg en tomt med plass til mer",
      "gives": "Kan spre utgiftene og gi tid til å se hva behovet blir.",
-     "costs": "To byggetrinn kan bli dyrere enn ett. Arealet er ikke avklart på alle tomtene.",
+     "costs": "To byggetrinn kan bli dyrere enn ett.",
      "facts": [
       "r-regul",
       "r-tomt"
@@ -198,7 +196,8 @@
     "facts": [
      "r-store",
      "r-hall",
-     "r-hold"
+     "r-hold",
+     "r-gjeld"
     ]
    },
    "options": [
@@ -206,7 +205,7 @@
      "field": "Bygg",
      "title": "Sett prosjektene i rekkefølge, og utsett ett",
      "gives": "Kan gi lavere renter og avdrag de neste årene.",
-     "costs": "Det som venter, kan bli dyrere, og behovet er der fortsatt.",
+     "costs": "Det som venter, kan bli dyrere.",
      "facts": [
       "r-store",
       "r-renter"
@@ -226,7 +225,7 @@
      "field": "Eiendom",
      "title": "Selg bygg kommunen kan klare seg uten",
      "gives": "Kan gi penger til nye bygg uten mer lån.",
-     "costs": "Inntekten kommer en gang, og lokaler kan bli savnet senere.",
+     "costs": "Inntekten kommer én gang.",
      "facts": [
       "r-inntekt",
       "r-spar"
@@ -251,7 +250,7 @@
      "field": "Teknologi",
      "title": "Bruk videobesøk der det er trygt",
      "gives": "Kan gi mindre kjøring og mer tid til dem som må ha besøk.",
-     "costs": "Det passer ikke for alle og krever utstyr og opplæring.",
+     "costs": "Noen har ikke nytte av det, og det krever utstyr og opplæring.",
      "facts": [
       "r-dig"
      ]
@@ -269,8 +268,8 @@
     {
      "field": "Økonomi",
      "title": "Flytt noe fra skole og barnehage til hjemmetjenesten når barnetallet går ned",
-     "gives": "SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. Det kan frigjøre penger.",
-     "costs": "Skoler og barnehager får mindre. Kommunedirektøren ville holde innsatsen oppe for å hjelpe barn tidlig.",
+     "gives": "Kan gi mer hjelp hjemme. SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026.",
+     "costs": "Skoler og barnehager får mindre. Kommunedirektøren ville holde innsatsen der oppe.",
      "facts": [
       "pop:6-15:2026",
       "pop:6-15:2030",
@@ -281,8 +280,8 @@
   }
  ],
  "unsure": [
-  "Vedtaket er lest i kommunens egen nyhetssak. Vi har ikke lest møteprotokollen eller tabellene etter vedtaket.",
-  "Tall for gjeld, renter, investeringer og sparing er fra forslaget som var på høring. Vedtaket kan ha endret dem.",
+  "Vedtaket er lest i kommunens egen nyhetssak. Vi har ikke lest møteprotokollen.",
+  "Tall for gjeld, renter, investeringer og sparing er fra forslaget som var på høring. Vedtaket kan ha endret dem. Vi regner med at helsehus og sykehjem i juni er samme bygg som omsorgssenteret.",
   "Vi har ikke funnet om kommunestyret har bestemt hvilke tomter som skal utredes videre."
  ],
  "own_facts": {
@@ -414,14 +413,6 @@
     "Det er vedtatt et måltall på 6 prosent når det gjelder kommunen bruk av midler til netto renteutgifter (renteutgifter minus renteinntekter) og avdrag."
    ]
   },
-  "r-fondmal": {
-   "source": "rk-regler",
-   "statement": "Forslaget ventet at disposisjonsfondet kommer over kommunens mål etter 2027, hvis de planlagte avsetningene gjennomføres.",
-   "quotes": [
-    "Budsjettet for planperioden legger opp til en samlet avsetning for 2027-2030 på til sammen 172,6 millioner kroner. Dersom det gjennomføres vil fondet igjen komme over 10 prosent etter 2027.",
-    "Ringerike kommune har vedtatt et mål om 10 prosent."
-   ]
-  },
   "r-spar": {
    "source": "rk-avs",
    "statement": "Omstillingsprogrammet er ventet å gi lavere utgifter i 2027 og nesten tre ganger så mye i 2030.",
@@ -473,6 +464,21 @@
     "Ringerike kommune etablerer en digital avdeling som skal tilby digital hjemmetjeneste til innbyggere som mottar hjemmetjenester, og som kan ha nytte av oppfølging via skjerm.",
     "Digital hjemmetjeneste er derfor ikke et tilbud som passer for alle."
    ]
+  },
+  "r-fond": {
+   "source": "rk-regler",
+   "statement": "Forslaget regnet med at disposisjonsfondet kommer over kommunens mål etter 2027.",
+   "quotes": [
+    "Ringerike kommune har vedtatt et mål om 10 prosent.",
+    "Dersom det gjennomføres vil fondet igjen komme over 10 prosent etter 2027."
+   ]
+  },
+  "r-120": {
+   "source": "rk-persp",
+   "statement": "I juni ventet kommunen at gjelden kommer langt over taket på hundre prosent når nytt sykehjem står ferdig.",
+   "quotes": [
+    "viser at gjeldsgraden vil øke og passere 120 prosent når nytt sykehjem står ferdig."
+   ]
   }
  },
  "own_sources": {
@@ -486,12 +492,6 @@
    "publisher": "Ringerike kommune",
    "title": "Kommunedirektørens forslag til budsjett 2027, sendt på høring: økonomisk utvikling og handlingsregler",
    "url": "https://pub.framsikt.net/2027/ringerike/bm-2027-fs_hoeringsdokument_budsjett_2027_og_hp_2027-2030#/generic/summary/prfrev",
-   "read_on": "2026-12-29"
-  },
-  "rk-drift": {
-   "publisher": "Ringerike kommune",
-   "title": "Kommunedirektørens forslag til budsjett 2027, sendt på høring: driftsbudsjett",
-   "url": "https://pub.framsikt.net/2027/ringerike/bm-2027-fs_hoeringsdokument_budsjett_2027_og_hp_2027-2030#/generic/summary/budsum",
    "read_on": "2026-12-29"
   },
   "rk-inv": {
@@ -518,12 +518,6 @@
    "url": "https://pub.framsikt.net/2027/ringerike/bm-2027-fs_hoeringsdokument_budsjett_2027_og_hp_2027-2030#/generic/summary/introduction/cf48aca0-6141-4bad-8b9c-d3939c282a1c-cn",
    "read_on": "2026-12-29"
   },
-  "rk-nytt": {
-   "publisher": "Ringerike kommune",
-   "title": "Et budsjett for fremtidens Ringerike, oktober 2026",
-   "url": "https://www.ringerike.kommune.no/aktuelt/et-budsjett-for-fremtidens-ringerike/",
-   "read_on": "2026-12-29"
-  },
   "rk-persp": {
    "publisher": "Ringerike kommune",
    "title": "Perspektivmelding 2026",
@@ -548,5 +542,9 @@
    "url": "https://www.ringerike.kommune.no/innhold/helse/aktuelt/digital/",
    "read_on": "2026-12-29"
   }
+ },
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
  }
 }

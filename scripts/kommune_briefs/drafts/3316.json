@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "council",
  "written_on": "2026-12-29",
  "generated_by": {
@@ -16,7 +16,7 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "Kommunestyret har vedtatt budsjettet for 2027. Grunnskolen fikk mer, og et generelt kutt i grunnskolen ble tatt ut.",
+   "text": "Kommunestyret har vedtatt budsjettet for 2027. Det har penger til en ekstra satsing på grunnskolen, og et generelt kutt i grunnskolen ble tatt ut.",
    "facts": [
     "vedtak",
     "skolekutt"
@@ -24,7 +24,7 @@
   },
   {
    "kind": "fakta",
-   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Kommunen skriver at det blir for lavt i 2029 og 2030 til å takle uforutsette hendelser. Etter planen passerer gjelden også kommunens eget tak i 2030.",
+   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Kommunen venter at det blir for lavt i 2029 og 2030 til å takle uforutsette hendelser. Den venter også at gjelden passerer kommunens eget tak i 2030.",
    "facts": [
     "lavt",
     "gjeldstak"
@@ -48,7 +48,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Skolen er den største enkeltposten i investeringsplanen. Formannskapet har bedt om at konkurransegrunnlaget rettes, slik at ønsket om bruk av tre kommer tydelig fram. Tilbudsfristen kan bli forlenget.",
+    "text": "Skolen er den største enkeltposten i investeringsplanen. Formannskapet har bedt om at konkurransegrunnlaget rettes, slik at ønsket om bruk av tre kommer tydelig fram.",
     "facts": [
      "skolesum",
      "tre"
@@ -56,7 +56,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Blir fristen forlenget, kan byggestarten bli senere. Skolen skal romme minst like mange elever som i dag. SSB venter at tallet på barn fra 6 til 15 år i hele kommunen går fra {pop:6-15:2026} i 2026 til {pop:6-15:2030} i 2030.",
+    "text": "Blir fristen forlenget, kan byggestarten bli senere. SSB venter at tallet på barn fra 6 til 15 år i hele kommunen går fra {pop:6-15:2026} i 2026 til {pop:6-15:2030} i 2030.",
     "facts": [
      "tre",
      "byggestart",
@@ -72,7 +72,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Budsjettet regner med at integreringstilskuddet faller hvert år og er under halvparten av 2026-nivået i 2030. Etatene får lavere rammer, og et flyktningfond brukes i 2027.",
+    "text": "Kommunen venter at integreringstilskuddet faller hvert år og er under halvparten av 2026-nivået i 2030. I 2027 er rammene til etatene trukket ned for dette, og et flyktningfond brukes også.",
     "facts": [
      "flyktning",
      "flyktningkutt"
@@ -80,7 +80,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Voksenopplæringen kuttet fire stillinger i 2026, og kommunen vurderer flere tilpasninger. Kommunen skriver selv at flyktningsituasjonen er vanskelig å forutsi.",
+    "text": "Voksenopplæringen kuttet fire stillinger i 2026, og kommunen vurderer flere tilpasninger. Flyktningsituasjonen er vanskelig å forutsi, skriver kommunen.",
     "facts": [
      "voksen",
      "flyktningkutt"
@@ -102,10 +102,9 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Fortell innbyggerne hva de får igjen: en reserve hvis vannet svikter, og nyere ledninger.",
+    "text": "Investeringene i vann og avløp betales gjennom høyere gebyr, skrev kommunedirektøren i budsjettforslaget.",
     "facts": [
-     "reservevann",
-     "vanngebyr27"
+     "gebyrbetaler"
     ]
    }
   }
@@ -114,7 +113,7 @@
   {
    "title": "Mye vann lekker ut, og fornyelsen gikk sakte i 2025",
    "kind": "analyse",
-   "text": "SSB viser at en større andel av vannet lekker ut i Modum enn i landet, og at andelen var den samme i 2025 som i 2024. En mindre andel av vannledningene ble fornyet enn i landet. Budsjettdokumentet har mål om å fornye én prosent i året og senke lekkasjen innen 2030.",
+   "text": "SSB viser at en større andel av vannet lekker ut i Modum enn i landet, og at andelen var den samme i 2025 som i 2024. En mindre andel av vannledningene ble fornyet enn i landet. Budsjettet har mål om raskere fornyelse.",
    "facts": [
     "lekk",
     "vannror",
@@ -124,7 +123,7 @@
   {
    "title": "Flere eldre kommer før de nye plassene på Modumheimen",
    "kind": "analyse",
-   "text": "SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. Den store summen til nye institusjonsplasser står først i 2030. I 2027 får hjemmebaserte tjenester seks nye årsverk. Hjemmetjenestene må trolig ta mye av veksten i mellomtiden.",
+   "text": "SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. Den store summen til nye institusjonsplasser står først i 2030. I 2027 får hjemmebaserte tjenester seks nye årsverk.",
    "facts": [
     "pop:80+:2026",
     "pop:80+:2030",
@@ -135,7 +134,7 @@
   {
    "title": "To mål på gjeld gir to ulike bilder",
    "kind": "analyse",
-   "text": "SSB viser en netto lånegjeld på {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet. Kommunens eget mål er langsiktig gjeld uten pensjon, og det passerer taket i 2030. Tallene måler ulike ting og kan ikke holdes mot samme grense. Renter og avdrag på investeringslån øker uansett med flere titalls millioner kroner fra 2026 til 2030, etter planen.",
+   "text": "SSB viser en netto lånegjeld på {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet. Kommunens eget mål er langsiktig gjeld uten pensjon, og det passerer taket i 2030. Tallene måler ulike ting. Kommunen venter at renter og avdrag på investeringslån øker med flere titalls millioner kroner fra 2026 til 2030.",
    "facts": [
     "key:net_loan_debt:2025",
     "land:net_loan_debt:2025",
@@ -150,7 +149,7 @@
    "when": "Før neste økonomiplan, høsten 2027",
    "why": {
     "kind": "analyse",
-    "text": "Planen når ikke kommunens egen regel i 2029 og 2030. Kommunen skriver at tjenester må justeres. Det ekstra utbyttet gjelder bare 2027, og samme år går mye av disposisjonsfondet, altså sparepengene, til investeringer.",
+    "text": "Planen når ikke kommunens egen regel i 2029 og 2030. Kommunen skriver at tjenester må justeres. Det ekstra utbyttet gjelder ett år. I 2027 brukes også sparepenger til investeringer.",
     "facts": [
      "regel",
      "faerrebarn",
@@ -171,12 +170,12 @@
      ]
     },
     {
-     "field": "Bygg",
-     "title": "Avgjør nå hvilke bygg som kan vente hvis renter eller priser stiger",
-     "gives": "Kan dempe veksten i renter og avdrag.",
-     "costs": "Utsatte bygg kan bli dyrere, og plassene på Modumheimen trengs.",
+     "field": "Teknologi",
+     "title": "Sett mål for hva digital hjemmeoppfølging skal gi",
+     "gives": "Kan gi hjelp til flere hjemme mens dere venter på plassene på Modumheimen.",
+     "costs": "Krever utstyr og opplæring, og gevinsten er usikker.",
      "facts": [
-      "laanekost",
+      "dho",
       "modumheimen"
      ]
     },
@@ -184,7 +183,7 @@
      "field": "Økonomi",
      "title": "Bestem på forhånd at ekstra utbytte går til investeringer, ikke til drift",
      "gives": "Kan holde lånene nede uten at tjenestene blir avhengige av pengene.",
-     "costs": "Etatene må finne resten av innsparingen selv.",
+     "costs": "Pengene kan da ikke brukes til tjenester i trange år.",
      "facts": [
       "regel",
       "laanekost"
@@ -210,7 +209,7 @@
     {
      "field": "Bygg",
      "title": "Legg ned Kilden, og bruk ledig plass i andre barnehager",
-     "gives": "Kan senke utgiftene. Kilden er dyrest per plass, og bygget leies.",
+     "gives": "Kan senke utgiftene, siden Kilden er dyrest per plass.",
      "costs": "Barn må bytte barnehage, og reserven blir mindre hvis det fødes flere.",
      "facts": [
       "kildenpris",
@@ -219,21 +218,11 @@
     },
     {
      "field": "Areal",
-     "title": "Behold Kilden til dere har avklart en ny barnehage lenger nord",
+     "title": "Behold Kilden til dere har avklart en ny barnehage mellom Vikersund nord og Sysle skole",
      "gives": "Kan gi plass nok hvis barnetallet holder seg.",
      "costs": "Kommunen betaler for en liten og dyr enhet lenger.",
      "facts": [
       "kilden",
-      "kildenpris"
-     ]
-    },
-    {
-     "field": "Arbeid",
-     "title": "La de små barnehagene i nord dele ledelse og fagfolk",
-     "gives": "Kan gi sterkere fagmiljø uten å legge ned.",
-     "costs": "Lederen blir mindre til stede, og utgiftene til bygg er de samme.",
-     "facts": [
-      "smaa",
       "kildenpris"
      ]
     }
@@ -244,7 +233,7 @@
    "when": "Planlagt til første halvår 2027",
    "why": {
     "kind": "analyse",
-    "text": "Rådhuset ble stengt i april 2026 etter funn av asbest. Budsjettet har penger til leie av modulbygg hvert år til 2030, men ingen investering i rådhus.",
+    "text": "Rådhuset ble stengt i april 2026 etter funn av asbest. Budsjettet har penger til leie av modulbygg hvert år til 2030, og har ikke satt av penger til å investere i rådhus.",
     "facts": [
      "asbest",
      "modul",
@@ -256,7 +245,7 @@
      "field": "Bygg",
      "title": "Pusse opp dagens rådhus",
      "gives": "Kan bruke et bygg kommunen allerede har.",
-     "costs": "Asbesten må håndteres, og eldre bygg kan gi overraskelser.",
+     "costs": "Asbesten må håndteres.",
      "facts": [
       "trelosninger",
       "asbest"
@@ -264,18 +253,17 @@
     },
     {
      "field": "Økonomi",
-     "title": "Bygg nytt når leien av modulbygg går ut",
+     "title": "Bygg nytt rådhus",
      "gives": "Kan gi lokaler som passer dagens behov.",
      "costs": "Krever nye lån mens gjelden nærmer seg taket.",
      "facts": [
       "trelosninger",
-      "gjeldstak",
-      "modul"
+      "gjeldstak"
      ]
     },
     {
      "field": "Tjenester",
-     "title": "Fordel kontorene på flere bygg kommunen har",
+     "title": "Fordel kontorene på flere bygg",
      "gives": "Kan gi tjenester nærmere folk og mindre å bygge.",
      "costs": "Ansatte blir spredt, og samarbeid kan bli tyngre.",
      "facts": [
@@ -286,9 +274,9 @@
   }
  ],
  "unsure": [
-  "Vi fant ikke hva høringen om barnehagene ga, eller om kommunestyret har tatt saken opp igjen.",
+  "Vi fant ikke hva høringen om barnehagene ga, eller om kommunestyret har behandlet saken på nytt.",
   "Mye av teksten i det vedtatte budsjettet er kommunedirektørens fra oktober. Kommunen opplyser at tallene er oppdatert etter vedtaket. Vi har ikke lest møteprotokollen.",
-  "Budsjettet ble vedtatt dagen før Stortinget vedtok statsbudsjettet. Rammetilskuddet til Modum ble noe høyere enn regjeringen foreslo i oktober."
+  "Budsjettet ble vedtatt dagen før Stortinget vedtok statsbudsjettet. Vi vet ikke om rammetilskuddet er oppdatert etter det."
  ],
  "own_facts": {
   "vedtak": {
@@ -300,7 +288,7 @@
   },
   "skolekutt": {
    "source": "m-oppvekst",
-   "statement": "Et generelt kutt i grunnskolen, vedtatt tidligere, er tatt ut igjen som politisk vedtak for hele perioden 2027–2030.",
+   "statement": "Et generelt kutt i grunnskolen, vedtatt tidligere, er tatt ut som politisk vedtak for hele perioden 2027–2030.",
    "quotes": [
     "Økonomisk bærekraft - Generelt kutt i grunnskolenLenke åpnes i sprettoppvindu | -500 | -2 000 | -2 000 | -2 000",
     "Økonomisk bærekraft - Generelt kutt i grunnskolenLenke åpnes i sprettoppvindu | 500 | 2 000 | 2 000 | 2 000"
@@ -333,13 +321,6 @@
    "quotes": [
     "I tillegg budsjetteres det med 71 mill. kr i bruk av disposisjonsfond for å finansiere investeringsprosjekter.",
     "Bruk av ubundne fond | 0 | -6 350 | -78 184 | -1 100 | 0 | -12 985"
-   ]
-  },
-  "fondregel": {
-   "source": "m-okonomi",
-   "statement": "Disposisjonsfondet holder seg innenfor kommunens eget mål i hele planperioden.",
-   "quotes": [
-    "I Modum er det vedtatt at disposisjonsfond skal være mellom 8 og 12 prosent av brutto driftsinntekter. Disposisjonsfondet ligger innenfor intervallet i økonomiplanperioden."
    ]
   },
   "gjeldstak": {
@@ -382,14 +363,14 @@
   },
   "flyktning": {
    "source": "m-tall",
-   "statement": "Budsjettet regner med at integreringstilskuddet faller hvert år og er under halvparten av 2026-nivået i 2030.",
+   "statement": "Kommunen venter at integreringstilskuddet faller hvert år og er under halvparten av 2026-nivået i 2030.",
    "quotes": [
     "Integreringstilskudd | -63 601 | -62 676 | -49 972 | -42 872 | -35 272 | -30 272"
    ]
   },
   "flyktningkutt": {
    "source": "m-tall",
-   "statement": "Rammene til etatene går ned på grunn av færre flyktninger, og et flyktningfond brukes også. Kommunen skriver at flyktningsituasjonen er vanskelig å forutsi.",
+   "statement": "Kommunen har trukket ned rammene til etatene i 2027 fordi tilskuddet for flyktninger blir lavere, og bruker også et flyktningfond. Den skriver at flyktningsituasjonen er vanskelig å forutsi.",
    "quotes": [
     "Flyktningesituasjonen er vanskelig å forutsi.",
     "I 2027 er redusert flyktningetilskudd kompensert med lavere rammer til etatene i tillegg til bruk av flyktningefond."
@@ -470,13 +451,6 @@
     "Dette gjør prognosene svært usikre og det er viktig å ha noe restkapasitet i tilfelle fødselstallet blir vesentlig høyere enn prognosene tilsier."
    ]
   },
-  "smaa": {
-   "source": "m-bhgsak",
-   "statement": "Administrasjonen skriver at små barnehager i nord gir mindre barne- og ansattgrupper, som er sårbare.",
-   "quotes": [
-    "Dette gjør at barne- og ansattgruppene blir mindre, noe som gjør dem sårbare for tilstrekkelige leke-, og fagmiljøer."
-   ]
-  },
   "asbest": {
    "source": "m-asbest",
    "statement": "Kommunen stengte rådhuset i april 2026 etter funn av asbest i vinduskitt.",
@@ -504,6 +478,20 @@
    "quotes": [
     "En desentralisert løsning, der rådhusfunksjonene fordeles på flere bygg.",
     "Saken er planlagt behandlet politisk i løpet av første halvår 2027."
+   ]
+  },
+  "dho": {
+   "source": "m-helse",
+   "statement": "Hjemmebaserte tjenester er styrket med seks årsverk. Tre av dem går til digital hjemmeoppfølging og integrerte helsetjenester.",
+   "quotes": [
+    "Hjemmebaserte tjenester er styrket med 6 årsverk; 2 årsverk i hjemmesykepleien og 3 årsverk til digital hjemmeoppfølging og integrerte helsetjenester."
+   ]
+  },
+  "gebyrbetaler": {
+   "source": "m-forord",
+   "statement": "Kommunedirektøren skrev at investeringer i vann og avløp betales gjennom økte gebyrinntekter.",
+   "quotes": [
+    "Investeringer innen vann og avløp finansieres gjennom økte gebyrinntekter."
    ]
   }
  },

@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "kommunedirektørens forslag til budsjett og økonomiplan",
@@ -30,10 +30,11 @@
   },
   {
    "kind": "fakta",
-   "text": "Disposisjonsfondet, altså reserven, var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet.",
+   "text": "Disposisjonsfondet, altså reserven, var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Forslaget regner med at den øker til 2030.",
    "facts": [
     "key:free_reserve:2025",
-    "land:free_reserve:2025"
+    "land:free_reserve:2025",
+    "fondopp"
    ]
   },
   {
@@ -65,7 +66,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. Avtal på forhånd hva som skal til for å åpne sengene.",
+    "text": "SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030.",
     "facts": [
      "senger",
      "pop:80+:2026",
@@ -87,7 +88,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Ordførerne langs linjen skriver at mange trenger toget til jobb og skole. Avklar hvem i Skiptvet som rammes.",
+    "text": "Ordførerne langs linjen skriver at mange trenger toget til jobb og skole.",
     "facts": [
      "togbruk"
     ]
@@ -131,7 +132,7 @@
   {
    "title": "Helse skal klare seg med mindre i 2028",
    "kind": "analyse",
-   "text": "I forslaget faller rammen til helse og mestring med nær sju millioner kroner fra 2027 til 2028. Det er blant annet lagt inn mindre til ressurskrevende brukere, og den utgiften kaller kommunedirektøren usikker. Ved utgangen av august 2026 hadde området brukt over fire millioner mer enn budsjettert så langt.",
+   "text": "I forslaget øker rammen til helse og mestring med nær ti millioner kroner fra 2026 til 2027. Så faller den med nær sju millioner til 2028. Det er blant annet lagt inn mindre til ressurskrevende brukere, og den utgiften kaller kommunedirektøren usikker. Ved utgangen av august 2026 hadde området brukt over fire millioner mer enn budsjettert så langt, men kommunen ventet balanse for året.",
    "facts": [
     "ramme",
     "grunner",
@@ -142,7 +143,7 @@
   {
    "title": "Vannet er dyrt, og avtalen om det er sagt opp",
    "kind": "analyse",
-   "text": "Skiptvets årsgebyr for vann var høyere enn i landet i 2025, og en større andel av vannet lakk ut. Avtalen om å kjøpe vann fra Indre Østfold er sagt opp. Administrasjonen finner det lite sannsynlig å få billigere vann på annen måte.",
+   "text": "Skiptvets årsgebyr for vann var høyere enn i landet i 2025, og en større andel av vannet lakk ut. Avtalen om å kjøpe vann fra Indre Østfold er sagt opp. Administrasjonen finner det lite sannsynlig å få billigere vann på annen måte, og foreslår en ny avtale.",
    "facts": [
     "vanngebyr",
     "lekk",
@@ -156,7 +157,7 @@
    "when": "Når forprosjektet er klart",
    "why": {
     "kind": "analyse",
-    "text": "Hallen er satt til nær hundre millioner kroner, det meste i 2028. Med klasserom kan skolen samles på ett sted. SSB venter at tallet på barn fra 6 til 15 år går fra {pop:6-15:2026} i 2026 til {pop:6-15:2030} i 2030. Kommunen venter at renter og avdrag øker, men at gjelden holder seg under dens egen grense.",
+    "text": "Hallen er satt til om lag nitti millioner kroner, det meste i 2028. Med klasserom kan skolen samles på ett sted. SSB venter at tallet på barn fra 6 til 15 år går fra {pop:6-15:2026} i 2026 til {pop:6-15:2030} i 2030. Kommunen venter at renter og avdrag øker, men at gjelden holder seg under dens egen grense.",
     "facts": [
      "hall",
      "ettbygg",
@@ -170,13 +171,13 @@
     {
      "field": "Bygg",
      "title": "Bygg hallen med klasserom, som i forslaget",
-     "gives": "Kan samle skolen. Det kan gi innsparing fra 2028.",
+     "gives": "Kan samle skolen.",
      "costs": "Gir mer gjeld mens flere lån mister rentebindingen. Prisen kan være usikker.",
      "facts": [
       "hall",
-      "stordrift",
       "rente",
-      "usikre"
+      "usikre",
+      "ettbygg"
      ]
     },
     {
@@ -187,7 +188,8 @@
      "facts": [
       "hall",
       "ettbygg",
-      "pop:6-15:2030"
+      "pop:6-15:2030",
+      "pop:6-15:2026"
      ]
     },
     {
@@ -225,13 +227,12 @@
      ]
     },
     {
-     "field": "Forebygging",
-     "title": "Bruk en del av innsparingen på hverdagsmestring",
-     "gives": "Kan hjelpe flere til å klare seg hjemme lenger.",
-     "costs": "Mindre går til å bedre økonomien, og virkningen er usikker.",
+     "field": "Teknologi",
+     "title": "Prøv digital hjemmeoppfølging før flere plasser bygges",
+     "gives": "Kan gi trygghet hjemme og avlaste de ansatte.",
+     "costs": "Utstyr, lisenser og opplæring koster. Noen vil fortsatt trenge en plass.",
      "facts": [
-      "mestring",
-      "senger"
+      "tekno"
      ]
     },
     {
@@ -319,9 +320,10 @@
   },
   "ramme": {
    "source": "s-helse",
-   "statement": "Rammen til helse og mestring faller i forslaget fra 2027 til 2028 med nær sju millioner kroner.",
+   "statement": "Rammen til helse og mestring øker i forslaget med nær ti millioner kroner fra opprinnelig budsjett til 2027, og faller så med nær sju millioner til 2028.",
    "quotes": [
     "Beskrivelse tiltak | Tiltak | Avdeling | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Opprinnelig budsjett |  |  | 113 472 | 113 472 | 113 472 | 113 472",
     "Ramme 2027-2030 |  |  | 123 032 | 116 272 | 116 272 | 117 122"
    ]
   },
@@ -354,7 +356,7 @@
   },
   "hall": {
    "source": "s-inv",
-   "statement": "Forslaget har nær hundre millioner kroner til ny idrettshall med garderober og mulighet for klasserom for de to yngste klassene og SFO. Det meste ligger i 2028. Kommunestyret må vedta prosjektet særskilt.",
+   "statement": "Forslaget har om lag nitti millioner kroner til ny idrettshall med garderober og mulighet for klasserom for de to yngste klassene og SFO. Det meste ligger i 2028. Kommunestyret må vedta prosjektet særskilt.",
    "quotes": [
     "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30",
     "Ny idrettshall med garderober og mulighet for klasserom for 1. og 2. klasse samt SFOLenke åpnes i Sprettoppvindu | 2 500 | 62 500 | 25 000 | 0 | 90 000",
@@ -366,14 +368,6 @@
    "statement": "Med hallen kan Skiptvetskolen samles i «ett bygg», skriver kommunedirektøren.",
    "quotes": [
     "Hvis kommunestyret velger å gå videre med et slikt prosjekt vil vi kunne samle Skiptvetskolen 1-10 i “ett bygg”."
-   ]
-  },
-  "stordrift": {
-   "source": "s-opp",
-   "statement": "Forslaget regner med innsparing fra stordriftsfordeler i skolen fra 2028.",
-   "quotes": [
-    "Stordriftsfordeler Skiptvetskolen 1-10Lenke åpnes i sprettoppvindu |  | Oppvekst | 0 | -1 000 | -2 500 | -2 500",
-    "Beskrivelse tiltak | Tiltak | Avdeling | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030"
    ]
   },
   "rente": {
@@ -447,18 +441,26 @@
     "Flytting, endret boligstatus, ombygging og eiendomsdisponering er ikke lagt til grunn som besluttede tiltak"
    ]
   },
-  "mestring": {
-   "source": "s-helse",
-   "statement": "Kommunen vil styrke tjenesten for hverdagsmestring i planperioden.",
-   "quotes": [
-    "Hverdagsmestringstjenesten styrkes i økonomiplanperioden."
-   ]
-  },
   "legevakt": {
    "source": "s-helse",
    "statement": "Skiptvet kjøper døgnplasser og legevakt fra Indre Østfold.",
    "quotes": [
     "Kommunen kjøper 50 døgnplasser KAD i Indre Østfold, helsehus og legevaktstjenester ved Indre Østfold mandag til fredag kveld og natt, samt helger/helligdager."
+   ]
+  },
+  "tekno": {
+   "source": "s-helse",
+   "statement": "Kommunedirektøren vil innføre velferdsteknologi gradvis. Målet er mer trygghet og selvstendighet for brukerne og bedre bruk av personalet.",
+   "quotes": [
+    "Velferdsteknologi skal innføres gradvis og baseres på individuelle behov, dokumentert nytte og samlede investerings- og driftskostnader.",
+    "Målet er å øke trygghet og selvstendighet for tjenestemottakerne og samtidig bidra til bedre utnyttelse av personellressursene."
+   ]
+  },
+  "fondopp": {
+   "source": "s-utv",
+   "statement": "Forslaget regner med at disposisjonsfondet øker fra 2026 til 2030.",
+   "quotes": [
+    "Disposisjonsfondet styrkes fra 6,8 prosent i 2026 til 10,8 prosent i 2030, noe som er ok."
    ]
   }
  },
@@ -497,12 +499,6 @@
    "publisher": "Skiptvet kommune",
    "title": "Kommunedirektørens forslag til budsjett og økonomiplan 2027–2030, politiske spørsmål og svar",
    "url": "https://pub.framsikt.net/2027/skiptvet/bm-2027-budsjett_2027_2030#/generic/summary/introduction/aed9c7c6-3b81-465c-8d13-489185673502-cn",
-   "read_on": "2026-12-29"
-  },
-  "s-opp": {
-   "publisher": "Skiptvet kommune",
-   "title": "Kommunedirektørens forslag til budsjett og økonomiplan 2027–2030, oppvekst",
-   "url": "https://pub.framsikt.net/2027/skiptvet/bm-2027-budsjett_2027_2030#/budsa/orgstructuremain/21",
    "read_on": "2026-12-29"
   },
   "s-tert": {

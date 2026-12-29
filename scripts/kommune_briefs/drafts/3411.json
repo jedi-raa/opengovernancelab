@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "formannskapets innstilling og kommunedirektørens forslag til budsjett og økonomiplan",
@@ -12,7 +12,7 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Budsjettforslaget går i pluss i 2027, men planen går i minus fra 2028. I 2029 bryter gjelden kommunens eget tak.",
+  "text": "Budsjettforslaget går i minus fra 2028, og i 2029 bryter gjelden kommunens eget tak",
   "facts": [
    "rs-minus",
    "rs-regel"
@@ -21,7 +21,7 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "Formannskapet innstilte 2. desember på kommunedirektørens forslag med noen endringer. Etter forslaget vokser minuset hvert år fra 2028 til 2030. Det er midlertidig dekket fra fondet.",
+   "text": "Formannskapet innstilte 2. desember på kommunedirektørens forslag med noen endringer. Kommunedirektøren venter pluss i 2027, men et minus som vokser hvert år fra 2028 til 2030. Minuset er midlertidig dekket fra fondet.",
    "facts": [
     "rs-innst",
     "rs-minus"
@@ -59,10 +59,9 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Helse Sør-Øst skrev i 2025 at forprosjektet skal gi grunnlag for endelig investeringsbeslutning i 2027. Dere skal behandle planen i det samme tidsrommet.",
+    "text": "Helse Sør-Øst skrev i 2025 at forprosjektet skal gi grunnlag for endelig investeringsbeslutning i 2027.",
     "facts": [
-     "rs-inv",
-     "rs-horing"
+     "rs-inv"
     ]
    }
   },
@@ -80,7 +79,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. Teamet må kunne vise om det gir færre overskridelser, for budsjettet har vært vanskelig å holde.",
+    "text": "SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. Budsjettet for helse og omsorg har vært vanskelig å holde.",
     "facts": [
      "rs-omsorg",
      "pop:80+:2026",
@@ -103,7 +102,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Dere bør avklare om også arbeidet med å bruke ledig plass bedre skal stanse.",
+    "text": "Saken om ledig plass følger opp et vedtak kommunestyret selv har gjort. Formannskapets punkt nevner ikke den saken.",
     "facts": [
      "rs-stans",
      "rs-sak"
@@ -115,7 +114,7 @@
   {
    "title": "Planen lener seg på to fond",
    "kind": "analyse",
-   "text": "Disposisjonsfondet dekker minuset fra 2028, og formannskapets endringer bruker litt mer av det. Samtidig bruker planen mer av premiefondet i KLP på fire år enn det som står der ved utgangen av 2026. Kommunedirektøren venter påfyll. Uteblir det, blir hullet større.",
+   "text": "Disposisjonsfondet dekker minuset fra 2028, og formannskapets endringer bruker litt mer av det. Samtidig bruker planen mer av premiefondet i KLP på fire år enn det som står der ved utgangen av 2026. Kommunedirektøren venter påfyll. Uteblir det, kan hullet bli større.",
    "facts": [
     "rs-minus",
     "rs-innst",
@@ -123,9 +122,9 @@
    ]
   },
   {
-   "title": "Omsorgen trenger folk, ikke bare penger",
+   "title": "SSB venter færre fra 19 til 66 år for hver av de eldste",
    "kind": "analyse",
-   "text": "I 2026 er det {per80:2026} innbyggere fra 19 til 66 år for hver på 80 år og eldre. I 2030 blir det {per80:2030}, etter SSBs framskriving. Andelen årsverk i omsorgen med helsefaglig utdanning var lavere enn landet i 2025. Mange små bofellesskap gjør det vanskeligere å bruke de samme ansatte flere steder.",
+   "text": "I 2026 er det {per80:2026} innbyggere fra 19 til 66 år for hver på 80 år og eldre. I 2030 blir det {per80:2030}, etter SSBs framskriving. Andelen årsverk i omsorgen med helsefaglig utdanning var lavere enn landet i 2025. Kommunedirektøren skriver at det er utfordrende å drive så mange og små bofellesskap.",
    "facts": [
     "per80:2026",
     "per80:2030",
@@ -134,9 +133,9 @@
    ]
   },
   {
-   "title": "Moelv skal bygges ut før alt er avklart",
+   "title": "Utbygging i Moelv er foreslått før alt er avklart",
    "kind": "analyse",
-   "text": "Planen har penger til veier og byutvikling i Moelv på grunn av sykehuset. Endelig investeringsbeslutning for sykehuset var ventet i 2027, ifølge Helse Sør-Øst. Løsningen for avløpet fra Moelv er heller ikke valgt. De tre sakene bør ses samlet.",
+   "text": "Forslaget har penger til veier og byutvikling i Moelv på grunn av sykehuset. Endelig investeringsbeslutning for sykehuset var ventet i 2027, ifølge Helse Sør-Øst. Løsningen for avløpet fra Moelv er heller ikke valgt.",
    "facts": [
     "rs-moelv",
     "rs-inv",
@@ -150,18 +149,19 @@
    "when": "Våren 2027, før rammene for 2028",
    "why": {
     "kind": "analyse",
-    "text": "Kommunen når ikke egne mål for driftsresultat, fond eller renter og avdrag i noen av årene i planen. Om lag 55 av 70 årsverk er tatt ut, og formannskapet ville veie flere kutt mot tjenester og vekst.",
+    "text": "Kommunen når ikke egne mål for driftsresultat, fond eller renter og avdrag i noen av årene i planen. Det meste av de planlagte kuttene i årsverk er tatt, og formannskapet ville veie flere kutt mot tjenester og vekst. Kommunedirektøren skriver at Statsforvalteren er bekymret for at tiltakene ikke kommer raskt nok.",
     "facts": [
      "rs-mal",
-     "rs-70"
+     "rs-70",
+     "rs-statsf"
     ]
    },
    "options": [
     {
      "field": "Investering",
      "title": "Skyv eller krymp rådhuset eller ungdomsskolen",
-     "gives": "Kan holde gjelden nærmere taket. Mesteparten av pengene ligger i 2029 og 2030.",
-     "costs": "Elever og ansatte må vente på nye bygg, og gamle bygg må holdes i drift lenger.",
+     "gives": "Kan holde gjelden nærmere taket.",
+     "costs": "Elever og ansatte kan måtte vente på nye bygg.",
      "facts": [
       "rs-regel",
       "rs-bygg"
@@ -180,8 +180,8 @@
     {
      "field": "Økonomi",
      "title": "Sett av økte statlige inntekter til fondet",
-     "gives": "Kan gi mer å gå på fra 2028. Kommunedirektøren rår til det.",
-     "costs": "Pengene kan da ikke gå til skole eller omsorg nå. Minuset i driften blir ikke borte.",
+     "gives": "Kan gi mer å gå på fra 2028, og er det kommunedirektøren rår til.",
+     "costs": "Pengene kan da ikke gå til skole eller omsorg nå.",
      "facts": [
       "rs-stat",
       "rs-minus"
@@ -214,10 +214,20 @@
     {
      "field": "Arbeid",
      "title": "La bofellesskap som ligger nær hverandre, dele ansatte",
-     "gives": "Kan komme raskere i gang enn et nybygg, og beboerne kan bli boende.",
-     "costs": "Beboerne møter flere ansikter. Det gir ingen nye leiligheter.",
+     "gives": "Beboerne kan bli boende.",
+     "costs": "Beboerne kan møte flere ansikter, og tallet på leiligheter er det samme.",
      "facts": [
       "rs-bofel",
+      "rs-nye"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Prøv den nye velferdsteknologien hos dem som kan bo i egen bolig",
+     "gives": "Kan gi noen et alternativ til bofellesskap.",
+     "costs": "Krever penger til drift, og noen trenger fortsatt ansatte rundt seg.",
+     "facts": [
+      "rs-tekno",
       "rs-nye"
      ]
     }
@@ -228,7 +238,7 @@
    "when": "Etter utredningen i 2027",
    "why": {
     "kind": "analyse",
-    "text": "Det er varslet krav om nitrogenrensing i Moelv fra 2031. Årsgebyret for avløp var allerede høyere enn landet i 2025.",
+    "text": "Det er varslet krav om nitrogenrensing i Moelv fra 2031. Det er ikke bestemt om noen av løsningene som utredes, kan brukes. Årsgebyret for avløp var allerede høyere enn landet i 2025.",
     "facts": [
      "rs-rens",
      "gebyr"
@@ -239,7 +249,7 @@
      "field": "Teknikk",
      "title": "Bygg eget anlegg i Ringsaker",
      "gives": "Kan gi egen styring og rom for vekst i Moelv.",
-     "costs": "Kommunen får hele ansvaret for investering og drift, og gebyrene kan øke.",
+     "costs": "Kommunen får hele ansvaret, og gebyrene kan øke.",
      "facts": [
       "rs-rens",
       "gebyr"
@@ -257,7 +267,7 @@
     {
      "field": "Ledningsnett",
      "title": "Hold regnvann og smeltevann ute først",
-     "gives": "Kan gjøre behovet for rensing mindre.",
+     "gives": "Kan gjøre det lettere å holde rensekravene.",
      "costs": "Nettet fornyes i halvparten av måltakten, så det krever mer penger og graving.",
      "facts": [
       "rs-fremmed",
@@ -269,8 +279,8 @@
  ],
  "unsure": [
   "Kommunestyret skulle behandle budsjettet 16. desember 2026. KI fant ikke vedtaket på kommunens åpne sider 29. desember. Tall og punkter kan være endret.",
-  "Budsjettet bygger på regjeringens forslag fra oktober. KI har ikke funnet hva Stortingets vedtak endret for kommunens plan.",
-  "Kommunen skriver at beløpet til ny ungdomsskole skal justeres når kostnadsoverslaget er klart. Gjelden kan derfor bli en annen enn planen viser."
+  "Budsjettet bygger på regjeringens forslag fra oktober. Rammetilskuddet ble høyere etter Stortingets vedtak, og KI har ikke funnet om planen er endret.",
+  "Kommunen skriver at beløpet til ny ungdomsskole skal justeres når kostnadsoverslaget er klart. Da kan gjelden bli en annen enn planen viser."
  ],
  "own_facts": {
   "rs-minus": {
@@ -331,7 +341,7 @@
   },
   "rs-bofel": {
    "source": "rs-bla",
-   "statement": "110 personer med nedsatt funksjonsevne bor i 21 bofellesskap. Kommunedirektøren skriver at det er utfordrende å drive så mange og små, og peker på felles bemanning og større enheter.",
+   "statement": "Over hundre personer med nedsatt funksjonsevne bor i bofellesskap. Kommunedirektøren skriver at det er utfordrende å drive så mange og små, og peker på felles bemanning og større enheter.",
    "quotes": [
     "Det er til sammen 110 personer med nedsatt funksjonsevne som bor i bofellesskap.",
     "Det er utfordrende å drifte så mange og så små bofellesskap, og utfordringen er ikke bare økonomisk.",
@@ -372,10 +382,11 @@
   },
   "rs-sak": {
    "source": "rs-bla",
-   "statement": "Kommunedirektøren så for seg en sak om bruken av ledig plass i skolene i sør helt mot slutten av planperioden, uten forslag om å endre skolestrukturen.",
+   "statement": "Kommunedirektøren så for seg en sak om bruken av ledig plass i skolene i sør helt mot slutten av planperioden, uten forslag om å endre skolestrukturen. Saken følger opp et vedtak kommunestyret har gjort.",
    "quotes": [
     "En ser for seg en sak helt mot slutten av økonomiplanperioden hvor vedtaket følges opp som bestemt.",
-    "Kommunedirektøren har til kommunestyret på rammekonferansen signalisert at en administrativt ikke ser for seg å fremme forslag om endringer i skolestrukturen som del av denne saken."
+    "Kommunedirektøren har til kommunestyret på rammekonferansen signalisert at en administrativt ikke ser for seg å fremme forslag om endringer i skolestrukturen som del av denne saken.",
+    "Kommunestyret fattet ved budsjettbehandling for 2025 vedtak som bl.a. lød slik: «23. Det legges fram sak i løpet av økonomiplanperioden 2025-2028 hvor det utredes hvordan en kan utnytte egnet og ledig kapasitet"
    ]
   },
   "rs-moelv": {
@@ -387,10 +398,11 @@
   },
   "rs-rens": {
    "source": "rs-bla",
-   "statement": "Det er varslet krav om nitrogenrensing ved Moelv renseanlegg fra 2031. Kommunen utreder eget anlegg eller å sende avløpet til Hias.",
+   "statement": "Det er varslet krav om nitrogenrensing ved Moelv renseanlegg fra 2031. Kommunen utreder eget anlegg eller å sende avløpet til Hias. Det er ikke bestemt om noen av løsningene kan brukes.",
    "quotes": [
     "Det er varslet krav om nitrogenrensing ved Moelv renseanlegg fra 2031.",
-    "Kommunen utreder to hovedalternativer; eget renseanlegg i Ringsaker eller overføring av avløpsvann til Hias. Valg av løsning vil ha stor betydning for framtidige investeringer"
+    "Kommunen utreder to hovedalternativer; eget renseanlegg i Ringsaker eller overføring av avløpsvann til Hias. Valg av løsning vil ha stor betydning for framtidige investeringer",
+    "Det er ikke besluttet om noen av løsningene kan brukes eller om det må utredes flere alternativer."
    ]
   },
   "rs-fremmed": {
@@ -425,7 +437,7 @@
   },
   "rs-70": {
    "source": "rs-form",
-   "statement": "Målet er 70 færre årsverk innen 2027, og om lag 55 er tatt ut. Formannskapet innstilte på at flere kutt må vurderes opp mot gode tjenester og vekst.",
+   "statement": "Kommunen har et mål om færre årsverk innen 2027, og det meste av nedgangen er gjennomført. Formannskapet innstilte på at flere kutt må vurderes opp mot gode tjenester og vekst.",
    "quotes": [
     "Det legges til grunn at bemanningen er redusert med om lag 55 årsverk, og at eventuelle ytterligere reduksjoner må vurderes opp mot behovet for å opprettholde gode tjenester og gjennomføre kommunens vedtatte satsinger på vekst og utvikling.",
     "Kommunestyret viser til vedtaket om en resultatforbedringsplan med mål om reduksjon av 70 årsverk innen 2027."
@@ -452,6 +464,20 @@
    "statement": "Helse Sør-Øst skrev i desember 2025 at forprosjektet for Mjøssykehuset skal gi grunnlag for endelig investeringsbeslutning i 2027.",
    "quotes": [
     "Forprosjektet skal gi grunnlag for endelig investeringsbeslutning i 2027."
+   ]
+  },
+  "rs-tekno": {
+   "source": "rs-bla",
+   "statement": "Kommunen skaffet en felles løsning for velferdsteknologi høsten 2026. Kommunedirektøren skriver at den gir muligheter, men også et behov for mer kapasitet til drift og vedlikehold.",
+   "quotes": [
+    "Det ble anskaffet en helhetlig fellesløsning for velferdsteknologi høsten 2026. Dette vil gi muligheter til å ta i bruk denne typen teknologi, men vil også skape et fremtidig behov for å styrke kapasiteten for forvaltning, drift og vedlikehold av disse tjenestene."
+   ]
+  },
+  "rs-statsf": {
+   "source": "rs-bla",
+   "statement": "Kommunedirektøren skriver at Statsforvalteren er bekymret for at det ikke settes inn nødvendige og tilstrekkelige tiltak raskt nok.",
+   "quotes": [
+    "Statsforvalteren er bekymret for at det ikke settes inn nødvendige og tilstrekkelige tiltak raskt nok"
    ]
   }
  },

@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "formannskapets innstilling til budsjett og handlingsprogram",
@@ -12,7 +12,7 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Formannskapet vil ha nytt sykehjem i 2030. Før det kom med, var resultatet da regnet til null.",
+  "text": "Kommunedirektøren regnet resultatet i 2030 til null. Så foreslo formannskapet nytt sykehjem.",
   "facts": [
    "en-sykehjem",
    "en-null",
@@ -70,7 +70,7 @@
    }
   },
   {
-   "title": "Mindre penger til oppvekst",
+   "title": "Kutt i rammen til oppvekst",
    "when": "2027 til 2030",
    "status": "foreslått",
    "until": null,
@@ -116,7 +116,7 @@
    }
   },
   {
-   "title": "Hvem skal ha ansvaret for legevakten?",
+   "title": "Skal små kommuner slå seg sammen, og hvem skal ha legevakten?",
    "when": "Høringsfrist 2. februar 2027",
    "status": "på høring",
    "until": "2027-02-02",
@@ -152,7 +152,7 @@
    ]
   },
   {
-   "title": "Gjelden er lav, men renten på den stiger",
+   "title": "Gjelden er lavere enn i landet, men rentene blir dyrere",
    "kind": "analyse",
    "text": "Netto lånegjeld var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet. Likevel venter kommunedirektøren at rentekostnadene nær dobles fra 2027 til 2030, mest fordi tre avtaler om fast rente går ut. Lånene til sykehjemmet kommer i tillegg.",
    "facts": [
@@ -166,7 +166,7 @@
   {
    "title": "Fondet er mindre fritt enn det ser ut",
    "kind": "analyse",
-   "text": "Disposisjonsfondet var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Kommunen skriver at om lag halvparten er satt av til premieavvik på pensjon. Uten den delen er fondet under kommunens eget mål. Det er dette fondet formannskapet foreslo å bruke av.",
+   "text": "Disposisjonsfondet var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Kommunen skriver at om lag halvparten er satt av til premieavvik på pensjon. Uten den delen er fondet under kommunens eget mål. Formannskapet foreslo lavere overskudd eller bruk av dette fondet.",
    "facts": [
     "key:free_reserve:2025",
     "land:free_reserve:2025",
@@ -178,10 +178,10 @@
  "decisions": [
   {
    "title": "Hvordan skal nye sykehjemsplasser betales?",
-   "when": "Før byggingen starter i 2028",
+   "when": "Før byggestart, som er foreslått i 2028",
    "why": {
     "kind": "analyse",
-    "text": "Formannskapets forslag bruker overskudd eller fond til å dekke faste utgifter. Det kan ikke fortsette i mange år.",
+    "text": "Formannskapets forslag dekker det meste av de faste utgiftene med overskudd eller fond. Penger fra fondet kan brukes én gang, mens utgiftene kommer hvert år.",
     "facts": [
      "en-fondsbruk",
      "en-premie"
@@ -209,7 +209,7 @@
      ]
     },
     {
-     "field": "Teknologi og hjemmetjeneste",
+     "field": "Teknologi",
      "title": "Styrk digital hjemmesykepleie før dere fastsetter tallet på plasser",
      "gives": "Flere kan få hjelp hjemme, og behovet for nye årsverk kan bli mindre.",
      "costs": "Det erstatter ikke sykehjem for dem som trenger pleie hele døgnet.",
@@ -225,7 +225,7 @@
    "when": "Før den første avtalen om fast rente går ut i 2028",
    "why": {
     "kind": "analyse",
-    "text": "Renten øker mens driftsresultatet går mot null. Hver krone ekstra i rente må da tas fra tjenester eller sparing.",
+    "text": "Kommunedirektøren venter høyere rentekostnader, og regnet driftsresultatet i 2030 til null. Blir renten enda høyere, må pengene tas fra tjenester, sparing eller nye inntekter.",
     "facts": [
      "en-rente",
      "en-null"

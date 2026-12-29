@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "kommunedirektørens forslag til budsjett og økonomiplan",
@@ -72,7 +72,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Undersøkelsene av lokale løsninger har ikke gitt nok vann. Forslaget setter av penger i 2027 til å lage et grunnlag for valget. Den store utgiften ligger i 2029.",
+    "text": "Undersøkelsene av lokale løsninger har så langt ikke gitt nok vann. Forslaget setter av penger i 2027 til å lage et grunnlag for valget. Den store utgiften ligger i 2029.",
     "facts": [
      "valg-vann",
      "reserve"
@@ -80,7 +80,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Reservevann er satt opp med mer penger enn bolig- og helsestruktur i planen. Valget i 2027 får følger for både gebyrene og gjelden.",
+    "text": "Reservevann er satt opp med mer penger enn bolig- og helsestruktur i planen. Valget av løsning får følger for både gebyrene og gjelden.",
     "facts": [
      "reserve",
      "bolig",
@@ -104,10 +104,9 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Aremark har {pop:all:2026} innbyggere. Hva vil dere svare? Svaret henger sammen med planene for sykehjem og omsorgsboliger.",
+    "text": "Aremark har {pop:all:2026} innbyggere. Hva vil dere svare?",
     "facts": [
      "pop:all:2026",
-     "bolig-hva",
      "nou12"
     ]
    }
@@ -116,7 +115,7 @@
  "patterns": [
   {
    "kind": "analyse",
-   "text": "Rammen til omsorg er like stor hvert år fra 2027 til 2030. Samtidig venter SSB at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030 og {pop:80+:2040} i 2040. I 2025 kostet omsorgen mer per innbygger enn i Halden, Rakkestad og Marker, også når tallet er justert for behov.",
+   "text": "Rammen til omsorg er like stor hvert år fra 2027 til 2030. Samtidig venter SSB at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030 og {pop:80+:2040} i 2040. I 2025 kostet omsorgen mer per innbygger enn i Halden, Rakkestad og Marker, når tallene er justert for behov.",
    "facts": [
     "oms-flat",
     "pop:80+:2026",
@@ -124,7 +123,7 @@
     "pop:80+:2040",
     "oms-nabo"
    ],
-   "title": "Flere eldre, men samme ramme til omsorg"
+   "title": "Flere eldre, men flat ramme til omsorg i planen"
   },
   {
    "kind": "analyse",
@@ -165,8 +164,8 @@
     {
      "field": "Omsorg",
      "title": "Felles ansattbase og årsturnus i omsorgen",
-     "gives": "Kan gi mindre kostbar innleie. Kommunen vurderer dette fra før.",
-     "costs": "Ansatte må arbeide flere steder. Brukerne kan møte flere ulike ansatte.",
+     "gives": "Kan gi mindre kostbar innleie.",
+     "costs": "Ansatte kan måtte arbeide flere steder. Brukerne kan møte flere ulike ansatte.",
      "facts": [
       "oms-tiltak"
      ]
@@ -223,6 +222,16 @@
      "facts": [
       "bolig-hva",
       "gjeld"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Prøv digital hjemmeoppfølging før størrelsen på nye bygg bestemmes",
+     "gives": "Kan la flere bo hjemme lenger og vise hvor mange plasser dere trenger.",
+     "costs": "Utstyr og opplæring koster. Noen vil fortsatt trenge sykehjem.",
+     "facts": [
+      "oms-digi",
+      "bolig-hva"
      ]
     }
    ]
@@ -456,6 +465,14 @@
    "quotes": [
     "Art (kode) | Art (navn) | Regnskap2025 | Opprinnelig budsjett2026 | Rev. budsjett2026 | 2027 | 2028 | 2029 | 2030",
     "19400 | Bruk av disposisjonsfond | -2 239 | 0 | -400 | 0 | -2 670 | -5 176 | -7 400"
+   ]
+  },
+  "oms-digi": {
+   "source": "oms",
+   "statement": "Kommunen planlegger i 2027 å bli med i et innkjøpssamarbeid om digital hjemmeoppfølging. Et mål med velferdsteknologien er at flere kan bo hjemme lenger.",
+   "quotes": [
+    "Målet er å legge til rette for at flere kan mestre egen hverdag og bo hjemme lenger, samtidig som teknologien kan bidra til tidligere innsats",
+    "I 2027 planlegges deltakelse i et nytt innkjøpssamarbeid med Helsefellesskapet Østfold og Sykehuset Østfold om digital hjemmeoppfølging."
    ]
   }
  },

@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "council",
  "written_on": "2026-12-29",
  "headline": {
@@ -30,9 +30,18 @@
   },
   {
    "kind": "fakta",
-   "text": "Kommuneområdene holdt seg ikke innenfor budsjettet i 2026. Høyere frie inntekter og lavere pensjonskostnader dekket det meste.",
+   "text": "Kommuneområdene holdt seg ikke innenfor budsjettet i 2026. Høyere frie inntekter og lavere pensjonskostnader dekket det meste, og kommunedirektøren venter et resultat om lag som budsjettert.",
    "facts": [
     "r-merforbruk"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere må velge hvordan dere omstiller før 2028, og hvordan regningen for Bodal skal fordeles.",
+   "facts": [
+    "r-omst",
+    "r-bodal",
+    "r-gebyrsak"
    ]
   }
  ],
@@ -51,7 +60,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Rammen er om lag halvannen gang det som sto i forrige økonomiplan. Fastpris senker risikoen, men dekker ikke alt. En del betales fra disposisjonsfondet, sparepengene deres.",
+    "text": "Rammen er om lag halvannen gang det som sto i forrige økonomiplan. En del betales fra disposisjonsfondet, sparepengene deres.",
     "facts": [
      "r-ramme",
      "r-280",
@@ -87,14 +96,14 @@
    "until": "2027-12-31",
    "fact": {
     "kind": "fakta",
-    "text": "Buss skal erstatte toget. Ordførerne langs linjen har bedt samferdselsministeren om et møte.",
+    "text": "Buss skal erstatte toget. Ordførerne langs linjen har møtt samferdselsministeren om saken.",
     "facts": [
      "r-tog"
     ]
    },
    "here": {
     "kind": "analyse",
-    "text": "Ordførerne skriver at mange trenger toget til jobb og skole. Spør også arbeidsgivere og elever hva de trenger mens bussen går.",
+    "text": "Ordførerne skriver at mange trenger toget til jobb og skole.",
     "facts": [
      "r-tog2"
     ]
@@ -115,7 +124,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Rakkestad har {pop:all:2026} innbyggere og skal bygge sykehjem. Avklar i januar om dere vil svare.",
+    "text": "Rakkestad har {pop:all:2026} innbyggere og skal bygge sykehjem.",
     "facts": [
      "pop:all:2026",
      "r-syk",
@@ -128,17 +137,19 @@
   {
    "title": "Tilskuddet faller mens renter og avdrag øker",
    "kind": "analyse",
-   "text": "Integreringstilskuddet er i planen ventet å falle til om lag en firedel fra 2027 til 2030. Netto utgifter til renter og avdrag øker samtidig med nær halvparten. Kommunedirektøren skriver at balansen i 2027 delvis bygger på midlertidige forhold. Nye faste utgifter i 2027 kan derfor bli vanskelige å bære.",
+   "text": "SSB viser at netto renter tok {key:net_interest:2025} prosent av inntektene i 2025, nær det samme som i landet. I planen øker netto utgifter til renter og avdrag med nær halvparten fra 2027 til 2030. Samtidig venter kommunen at integreringstilskuddet faller til om lag en firedel. Kommunedirektøren skriver at balansen i 2027 delvis bygger på midlertidige forhold.",
    "facts": [
+    "key:net_interest:2025",
+    "land:net_interest:2025",
     "r-integr",
     "r-finans",
     "r-midl"
    ]
   },
   {
-   "title": "Flere eldre, men samme ramme til helse",
+   "title": "Flere eldre, men flat ramme til helse etter 2027",
    "kind": "analyse",
-   "text": "Rammen til Helse og mestring står med samme beløp hvert år til 2030. SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030 og {pop:80+:2040} i 2040. Kommunen vil møte behovet med flere tjenester enn sykehjem. Be om å få se hva det koster hjemme hos folk.",
+   "text": "Rammen til Helse og mestring øker i 2027, men står så med samme beløp hvert år til 2030. SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030 og {pop:80+:2040} i 2040. Kommunen vil møte behovet med flere tjenester enn sykehjem.",
    "facts": [
     "r-hramme",
     "pop:80+:2026",
@@ -150,12 +161,12 @@
   {
    "title": "Mindre til støtte i skolen, mer til et nytt team",
    "kind": "analyse",
-   "text": "Skolene får mindre til spesialpedagogisk støtte. Samtidig skriver kommunen at flere barn trenger ekstra oppfølging, og et nytt mestringsteam skal hjelpe også i skolen. Teamet skal favne både barn og voksne. Avklar hvor mye av tiden skolene får.",
+   "text": "Skolene får mindre til spesialpedagogisk støtte. Kommunestyret la til en halv million kroner til skoleområdet i 2027, blant annet til frukt. Kommunen skriver at flere barn trenger ekstra oppfølging, og et nytt mestringsteam skal hjelpe også i skolen.",
    "facts": [
     "r-ito",
     "r-behov",
     "r-team",
-    "r-team2"
+    "r-skole"
    ]
   }
  ],
@@ -176,7 +187,7 @@
      "field": "Arbeid",
      "title": "Planlegg bemanningen i sykehjem, omsorgsboliger og hjemmetjeneste samlet",
      "gives": "Kan gi bedre bruk av fagfolk når sykehjemmet åpner.",
-     "costs": "Ansatte må jobbe flere steder, og opplæring koster først.",
+     "costs": "Ansatte kan måtte jobbe flere steder, og opplæring koster først.",
      "facts": [
       "r-torn"
      ]
@@ -192,13 +203,13 @@
      ]
     },
     {
-     "field": "Skatt",
-     "title": "Avgjør bunnfradraget i eiendomsskatten sammen med omstillingen",
-     "gives": "Dere ser hva lavere skatt betyr for tjenestene.",
-     "costs": "Boligeiere må vente på svar, og kan få nei.",
+     "field": "Teknologi",
+     "title": "Ta i bruk digitale verktøy for å planlegge vakter og hjemmebesøk",
+     "gives": "Kan gi mindre reisetid og bedre bruk av de ansatte.",
+     "costs": "Lisenser og opplæring koster før gevinsten eventuelt kommer.",
      "facts": [
-      "r-bunn",
-      "r-omst"
+      "r-digi",
+      "r-torn"
      ]
     }
    ]
@@ -257,7 +268,7 @@
    "options": [
     {
      "field": "Skole",
-     "title": "Bruk grupper bare der lærerne mener det er forsvarlig",
+     "title": "Bruk grupper der lærerne mener det er forsvarlig",
      "gives": "Kan gi flere elever hjelp av samme lærer.",
      "costs": "Innsparingen kan bli mindre enn budsjettert.",
      "facts": [
@@ -278,7 +289,7 @@
     {
      "field": "Økonomi",
      "title": "Ta bort innsparingen, og sett av litt mindre til fondet",
-     "gives": "Elevene beholder dagens oppfølging.",
+     "gives": "Kan gi elevene samme oppfølging som i dag.",
      "costs": "Bufferen blir mindre når gjelden øker.",
      "facts": [
       "r-ito",
@@ -308,7 +319,7 @@
    "statement": "Et forslag om å ta det nye sykehjemmet på Bergenhus ut av budsjettet og økonomiplanen falt i kommunestyret.",
    "quotes": [
     "Kommunestyret tar investeringen i nytt sykehjem på Bergenhus ut av investeringsbudsjettet for",
-    "falt med 5 mot 20 stemmer"
+    "forslag med 5 mot 20 stemmer"
    ]
   },
   "r-gjeld": {
@@ -329,7 +340,7 @@
   },
   "r-omst": {
    "source": "utv",
-   "statement": "Kommunedirektøren anslår at kommunen må omstille for 20 til 30 millioner kroner, og at behovet blir større fra 2028.",
+   "statement": "Kommunedirektøren anslår at kommunen må omstille for mellom tjue og tretti millioner kroner, og at behovet blir større fra 2028.",
    "quotes": [
     "Omstillingsbehovet er anslått til 20–30 millioner kroner og vil forsterkes fra 2028.",
     "2027 må benyttes aktivt til å forberede og gjennomføre nødvendige tilpasninger."
@@ -344,7 +355,7 @@
   },
   "r-fond": {
    "source": "sam",
-   "statement": "Kommunedirektøren foreslo å bruke 20 millioner kroner av disposisjonsfondet på sykehjemmet i 2027 og å sette av nær 16 millioner. Fondet er ventet å holde seg over kommunens mål til 2030.",
+   "statement": "Kommunedirektøren foreslo å bruke tjue millioner kroner av disposisjonsfondet på sykehjemmet i 2027 og å sette av noe mindre. Kommunedirektøren kaller fondets nivå tilfredsstillende i hele planperioden hvis avsetningene gjennomføres.",
    "quotes": [
     "I 2027 foreslås det å avsette 15,849 millioner kroner til disposisjonsfond. Samtidig foreslås det å benytte 20 millioner kroner fra disposisjonsfondet til delfinansiering av nytt sykehjem.",
     "Dersom disse avsetningene gjennomføres som forutsatt, vil disposisjonsfondet være på et tilfredsstillende nivå gjennom hele planperioden."
@@ -352,10 +363,11 @@
   },
   "r-merforbruk": {
    "source": "sam",
-   "statement": "Kommuneområdene holdt seg ikke innenfor budsjettet i 2026 og måtte få tilført midler. Høyere frie inntekter og lavere pensjonskostnader dekket det meste.",
+   "statement": "Kommuneområdene holdt seg ikke innenfor budsjettet i 2026 og måtte få tilført midler. Høyere frie inntekter og lavere pensjonskostnader dekket det meste. Kommunedirektøren venter likevel et resultat om lag som i det vedtatte budsjettet.",
    "quotes": [
     "Økonomirapporteringen viser at kommuneområdene ikke har klart å holde seg innenfor tildelte budsjettrammer, og det har vært nødvendig å tilføre områdene midler i løpet av 2026.",
-    "Merforbruket er hovedsakelig dekket gjennom økte frie inntekter og reduserte pensjonskostnader."
+    "Merforbruket er hovedsakelig dekket gjennom økte frie inntekter og reduserte pensjonskostnader.",
+    "Kommunedirektøren vurderer det som sannsynlig at Rakkestad kommune vil kunne avlegge et regnskap for 2026 med et mindreforbruk på om lag samme nivå som opprinnelig vedtatt budsjett."
    ]
   },
   "r-midl": {
@@ -367,14 +379,14 @@
   },
   "r-integr": {
    "source": "hoved",
-   "statement": "Integreringstilskuddet er ventet å falle fra 17,0 millioner kroner i 2027 til 4,3 millioner i 2030.",
+   "statement": "Integreringstilskuddet er ventet å falle hvert år, til om lag en firedel av 2027-nivået i 2030.",
    "quotes": [
     "Det er budsjettert med samlede integreringstilskudd på 17,0 millioner kroner i 2027. Inntektene forventes deretter å reduseres til 13,9 millioner kroner i 2028, 7,8 millioner kroner i 2029 og 4,3 millioner kroner i 2030."
    ]
   },
   "r-finans": {
    "source": "hoved",
-   "statement": "Netto finansutgifter er planlagt å øke fra om lag 74 millioner kroner i 2027 til om lag 108 millioner i 2030.",
+   "statement": "Netto finansutgifter er planlagt å øke med nær halvparten fra 2027 til 2030, til over hundre millioner kroner.",
    "quotes": [
     "| Regnskap 2025 | Oppr. bud. i fjor 2026 | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030\nRenteinntekter",
     "Netto finansinntekter/finansutgifter | 57 626 | 60 448 | 73 837 | 95 499 | 103 791 | 107 805"
@@ -391,7 +403,7 @@
   },
   "r-ramme": {
    "source": "inv",
-   "statement": "Rammen for sykehjemmet er 424 millioner kroner. En fastpriskontrakt senker risikoen, men dekker ikke alle kostnader.",
+   "statement": "Rammen for sykehjemmet er godt over fire hundre millioner kroner. En fastpriskontrakt senker risikoen, men dekker ikke alle kostnader.",
    "quotes": [
     "Den totale investeringsrammen for nytt sykehjem utgjør 424 millioner kroner, inkludert 32 millioner avsatt i 2026.",
     "Fastpriskontrakten reduserer kommunens risiko for kostnadsøkninger innenfor det avtalte leveranseomfanget. Kommunens samlede prosjektkostnad omfatter også kostnader utenfor entreprisen og avsetninger til usikkerhet."
@@ -399,7 +411,7 @@
   },
   "r-280": {
    "source": "syk",
-   "statement": "I økonomiplanen for 2026–2029 var det satt av 280 millioner kroner til sykehjemmet.",
+   "statement": "I økonomiplanen for 2026–2029 var det satt av nær tre hundre millioner kroner til sykehjemmet.",
    "quotes": [
     "Avsatt i økonomiplan 2026 – 2029 - 280 millioner kroner"
    ]
@@ -471,11 +483,11 @@
    ]
   },
   "r-tog": {
-   "source": "tog",
-   "statement": "Toget på Østfoldbanens østre linje skal erstattes med buss fram til sommeren, kanskje til desember 2027. Ordførerne langs linjen har bedt om et møte med samferdselsministeren.",
+   "source": "tog3",
+   "statement": "Toget på Østfoldbanens østre linje skal erstattes med buss fram til sommeren, kanskje til desember 2027. Ordførerne langs linjen har hatt et møte med samferdselsministeren.",
    "quotes": [
     "Togtilbudet på Østfoldbanens østre linje, linje R22, skal erstattes med buss frem til sommeren. Innstillingen kan bli forlenget til desember 2027.",
-    "Ordførerne i kommunene Rakkestad, Indre Østfold, Marker, Skiptvet og Nordre Follo ber om et snarlig møte med samferdselsministeren."
+    "Torsdag var ordførerne fra Rakkestad, Indre Østfold, Marker, Skiptvet og Nordre Follo på et møte med samferdselsministeren."
    ]
   },
   "r-tog2": {
@@ -488,9 +500,10 @@
   },
   "r-hramme": {
    "source": "helse",
-   "statement": "Rammen til Helse og mestring står med samme beløp hvert år fra 2027 til 2030.",
+   "statement": "Rammen til Helse og mestring øker fra opprinnelig budsjett til 2027, og står så med samme beløp hvert år til 2030.",
    "quotes": [
     "Beskrivelse tiltak | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Opprinnelig budsjett | 121 707 | 121 707 | 121 707 | 121 707",
     "Ramme 2027-2030 | 130 324 | 130 324 | 130 324 | 130 324"
    ]
   },
@@ -503,7 +516,7 @@
   },
   "r-ito": {
    "source": "oppv",
-   "statement": "Oppvekst får mindre til spesialpedagogisk støtte i 2027, og i tillegg en innsparing på 500 000 kroner i individuelt tilrettelagt opplæring.",
+   "statement": "Oppvekst får mindre til spesialpedagogisk støtte i 2027, og i tillegg en innsparing på en halv million kroner i individuelt tilrettelagt opplæring.",
    "quotes": [
     "Reduksjon - spesialpedagogisk støtteLenke åpnes i sprettoppvindu | -1 250 | -2 750 | -2 750 | -2 750",
     "Mer effektiv ressursutnyttelse innen individuelt tilrettelagt opplæringLenke åpnes i sprettoppvindu | -500 | -500 | -500 | -500"
@@ -539,18 +552,26 @@
     "Innen individuelt tilrettelagt opplæring foreslås det, der det er pedagogisk forsvarlig, å organisere oppfølgingen i mindre elevgrupper framfor én-til-én-oppfølging i klasserommet."
    ]
   },
-  "r-bunn": {
-   "source": "vedtak",
-   "statement": "Kommunestyret har bedt om en utredning av bunnfradrag i eiendomsskatten for boliger og fritidsboliger før budsjettet for 2028.",
-   "quotes": [
-    "Kommunestyret ber kommunedirektøren utrede innføring av bunnfradrag i eiendomsskatten for boliger"
-   ]
-  },
   "r-team2": {
    "source": "velf",
    "statement": "Mestringsteamet skal følge opp både barn, unge og voksne.",
    "quotes": [
     "ambulant, tverrfaglig mestringsteam som skal gi tidlig, fleksibel og målrettet oppfølging til barn, unge og voksne med behov for særskilt støtte i hverdagen."
+   ]
+  },
+  "r-skole": {
+   "source": "nyhet",
+   "statement": "Kommunestyret satte av en halv million kroner til skoleområdet i 2027. Beløpet skal blant annet dekke frukt på ungdomsskolen.",
+   "quotes": [
+    "Det avsettes kr 500 000 til skoleområdet i budsjettet for 2027.",
+    "Beløpet skal blant annet dekke fruktordningen for elever ved ungdomsskolen 2027."
+   ]
+  },
+  "r-digi": {
+   "source": "helse",
+   "statement": "Kommunen skriver at hjemmetjeneste, institusjon, omsorgsboliger, frivillige og pårørende skal samhandle tett, blant annet med digitale verktøy.",
+   "quotes": [
+    "Hjemmetjeneste, institusjon, omsorgsboliger med heldøgns bemanning, frivillige og pårørende skal samhandle tett gjennom felles arenaer, digitale verktøy og en felles forståelse av mål og ansvar."
    ]
   }
  },
@@ -625,6 +646,18 @@
    "publisher": "Marker kommune",
    "title": "Ber om krisemøte med samferdselsministeren om togtrafikken på østre linje, 14. desember 2026",
    "url": "https://www.marker.kommune.no/nyhetsarkiv/nyheter-forside/2026-12-14-ber-om-krisemote-med-samferdselsministeren-om-togtrafikken-pa-ostre-linje",
+   "read_on": "2026-12-29"
+  },
+  "nyhet": {
+   "publisher": "Rakkestad kommune",
+   "title": "Kommunens omtale av kommunestyrets vedtak 10. desember 2026 om budsjett 2027",
+   "url": "https://www.rakkestad.kommune.no/nyhetsarkiv/nyheter-forside/2026-12-11-budsjett-2027-og-okonomiplan-2027---20230-vedtatt",
+   "read_on": "2026-12-29"
+  },
+  "tog3": {
+   "publisher": "Skiptvet kommune",
+   "title": "Krisemøte med samferdselsministeren om togtrafikken på østre linje, 21. desember 2026",
+   "url": "https://www.skiptvet.kommune.no/nyhetsarkiv/nyheter/2026-12-21-krisemote-med-samferdselsministeren-om-togtrafikken-pa-ostre-linje",
    "read_on": "2026-12-29"
   }
  }

@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "council",
  "written_on": "2026-12-29",
  "generated_by": {
@@ -25,7 +25,7 @@
   },
   {
    "kind": "fakta",
-   "text": "Fondet var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Kommunedirektøren regner med at fondet holder seg over kommunens mål til 2030.",
+   "text": "Fondet var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Kommunedirektøren venter at det faller i 2026, men holder seg over kommunens mål til 2030.",
    "facts": [
     "key:free_reserve:2025",
     "land:free_reserve:2025",
@@ -34,7 +34,7 @@
   },
   {
    "kind": "analyse",
-   "text": "Presset kommer fra lånene. I kommunedirektørens plan øker netto finansutgifter med nær halvparten fra 2026 til 2030. Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, er under målet i 2029 og 2030.",
+   "text": "I kommunedirektørens plan øker netto finansutgifter med nær halvparten fra 2026 til 2030. Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, er over målet i 2027 og 2028 og under i 2029 og 2030.",
    "facts": [
     "j-finans",
     "j-resultat"
@@ -49,7 +49,7 @@
    "until": "2027-03-31",
    "fact": {
     "kind": "fakta",
-    "text": "Randsfjorden er eneste drikkevannskilde, og Mattilsynet krever en reserve. Forhandlingene med Ringerike tar lengre tid enn planlagt. Målet er å bli ferdig innen utgangen av mars.",
+    "text": "Randsfjorden er eneste drikkevannskilde, og Mattilsynet krever en reserve. Målet er å bli ferdig med forhandlingene innen utgangen av mars.",
     "facts": [
      "j-vannkrav",
      "j-vannfrist"
@@ -71,7 +71,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kommunen fikk rundt 150 innspill til planen, der NOAH vil ta imot overskuddsmasser. Uttalelser fra Statsforvalteren er ventet innen midten av januar.",
+    "text": "Kommunen fikk godt over hundre innspill til planen, der NOAH vil ta imot rene og lett forurensede masser. Uttalelser fra Statsforvalteren er ventet innen midten av januar.",
     "facts": [
      "j-bergsak",
      "j-noah"
@@ -102,7 +102,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Jevnaker har {pop:all:2026} innbyggere. Avklar i januar om dere vil svare, og hva.",
+    "text": "Jevnaker har {pop:all:2026} innbyggere. Avklar i januar hva dere vil svare.",
     "facts": [
      "pop:all:2026",
      "nou12",
@@ -114,29 +114,30 @@
  "patterns": [
   {
    "kind": "analyse",
-   "text": "Kommunen planlegger foreløpig for 24 sykehjemsplasser i tillegg til demensboligene. I kommunedirektørens plan har utvikling av Jors bare et lite beløp i 2027. Kommer plassene, kan det bety mer lån enn planen viser. SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2040} i 2040.",
+   "text": "Kommunen planlegger foreløpig for nye sykehjemsplasser på Jors, i tillegg til de vedtatte boligene for personer med demens. I kommunedirektørens plan har utvikling av Jors et lite beløp i 2027 og ingenting etterpå. Kommer plassene, kan det bety mer lån enn planen viser. SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2040} i 2040.",
    "facts": [
     "j-sykehjem",
     "j-jorsinv",
     "pop:80+:2026",
-    "pop:80+:2040"
+    "pop:80+:2040",
+    "j-demens"
    ],
    "title": "Planlagte sykehjemsplasser synes knapt i planen"
   },
   {
    "kind": "analyse",
-   "text": "Kommunedirektøren foreslo å ta bort fire institusjonsplasser midlertidig, men innsparingen står i alle årene til 2030. Kommunestyret presiserte at personale skal flyttes når plasser er ledige. SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Avklar når plassene skal tilbake.",
+   "text": "Kommunedirektøren foreslo å ta bort fire institusjonsplasser midlertidig, men innsparingen står i alle årene til 2030. Kommunestyret presiserte at personale skal flyttes når plasser er ledige. SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026.",
    "facts": [
     "j-fire",
     "j-ledig",
     "pop:80+:2026",
     "pop:80+:2030"
    ],
-   "title": "Færre plasser nå, flere eldre snart"
+   "title": "Færre plasser i planen, men SSB venter flere eldre"
   },
   {
    "kind": "analyse",
-   "text": "Kommunedirektøren foreslo mindre til barnehagene fordi det blir færre barn. SSB venter {pop:1-5:2030} barn fra 1 til 5 år i 2030, mot {pop:1-5:2026} i 2026. Kommunestyret la noe tilbake. Undersøk tallene før dere tar ned mer.",
+   "text": "Kommunedirektøren foreslo kutt i barnehagene, blant annet fordi det blir færre barn. SSB venter {pop:1-5:2030} barn fra 1 til 5 år i 2030, mot {pop:1-5:2026} i 2026. Kommunestyret la noe tilbake.",
    "facts": [
     "j-bhgkutt",
     "j-bhgtall",
@@ -144,7 +145,7 @@
     "pop:1-5:2026",
     "pop:1-5:2030"
    ],
-   "title": "Barnetallet peker ikke bare nedover"
+   "title": "SSB venter ikke færre små barn"
   }
  ],
  "decisions": [
@@ -153,7 +154,7 @@
    "when": "Før budsjettet for 2028",
    "why": {
     "kind": "analyse",
-    "text": "Kommunedirektøren venter at gjelden går over taket i 2028. Samme år ligger de største beløpene til demensboliger og svømmebasseng.",
+    "text": "Kommunedirektøren venter at gjelden går over taket i 2028, og under igjen i 2029. Taket er ikke bindende for hvert år. I 2028 ligger de største beløpene til demensboliger og svømmebasseng.",
     "facts": [
      "j-gjeld",
      "j-tak",
@@ -197,7 +198,7 @@
    "when": "Når kapasiteten vurderes i 2027 og 2028",
    "why": {
     "kind": "analyse",
-    "text": "For hver innbygger på 80 år og eldre er det {per80:2026} innbyggere fra 19 til 66 år i 2026. I 2030 blir det {per80:2030}, etter SSBs framskriving. Hjemmetjenestene trenger alt flere på jobb, skriver kommunedirektøren.",
+    "text": "For hver innbygger på 80 år og eldre er det {per80:2026} innbyggere fra 19 til 66 år i 2026. I 2030 blir det {per80:2030}, etter SSBs framskriving. Kommunedirektøren skriver at hjemmetjenestene trenger flere på jobb, og foreslo ett årsverk til.",
     "facts": [
      "per80:2026",
      "per80:2030",
@@ -207,7 +208,7 @@
    "options": [
     {
      "field": "Omsorg",
-     "title": "Sett av penger til de første 12 sykehjemsplassene",
+     "title": "Sett av penger til den første delen av sykehjemsplassene",
      "gives": "Kan gi plass når behovet kommer.",
      "costs": "Gir mer lån og høyere driftsutgifter.",
      "facts": [
@@ -240,7 +241,7 @@
    "when": "Når planen kommer til kommunestyret",
    "why": {
     "kind": "analyse",
-    "text": "Kommunestyret kan vedta planen, endre den eller si nei. Valget gjelder både næring, natur og forurensning.",
+    "text": "Kommunestyret kan vedta planen, endre den eller si nei.",
     "facts": [
      "j-bergsak",
      "j-alun",
@@ -252,7 +253,7 @@
      "field": "Næring",
      "title": "Vedta planen slik den ligger",
      "gives": "Kan gi årlig leie og ferdige næringstomter når leien er over.",
-     "costs": "Tomtene kommer først om rundt 20 år. Mange har sendt innspill til planen.",
+     "costs": "Tomtene kommer først når leien er over, om rundt to tiår.",
      "facts": [
       "j-noah",
       "j-tomter",
@@ -287,8 +288,8 @@
  ],
  "unsure": [
   "Vi har lest kommunens egen omtale av budsjettvedtaket, ikke protokollen. Tallene for gjeld, fond og resultat er fra kommunedirektørens forslag i oktober. Vi vet ikke om vedtaket endret dem.",
-  "Teksten om økonomisk utvikling har noen tall som ikke stemmer med tabellene, blant annet for fondet i 2027. Vi har brukt tabellene.",
-  "Vi har ikke lest innspillene til planen for Bergermoen."
+  "I kapitlet om økonomisk utvikling stemmer ikke tekst og tabell overalt. Vi har brukt tabellene for resultat og gjeld.",
+  "Vi har ikke sett på innspillene til planen for Bergermoen."
  ],
  "own_facts": {
   "j-vedtak": {
@@ -319,10 +320,11 @@
   },
   "j-tak": {
    "source": "ramme",
-   "statement": "Forslaget setter et tak for netto lånegjeld på 90 prosent av brutto driftsinntekter og et mål for netto driftsresultat på 1,75 prosent.",
+   "statement": "Forslaget setter et tak for netto lånegjeld og et mål for netto driftsresultat, begge regnet i prosent av brutto driftsinntekter. Måltallene er retningsgivende og ikke bindende for det enkelte år.",
    "quotes": [
     "Netto lånegjeld i % av brutto driftsinntekter skal ikke utgjøre mer enn 90 %",
-    "Kommunen skal i økonomiplanen ha et netto driftsresultat på 1,75 %"
+    "Kommunen skal i økonomiplanen ha et netto driftsresultat på 1,75 %",
+    "Måltallene er ikke bindende for det enkelte år, men skal være retningsgivende for den økonomiske utviklingen."
    ]
   },
   "j-resultat": {
@@ -344,9 +346,11 @@
   },
   "j-fond": {
    "source": "utv",
-   "statement": "Disposisjonsfondet vil ligge over kommunens mål i hele planperioden dersom planen gjennomføres.",
+   "statement": "Kommunedirektøren regner med at disposisjonsfondet faller i 2026. Det vil likevel ligge over kommunens mål i hele planperioden dersom planen gjennomføres.",
    "quotes": [
-    "Dersom det gjennomføres vil fondet ligge over målsetningen i hele planperioden."
+    "Dersom det gjennomføres vil fondet ligge over målsetningen i hele planperioden.",
+    "Ved inngangen til 2026 utgjorde fondet 180,7 millioner kroner.",
+    "Om årsresultatet for 2026 blir som budsjettert vil, fondet ved inngangen av 2027 utgjøre 104,7 millioner kroner."
    ]
   },
   "j-demens": {
@@ -376,7 +380,7 @@
   },
   "j-sykehjem": {
    "source": "jors",
-   "statement": "Kommunen planlegger foreløpig også for 24 sykehjemsplasser på Jors, i to like store deler. Behovet skal vurderes på nytt i 2027 og 2028.",
+   "statement": "Kommunen planlegger foreløpig også for nye sykehjemsplasser på Jors, i to like store deler. Behovet skal vurderes på nytt i 2027 og 2028.",
    "quotes": [
     "Parallelt planlegges det foreløpig for å bygge",
     "12 sykehjemsplasser på Jors ytterligere 12 plasser på Jors",
@@ -400,9 +404,10 @@
   },
   "j-hjemme": {
    "source": "helse",
-   "statement": "Kommunedirektøren skriver at hjemmetjenestene trenger flere på jobb i 2027, og antar at en ny elektronisk pasientjournal vil dempe behovet for enda flere.",
+   "statement": "Kommunedirektøren skriver at hjemmetjenestene trenger flere på jobb i 2027, og foreslo ett årsverk til i hjemmesykepleien. En ny elektronisk pasientjournal antas å dempe behovet for enda flere.",
    "quotes": [
-    "En gjennomgang av vedtakstimer og arbeidslister viser at det er ytterligere behov for å øke grunnbemanning i 2027, men det antas at innføring av ny elektronisk pasientjournal vil gi gevinster slik behov for ytterligere økninger reduseres."
+    "En gjennomgang av vedtakstimer og arbeidslister viser at det er ytterligere behov for å øke grunnbemanning i 2027, men det antas at innføring av ny elektronisk pasientjournal vil gi gevinster slik behov for ytterligere økninger reduseres.",
+    "Økt bemanning hjemmesykepleie - 1 årsverk"
    ]
   },
   "j-ung": {
@@ -427,14 +432,6 @@
    "statement": "Kommunedirektøren skriver at framskrivinger viser noe færre barn i barnehage fram mot 2030.",
    "quotes": [
     "Befolkningsframskrivinger viser at antall barn i barnehage vil reduseres noe i perioden frem mot 2030."
-   ]
-  },
-  "j-behov": {
-   "source": "oppv",
-   "statement": "Flere barnehager og skoler trenger store investeringer, og kommunen skal lage en felles kapasitetsplan.",
-   "quotes": [
-    "Flere av kommunens barnehager og skoler har vedlikeholds- og utbedringsbehov som vil kreve omfattende investeringer i årene som kommer.",
-    "er det nødvendig å utarbeide en felles kapasitetsplan for barnehage- og skoleområdet."
    ]
   },
   "j-areal": {
@@ -469,7 +466,7 @@
   },
   "j-bergsak": {
    "source": "berg",
-   "statement": "Høringen om Bergermoen er over, med rundt 150 innspill. Uttalelser fra Statsforvalteren er ventet innen midten av januar. Kommunestyret kan vedta, endre eller avslå planen, og kommunen kan ikke si når saken kommer.",
+   "statement": "Høringen om Bergermoen er over, og kommunen har fått svært mange innspill. Uttalelser fra Statsforvalteren er ventet innen midten av januar. Kommunestyret kan vedta, endre eller avslå planen, og kommunen kan ikke si når saken kommer.",
    "quotes": [
     "Kommunen har fått rundt 150 innspill fra privatpersoner, foreninger og andre grupperinger samt offentlige myndigheter innen fristen 15. desember.",
     "Statsforvalteren og eventuelt andre offentlige myndigheter vil komme med sine uttalelser innen midten av januar.",
@@ -485,7 +482,7 @@
   },
   "j-noah": {
    "source": "noah",
-   "statement": "Kommunen eier området. NOAH har opsjon på å leie det til mottak av rene og lett forurensede masser. Forslaget til leieavtale gir kommunen en fast årlig leie i 20 år.",
+   "statement": "Kommunen eier området. NOAH har opsjon på å leie det til mottak av rene og lett forurensede masser. Forslaget til leieavtale gir kommunen en fast årlig leie i hele leieperioden.",
    "quotes": [
     "NOAH skal ta imot rene og lett forurensede overskuddsmasser fra bygg- og anleggsprosjekter i regionen.",
     "NOAH Environment har inngått opsjonsavtale med eier Jevnaker kommune om å leie dette",
@@ -494,7 +491,7 @@
   },
   "j-ansvar": {
    "source": "noah",
-   "statement": "Etter leieperioden skal NOAH fortsatt ha ansvar for forurensning i 30 år og sette av penger til det.",
+   "statement": "Etter leieperioden skal NOAH fortsatt ha ansvar for forurensning i flere tiår og sette av penger til det.",
    "quotes": [
     "Etter leieperioden er NOAH fortsatt ansvarlig for at det ikke skjer forurensning fra området/grunnen de neste 30 årene. NOAH er derfor forpliktet til å avsette eget fond til dette formålet."
    ]

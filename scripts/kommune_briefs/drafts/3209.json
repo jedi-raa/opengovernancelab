@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "kommunedirektørens forslag til budsjett for 2027 og de to politiske endringsforslagene",
@@ -12,10 +12,12 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Reserven var ventet å ende akkurat på deres egen grense i 2026, og planen for bygg krever mer lån enn kommunen selv regner som forsvarlig",
+  "text": "Byggeplanene krever mer lån enn kommunedirektøren kaller forsvarlig, og reserven har falt",
   "facts": [
+   "overlan",
    "fond7",
-   "overlan"
+   "key:free_reserve:2023",
+   "key:free_reserve:2025"
   ]
  },
  "summary": [
@@ -30,7 +32,7 @@
   },
   {
    "kind": "fakta",
-   "text": "I høst ventet kommunen et stort merforbruk i 2026, mest i helse og omsorg. Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, var {key:net_operating_result:2025} prosent av inntektene i 2025, mot {land:net_operating_result:2025} i landet.",
+   "text": "I høst ventet kommunen et stort merforbruk i 2026, og helse og omsorg hadde det klart største. Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, var {key:net_operating_result:2025} prosent av inntektene i 2025, mot {land:net_operating_result:2025} i landet.",
    "facts": [
     "merforbruk",
     "key:net_operating_result:2025",
@@ -62,11 +64,10 @@
     ]
    },
    "here": {
-    "kind": "analyse",
-    "text": "Kommunedirektøren foreslo lavere pris for deltidsplass og høyere betaling for heltidsplass med gratis kjernetid. Vi vet ikke om vedtaket ble slik.",
+    "kind": "fakta",
+    "text": "Heltidsplass på første til tredje trinn blir om lag halvannen gang så dyr. Deltidsplass på fjerde trinn blir om lag en femdel billigere.",
     "facts": [
-     "sfo-forslag",
-     "sfo-vedtatt"
+     "sfo-satser"
     ]
    }
   },
@@ -100,14 +101,14 @@
    "until": "2027-01-31",
    "fact": {
     "kind": "fakta",
-    "text": "Arealdelen av kommuneplanen for 2027–2037 er på høring. Fristen for innspill er 31. januar 2027.",
+    "text": "Arealdelen av kommuneplanen for 2027–2037 er på høring.",
     "facts": [
      "areal"
     ]
    },
    "here": {
     "kind": "analyse",
-    "text": "Kommunedirektøren skriver at veksten, særlig på Jessheim, vil kreve store investeringer. Derfor bør arealplanen og planen for bygg ses sammen.",
+    "text": "Kommunedirektøren skriver at veksten, særlig på Jessheim, vil kreve store investeringer.",
     "facts": [
      "areal",
      "jessheim"
@@ -142,7 +143,7 @@
   {
    "title": "Kommunen venter flere skolebarn, SSB venter færre",
    "kind": "analyse",
-   "text": "Kommunens egen prognose har flere barn i grunnskolealder i 2030 enn i 2026. SSB venter at tallet går fra {pop:6-15:2026} til {pop:6-15:2030}. På lang sikt venter også SSB flere: {pop:6-15:2040} i 2040. Forskjellen kan bety noe for hvor raskt nye skoler trengs, men SSBs tall viser ikke hvor i kommunen barna bor.",
+   "text": "Kommunens egen prognose har flere barn i grunnskolealder i 2030 enn i 2026. SSB venter at tallet går fra {pop:6-15:2026} til {pop:6-15:2030}. På lang sikt venter også SSB flere: {pop:6-15:2040} i 2040. Forskjellen kan bety noe for når nye skoler trengs.",
    "facts": [
     "prognose",
     "pop:6-15:2026",
@@ -178,8 +179,8 @@
     {
      "field": "Eiendom",
      "title": "Lag en enklere standard for nye bygg",
-     "gives": "Kan gi lavere byggekostnader. Det borgerlige forslaget ber om en slik sak tidlig i 2027.",
-     "costs": "Mindre areal kan gi færre funksjoner og mindre plass til idrett og nærmiljø.",
+     "gives": "Kan gi lavere byggekostnader. Dere kan bygge på saken det borgerlige forslaget ber om tidlig i 2027.",
+     "costs": "Kan gi færre funksjoner og mindre plass til idrett og nærmiljø.",
      "facts": [
       "standard"
      ]
@@ -187,7 +188,7 @@
     {
      "field": "Finansiering",
      "title": "Vurder leie eller andre avtaler for noen av byggene",
-     "gives": "Kan gi mindre lån nå. Kommunedirektøren vil ha slike løsninger vurdert.",
+     "gives": "Kan gi mindre lån nå.",
      "costs": "Leie må betales over driften og kan bli dyrere over tid.",
      "facts": [
       "altfin"
@@ -200,7 +201,7 @@
    "when": "Våren 2027",
    "why": {
     "kind": "analyse",
-    "text": "Forslaget går bare opp hvis tiltakene fra 2026 virker fra starten av 2027. I høst skrev kommunen at tiltakene i helse ikke hadde virket så tidlig som ventet.",
+    "text": "Budsjettet for helse og omsorg går bare opp hvis tiltakene fra 2026 virker fra starten av 2027. I høst skrev kommunen at tiltakene i helse ikke hadde virket så tidlig som ventet.",
     "facts": [
      "balanse",
      "sen-effekt"
@@ -209,7 +210,7 @@
    "options": [
     {
      "field": "Arbeid",
-     "title": "Få vikarpoolen raskt i gang",
+     "title": "Prioriter vikarpoolen",
      "gives": "Kan gi mindre dyr innleie og flere kjente ansatte for brukerne.",
      "costs": "Krever folk som kan flytte mellom steder, og penger til å starte.",
      "facts": [
@@ -221,7 +222,7 @@
      "field": "Rus og psykisk helse",
      "title": "Bruk Dal pleiehjem til egne plasser",
      "gives": "Kan gi færre kjøpte plasser og et tilbud nærmere hjemmet.",
-     "costs": "Kommunedirektøren skriver at innsparingen er usikker. Drift og renhold av bygget kommer i tillegg.",
+     "costs": "Innsparingen er usikker. Drift og renhold av bygget kommer i tillegg.",
      "facts": [
       "dal"
      ]
@@ -242,7 +243,7 @@
    "when": "Før budsjettet for 2028",
    "why": {
     "kind": "analyse",
-    "text": "I kommunedirektørens forslag når den årlige sparingen ikke kommunens eget krav i noe år fram til 2030. Det borgerlige forslaget setter av mindre hvert år.",
+    "text": "I kommunedirektørens forslag når den årlige sparingen ikke kommunens eget krav i noe år fram til 2030. Det borgerlige forslaget setter av mindre enn kommunedirektøren hvert år.",
     "facts": [
      "regler",
      "borg-fond"
@@ -262,8 +263,8 @@
     {
      "field": "Teknologi",
      "title": "Spar med kunstig intelligens og enklere arbeidsmåter",
-     "gives": "Kan frigjøre tid i administrasjonen. Det borgerlige forslaget regner med økende innsparing.",
-     "costs": "Kommunedirektøren skriver at tidligere generelle krav om digitalisering ikke har latt seg nå som forutsatt.",
+     "gives": "Kan frigjøre tid i administrasjonen og gi økende innsparing, slik det borgerlige forslaget regner med.",
+     "costs": "Kommunedirektøren skriver at tidligere generelle krav om digitalisering i helse og omsorg ikke har latt seg nå som forutsatt.",
      "facts": [
       "ki",
       "dig-feil"
@@ -273,7 +274,7 @@
      "field": "Investering",
      "title": "Flytt penger fra bygg som kan vente, til lavere gjeld",
      "gives": "Kan gi lavere renter og avdrag, slik at mer kan spares.",
-     "costs": "De som venter på hall, museum eller oppgradering, må vente lenger.",
+     "costs": "De som venter på disse byggene, må vente lenger.",
      "facts": [
       "altfin",
       "overlan"
@@ -283,7 +284,7 @@
   }
  ],
  "unsure": [
-  "Vi har ikke funnet kommunestyrets vedtak om budsjettet for 2027. Vi vet ikke hvilket forslag som fikk flertall. En av kommunens nettsider svarte ikke da vi lette.",
+  "Vi har ikke funnet kommunestyrets vedtak om budsjettet for 2027, og vet ikke hvilket forslag som fikk flertall.",
   "Kommunedirektørens forslag bygger på statsbudsjettet fra oktober. Stortinget har siden vedtatt et høyere rammetilskudd.",
   "Kommunens prognose og SSBs framskriving er begge usikre."
  ],
@@ -505,18 +506,20 @@
     "Politikerne i Ullensaker har vedtatt endring i oppholdsbetaling på SFO med virkning fra 01.02.2027."
    ]
   },
-  "sfo-forslag": {
-   "source": "kd",
-   "statement": "Kommunedirektøren foreslo lavere pris for deltidsplass i SFO og høyere betaling for heltidsplass med gratis kjernetid.",
-   "quotes": [
-    "Forslaget innebærer lavere pris for deltidsplass og høyere betaling for familier med heltidsplass og gratis kjernetid."
-   ]
-  },
   "areal": {
    "source": "nytt",
    "statement": "Forslaget til arealdel av kommuneplanen for 2027–2037 er på høring til 31. januar 2027.",
    "quotes": [
     "Forslaget til kommuneplanens arealdel 2027–2037 er nå på høring. Vi inviterer innbyggere, grunneiere, næringsliv og andre interesserte til å komme med innspill innen 31. januar 2027."
+   ]
+  },
+  "sfo-satser": {
+   "source": "sfo-priser",
+   "statement": "Heltidsplass på første til tredje trinn blir om lag halvannen gang så dyr som i 2026. Deltidsplass på fjerde trinn blir om lag en femdel billigere.",
+   "quotes": [
+    "Priser SFO 2027\n | Enhet | Sats 2026 | Sats 2027 | Endring i kr | Endring i % |",
+    "Deltidsplass 4. trinn | \nPer måned | \n2 675 | \n2 146 | \n-529 | \n-20% |",
+    "Heltidsplass 1.-3. trinn | \nPer måned | \n1 413 | \n2 146 | \n733 | \n52% |"
    ]
   }
  },
@@ -561,6 +564,12 @@
    "publisher": "Ullensaker kommune",
    "title": "Nye SFO-priser",
    "url": "https://www.ullensaker.kommune.no/aktuelt/nye-sfo-priser/",
+   "read_on": "2026-12-29"
+  },
+  "sfo-priser": {
+   "publisher": "Ullensaker kommune",
+   "title": "Skolefritidsordningen (SFO), priser 2027",
+   "url": "https://www.ullensaker.kommune.no/virksomheter/skolene-i-ullensaker/infosider-skoler/sfo/",
    "read_on": "2026-12-29"
   }
  }

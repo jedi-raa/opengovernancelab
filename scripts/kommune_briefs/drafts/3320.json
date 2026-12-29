@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "formannskapets innstilling til budsjett for 2027",
@@ -8,10 +8,10 @@
  "written_on": "2026-12-29",
  "headline": {
   "kind": "analyse",
-  "text": "Roppe bru tar det meste av investeringene i forslaget til budsjett for 2027, mens fondet er under deres eget mål",
+  "text": "Roppe bru tar det meste av investeringene i forslaget for 2027. Reserven får ikke påfyll",
   "facts": [
    "f-bru-andel",
-   "f-fond"
+   "f-fondbruk"
   ]
  },
  "summary": [
@@ -26,7 +26,7 @@
   },
   {
    "kind": "fakta",
-   "text": "Renteutgiftene er budsjettert om lag en tredel høyere i 2027 enn i budsjettet for 2026. Om lag tre firedeler av lånene hadde flytende rente.",
+   "text": "Renteutgiftene er budsjettert om lag en tredel høyere i 2027 enn i budsjettet for 2026. Om lag tre firedeler av lånene har flytende rente ved utgangen av 2026.",
    "facts": [
     "f-rente",
     "f-flytende"
@@ -34,7 +34,7 @@
   },
   {
    "kind": "analyse",
-   "text": "Tre valg haster: hva Roppe bru kan få koste, hvordan omsorgen skal klare seg med færre kjøpte plasser, og hvordan dere skal bygge opp reserven igjen.",
+   "text": "Tre valg venter: hva Roppe bru kan få koste, hvordan omsorgen skal klare seg med færre kjøpte plasser, og hvordan reserven skal vokse.",
    "facts": [
     "f-bru",
     "f-helsekutt",
@@ -58,7 +58,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Kommunen avlyste to anbudsrunder i 2025. I den ene lå tilbudet over budsjettet. Det kan skje igjen.",
+    "text": "Kommunen avlyste to anbudsrunder i 2025. Begge gangene lå tilbudet som sto igjen, over budsjettet. Det kan skje på nytt.",
     "facts": [
      "f-anbud"
     ]
@@ -79,7 +79,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Budsjettet varsler økt press på deres egne tjenester og fare for lavere kvalitet. Be om en plan for hver plass som skal erstattes.",
+    "text": "Budsjettet nevner økt press på deres egne tjenester og risiko for lavere kvalitet som mulige følger.",
     "facts": [
      "f-helserisiko"
     ]
@@ -100,7 +100,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Flå har {pop:all:2026} innbyggere og er med i legevakten i Ringerike. Avklar i januar om dere vil svare.",
+    "text": "Flå har {pop:all:2026} innbyggere og er med i legevakten i Ringerike. Hva vil dere svare?",
     "facts": [
      "pop:all:2026",
      "f-legevakt",
@@ -114,7 +114,7 @@
   {
    "title": "Omsorgen har samme ramme hvert år, men SSB venter flere eldre",
    "kind": "analyse",
-   "text": "Rammen til helse og omsorg er den samme hvert år fra 2027 til 2030. SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030 og {pop:80+:2040} i 2040. Planen viser ikke hva det kan koste.",
+   "text": "Rammen til helse og omsorg er den samme hvert år fra 2027 til 2030. SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030 og {pop:80+:2040} i 2040.",
    "facts": [
     "f-helseramme",
     "pop:80+:2026",
@@ -125,19 +125,18 @@
   {
    "title": "Reservevannet haster i én plan, men står i 2029 i en annen",
    "kind": "analyse",
-   "text": "Mattilsynet har satt krav om reservevann for Flå sentrum. Hovedplanen for vann og avløp sier oppstart innen to år. Forslaget til budsjett har penger til reservevann først i 2029. Kommunen har også mer enn dobbelt så mange fritidsboliger som innbyggere, og hovedplanen ber om planer for vann til dem.",
+   "text": "Mattilsynet har satt krav om reservevann for Flå sentrum. Hovedplanen for vann og avløp sier oppstart innen to år, og at planleggingen er i gang. Forslaget til budsjett har penger til reservevann først i 2029. Hovedplanen ber også om planer for vann til de mange fritidsboligene.",
    "facts": [
     "f-vannkrav",
     "f-vannhast",
     "f-vann2029",
-    "f-hytter",
-    "pop:all:2026"
+    "f-hytter"
    ]
   },
   {
-   "title": "Flere ting kan svikte samtidig",
+   "title": "Brua er usikker, og reserven får ikke påfyll",
    "kind": "analyse",
-   "text": "Prisen på brua er usikker, og det er også deres krav etter konkursen, etter det kommunen skrev i november 2025. Fondet for konsesjonsavgift er nesten tomt ved utgangen av 2028 i planen, før det vokser igjen. Disposisjonsfondet får ikke påfyll. Da er det lite å gå på hvis brua blir dyrere.",
+   "text": "Prisen på brua er usikker, og det er også deres krav etter konkursen, etter det kommunen skrev i november 2025. Fondet for konsesjonsavgift er nesten tomt ved utgangen av 2028 i planen, og vokser etterpå. Disposisjonsfondet får ikke påfyll.",
    "facts": [
     "f-bru",
     "f-krav",
@@ -152,7 +151,7 @@
    "when": "Før anbudet lyses ut",
    "why": {
     "kind": "analyse",
-    "text": "Nesten hele lånerammen for 2027 svarer til det brua er anslått å koste. Et svar på forhånd gjør det lettere å si nei til et for dyrt tilbud.",
+    "text": "Brua er anslått å koste det meste av lånerammen for 2027. Et svar på forhånd kan gjøre det lettere å si nei til et for dyrt tilbud.",
     "facts": [
      "f-bru-andel",
      "f-laneramme"
@@ -181,7 +180,7 @@
     {
      "field": "Samferdsel",
      "title": "Behold dagens bru og omkjøringen, og bruk pengene på annet",
-     "gives": "Kan gi mindre lån og lavere renter.",
+     "gives": "Kan gi mindre lån og lavere renteutgifter.",
      "costs": "Tunge kjøretøy må fortsatt kjøre omveien. Penger som er brukt, kan være tapt.",
      "facts": [
       "f-omkjoring",
@@ -196,7 +195,7 @@
    "when": "Tidlig i 2027",
    "why": {
     "kind": "analyse",
-    "text": "Kommunen har få egne plasser på institusjon. Samtidig skal omsorgen ha færre stillinger.",
+    "text": "Flåtunet har fjorten plasser på institusjon. Samtidig skal omsorgen ha færre stillinger.",
     "facts": [
      "f-plasser",
      "f-helsekutt"
@@ -215,7 +214,7 @@
     },
     {
      "field": "Samarbeid",
-     "title": "Spør nabokommuner om felles plasser for dem som trenger mest",
+     "title": "Spør nabokommuner om felles plasser for dem med store behov",
      "gives": "Kan gi et sterkere fagmiljø og dele kostnaden.",
      "costs": "Noen får lengre vei til familien, og dere bestemmer mindre selv.",
      "facts": [
@@ -227,7 +226,7 @@
      "field": "Teknologi",
      "title": "Bruk mer velferdsteknologi hos dem som bor hjemme",
      "gives": "Kan hjelpe flere til å klare seg lenger hjemme.",
-     "costs": "Koster penger først, og passer ikke for alle.",
+     "costs": "Koster penger først, og noen har ikke nytte av det.",
      "facts": [
       "f-teknologi"
      ]
@@ -235,7 +234,7 @@
    ]
   },
   {
-   "title": "Hvordan skal dere bygge opp reserven igjen?",
+   "title": "Hvordan skal dere få en større reserve?",
    "when": "Våren 2027",
    "why": {
     "kind": "analyse",
@@ -248,7 +247,7 @@
    "options": [
     {
      "field": "Skatt",
-     "title": "Bruk den nye takseringen til å vurdere eiendomsskatten",
+     "title": "Bruk den foreslåtte takseringen til å vurdere eiendomsskatten",
      "gives": "Kan gi mer inntekt, også fra fritidsboliger.",
      "costs": "Eiere kan få høyere skatt, og takseringen koster penger.",
      "facts": [
@@ -257,21 +256,11 @@
     },
     {
      "field": "Arbeid",
-     "title": "Del lønnsarbeidet med de andre kommunene i Hallingdal",
+     "title": "Gå videre med det regionale prosjektet om felles tjenester",
      "gives": "Kan gi mindre sårbar drift og spare tid.",
      "costs": "Prosjektet er i en tidlig fase, og gevinsten er ukjent.",
      "facts": [
       "f-lonn"
-     ]
-    },
-    {
-     "field": "Bygg",
-     "title": "Flytt en del av pengene til investeringer over til fondet",
-     "gives": "Kan gi en reserve raskere.",
-     "costs": "Skolen, Flåtunet eller andre bygg må vente. Kommunen må først avklare hvilke penger som kan flyttes.",
-     "facts": [
-      "f-invest",
-      "f-fondbruk"
      ]
     }
    ]
@@ -279,9 +268,9 @@
  ],
  "unsure": [
   "Vi fant ikke kommunestyrets vedtak fra desember 2026. Tallene kan være endret.",
-  "Budsjettet bruker rammetilskuddet fra regjeringens forslag i oktober. Tallet er senere økt i Stortinget.",
+  "Budsjettet bruker rammetilskuddet fra regjeringens forslag i oktober. Det ble høyere etter Stortingets vedtak.",
   "Vi vet ikke hva som har skjedd med kravet etter konkursen siden november 2025.",
-  "Vi har ikke lest brevet fra Mattilsynet, bare det hovedplanen sier om det."
+  "Kravet fra Mattilsynet kjenner vi gjennom hovedplanen."
  ],
  "own_facts": {
   "f-status": {
@@ -352,9 +341,10 @@
   },
   "f-anbud": {
    "source": "bru",
-   "statement": "Kommunen avlyste to anbudskonkurranser om Roppe bru i 2025. I den første var det bare ett tilbud igjen, og det lå over budsjettet.",
+   "statement": "Kommunen avlyste to anbudskonkurranser om Roppe bru i 2025. I den første var det ett tilbud igjen, og det lå over budsjettet. I den andre klarte ikke det valgte firmaet å stille bankgaranti, og neste tilbud lå for langt over budsjettet.",
    "quotes": [
     "Med bare et tilbud, som dessverre også lå over budsjettet vårt, måtte vi avlyse konkurransen.",
+    "Entreprenøren ble bedt om å legge fram bankgaranti, men etter flere runder viste det seg at de ikke klarte dette.",
     "Neste firma i evalueringen lå dessverre for langt over budsjettet, og konkurransen ble igjen avlyst."
    ]
   },
@@ -433,9 +423,10 @@
   },
   "f-vannhast": {
    "source": "va",
-   "statement": "Hovedplanen for vann og avløp sier at arbeidet med ny reservevannforsyning bør starte innen to år.",
+   "statement": "Hovedplanen for vann og avløp sier at arbeidet med ny reservevannforsyning bør starte innen to år, og at planleggingen pågår.",
    "quotes": [
     "Tiltak Finne ny reservevannforsyning til Flå sentrum",
+    "Planlegging pågår som en del av forprosjekt vannverk.",
     "Grad av hast Oppstart innen 2 år, i sammenheng med V1."
    ]
   },
@@ -457,7 +448,7 @@
   },
   "f-konsfond": {
    "source": "bud",
-   "statement": "Konsesjonsavgiftsfondet er nesten tomt ved utgangen av 2028 i planen. I 2029 og 2030 vokser det igjen.",
+   "statement": "Konsesjonsavgiftsfondet er nesten tomt ved utgangen av 2028 i planen. I 2029 og 2030 vokser det.",
    "quotes": [
     "FOND DISPONIB 2026 DISPONIB 2027 DISPONIB 2028 DISPONIB 2029 DISPONIB 2030 DISPONIB 31.12.25 31.12.26 31.12.27 31.12.28 31.12.29 31.12.30",
     "KONSESJONSAVGIFTSFOND 3 564 801 3 568 568 911 025 3 568 568 139 593 3 568 568 8 161 3 568 568 376 729 3 568 568 2 445 297"
@@ -473,16 +464,9 @@
   },
   "f-lonn": {
    "source": "bud",
-   "statement": "Kommunen er med i et regionalt prosjekt om felles lønnstjenester. Det kan spare tid på sikt, men det er for tidlig å si hva det gir.",
+   "statement": "Kommunen er med i et regionalt prosjekt om felles tjenester, eventuelt på lønn. Det kan spare tid på sikt, men det er for tidlig å si hva det gir.",
    "quotes": [
     "Delta i regionalt prosjekt med Kan spare tid på sikt som For tidlig i prosjektet til å felles tjenester innen trengs innen andre områder kunne si hva dette får av evt. lønnsområde. på enheten. Mindre sårbare. konsekvenser."
-   ]
-  },
-  "f-invest": {
-   "source": "bud",
-   "statement": "Forslaget har også penger til skolen og Flåtunet i 2027.",
-   "quotes": [
-    "Skole Oppgradering basseng 1.000.000 Skole Nytt uteområde Flå skole 1.000.000 Skole Ny LED belysning Flå skole 200.000 Institusjon Ny LED belysning Flåtunet 400.000 Institusjon Nytt utstyr kjøkken Flåtunet 300.000"
    ]
   }
  },
@@ -523,5 +507,9 @@
    "url": "https://flaa.kommune.no/filer/globalassets/sivert/hovedplan_va_fla-2025-2035.pdf",
    "read_on": "2026-12-29"
   }
+ },
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
  }
 }
