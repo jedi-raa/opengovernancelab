@@ -1,0 +1,481 @@
+{
+ "state": "unread",
+ "rests_on": "council",
+ "written_on": "2026-12-29",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Eiendomsskatten betaler ned gjelden, men ingen av deres tre økonomiske mål nås fram til 2030",
+  "facts": [
+   "fr-nedbet",
+   "fr-regler"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret vedtok planen 14. desember 2026. Gjelden skal ned hvert år, men målet for gjeld nås etter planen i 2033.",
+   "facts": [
+    "fr-vedtak",
+    "fr-gjeld"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Disposisjonsfondet, sparepengene, var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. I 2026 brukes flere titalls millioner kroner av det til å betale gjeld.",
+   "facts": [
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "fr-fond"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Tre valg bør forberedes i 2027: hva som skal dekke uventede utgifter, hvordan flere eldre skal klare seg hjemme, og hvordan Drøbak skole skal selges.",
+   "facts": [
+    "fr-fond",
+    "fr-eldre",
+    "fr-dsalg"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Trollberget barnehage legges ned",
+   "when": "Høsten 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Trollberget avvikles høsten 2027. Heer barnehage utvides for å erstatte plassene.",
+    "facts": [
+     "fr-troll"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "SSB venter at tallet på barn fra 1 til 5 år går fra {pop:1-5:2026} i 2026 til {pop:1-5:2030} i 2030. Følg med på om plassene rekker.",
+    "facts": [
+     "pop:1-5:2026",
+     "pop:1-5:2030",
+     "fr-troll"
+    ]
+   }
+  },
+  {
+   "title": "Næringslivet får høyere eiendomsskatt",
+   "when": "2027 til 2029",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Satsen for næringseiendom øker hvert år til og med 2029. Satsen for bolig og fritidseiendom står stille.",
+    "facts": [
+     "fr-skatt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunestyret sa nei til å øke satsen for bolig. Økningen i satsene treffer bedriftene.",
+    "facts": [
+     "fr-kdskatt",
+     "fr-skatt"
+    ]
+   }
+  },
+  {
+   "title": "Omkjøring når Oslofjordforbindelsen bygges ut",
+   "when": "Fra 2027 eller 2028",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Statens vegvesen venter omkjøring mellom Vassum og Måna fra 2027–2028. Hele veien er ventet åpnet i 2033.",
+    "facts": [
+     "fr-e134",
+     "fr-e134slutt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Arbeidet går gjennom kommunen i flere år. Hjemmetjeneste, skoleskyss og utrykning kan trenge egne planer for dager med stengt vei.",
+    "facts": [
+     "fr-e134",
+     "fr-e134slutt"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Gjelden går ned, men det er lite å falle tilbake på",
+   "kind": "analyse",
+   "text": "Nesten all eiendomsskatt går til gjeld, og fondet får under en million kroner i året. Samtidig kan ett prosentpoeng høyere rente koste rundt tjue millioner kroner. Barnevernet har flere plasseringer, uten at budsjettet er økt for det. Fondet var alt i 2025 mindre enn i landet: {key:free_reserve:2025} mot {land:free_reserve:2025} prosent.",
+   "facts": [
+    "fr-nedbet",
+    "fr-avsett",
+    "fr-rente",
+    "fr-barnevern",
+    "key:free_reserve:2025",
+    "land:free_reserve:2025"
+   ]
+  },
+  {
+   "title": "Planen forutsetter at de eldre holder seg friskere",
+   "kind": "analyse",
+   "text": "Kommunen har budsjettert med vesentlig lavere vekst i omsorgsutgiftene enn nasjonale beregninger. SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. Telemarksforsking venter at tallet på sysselsatte som bor i kommunen, faller fram til 2050, mens kommunen trenger flere ansatte.",
+   "facts": [
+    "fr-eldre",
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "tf"
+   ]
+  },
+  {
+   "title": "Gjeldsplanen lener seg på et salg i 2030",
+   "kind": "analyse",
+   "text": "Salg etter vedtaket om skoler og barnehager skal gi rundt to hundre millioner kroner i 2030. Drøbak skole er en del av det vedtaket. Blir salget forsinket eller prisen lavere, kan det bli vanskeligere å få gjelden ned som planlagt.",
+   "facts": [
+    "fr-salg",
+    "fr-dsalg",
+    "fr-gjeld"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva skal dekke uventede utgifter?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Fondet når ikke deres eget minstemål i tiårsperioden. Barnevernet er en risiko kommunen selv peker på, og høyere rente er en annen.",
+    "facts": [
+     "fr-fond",
+     "fr-barnevern",
+     "fr-rente"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Sett en fast del av eiendomsskatten på fondet",
+     "gives": "Kan gi en buffer, så ett dårlig år ikke gir hastekutt.",
+     "costs": "Gjelden går saktere ned, og målet i 2033 kan ryke.",
+     "facts": [
+      "fr-nedbet",
+      "fr-avsett",
+      "fr-gjeld"
+     ]
+    },
+    {
+     "field": "Finans",
+     "title": "Bind renten på en større del av lånene",
+     "gives": "Kan gjøre utgiftene lettere å forutse.",
+     "costs": "Dere kan betale mer hvis renten faller, og det blir vanskeligere å betale ned ekstra.",
+     "facts": [
+      "fr-rente"
+     ]
+    },
+    {
+     "field": "Forebygging",
+     "title": "Styrk hjelpen til familier før barnevernet må overta",
+     "gives": "Kan hjelpe barn tidligere og dempe utgiftene senere.",
+     "costs": "Koster penger nå, og virkningen er usikker.",
+     "facts": [
+      "fr-barnevern"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal flere eldre klare seg hjemme?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Planen kan sprekke hvis flere enn kommunen har regnet med, trenger mye hjelp. Det bør måles underveis.",
+    "facts": [
+     "fr-eldre"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Følg opp flere hjemme digitalt",
+     "gives": "Kan spare reiser og gi raskere hjelp når noe endrer seg.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "fr-tekno"
+     ]
+    },
+    {
+     "field": "Frivillighet",
+     "title": "Avtal faste oppgaver med lag og naboer",
+     "gives": "Kan gi flere besøk og mindre ensomhet.",
+     "costs": "Krever noen som koordinerer, og kan ikke erstatte pleie.",
+     "facts": [
+      "fr-friv"
+     ]
+    },
+    {
+     "field": "Bolig",
+     "title": "Bygg omsorgsboligene på Ullerud tidligere",
+     "gives": "Kan samle hjelpen ett sted og avlaste familier.",
+     "costs": "Må lånefinansieres før tilskuddet kommer, og presser gjeldsmålet.",
+     "facts": [
+      "fr-ullerud",
+      "fr-gjeld"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "På hvilke vilkår skal Drøbak skole selges?",
+   "when": "I god tid før 2030",
+   "why": {
+    "kind": "analyse",
+    "text": "Salget er vedtatt, og pengene er regnet inn. Vilkårene kan påvirke både prisen og Drøbak sentrum.",
+    "facts": [
+     "fr-dsalg",
+     "fr-salg"
+    ]
+   },
+   "options": [
+    {
+     "field": "Eiendom",
+     "title": "Selg til den som byr høyest",
+     "gives": "Kan gi mer til å betale ned gjeld.",
+     "costs": "Dere får mindre å si om hva bygget brukes til.",
+     "facts": [
+      "fr-salg"
+     ]
+    },
+    {
+     "field": "Byutvikling",
+     "title": "Avklar bruken i en plan før salget",
+     "gives": "Kan gi boliger eller møteplasser som byen trenger, og tryggere rammer for kjøper.",
+     "costs": "Tar tid, og krav kan senke prisen.",
+     "facts": [
+      "fr-dsalg",
+      "fr-salg"
+     ]
+    },
+    {
+     "field": "Kultur og næring",
+     "title": "Lei ut bygget og selg senere",
+     "gives": "Kan gi liv i bygget og inntekt imens.",
+     "costs": "Inntekten i 2030 uteblir, og kommunen må vedlikeholde.",
+     "facts": [
+      "fr-salg"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kommunen skriver at omsorgsboliger på Dyrløkkehøyden skal være ferdige i 2029, mens investeringstabellen har penger til Dyrløkkebakken først i 2030. Vi vet ikke hvordan dette henger sammen.",
+  "Kommunedirektøren orienterte kommunestyret 14. desember 2026 om planer for stengt vei ved Oslofjordtunnelen. Den orienteringen har vi ikke fått lest i sin helhet.",
+  "Vi har ikke sjekket om arbeidet med å selge Drøbak skole er kommet lenger enn vedtaket fra 2025."
+ ],
+ "own_facts": {
+  "fr-vedtak": {
+   "source": "fr-inn",
+   "statement": "Kommunestyret vedtok handlingsprogrammet for 2027–2030 14. desember 2026, med noen få endringer i kommunedirektørens forslag.",
+   "quotes": [
+    "14. desember 2026 vedtok kommunestyret Frogn kommunens handlingsprogram for perioden 2027-30.",
+    "Et bredt flertall (27 av 31 representanter) vedtok, med noen få endringer, kommunedirektørens innstilling til handlingsplan."
+   ]
+  },
+  "fr-regler": {
+   "source": "fr-regel",
+   "statement": "Kommunestyret har tre handlingsregler for gjeld, driftsresultat og disposisjonsfond. Kommunen oppfyller ingen av dem i perioden 2027–2030.",
+   "quotes": [
+    "Kommunestyret har vedtatt tre handlingsregler for kommunens økonomi:",
+    "Kommunen oppfyller ingen av handlingsreglene i perioden 2027 - 2030."
+   ]
+  },
+  "fr-gjeld": {
+   "source": "fr-inv",
+   "statement": "Planen venter at gjelden faller som andel av inntektene fram til 2030, og at kommunen når sin egen gjeldsregel i 2033.",
+   "quotes": [
+    "Forventet gjeldsgrad vil ligge rundt 115 prosent i 2027 og falle til 90 prosent i 2030. Handlingsregelen for gjeldsgrad (80 %) nås i 2033."
+   ]
+  },
+  "fr-skatt": {
+   "source": "fr-vtk",
+   "statement": "Eiendomsskatten på bolig og fritidseiendom holdes på samme sats i hele planen. Satsen for næringseiendom øker hvert år til og med 2029.",
+   "quotes": [
+    "Eiendomsskatt på bolig og fritidseiendom settes til 3 ‰ for 2027 og holdes på dette nivået for årene 2028, 2029 og 2030.",
+    "Eiendomsskatt på næringseiendom settes til 5 ‰ (5 promille) i 2027 og økes deretter med 1 ‰ (1 promille) hvert år til og med 2029 og videreføres deretter på 7 promille for 2030."
+   ]
+  },
+  "fr-kdskatt": {
+   "source": "fr-inn",
+   "statement": "Kommunestyret sa nei til kommunedirektørens forslag om høyere eiendomsskatt på bolig.",
+   "quotes": [
+    "Kommunestyret har derfor ikke støttet kommunedirektørens forslag på å øke satsen for eiendomsskatt til 3,3 promille, men har holdt denne på 3 promille."
+   ]
+  },
+  "fr-nedbet": {
+   "source": "fr-drift",
+   "statement": "Det meste av eiendomsskatten går i planen til ekstra avdrag på gjelden.",
+   "quotes": [
+    "I perioden 2027–2030 brukes i gjennomsnitt om lag 86 prosent av inntektene fra eiendomsskatten til ekstraordinære avdrag."
+   ]
+  },
+  "fr-fond": {
+   "source": "fr-regel",
+   "statement": "Disposisjonsfondet når ikke kommunens eget minstemål i tiårsperioden. I 2026 brukes flere titalls millioner kroner av fondet til å betale ned gjeld.",
+   "quotes": [
+    "Kommunen når ikke denne handlingsregelen i 10-års perioden.",
+    "For 2026 påvirkes prognosen for netto driftsresultat i stor grad av at det benyttes 55 millioner kroner fra disposisjonsfondet til ekstraordinær nedbetaling av gjeld."
+   ]
+  },
+  "fr-avsett": {
+   "source": "fr-regel",
+   "statement": "Planen setter av under en million kroner i året til disposisjonsfondet.",
+   "quotes": [
+    "Det legges opp til en årlig avsetning til disposisjonsfondet i perioden på 641.000 kroner."
+   ]
+  },
+  "fr-rente": {
+   "source": "fr-regel",
+   "statement": "Ett prosentpoeng endring i renten slår ut med om lag tjue millioner kroner på driftsresultatet.",
+   "quotes": [
+    "Ved estimering av 1 prosent renteendring påvirker driftsresultatet med ca. 20 millioner kroner om vi holder lån til videre utlån utenfor."
+   ]
+  },
+  "fr-barnevern": {
+   "source": "fr-opp",
+   "statement": "Antallet plasseringer i barnevernet har økt betydelig fra 2025. Budsjettet har ikke fått mer penger til dette, og kommunen kaller det en vesentlig risiko.",
+   "quotes": [
+    "Frogn har de siste årene hatt relativt få plasseringer, men antallet har økt betydelig fra 2025.",
+    "Det er ikke innarbeidet budsjettkompensasjon for det økte behovet, og utviklingen utgjør derfor en vesentlig risiko for budsjettoppnåelsen i barnevernet."
+   ]
+  },
+  "fr-eldre": {
+   "source": "fr-drift",
+   "statement": "Kommunen har budsjettert med vesentlig lavere vekst i omsorgsutgiftene enn nasjonale beregninger. Det forutsetter at folk holder seg friske lenger.",
+   "quotes": [
+    "Kommunalområde Helse og omsorg har beregnet og budsjettert økte demografikostnader for 4 årsperioden som er vesentlig lavere enn nasjonale beregninger.",
+    "Dette innebærer at tjenestene framover leveres lengre ned i innsatstrappen og forutsetter at befolkningen holder seg friskere lengre."
+   ]
+  },
+  "fr-troll": {
+   "source": "fr-opp",
+   "statement": "Trollberget barnehage avvikles høsten 2027. Heer barnehage utvides for å erstatte plassene.",
+   "quotes": [
+    "Høsten 2027 avvikles Trollberget barnehage, og kapasiteten erstattes gjennom utvidelse av Heer barnehage."
+   ]
+  },
+  "fr-dsalg": {
+   "source": "fr-struktur",
+   "statement": "Kommunestyret vedtok i juni 2025 at Drøbak skole flyttes til Seierstens bygg, og at Drøbak skole selges.",
+   "quotes": [
+    "Ny barnehage- og skolestruktur i Frogn ble vedtatt i kommunestyret 17. juni 2025.",
+    "Det vil si at ungdomsskoleelevene samles på Dyrløkkeåsen, Dyrløkkeåsens barnetrinn avvikles, og at Drøbak skole med Regnbuen flyttes til Seierstens bygg. Drøbak skole selges."
+   ]
+  },
+  "fr-salg": {
+   "source": "fr-inv",
+   "statement": "Planen regner med over to hundre millioner kroner i salgsinntekter i 2030. Det meste kommer fra vedtaket om skole- og barnehagestruktur.",
+   "quotes": [
+    "2030: Salgsinntektene på 234 millioner kroner er salgsinntekt fra vedtaket i saken om skole- og barnehagestruktur (sak 44/25) med 204 millioner kroner, samt deler av forventet salgssum for Dyrløkkebakken-prosjektet."
+   ]
+  },
+  "fr-e134": {
+   "source": "fr-veg",
+   "statement": "Statens vegvesen venter trafikkomlegging og omkjøring mellom Vassum og Måna fra 2027–2028. Oslofjordtunnelen skal være åpen, med kortere stengninger.",
+   "quotes": [
+    "Fra 2027-2028 vil det være trafikkomlegging og omkjøring på strekningen Vassum - Måna. Oslofjordtunnelen vil være åpen i hele anleggsperioden, kun avbrutt av kortere stengeperioder i forbindelse med stenging."
+   ]
+  },
+  "fr-e134slutt": {
+   "source": "fr-veg",
+   "statement": "Vegvesenet anslår at hele veien åpner i 2033.",
+   "quotes": [
+    "Anslått byggetid for prosjektet er syv år fra byggestart. Det vil si åpning i 2033."
+   ]
+  },
+  "fr-tekno": {
+   "source": "fr-hel",
+   "statement": "Kommunen vil øke bruken av helse- og velferdsteknologi. Den skriver at teknologi også stiller høyere krav til kompetanse, drift og personvern.",
+   "quotes": [
+    "Videre skalering av helse- og velferdsteknologi.",
+    "Digitalisering og ny teknologi gir nye muligheter, men stiller samtidig økte krav til kompetanse, drift, informasjonssikkerhet og personvern."
+   ]
+  },
+  "fr-friv": {
+   "source": "fr-hel",
+   "statement": "Kommunen vil at samarbeid med innbyggere, pårørende og frivillige skal supplere kommunens ansvar, ikke erstatte det.",
+   "quotes": [
+    "Samarbeid med innbyggere, pårørende, frivillige organisasjoner og næringsliv skal supplere – ikke erstatte – kommunens ansvar."
+   ]
+  },
+  "fr-ullerud": {
+   "source": "fr-inv",
+   "statement": "Planen har tilskudd fra Husbanken i 2030 for omsorgsboliger i ny andre etasje på Ullerud bofellesskap.",
+   "quotes": [
+    "Det er budsjettert med tilskudd i 2030. Dette gjelder tilskudd fra Husbanken for bygging av 24 omsorgsboliger i 2. etasje på Ullerud Bofellesskap."
+   ]
+  }
+ },
+ "own_sources": {
+  "fr-inn": {
+   "publisher": "Frogn kommune",
+   "title": "Handlingsprogrammet 2027–2030, kommunestyrets vedtak 14. desember 2026: innledning",
+   "url": "https://pub.framsikt.net/2027/frogn/bm-2027-handlingsprogrammet_2027-3030#/generic/summary/5576eec2-d84e-443e-9e12-be94299bc85b-cn",
+   "read_on": "2026-12-29"
+  },
+  "fr-vtk": {
+   "publisher": "Frogn kommune",
+   "title": "Handlingsprogrammet 2027–2030, kommunestyrets vedtak 14. desember 2026: budsjett 2027, vedtaket",
+   "url": "https://pub.framsikt.net/2027/frogn/bm-2027-handlingsprogrammet_2027-3030#/generic/summary/budprp",
+   "read_on": "2026-12-29"
+  },
+  "fr-regel": {
+   "publisher": "Frogn kommune",
+   "title": "Handlingsprogrammet 2027–2030, kommunestyrets vedtak 14. desember 2026: handlingsregler",
+   "url": "https://pub.framsikt.net/2027/frogn/bm-2027-handlingsprogrammet_2027-3030#/generic/summary/prfrev",
+   "read_on": "2026-12-29"
+  },
+  "fr-inv": {
+   "publisher": "Frogn kommune",
+   "title": "Handlingsprogrammet 2027–2030, kommunestyrets vedtak 14. desember 2026: investeringer",
+   "url": "https://pub.framsikt.net/2027/frogn/bm-2027-handlingsprogrammet_2027-3030#/generic/summary/investmentplan",
+   "read_on": "2026-12-29"
+  },
+  "fr-drift": {
+   "publisher": "Frogn kommune",
+   "title": "Handlingsprogrammet 2027–2030, kommunestyrets vedtak 14. desember 2026: driftsbudsjettet",
+   "url": "https://pub.framsikt.net/2027/frogn/bm-2027-handlingsprogrammet_2027-3030#/generic/summary/budsum",
+   "read_on": "2026-12-29"
+  },
+  "fr-opp": {
+   "publisher": "Frogn kommune",
+   "title": "Handlingsprogrammet 2027–2030, kommunestyrets vedtak 14. desember 2026: Oppvekst",
+   "url": "https://pub.framsikt.net/2027/frogn/bm-2027-handlingsprogrammet_2027-3030#/budsa/orgstructuremain/30",
+   "read_on": "2026-12-29"
+  },
+  "fr-hel": {
+   "publisher": "Frogn kommune",
+   "title": "Handlingsprogrammet 2027–2030, kommunestyrets vedtak 14. desember 2026: Helse og omsorg",
+   "url": "https://pub.framsikt.net/2027/frogn/bm-2027-handlingsprogrammet_2027-3030#/budsa/orgstructuremain/40",
+   "read_on": "2026-12-29"
+  },
+  "fr-struktur": {
+   "publisher": "Frogn kommune",
+   "title": "Ny barnehage- og skolestruktur vedtatt",
+   "url": "https://www.frogn.kommune.no/nyhet/6f94f47b-0be0-4008-bab0-36bb4fb6bc6c",
+   "read_on": "2026-12-29"
+  },
+  "fr-veg": {
+   "publisher": "Statens vegvesen",
+   "title": "E134 Oslofjordforbindelsen, byggetrinn 2",
+   "url": "https://www.vegvesen.no/vegprosjekter/europaveg/oslofjordforbindelsen/",
+   "read_on": "2026-12-29"
+  }
+ }
+}

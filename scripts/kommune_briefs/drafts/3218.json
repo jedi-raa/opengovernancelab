@@ -1,0 +1,524 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "kommunedirektørens forslag til budsjett for 2027 og tilleggsinnstillingen til formannskapet",
+  "dated": "2026-11-13"
+ },
+ "written_on": "2026-12-29",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Økonomien er bedre, men nye skolebygg og reservevann kan løfte gjelden over deres egen grense",
+  "facts": [
+   "as-resultat",
+   "as-gjeld"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunen gikk med underskudd i 2023 og 2024 og med overskudd i 2025. Noe av forbedringen varer ikke, skriver kommunedirektøren.",
+   "facts": [
+    "as-resultat"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Kommunedirektøren venter at gjelden går over kommunens egen grense mot slutten av planen for 2027–2030. Disposisjonsfondet, sparepengene, holder seg over målet hele veien.",
+   "facts": [
+    "as-gjeld",
+    "as-fond"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Tre valg bør forberedes i 2027: hva som skal bygges først, hvordan flere eldre skal få hjelp hjemme, og hvordan gebyrene for vann og avløp kan holdes jevne.",
+   "facts": [
+    "as-gjeld",
+    "as-hjem",
+    "as-gebyr"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Tilskuddet for tidligere institusjonsbeboere halveres",
+   "when": "2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Regjeringen foreslo å ta vertskommunetilskuddet fra Ås. Etter budsjettavtalen på Stortinget blir det halvert i 2027 for kommunene som var foreslått kuttet helt.",
+    "facts": [
+     "as-vert",
+     "as-halv"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Dette er bedre enn tilleggsinnstillingen regnet med. Men Stortinget opphevet også vedtaket om å videreføre tilskuddet, så regn ikke med pengene videre.",
+    "facts": [
+     "as-vert",
+     "as-halv",
+     "as-opphev"
+    ]
+   }
+  },
+  {
+   "title": "Eiendomsskatten på bolig blir borte",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo å avvikle eiendomsskatten på boliger fra 2027, slik kommunestyret har vedtatt før. Fra næringseiendom ventes det mer skatt, etter ny takst i 2026.",
+    "facts": [
+     "as-bolig",
+     "as-naering"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Innbyggerne betaler mindre, og næringslivet bærer mer av eiendomsskatten.",
+    "facts": [
+     "as-bolig",
+     "as-naering"
+    ]
+   }
+  },
+  {
+   "title": "Gebyrene går først ned og så opp",
+   "when": "2027 til 2031",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Gebyrene for vann og avløp er ventet å gå ned i 2027 fordi oppsparte fond brukes. Fra 2028 er de ventet å øke hvert år.",
+    "facts": [
+     "as-gebyr"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Fortell innbyggerne tidlig at nedgangen er kortvarig. Gebyrene for både vann og avløp var høyere enn i landet i 2025.",
+    "facts": [
+     "as-gebyr",
+     "vanngebyr",
+     "gebyr"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Flere inntekter faller bort mens gjelden vokser",
+   "kind": "analyse",
+   "text": "Eiendomsskatten på bolig var foreslått fjernet, integreringstilskuddet nærmer seg null i 2030, og vertskommunetilskuddet halveres i 2027. I de samme årene skal det lånes til skoler, barnehager og reservevann. Alt i 2025 tok netto renter {key:net_interest:2025} prosent av inntektene, mot {land:net_interest:2025} i landet.",
+   "facts": [
+    "as-bolig",
+    "as-integ",
+    "as-halv",
+    "as-gjeld",
+    "key:net_interest:2025",
+    "land:net_interest:2025"
+   ]
+  },
+  {
+   "title": "Flere eldre, uten at budsjettet følger etter",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. Kommunedirektøren foreslo likevel å ikke legge inn mer penger da kostnaden ble regnet høyere. Mer hjelp skal gis hjemme, men andelen eldre som bruker hjemmetjenester, var lavere enn i landet i 2025.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "as-demo",
+    "as-hjem",
+    "hjemme"
+   ]
+  },
+  {
+   "title": "Færre ansatte i barnehagene før barnetallet øker",
+   "kind": "analyse",
+   "text": "Kommunens egen ekstra bemanning i barnehagene var foreslått avsluttet fra 2027. SSB venter at tallet på barn fra 1 til 5 år går fra {pop:1-5:2026} i 2026 til {pop:1-5:2030} i 2030. Nå er det ledig plass noen steder, og en ny barnehage er under planlegging. Dere kan få bruk for ansatte som slutter nå.",
+   "facts": [
+    "as-bemann",
+    "pop:1-5:2026",
+    "pop:1-5:2030",
+    "as-ledig",
+    "as-nybhg"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva skal bygges først?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Skoler, barnehage og reservevann kommer i de samme årene, og gjelden er ventet over grensen. Saken om Ås ungdomsskole skal opp før byggingen avgjøres.",
+    "facts": [
+     "as-gjeld",
+     "as-skole"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skole",
+     "title": "Puss opp ungdomsskolene i etapper",
+     "gives": "Kan ta det som haster først og spre lånene.",
+     "costs": "Elever og ansatte må leve lenger med byggearbeid, og prisen kan bli høyere til slutt.",
+     "facts": [
+      "as-skole",
+      "as-gjeld"
+     ]
+    },
+    {
+     "field": "Barnehage",
+     "title": "Fyll ledige plasser før dere bygger nytt",
+     "gives": "Kan utsette et stort lån.",
+     "costs": "Familier kan få lengre vei, og det kan bli trangt når barnetallet øker.",
+     "facts": [
+      "as-ledig",
+      "as-nybhg",
+      "pop:1-5:2030"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Bruk mer av driftspengene på bygg",
+     "gives": "Kan gi mindre lån og lavere renter senere.",
+     "costs": "Mindre penger til tjenestene hvert år.",
+     "facts": [
+      "as-egen"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal flere eldre få hjelp hjemme?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Hjelpen skal flyttes fra institusjon til hjemmet, mens pengene ikke var foreslått økt like mye som behovet. Da må timene brukes annerledes.",
+    "facts": [
+     "as-hjem",
+     "as-demo"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Ta i bruk digitalt tilsyn hos flere hjemme",
+     "gives": "Kan gi ro om natten og spare reiser for de ansatte.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "as-tilsyn"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Bygg ut trygghetspatruljen med Frogn",
+     "gives": "Kan gi rask hjelp uten at hver kommune må ha egen vakt.",
+     "costs": "Krever enighet om bemanning, og lang kjøring kan svekke tilbudet.",
+     "facts": [
+      "as-patrulje"
+     ]
+    },
+    {
+     "field": "Forebygging",
+     "title": "Tilby trening før eldre trenger mye hjelp",
+     "gives": "Kan la flere klare seg selv lenger.",
+     "costs": "Koster fagfolk nå, og virkningen kommer senere.",
+     "facts": [
+      "as-hjem"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan holde gebyrene for vann og avløp jevne?",
+   "when": "Før gebyrene for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Fondene tømmes samtidig som reservevannet skal bygges fram mot 2036. Statsforvalteren kan også stille nye vilkår for utslipp.",
+    "facts": [
+     "as-gebyr",
+     "as-vann",
+     "as-utslipp"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Fordel økningen likt over flere år",
+     "gives": "Kan gjøre det lettere for familier og bedrifter å planlegge.",
+     "costs": "Gebyrene blir høyere de første årene enn de må være.",
+     "facts": [
+      "as-gebyr"
+     ]
+    },
+    {
+     "field": "Vann",
+     "title": "Finn og tett lekkasjer før nye rør bygges",
+     "gives": "Kan minske behovet for kjøpt vann.",
+     "costs": "Krever målere og graving nå. Lekkasjen var alt lavere enn i landet i 2025, så gevinsten kan bli liten.",
+     "facts": [
+      "lekk",
+      "as-vann"
+     ]
+    },
+    {
+     "field": "Miljø og forskning",
+     "title": "Prøv avløp som skilles ved kilden, sammen med NMBU",
+     "gives": "Kan gi mindre avløp å rense og ny kunnskap.",
+     "costs": "Er en utprøving, og gevinsten er usikker.",
+     "facts": [
+      "as-pilot"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Budsjettet sto på sakslisten til kommunestyret 9. desember 2026. Vedtaket fant vi ikke på kommunens sider, så det kan være gjort endringer vi ikke kjenner.",
+  "Formannskapets innstilling fra november ligger i en møteportal som vi ikke leser.",
+  "Kommunen venter færre innbyggere i 2030 enn SSB gjør. Får kommunen rett, kan behovet for barnehageplasser bli mindre enn SSBs tall tyder på."
+ ],
+ "own_facts": {
+  "as-gjeld": {
+   "source": "as-mal",
+   "statement": "Kommunedirektøren venter at gjelden går over kommunens egen grense mot slutten av planen for 2027–2030. Årsaken er skolebygg, barnehager og reservevann.",
+   "quotes": [
+    "Mot slutten av kommende planperiode forventes netto lånegjeld igjen å overstige kommunens måltall. Utviklingen skyldes i hovedsak planlagte investeringer i skolebygg, barnehager og reservevannsforsyning."
+   ]
+  },
+  "as-fond": {
+   "source": "as-mal",
+   "statement": "Disposisjonsfondet holder seg over kommunens eget minstemål i hele planen.",
+   "quotes": [
+    "Handlingsregelen er oppfylt i hele perioden."
+   ]
+  },
+  "as-resultat": {
+   "source": "as-ord",
+   "statement": "Kommunen gikk med underskudd i 2023 og 2024 og med overskudd i 2025. Noe av forbedringen skyldes forhold som ikke varer.",
+   "quotes": [
+    "Etter underskudd i 2023 og 2024 leverte kommunen et positivt resultat i 2025.",
+    "Deler av forbedringen skyldes likevel forhold som ikke gir varig handlingsrom."
+   ]
+  },
+  "as-bolig": {
+   "source": "as-ramme",
+   "statement": "Kommunedirektøren foreslo at eiendomsskatten på boliger blir helt borte fra 2027, slik kommunestyret har vedtatt før.",
+   "quotes": [
+    "I tråd med kommunestyrets vedtak om utfasing av boligskatten foreslås det at eiendomsskatten på boliger avvikles i sin helhet fra 2027."
+   ]
+  },
+  "as-naering": {
+   "source": "as-ramme",
+   "statement": "Næringseiendommene fikk ny og høyere takst i 2026. Kommunen venter mer eiendomsskatt fra dem.",
+   "quotes": [
+    "I 2026 ble næringseiendommene retaksert. Det medfører at eiendommene har fått en økt takseringsverdi, noe som forventes å gi økt eiendomsskatt."
+   ]
+  },
+  "as-integ": {
+   "source": "as-ramme",
+   "statement": "Integreringstilskuddet fra staten er ventet å nærme seg null i 2030, hvis kommunen ikke vedtar å bosette flere flyktninger.",
+   "quotes": [
+    "I tråd med et forsiktighetsprinsipp er det derfor ikke lagt inn inntekter basert på framtidige bosettinger som ennå ikke er vedtatt. Med disse forutsetningene reduseres integreringstilskuddet gradvis og nærmer seg null i 2030."
+   ]
+  },
+  "as-vert": {
+   "source": "as-till",
+   "statement": "Regjeringens forslag ville tatt hele vertskommunetilskuddet fra Ås. Tilskuddet er for beboere som ble boende etter at de statlige institusjonene for utviklingshemmede ble lagt ned.",
+   "quotes": [
+    "For Ås kommune innebærer dette forslaget at kommunen mister vertskommunetilskuddet.",
+    "Regjeringen foreslår i statsbudsjettet for 2027 å fase ut tilskuddet til vertskommuner for beboere som valgte å bli boende i institusjonskommunen etter ansvarsreformen i helsevernet for psykisk utviklingshemmede (HVPU) i 1991."
+   ]
+  },
+  "as-halv": {
+   "source": "st-innst",
+   "statement": "Etter budsjettavtalen på Stortinget får kommunene som var foreslått kuttet helt, halvert tilskuddet i 2027.",
+   "quotes": [
+    "viser til budsjettavtalen der kuttet i vertskommunetilskuddet delvis reverseres, ved at de kommunene som har blitt foreslått kuttet helt i 2027, får halvert sitt tilskudd i 2027."
+   ]
+  },
+  "as-opphev": {
+   "source": "st-vot",
+   "statement": "Stortinget opphevet 15. desember 2026 vedtaket fra juni om å videreføre vertskommunetilskuddet.",
+   "quotes": [
+    "Vedtak nr. 1036, 16. juni 2026, oppheves.",
+    "Tilrådinga frå komiteen vart vedteken med 54 mot 48 røyster."
+   ]
+  },
+  "as-demo": {
+   "source": "as-till",
+   "statement": "Kommunedirektøren foreslo å ikke legge inn mer penger, selv om kostnadene til flere eldre og høyere priser var ventet å øke mer enn først regnet med.",
+   "quotes": [
+    "For å opprettholde budsjettert overskudd, så foreslås det å ikke budsjettere med ytterligere økt demografikostnad eller kompensasjon for prisstigning.",
+    "Staten har oppdatert disse tallene, og Ås har nå en større andel eldre enn tidligere lagt til grunn."
+   ]
+  },
+  "as-hjem": {
+   "source": "as-helse",
+   "statement": "Kommunen vil gi mer av hjelpen hjemme og mindre på institusjon.",
+   "quotes": [
+    "Institusjonstjenester vris til tjenester i hjemmet."
+   ]
+  },
+  "as-tilsyn": {
+   "source": "as-helse",
+   "statement": "Kommunen planlegger digitalt tilsyn for folk som bor hjemme. Det er alt i bruk på sykehjemmet.",
+   "quotes": [
+    "Det skal tas i bruk digitalt tilsyn for hjemmeboende (RoomMate), og det budsjetteres for kjøp av utstyr.",
+    "Digitalt tilsyn (RooMate) er tatt i bruk på sykehjemmet."
+   ]
+  },
+  "as-patrulje": {
+   "source": "as-helse",
+   "statement": "Ås og Frogn vil starte en felles trygghetspatrulje, som rykker ut når trygghetsalarmen går.",
+   "quotes": [
+    "Ås og Frogn kommuner skal samarbeide om å starte opp Trygghetspatrulje. Det er en utrykningstjeneste i forbindelse med trygghetsalarmer."
+   ]
+  },
+  "as-gebyr": {
+   "source": "as-till",
+   "statement": "Gebyrene for vann og avløp er ventet å gå ned i 2027 fordi oppsparte fond brukes. Fra 2028 er de ventet å øke hvert år.",
+   "quotes": [
+    "Gebyrene reduseres om lag 17 % i 2027, fordi oppsparte selvkostfond brukes til å dempe nivået. Deretter øker de med 7-12 % årlig i 2028-2031.",
+    "Fondene for vann og avløp er nær oppbrukt mot slutten av perioden, og fra 2031 må gebyrene dekke de fulle kostnadene."
+   ]
+  },
+  "as-vann": {
+   "source": "as-inv",
+   "statement": "Dagens vannforsyning oppfyller ikke fullt ut kravene til sikkerhet. Ås, Frogn og Nordre Follo utreder nye løsninger sammen.",
+   "quotes": [
+    "Dagens løsninger oppfyller ikke fullt ut kravene til forsyningssikkerhet, og kommunene utreder derfor nye løsninger basert på samarbeid med eksterne vannleverandører som Glitrevannverket, Oslo kommune og Movar.",
+    "Pådraget, altså hvilke år vi forventer store utgifter, er likt for alle tre samarbeidskommunene og strekker seg frem mot 2036."
+   ]
+  },
+  "as-utslipp": {
+   "source": "as-hor",
+   "statement": "Ås har søkt om ny tillatelse til utslipp fra avløpsnettet. Fristen for innspill til Statsforvalteren er 4. januar 2027.",
+   "quotes": [
+    "Ås kommune har søkt om ny tillatelse til utslipp av kommunalt avløpsvann fra kommunens avløpsnett.",
+    "Høringsfristen er 4. januar 2027."
+   ]
+  },
+  "as-pilot": {
+   "source": "as-tek",
+   "statement": "Kommunen har tatt initiativ til å prøve ut avløp som skilles ved kilden, sammen med NMBU, fra 2027.",
+   "quotes": [
+    "Ås kommune har tatt initiativ til et samarbeide med NMBU om å etablere et femårig pilotprosjekt for kildeseparerte avløpsløsninger med oppstart i 2027."
+   ]
+  },
+  "as-skole": {
+   "source": "as-inv",
+   "statement": "Begge ungdomsskolene har omfattende behov for oppgradering. Kommunestyret skal få saken om Ås ungdomsskole til behandling før det tas stilling til bygging.",
+   "quotes": [
+    "Det er en realitet at begge ungdomsskolene har omfattende oppgraderings- og moderniseringsbehov.",
+    "Arbeidet skal gjennomføres i dialog med elever, foresatte og ansatte, og resultatet av planleggingsfasen vil bli lagt fram for politisk behandling før det tas stilling til gjennomføring av prosjektet."
+   ]
+  },
+  "as-egen": {
+   "source": "as-mal",
+   "statement": "Fra 2027 er det lagt opp til å bruke penger fra driften til investeringer, for å låne mindre.",
+   "quotes": [
+    "Fra 2027 budsjetteres det med å overføre 30 millioner kroner fra drift som delfinansiering av investeringene. En slik egenfinansiering begrenser veksten i låneopptaket."
+   ]
+  },
+  "as-bemann": {
+   "source": "as-bhg",
+   "statement": "Kommunedirektøren foreslo å avslutte kommunens egen ekstra bemanning i barnehagene fra 2027. Kommunestyret vedtok den i juni 2026.",
+   "quotes": [
+    "Kommunestyret vedtok i juni 2026 å styrke bemanningen i de kommunale barnehagene med tre årsverk finansiert med kommunale midler, og å gi de private barnehagene et tilsvarende tilskudd fra høsten 2026.",
+    "Tiltaket innebærer at både de tre årsverkene i de kommunale barnehagene og tilskuddet til de private barnehagene avvikles fra 2027."
+   ]
+  },
+  "as-nybhg": {
+   "source": "as-inv",
+   "statement": "Kommunen planlegger en ny barnehage på Dyster/Eldor med inntil åtte avdelinger.",
+   "quotes": [
+    "Planen gir mulighet for etablering av en ny barnehage med inntil åtte avdelinger."
+   ]
+  },
+  "as-ledig": {
+   "source": "as-inv",
+   "statement": "Det er fortsatt ledig plass i noen kommunale barnehager.",
+   "quotes": [
+    "Gjennomføringen er planlagt slik at arbeidet kan skje mens det fortsatt er ledig kapasitet i andre kommunale barnehager."
+   ]
+  }
+ },
+ "own_sources": {
+  "as-ord": {
+   "publisher": "Ås kommune",
+   "title": "Kommunedirektørens forslag til handlingsprogram med budsjett 2027–2030: kommunedirektøren har ordet",
+   "url": "https://pub.framsikt.net/2027/aas/bm-2027-hp27-30#/generic/summary/ceosum",
+   "read_on": "2026-12-29"
+  },
+  "as-mal": {
+   "publisher": "Ås kommune",
+   "title": "Kommunedirektørens forslag til handlingsprogram med budsjett 2027–2030: finansielle måltall",
+   "url": "https://pub.framsikt.net/2027/aas/bm-2027-hp27-30#/generic/summary/prfrev",
+   "read_on": "2026-12-29"
+  },
+  "as-ramme": {
+   "publisher": "Ås kommune",
+   "title": "Kommunedirektørens forslag til handlingsprogram med budsjett 2027–2030: økonomiske rammer",
+   "url": "https://pub.framsikt.net/2027/aas/bm-2027-hp27-30#/generic/summary/budsum",
+   "read_on": "2026-12-29"
+  },
+  "as-inv": {
+   "publisher": "Ås kommune",
+   "title": "Kommunedirektørens forslag til handlingsprogram med budsjett 2027–2030: investeringer",
+   "url": "https://pub.framsikt.net/2027/aas/bm-2027-hp27-30#/generic/summary/investmentplan",
+   "read_on": "2026-12-29"
+  },
+  "as-helse": {
+   "publisher": "Ås kommune",
+   "title": "Kommunedirektørens forslag til handlingsprogram med budsjett 2027–2030: Helse og mestring",
+   "url": "https://pub.framsikt.net/2027/aas/bm-2027-hp27-30#/budsa/orgstructuremain/07",
+   "read_on": "2026-12-29"
+  },
+  "as-bhg": {
+   "publisher": "Ås kommune",
+   "title": "Kommunedirektørens forslag til handlingsprogram med budsjett 2027–2030: Barnehage",
+   "url": "https://pub.framsikt.net/2027/aas/bm-2027-hp27-30#/budsa/orgstructuremain/02",
+   "read_on": "2026-12-29"
+  },
+  "as-tek": {
+   "publisher": "Ås kommune",
+   "title": "Kommunedirektørens forslag til handlingsprogram med budsjett 2027–2030: Samfunn og teknikk",
+   "url": "https://pub.framsikt.net/2027/aas/bm-2027-hp27-30#/budsa/orgstructuremain/09",
+   "read_on": "2026-12-29"
+  },
+  "as-till": {
+   "publisher": "Ås kommune",
+   "title": "Tilleggsinnstilling til handlingsprogram med budsjett 2027–2030, 13. november 2026",
+   "url": "https://www.as.kommune.no/download/18.300dc43d1a1ce64e72b36fd/1794903762748/Tilleggsinnstilling%20til%20Handlingsprogram%20med%20budsjett%202027-2030.pdf",
+   "read_on": "2026-12-29"
+  },
+  "as-hor": {
+   "publisher": "Ås kommune",
+   "title": "Høring om utslipp av kommunalt avløpsvann",
+   "url": "https://www.as.kommune.no/nyheter/2026-12-16-horing-om-utslipp-av-kommunalt-avlopsvann",
+   "read_on": "2026-12-29"
+  },
+  "st-innst": {
+   "publisher": "Stortinget",
+   "title": "Innst. 11 S (2026–2027) om helse- og omsorgsbudsjettet for 2027",
+   "url": "https://www.stortinget.no/globalassets/pdf/innstillinger/stortinget/2026-2027/inns-202627-011s.pdf",
+   "read_on": "2026-12-29"
+  },
+  "st-vot": {
+   "publisher": "Stortinget",
+   "title": "Referat fra møtet i Stortinget 15. desember 2026, voteringer",
+   "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Referater/Stortinget/2026-2027/refs-202627-12-15/voteringer",
+   "read_on": "2026-12-29"
+  }
+ }
+}

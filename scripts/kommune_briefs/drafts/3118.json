@@ -1,0 +1,584 @@
+{
+ "state": "unread",
+ "rests_on": "council",
+ "written_on": "2026-12-29",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Gjelden er over deres eget tak, og to skoler er foreslått lagt ned",
+  "facts": [
+   "i-gjeld",
+   "i-horing"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret vedtok budsjettet 15. desember 2026. Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, er i planen under kommunens eget mål hvert år til 2030. Budsjettet bruker også av sparepengene hvert år.",
+   "facts": [
+    "i-vedtak",
+    "i-resultat",
+    "i-fond"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Samlet gjeld er over kommunens tak og øker, fordi det investeres mye i vann og avløp. Den delen som skal betales av de frie inntektene, er under sin egen grense. Skill mellom de to når dere forklarer gjelden.",
+   "facts": [
+    "i-gjeld",
+    "i-stegen"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Tidlig i 2027 skal dere avgjøre om Havnås og Tenor skoler skal legges ned. Etter juni kommer det endelige valget om renseanlegget på Stegen.",
+   "facts": [
+    "i-horing",
+    "i-stegfrist"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Høyere gebyrer",
+   "when": "2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Samlet gebyr for vann, avløp, renovasjon og feiing øker med om lag en sjudel for en husstand med vanlig vannforbruk.",
+    "facts": [
+     "i-gebyr"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Stegen kommer i tillegg. Investeringen skal betales over gebyrene, så varsle innbyggerne tidlig.",
+    "facts": [
+     "i-stegen",
+     "i-gebyr"
+    ]
+   }
+  },
+  {
+   "title": "Buss i stedet for tog på Østre linje",
+   "when": "Fram til sommeren 2027, kanskje til desember",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Togene mellom Oslo, Mysen og Rakkestad skal erstattes med buss. Fem ordførere, også deres, har bedt om et møte med samferdselsministeren.",
+    "facts": [
+     "i-tog"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Ordførerne mener at mange får lengre reisetid. Spør egne ansatte hva det betyr for dem.",
+    "facts": [
+     "i-reisetid"
+    ]
+   }
+  },
+  {
+   "title": "Penger til flere korttidsplasser",
+   "when": "2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Budsjettet styrker Helsehuset. Kommunedirektøren la opp til seks flere korttidsplasser.",
+    "facts": [
+     "i-korttid"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Penger til å bygge heldøgns omsorgsplasser står først i planen fra 2028. Korttidsplassene må avlaste så lenge.",
+    "facts": [
+     "i-heldogn",
+     "i-korttid"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Skolene kan gi mindre sparing enn planen har regnet med",
+   "kind": "analyse",
+   "text": "Planen har regnet med femten millioner kroner i året fra endringer i skolestrukturen. Kommunens nyeste utregning viser om lag halvparten for Havnås og Tenor, uten kostnader til individuelt tilrettelagt opplæring. Samtidig går rammen til skole ned fra 2027 til 2028. Få vite hvor resten skal tas.",
+   "facts": [
+    "i-spar15",
+    "i-spar8",
+    "i-skoleramme"
+   ]
+  },
+  {
+   "title": "Flere eldre kommer samtidig som sparepengene brukes",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. Kommunen venter at disposisjonsfondet, altså sparepengene, går ned i de samme årene, men holder seg over målet. Omstillingen skal gi langt mer i 2027 enn i 2026.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "i-fondmal",
+    "i-omstilling"
+   ]
+  },
+  {
+   "title": "Kravene til rensing gir lite rom for å vente",
+   "kind": "analyse",
+   "text": "I 2025 var en lavere andel av innbyggerne enn i landet knyttet til renseanlegg som oppfyller kravet, og andelen var lavere enn året før. Fristen for de nye kravene er 1. januar 2032. Kommunen skriver at forsinkelser kan gi høyere kostnader og fare for tvangsmulkt.",
+   "facts": [
+    "rens",
+    "i-stegfrist",
+    "i-stegforsink"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Skal Havnås og Tenor skoler legges ned?",
+   "when": "Første møterunde i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Statsforvalteren opphevet det forrige vedtaket, så saken må tåle en ny kontroll. Kommunen skriver at skolene i øst har for mange plasser, og at det øker de nærmeste årene.",
+    "facts": [
+     "i-opphevet",
+     "i-elever"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skole",
+     "title": "Legg ned begge, og lag overgangen sammen med elevene",
+     "gives": "Kan spare rundt åtte millioner kroner i året.",
+     "costs": "De fleste elevene får lengre vei, og to nærmiljøer mister skolen sin.",
+     "facts": [
+      "i-spar8",
+      "i-reise"
+     ]
+    },
+    {
+     "field": "Areal",
+     "title": "Behold skolene, og fyll ledige rom med andre tjenester",
+     "gives": "Kan gi nærmiljøene et møtested og lavere husleie andre steder.",
+     "costs": "Elevtallet blir fortsatt lavt, og sparingen kan falle bort.",
+     "facts": [
+      "i-elever",
+      "i-spar8"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Behold skolene, og ta sparingen ut av planen",
+     "gives": "Kan gi skolene en ramme som er til å stole på.",
+     "costs": "Kommunen advarer mot å kutte like mye i driften. Dere har bedt om en vurdering av rammene ved første tertial.",
+     "facts": [
+      "i-spar15",
+      "i-alternativ",
+      "i-skolevurd"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva må være klart før dere sier ja til å bygge på Stegen?",
+   "when": "Etter juni 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Anlegget er anslått til nær tre milliarder kroner med ledningen, og prisveksten kan løfte summen. Dere har ikke bundet dere til å bygge.",
+    "facts": [
+     "i-stegen",
+     "i-stegfrist"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Bestem på forhånd hvor høyt gebyret per husstand kan bli",
+     "gives": "Kan gi en tydelig grense å vurdere målprisen mot.",
+     "costs": "Er prisen høyere, må dere endre prosjektet på kort tid.",
+     "facts": [
+      "i-stegkrav",
+      "i-stegfrist"
+     ]
+    },
+    {
+     "field": "Risiko",
+     "title": "La noen uten bånd til prosjektet gå gjennom grunnforholdene",
+     "gives": "Kan avdekke dyre overraskelser før kontrakten.",
+     "costs": "Tar tid, og forsinkelser kan også bli dyre.",
+     "facts": [
+      "i-grunn",
+      "i-stegforsink"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Vent med kontrakten til staten har svart om tilskudd",
+     "gives": "Kan gi lavere gebyrer hvis staten sier ja.",
+     "costs": "Det er usikkert om og når svaret kommer, og fristen i 2032 står fast.",
+     "facts": [
+      "i-stegkrav",
+      "i-stegfrist"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal omsorgen klare seg til de nye plassene er bygget?",
+   "when": "Når planen for 2028 lages",
+   "why": {
+    "kind": "analyse",
+    "text": "SSB venter {diff:80+:2026:2030} flere innbyggere på 80 år og eldre fra 2026 til 2030. Kommunestyret har bedt om en ny gjennomgang av investeringene.",
+    "facts": [
+     "diff:80+:2026:2030",
+     "i-heldogn",
+     "i-tak"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Ta elektronisk medisineringsstøtte inn i rammen",
+     "gives": "Kan gi færre korte besøk og mer tid til dem som trenger det mest.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "i-medisin"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Sett omsorgsplassene foran andre bygg",
+     "gives": "Plassene kan bli mindre utsatt hvis investeringene må ned.",
+     "costs": "Andre bygg må vente og kan bli dyrere.",
+     "facts": [
+      "i-heldogn",
+      "i-tak"
+     ]
+    },
+    {
+     "field": "Forebygging",
+     "title": "Skjerm frisklivssentralene mot kutt",
+     "gives": "Kan hjelpe flere å klare seg lenger selv.",
+     "costs": "Virkningen kommer sent og er vanskelig å måle.",
+     "facts": [
+      "i-friskliv"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har lest vedtaket slik det står i kommunens budsjett på nett, ikke møteprotokollen. Flere kapitler har tekst fra før vedtaket.",
+  "Budsjettet bygger på regjeringens forslag i oktober. Kommunestyret har bedt om en ny sak hvis Stortinget ga mer.",
+  "Vi har ikke lest høringssvarene om skolene."
+ ],
+ "own_facts": {
+  "i-vedtak": {
+   "source": "s-vedtak",
+   "statement": "Kommunestyret vedtok handlings- og økonomiplanen for 2027–2030 med budsjettet for 2027.",
+   "quotes": [
+    "1. Indre Østfold kommunes handlings- og økonomiplan for perioden 2027-2030, hvor årsbudsjettet for 2027 er første del av planen, vedtas med de netto rammer som framkommer av Bevilgningsoversikt drift"
+   ]
+  },
+  "i-gjeld": {
+   "source": "s-utv",
+   "statement": "Kommunens eget tak for samlet gjeld, gjeldsgrad I, er ni tideler av driftsinntektene. Planen ligger over taket hvert år og øker til 2030. Kommunen skriver at store investeringer i vann og avløp gjør at den allerede bryter regelen. Gjelden som skal betales av de frie inntektene, gjeldsgrad II, er under sin egen grense.",
+   "quotes": [
+    "Gjeldsgrad I | 90,0\n | 90,6\n | 91,7\n | 97,0\n | 101,2\n | 104,9\n | 108,2\n | \nGjeldsgrad II | 60,0\n | 51,3\n | 54,2\n | 52,7\n | 49,5\n | 47,9\n | 45,1",
+    "Store omfattende investeringer innen VA gjør at Indre Østfold kommune allerede er i brudd med handlingsregel på gjeldsgrad."
+   ]
+  },
+  "i-resultat": {
+   "source": "s-utv",
+   "statement": "Netto driftsresultat er i planen lavere enn kommunens eget mål hvert år fra 2027 til 2030. Planen viser rundt én prosent eller mindre.",
+   "quotes": [
+    "Handlingsregler | Målsetting i %\n | Regnskap 2025\n | Prognose 2026\n | Økonomiplan 2027\n | Økonomiplan 2028\n | Økonomiplan 2029\n | Økonomiplan 2030\n | \nNetto driftsresultat | 1,8\n | 2,7\n | 2,5\n | 0,5\n | 0,9\n | 0,9\n | 1,1"
+   ]
+  },
+  "i-fond": {
+   "source": "s-drift",
+   "statement": "Budsjettet bruker av disposisjonsfondet i 2027 og hvert år til 2030, og setter ikke av noe nytt.",
+   "quotes": [
+    "Avsetninger til disposisjonsfond | 37 839 | 16 400 | 0 | 0 | 0 | 0\nBruk av disposisjonsfond | 0 | -55 737 | -28 315 | -14 136 | -15 382 | -2 661",
+    "Regnskap 2025 | Oppr. bud. 2026 | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030"
+   ]
+  },
+  "i-fondmal": {
+   "source": "s-utv",
+   "statement": "Disposisjonsfondet er ventet å gå ned hvert år til 2030, men holder seg over kommunens eget mål.",
+   "quotes": [
+    "Disposisjonsfond | 8,0\n | 11,1\n | 11,0\n | 10,2\n | 9,8\n | 9,4\n | 9,2"
+   ]
+  },
+  "i-tak": {
+   "source": "s-vedtak",
+   "statement": "Kommunestyret vil ha en ny gjennomgang av investeringene når planen for 2028 legges fram, for å unngå vesentlige kutt i tjenestene eller eiendomsskatt på bolig.",
+   "quotes": [
+    "Kommunedirektøren bes i forbindelse med fremleggelsen av Handlings- og økonomiplan for 2028 ta en ny gjennomgang av investeringsporteføljen der kommunestyret blir forsikret om at investeringsnivået ikke vil utgjøre risiko for vesentlige fremtidige kutt i tjenestene eller innføring av eiendomsskatt på bolig og fritidseiendom."
+   ]
+  },
+  "i-stegen": {
+   "source": "s-steg",
+   "statement": "Stegen renseanlegg skal erstatte fire anlegg. Med overføringsledningen er kostnaden anslått til nær tre milliarder kroner, og kommunen viser at prisveksten kan løfte den til godt over tre. Det betales over gebyrene.",
+   "quotes": [
+    "Kommunen har derfor vedtatt å arbeide videre med etableringen Stegen renseanlegg som skal erstatte renseanleggene i Mysen, Revaug, Solbergfoss og Elvestad.",
+    "Det viser hvordan prisvekst i markedet kan påvirke store anleggsprosjekter over tid, slik at kostnaden kan utgjøre 3,32 milliarder kroner.",
+    "Investeringen finansieres etter selvkostprinsippet, noe som betyr at kostnadene dekkes gjennom vann- og avløpsgebyrene og ikke gjennom midler som ellers ville gått til skole, helse eller andre kommunale tjenester."
+   ]
+  },
+  "i-stegfrist": {
+   "source": "s-stegny",
+   "statement": "Statsforvalteren har satt frist til 1. januar 2032 for nye rensekrav. Målprisen skal etter planen foreligge i juni 2027, og kommunestyret tar den endelige beslutningen etter det. Kommunen har ikke bundet seg til å bygge.",
+   "quotes": [
+    "Statsforvalteren har satt en frist til 1. januar 2032 for å innfri nye rensekrav.",
+    "Etter gjeldende framdriftsplan skal målprisen foreligge i juni 2027.",
+    "Kommunen har gjennom samspillsavtalene ikke forpliktet seg til å inngå kontrakt om selve byggingen."
+   ]
+  },
+  "i-stegforsink": {
+   "source": "s-stegny",
+   "statement": "Kommunen skriver at forsinkelser kan øke kostnadene og risikoen for tvangsmulkt.",
+   "quotes": [
+    "Forsinkelser kan medføre økte kostnader og øke risikoen for at kommunen blir ilagt tvangsmulkt."
+   ]
+  },
+  "i-stegkrav": {
+   "source": "s-vedtak",
+   "statement": "Kommunestyret vil se prosjektbudsjettet for Stegen, med virkning på gebyret per husstand og gårdsbruk, før kontrakter inngås. Det vil også be staten om tilskudd sammen med andre kommuner rundt Oslofjorden.",
+   "quotes": [
+    "Prosjektbudsjettet for Stegen legges fram for kommunestyret før kontrakter inngås, med beregnet gebyrvirkning per husstand og per gårdsbruk.",
+    "Kommunestyret ber ordføreren, sammen med de andre kommunene rundt Oslofjorden og KS, ta initiativ overfor Stortinget og regjeringen til en statlig tilskuddsordning for nitrogenrensing"
+   ]
+  },
+  "i-grunn": {
+   "source": "s-vedtak",
+   "statement": "Kommunestyret vil ha god kvalitetssikring og håndtering av risiko, særlig for grunnforholdene, før det bestemmer plasseringen av renseanlegget.",
+   "quotes": [
+    "Kommunestyret ber kommunedirektøren sørge for god kvalitetssikring og risikohåndtering, spesielt knyttet til grunnforholdene, før kommunestyret tar endelig stilling til plassering av det nye renseanlegget innenfor reguleringsområdet på Stegen."
+   ]
+  },
+  "i-gebyr": {
+   "source": "s-geb",
+   "statement": "Samlet gebyr for vann, avløp, renovasjon og feiing øker med om lag en sjudel fra 2026 til 2027 for en husstand med vanlig vannforbruk.",
+   "quotes": [
+    "Dette vil gi følgende avgifter til husstander påkoblet det kommunale ledningsnettet, inklusive renovasjonsgebyr med 140 liter restavfall og feiing:",
+    "120 m3 | 19 311\n | 22 190\n | 2 879\n | 14,9 %"
+   ]
+  },
+  "i-horing": {
+   "source": "s-horing",
+   "statement": "Havnås og Tenor skoler er foreslått lagt ned fra skoleåret 2027/2028. Høringen gikk ut 11. desember 2026, og saken skal behandles i første møterunde i 2027. Kommunen skriver at ingen beslutning er tatt.",
+   "quotes": [
+    "Havnås skole foreslås lagt ned fra skoleåret 2027/2028.\nTenor skole foreslås lagt ned fra skoleåret 2027/2028.",
+    "Det er viktig å understreke at forslagene ikke er vedtatt.",
+    "Første møterunde i 2027. Politisk behandling av sak etter høring."
+   ]
+  },
+  "i-opphevet": {
+   "source": "s-horing",
+   "statement": "Statsforvalteren opphevet kommunestyrets tidligere vedtak om skolene og ba om ny behandling.",
+   "quotes": [
+    "Saken ble behandlet etter at Statsforvalteren opphevet kommunestyrets tidligere vedtak og ba kommunen gjennomføre en ny behandling."
+   ]
+  },
+  "i-spar15": {
+   "source": "s-opp",
+   "statement": "Planen har hatt en årlig innsparing på femten millioner kroner knyttet til skolestrukturen. For å nå den er endringene i skolestrukturen under behandling.",
+   "quotes": [
+    "Med fem millioner i 2025, og 15 millioner de neste årene.",
+    "For å kunne realisere innsparingen på 15 millioner, er foreslåtte strukturendringer under behandling."
+   ]
+  },
+  "i-spar8": {
+   "source": "s-sak",
+   "statement": "Kommunens nyeste utregning viser at det kan spares rundt åtte millioner kroner i året på å legge ned Havnås og Tenor. Kostnader til individuelt tilrettelagt opplæring er ikke med.",
+   "quotes": [
+    "SAMLET SUM                          11.4             8.1             8.1",
+    "Beløpene er oppgitt i millioner kroner (MNOK).",
+    "ITO-kostnader ved disse skolene er ikke tatt med da dette kan gi store utslag lokalt,"
+   ]
+  },
+  "i-elever": {
+   "source": "s-sak",
+   "statement": "Kommunen skriver at skolene øst i kommunen har for mange plasser nå, og at det øker de nærmeste årene før det avtar etter 2035.",
+   "quotes": [
+    "Det er en overkapasitet på skoleplasser i den\n       østlige delen av kommunen i dag. Denne vil øke i de nærmeste årene, før den avtar\n       og nærmer seg dagens elevtall igjen etter 2035."
+   ]
+  },
+  "i-alternativ": {
+   "source": "s-sak",
+   "statement": "Kommunen skriver at det å spare like mye uten å endre skolestrukturen betyr kutt i driften, med fare for å ikke oppfylle lovpålagte oppgaver.",
+   "quotes": [
+    "Å oppnå samme økonomiske gevinst uten å endre skolestruktur, vil innebære å\nkutte i drift der man står i fare for ikke å ivareta lovpålagte oppgaver og normkrav."
+   ]
+  },
+  "i-reise": {
+   "source": "s-sak",
+   "statement": "De fleste elevene ved de to skolene vil få lengre vei til skolen hvis de legges ned.",
+   "quotes": [
+    "De foreslåtte strukturendringene, fører til at de fleste elever ved de\n         foreslåtte nedlagte skolene vil få lengre reisevei til skolen."
+   ]
+  },
+  "i-skoleramme": {
+   "source": "s-opp",
+   "statement": "Rammen til skole er lavere i 2028 enn i 2027, og enda litt lavere i 2029 og 2030.",
+   "quotes": [
+    "Rev.budsjett 2026 | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Skole | 718 891 | 705 899 | 668 896 | 664 006 | 664 306"
+   ]
+  },
+  "i-skolevurd": {
+   "source": "s-vedtak",
+   "statement": "Kommunestyret har bedt om en vurdering av grunnskolenes økonomiske rammer ved første tertialrapport i 2027.",
+   "quotes": [
+    "Kommunestyret ber derfor kommunedirektøren om å foreta en vurdering av grunnskolenes økonomiske rammer i forbindelse med første tertialrapportering i 2027."
+   ]
+  },
+  "i-omstilling": {
+   "source": "s-omst",
+   "statement": "Omstillingsprogrammet skal gi nær femti millioner kroner i 2027, mot under tretti millioner i 2026.",
+   "quotes": [
+    "Tema | 2026\n | 2027\n | 2028\n | 2029\n | 2030",
+    "Totalsum | -28 744\n | -48 255\n | -50 627\n | -50 627\n | -50 627"
+   ]
+  },
+  "i-korttid": {
+   "source": "s-helse",
+   "statement": "Kommunedirektøren la opp til seks flere korttidsplasser i 2027. Budsjettet har penger til å styrke Helsehuset med korttidsplasser og beredskap.",
+   "quotes": [
+    "I kommunedirektørens forslag til budsjett for 2027 legges det opp til å øke med seks korttidsplasser fra dagens 74 til 80 plasser.",
+    "Styrking av Helsehuset - korttidsplasser og beredskapLenke åpnes i sprettoppvindu | 6 300 | 9 700 | 9 700 | 9 700"
+   ]
+  },
+  "i-heldogn": {
+   "source": "s-inv",
+   "statement": "Penger til å bygge heldøgns omsorgsplasser står i planen fra 2028 til 2030. I 2027 er det ikke satt av noe til dette.",
+   "quotes": [
+    "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30\nInstitusjonslokaler",
+    "Heldøgns omsorgsplasserLenke åpnes i Sprettoppvindu | 0 | 75 000 | 166 250 | 81 250 | 322 500"
+   ]
+  },
+  "i-medisin": {
+   "source": "s-dig",
+   "statement": "Elektronisk medisineringsstøtte i hjemmetjenesten står på listen over alternative tiltak, ikke blant tiltakene i rammen.",
+   "quotes": [
+    "Alternative tiltak og mulige innsparinger",
+    "Elektronisk medisineringsstøtte i hjemmetjenestenLenke åpnes i Sprettoppvindu | Korrigering tidligere vedtatte tiltak | 1 233 | 1 408 | 1 177 | 377"
+   ]
+  },
+  "i-friskliv": {
+   "source": "s-helse",
+   "statement": "Kutt i frisklivssentralene står på listen over mulige innsparinger, utenfor rammen.",
+   "quotes": [
+    "Alternative tiltak og mulige innsparinger",
+    "Redusere tilbudet ved kommunens FrisklivssentralerLenke åpnes i Sprettoppvindu | Innsparingstiltak | -400 | -800 | -800 | -800"
+   ]
+  },
+  "i-tog": {
+   "source": "s-tog",
+   "statement": "Togene på Østre linje mellom Oslo, Mysen og Rakkestad skal erstattes med buss fram til sommeren. Det kan bli forlenget til desember 2027. Ordførerne i fem kommuner, også Indre Østfold, har bedt om et møte med samferdselsministeren.",
+   "quotes": [
+    "Togtilbudet på Østfoldbanens østre linje, linje R22, skal erstattes med buss frem til sommeren. Innstillingen kan bli forlenget til desember 2027.",
+    "Ordførerne i kommunene Rakkestad, Indre Østfold, Marker, Skiptvet og Nordre Follo ber om et snarlig møte med samferdselsministeren."
+   ]
+  },
+  "i-reisetid": {
+   "source": "s-tog",
+   "statement": "Ordførerne mener at mange får lengre reisetid, og er bekymret for mer trafikk på veiene.",
+   "quotes": [
+    "Når toget erstattes med buss, vil reisetiden for mange bli lengre. Kommunene er også bekymret for mer trafikk på veiene og at færre vil velge kollektivtransport, skriver ordførerne."
+   ]
+  }
+ },
+ "own_sources": {
+  "s-vedtak": {
+   "publisher": "Indre Østfold kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunestyrets vedtak 15. desember 2026",
+   "url": "https://pub.framsikt.net/2027/io/bm-2027-vedtatt_handlings-_og_okonomiplan_2027-2030#/generic/summary/introduction/fe212492-6533-4c2b-bfaf-3d9118964509-cn",
+   "read_on": "2026-12-29"
+  },
+  "s-utv": {
+   "publisher": "Indre Østfold kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, økonomisk utvikling i planperioden",
+   "url": "https://pub.framsikt.net/2027/io/bm-2027-vedtatt_handlings-_og_okonomiplan_2027-2030#/generic/summary/480864e1-eff2-46f7-a991-adcafce240ee-cn",
+   "read_on": "2026-12-29"
+  },
+  "s-drift": {
+   "publisher": "Indre Østfold kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, driftsbudsjett",
+   "url": "https://pub.framsikt.net/2027/io/bm-2027-vedtatt_handlings-_og_okonomiplan_2027-2030#/generic/summary/budsum",
+   "read_on": "2026-12-29"
+  },
+  "s-steg": {
+   "publisher": "Indre Østfold kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, Stegen renseanlegg",
+   "url": "https://pub.framsikt.net/2027/io/bm-2027-vedtatt_handlings-_og_okonomiplan_2027-2030#/generic/summary/29f7b223-b685-49cc-ae93-409a65b8c053-cn",
+   "read_on": "2026-12-29"
+  },
+  "s-opp": {
+   "publisher": "Indre Østfold kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, oppvekst",
+   "url": "https://pub.framsikt.net/2027/io/bm-2027-vedtatt_handlings-_og_okonomiplan_2027-2030#/budsa/orgstructuremain/2",
+   "read_on": "2026-12-29"
+  },
+  "s-helse": {
+   "publisher": "Indre Østfold kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, helse og mestring",
+   "url": "https://pub.framsikt.net/2027/io/bm-2027-vedtatt_handlings-_og_okonomiplan_2027-2030#/budsa/orgstructuremain/3",
+   "read_on": "2026-12-29"
+  },
+  "s-inv": {
+   "publisher": "Indre Østfold kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, investeringsbudsjett",
+   "url": "https://pub.framsikt.net/2027/io/bm-2027-vedtatt_handlings-_og_okonomiplan_2027-2030#/generic/summary/investmentplan",
+   "read_on": "2026-12-29"
+  },
+  "s-omst": {
+   "publisher": "Indre Østfold kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, omstillingsprogrammet",
+   "url": "https://pub.framsikt.net/2027/io/bm-2027-vedtatt_handlings-_og_okonomiplan_2027-2030#/generic/summary/4212e40e-6510-421b-831a-b07b521bd700-cn",
+   "read_on": "2026-12-29"
+  },
+  "s-horing": {
+   "publisher": "Indre Østfold kommune",
+   "title": "Høringsprosess om mulig justering av skolestruktur og eventuell ny forskrift om skolekretser",
+   "url": "https://www.io.kommune.no/tjenester/skole-og-utdanning/skolestruktur/",
+   "read_on": "2026-12-29"
+  },
+  "s-sak": {
+   "publisher": "Indre Østfold kommune",
+   "title": "Mulig justering av skolestruktur øst i kommunen, sak til kommunestyret 22. september 2026",
+   "url": "https://www.io.kommune.no/_f/p1/i93c05d91-ed49-445d-994f-7eba496e02b6/01-mulig_justering_av_skolestruktur_oest_i_kommunen_og_eventuell_ny_forskrift_om_skolekretser.pdf",
+   "read_on": "2026-12-29"
+  },
+  "s-stegny": {
+   "publisher": "Indre Østfold kommune",
+   "title": "Stegen renseanlegg: Dette vet vi, og dette jobber vi videre med, 23. desember 2026",
+   "url": "https://www.io.kommune.no/aktuelt/stegen-renseanlegg-dette-vet-vi-og-dette-jobber-vi-videre-med.41104.aspx",
+   "read_on": "2026-12-29"
+  },
+  "s-tog": {
+   "publisher": "Marker kommune",
+   "title": "Ber om krisemøte med samferdselsministeren om togtrafikken på østre linje, 14. desember 2026",
+   "url": "https://www.marker.kommune.no/nyhetsarkiv/nyheter-forside/2026-12-14-ber-om-krisemote-med-samferdselsministeren-om-togtrafikken-pa-ostre-linje",
+   "read_on": "2026-12-29"
+  },
+  "s-geb": {
+   "publisher": "Indre Østfold kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, økonomiske rammebetingelser",
+   "url": "https://pub.framsikt.net/2027/io/bm-2027-vedtatt_handlings-_og_okonomiplan_2027-2030#/generic/summary/intro",
+   "read_on": "2026-12-29"
+  },
+  "s-dig": {
+   "publisher": "Indre Østfold kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, digitalisering",
+   "url": "https://pub.framsikt.net/2027/io/bm-2027-vedtatt_handlings-_og_okonomiplan_2027-2030#/budsa/orgstructuremain/7",
+   "read_on": "2026-12-29"
+  }
+ }
+}

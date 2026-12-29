@@ -1,0 +1,499 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "formannskapets innstilling til budsjett og økonomiplan",
+  "dated": "2026-11-27"
+ },
+ "written_on": "2026-12-29",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Ny skole løfter gjelden til det dobbelte av inntektene, og kuttene etter 2027 er ikke funnet",
+  "facts": [
+   "m-gjeld",
+   "m-nyskole",
+   "m-skolepenger",
+   "m-kutt"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret vedtok i 2025 å bygge ny skole. Kommunen venter at netto lånegjeld blir over det dobbelte av ett års inntekter i 2030.",
+   "facts": [
+    "m-nyskole",
+    "m-gjeld"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, er i forslaget nær null hvert år til 2030. Det er under kommunens egen regel. Budsjettet for 2027 går i balanse, men for årene etter er kuttene ikke bestemt.",
+   "facts": [
+    "m-resultat",
+    "m-kutt"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Kommunen venter at det endelige valget om skolen er tatt fra 2027. Avklar det først. Valget styrer hvor mye som må kuttes.",
+   "facts": [
+    "m-skolevalg",
+    "m-rom"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Eiendomsskatten på boliger er foreslått økt",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Satsen for boliger og fritidsboliger er foreslått økt med en tredel. To partier ville beholde dagens sats.",
+    "facts": [
+     "m-skatt",
+     "m-skattnei"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunestyret skulle behandle budsjettet 15. desember. Vi har ikke funnet vedtaket. Sjekk hva dere vedtok før dere svarer innbyggerne.",
+    "facts": [
+     "m-moete"
+    ]
+   }
+  },
+  {
+   "title": "Gratis SFO på fjerde trinn",
+   "when": "Fra 1. august 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Stortinget har økt tilskuddet til kommunene for å gi tolv timer gratis SFO på fjerde trinn i de tre minst sentrale sonene.",
+    "facts": [
+     "sfo",
+     "sfo-vedtak"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Forslaget til budsjett ble laget før Stortinget vedtok dette. Regn ut hva timene koster hos dere, og om tilskuddet dekker det.",
+    "facts": [
+     "sfo-vedtak",
+     "m-moete"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Et utvalg anbefaler at spesialisthelsetjenesten tar over legevakten. Det mener også at små kommuner må slå seg sammen hvis kommunene fortsatt skal ha helse og omsorg.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Marker har {pop:all:2026} innbyggere. Avklar i januar om dere vil svare.",
+    "facts": [
+     "pop:all:2026",
+     "nou12",
+     "nou-frist"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Skolen bygges mens elevtallet faller og flere blir gamle",
+   "kind": "analyse",
+   "text": "SSB venter {pop:6-15:2040} barn i skolealder i 2040, mot {pop:6-15:2026} i 2026. Tallet på innbyggere på 80 år og eldre er ventet å gå fra {pop:80+:2026} til {pop:80+:2040}. Kommunen skriver at nye tilbud i omsorgen kan bli utsatt eller falle bort. Lånet til skolen binder altså penger i år da omsorgen trenger mer.",
+   "facts": [
+    "pop:6-15:2026",
+    "pop:6-15:2040",
+    "pop:80+:2026",
+    "pop:80+:2040",
+    "m-bolig",
+    "m-rom",
+    "m-skolepenger"
+   ]
+  },
+  {
+   "title": "De som skal bygge, er de samme som skal drive",
+   "kind": "analyse",
+   "text": "På rådhuset er det i praksis én person på hvert fagområde innen teknikk og samfunn. Skole, vann og avløp tar tid fra driften. Samtidig venter Telemarksforsking færre sysselsatte som bor i Marker, og større behov for ansatte i kommunen.",
+   "facts": [
+    "m-saarbar",
+    "tf"
+   ]
+  },
+  {
+   "title": "Byggesaker tok lang tid i 2025",
+   "kind": "analyse",
+   "text": "Marker brukte langt mer tid på byggesøknader enn landet i 2025. Kommunen har kjøpt hjelp fra Indre Østfold til et etterslep innen teknikk og samfunn, og skriver at det har fungert godt. Spør om byggesøknadene er med der, og om tiden går ned.",
+   "facts": [
+    "byggtid12",
+    "byggtid3",
+    "m-hjelp"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Skal skolen bygges som planlagt?",
+   "when": "Tidlig i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen har ikke laget budsjett for et minimumsalternativ. Da kan dere ikke sammenligne hva de to valgene betyr for tjenestene.",
+    "facts": [
+     "m-minimum",
+     "m-skolevalg"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skole",
+     "title": "Bygg som vedtatt",
+     "gives": "Kan gi elevene et bedre bygg og bedre læringsmiljø.",
+     "costs": "Gjelden blir over det dobbelte av inntektene, og kuttene må finnes andre steder.",
+     "facts": [
+      "m-nyskole",
+      "m-gjeld",
+      "m-kutt"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Be om et fullt budsjett for minimumsalternativet før dere bestemmer dere",
+     "gives": "Kan vise hva forskjellen betyr for hver tjeneste.",
+     "costs": "Tar tid, og usikkerheten for skolen varer lenger.",
+     "facts": [
+      "m-minimum"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Del byggingen i trinn, tilpasset færre elever",
+     "gives": "Kan gi lavere lån de første årene.",
+     "costs": "Elever kan få byggeplass rundt seg lenger, og prisen kan øke.",
+     "facts": [
+      "m-skolepenger",
+      "pop:6-15:2040"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal dere finne kuttene etter 2027?",
+   "when": "Våren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Behovet er anslått til litt over femten millioner kroner i året. Formannskapet foreslo en samlet plan sammen med budsjettet for 2028. Ett parti ville ha den i første kvartal 2027.",
+    "facts": [
+     "m-kutt",
+     "m-plan",
+     "m-tidlig"
+    ]
+   },
+   "options": [
+    {
+     "field": "Styring",
+     "title": "Be om omstillingsplanen før sommeren",
+     "gives": "Kan gi tid til å høre ansatte og innbyggere.",
+     "costs": "Krever tid av en liten administrasjon.",
+     "facts": [
+      "m-tidlig",
+      "m-saarbar"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Del flere fagfolk og vaktordninger med naboer",
+     "gives": "Kan gjøre fagmiljøene mindre sårbare.",
+     "costs": "Dere styrer mindre selv, og avstanden til innbyggerne kan øke.",
+     "facts": [
+      "m-aremark",
+      "m-hjelp"
+     ]
+    },
+    {
+     "field": "Inntekter",
+     "title": "Vurder skatt og salg av aksjer opp mot kutt",
+     "gives": "Kan skjerme noen tjenester.",
+     "costs": "Innbyggerne betaler mer, og aksjer kan selges én gang.",
+     "facts": [
+      "m-skatt",
+      "m-minimum"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal flere eldre få hjelp hjemme?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Samtidig er hjemmehjelp foreslått kuttet.",
+    "facts": [
+     "pop:80+:2026",
+     "pop:80+:2030",
+     "m-hjemme"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Bruk pengene til digital hjemmeoppfølging der de sparer flest kjøreturer",
+     "gives": "Kan gi mer tid til dem som trenger besøk.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler. Det krever også opplæring og drift.",
+     "facts": [
+      "m-digital",
+      "m-tekn"
+     ]
+    },
+    {
+     "field": "Omsorg",
+     "title": "Behold hjemmehjelpen, og kutt et annet sted",
+     "gives": "Kan hindre at små behov blir store.",
+     "costs": "Budsjettet har lite å gå på.",
+     "facts": [
+      "m-hjemme",
+      "m-resultat"
+     ]
+    },
+    {
+     "field": "Bolig",
+     "title": "Planlegg omsorgsboliger sammen med private utbyggere",
+     "gives": "Kan gi egnede boliger uten at kommunen låner alt.",
+     "costs": "Det er usikkert om noen vil bygge, og kommunen må fortsatt bemanne.",
+     "facts": [
+      "m-bolig"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke funnet kommunestyrets vedtak om budsjettet for 2027. Teksten bygger på formannskapets innstilling, og tall og tiltak kan være endret.",
+  "Vi vet ikke om skolevalget er tatt i samme møte.",
+  "Gebyrene for 2027 har vi ikke vurdert her."
+ ],
+ "own_facts": {
+  "m-moete": {
+   "source": "m-nytt",
+   "statement": "Kommunestyret skulle behandle budsjettet for 2027 den 15. desember 2026.",
+   "quotes": [
+    "Kommunestyret skal behandle budsjett og økonomiplan 15. desember."
+   ]
+  },
+  "m-nyskole": {
+   "source": "m-skole",
+   "statement": "Et enstemmig kommunestyre vedtok i juni 2025 å bygge ny skole til en pris omtrent på størrelse med kommunens årsbudsjett. Kommunen skrev at tilbudet på de aller fleste områder vil bli redusert.",
+   "quotes": [
+    "Kommunestyret har vedtatt å bygge ny skole i Marker.",
+    "Investeringen er på ca 400 mill, omtrent på størrelse med Marker kommunes årsbudsjett",
+    "Det betyr at tjenestetilbudet på de aller fleste områder vil bli redusert, både når det gjelder ansatte og øvrige utgifter."
+   ]
+  },
+  "m-skolepenger": {
+   "source": "m-inv",
+   "statement": "Forslaget setter av penger til den nye skolen i 2027 og 2028, over tre hundre millioner kroner til sammen.",
+   "quotes": [
+    "Ny Marker skoleLenke åpnes i Sprettoppvindu | 200 000 | 137 000 | 0 | 0 | 337 000",
+    "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30"
+   ]
+  },
+  "m-skolevalg": {
+   "source": "m-tek",
+   "statement": "Et minimumsalternativ for skolen er også til vurdering. Kommunen venter at den endelige beslutningen er tatt fra 2027.",
+   "quotes": [
+    "Prosjekt ny skole og tilleggsbestillinger knyttet til minimumstiltak pågår og fra 2027 forventes at det er tatt endelig beslutning. Uansett hvilket alternativ som velges, vil det stille store krav til organisasjonen."
+   ]
+  },
+  "m-minimum": {
+   "source": "m-innl",
+   "statement": "Kommunen har ikke laget budsjett for et minimumsalternativ for skolen, eller for inntekter fra salg av aksjer.",
+   "quotes": [
+    "Det er ikke utarbeidet alternative budsjetter basert på et eventuelt minimumsalternativ for skoleinvesteringen eller mulige inntekter fra salg av aksjer."
+   ]
+  },
+  "m-gjeld": {
+   "source": "m-utv",
+   "statement": "Kommunen venter at netto lånegjeld blir nesten dobbelt så stor fra 2025 til 2030, målt mot driftsinntektene. I 2030 er den over det dobbelte av ett års inntekter.",
+   "quotes": [
+    "Netto lånegjeld i % av brutto driftsinntekter | 0,0 % | 164,5 % | 207,8 %",
+    "Tabell | KOSTRA 2022 | KOSTRA 2023 | KOSTRA 2024 | KOSTRA 2025 | Budsjett 2026 | Økplan 2027 | Økplan 2028 | Økplan 2029 | Økplan 2030\nMarker kommune | 76,1 % | 73,4 % | 80,7 % | 107,3 % | 135,6 % | 164,5 % | 195,4 % | 202,8 % | 207,8 %"
+   ]
+  },
+  "m-rom": {
+   "source": "m-innl",
+   "statement": "Kommunedirektøren skriver at gjelden gir mindre rom for ordinær drift.",
+   "quotes": [
+    "Med en gjeldsgrad på over 200 prosent vil en større del av kommunens inntekter gå til å betjene gjeld, og handlingsrommet til ordinær drift blir tilsvarende redusert."
+   ]
+  },
+  "m-resultat": {
+   "source": "m-utv",
+   "statement": "Netto driftsresultat er i planen nær null hvert år fra 2027 til 2030. Kommunens egen handlingsregel er én prosent.",
+   "quotes": [
+    "Tabell | KOSTRA 2022 | KOSTRA 2023 | KOSTRA 2024 | KOSTRA 2025 | Budsjett 2026 | Økplan 2027 | Økplan 2028 | Økplan 2029 | Økplan 2030\nMarker kommune | -1,8 % | 1,1 % | -2,8 % | 2,2 % | -0,2 % | 0,1 % | 0,1 % | 0,1 % | 0,1 %\nHandlingsregel | 1,0 % | 1,0 % | 1,0 % | 1,0 % | 1,0 % | 1,0 % | 1,0 % | 1,0 % | 1,0 %",
+    "Netto driftsresultat i % av brutto driftsinntekter | 1,0 % | 0,1 % | 0,1 %"
+   ]
+  },
+  "m-kutt": {
+   "source": "m-innl",
+   "statement": "Budsjettet for 2027 går i balanse med konkrete innsparinger. For 2028 til 2030 er tiltakene ikke bestemt, og behovet er anslått til litt over femten millioner kroner i året.",
+   "quotes": [
+    "Budsjettet for 2027 er saldert med konkrete innsparingstiltak. For perioden 2028–2030 er nødvendige tiltak ennå ikke konkretisert. Beregningene viser et ytterligere omstillingsbehov på i overkant av 15 mill. kroner årlig, i tillegg til tiltakene som allerede er innarbeidet i budsjettet for 2027."
+   ]
+  },
+  "m-plan": {
+   "source": "m-innst",
+   "statement": "Formannskapet foreslo at kommunedirektøren legger fram en samlet omstillingsplan sammen med budsjettet for 2028.",
+   "quotes": [
+    "Kommunedirektøren bes i forbindelse med budsjett 2028 legge fram en samlet omstillingsplan som konkretiserer tiltak, økonomisk effekt, framdrift, ansvar, personellmessige konsekvenser og virkninger for tjenestene."
+   ]
+  },
+  "m-tidlig": {
+   "source": "m-innst",
+   "statement": "Ett parti foreslo at omstillingsplanen skal komme i første kvartal 2027.",
+   "quotes": [
+    "Kommunedirektøren bes å legge frem en samlet omstillingsplan i løpet av første kvartal 2027."
+   ]
+  },
+  "m-aremark": {
+   "source": "m-innst",
+   "statement": "Ett parti foreslo å se på samarbeid med Aremark om drift og vakt for vann og avløp.",
+   "quotes": [
+    "Se på samarbeid med Aremark kommune når det gjelder felles drift og vaktordninger når det gjelder vann/ avløp"
+   ]
+  },
+  "m-skatt": {
+   "source": "m-finans",
+   "statement": "Eiendomsskatten på boliger og fritidsboliger er foreslått økt med en tredel.",
+   "quotes": [
+    "forslag om å øke promillesatsen på bolig og fritidsbolig med 1 promille fra dagens 3 promille til 4 promille."
+   ]
+  },
+  "m-skattnei": {
+   "source": "m-innst",
+   "statement": "To partier foreslo å beholde dagens skattesats. Det koster om lag to og en halv million kroner.",
+   "quotes": [
+    "Eiendomsskatten beholdes på 3 promille for boliger og fritidsboliger (kostnad kr. 2,5 millioner)",
+    "Eiendomsskatten opprettholdes med 3 promille for boliger og fritidseiendommer."
+   ]
+  },
+  "m-hjemme": {
+   "source": "m-helse",
+   "statement": "Forslaget kutter i hjemmehjelp fra 2027.",
+   "quotes": [
+    "Beskrivelse tiltak | Tiltak | Avdeling | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Resusere hjemmehjelp med 80%Lenke åpnes i sprettoppvindu |  | Helse og Omsorg | -640 | -650 | -660 | -670"
+   ]
+  },
+  "m-bolig": {
+   "source": "m-helse",
+   "statement": "Kommunen ser mulige behov for en forsterket skjermet avdeling og bemannede omsorgsboliger, men skriver at slike investeringer kan bli utsatt eller falle bort i planperioden.",
+   "quotes": [
+    "Virksomheten har identifisert mulige behov for en forsterket skjermet avdeling og bemannede omsorgsboliger. Med dagens økonomiske handlingsrom kan slike investeringer bli utsatt eller ikke gjennomført i planperioden."
+   ]
+  },
+  "m-digital": {
+   "source": "m-inv",
+   "statement": "Forslaget setter av penger til digital hjemmeoppfølging i 2027, og ikke i årene etter.",
+   "quotes": [
+    "Velferdsteknologi - digital hjemmeoppfølgingLenke åpnes i Sprettoppvindu | 1 000 | 0 | 0 | 0 | 1 000",
+    "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30"
+   ]
+  },
+  "m-tekn": {
+   "source": "m-helse",
+   "statement": "Kommunen skriver at velferdsteknologi krever opplæring og drift, og ikke gir lavere bemanning av seg selv.",
+   "quotes": [
+    "Slike tiltak krever likevel investeringer, opplæring, teknisk drift, personvernvurderinger og løpende gevinstoppfølging. Teknologi må derfor behandles som en planlagt tjenesteendring, ikke som en automatisk bemanningsbesparelse."
+   ]
+  },
+  "m-hjelp": {
+   "source": "m-tek",
+   "statement": "Marker har kjøpt hjelp fra Indre Østfold til et etterslep innen teknikk og samfunn. Det har fungert godt. Det aller meste skal være ferdig i løpet av 2026, og det er satt av penger til hjelp også i 2027.",
+   "quotes": [
+    "Kjøp av hjelp fra Indre Østfold kommune har fungert godt og det aller meste av etterslepet som de fikk i oppdrag å behandle, vil bli ferdigstilt i løpet av 2026. Det er likevel lagt inn midler til kjøp også i 2027."
+   ]
+  },
+  "m-saarbar": {
+   "source": "m-tek",
+   "statement": "På rådhuset er det i praksis én person på hvert fagområde innen teknikk og samfunn. Investeringsprosjekter, særlig skole, vann og avløp, tar tid fra driften ute.",
+   "quotes": [
+    "Bemanningssituasjonen er sårbar med få (i praksis en) personer på hvert fagansvar på rådhuset.",
+    "Det brukes mye tid og ressurser på investeringsprosjekter, spesielt skole, vann og avløp. Det “stjeler” tid fra driftsoppgaver på uteseksjonen"
+   ]
+  }
+ },
+ "own_sources": {
+  "m-innst": {
+   "publisher": "Marker kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, formannskapets innstilling, forslag til vedtak",
+   "url": "https://pub.framsikt.net/2027/marker/bm-2027-formannskapets_innstilling#/generic/summary/budprp",
+   "read_on": "2026-12-29"
+  },
+  "m-utv": {
+   "publisher": "Marker kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, formannskapets innstilling, økonomisk utvikling i planperioden",
+   "url": "https://pub.framsikt.net/2027/marker/bm-2027-formannskapets_innstilling#/generic/summary/prfrev",
+   "read_on": "2026-12-29"
+  },
+  "m-innl": {
+   "publisher": "Marker kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, formannskapets innstilling, kommunedirektørens innledning",
+   "url": "https://pub.framsikt.net/2027/marker/bm-2027-formannskapets_innstilling#/generic/summary/introduction/377934d4-6cf9-44f0-ae14-427b1efbc07c-cn",
+   "read_on": "2026-12-29"
+  },
+  "m-helse": {
+   "publisher": "Marker kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, formannskapets innstilling, helse og omsorg",
+   "url": "https://pub.framsikt.net/2027/marker/bm-2027-formannskapets_innstilling#/budsa/orgstructuremain/470",
+   "read_on": "2026-12-29"
+  },
+  "m-tek": {
+   "publisher": "Marker kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, formannskapets innstilling, teknikk og samfunn",
+   "url": "https://pub.framsikt.net/2027/marker/bm-2027-formannskapets_innstilling#/budsa/orgstructuremain/510",
+   "read_on": "2026-12-29"
+  },
+  "m-finans": {
+   "publisher": "Marker kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, formannskapets innstilling, finans",
+   "url": "https://pub.framsikt.net/2027/marker/bm-2027-formannskapets_innstilling#/budsa/orgstructuremain/900",
+   "read_on": "2026-12-29"
+  },
+  "m-inv": {
+   "publisher": "Marker kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, formannskapets innstilling, investeringer",
+   "url": "https://pub.framsikt.net/2027/marker/bm-2027-formannskapets_innstilling#/generic/summary/investmentplan",
+   "read_on": "2026-12-29"
+  },
+  "m-skole": {
+   "publisher": "Marker kommune",
+   "title": "Ny skole, en beslutning for fremtiden, 12. juni 2025",
+   "url": "https://www.marker.kommune.no/nyhetsarkiv/nyheter-forside/2025-06-12-ny-skole---en-beslutning-for-fremtiden",
+   "read_on": "2026-12-29"
+  },
+  "m-nytt": {
+   "publisher": "Marker kommune",
+   "title": "Se budsjett 2027 og økonomiplan 2027–2030 med formannskapets innstilling, 27. november 2026",
+   "url": "https://www.marker.kommune.no/nyhetsarkiv/nyheter-forside/2026-11-27-se-budsjett-2027-og-okonomiplan-2027-2030-med-formmanskapets-innstilling",
+   "read_on": "2026-12-29"
+  }
+ }
+}
