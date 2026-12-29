@@ -5,7 +5,7 @@
 
 A fact with ``find`` in the drafts names a page or a file and a few fragments to search for (``ogl_publish.factwords``). This program opens
 each address once, finds the whole sentence or the whole line of a table round each fragment, and writes them to FILE for the build
-(``--fact-words``). It does the same for the rows in ``core/publish/sources`` that a ministry's issues are tied to (issue #1103). So no words are typed into a draft, and what the portal shows is what the source said when it was read.
+(``--fact-words``). It does the same for the rows in ``core/publish/sources`` that a ministry's issues and its work that could be eased rest on (issues #1103, #1121). So no words are typed into a draft, and what the portal shows is what the source said when it was read.
 
 **How a site is asked.** Through ``scripts/kommune_briefs/asking.py``: robots.txt first, lovdata.no and regjeringen.no never, and a site that
 refuses programs is left alone. One address at a time is asked for per site, with a pause
@@ -41,7 +41,7 @@ sys.path.insert(0, str(HERE / "kommune_briefs"))
 import asking  # noqa: E402
 import framsikt  # noqa: E402
 
-from ogl_publish import factwords, ministryissue  # noqa: E402
+from ogl_publish import factwords, ministryissue, ministrywork  # noqa: E402
 from ogl_publish.kommunebrief import document_of  # noqa: E402
 
 DRAFTS = HERE.parent / "core" / "publish" / "drafts" / "model_drafts.jsonl"
@@ -66,8 +66,8 @@ def places(drafts: Iterable[Mapping[str, Any]]) -> dict[str, tuple[str, Mapping[
 
 
 def issue_places(drafts: Iterable[Mapping[str, Any]], sources: Path = SOURCES) -> dict[str, tuple[str, Mapping[str, Any]]]:
-    """The same for what a ministry's issues are tied to (issue #1103): Stortinget's requests, the ministries' proposals and the figures and quotes in ``core/publish/sources``."""
-    if not any(d.get("kind") == ministryissue.KIND for d in drafts):
+    """The same for what a ministry's issues and its work that could be eased rest on (issues #1103, #1121): Stortinget's requests, the ministries' proposals and the figures and quotes in ``core/publish/sources``."""
+    if not any(d.get("kind") in (ministryissue.KIND, ministrywork.KIND) for d in drafts):
         return {}
     rows = [json.loads(line) for name in ("storting_requests", "ministry_priorities", "issue_facts") for line in (sources / f"{name}.jsonl").read_text("utf-8").splitlines() if line.strip()]
     return {factwords.key(url, place): (place.get("url", url), place) for row in rows if row.get("find") and not factwords.faults(row) for url in [factwords.asked_at(row)] for place in filter(factwords.outside, row["find"])}

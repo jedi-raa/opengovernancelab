@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import csv
 import json
 import re
 import shutil
@@ -111,6 +112,24 @@ def test_what_may_concern_kommuner_is_read_from_the_words_and_says_which(text, c
     found = READER.read(text, None)
     assert (found["may_concern_kommuner"], found["kommune_words"], [s["word"] for s in found["service_words"]], [law["document_id"] for law in found["laws"]]) == (concerns, words, services, laws)
     assert found["review_status"] == "unreviewed"
+
+
+GRUNNSKOLE, UPPER = "service_type:grunnskoleopplaering", "service_type:videregaaende-opplaering"
+
+
+@pytest.mark.parametrize(("title", "services"), [
+    ("Representantforslag om justering av fraværsreglene i videregående skole", [UPPER]),   # storting:hearing:10005622, as written (issue #1188)
+    ("Fleire elevplassar ved vidaregåande skular", [UPPER]),
+    ("Inntak til den videregående skolen", [UPPER]),
+    ("Rettar for elevane i den vidaregåande skulen", [UPPER]),
+    ("Fravær for skoleelever på videregående skoler", [UPPER]),
+    ("Leksehjelp i grunnskolen og i videregående skole", [GRUNNSKOLE, UPPER]),
+    ("Mobilbruk i grunnskole og videregående skole", [GRUNNSKOLE, UPPER]),
+    ("Fysisk aktivitet i grunn- og videregående skole", [GRUNNSKOLE, UPPER]),
+    ("Skole og videregående opplæring", [GRUNNSKOLE, UPPER]),
+    ("Elever og lærlinger i videregående opplæring", [GRUNNSKOLE, UPPER])])
+def test_upper_secondary_school_is_not_read_as_grunnskole(title, services):
+    assert sorted(s["service_type_id"] for s in READER.read(title)["service_words"]) == sorted(services)
 
 
 def test_every_word_for_a_service_belongs_to_a_service_of_the_draft_list():
@@ -522,3 +541,59 @@ def test_the_closed_hearings_can_all_be_shown_50_at_a_time(tmp_path: Path):
     assert view(tmp_path, pressed, 60) == "50 Vis 10 til|60 ferdig|fokus rad 51;"
     assert view(tmp_path, pressed, 120) == "50 Vis 50 til|100 Vis 20 til|120 ferdig|fokus rad 101;"
     assert view(tmp_path, pressed, 50) == "50 "
+
+
+# Issue #1164: a hearing is tied to a topic by KOSTRA function, with SSB's own list of functions as the key. The labels here are stand-ins.
+SSB = {code: f"SSBs navn på {code}" for code in ("201", "221", "232", "243", "253", "258", "261", "265", "275", "283", "302", "340", "345", "350", "353", "244", "251", "252")}
+DRAFTS = [json.loads(line) for line in (ROOT / "core/publish/drafts/service_types.jsonl").read_text("utf-8").splitlines() if line.strip()]
+FUNCTIONS = {"service_type:" + d["id"].removeprefix("service-type-"): d["kostra_functions"] for d in DRAFTS if d["kind"] == "service_type"}
+BY_FUNCTION = Reader(LAWS, [{**s, "kostra_functions": FUNCTIONS[s["id"]] + ["999"]} for s in SERVICES], {"law:2005-06-17-64": DUTY_SECTIONS}, SSB)
+TOPICS = {t["id"]: t["functions"].split() for t in csv.DictReader((ROOT / "core/ontology/ogl_ontology/groups/data/topics.csv").open(encoding="utf-8"))}
+
+
+def test_a_word_for_a_service_carries_the_functions_in_ssbs_list_and_says_when_there_is_none():
+    words = {s["word"]: s["kostra_functions"] for s in BY_FUNCTION.read("Pårørende, skjenkebevilling og sykehjem")["service_words"]}
+    assert words == {"Pårørende": [{"code": "258", "label": "SSBs navn på 258"}], "skjenkebevilling": [],   # 999 is not in SSB's list, so it is left out
+                     "sykehjem": [{"code": "253", "label": "SSBs navn på 253"}, {"code": "261", "label": "SSBs navn på 261"}]}
+    assert READER.read("Støtte til pårørende")["service_words"][0]["kostra_functions"] is None   # a build without SSB's list says nothing either way
+
+
+def test_the_functions_of_the_draft_service_types_tie_each_word_to_one_topic_at_most():
+    for service in {s for _, s in SUBJECTS}:
+        assert len([t for t, codes in TOPICS.items() if set(codes) & set(FUNCTIONS[service])]) <= 1, service
+
+
+@pytest.mark.parametrize(("topic", "title"), [
+    ("omsorg", "Representantforslag om styrket vern, tydeligere ansvar og én vei inn for pårørende"),
+    ("lege-og-forebygging", "Representantforslag om tid og omsorg til barselkvinnene"),
+    ("barnevern", "Representantforslag om trygge barneboliger"),
+    ("sosial-og-bolig", "Høring av ekspertpanelets rapport om ivaretakelse av barn og unge med rusmiddelproblemer"),
+    ("sosial-og-bolig", "Høring – NOU 2026: 16 En mer treffsikker bostøtte"),
+    ("integrering", "Representantforslag om å sikre at integrering fører til arbeid, ikke stønadsavhengighet"),
+    ("plan-og-byggesak", "Høring – forslag til endringer i plan- og bygningslovgivningen om regulering av korttidsutleie"),
+    ("vann-og-avfall", "Representantforslag om at staten må bidra i spleiselaget for å sikre nitrogenrensing av norsk avløpsvann")])
+def test_the_eight_open_hearings_of_the_issue_lead_to_their_topic_by_function(topic, title):
+    codes = {f["code"] for s in BY_FUNCTION.read(title)["service_words"] for f in s["kostra_functions"]}
+    assert [t for t, own in TOPICS.items() if codes & set(own)] == [topic]
+
+
+@pytest.mark.skipif(NODE is None, reason="node is needed to run the page's own functions")
+def test_a_hearing_on_paaroerende_stands_on_omsorg_by_its_function_and_not_on_barnehage(tmp_path: Path):
+    title = "Representantforslag om styrket vern, tydeligere ansvar og én vei inn for pårørende"
+    body = {"data": {"storting_hearings": [{**open_hearing(1, title, "2027-01-19T23:59:00+01:00"), **BY_FUNCTION.read(title)}], "ministry_consultations": None}}
+    shows = "(function (topic, body, now) { return topicPages.parts.lawsOf(topic, body, now); })"
+
+    def page(topic: str) -> str:
+        return view(tmp_path, shows, {"laws": [], "service_area_id": None, "functions": TOPICS[topic]}, body, TODAY)
+    care = page("omsorg")
+    assert "Åpne høringer på området" in care and "pårørende" in care and "KOSTRA-funksjon 258 «SSBs navn på 258» i SSBs liste" in care
+    assert "En tjeneste hører til temaet når den har en av temaets KOSTRA-funksjoner (234, 253, 257, 258, 261) i SSBs liste." in care and "Ikke validert" in care
+    kindergarten = page("barnehage")
+    assert "pårørende" not in kindergarten and "Vi fant ingen åpen høring som nevner lovene eller en tjeneste på området" in kindergarten
+
+
+@pytest.mark.skipif(NODE is None, reason="node is needed to run the page's own functions")
+def test_a_service_without_a_function_in_ssbs_list_says_so_on_the_row(tmp_path: Path):
+    signs = "(h => el('div', {}, kommuneSigns(h)))"
+    assert "«skjenkebevilling» kan høre til tjenesten service_type:skjenkebevilling (ingen KOSTRA-funksjon i SSBs liste)" in view(tmp_path, signs, BY_FUNCTION.read("Regler for skjenkebevilling"))
+    assert "KOSTRA" not in view(tmp_path, signs, READER.read("Regler for skjenkebevilling"))

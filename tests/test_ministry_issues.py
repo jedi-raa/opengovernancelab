@@ -221,7 +221,7 @@ def test_a_sum_is_worked_out_from_rows_with_a_source_and_says_how():
 
 
 def test_how_many_of_one_the_price_of_another_gives_at_todays_prices():
-    index = {"unit": "(2025 = 100)", "table": "14700", "data_url": "https://example.org/csv", **SAID}
+    index = {"unit": "(2025 = 100)", "table": "14700", "data_url": "https://data.ssb.no/api/pxwebapi/v2/tables/14700/data?lang=no&valueCodes%5BContentsCode%5D=KpiIndMnd&valueCodes%5BTid%5D=2025M11&outputFormat=csv", **SAID}
     rows = [*FACTS, {"id": "nu", "what": "Indeks nå", "value": 120.0, **index}, {"id": "da", "what": "Indeks da", "value": 60.0, **index},
             {"id": "i-dag", "what": "I dag", "reckon": {"op": "indexed", "of": ["hver", "nu", "da"]}, "unit": "millioner kroner"}, {"id": "antall-for", "what": "Hvor mange", "reckon": {"op": "how_many", "of": ["ramme", "i-dag"]}, "unit": "vogner"}]
     facts = Facts(rows)

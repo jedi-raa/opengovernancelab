@@ -69,6 +69,7 @@ def test_a_column_copied_to_another_surface_keeps_what_it_says_of_itself():
 
 # Every year that stands in the text of the parts below, and why it may. A year of the state's money is never one of them.
 YEARS = {
+    "nedlasting.js": set(),
     "flater.js": {
         # from when a source tells something
         '" Fram til 2018 er det meste av skatten fra selskaper regnet med hos folk, for budsjettet skiller dem ikke."',
@@ -347,7 +348,7 @@ def test_what_is_copied_out_of_the_table_says_what_ai_and_programs_made():
         pytest.skip("comes with a later part")
     code = _code("pyramide.js")
     assert 'BYAI = " (laget av KI, ikke validert)", headW = (c) => c.h + (c.ki ? BYAI : c.pr ? " (funnet av et program, ikke validert)" : "");' in code
-    text, sheet = code[code.index("function context()"): code.index("const HOMEURL")], code[code.index("function sheet()"): code.index("async function pack()")]
+    text, sheet = code[code.index("function context()"): code.index("const HOMEURL")], code[code.index("function sheet()"): code.index("const PANE = ")]
     for part in (text, sheet):
         assert part.count("V.map(headW)") == 1 and 'r.name + (r.ai && !A.mark ? BYAI : "")' in part and ".map((c) => c.h)" not in part
         assert 'A.mark[1] + " " + kiWords(A.mark[2] || undefined, A.mark[3])' in part, "a surface AI filled whole"
@@ -539,6 +540,14 @@ def test_the_power_across_the_border_has_the_years_and_the_day_of_the_file():
     assert 'const src = (k === "kabel" && LAG.kabel?.by) || src0;' in _code("kart-lag.js"), "the source under the map is the one the file names"
     assert '"Tilgjengelig for handel" + (l.av_y ? " i " + l.av_y : ""),' in code
     assert 'l.now == null ? "Ikke målt"' in code and "if (kNow() && l.now == null) return null;" in code, "a figure that did not come is not a cable that stands still"
+
+
+def test_ai_text_in_lovlab_and_the_prototypes_says_where_it_stands_that_no_one_has_checked_it():
+    code = {name: _code(name) for name in ("strommer.js", "losninger.js", "tabell.js", "folk.js")}
+    assert '{ h: "Hva saken er", ki: 2, v:' in code["strommer.js"] and '" Ikke validert."' in code["strommer.js"]
+    assert 'o[4] === "demo" ? "Laget av KI. Ikke validert" : o[2]' in code["losninger.js"] and "by: who(o)" in code["losninger.js"] and "own: who(o)" in code["losninger.js"]
+    assert 'c.ki === 2' in code["tabell.js"] and '": " + kiWords(A.mark[2], A.mark[3])' in code["tabell.js"]
+    assert 'else if (!isX()) $("say").replaceChildren();' in code["folk.js"], "the heading of the picture before does not stand above Lovlab"
 
 
 def test_a_year_with_a_month_that_was_not_measured_says_which():

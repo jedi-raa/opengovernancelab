@@ -154,6 +154,7 @@ const CITIZEN_OWN_RULES = {
     ["section:2005-12-16-1477:paragraf-8", "Klagen må fremsettes skriftlig for kommunen og må nevne den avgjørelse det klages over og de grunner klagen støtter seg til.", "Hvor du sender klagen, også når barnehagen er privat. Forskriften § 7 sier: "],
     ["section:2005-12-16-1477:paragraf-9", "Kommunens klageorgan er klageinstans.", "Hvem som avgjør klagen. Forskriften § 8 sier: "],
     ["section:2005-12-16-1477:paragraf-10", "Klagefristen er 3 uker fra det tidspunkt underretning om avgjørelsen er kommet fram til vedkommende søker.", "Fristen. Forskriften § 9 sier: "],
+    ["section:2005-12-16-1477:paragraf-10", "Krav om begrunnelse etter § 4 avbryter fristen. Ny frist løper fra det tidspunkt søkeren har mottatt begrunnelsen.", "Ber du om begrunnelse, stopper fristen. Den samme paragrafen sier: "],
     ["section:2005-12-16-1477:paragraf-5", "kan kreve en skriftlig begrunnelse for avgjørelsen.", "Begrunnelse, for dem som kan klage. Forskriften § 4 sier: "]] },
   "service_type:tannhelsetjeneste": { name: "den offentlige tannhelsetjenesten", regulation: null, rules: [
     ["section:1983-06-03-54:kapittel-2-paragraf-1", "Forvaltningslovens regler gjelder ikke for vedtak etter denne paragrafen.", "Tannhelsetjenesteloven § 2-1 sier: "],

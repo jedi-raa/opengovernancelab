@@ -84,6 +84,16 @@ def test_a_service_that_hangs_on_by_another_provision_is_kept_apart():
 
 
 
+
+def test_a_service_reached_through_a_regulation_under_the_whole_law_names_the_regulation():
+    """Issue #1168, its case: forskrift om engangsavgift på motorvogner states motorkjøretøy- og båtavgiftsloven as its basis, and no section of it."""
+    row = {**SERVICE, "id": "service_type:stat-engangsavgift-for-kjoeretoey", "label": "Engangsavgift for kjøretøy", "links": 1, "how": "whole",
+           "through_document_id": "forskrift:2001-03-19-268", "through_section_id": None, "through_title": "Forskrift om engangsavgift på motorvogner", "through_short_title": None, **BY}
+    target = {"target": {"document": "law:1959-06-19-2", "name": "loven"}}
+    node = render("consequence.furtherItem", {"__args": [row, target]})
+    assert text(node).endswith("Nås gjennom Forskrift om engangsavgift på motorvogner. Forskriften er gitt med hjemmel i hele loven uten å nevne en paragraf, og KI har koblet den til tjenesten.")
+    assert "#document/forskrift%3A2001-03-19-268" in [a["attrs"]["href"] for a in find(node, "a")]
+
 def test_what_names_the_whole_law_is_said_beside_the_count_of_a_section():
     named = {"documents": ["law:2001-01-01-1"], "regulations": ["forskrift:x"], "forms": ["a", "b"]}
     said = answers([], None, forms=["c"], naming_the_whole=named)["services"]["text"]

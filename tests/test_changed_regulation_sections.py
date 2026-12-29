@@ -451,6 +451,18 @@ def test_the_note_on_an_effect_stands_after_the_whole_sentence(words):
 
 
 @needs_node
+@pytest.mark.parametrize(("effect", "before", "noted"), [
+    ({}, "Noten oppgir ingen dato for når endringen gjelder fra. ", True), ({"effect_from": [], "effect_words": []}, "Noten oppgir ingen dato for når endringen gjelder fra. ", True),
+    ({"effect_from": [], "effect_words": ["i kraft straks med virkning fra inntektsåret 2026"]}, "Noten sier om virkningen: «i kraft straks med virkning fra inntektsåret 2026». ", False),   # Svalbardskatteforskriften § 5
+    ({"effect_from": ["2026-01-01"], "effect_words": []}, "Noten sier at endringen har virkning fra 1.1.2026. ", False)])
+def test_the_note_on_an_effect_is_left_out_where_the_note_already_tells_of_it(effect, before, noted):
+    words = "Forskriften trer i kraft straks med virkning fra og med inntektsåret 2026."
+    row = {"kind": "forskrift", "act_href": "forskrift/2025-12-22-2862", "applies_from": None, "day_from": None, "other_days": [], "announced": "2025-12-23", "at_once": words, "at_once_names_effect": True, **effect}
+    assert text(render('(r => el("div", {}, dayWords(r)))', row)).strip() == (f"{before}Endringen ble kunngjort 23.12.2025 med ordene «{words}»"
+                                                                       + (" Merk: Den samme setningen sier også hva endringen har virkning for, eller fra når." if noted else ""))
+
+
+@needs_node
 def test_a_day_of_effect_and_an_act_that_says_straks_stand_together_without_saying_no_date():
     """Issues #1091 and #1089 on one row: the note's day of effect, then the act's own sentence. Neither becomes the day of entry into force."""
     row = {"kind": "law", "applies_from": None, "day_from": None, "other_days": [], "effect_from": ["2027-01-01"], "effect_words": [],

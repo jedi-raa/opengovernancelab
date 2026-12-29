@@ -86,11 +86,13 @@ const consequence = (() => {
   // ---- on the page ------------------------------------------------------------------------------------------------------------------
   let made = 0;
   const HOW = { section: "KI leste tjenesten ut av teksten i paragrafen", duty: "KI leste tjenesten ut av plikten i paragrafen", place: "KI koblet tjenesten til kapitlet eller dokumentet paragrafen står i, ut fra overskriften" };
+  // A regulation issued under the whole law, and no section of it, is named, so the reader sees which one leads there (issue #1168).
   const THROUGH = { under: ["En forskrift gitt med hjemmel her gjelder tjenesten", "Forskriften"], basis: ["Paragrafen forskriften er gitt med hjemmel i, gjelder tjenesten", "Paragrafen"], refers: ["En paragraf som gjelder tjenesten, viser hit", "Paragrafen"] };
   const folding = (items, words) => items.length <= SHOWN + 1 ? el("ul", { class: "list" }, items) : [el("ul", { class: "list" }, items.slice(0, SHOWN)), el("details", { class: "more" }, el("summary", {}, words(items.length - SHOWN)), el("ul", { class: "list" }, items.slice(SHOWN)))];
   const serviceItem = (f, s) => el("li", {}, link("service-type/" + enc(s.id), s.label), s.registered_services.length ? el("span", { class: "soft" }, " · " + count(s.registered_services.length, "digital tjeneste", "digitale tjenester") + " registrert av kommuner") : null,
     el("div", { class: "soft" }, whole(f.target) && s.sections.length > 1 ? "Koblet til " + number(s.sections.length) + " paragrafer." : [HOW[s.sections[0].by] + ".", whole(f.target) ? [" ", link("section/" + enc(s.sections[0].section_id), "Se paragrafen")] : null]));
-  const furtherItem = s => el("li", {}, link("service-type/" + enc(s.id), s.label), el("div", { class: "soft" }, THROUGH[s.how][0] + ". ", link(s.through_section_id ? "section/" + enc(s.through_section_id) : "document/" + enc(s.through_document_id), "Se " + THROUGH[s.how][1].toLowerCase()), s.links > 1 ? " (" + number(s.links) + " slike lenker)" : "", "."));
+  const throughWhole = f => "Forskriften er gitt med hjemmel i hele " + (kindOfId(f.target.document) === "law" ? "loven" : "forskriften") + " uten å nevne en paragraf, og KI har koblet den til tjenesten";
+  const furtherItem = (s, f) => el("li", {}, link("service-type/" + enc(s.id), s.label), el("div", { class: "soft" }, s.how === "whole" ? ["Nås gjennom ", link("document/" + enc(s.through_document_id), s.through_title ? docName(s.through_title, s.through_short_title) : "forskriften"), ". " + throughWhole(f)] : [THROUGH[s.how][0] + ". ", link(s.through_section_id ? "section/" + enc(s.through_section_id) : "document/" + enc(s.through_document_id), "Se " + THROUGH[s.how][1].toLowerCase())], s.links > 1 ? " (" + number(s.links) + " slike lenker)" : "", "."));
   const small = thousands => Math.abs(thousands) < 1000 ? number(Math.round(thousands * 1000)) + " kr" : kroner(thousands);   // under a million, kroner in full
 
   // While an answer is on its way the box says what a copy made now is to say in its place (issue #921): share.js and note.js read it.
@@ -139,7 +141,7 @@ const consequence = (() => {
       answers.replaceChildren(card(who), card(people),
         card(cost, g && (g.own.length || g.county.length) && o.calculator !== false ? el("div", { class: "assume not-in-note" }, el("p", {}, el("strong", {}, "Prøv din egen forutsetning")), el("p", {}, el("label", { for: percent.id }, "Endringen gjør at utgiften endrer seg med"), " ", percent, " prosent"), g.kommuner ? el("p", {}, el("label", { for: kommune.id }, "Se også én kommune"), " ", kommune) : null, sum) : null),
         card(which, direct.length ? folding(direct.map(s => serviceItem(f, s)), n => "Vis de " + number(n) + " andre") : null,
-          f.further.length ? el("details", { class: "more" }, el("summary", {}, "Se tjenester som henger sammen gjennom en annen bestemmelse (" + number(f.further.length) + ")"), el("p", { class: "soft" }, "En slik lenke sier at to bestemmelser henger sammen. Den sier ikke at tjenesten blir berørt."), el("ul", { class: "list" }, f.further.map(furtherItem))) : null));
+          f.further.length ? el("details", { class: "more" }, el("summary", {}, "Se tjenester som henger sammen gjennom en annen bestemmelse (" + number(f.further.length) + ")"), el("p", { class: "soft" }, "En slik lenke sier at to bestemmelser henger sammen. Den sier ikke at tjenesten blir berørt."), el("ul", { class: "list" }, f.further.map(s => furtherItem(s, f)))) : null));
       wide.replaceChildren(...(g && g.kommuner ? [allKommuner()] : []));   // the table needs the width of the page, so it stands under the four answers
       answers.removeAttribute("aria-busy"); waits(box, f.target.name, false);
       box.said = () => four.map(s => asLine(s, four));
@@ -205,5 +207,5 @@ const consequence = (() => {
     if (movedOn()) return;
     foot(body, ...(held ? [held.body] : []));
   }
-  return { QUESTIONS, facts, figuresOf, statements, costOf, block, fold, way, ofChange, view };
+  return { QUESTIONS, facts, figuresOf, statements, costOf, block, fold, way, ofChange, view, furtherItem };
 })();

@@ -74,7 +74,7 @@ const kiMakers = rows => [...new Set(rows.map(kiMade))].join("; ");
 const kiBeside = (...rows) => [el("span", { class: "soft" }, " " + kiMakers(rows) + " "), notReviewed()];
 function kiBlock(kind, row, options, ...body) {
   if (!KI_KINDS[kind] || !kiMarked(row)) return null;
-  const o = options || {}, made = kiMade(row);
+  const o = options || {}, made = o.made || kiMade(row);   // o.made: the makers of several rows in one block (kiMakers)
   const box = el("section", { class: "ki", id: o.id || null, tabindex: o.id ? "-1" : null, "data-short": o.short || null, "aria-label": KI_KINDS[kind] + (o.about ? " " + o.about : "") + ", ikke validert" },
     el("p", { class: "ki-head" }, el("strong", {}, KI_KINDS[kind]), " ", el("span", {}, made), " ", notReviewed()),
     el("div", { class: "ki-body" }, body, el("p", { class: "ki-foot soft" }, row.mark || KI_KINDS[kind] + " (" + made + "). Ikke validert.")));

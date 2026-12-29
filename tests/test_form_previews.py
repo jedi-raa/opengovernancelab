@@ -16,7 +16,7 @@ from urllib.parse import quote
 import pytest
 
 from altinn_resources import definitions, forms
-from ogl_publish import privacy
+from ogl_publish import people, privacy
 from ogl_publish.api import ASSERTED, FORM_PREVIEWS_ARE, NORWEGIAN, NORWEGIAN_SHORT, Api
 from ogl_publish.build import Input
 from ogl_publish.export import export
@@ -335,6 +335,47 @@ def test_a_made_up_name_after_the_word_for_a_role_is_left_out_and_the_check_stop
     for words, faults in ((text, ["data/form_preview/*.json: the text of 'help' names a person"]), (cleaned, [])):
         path.write_text(json.dumps({"pages": [{"fields": [{"kind": "notice", "help": words}]}]}), "utf-8")
         assert list(privacy.file_faults(path, "data/form_preview/one.json")) == faults
+
+
+# Issue #1196: other shapes a form can give a name in. Every name is made up here, or is one first name alone, picked in the test from the
+# repository's own list, so that no person is named.
+_FIRST = next(g for g in people._GIVEN if g.lower() not in people._EVERYDAY)
+
+
+@pytest.mark.parametrize(("text", "cleaned"), [
+    (f"saksbehandler: {_FIRST}", "saksbehandler: [navn utelatt]"),   # one first name alone
+    (f"Saksbehandler: {_FIRST}.", "Saksbehandler: [navn utelatt]."),
+    (f"Saksbehandler: {_FIRST.lower()} oppdiktet på 99 99 99 99", "Saksbehandler: [navn utelatt] på (telefonnummer utelatt)"),   # lower case
+    (f"kontaktperson: {_FIRST.lower()}", "kontaktperson: [navn utelatt]"),
+    ("Kontakt – Plassholdine Oppdiktet", "Kontakt – [navn utelatt]"),   # a dash for the colon
+    ("Behandlet av — Plassholdine Oppdiktet", "Behandlet av — [navn utelatt]"),
+    (f"Saksbehandler - {_FIRST}", "Saksbehandler - [navn utelatt]"),
+    ("Saksbehandler:\nPlassholdine Oppdiktet, 99 99 99 99", "Saksbehandler:\n[navn utelatt], (telefonnummer utelatt)"),   # a line break after the colon
+    (f"Kontaktperson:\n {_FIRST}", "Kontaktperson:\n [navn utelatt]"),
+    ("Saksbehandler: Plassholdine von Oppdiktet", "Saksbehandler: [navn utelatt]"),   # "von" and the like
+    ("Kontakt: Plassholdine K. de la Oppdiktet", "Kontakt: [navn utelatt]"),
+    ("Kontaktperson i kommunen: Plassholdine Oppdiktet", "Kontaktperson i kommunen: [navn utelatt]"),   # other words for a role
+    (f"Kontaktperson i kommunen: {_FIRST}", "Kontaktperson i kommunen: [navn utelatt]"),
+    ("Spesialrådgiver Plassholdine Oppdiktet svarer", "Spesialrådgiver [navn utelatt] svarer"),
+    ("Fagansvarlig: Plassholdine Oppdiktet", "Fagansvarlig: [navn utelatt]"),
+])
+def test_a_made_up_name_in_another_shape_is_left_out_and_the_check_stops_it(text, cleaned, tmp_path: Path):
+    assert formpreviews.without_people(text) == cleaned
+    path = tmp_path / "one.json"
+    path.write_text(json.dumps({"pages": [{"fields": [{"kind": "notice", "help": text}]}]}), "utf-8")
+    assert list(privacy.file_faults(path, "data/form_preview/one.json")) == ["data/form_preview/*.json: the text of 'help' names a person"]
+
+
+@pytest.mark.parametrize("text", [
+    # a public body after the words QA proposed on #1161
+    "Kontaktperson: Oslo Havn KF", "Kontakt: Akershus Universitetssykehus", "Kontakt: Sykehuset Innlandet", "Behandlet av: Oslo Tingrett", "Behandlet av: Borgarting Lagmannsrett",
+    "Kontaktperson: Den Norske Kirke", "Kontakt: Statistisk Sentralbyrå", "Kontaktperson: Undervisningsbygg Oslo KF", "Kontakt: Sykehusinnkjøp SF", "Kontakt – Nordre Follo kommune",
+    # words a form puts after the word for a role, which are no name
+    "saksbehandler: Navn", "Kontaktperson: Navn og telefon", "Kontaktperson: Kommunen", "Kontaktperson: per telefon", "Kontaktperson 1", "Kontaktperson for søknaden",
+    "Kontakt med SSB.", "Saksbehandler: Fylkesmannen", "Kontakt: Lånekassen", "Kontaktperson: Styreleder", "Kontaktperson: Rektor", "Kontakt: Kommuneoverlegen", "Saksbehandler: Byggesak", "Saksbehandler: Plassholdine.", "Saksbehandleren vurderer forklaringen.", "Ta kontakt med kommunen eller sjekk kommunens nettside.", "Kontaktpersonen for dette skjemaet.\nDersom opplysningene er feil",
+])
+def test_a_body_or_a_word_of_the_form_after_the_word_for_a_role_stays(text):
+    assert formpreviews.without_people(text) == text
 
 
 def test_the_check_of_the_whole_export_stops_a_field_that_names_a_case_worker(tmp_path: Path):

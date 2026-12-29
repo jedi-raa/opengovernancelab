@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from ogl_publish import plainpages
+from ogl_publish import factwords, plainpages
 from ogl_publish.api import Api
 from ogl_publish.build import Input, sha256_of
 from ogl_publish.export import export
@@ -21,17 +21,17 @@ from ogl_publish.steps.ministryissue import FACTS, FACTS_FILE
 from ogl_publish.store import load
 
 from test_ministry import DRAFTS, HOD, ROOT, built, failed
-from test_ministry_issues import MADE, SAID, answer, lines_of
+from test_ministry_issues import MADE, SAID, answer, at, lines_of, words, words_read
 from test_plain_pages import ki_lines_without_a_source
 from test_publish import AI_DRAFT, REASONS
 from test_rundskriv_comments_portal import needs_node, render, text
 
-CELL = {**SAID, "quote": None, "table": "13885", "data_url": "https://data.ssb.no/prove"}
+CELL = {**SAID, "table": "13885", "data_url": "https://data.ssb.no/api/pxwebapi/v2/tables/13885/data?lang=no&valueCodes%5BStatligEnhet%5D=10.00&valueCodes%5BContentsCode%5D=AvtAarsverk&valueCodes%5BTid%5D=2025&outputFormat=csv"}
 ROWS = [{"id": "arbeid", "what": "Saksbehandling i etaten", "value": 1200, "unit": "årsverk", **CELL, "cells": [{"code": "242", "name": "Rådgivere", "value": 900}, {"code": "261", "name": "Jurister", "value": 300}]},
-        {"id": "regnet", "what": "SSBs tall for saksbehandlere", "value": 30.8, "unit": "prosent", **SAID, "quote": "et potensial på 30,8 prosent"},
+        at({"id": "regnet", "what": "SSBs tall for saksbehandlere", "value": 30.8, "unit": "prosent", **SAID}, "Saksbehandlere har et potensial på 30,8 prosent."),
         {"id": "loenn", "what": "Lønn", "value": 5000, "unit": "millioner kroner", **CELL}, {"id": "folk", "what": "Årsverk", "value": 5, "unit": "tusen årsverk", **CELL},
         {"id": "pris", "what": "Ett årsverk", "reckon": {"op": "per", "of": ["loenn", "folk"]}, "unit": "kroner per årsverk", "note": None}]
-HELD = Facts(ROWS)
+HELD = Facts(ROWS, words())
 ASSUMED = {"shares": {"low": 5, "mid": 10, "high": 20}, "basis": "Ingen har målt det.", "facts": ["regnet", "loenn", "folk", "pris"], "cost": "pris"}
 WORK = {"id": "vedtak", "agency": "Prøveetaten", "title": "Lettere saksbehandling", "what": "La et program hente opplysningene.", "gives": "Køen blir kortere.", "human": "Et menneske avgjør saken.", "against": "Mange saker krever skjønn.",
         "facts": ["arbeid"], "parts": [{"size": "arbeid", "share": "regnet"}], "lacks": None}
@@ -69,9 +69,9 @@ def test_a_sum_of_cells_that_does_not_add_up_is_a_fault():
     assert row_faults(ROWS[0]) == [] and row_faults({**ROWS[0], "value": 1300}) == ["cells_do_not_add_up"]
 
 
-def with_work(folder: Path, line: dict):
+def with_work(folder: Path, line: dict, facts: list[dict] = ROWS):
     build = built(folder)
-    for name, rows in ((FACTS, ROWS), (modeltext.INPUT, [AI_DRAFT, *REASONS, line])):
+    for name, rows in ((FACTS, facts), (modeltext.INPUT, [AI_DRAFT, *REASONS, line]), (factwords.INPUT, words_read())):
         path = folder / f"{name}.jsonl"
         path.write_text("".join(json.dumps(r) + "\n" for r in rows), "utf-8")
         build.inputs[:] = [i for i in build.inputs if i.name != name] + [Input(name=name, path=str(path), source="prøve", licence="NLOD", licence_verified=False, attribution="Prøve")]
@@ -88,6 +88,25 @@ def served(tmp_path_factory) -> tuple[Path, Api]:
     database = load(build.write(folder / "builds"), folder / "served")
     export(database, folder / "dist", ROOT / "site" / "portal")
     return folder / "dist", Api(database)
+
+
+NEW = {"id": "ny", "what": "Noe nytt", "value": 5, "unit": "prosent", **SAID}
+
+
+@pytest.mark.parametrize("row, fault", [(NEW, "fact_without_proof"), ({**NEW, "quote": "Det gjelder 5 prosent."}, "words_typed_in"), ({**NEW, "no_proof": "glemt"}, "reason_not_known"),
+                                        ({"id": "lukket", "what": "Noe lukket", "no_proof": "refused", **SAID}, "lacks_retold"), ({**NEW, "quote": "Det gjelder 5 prosent.", "typed_in": "not_asked"}, "typed_in_without_need")])
+def test_a_row_without_proof_or_a_stated_reason_stops_the_build(tmp_path: Path, row: dict, fault: str):
+    """Issue #1121: the work that could be eased is held to the same hard check as a ministry's issues, also for a row no work uses yet."""
+    assert fault in row_faults(row)
+    assert "ministry work: every figure or quote has its source and address, and says where its words stand or why not" in failed(with_work(tmp_path, draft(WORK), [*ROWS, row]))
+
+
+def test_the_words_are_those_the_build_found_in_the_source(served):
+    (row,), _ = rows_of([draft(WORK)], HELD)
+    said = next(f for f in row["assumed"]["facts"] if f["id"] == "regnet")
+    assert (said["proof"], said["passages"], said["read_on"]) == ("words", ["Saksbehandlere har et potensial på 30,8 prosent."], "2026-12-28") and "quote" not in said
+    (unread,), _ = rows_of([draft(WORK)], Facts(ROWS))   # no file of words was given to the build
+    assert next(f for f in unread["assumed"]["facts"] if f["id"] == "regnet")["no_proof"] == factwords.NOT_READ
 
 
 def test_a_line_without_its_mark_stops_the_build(tmp_path: Path):

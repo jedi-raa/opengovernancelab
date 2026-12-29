@@ -36,16 +36,19 @@ function productionTable(services, own, size, year, kind) {
     el("tbody", {}, rows.map(s => { const l = own ? own.get(s.id) : s, few = own && l.few_units && l.kroner_per_unit !== null;
       const why = own && l.problem ? PRODUCTION_PROBLEMS[l.problem] : null;
       return el("tr", {}, el("th", { scope: "row" }, s.label, why ? el("div", { class: "soft" }, why) : null, productionIncludes(s)),
-        cell(1, true, s.payout_label ? productionKroner(l.payouts) : "–"), cell(2, true, productionKroner(l.operations)),
+        cell(1, true, s.payout_label ? productionKroner(l.payouts) : "–"), cell(2, true, productionKroner(l.operations), own && l.refunds > 0 ? el("div", { class: "soft" }, productionKroner(l.refunds) + " i refusjon, ikke trukket fra") : null),
         cell(3, true, s.count_label ? (l.count === null ? "–" : [number(l.count), el("div", { class: "soft" }, s.count_label), own || s.kommuner_with_count === s.kommuner ? null : el("div", { class: "soft" }, "i " + number(s.kommuner_with_count) + " kommuner")]) : "–"),
         cell(4, true, l.kroner_per_unit === null ? "–" : [number(l.kroner_per_unit) + " kr", el("div", { class: "soft" }, "per " + s.count_unit), few ? el("div", { class: "soft" }, "få, så tallet er usikkert") : null]),
         cell(5, true, own ? between(s) : middles(s))); }))));
 }
+// What other public bodies paid back on the service's functions (SSB's AG9), not taken off the running cost (issue #1009). It is not a part of the
+// running cost either: it can be a refund of what was paid out to people, and then it can be larger than the running cost.
+const productionRefunds = l => l && l.refunds > 0 ? "Kommunen fikk også " + productionKroner(l.refunds) + " i refusjon fra staten, fylkeskommuner og andre kommuner på tjenesten. Det er ikke trukket fra driften." : "";
 // What stands apart from the kommuner of the same size, the largest running cost first. Facts only: above or below the middle half.
 function productionApart(services, own, size, name) {
   const found = services.map(s => ({ s, l: own.get(s.id), at: productionPlace(s, own.get(s.id), size) })).filter(r => r.at === "above" || r.at === "below").sort((a, b) => b.l.operations - a.l.operations);
   const compared = services.filter(s => productionPlace(s, own.get(s.id), size)).length;
-  const item = ({ s, l }) => el("li", {}, el("strong", {}, s.label + ": "), number(l.kroner_per_unit) + " kr per " + s.count_unit + ". Den midterste halvdelen ligger mellom " + number(s.spread[size].lower) + " og " + number(s.spread[size].upper) + " kr. Driften er " + productionKroner(l.operations) + " i alt.");
+  const item = ({ s, l }) => el("li", {}, el("strong", {}, s.label + ": "), number(l.kroner_per_unit) + " kr per " + s.count_unit + ". Den midterste halvdelen ligger mellom " + number(s.spread[size].lower) + " og " + number(s.spread[size].upper) + " kr. Driften er " + productionKroner(l.operations) + " i alt." + (productionRefunds(l) ? " " + productionRefunds(l) : ""));
   const part = (at, words) => { const rows = found.filter(r => r.at === at); return rows.length ? [el("h3", { class: "small" }, words), el("ul", { class: "list" }, rows.map(item))] : null; };
   return el("section", { class: "group", id: "p-skiller" }, el("h2", { class: "small" }, "Her skiller " + name + " seg ut"),
     compared ? el("p", {}, "Vi har sammenlignet " + number(compared) + " tjenester med kommuner med " + PRODUCTION_SIZES[size] + ". " + (found.length ? "Av dem ligger " + number(found.length) + " utenfor den midterste halvdelen. Den største driften står først." : "Alle ligger innenfor den midterste halvdelen."))
@@ -112,6 +115,8 @@ async function productionView(asked) {
     one ? productionTry(services, own) : el("p", {}, "Velg en kommune for å se den ved siden av andre på samme størrelse, og for å prøve hva det betyr om arbeidet tar mindre tid."),
     el("section", { class: "group", id: "p-slik" }, el("h2", { class: "small" }, "Slik har vi regnet"),
       el("ul", {}, el("li", {}, "Drift er det kommunen gjør selv, og det den kjøper i stedet. Det som er betalt ut til folk, er trukket fra."),
+        el("li", {}, "Refusjoner fra staten, fylkeskommuner og andre kommuner er ikke trukket fra. En kommune som driver en tjeneste også for nabokommuner, og får betalt for det, har derfor hele tjenesten i sin drift. Vi viser refusjonen ved siden av. Den kan også gjelde det som er betalt ut til folk, og kan da være større enn driften."),
+        el("li", {}, "Det kommunen gjør selv og kjøper, er aldri satt høyere enn SSBs brutto driftsutgifter for tjenesten, minus overføringer. Kommunen og foretakene dens kan selge til hverandre, og uten denne grensen ville noe bli telt to ganger."),
         el("li", {}, "Drift per stykk er driften delt på antall saker, søknader, barn, elever eller brukere SSB teller."),
         el("li", {}, "I sammenligningen er bare kommuner med minst 20 saker eller brukere med. Med færre flytter én sak tallet mye.")),
       el("h3", { class: "small" }, "Dette mangler"),

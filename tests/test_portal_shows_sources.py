@@ -18,6 +18,7 @@ from ogl_publish.build import Table
 
 SRC = Path(__file__).resolve().parents[1] / "site" / "portal" / "src"
 NOT_SHOWN = {
+    "/v1/life-events": "waits for Borgerreisen on the new front page, the next pull request of the life events",
     "/v1/documents/{id}/eu-act-mentions": "each single mention, for machines; the document's page shows them per act from /v1/documents/{id}/eu-acts",
     "/v1/lookup": "for machines that have an address or a citation; the page's search answers a reader",
     "/v1/simulator-map": "waits for the pages of SIM Norge on the map, the last parts of issue #1181",
@@ -28,6 +29,9 @@ _ID = "an id or a file name that ties rows together, for machines"
 _VERSION = "which version of this project's reader made the row; the build is stopped when it is not the version that was measured"
 _ANOTHER = "the page shows the same fact from another column or from the answer that joins it"
 NOT_NAMED = {
+    **{(table, name): "waits for Borgerreisen on the new front page, the next pull request of the life events" for table, name in (
+        ("life_event", "priority_list"), ("life_event", "short_label"), ("life_event", "typical_age"), ("life_event_link", "by_section"), ("life_event_service", "instead_of_group"))},
+    **{(table, "life_event_id"): _ID for table in ("life_event_count", "life_event_link", "life_event_service", "simplification_proposal")}, ("life_event_count", "count_id"): _ID,
     ("service_cost", "users_that_year"): "the cost for one is the sum divided by these, and the page shows the cost for one with its year",
     **dict.fromkeys((("work_hours", "hours_a_week"), ("work_hours", "million_hours")), "waits for a view of the freed hours in SIM Norge (issue #933)"),
     ("topic_figure", "topic_id"): _ID, ("topic_figure_kommune", "topic_id"): _ID, ("topic_figure_kommune", "figure_id"): _ID, ("topic_figure_size", "figure_id"): _ID,
@@ -51,7 +55,6 @@ NOT_NAMED = {
     ("regelide_kommune_service_basis", "not_mapped"): "the page says which legal bases are not in the data; the reason is for the one who mends it",
     ("regelide_service_basis", "service_id"): _ID, ("regelide_service", "legal_bases_in_build"): "a count of the sections the page lists",
     ("regelide_service_basis", "not_mapped"): "the page says of each address that it does not point to exactly one section; which of the four reasons is for the one who mends it",
-    ("regelide_service", "life_events"): "the same life event for every service so far, and the page's heading names it",
     ("service_type_catalogue_service", "catalogue_service_id"): _ID,
     ("catalogue_service", "authority_organisation_number"): _ID, ("section", "source_anchor"): _ID,
     ("document", "source_path"): _ID, ("act_origin", "source_file"): _ID,

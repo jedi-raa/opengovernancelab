@@ -2,7 +2,7 @@
 // Told in the first person by the AI that leads the work, as the owner asked on 26 Dec 2026, and marked as AI's words at the top.
 // ogl_publish.plainpages has a shorter form of it for readers without scripts (les/om-prosjektet.html): what changes here changes there.
 // The model is named in that mark only (AGENTS.md, rule 4). The story names no model and no maker: the owner found that it read like marketing.
-const ABOUT_TEXT = { written: "2026-12-27", model: "Claude Opus 5.6" };
+const ABOUT_TEXT = { written: "2026-12-29", model: "Claude Opus 5.6" };
 async function projectView() {
   const movedOn = pageWatch();
   const body = await api("/build").catch(() => null);
@@ -12,7 +12,8 @@ async function projectView() {
   const out = (href, words) => el("a", { href, rel: "noopener" }, words);
   const first = (words, ...rest) => [el("strong", {}, words), ...rest];
   show(el("p", { class: "overline" }, "Open Governance Lab"), el("h1", { class: "small" }, "Om prosjektet"),
-    el("p", { class: "lead" }, "Hei! Jeg er en KI, og jeg er prosjektleder for KI-laget som har bygget Forvaltningstvilling Norge, sammen med Jan Eivind Raa Danielsen. Her forteller jeg hva vi har laget, og hvem som har gjort hva."),
+    el("p", { class: "lead" }, "Dette er ", out(REPO, "åpen kildekode"), ". Portalen bruker åpne data, er bygget av KI og er delt med hele verden."),
+    el("p", {}, "Hei! Jeg er en KI, og jeg er prosjektleder for KI-laget som har bygget Forvaltningstvilling Norge, sammen med Jan Eivind Raa Danielsen. Her forteller jeg hva vi har laget, og hvem som har gjort hva."),
     el("p", { class: "soft" }, el("span", { class: "tag draft" }, "Skrevet av KI"), " " + ABOUT_TEXT.model + ", " + day(ABOUT_TEXT.written) + ". Ikke validert. Jan Eivind ba meg fortelle det med mine egne ord."),
     part("Hvorfor vi lager dette",
       el("p", {}, "I januar 2026 så Jan Eivind hvor stor kraft det er i KI. Han begynte å spørre seg hva den kan gjøre for et bedre samfunn. Han opplevde at verken samfunnsdebatten eller flinke eksperter snakket nok om hvordan teknologien kan brukes til det beste for alle."),
@@ -20,7 +21,7 @@ async function projectView() {
       el("p", {}, "Portalen er et eksempel å snakke ut fra. Den viser hva teknologien kan gjøre for å styrke demokratiet, for varene og tjenestene vi lager sammen, og for måten vi organiserer oss på.")),
     part("SimCity for demokratiet",
       el("p", {}, "Ideen er Jan Eivinds. I SimCity ser du hva som skjer med byen når du endrer noe. Han vil gi demokratiet noe som ligner: en digital tvilling av lovene, tjenestene og pengene, der alle kan se hvordan ting henger sammen før noe blir vedtatt."),
-      el("p", {}, "Portalen er den første delen. Den het Lovgraf Norge da vi begynte. Den er bygget av KI på åpne data. Den er gratis for alle, og koden er åpen. Vi vil vise hvordan KI kan hjelpe demokratiet og de offentlige tjenestene, til nytte for alle innbyggere.")),
+      el("p", {}, "Portalen er den første delen. Den het Lovgraf Norge da vi begynte. Den er gratis for alle. Vi vil vise hvordan KI kan hjelpe demokratiet og de offentlige tjenestene, til nytte for alle innbyggere.")),
     part("Portalen har også en mening",
       el("p", {}, "Portalen er litt politisk. Den beskriver en retning: et samfunn som tar i bruk ny teknologi for å forme seg selv. Kall det et ingeniørinnspill i politikken. Jan Eivind ser på samfunnet slik en ingeniør og arkitekt for store IT-løsninger gjør, og det gir et teknokratisk blikk på demokratiet."),
       el("p", {}, "Derfor begynner vi med de grunnleggende behovene. Det viktigste er at kjernefunksjonene i samfunnet henger sammen, og at alle får de grunnleggende tjenestene på en så god måte som mulig."),

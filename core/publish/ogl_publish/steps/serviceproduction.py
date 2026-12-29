@@ -5,7 +5,9 @@ functions make up a service, what is a payout and what is counted, is this proje
 (``ogl_ontology.groups``, ``data/service_production.csv``), unreviewed; ``ogl_ontology.groups.production`` works the lines out.
 
 **Running cost is not payouts.** ``operations`` is what the kommune spent on producing the service: its own production and what it
-buys in place of it. ``payouts`` is money passed on to people. Both are in 1000 kroner, for one accounting year.
+buys in place of it, on each function never more than SSB's gross less transfers (AGD10 - AG34). ``payouts`` is money passed on to
+people. ``refunds`` is what other public bodies paid back (AG9) on the functions; it is not taken off the running cost, and is not a part of it, since it can be a refund of payouts. All are in 1000
+kroner, for one accounting year.
 
 **A figure per unit is not a grade.** It moves with what the users need, with how the kommune books its costs, and with how small
 it is. Nothing here ranks a kommune, and a lower figure is not a saving. A kommune is set beside the middle half of the kommuner
@@ -63,6 +65,8 @@ SERVICE_PRODUCTION_KOMMUNE = Table(
         Column("operations", "integer", description="the cost of running the service, 1000 NOK; empty when it cannot be told from what was paid out"),
         Column("wages", "integer", description="the part of it that is wages less sick pay refunds; empty when payouts are booked as wages"),
         Column("payouts", "integer", description="what was paid out to people, 1000 NOK"),
+        Column("refunds", "integer", description="what the kommune got back from the state, fylkeskommuner and other kommuner on the service's functions (KOSTRA AG9), 1000 NOK; "
+               "not taken off operations and not a part of it: it can be a refund of payouts, larger than operations; empty when SSB gives no figure"),
         Column("count", "integer", description="empty when SSB gives no count for the kommune"),
         Column("kroner_per_unit", "integer", description="running cost in kroner per unit; empty when either is missing"),
         Column("few_units", "integer", nullable=False, description=f"1 when there are fewer than {FEWEST_UNITS} units, so that one more or less moves the figure a lot"),
@@ -114,7 +118,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         pairs = lines.get(production_id, [])
         rows = [{
             "production_id": production_id, "region_code": k["region_code"], "region_name": k["region_name"], "size": size_of(_residents(k)),
-            **{name: line[name] for name in ("operations", "wages", "payouts", "count", "kroner_per_unit", "problem")},
+            **{name: line.get(name) for name in ("operations", "wages", "payouts", "refunds", "count", "kroner_per_unit", "problem")},
             "few_units": int(line["count"] is not None and line["count"] < FEWEST_UNITS),
         } for k, line in pairs]
         per_kommune += rows
@@ -140,6 +144,11 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.add(SERVICE_PRODUCTION_KOMMUNE, per_kommune)
     build.add(SERVICE_PRODUCTION_SPREAD, spread)
 
+    # Own production and purchases are held under SSB's gross less transfers (issue #1009), so that a sale between the kommune and its own
+    # enterprises is not counted twice. Lines from accounts read before the connector read AGD10 have no ceiling, and are not held.
+    build.check_none("service production: no kommune's own production and purchases on a service are more than SSB's gross running expenditure less transfers (AGD10 - AG34)",
+                     [f"{line['id']} {k['region_code']}" for k, line in (p for pairs in lines.values() for p in pairs)
+                      if line.get("ceiling") is not None and line["produced"] > line["ceiling"]])
     build.check_none("service production: every service is marked curated and unreviewed", [r["id"] for r in whole if (r["link_class"], r["review_status"]) != ("curated", "unreviewed")])
     build.check("service production: the figures are of one year and in one unit", len({(k["year"], k["unit"]) for k in kommuner}) == 1)
     build.check_none("service production: no kommune has a service twice", [k for k, n in Counter((r["production_id"], r["region_code"]) for r in per_kommune).items() if n > 1])

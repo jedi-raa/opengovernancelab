@@ -37,7 +37,7 @@ function appealNode(d) {
   const head = el("h2", { class: "small" }, "Slik klager du på et vedtak"), known = d.rules.filter(r => r.documents.length), general = d.general.length ? [" Den vanlige regelen står i ", appealPlaces(d.general), "."] : null;
   if (!known.length) return el("section", { class: "group", id: "klage" }, head, el("p", {}, "Vi vet ikke hvilke klageregler som gjelder, for vi har ingen paragraf for tjenesten.", general, " Den gjelder bare hvis du har fått et enkeltvedtak, altså en avgjørelse om dine egne rettigheter eller plikter."), appealBeside(d));
   const unread = known.some(r => !r.no_appeal && APPEAL_PARTS.some(([k]) => r[k].state === "unread"));
-  return kiBlock("summary", { ...known[0], mark: null }, { id: "klage", about: "om hvordan du klager på et vedtak" }, head,
+  return kiBlock("summary", { ...known[0], mark: null }, { id: "klage", about: "om hvordan du klager på et vedtak", made: kiMakers(known) }, head,
     known.some(appealUsual) && known.every(r => r.no_appeal || appealUsual(r)) ? el("p", {}, "Dette gjelder når du har fått et enkeltvedtak, altså en avgjørelse om dine egne rettigheter eller plikter.") : null,
     known.map(r => appealRule(r, known)), unread && general ? el("p", {}, general, " Loven bak tjenesten kan ha egne regler.") : null, appealBeside(d));
 }

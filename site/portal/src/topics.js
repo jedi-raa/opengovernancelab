@@ -103,11 +103,13 @@ const topicPages = (() => {
   const table = (caption, heads, rows) => el("div", { class: "datatable" }, el("table", { class: "rows plain" }, el("caption", {}, caption), el("thead", {}, el("tr", {}, heads.map((h, i) => el("th", { scope: "col", class: i && h[1] ? "num" : null }, h[0])))),
     el("tbody", {}, rows.map(r => el("tr", {}, r.map((v, i) => i ? el("td", { class: heads[i][1] ? "num" : null, "data-head": heads[i][0] }, v) : el("th", { scope: "row" }, v)))))));
   function lawsOf(t, hearings, now = Date.now()) {
-    const area = t.service_area_id, tied = h => h.laws.some(l => t.laws.some(x => x.id === l.document_id)) || (area && h.service_words.some(s => s.service_area_id === area));
-    const about = hearings ? openOnes(hearings.data, now).filter(tied) : [];   // a law of the topic, or a word for a service in its area (issue #1022); hearingItem says which
+    // A law of the topic, a word for a service in its area (issue #1022), or a word for a service with one of the topic's KOSTRA functions in SSB's list (issue #1164); hearingItem says which.
+    const codes = t.functions || [], byFunction = h => h.service_words.some(s => (s.kostra_functions || []).some(f => codes.includes(f.code)));
+    const area = t.service_area_id || codes.length, tied = h => h.laws.some(l => t.laws.some(x => x.id === l.document_id)) || (t.service_area_id && h.service_words.some(s => s.service_area_id === t.service_area_id)) || byFunction(h);
+    const about = hearings ? openOnes(hearings.data, now).filter(tied) : [];
     return el("section", { class: "group", id: "loven" }, el("h2", { class: "small" }, "Lovene på området"), t.laws.length ? el("ul", { class: "list" }, t.laws.map(l => el("li", {}, link("document/" + enc(l.id), docName(l.title, l.short_title)), " · ", link("duties-doc/" + enc(l.id), "mulige plikter for kommunen")))) : el("p", {}, "Vi har ikke koblet noen lov til dette temaet."),
       el("p", { class: "soft" }, "Vi har valgt lovene. Det kan finnes flere."), el("h3", {}, area ? "Åpne høringer på området" : "Åpne høringer om lovene"),
-      !hearings ? el("p", {}, "Høringene er ikke med akkurat nå.") : about.length ? [el("p", { class: "soft" }, "Et program har funnet navnet på en lov" + (area ? " eller et ord for en tjeneste" : "") + " i tittelen eller omtalen. Det kan ta feil. ", notReviewed()), el("ul", { class: "list" }, about.map(h => hearingItem(h, now)))]
+      !hearings ? el("p", {}, "Høringene er ikke med akkurat nå.") : about.length ? [el("p", { class: "soft" }, "Et program har funnet navnet på en lov" + (area ? " eller et ord for en tjeneste" : "") + " i tittelen eller omtalen. " + (codes.length ? "En tjeneste hører til temaet når den har en av temaets KOSTRA-funksjoner (" + codes.join(", ") + ") i SSBs liste. " : "") + "Det kan ta feil. ", notReviewed()), el("ul", { class: "list" }, about.map(h => hearingItem(h, now)))]
         : el("p", {}, "Vi fant ingen åpen høring som nevner lovene" + (area ? " eller en tjeneste på området" : "") + " i tittelen eller omtalen. Det kan likevel finnes en."), hearings ? readNotes(hearings) : null,
       el("p", {}, link("horinger", "Se alle høringene")));
   }

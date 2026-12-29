@@ -332,7 +332,14 @@ function open(id, clean) {
       fltOk.on = null;
     }
   }
-  let k = clean ? null : store.s[A.id];
+  /* Each surface answers a question of its own. One who comes from another surface lands on the picture, the rows and the columns that answer it, and not on what was looked
+     at last time. A saved or shared view, and one who only reloads the page, get what was there. What is ticked is kept. */
+  const was = store.s[A.id],
+    lands = !clean && open.seen && open.at !== A.id && !putView.hold && !open.keep;
+  open.at = A.id;
+  open.keep = 0;
+  let k = clean || lands ? null : was;
+  if (lands && A.id === "tvillingen") k = { desc: true, money: true, sort: "*" };
   if (k && A.id === "tvillingen" && !open.seen)
     k = { desc: true, money: true, sort: "*", cols: k.cols, ord: k.ord, w: k.w, loop: k.loop, speed: k.speed };
   open.seen = 1;
@@ -348,8 +355,9 @@ function open(id, clean) {
     if (q0.focus?.length) S.focus = new Set(q0.focus);
   }
   carry();
-  const ids = k && k.ticked ? new Set(A.rows.map((r) => r.id)) : null;
-  checked = new Set(ids ? k.ticked.filter((x) => ids.has(x)) : []);
+  if (lands && was) Object.assign(S, { loop: !!was.loop, speed: was.speed || 1 });
+  const ids = !clean && was?.ticked ? new Set(A.rows.map((r) => r.id)) : null;
+  checked = new Set(ids ? was.ticked.filter((x) => ids.has(x)) : []);
   sel = null;
   playing = false;
   pos = new Map();
@@ -594,6 +602,7 @@ function narrow(jump) {
   table();
   hist();
   mark();
+  wake(); // a picture that lay over the one before is taken away when the next is drawn
 }
 function sorted() {
   const c =

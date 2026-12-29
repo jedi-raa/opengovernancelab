@@ -3,11 +3,12 @@ const SK = ["Egne prototyper", "KS", "GitHub", "Skjema i Altinn", "Andre systeme
   SC = ["sol", "law", "mute", "form", "reg"];
 function solRows() {
   const V = surf("tjenester").rows;
+  const who = (o) => (o[4] === "demo" ? "Laget av KI. Ikke validert" : o[2]);
   return SIX.sol.map((o, k) => ({
     id: "sol" + k,
     name: o[0],
     src: o[1],
-    by: o[2] || "Ikke oppgitt",
+    by: who(o) || "Ikke oppgitt",
     base2: o[3],
     dep: o[3].length ? V[o[3][0]].dep : -1,
     kind: 5,
@@ -17,7 +18,7 @@ function solRows() {
     size: o[3].length,
     color: "sol",
     still: 1,
-    sol: { ref: o[4], v: o[5], own: o[2], n: o[4] === "form" ? o[0] : null },
+    sol: { ref: o[4], v: o[5], own: who(o), n: o[4] === "form" ? o[0] : null },
     fields: o[7],
     note: o[9],
     links: [null, o[6]],

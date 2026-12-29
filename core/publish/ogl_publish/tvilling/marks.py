@@ -16,6 +16,8 @@ from .common import Source, last_written, models_of
 
 MARKS = ("generated_by", "review_status", "checked_by")
 NOT_COPIED: tuple[str, ...] = ()
+# In no file of /tvilling/. The page reads the row itself from ``data/`` for the file a reader takes to their own AI (``nedlasting.js``), and writes its mark beside its words.
+WITH_ITS_MARK: tuple[str, ...] = ()
 # (file or folder of data/, place in it): the parts of /tvilling/ its words go into. ``[]`` is a list, ``*`` a map by an id.
 PLACES: dict[tuple[str, str], tuple[str, ...]] = {
     ("budget_ties.json", "[]"): ("budsjett.json g", "data.json pay"),
@@ -25,7 +27,7 @@ PLACES: dict[tuple[str, str], tuple[str, ...]] = {
     ("build_basis.json", "/shared_parts[]"): NOT_COPIED,
     ("coming_changes.json", "/patterns[]"): NOT_COPIED,
     ("coming_changes.json", "/rows[]/text"): NOT_COPIED,
-    ("doc/", "/section_comments/*[]"): NOT_COPIED,
+    ("doc/", "/section_comments/*[]"): WITH_ITS_MARK,
     ("eu_changes.json", "/acts[]"): ("data.json eu",),
     ("form_links.json", "[]/repeal"): NOT_COPIED,
     ("kommune/", "/brief"): NOT_COPIED,
@@ -35,8 +37,8 @@ PLACES: dict[tuple[str, str], tuple[str, ...]] = {
     ("kostra_functions.json", "/functions[]/service_types[]"): NOT_COPIED,
     ("lab_cases.json", "[]"): ("six.json lab",),
     ("lab_cases.json", "[]/laws[]"): ("six.json lab.laws",),
-    ("legal_sources/", "/circular_requirements/circulars/*"): NOT_COPIED,
-    ("legal_sources/", "/circular_requirements/sections/*[]/later_reading"): NOT_COPIED,
+    ("legal_sources/", "/circular_requirements/circulars/*"): WITH_ITS_MARK,
+    ("legal_sources/", "/circular_requirements/sections/*[]/later_reading"): WITH_ITS_MARK,
     ("legal_sources/", "/circular_requirements_by_section[]"): NOT_COPIED,
     ("legal_sources/", "/court_decisions/*[]"): NOT_COPIED,
     ("legal_sources/", "/preparatory_works/acts[]"): ("t-*.json p",),

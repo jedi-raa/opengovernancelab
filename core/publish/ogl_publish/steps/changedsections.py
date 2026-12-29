@@ -58,6 +58,7 @@ from .pastyear import days_of
 
 KINDS = ("law", "forskrift")
 DAY_FROM = ("note", "header")
+_EFFECT_NAMED = re.compile(r"\b(?:virkning|verknad)", re.IGNORECASE)   # the same words as _EFFECT in the connector's atonce.py: a test holds them equal
 ANNOUNCEMENTS, FILE = "announcements", "announcements.jsonl"
 COVERS = "the records, in the file's order"
 # The packs held 39,864 acts on 28 December 2026. Far fewer means a pack was not read whole.
@@ -247,7 +248,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.check_none("changed sections: what an act says of \"straks\" stands only where no day is known, in the act's own words and with the day it was announced",
                      [f"{r['document_id']} {r['section_id']}" for r in rows if (r["at_once"] and not ("straks" in r["at_once"] and r["announced"])) or (r["applies_from"] and (r["at_once"] or r["announced"]))])
     build.check_none("changed sections: a sentence on \"straks\" says whether it names an effect too, and no other row does",
-                     [f"{r['document_id']} {r['section_id']}" for r in rows if r["at_once_names_effect"] != (("virkning" in r["at_once"].lower() or "verknad" in r["at_once"].lower()) if r["at_once"] else None)])
+                     [f"{r['document_id']} {r['section_id']}" for r in rows if r["at_once_names_effect"] != (bool(_EFFECT_NAMED.search(r["at_once"])) if r["at_once"] else None)])
     build.check("changed sections: the laws are not without a changed section", any(r["kind"] == "law" for r in rows), f"{len(rows)} rows")
 
     def counted(kind: str) -> dict[str, Any]:

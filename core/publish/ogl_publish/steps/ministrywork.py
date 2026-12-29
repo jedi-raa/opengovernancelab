@@ -1,15 +1,17 @@
 """Work in a ministry and its agencies that automation and AI might ease (``ogl_publish.ministrywork``).
 
-Two inputs meet here: the drafts of kind ``ministry_work`` (``--model-drafts``) and the figures and quotes in ``core/publish/sources/issue_facts.jsonl``, which
-``scripts/ministry_priorities.py`` holds against their documents. A piece of work whose figure or source does not hold is left out, and the notes say why.
+Two inputs meet here: the drafts of kind ``ministry_work`` (``--model-drafts``) and the figures and quotes in ``core/publish/sources/issue_facts.jsonl``. A row there says where
+its words stand, and the build shows what ``scripts/fact_words.py`` found (``--fact-words``); a row that neither says so nor says why not stops the build (issue #1121). A piece of work whose figure or source does not hold is left out, and the notes say why.
 """
 
 from __future__ import annotations
 
 from collections import Counter
 from collections.abc import Mapping
+from dataclasses import replace
 from typing import Any
 
+from .. import factwords
 from ..build import Build
 from ..issuefacts import Facts, row_faults
 from ..kommunebrief import marking_faults
@@ -51,9 +53,10 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         build.notes[TABLE] = {"drafts": len(drafts), "shown": 0, "why": "the build lacks the figures and quotes it rests on"}
         return
     facts = publishedguidance.rows_of(build.input(FACTS).path)
-    build.check_none("ministry work: every figure or quote has its source and address, and the figure stands in the quote", [f"{r['id']}: {fault}" for r in facts for fault in row_faults(r)])
-    rows, refused = rows_of([d for d in drafts if d.get("ministry") in MINISTRIES], Facts(facts, words_of(build)))
-    build.add(MINISTRY_WORK, rows)
+    build.check_none("ministry work: every figure or quote has its source and address, and says where its words stand or why not", [f"{r['id']}: {fault}" for r in facts for fault in row_faults(r)])
+    found = words_of(build)
+    rows, refused = rows_of([d for d in drafts if d.get("ministry") in MINISTRIES], Facts(facts, found))
+    build.add(replace(MINISTRY_WORK, sources=(*MINISTRY_WORK.sources, factwords.INPUT)) if found.read else MINISTRY_WORK, rows)
     # Read again, apart from the code that let them in.
     build.check_none(MARKING, [r["work"] for r in rows if not (r["generated_by"].get("model") and r["generated_by"].get("version") and r["review_status"] == REVIEW_STATUS
                                                               and r["mark"] == mark("proposal", r["generated_by"], r["written_on"], r["edited_on"]))])

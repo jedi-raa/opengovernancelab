@@ -29,6 +29,7 @@ Give the folder (not committed) to `python -m ogl_publish export … --tvilling-
 | NGU, `geo.ngu.no` | Finds of critical minerals, and deposits with a fact sheet. |
 | Sokkeldirektoratet | Oil and gas fields, pipelines, installations, production and what is left. |
 | Energy-Charts (Fraunhofer ISE) | Measured flow of electricity between Norway and six countries, for every quarter of an hour since 2015. |
+| Statnett, `driftsdata.statnett.no` | The same for each of the nine borders since January 2024, when Energy-Charts does not answer. |
 | NVE-RME's reports, Store norske leksikon | What each link is and can carry (`LINKS` in `energy.py`). |
 | KS Digital | Its services, and the case systems each kommune has told it that it uses. |
 
@@ -37,7 +38,7 @@ None of them needs a key.
 ## Rules it keeps
 
 - **A source that fails is not filled in.** What it gave last time is used again for at most 95 days, with the day it was read. After that, and the first time, the file is not in the pack, `om.json` names it, and the page says so.
-- **Energy-Charts is waited for.** It is sometimes away for a long time, and the power cables rest on it alone. It is asked again for up to an hour in all, with growing waits, and one answer may take five minutes. A refusal (403) is an answer, and is not asked for again.
+- **Energy-Charts is waited for.** It is sometimes away for a long time, and only it has the months since 2015. It is asked again for up to an hour in all, with growing waits, and one answer may take five minutes. A refusal (403) is an answer, and is not asked for again. After that Statnett is asked, which has the last week and the months since January 2024. `by` in `lag-kabel.json` says which of the two it was, and `since` from which day when it is less than a year. Statnett says of another question to the same table that it is temporary ([its description](https://driftsdata.statnett.no/restapi/swagger/docs/v1), `GetTranFlow`), so this one may go too. From January to September 2025 the nine borders added up are Statnett's own total for the country, within 5 GWh a month. After that Statnett measures the total in another way, and the two can differ by up to 200 GWh in a month.
 - **The robots.txt of NGU and of Brønnøysundregistrene is read first**, the pause it asks for is kept, and when it cannot be read the site is not asked for anything. On 28 December 2026 the server answered 503 there, so the pack made that day has no minerals from NGU.
 - **Nobody's home is named.** A family barnehage has no name and no count, and stands within 100 metres. So does one that a single person owns, by Enhetsregisteret, one the register does not know, and one whose name ends in somebody's. The address of a shelter is left out when somebody's name can stand in it; a street called after somebody keeps its name only where a word for a street follows. `make` puts no layer in the pack that names somebody, since the pack is public too. The privacy check reads every finished layer with the same rule (`ogl_publish/tvilling/named.py`). Who holds a mineral right is left out.
 - **What AI tied or wrote is marked in the pack** (`ai` in `pack.json`): `TIES` and the columns in `ks.py`, and `LINKS` in `energy.py`. Nobody has checked them.

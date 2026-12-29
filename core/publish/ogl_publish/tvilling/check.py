@@ -18,13 +18,27 @@ NOT_OURS = {"tests.json"}
 REAL_BUILD = 1000  # laws and regulations
 
 
-def _family(prefix: str, counties: set[str], win: dict[str, Any], kart: dict[str, Any]) -> set[str] | None:
+def _behind(dist: Path, win: dict[str, Any]) -> dict[str, set[str]]:
+    """What the file for a reader's own AI is made of (issue #1262): the document itself, and the two files the page asks for when the document says that it has them."""
+    out: dict[str, set[str]] = {"doc": {re.sub("^l", "law-", re.sub("^f", "forskrift-", k)) for k in win["shard"]}, "legal_sources": set(), "outside_text": set()}
+    for name in out["doc"]:
+        path = dist / "data" / "doc" / f"{name}.json"
+        document = json.loads(path.read_text("utf-8")) if path.is_file() else {}
+        if "circular_requirements" in (document.get("legal_sources") or []):
+            out["legal_sources"].add(name)
+        if any(text["characters"] and not text["withheld"] for text in document.get("outside_texts") or []):
+            out["outside_text"].add(name)
+    return out
+
+
+def _family(prefix: str, counties: set[str], win: dict[str, Any], kart: dict[str, Any], behind: dict[str, set[str]]) -> set[str] | None:
     """Every name the page can make from a prefix, with what the files themselves say. None: this check does not know the prefix."""
     pictures = [n for n in [*(form["pv"] for form in win["forms"]), *(row[3] for service in win["tj"] for row in service["reg"])] if n is not None]
     parts = {
         "t-": lambda: set(win["shard"].values()), "skj-": lambda: {n // win["per"] for n in pictures}, "demo-": lambda: set(win["demo"]),
         "lok-": lambda: counties, "km-": lambda: counties, "krets-": lambda: counties, "lag-": lambda: {name[4:-5] for name in FILES if name.startswith("lag-")},
         "fare-": lambda: set(kart.get("files", ())), "../data/farekart/": lambda: set(kart.get("files", ())),
+        **{f"../data/{name}/": lambda name=name: behind[name] for name in behind},
     }
     return {f"{prefix}{part}.json" for part in parts[prefix]()} if prefix in parts else None
 
@@ -55,8 +69,10 @@ def faults(dist: Path, site: Path) -> list[str]:
     wanted = {name for name in ASKED.findall(page) if name not in NOT_OURS}
     out = [f"tvilling/{path.name} is {path.stat().st_size} bytes; the limit is {MAX_FILE_BYTES}" for path in sorted(folder.iterdir()) if path.stat().st_size > MAX_FILE_BYTES]
     counties = {row[0][:2] for row in data["kom"]["rows"]}
-    for prefix in sorted(set(ASKED_WITH_A_PART.findall(page))):
-        names = _family(prefix, counties, win, kart)
+    prefixes = sorted(set(ASKED_WITH_A_PART.findall(page)))
+    behind = _behind(dist, win) if "../data/doc/" in prefixes else {}
+    for prefix in prefixes:
+        names = _family(prefix, counties, win, kart, behind)
         if names is None:
             out.append(f"the page of /tvilling/ asks for files called {prefix}….json, and this check does not know which there should be")
         else:

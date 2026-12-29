@@ -10,7 +10,8 @@ a whole law, so that every page that shows a provision gives the same answer.
 
 A service is **direct** when it is read from the section, from its chapter or document (``section_service_tie``) or from the duty
 in it (``duty_service``). It is **further** when it is only reached through one link: a regulation issued under the section
-(``under``), the section a regulation is issued under (``basis``), or a section that refers to it (``refers``). A link says that
+(``under``), a regulation issued under the whole document and none of its sections (``whole``, in the answer for a whole document
+alone, issue #1168), the section a regulation is issued under (``basis``), or a section that refers to it (``refers``). A link says that
 two provisions hang together. It does not say that a change reaches the service. All of it is unreviewed.
 """
 
@@ -22,7 +23,7 @@ from collections import defaultdict
 from collections.abc import Iterable, Mapping
 from typing import Any
 
-HOW = ("under", "basis", "refers")   # the closest first
+HOW = ("under", "whole", "basis", "refers")   # the closest first
 LEVELS = ("kommune", "fylkeskommune")
 WHOLE = "group:age:all"
 
@@ -114,8 +115,9 @@ class Parts:
         """Only the sections that something rests on. ``services``: [id, by, model, version, day];
         ``further``: [id, how, links, document, section, model, version, day].
 
-        The document's own id has the regulations and forms that name it as a whole and no section (issue #1016). A regulation that names itself is
-        not issued under itself, and is left out here as in the count on the document's page (``steps/screening.py``)."""
+        The document's own id has the regulations and forms that name it as a whole and no section (issue #1016), and the services of those regulations
+        as ``further`` with ``how`` ``whole`` (issue #1168). A regulation that names a section too leads there already, as ``under``, and is not counted twice.
+        A regulation that names itself is not issued under itself, and is left out here as in the count on the document's page (``steps/screening.py``)."""
         further, under, forms = self._further(document), defaultdict(list), defaultdict(list)
         for regulation, to in self.db.execute("SELECT DISTINCT from_document_id, to_id FROM \"reference\" WHERE to_document_id = ? AND from_document_id <> to_document_id AND (to_kind = 'section' OR to_id = to_document_id) "
                                                 "AND type = 'HJEMLER' ORDER BY from_document_id", (document,)):
@@ -131,7 +133,14 @@ class Parts:
                     "regulations": under.get(section, []), "forms": forms.get(section, [])}
             if held := {k: v for k, v in held.items() if v}:
                 out[section] = held
-        if whole := {k: v for k, v in {"regulations": under.get(document), "forms": forms.get(document)}.items() if v}:
+        on_sections = {regulation for to, regulations in under.items() if to != document for regulation in regulations}
+        through_whole: dict[str, list[Any]] = {}
+        for regulation in under.get(document, ()):
+            if regulation not in on_sections:
+                for service, tie in sorted(self.by_document.get(regulation, {}).items()):
+                    through_whole.setdefault(service, [0, regulation, None, *tie[1:]])[0] += 1
+        if whole := {k: v for k, v in {"regulations": under.get(document), "forms": forms.get(document),
+                                       "further": [[service, "whole", *rest] for service, rest in sorted(through_whole.items())]}.items() if v}:
             out[document] = whole
         return out
 
@@ -141,7 +150,7 @@ def answer_of(parts: Mapping[str, Mapping[str, Any]], sections: list[str], place
     """What rests on these sections together. ``places``: every place in the data that refers to one of them. ``services``: what is known of each service, by id.
 
     ``documents``: the documents the sections stand in. With ``whole`` the question is about the document itself, and what names it as a whole is counted
-    with the rest. Without, those that are not counted already are told apart in ``naming_the_whole``: they name the document and not these sections.
+    with the rest, the services of the regulations issued under it as a whole too (``how`` ``whole``). Without, those that are not counted already are told apart in ``naming_the_whole``: they name the document and not these sections.
 
     site/portal/reader.js has the same rule for the static export; tests/test_portal_reader.py holds the two together."""
     asked, direct, further, regulations, forms = set(sections), {}, {}, set(), set()
@@ -161,7 +170,7 @@ def answer_of(parts: Mapping[str, Mapping[str, Any]], sections: list[str], place
     if whole:
         regulations |= named["regulations"]
         forms |= named["forms"]
-    for section in sections:
+    for section in [*sections, *(documents if whole else ())]:
         for service, how, links, document, through, model, version, on in parts.get(section, {}).get("further", ()):
             if service in direct:
                 continue

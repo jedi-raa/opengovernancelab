@@ -5,8 +5,8 @@ documents. A row says where the source's own words stand (``find``, as in ``ogl_
 (``value``, ``unit``), and then the digits of the figure must stand in the words; a figure from a table of SSB names the ``table`` and the address the cell is read at (``data_url``) and has no words, and
 one that is the sum of several cells has them in ``cells`` (code, name and figure of each). A row with ``reckon`` holds no figure:
 the build works it out here from rows that have one, so that no sum is typed in. A row whose source refuses programs says so (``no_proof``), and is shown without the words: ``retold`` is what AI read there, in AI's own words, with the model, the day and
-``review_status`` on the row itself, and the page marks it. The program that reads the pages asks nothing of regjeringen.no: there the words may be typed in (``quote``, with ``typed_in: not_asked``), and the page says so.
-A row that only ``ministry_work`` uses may still have the words typed in (``quote``); a ministry's issue may not rest on one (issue #1103). ``scripts/ministry_priorities.py`` reads those again.
+``review_status`` on the row itself, and the page marks it. The program that reads the pages asks nothing of regjeringen.no: there, and only there, the words may be typed in (``quote``, with ``typed_in: not_asked``), and the page says so.
+Every row says where its words stand or why it has none, whichever page uses it (``proof_faults``, issues #1103 and #1121); a row without stops the build.
 """
 
 from __future__ import annotations
@@ -43,8 +43,9 @@ def row_faults(row: Mapping[str, Any]) -> list[str]:
     out += ["lacks_retold"] if row.get("no_proof") and "value" not in row and not row.get("retold") else []   # what AI read there, told in AI's words and marked so
     out += [f"retold_{fault}" for fault in marking_faults(row)] if row.get("retold") else []   # AI's text in a source file carries its own mark (AGENTS.md, rule 4)
     out += ["typed_in_without_need"] if "typed_in" in row and not (row["typed_in"] == NOT_ASKED and row.get("quote") and str(row.get("url")).startswith(NEVER_ASKED)) else []
-    out += ["words_typed_in"] if looked_up and row.get("quote") else []
-    out += [f"lacks_{part}" for part in (*(() if looked_up else ("quote" if "table" not in row else "data_url",)), "publisher", "title", "read_on") if not row.get(part)]
+    out += ["words_typed_in"] if "quote" in row and "typed_in" not in row else []   # only where the program asks nothing (issue #1121)
+    out += [] if looked_up or "typed_in" in row else proof_faults(row)
+    out += [f"lacks_{part}" for part in (*(("data_url",) if "table" in row else ()), "publisher", "title", "read_on") if not row.get(part)]
     if not str(row.get("url", "")).startswith("https://"):
         out.append("lacks_address")
     if "value" in row and "table" not in row and (not row.get("unit") or not looked_up and not _told_in(row["value"], row.get("quote") or "")):
@@ -59,10 +60,15 @@ def _told_in(value: float, words: str) -> bool:
 
 
 def proof_faults(row: Mapping[str, Any]) -> list[str]:
-    """What stops a row from being shown beside a ministry's issue: it neither says where its words stand, nor is a figure with an exact address at SSB, nor is worked out here, nor says why it has no proof, or why the words are typed in."""
+    """What stops a row from being shown: it neither says where its words stand, nor is a figure with an exact address at SSB or a sum of cells there, nor is worked out here, nor says why it has no proof, or why the words are typed in."""
     if "reckon" in row or "find" in row or "no_proof" in row or row.get("typed_in") == NOT_ASKED:
         return []
-    return [] if _exact(row) else ["fact_without_proof"]
+    return [] if _exact(row) or _cells(row) else ["fact_without_proof"]
+
+
+def _cells(row: Mapping[str, Any]) -> bool:
+    """A sum of cells of one table at SSB, each named with its figure, and the address they are read at: the build adds them up."""
+    return "table" in row and bool(row.get("cells")) and str(row.get("data_url", "")).startswith("https://data.ssb.no/")
 
 
 def _exact(row: Mapping[str, Any]) -> list[dict[str, Any]]:

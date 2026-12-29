@@ -150,8 +150,8 @@ function effectWords(r) {
 // Where the day of a changed section is read, when it is not the note under the section, and the other days when parts of the change have their own.
 // For a change without a day (issue #1089): the act's own sentence that it takes effect "straks", with the day it was announced. No day is worked out from it.
 // Where the build has no announcement of the act, the page says that. A row from a build without these fields says nothing of it.
-const EFFECT_TOO = "Merk: Den samme setningen sier også hva endringen har virkning for, eller fra når. ";   // what the sentence shows, and no reading of it
-const actSays = r => r.at_once ? "Endringen ble kunngjort " + day(r.announced) + " med ordene «" + r.at_once + "» " + (r.at_once_names_effect ? EFFECT_TOO : "") : r.announced === null ? "Kunngjøringen er ikke i dataene våre, så datoen mangler. " : "";
+const EFFECT_TOO = "Merk: Den samme setningen sier også hva endringen har virkning for, eller fra når. ";   // what the sentence shows, and no reading of it; not where the words from the note already tell of the effect
+const actSays = r => r.at_once ? "Endringen ble kunngjort " + day(r.announced) + " med ordene «" + r.at_once + "» " + (r.at_once_names_effect && !effectWords(r) ? EFFECT_TOO : "") : r.announced === null ? "Kunngjøringen er ikke i dataene våre, så datoen mangler. " : "";
 const announcementLink = r => r.at_once && announcedAt(r.act_href) ? [" ", announced(r.act_href, "Les kunngjøringen i Norsk Lovtidend"), "."] : null;
 function dayWords(r) {
   const head = r.kind === "law" ? "hodet i loven" : "hodet i forskriften", begun = r.other_days.filter(d => !notBegun(d)).map(day), ahead = r.other_days.filter(notBegun).map(day);

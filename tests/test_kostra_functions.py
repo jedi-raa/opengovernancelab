@@ -12,7 +12,7 @@ from ogl_publish.build import Input
 from ogl_publish.steps import kostrafunctions
 from ogl_ontology.services import read_drafts
 from public_services.http import SourceError
-from ssb_pxweb import accounts, counts
+from ssb_pxweb import accounts, counts, life_events
 from ssb_pxweb.__main__ import TOTALS_FILE, TOTALS_MANIFEST, run_function_totals
 from test_publish import SSB, TIES, TYPE, make_build
 
@@ -70,7 +70,7 @@ def test_the_connector_writes_one_record_per_function_and_keeps_ssbs_marks(tmp_p
     manifest = run_function_totals(tmp_path, "2026-12-21T12:00:00Z", lambda url: asked.append(url) or answer(url))
     lines = [json.loads(line) for line in (tmp_path / TOTALS_FILE).read_text("utf-8").splitlines()]
     taken_apart = [r for r in lines if r.get("type") == "function_breakdown"]   # tests/test_kostra_parts.py
-    assert manifest["ok"] and manifest["records"] == len(lines) == len(FUNCTIONS) + len(FYLKE_FUNCTIONS) + len(counts.COUNTS) + len(taken_apart) and manifest["year"] == "2025"
+    assert manifest["ok"] and manifest["records"] == len(lines) == len(FUNCTIONS) + len(FYLKE_FUNCTIONS) + len(counts.COUNTS) + len(life_events.COUNTS) + len(taken_apart) and manifest["year"] == "2025"
     assert "valueCodes%5BKOKkommuneregion0000%5D=EAK" in asked[0] and "top%281%29" in asked[0]
     records = {r["function"]: r for r in map(json.loads, (tmp_path / TOTALS_FILE).read_text("utf-8").splitlines()) if "function" in r and "type" not in r}
     assert (records["201"]["net_operating_expenditure"], records["201"]["gross_operating_expenditure"]) == (1000, 1001)

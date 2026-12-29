@@ -1,0 +1,149 @@
+/* What is downloaded for an AI: how large it is, in a colour with its own shape and word, and what goes with it */
+.fit {
+  --f: light-dark(#1a7f37, #57d17a);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+.fit.y {
+  --f: light-dark(#b87700, #f2c14e);
+}
+.fit.r {
+  --f: light-dark(#c4332b, #ff8a80);
+}
+.fit i {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--f);
+}
+.fit.y i {
+  border-radius: 0;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.fit.r i {
+  border-radius: 2px;
+}
+#getf .fit {
+  font-weight: 500;
+}
+@media (max-width: 2399px) {
+  #tab #bar #get {
+    width: auto;
+    gap: 7px;
+    padding: 0 11px;
+  }
+  #tab #bar #getf .fit {
+    font-size: 14px;
+  }
+}
+.fits {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+#gett {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  max-width: min(340px, 92vw);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--panel);
+  color: var(--ink);
+  padding: 12px 14px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.22);
+}
+#gett p {
+  margin: 6px 0 0;
+}
+dialog.get fieldset {
+  border: 0;
+  padding: 0;
+  margin: 14px 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 8px;
+}
+dialog.get legend {
+  font-weight: 600;
+  padding: 0;
+  margin-bottom: 8px;
+}
+dialog.get :is(fieldset, .docs) label {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+}
+dialog.get input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  flex: none;
+  accent-color: var(--accent);
+}
+dialog.get label small {
+  display: block;
+  color: var(--soft);
+  font-size: 13.5px;
+  font-weight: 400;
+}
+.fitb {
+  border: 1px solid var(--line);
+  border-left: 5px solid light-dark(#1a7f37, #57d17a);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 0 0 12px;
+}
+.fitb.y {
+  border-left-color: light-dark(#b87700, #f2c14e);
+}
+.fitb.r {
+  border-left-color: light-dark(#c4332b, #ff8a80);
+}
+.fitb p {
+  margin: 0 0 4px;
+}
+dialog.get .docs {
+  list-style: none;
+  margin: 8px 0;
+  padding: 2px;
+  max-height: 300px;
+  overflow: auto;
+  display: grid;
+  gap: 6px;
+}
+dialog#dlg.get .docs li {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.docs label > span:not(.num) {
+  flex: 1;
+}
+.docs .num {
+  flex: none;
+  margin-left: auto;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--soft);
+}
+.goal {
+  display: block;
+  font-weight: 600;
+  margin: 14px 0 6px;
+}
+.g3 .big2:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+#goal {
+  width: 100%;
+}

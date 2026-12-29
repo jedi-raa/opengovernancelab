@@ -304,6 +304,7 @@ def test_a_400_on_one_table_is_asked_once_more_and_then_the_last_good_file_is_us
         get(pxweb.data_url("12005", {}))   # one of the counts of people in a service, which go in the same file
         return [{"id": "ssb:count:a", "table": "12005", "year": "2025", "provenance": {"table_updated": "2026-12-01"}}]
     monkeypatch.setattr(entry.counts, "read", read)
+    monkeypatch.setattr(entry.life_events, "read", lambda retrieved_at, get: [{"id": "ssb:life-event-count:a", "type": "life_event_count", "table": "12005", "year": "2025", "provenance": {"table_updated": "2026-12-01"}}])
     monkeypatch.setattr(entry.breakdown, "read", lambda retrieved_at, get: [{"id": f"parts:{n}", "read": "use"} for n in range(entry.FEWEST_FUNCTIONS)])
 
     def build(kommuner, tables, get, retrieved_at, earlier=None):

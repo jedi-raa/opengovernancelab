@@ -139,7 +139,7 @@ async function getLag(k) {
               ["Kan yte", nf(q[3], 1) + " MW"],
               ["I drift siden", q[4] ? String(q[4]) : "Ikke oppgitt"],
             ],
-            link: "https://www.nve.no/energi/energisystem/vannkraft/vannkraftdatabase/vannkraftverk/?id=" + q[6],
+            link: "https://www.nve.no/energi/energisystem/vannkraft/vannkraftverk/?id=" + q[6],
           },
           q,
         ),

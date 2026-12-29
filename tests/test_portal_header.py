@@ -42,7 +42,7 @@ def test_the_band_over_the_header_says_how_far_the_portal_has_come_and_the_heade
 
 
 def test_the_logo_is_drawn_in_the_page_and_the_tab_has_the_same_drawing_as_a_phone():
-    mark = PAGE[PAGE.index('<span class="mark"'):PAGE.index("<strong>Forvaltningstvilling Norge</strong>")]
+    mark = PAGE[PAGE.index('<span class="mark"'):PAGE.index('<a class="name"')]
     icon = (ROOT / "site" / "portal" / "favicon.svg").read_text("utf-8")
     shapes = lambda svg: re.findall(r'<(?:path|circle|rect)[^>]*?((?: (?:d|cx|cy|r|rx)="[^"]+")+)', svg)  # noqa: E731
     small = mark[mark.index('<svg class="small"'):]
@@ -52,6 +52,14 @@ def test_the_logo_is_drawn_in_the_page_and_the_tab_has_the_same_drawing_as_a_pho
     assert sorted(ids) == sorted(re.findall(r"url\(#([^)]+)\)", mark)) == ["logo-s", "logo-w"]
     styles = (SRC / "styles.css").read_text("utf-8")
     assert all(styles.count(f"--logo-{n}:") == 3 for n in (1, 2, 3))   # light, dark by the system, dark by the reader's choice
+
+
+def test_the_logo_leads_to_the_code_and_the_name_to_the_twin():
+    """The owner, 29 Dec 2026. The link gets its address from el(), as every link out of the portal, and a name, since the drawing is hidden from screen readers."""
+    brand = PAGE[PAGE.index('<div class="brand">'):PAGE.index('id="meny-knapp"')]
+    code, name = re.findall(r"<a [^>]*>", brand)
+    assert code == '<a class="code">' and 'el("a", { class: "code", href: REPO, title: says, "aria-label": says }' in (SRC / "share.js").read_text("utf-8")
+    assert name == '<a class="name" href="#utforsk">' and brand.index('class="mark"') < brand.index(name)
 
 
 RUN = """

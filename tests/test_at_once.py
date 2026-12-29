@@ -10,6 +10,7 @@ from pathlib import Path
 import pytest
 from lovtidend import atonce
 from lovtidend.__main__ import run_repeals
+from ogl_publish.steps import changedsections
 from ogl_publish.steps.changedsections import said_at_once
 
 # Lov 19. juni 2026 nr. 35, part II, word for word from Lovdata's open pack lovtidend-avd1-2026.
@@ -189,10 +190,16 @@ def test_a_sentence_is_used_only_for_the_section_and_the_law_it_names():
     ("Forskriften trer i kraft straks med virkning fra og med inntektsåret 2026.", True),   # forskrift 22. desember 2025 nr. 2862, the last change of forskrift 1997-12-15-1305 § 5
     ("Vedtaket trer i kraft straks med virkning for inntektsåret 2022.", True),   # vedtak 8. juni 2022 nr. 2016
     ("Endringane i § 2-38 og § 6-30 tek til å gjelde straks med verknad frå og med inntektsåret 2010.", True),   # lov 25. juni 2010 nr. 38
+    ("Forskriften trer i kraft straks og gjelder til virkningen er vurdert.", True), ("Forskriften trer i kraft straks og gjelder all påvirkning av miljøet.", False),
     ("Forskriften trer i kraft straks og gjelder til og med 31. desember 2026.", False), ("Loven trer i kraft straks.", False)])
 def test_a_sentence_that_names_an_effect_too_is_kept_whole_and_marked(words, effect):
     (said,) = atonce.said_in([words])
     assert (said["words"], said["names_effect"]) == (words, effect)
+
+
+def test_the_reader_and_the_hard_check_know_an_effect_by_the_same_words():
+    """QA on PR 1182: with different words, one sentence with "virkningen" would have stopped the build."""
+    assert (atonce._EFFECT.pattern, atonce._EFFECT.flags) == (changedsections._EFFECT_NAMED.pattern, changedsections._EFFECT_NAMED.flags)
 
 
 def _file(legacy: str, announced: str, body: str) -> bytes:
