@@ -1,0 +1,521 @@
+{
+ "state": "unread",
+ "rests_on": "council",
+ "written_on": "2026-12-29",
+ "headline": {
+  "kind": "analyse",
+  "text": "Krødsherad har god reserve, men gjelden er mer enn dobbelt så høy som egen regel",
+  "facts": [
+   "key:free_reserve:2025",
+   "land:free_reserve:2025",
+   "kr-gjeld"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Et samlet kommunestyre vedtok budsjettet 17. desember 2026. Ny ungdomsskole skal etter planen stå klar i januar 2028.",
+   "facts": [
+    "kr-vedtak",
+    "kr-skole"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Reserven var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Det er planlagt under kommunens eget mål til og med 2029.",
+   "facts": [
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "kr-resultat"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere må velge hvor flere eldre skal bo, hvordan gjelden kommer ned, og hva dere vil svare om små kommuner.",
+   "facts": [
+    "kr-boligplan",
+    "kr-gjeld",
+    "nou12",
+    "nou-frist"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Ny ungdomsskole på Krøderen",
+   "when": "Januar 2028",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen skal overta bygget i oktober 2027. Elevene skal etter planen begynne der i januar 2028.",
+    "facts": [
+     "kr-skole"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "SSB venter at tallet på barn fra 6 til 15 år går fra {pop:6-15:2026} i 2026 til {pop:6-15:2030} i 2030. Skolen har plan om færre ansatte når elevtallet synker.",
+    "facts": [
+     "pop:6-15:2026",
+     "pop:6-15:2030",
+     "kr-skolekutt"
+    ]
+   }
+  },
+  {
+   "title": "Eiendommene får nye takster",
+   "when": "2027, med virkning fra 2028",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen har satt av penger til å taksere eiendommene på nytt i 2027. Planen regner med om lag en tredel mer i eiendomsskatt fra 2028.",
+    "facts": [
+     "kr-takst",
+     "kr-skatt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Fritidsboligene betaler mest av eiendomsskatten i dag. Eierne bør få vite tidlig hva nye takster kan bety.",
+    "facts": [
+     "kr-hytter",
+     "kr-takst"
+    ]
+   }
+  },
+  {
+   "title": "Strengere krav til rensing av avløp",
+   "when": "Ingen norsk frist er oppgitt",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Norge har bestemt seg for å ta inn EUs nye avløpsdirektiv. Det gir strengere rensekrav.",
+    "facts": [
+     "avlop"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "I 2025 var andelen innbyggere på anlegg som oppfylte rensekravet, lavere enn i landet. Årsgebyret for avløp var høyere.",
+    "facts": [
+     "rens",
+     "gebyr"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Utvalget bak NOU 2026: 12 mener at små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse- og omsorgstjenestene.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Krødsherad har {pop:all:2026} innbyggere i 2026 og deler allerede legevakt og barnevern med andre.",
+    "facts": [
+     "pop:all:2026",
+     "kr-samarbeid"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Høy gjeld gjør kommunen sårbar for renten",
+   "kind": "analyse",
+   "text": "Gjelden var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet. Den er ventet å øke til 2027 og så bli liggende høyt over kommunens egen regel til 2030. Nesten alle lånene har flytende rente. Kommunen har regnet ut at ett prosentpoeng høyere rente gir flere millioner kroner i ekstra utgifter i 2027.",
+   "facts": [
+    "key:net_loan_debt:2025",
+    "land:net_loan_debt:2025",
+    "kr-gjeld",
+    "kr-flytende",
+    "kr-rente"
+   ]
+  },
+  {
+   "title": "Planen gir mindre til livsløp mens flere blir gamle",
+   "kind": "analyse",
+   "text": "Sektoren livsløp har både skole, barnehage, helse og omsorg. Den får mindre i 2028 enn i 2027 i planen. SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. Færre barn kan gi noe rom, men det må flyttes til omsorgen.",
+   "facts": [
+    "kr-livslop",
+    "kr-livslop-hva",
+    "pop:80+:2026",
+    "pop:80+:2030"
+   ]
+  },
+  {
+   "title": "Dere kartlegger behovet for omsorgsboliger og vurderer å selge",
+   "kind": "analyse",
+   "text": "Kommunestyret vil ha kartlagt behovet for flere omsorgsboliger nær sentrum. Det vil også ha utredet salg av en kommunal omsorgsbolig eller et annet bygg. I 2025 var andelen på 80 år og eldre på institusjon høyere enn i landet.",
+   "facts": [
+    "kr-boligplan",
+    "kr-salg",
+    "inst"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvor skal flere eldre bo?",
+   "when": "Planen skal komme innen utgangen av august 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Mange eldre bor spredt og langt fra tjenestene. Kommunestyret vil at nye boliger skal avlaste hjemmetjenesten og sykehjemmet.",
+    "facts": [
+     "kr-spredt",
+     "kr-boligplan"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bolig",
+     "title": "Bygg omsorgsboliger i Noresund",
+     "gives": "Kan gi kortere reisevei for ansatte og flere naboer for beboerne.",
+     "costs": "Kommunen har alt høy gjeld, og de som bor andre steder, må flytte.",
+     "facts": [
+      "kr-boligplan",
+      "kr-noresund",
+      "kr-gjeld"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "La private bygge aldersvennlige leiligheter",
+     "gives": "Kan gi flere valg uten at kommunen låner til alt.",
+     "costs": "Kommunen styrer mindre, og prisen kan bli for høy for noen.",
+     "facts": [
+      "kr-boligplan"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Bruk trygghetsteknologi hjemme hos dem som vil bli boende",
+     "gives": "Kan gi trygghet og færre lange kjøreturer.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "kr-teknologi",
+      "kr-spredt"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan får dere ned gjelden?",
+   "when": "Budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen skriver at investeringene må bli mer nøkterne etter 2027 for å få ned gjelden. Til 2030 går den ikke ned i planen.",
+    "facts": [
+     "kr-nokternt",
+     "kr-gjeld"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Bruk mer av reserven og lån mindre",
+     "gives": "Kan gi lavere renter hvert år.",
+     "costs": "Reserven er da mindre når noe uventet skjer.",
+     "facts": [
+      "kr-fond",
+      "kr-gjeld"
+     ]
+    },
+    {
+     "field": "Eiendom",
+     "title": "Selg bygg kommunen ikke trenger",
+     "gives": "Kan gi penger til å betale ned lån og lavere utgifter til bygg.",
+     "costs": "Et solgt bygg er vanskelig å få tilbake, og dere kan trenge omsorgsboligene selv.",
+     "facts": [
+      "kr-salg",
+      "kr-boligplan"
+     ]
+    },
+    {
+     "field": "Finans",
+     "title": "Bind renten på en del av lånene",
+     "gives": "Kan gjøre utgiftene lettere å forutse.",
+     "costs": "Gjelden blir ikke mindre, og dere kan tape på det hvis renten faller.",
+     "facts": [
+      "kr-flytende",
+      "kr-rente"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva vil dere svare om små kommuner?",
+   "when": "Innen 2. februar 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Høringen handler om hvem som skal ha ansvaret for helse og omsorg.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "options": [
+    {
+     "field": "Samarbeid",
+     "title": "Si at mer samarbeid kan være nok",
+     "gives": "Kan bevare lokalt styre og gi større fagmiljøer.",
+     "costs": "Kommunen merker alt økte utgifter til samarbeid og styrer dem ikke alene.",
+     "facts": [
+      "kr-samarbeid",
+      "kr-samarbeid-dyrt",
+      "nou12"
+     ]
+    },
+    {
+     "field": "Organisasjon",
+     "title": "Be om en utredning av sammenslåing",
+     "gives": "Kan vise hva innbyggerne vinner og taper før noen bestemmer.",
+     "costs": "Tar tid og kan skape uro.",
+     "facts": [
+      "nou12"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har lest vedtaket i den vedtatte planen og i kommunens nyhetssak, ikke i møteboken.",
+  "Teksten i planen sier at folketallet kan øke, men kommunens tabell viser nedgang. Her bruker vi SSBs tall.",
+  "Vi har ikke funnet hvorfor så få bor på anlegg som oppfyller rensekravet."
+ ],
+ "own_facts": {
+  "kr-vedtak": {
+   "source": "k-nytt",
+   "statement": "Kommunestyret vedtok enstemmig budsjettet for 2027 og økonomiplanen 17. desember 2026, etter et felles forslag fra alle gruppene.",
+   "quotes": [
+    "Torsdag 17.desember vedtok kommunestyre budsjettet for 2027 og økonomi- og handlingsplan for den neste fireårsperioden.",
+    "la frem et omforent forslag på vegne av alle gruppene i kommunestyret. Dette forslaget ble enstemmig vedtatt."
+   ]
+  },
+  "kr-skole": {
+   "source": "k-skole",
+   "statement": "Kommunen skal overta den nye ungdomsskolen i oktober 2027. Den skal være klar for elevene i januar 2028.",
+   "quotes": [
+    "Ifølge sist reviderte fremdriftsplan skal bygget overtas fra ØMF 13. oktober 2027. Møblering og innflytting vil foregå i november og desember, slik at skolen er klar til å ta imot elevene ved skolestart i januar 2028."
+   ]
+  },
+  "kr-resultat": {
+   "source": "k-utv",
+   "statement": "Netto driftsresultat er planlagt under kommunens egen handlingsregel i 2027, 2028 og 2029, og over den i 2030.",
+   "quotes": [
+    "Krødsherad | 11,3 % | 8,6 % | 4,7 % | 5,8 % | -0,7 % | 0,7 % | 1,3 % | 1,6 % | 2,3 %",
+    "Handlingsregel | 2,0 % | 2,0 % | 2,0 % | 2,0 % | 2,0 % | 2,0 % | 2,0 % | 2,0 % | 2,0 %"
+   ]
+  },
+  "kr-gjeld": {
+   "source": "k-utv",
+   "statement": "Gjelden er høyere enn kommunens egen handlingsregel i hvert år fra 2022. Fra 2026 til 2030 er den mer enn dobbelt så høy som regelen. Den øker fra 2025 til 2027 og er nesten uendret fra 2027 til 2030.",
+   "quotes": [
+    "Krødsherad | 71,1 % | 72,0 % | 78,9 % | 109,9 % | 137,1 % | 146,9 % | 147,4 % | 147,9 % | 148,2 %",
+    "Handlingsregel | 65,0 % | 65,0 % | 65,0 % | 65,0 % | 65,0 % | 65,0 % | 65,0 % | 65,0 % | 65,0 %"
+   ]
+  },
+  "kr-nokternt": {
+   "source": "k-utv",
+   "statement": "Kommunen legger til grunn at investeringene må bli mer nøkterne etter 2027 for å redusere gjelden over tid.",
+   "quotes": [
+    "Det forutsettes at investeringsnivået i 2024-2027 er ekstraordinært og at påfølgende perioder vil preges av et mer nøkternt investeringsnivå for å redusere kommunens gjeld over tid."
+   ]
+  },
+  "kr-rente": {
+   "source": "k-utv",
+   "statement": "Kommunen har regnet ut hva ett prosentpoeng høyere rente vil koste. For 2027 gir det flere millioner kroner i ekstra renteutgifter.",
+   "quotes": [
+    "viser endring (rentesensitivitet) i rentekostnader dersom den flytende renten øker med 1% (100bp).",
+    "2027 | 28.098.934 | 32.652.023 | 4.553.089 |"
+   ]
+  },
+  "kr-fond": {
+   "source": "k-utv",
+   "statement": "Planen bruker noe av disposisjonsfondet på den nye ungdomsskolen i 2027. Fondet er likevel godt over kommunens eget mål.",
+   "quotes": [
+    "Årsbudsjettet 2027 legger opp til en egenkapitalfinansiering av investeringen Krødsherad ungdomsskole som vil redusere noe av kommunens disposisjonsfond. Likevel holder disposisjonsfondet seg godt innenfor det finansielle måltallet"
+   ]
+  },
+  "kr-flytende": {
+   "source": "k-hoved",
+   "statement": "Lånene har flytende rente, med ett unntak.",
+   "quotes": [
+    "Alle lån er med flytende rente, med unntak av et fastrentelån i KLP med rente 2,50% frem til mai 2029."
+   ]
+  },
+  "kr-hytter": {
+   "source": "k-hoved",
+   "statement": "Fritidsboliger står for mer av eiendomsskatten enn boliger og næring til sammen i budsjettet for 2027.",
+   "quotes": [
+    "Eiendomsskatt bolig | -1 124 | -1 124 | -1 124 | -1 124 | -1 124",
+    "Eiendomsskatt fritidsbolig | -8 572 | -8 622 | -8 622 | -8 622 | -8 622",
+    "Eiendomsskatt næring | -2 577 | -2 577 | -2 577 | -2 577 | -2 577"
+   ]
+  },
+  "kr-livslop": {
+   "source": "k-vedtak",
+   "statement": "Sektoren livsløp får mindre penger i 2028 enn i 2027 i den vedtatte planen.",
+   "quotes": [
+    "Livsløp | 160 539 | 167 387 | 159 355 | 157 651 | 157 621"
+   ]
+  },
+  "kr-skatt": {
+   "source": "k-vedtak",
+   "statement": "Den vedtatte planen regner med om lag en tredel mer i eiendomsskatt i 2028 enn i 2027.",
+   "quotes": [
+    "Eiendomsskatt | -12 274 | -12 324 | -16 324 | -16 324 | -16 324"
+   ]
+  },
+  "kr-takst": {
+   "source": "k-hoi",
+   "statement": "Planen har penger i 2027 til å taksere alle eiendommene på nytt. Nye takster vil gi mer i eiendomsskatt.",
+   "quotes": [
+    "Eiendomsskatt- RetakseringLenke åpnes i sprettoppvindu | 3 000 | 0 | 0 | 0",
+    "Foreta retaksering av alle kommunens eiendommer.",
+    "Når nye takster er på plass vil det medføre en økning på mellom 2,000 - 6,000 mill. kroner årlig."
+   ]
+  },
+  "kr-livslop-hva": {
+   "source": "k-livslop",
+   "statement": "Sektoren livsløp omfatter blant annet barnehager, skole, sykehjem og hjemmebasert omsorg.",
+   "quotes": [
+    "Noresund barnehage, Krøderen barnehage, Krødsherad skole 1.-10. trinn med SFO",
+    "Sykehjem (korttidsplasser og avlastning, avdeling for palliasjon og rehabilitering, langtidsplasser, skjermet enhet, kommunale akutte døgnplasser og kjøkken), Hjemmebasert omsorg"
+   ]
+  },
+  "kr-samarbeid": {
+   "source": "k-livslop",
+   "statement": "Krødsherad har interkommunal legevakt og interkommunalt barnevern.",
+   "quotes": [
+    "Legekontor og interkommunal legevakt",
+    "Interkommunal barneverntjeneste (Midt-Buskerud)"
+   ]
+  },
+  "kr-samarbeid-dyrt": {
+   "source": "k-livslop",
+   "statement": "Økte utgifter til vertskommunesamarbeid ga for lite penger på en av sektorens poster.",
+   "quotes": [
+    "Samtidig hadde ansvar 2000 en underdekning på 1 mill. kroner som følge av økte kostnader til vertskommunesamarbeid."
+   ]
+  },
+  "kr-skolekutt": {
+   "source": "k-livslop",
+   "statement": "Skolen tilpasser bemanningen til elevtallet. Den kan ha en stilling mindre fra høsten 2027.",
+   "quotes": [
+    "Skolen tilpasser bemanningen (lærere, elevveiledere og øvrige ansatte) i tråd med elevtall og elevenes behov.",
+    "I tillegg kan vi fra skoleåret 2027/28 redusere med en pedagog/elevveilederstilling."
+   ]
+  },
+  "kr-boligplan": {
+   "source": "k-verbal",
+   "statement": "Kommunestyret vil ha en plan for boliger til eldre innen utgangen av august 2027. Den skal vise behovet for omsorgsboliger og aldersvennlige leiligheter nær sentrum.",
+   "quotes": [
+    "bes kommunedirektøren innen 2. tertial 2027 legge frem en konkret bolig politisk handlingsplan for eldre.",
+    "Planen skal kartlegge behovet for flere kommunale omsorgsboliger og aldersvennlige leiligheter i sentrumsnære områder.",
+    "blant annet for å effektivisere hjemmetjenesten og avlaste behovet for institusjonsplasser."
+   ]
+  },
+  "kr-spredt": {
+   "source": "k-verbal",
+   "statement": "Kommunestyret viser til at en stor andel eldre bor spredt og langt fra tjenester og møteplasser.",
+   "quotes": [
+    "Kommunestyret viser til at en stor andel eldre i Krødsherad i dag bor i spredt bebyggelse og lang reisevei til tjenester og sosiale møteplasser."
+   ]
+  },
+  "kr-salg": {
+   "source": "k-verbal",
+   "statement": "Kommunestyret vil ha utredet salg av en kommunal omsorgsbolig eller et annet kommunalt bygg.",
+   "quotes": [
+    "Utrede salg av kommunal omsorgsbolig eller annen kommunal bygningsmasse."
+   ]
+  },
+  "kr-noresund": {
+   "source": "k-folk",
+   "statement": "Kommunen skal etter planen starte arbeidet med en områderegulering av Noresund i 2027.",
+   "quotes": [
+    "Neste steg er kommunens områderegulering, som etter planen skal starte neste år."
+   ]
+  },
+  "kr-teknologi": {
+   "source": "k-inv",
+   "statement": "Planen har penger til velferdsteknologi hvert år. Kommunen kaller det et viktig virkemiddel for å møte større behov i omsorgen.",
+   "quotes": [
+    "03004 - VelferdsteknologiLenke åpnes i Sprettoppvindu | 375 | 375 | 375 | 375 | 1 500",
+    "Velferdsteknologi er et viktig virkemiddel for å finne nye og effektive løsninger som kan bidra til å løse fremtidens økte behov innenfor omsorg."
+   ]
+  }
+ },
+ "own_sources": {
+  "k-vedtak": {
+   "publisher": "Krødsherad kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunestyrets vedtak 17. desember 2026",
+   "url": "https://pub.framsikt.net/2027/krodsherad/bm-2027-ohp_27-30_ksv#/generic/summary/budprp",
+   "read_on": "2026-12-29"
+  },
+  "k-verbal": {
+   "publisher": "Krødsherad kommune",
+   "title": "Økonomi- og handlingsplan 2027–2030, vedtatt utgave: Verbaloppdrag fra kommunestyret",
+   "url": "https://pub.framsikt.net/2027/krodsherad/bm-2027-ohp_27-30_ksv#/generic/summary/1182f144-3d5a-445f-be43-7a511dfd6b9a-cn",
+   "read_on": "2026-12-29"
+  },
+  "k-utv": {
+   "publisher": "Krødsherad kommune",
+   "title": "Økonomi- og handlingsplan 2027–2030, vedtatt utgave: Økonomisk utvikling",
+   "url": "https://pub.framsikt.net/2027/krodsherad/bm-2027-ohp_27-30_ksv#/generic/summary/prfrev",
+   "read_on": "2026-12-29"
+  },
+  "k-hoved": {
+   "publisher": "Krødsherad kommune",
+   "title": "Økonomi- og handlingsplan 2027–2030, vedtatt utgave: Hovedtallene",
+   "url": "https://pub.framsikt.net/2027/krodsherad/bm-2027-ohp_27-30_ksv#/generic/summary/budsum",
+   "read_on": "2026-12-29"
+  },
+  "k-inv": {
+   "publisher": "Krødsherad kommune",
+   "title": "Økonomi- og handlingsplan 2027–2030, vedtatt utgave: Investeringer",
+   "url": "https://pub.framsikt.net/2027/krodsherad/bm-2027-ohp_27-30_ksv#/generic/summary/investmentplan",
+   "read_on": "2026-12-29"
+  },
+  "k-livslop": {
+   "publisher": "Krødsherad kommune",
+   "title": "Økonomi- og handlingsplan 2027–2030, vedtatt utgave: Livsløp",
+   "url": "https://pub.framsikt.net/2027/krodsherad/bm-2027-ohp_27-30_ksv#/budsa/orgstructuremain/2",
+   "read_on": "2026-12-29"
+  },
+  "k-hoi": {
+   "publisher": "Krødsherad kommune",
+   "title": "Økonomi- og handlingsplan 2027–2030, vedtatt utgave: HR, organisasjon og innovasjon",
+   "url": "https://pub.framsikt.net/2027/krodsherad/bm-2027-ohp_27-30_ksv#/budsa/orgstructuremain/4",
+   "read_on": "2026-12-29"
+  },
+  "k-nytt": {
+   "publisher": "Krødsherad kommune",
+   "title": "Nå er budsjett og økonomiplan vedtatt",
+   "url": "https://www.krodsherad.kommune.no/aktuelt/na-er-budsjett-og-okonomiplan-vedtatt.35385.aspx",
+   "read_on": "2026-12-29"
+  },
+  "k-skole": {
+   "publisher": "Krødsherad kommune",
+   "title": "Et steg nærmere ny ungdomsskole",
+   "url": "https://www.krodsherad.kommune.no/aktuelt/et-steg-narmere-ny-ungdomsskole.35179.aspx",
+   "read_on": "2026-12-29"
+  },
+  "k-folk": {
+   "publisher": "Krødsherad kommune",
+   "title": "Folkemøte nr. 2 ga verdifulle bidrag til utviklingen av Noresund sentrum",
+   "url": "https://www.krodsherad.kommune.no/tjenester/politikk-medvirkning-planer-og-prosjekter/kommunale-planer-og-prosjekter/kommunale-prosjekter/mulighetsstudie-noresund-2026/folkemote-nr-2-ga-verdifulle-bidrag-til-utviklingen-av-noresund-sentrum.35282.aspx",
+   "read_on": "2026-12-29"
+  }
+ }
+}

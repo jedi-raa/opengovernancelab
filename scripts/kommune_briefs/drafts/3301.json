@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "kommunedirektørens forslag og flertallets felles endringsforslag, slik Høyre har lagt det ut",
@@ -7,7 +7,7 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Drammens reserve kan være brukt opp i 2031, men innsparingene kan vente til 2028",
+  "text": "Kommunedirektøren venter tom reserve i 2031. Flertallet foreslo tiltakspakke først i 2028.",
   "facts": [
    "dr-tom",
    "dr-senere"
@@ -24,14 +24,17 @@
   },
   {
    "kind": "fakta",
-   "text": "Kommunedirektøren venter at disposisjonsfondet, kommunens reserve, er brukt opp i 2031. Da kan kommunen havne på Robek, statens liste over kommuner i økonomisk ubalanse.",
+   "text": "Kommunedirektøren skrev at disposisjonsfondet, kommunens reserve, er brukt opp i 2031, og at kommunen da havner på Robek, statens liste over kommuner i økonomisk ubalanse. Fondet tappes hvis ikke inntekter eller kostnader endres mye. Forslaget hadde minus i driften i 2029 og 2030. Dette er regnet før flertallets endringer.",
    "facts": [
-    "dr-tom"
+    "dr-tom",
+    "dr-hvis",
+    "dr-minus",
+    "dr-flertall"
    ]
   },
   {
    "kind": "analyse",
-   "text": "Dere må velge når innsparingene skal bestemmes, hvordan flere eldre skal få hjelp, og hva som skjer med tjenestene hvis dere ikke bosetter flyktninger.",
+   "text": "Dere må velge når innsparingene skal bestemmes, hvordan flere eldre skal få hjelp, og hva som skjer med tjenestene hvis dere ikke bosetter nye flyktninger.",
    "facts": [
     "dr-senere",
     "dr-aarsverk",
@@ -47,7 +50,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Flertallet foreslo å ikke bosette nye flyktninger i 2027. Kommunedirektøren hadde foreløpig regnet med nesten femti hvert år.",
+    "text": "Flertallet foreslo å ikke bosette nye flyktninger i 2027. Forslaget sier at unntak skal legges fram for kommunestyret. Kommunedirektøren hadde foreløpig regnet med nesten femti hvert år.",
     "facts": [
      "dr-null",
      "dr-48"
@@ -55,15 +58,15 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Forslaget ber om en plan for bemanning og penger i første tertialrapport 2027. Planen skal vise hva som mangler når tilskuddet faller.",
+    "text": "Forslaget ber om en plan for bemanning og penger i første tertialrapport 2027. Planen skal vise om penger må tas fra andre tjenester.",
     "facts": [
      "dr-null-plan"
     ]
    }
   },
   {
-   "title": "Krokstad sykehjem åpner",
-   "when": "Fra april 2028",
+   "title": "Krokstad sykehjem blir ferdig",
+   "when": "April 2028",
    "status": "pågår",
    "until": null,
    "fact": {
@@ -75,13 +78,14 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. Drift, renter og avdrag på bygget kommer samtidig med at reserven tappes.",
+    "text": "SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. Drift, renter og avdrag på bygget kommer samtidig med at reserven tappes. Fra 2030 venter kommunedirektøren også utgifter på godt over hundre millioner kroner i året til helseparken på Brakerøya.",
     "facts": [
      "pop:80+:2026",
      "pop:80+:2030",
      "dr-krokstad",
      "dr-store",
-     "dr-tapp"
+     "dr-tapp",
+     "dr-helsepark"
     ]
    }
   },
@@ -114,7 +118,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Brannen i juli 2026 gjorde flere hundre hjemløse eller avhengige av en midlertidig bolig. Kommunedirektøren satte ikke av egne penger til oppfølgingen.",
+    "text": "Brannen i juli 2026 gjorde flere hundre hjemløse eller avhengige av en midlertidig bolig. Kommunedirektøren foreslo ikke å sette av egne penger til oppfølgingen.",
     "facts": [
      "dr-brann",
      "dr-brann-penger"
@@ -122,7 +126,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Kommunen søker staten om penger til de ekstra kostnadene. Dere bør få vite hva som ikke blir dekket.",
+    "text": "Kommunen søker staten om penger til de ekstra kostnadene. En oversikt over kostnadene skal komme i første tertialrapport 2027.",
     "facts": [
      "dr-brann-penger"
     ]
@@ -133,7 +137,7 @@
   {
    "title": "Tiltakene kan komme senere, mens mer av reserven brukes",
    "kind": "analyse",
-   "text": "Kommunedirektøren ville legge fram en samlet pakke med innsparinger høsten 2027. Flertallets forslag sier våren 2028, for planen fra 2029. Forslaget bruker også mer av fondet enn formannskapets innstilling i hvert år.",
+   "text": "Kommunedirektøren ville legge fram en samlet pakke med innsparinger høsten 2027. Flertallets forslag sier våren 2028, for planen fra 2029. Forslaget bruker også mer av fondet enn formannskapets innstilling i hvert år. I 2028 setter det samtidig av penger til fondet.",
    "facts": [
     "dr-hosten",
     "dr-senere",
@@ -141,7 +145,7 @@
    ]
   },
   {
-   "title": "Årets resultat ser bedre ut enn det er",
+   "title": "Resultatene ser bedre ut enn de er",
    "kind": "analyse",
    "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Det var {key:net_operating_result:2025} prosent i 2025, mot {land:net_operating_result:2025} i landet. Kommunedirektøren skriver at det var sterkt påvirket av engangseffekter. Resultatet for 2027 blir også løftet av gebyrpenger som spares til renseanlegget.",
    "facts": [
@@ -165,7 +169,7 @@
  ],
  "decisions": [
   {
-   "title": "Skal innsparingene vente til 2028?",
+   "title": "Hva kan dere gjøre mens dere venter på pakken av tiltak?",
    "when": "Våren 2027",
    "why": {
     "kind": "analyse",
@@ -188,22 +192,13 @@
     },
     {
      "field": "Skole",
-     "title": "Vurder skolestrukturen i 2027",
-     "gives": "Kan gi varig lavere utgifter til bygg og mer til hver elev.",
-     "costs": "Noen barn kan få lengre vei, og nærmiljøer kan miste skolen sin.",
+     "title": "Vurder skolestrukturen etter valget i 2027",
+     "gives": "Kan gi varig lavere utgifter til bygg.",
+     "costs": "Noen barn kan få lengre vei, og nærmiljøer kan miste skolen sin. Det er vedtatt å ikke starte slike prosesser i denne kommunestyreperioden.",
      "facts": [
       "dr-skole",
-      "dr-februar"
-     ]
-    },
-    {
-     "field": "Bygg",
-     "title": "Sett et tak for nye lån når de store byggene er ferdige",
-     "gives": "Kan bremse veksten i renter og avdrag.",
-     "costs": "Oppussing og nye haller må vente lenger.",
-     "facts": [
-      "dr-store",
-      "dr-gjeld"
+      "dr-februar",
+      "dr-struktur"
      ]
     }
    ]
@@ -231,8 +226,8 @@
     },
     {
      "field": "Bolig",
-     "title": "Lei inn flere omsorgsboliger",
-     "gives": "Kan gi flere plasser uten at kommunen låner til alt selv.",
+     "title": "Få fart på innleie av omsorgsboliger",
+     "gives": "Kan gi flere plasser uten at kommunen låner til alt selv. Kommunestyret har alt bestemt at minst seks av ti nye boliger skal skaffes ved innleie eller samarbeid.",
      "costs": "Leien binder driften i mange år.",
      "facts": [
       "dr-leie"
@@ -240,9 +235,9 @@
     },
     {
      "field": "Arbeid",
-     "title": "Prøv nye arbeidstider og lavere sykefravær",
+     "title": "Prøv nye arbeidstider flere steder",
      "gives": "Kan gi flere timer med faste ansatte.",
-     "costs": "Krever avtaler med de ansatte, og virkningen er usikker.",
+     "costs": "De ansatte må være med, og virkningen er usikker.",
      "facts": [
       "dr-arbeid"
      ]
@@ -254,7 +249,7 @@
    "when": "Første tertialrapport 2027",
    "why": {
     "kind": "analyse",
-    "text": "Mange som alt er bosatt, har fortsatt rett til opplæring. KS har beregnet at tilskuddet dekker ni tideler av kostnadene.",
+    "text": "Forslaget sier at kommunen fortsatt skal følge opp flyktninger som alt er bosatt. KS har beregnet at tilskuddet dekker ni tideler av kostnadene.",
     "facts": [
      "dr-null-rett",
      "dr-48"
@@ -285,7 +280,7 @@
  ],
  "unsure": [
   "Drammen kommunes nettsider er stengt for programmer. Vi vet ikke om alle punktene i flertallets forslag ble vedtatt.",
-  "Kommunedirektøren la fram endringer i november 2026, etter statsbudsjettet. Dem har vi ikke lest, så noen tall i forslaget kan være endret.",
+  "Kommunedirektøren skulle legge fram endringer i november 2026, etter statsbudsjettet. Dem har vi ikke lest, så noen tall i forslaget kan være endret.",
   "Vi har ikke lest forslagene fra de andre partiene."
  ],
  "own_facts": {
@@ -342,9 +337,10 @@
   },
   "dr-null": {
    "source": "d-felles",
-   "statement": "Flertallet foreslo å ikke bosette nye flyktninger gjennom bosettingsordningen i 2027.",
+   "statement": "Flertallet foreslo å ikke bosette nye flyktninger gjennom bosettingsordningen i 2027. Eventuelle unntak skal legges fram for kommunestyret.",
    "quotes": [
-    "a) Drammen kommune bosetter ikke nye flyktninger gjennom bosettingsordningen i 2027."
+    "a) Drammen kommune bosetter ikke nye flyktninger gjennom bosettingsordningen i 2027.",
+    "Eventuelle unntak fra vedtaket om null bosetting legges frem for kommunestyret før bosetting avtales."
    ]
   },
   "dr-null-plan": {
@@ -390,13 +386,6 @@
    "statement": "I kommunedirektørens forslag tappes disposisjonsfondet med mange hundre millioner kroner fra 2027 til 2030.",
    "quotes": [
     "I perioden 2027-2030 vil disposisjonsfondet tappes med 666 millioner kroner."
-   ]
-  },
-  "dr-gjeld": {
-   "source": "d-okonomi",
-   "statement": "Kommunedirektøren skriver at gjelden er høy, og at gjeldsveksten må begrenses.",
-   "quotes": [
-    "Drammen kommune har en høy lånegjeld i forhold til andre sammenlignbare kommuner, og gjeldsveksten må begrenses og helst stoppes opp i løpet av den neste tiårsperioden."
    ]
   },
   "dr-engang": {
@@ -476,7 +465,7 @@
    "statement": "Kommunen søker staten om skjønnsmidler til ekstra kostnader. Kommunedirektøren foreslo ikke å sette av penger, og kommer tilbake med en oversikt i første tertialrapport 2027.",
    "quotes": [
     "Det blir søkt om skjønnsmidler fra staten til dekning av ekstraordinære kostnader etter brannen.",
-    "Kommunedirektøren foreslår derfor ikke å avsette penger til oppfølging av brannen i forslaget"
+    "Kommunedirektøren foreslår derfor ikke å avsette penger til oppfølging av brannen i forslaget til Handlings- og økonomiplan 2027-2030, men kommer tilbake med en oversikt over kommunens kostnader og eventuelle skjønnsmidler fra statsforvalteren i 1. tertialrapport 2027."
    ]
   },
   "dr-aarsverk": {
@@ -513,6 +502,34 @@
    "quotes": [
     "Prøve ut nye arbeidstidsordninger i helse- og omsorgstjenesten",
     "Høyt sykefravær reduserer kontinuitet, svekker bruker- og pasientsikkerheten og øker kostnadene."
+   ]
+  },
+  "dr-hvis": {
+   "source": "d-okonomi",
+   "statement": "Kommunedirektøren skriver at disposisjonsfondet tappes de kommende årene hvis inntekter eller kostnader ikke endres betydelig.",
+   "quotes": [
+    "disposisjonsfondet vil tappes de kommende årene dersom inntekts- eller kostnadsnivået ikke endres betydelig."
+   ]
+  },
+  "dr-minus": {
+   "source": "d-okonomi",
+   "statement": "Kommunedirektørens forslag hadde negativt netto driftsresultat i 2029 og 2030.",
+   "quotes": [
+    "I økonomiplanperioden er det lagt opp til et netto driftsresultat i 2027 på 1,5 prosent, 0,5 prosent i 2028 og negative driftsresultat i 2029 og 2030."
+   ]
+  },
+  "dr-helsepark": {
+   "source": "d-forord",
+   "statement": "Kommunedirektøren venter at helseparken på Brakerøya koster kommunen godt over hundre millioner kroner i året fra 2030.",
+   "quotes": [
+    "I tillegg kommer etableringen av Drammen kommune i helseparken på Brakerøya til å koste kommunen rundt 150 millioner kroner i året fra 2030 og utover."
+   ]
+  },
+  "dr-struktur": {
+   "source": "d-oppvekst",
+   "statement": "Det er politisk vedtatt at det ikke skal startes prosesser om skolestruktur i denne kommunestyreperioden.",
+   "quotes": [
+    "Det er politisk vedtatt at det ikke skal igangsettes prosesser angående skolestruktur i inneværende kommunestyreperiode, og at det skal ses på andre tiltak i hovedutvalget for å redusere kostnadene."
    ]
   }
  },
@@ -581,6 +598,12 @@
    "publisher": "Drammen kommune",
    "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: formannskapet",
    "url": "https://pub.framsikt.net/2027/drammen/bm-2027-hop27-30#/budsa/orgstructuremain/5",
+   "read_on": "2026-12-29"
+  },
+  "d-oppvekst": {
+   "publisher": "Drammen kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: oppvekst og utdanning",
+   "url": "https://pub.framsikt.net/2027/drammen/bm-2027-hop27-30#/budsa/orgstructuremain/1",
    "read_on": "2026-12-29"
   }
  },

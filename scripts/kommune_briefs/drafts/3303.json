@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "kommunedirektørens forslag og endringsforslaget fra H, Sp, V og KrF, som er innstillingen til kommunestyret",
@@ -7,12 +7,13 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Kongsberg har liten reserve mens oppvekst bruker for mye og sykehjemmet må vente",
+  "text": "Liten reserve i Kongsberg, økende merforbruk i oppvekst og omsorgsbygg skjøvet fram i tid",
   "facts": [
    "key:free_reserve:2025",
    "land:free_reserve:2025",
-   "ko-merforbruk",
-   "ko-skjovet"
+   "ko-okende",
+   "ko-skjovet",
+   "ko-sykehjem"
   ]
  },
  "summary": [
@@ -44,13 +45,13 @@
  ],
  "changes": [
   {
-   "title": "Nytt renseanlegg skal i full drift",
+   "title": "Nytt renseanlegg skal settes i gang",
    "when": "Innen 1. mars 2029",
    "status": "pågår",
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Første byggetrinn skal være ferdig rundt årsskiftet 2026/2027. Kommunedirektøren venter at utgiftene i 2029 går over rammen kommunestyret har vedtatt, blant annet fordi priser og lønn øker.",
+    "text": "Første byggetrinn skal være ferdig rundt årsskiftet 2026/2027. Kommunedirektøren venter at utgiftene i 2029, i løpende kroner, blir høyere enn det kommunestyret bevilget i 2024. Forslaget viser til pris- og lønnsvekst, avgifter og nye regler.",
     "facts": [
      "ko-rense",
      "ko-rense-trinn",
@@ -67,13 +68,13 @@
    }
   },
   {
-   "title": "Tilskuddet for nye flyktninger er ført opp for ett år",
-   "when": "Fra 2028",
+   "title": "Penger til å bosette flyktninger står bare i 2027",
+   "when": "2027",
    "status": "foreslått",
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Forslaget har med tilskudd for bosetting av flyktninger i 2027. For årene etter er det ikke ført opp noe på samme linje.",
+    "text": "Forslaget har med tilskudd for nye bosettinger i 2027. For årene etter er det ikke ført opp noe på samme linje. Slik er planen ført, og den sier ikke at bosettingen skal stanse.",
     "facts": [
      "ko-tilskudd"
     ]
@@ -101,7 +102,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Saken kommer rett før valget 13. september 2027. En ny hall kan konkurrere med sykehjemmet om lånene.",
+    "text": "Saken skal komme før valget 13. september 2027. En ny hall kan konkurrere med sykehjemmet om lånene.",
     "facts": [
      "ko-svom",
      "valg",
@@ -112,7 +113,7 @@
  ],
  "patterns": [
   {
-   "title": "Reserven bygges for sakte til å nå målet",
+   "title": "Reserven er langt under målet",
    "kind": "analyse",
    "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Det var {key:net_operating_result:2025} prosent i 2025, mot {land:net_operating_result:2025} i landet. Kommunedirektøren foreslo å sette av litt til reserven i 2027. Den blir likevel langt under kommunens eget mål.",
    "facts": [
@@ -125,17 +126,18 @@
   {
    "title": "Færre elever gir ikke like mye lavere utgifter",
    "kind": "analyse",
-   "text": "SSB venter at tallet på barn fra 6 til 15 år går fra {pop:6-15:2026} i 2026 til {pop:6-15:2030} i 2030. Staten trekker da i inntektene. Samtidig er merforbruket i oppvekst doblet fra 2025 til 2026. Kommunedirektøren peker på mer utenforskap og elever med sammensatte behov.",
+   "text": "SSB venter at tallet på barn fra 6 til 15 år går fra {pop:6-15:2026} i 2026 til {pop:6-15:2030} i 2030. Staten trekker da i inntektene. I 2025 brukte oppvekst over tretti millioner kroner mer enn budsjettet. Kommunedirektørens presentasjon sier at merforbruket er doblet til 2026. Kommunedirektøren peker på mer utenforskap og elever med sammensatte behov.",
    "facts": [
     "pop:6-15:2026",
     "pop:6-15:2030",
     "ko-trekk",
     "ko-merforbruk",
-    "ko-elever"
+    "ko-elever",
+    "ko-mer2025"
    ]
   },
   {
-   "title": "Flere eldre kommer før det nye sykehjemmet",
+   "title": "SSB venter flere eldre før det nye sykehjemmet står klart",
    "kind": "analyse",
    "text": "SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. Det meste av pengene til nytt sykehjem står i 2029 og 2030. Andelen eldre på institusjon er alt lavere enn i landet.",
    "facts": [
@@ -152,10 +154,11 @@
    "when": "Våren 2027",
    "why": {
     "kind": "analyse",
-    "text": "Innstillingen sier at færre styrere og rektorer må opp som egen sak først. Oppvekst får i 2027 penger flyttet fra helse. Flyttingen gjelder bare det ene året.",
+    "text": "Innstillingen sier at færre styrere og rektorer må opp som egen sak først. Kommunedirektøren foreslo å senke innsparingskravet til oppvekst, og å flytte noen penger fra helse i 2027. Vi ser ikke noe beløp for flyttingen i årene etter.",
     "facts": [
      "ko-rektor",
-     "ko-flytt"
+     "ko-flytt",
+     "ko-lettelse"
     ]
    },
    "options": [
@@ -172,9 +175,10 @@
      "field": "Skole",
      "title": "Vurder færre skoler eller nye skolegrenser",
      "gives": "Kan gi varig lavere utgifter til bygg.",
-     "costs": "Noen barn kan få lengre vei, og nærmiljøer kan miste skolen.",
+     "costs": "Noen barn kan få lengre vei, og nærmiljøer kan miste skolen. En plan for skolestrukturen var alt på høring tidlig i 2026.",
      "facts": [
-      "ko-kapasitet"
+      "ko-kapasitet",
+      "ko-horing"
      ]
     },
     {
@@ -193,7 +197,7 @@
    "when": "2027",
    "why": {
     "kind": "analyse",
-    "text": "Kommunedirektøren vil lage en plan for omsorgsboliger, rehabilitering og sykehjem. Et nytt sykehjem krever også mer penger til drift fra 2030.",
+    "text": "Kommunedirektøren vil lage en plan for omsorgsboliger, rehabilitering og sykehjem. Kommunedirektøren venter også behov for mer penger til drift av nye plasser fra 2030.",
     "facts": [
      "ko-plan",
      "ko-drift2030"
@@ -202,7 +206,7 @@
    "options": [
     {
      "field": "Teknologi",
-     "title": "Ta i bruk digitalt tilsyn og sensorer hjemme",
+     "title": "Bruk mer digitalt tilsyn og flere sensorer hjemme",
      "gives": "Kan spare reiser og la flere bo hjemme lenger.",
      "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
      "facts": [
@@ -213,7 +217,7 @@
      "field": "Bolig",
      "title": "Bygg omsorgsboliger med bemanning først",
      "gives": "Kan gi et tilbud til flere før sykehjemmet er ferdig.",
-     "costs": "Krever ansatte og lån, og passer ikke for de sykeste.",
+     "costs": "Krever ansatte og penger til bygg.",
      "facts": [
       "ko-bolig"
      ]
@@ -234,7 +238,7 @@
    "when": "Når svømmehallsaken kommer, innen juni 2027",
    "why": {
     "kind": "analyse",
-    "text": "Innstillingen vil sette ekstra penger fra statsbudsjettet på reserven. Den vil også at boligeiere skal betale mindre i eiendomsskatt for hvert år.",
+    "text": "Innstillingen vil sette ekstra penger fra statsbudsjettet på reserven. Den vil også at boligeierne samlet skal betale mindre i eiendomsskatt for hvert år.",
     "facts": [
      "ko-ekstra",
      "ko-skatt",
@@ -246,7 +250,7 @@
      "field": "Økonomi",
      "title": "Bygg reserven før nye store lån",
      "gives": "Kan gi tid til å omstille hvis noe går galt.",
-     "costs": "Andre ønsker må vente.",
+     "costs": "Andre ønsker kan måtte vente.",
      "facts": [
       "ko-maal",
       "ko-ekstra"
@@ -255,7 +259,7 @@
     {
      "field": "Folkehelse",
      "title": "Puss opp dagens svømmehall",
-     "gives": "Barna kan fortsatt lære å svømme i kommunen.",
+     "gives": "Kan gjøre at barna fortsatt lærer å svømme i kommunen.",
      "costs": "Hallen kan være stengt en tid, og kostnaden er ikke kjent.",
      "facts": [
       "ko-svom",
@@ -275,7 +279,7 @@
   }
  ],
  "unsure": [
-  "Vi har ikke funnet kommunestyrets vedtak eller protokoll. Vi vet ikke om innstillingen ble vedtatt uten endringer.",
+  "Vi har ikke funnet kommunestyrets vedtak om budsjettet, og heller ikke hva som ble bestemt om skolestrukturen. Vi vet ikke om innstillingen ble vedtatt uten endringer.",
   "Forslagene fra de andre partiene er ikke med her.",
   "Vi vet ikke hvor mye renseanlegget til slutt vil koste. Kommunen skal gjøre en ny usikkerhetsanalyse i 2027."
  ],
@@ -465,10 +469,11 @@
   },
   "ko-rense-over": {
    "source": "k-selvkost",
-   "statement": "Kommunedirektøren skriver at utgiftene i 2029 vil gå over rammen kommunestyret har bevilget, blant annet på grunn av pris- og lønnsvekst.",
+   "statement": "Kommunedirektøren skriver at utgiftene i løpende kroner vil gå over bevilgningen fra 2024 når vi kommer til 2029. Det skyldes pris- og lønnsvekst, statlige avgifter og endringer i regler.",
    "quotes": [
     "Kommunestyret vedtok en total bevilgning på 1 200 mill. kroner til gjennomføring av prosjektet.",
-    "vil de nominelle utgiftene i 2029 overstige 1 200 mill. kroner, som følge av pris- og lønnsvekst"
+    "vil de nominelle utgiftene i 2029 overstige 1 200 mill. kroner, som følge av pris- og lønnsvekst og andre dokumenterte, uforutsette statlige avgifter og regulatoriske endringer underveis i prosjektet.",
+    "Kommunestyret gjorde vedtak om prosjektplan og budsjettramme for nye Kongsberg renseanlegg i kommunestyremøte 17. januar 2024 (PS 4/2024)."
    ]
   },
   "ko-gebyr": {
@@ -476,6 +481,35 @@
    "statement": "Kommunedirektøren skriver at investeringene vil gi økte gebyrer på grunn av rentene.",
    "quotes": [
     "framover vil gi økte gebyrer som følge av rentebelastningen som følger av investeringene."
+   ]
+  },
+  "ko-okende": {
+   "source": "k-innledning",
+   "statement": "Kommunedirektøren skriver at merforbruket i oppvekst øker, og foreslår tiltak i budsjettet for 2027.",
+   "quotes": [
+    "Samtidig ser vi behov for å adressere et økende merforbruk i oppvekstsektoren med kompenserende tiltak for budsjettet i 2027."
+   ]
+  },
+  "ko-mer2025": {
+   "source": "k-aar",
+   "statement": "Oppvekst brukte over tretti millioner kroner mer enn budsjettet i 2025.",
+   "quotes": [
+    "Oppvekst leverte et samlet merforbruk på om lag 33 mill. kroner."
+   ]
+  },
+  "ko-lettelse": {
+   "source": "k-drift",
+   "statement": "Kommunedirektøren foreslo å bruke økte inntekter til å senke et tidligere vedtatt innsparingskrav til oppvekst.",
+   "quotes": [
+    "Et noe styrket handlingsrom som følge av økte inntekter er foreslått disponert for å redusere tidligere vedtatte innsparingskrav på oppvekstområdet for å møte noe av den ubalansen som har oppstått i omstillingen av denne enheten."
+   ]
+  },
+  "ko-horing": {
+   "source": "k-skole",
+   "statement": "En langsiktig plan for skolestruktur var på høring med frist 16. februar 2026.",
+   "quotes": [
+    "Høring: Langsiktig plan for skolestruktur 2025-2035",
+    "Høringsfrist: 16.02.2026 klokka 09.00."
    ]
   }
  },
@@ -538,6 +572,18 @@
    "publisher": "Kongsberg kommune",
    "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunedirektørens forslag: tekniske tjenester, selvkost",
    "url": "https://pub.framsikt.net/2027/kongsberg/bm-2027-hop_kommunedir_forslag#/budsa/orgstructuremain/215",
+   "read_on": "2026-12-29"
+  },
+  "k-aar": {
+   "publisher": "Kongsberg kommune",
+   "title": "Årsberetning og årsrapport 2025, lagt ut hos Oslo Børs",
+   "url": "https://live.euronext.com/sites/default/files/company_press_releases/attachments_oslo/2026/05/26/674415_Kongsberg%20%C3%85rsberetning%20og%20-rapport%202025%20-%20pdf%20f.%20Framsikt.pdf",
+   "read_on": "2026-12-29"
+  },
+  "k-skole": {
+   "publisher": "Kongsberg kommune",
+   "title": "Skolestruktur Kongsberg kommune 2025–2026",
+   "url": "https://www.kongsberg.kommune.no/artikkel/skolestruktur-2025-2026",
    "read_on": "2026-12-29"
   }
  },

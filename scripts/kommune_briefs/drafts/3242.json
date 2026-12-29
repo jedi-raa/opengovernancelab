@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "council",
  "headline": {
   "kind": "analyse",
@@ -45,10 +45,11 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "De to største prosjektene er ny vannkilde med reservevann og nytt avløpssystem. Fra 2028 er investeringene langt lavere.",
+    "text": "De to største prosjektene er ny vannkilde med reservevann og nytt avløpssystem. Fra 2028 er investeringene langt lavere. Kommunen venter at gjelden i 2027 kommer opp mot sin egen øvre grense.",
     "facts": [
      "hu-prosjekt",
-     "hu-lan"
+     "hu-lan",
+     "hu-gjeld"
     ]
    },
    "here": {
@@ -128,7 +129,7 @@
    ]
   },
   {
-   "title": "Lånene øker mens renten er høy fra før",
+   "title": "Nye lån når rentene alt tar mer enn i landet",
    "kind": "analyse",
    "text": "Netto renter tok {key:net_interest:2025} prosent av inntektene i 2025, mot {land:net_interest:2025} i landet. I 2027 kommer store nye lån. Mer enn tre firedeler av lånene har flytende eller kort rente, så en renteøkning kan merkes raskt.",
    "facts": [
@@ -188,7 +189,7 @@
    "when": "2027",
    "why": {
     "kind": "analyse",
-    "text": "Kommunen vil gå gjennom bemanningen på sykehjemmet. Den skriver at sykehjemmet har flere ansatte per beboer og flere plasser enn flere sammenlignbare kommuner.",
+    "text": "Kommunen vil gå gjennom bemanningen på sykehjemmet. Den skriver at sykehjemmet har flere ansatte per beboer og høyere dekning av plasser enn flere sammenlignbare kommuner.",
     "facts": [
      "hu-sykehjem"
     ]
@@ -207,7 +208,7 @@
     {
      "field": "Teknologi",
      "title": "Gi flere tilsyn på skjerm når det passer",
-     "gives": "Kan spare reiser. Ordningen er i gang hos noen få.",
+     "gives": "Kan spare reiser. Ordningen var i gang hos noen få i september 2026.",
      "costs": "Samtykke og personvern må avklares først, og noen må svare når det trengs. Det passer ikke for alle.",
      "facts": [
       "hu-digital"
@@ -240,7 +241,7 @@
     {
      "field": "Teknologi",
      "title": "Finn lekkasjene først med sonemålere og digitale vannmålere",
-     "gives": "Kan vise hvor mye vann dere kan spare før dere velger størrelse på anlegget.",
+     "gives": "Kan vise hvor mye vann dere kan spare.",
      "costs": "Målere tetter ingen rør. Det må settes av folk og penger til å reparere.",
      "facts": [
       "hu-rader",
@@ -255,15 +256,6 @@
      "facts": [
       "hu-hovedplan",
       "hu-prosjekt"
-     ]
-    },
-    {
-     "field": "Finans",
-     "title": "Bind renten på en større del av lånene",
-     "gives": "Kan gi mer forutsigbare utgifter.",
-     "costs": "Dere får mindre igjen hvis renten faller.",
-     "facts": [
-      "hu-rente"
      ]
     }
    ]
@@ -421,7 +413,8 @@
    "statement": "Digitale hjemmebesøk startet høsten 2026. I september var tre tjenestemottakere med. Besøkene skal ikke erstatte hjemmesykepleien.",
    "quotes": [
     "Digitale besøk skal ikke erstatte hjemmesykepleien.",
-    "Og Hurdal som allerede er i gang hos tre tjenestemottakere har denne tilbakemeldingen."
+    "Og Hurdal som allerede er i gang hos tre tjenestemottakere har denne tilbakemeldingen.",
+    "Hurdal kommune innfører denne høsten digitale hjemmetjenester."
    ]
   },
   "hu-seks": {
@@ -452,6 +445,14 @@
    "statement": "Mer enn tre firedeler av lånene har flytende rente eller kort rentebinding.",
    "quotes": [
     "Samlet har 78,37 prosent av låneporteføljen flytende rente eller kort rentebinding."
+   ]
+  },
+  "hu-gjeld": {
+   "source": "s-utv",
+   "statement": "Kommunen venter at netto lånegjeld i 2027 kommer opp mot kommunens egen øvre grense. Ved utgangen av 2025 var den langt lavere.",
+   "quotes": [
+    "Ved utgangen av 2025 utgjorde netto lånegjeld 110,4 prosent av brutto driftsinntekter",
+    "I økonomiplanen forventes gjeldsgraden å øke videre til 160,3 prosent i 2027. Dette er marginalt over kommunens handlingsregel om at netto lånegjeld ikke skal overstige 160 prosent av brutto driftsinntekter."
    ]
   }
  },

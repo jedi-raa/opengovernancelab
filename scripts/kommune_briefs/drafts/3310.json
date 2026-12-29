@@ -1,0 +1,494 @@
+{
+ "state": "unread",
+ "rests_on": "council",
+ "written_on": "2026-12-29",
+ "headline": {
+  "kind": "analyse",
+  "text": "Hole må fjerne asbest og hjelpe flere eldre, men eiendomsskatten er uavklart",
+  "facts": [
+   "ho-asbest",
+   "pop:80+:2026",
+   "pop:80+:2030",
+   "ho-skatt"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret vedtok budsjettet 14. desember 2026. Flere foreslåtte innsparinger innen skole, kultur og fritid ble tatt bort.",
+   "facts": [
+    "ho-vedtak"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Kommunen hadde negative resultater i 2023, 2024 og 2025. Disposisjonsfondet, altså reserven, var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet.",
+   "facts": [
+    "ho-minus",
+    "key:free_reserve:2025",
+    "land:free_reserve:2025"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Tre valg kommer i 2027: om dere skal ha eiendomsskatt, hvor flere eldre skal få hjelp, og hvordan arbeidet på Vik skole og Løken barnehage skal betales.",
+   "facts": [
+    "ho-skatt",
+    "ho-ikke-inne",
+    "ho-salg"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Eiendomsskatt skal utredes",
+   "when": "Høsten 2027",
+   "status": "uavklart",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo eiendomsskatt på boliger og fritidsboliger fra 2028. Den skal nå utredes, og det nye kommunestyret skal ta stilling høsten 2027.",
+    "facts": [
+     "ho-skatt-forslag",
+     "ho-skatt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Valget er 13. september 2027. De nye folkevalgte får kort tid før budsjettet for 2028.",
+    "facts": [
+     "valg",
+     "ho-skatt"
+    ]
+   }
+  },
+  {
+   "title": "Ny teknologi i stedet for nytt renseanlegg",
+   "when": "Fra januar 2027",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen har kjøpt en modul som skal kobles til dagens renseanlegg. Den mener at modulen vil oppfylle rensekravene.",
+    "facts": [
+     "ho-rense"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Prøver i vanlig drift skal vise om rensingen er god nok. I 2025 var andelen innbyggere på anlegg som oppfylte rensekravet, lavere enn i landet og lavere enn året før.",
+    "facts": [
+     "ho-rense-prove",
+     "rens"
+    ]
+   }
+  },
+  {
+   "title": "Innsparingene øker fram mot 2030",
+   "when": "2027 til 2030",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo nær dobbelt så store innsparinger i 2030 som i 2027. Kommunestyret tok bort flere av dem innen skole, kultur og fritid.",
+    "facts": [
+     "ho-spar",
+     "ho-vedtak"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Oppvekst planla i forslaget å ha om lag hvert sjuende årsverk mindre i 2027 enn i 2023.",
+    "facts": [
+     "ho-arsverk"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Svarfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Utvalget bak NOU 2026: 12 mener at små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse- og omsorgstjenestene.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommuneplanen har som mål at Hole skal bestå som egen kommune. Bør dere svare, og hva?",
+    "facts": [
+     "ho-selvstendig",
+     "nou12"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "To inntekter i planen er usikre",
+   "kind": "analyse",
+   "text": "Kommunedirektøren regnet med penger fra eiendomsskatt og høyere utbytte fra Vardar fra 2028. Skatten er ikke vedtatt. Salget fra Vardar til Å Energi blir ikke gjennomført. I 2029 og 2030 tilsvarer skatten mer enn halvparten av det forslaget setter av til reserven.",
+   "facts": [
+    "ho-skatt-forslag",
+    "ho-skatt",
+    "ho-vardar",
+    "ho-vardar-stopp",
+    "ho-avsetning"
+   ]
+  },
+  {
+   "title": "Flere eldre, men plassene står ikke i investeringsplanen",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. Flere døgnplasser for personer med demens, med behov fra 2030, var ikke tatt inn i forslaget til investeringer.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "ho-ikke-inne"
+   ]
+  },
+  {
+   "title": "Hole vil vokse, men byggesaker tar lang tid",
+   "kind": "analyse",
+   "text": "Kommunen skriver at effektiv saksbehandling er avgjørende for å få bygd boliger og næring. I 2025 brukte den mer tid enn landet på byggesøknader, både med kort og lang frist. Kommunedirektøren foreslo likevel lavere bemanning på byggesak fra 2028.",
+   "facts": [
+    "ho-saksbeh",
+    "byggtid12",
+    "byggtid3",
+    "ho-byggesak"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Skal Hole ha eiendomsskatt fra 2028?",
+   "when": "Høsten 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen har en egen grense for hvor mye renter og avdrag bør ta av inntektene. Forslaget lå over grensen hvert år til 2030, også med eiendomsskatt.",
+    "facts": [
+     "ho-finans",
+     "ho-med-skatt"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skatt",
+     "title": "Innfør en lav skatt, og bruk den til bygg",
+     "gives": "Kan gi egne penger til omsorg, så dere låner mindre.",
+     "costs": "Boligeiere betaler mer. Innføring og drift av ordningen koster også.",
+     "facts": [
+      "ho-skatt-forslag",
+      "ho-skatt-kost"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Si nei, og sett et tak for nye lån",
+     "gives": "Boligeiere får ikke en ny skatt.",
+     "costs": "Reserven vokser saktere, og nye bygg må vente eller betales med flere kutt.",
+     "facts": [
+      "ho-avsetning",
+      "ho-ikke-inne"
+     ]
+    },
+    {
+     "field": "Organisering",
+     "title": "Se etter mer å spare i ledelse og administrasjon først",
+     "gives": "Kan skåne tjenestene og gjøre skatten mindre nødvendig.",
+     "costs": "Innsparingen er ikke kjent, og ledere kan få for mye å gjøre.",
+     "facts": [
+      "ho-organisering"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvor skal flere eldre få hjelp?",
+   "when": "2027, før planen for 2028 til 2031",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen utreder mer plass i dagsenter, i dagens bygg eller i nytt. Andelen på 80 år og eldre på institusjon var lavere enn i landet i 2025.",
+    "facts": [
+     "ho-ikke-inne",
+     "inst"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Bygg om Sundjordet og Hole bo- og rehabiliteringssenter",
+     "gives": "Kan gi plasser raskere enn et helt nytt bygg.",
+     "costs": "Beboere og ansatte må leve med ombygging, og plassen kan bli for liten senere.",
+     "facts": [
+      "ho-ikke-inne"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Ta i bruk mer digitalt tilsyn og varsling hjemme",
+     "gives": "Kan la flere bo hjemme lenger og spare reiser.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "ho-teknologi"
+     ]
+    },
+    {
+     "field": "Forebygging",
+     "title": "Styrk dagsenter og trening før nye døgnplasser",
+     "gives": "Kan utsette behovet for heldøgns hjelp og avlaste pårørende.",
+     "costs": "Koster penger nå, og noen vil trenge døgnplass likevel.",
+     "facts": [
+      "ho-forebygg"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal arbeidet på Vik skole og Løken barnehage betales?",
+   "when": "Tidlig i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren fant ikke rom i driften til asbest på Vik skole eller avvik på Løken barnehage. Kommunestyret vil bruke penger fra salg av Sollihøgda barnehage, men et salg tar tid.",
+    "facts": [
+     "ho-ikke-rom",
+     "ho-salg"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Bruk reserven nå, og fyll den opp når bygget er solgt",
+     "gives": "Arbeidet kan starte uten å vente på en kjøper.",
+     "costs": "Reserven er alt liten, og salgsprisen er ukjent.",
+     "facts": [
+      "key:free_reserve:2025",
+      "ho-salg"
+     ]
+    },
+    {
+     "field": "Eiendom",
+     "title": "Vurder ny barnehage i Vik før dere bruker mye på Løken",
+     "gives": "Kan spare penger på et bygg som er planlagt erstattet.",
+     "costs": "Avvik må følges opp så lenge barna er der, og et nytt bygg krever lån.",
+     "facts": [
+      "ho-ikke-inne",
+      "ho-ikke-rom"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Om vedtaket har vi lest kommunens egen omtale, ikke protokollen. Vi vet ikke hvordan tallene i budsjettet ble endret.",
+  "Tallene for 2028 til 2030 er fra kommunedirektørens forslag. Vi vet ikke hva stansen i Vardar-salget betyr for utbyttet.",
+  "Vi har ikke funnet hva saneringen på Vik skole vil koste. Kommunestyret har bedt om en egen sak med kostnad og framdrift."
+ ],
+ "own_facts": {
+  "ho-vedtak": {
+   "source": "h-vedtak",
+   "statement": "Kommunestyret vedtok 14. desember 2026 budsjettet for 2027 og økonomiplanen. Flere foreslåtte innsparinger innen skole, kultur og fritid gjennomføres ikke.",
+   "quotes": [
+    "Kommunestyret vedtok 14. desember årsbudsjettet for 2027 og økonomiplanen for perioden 2027–2030. Vedtaket innebærer noen endringer fra kommunedirektørens forslag, blant annet at flere foreslåtte innsparinger innen skole, kultur og fritid ikke gjennomføres."
+   ]
+  },
+  "ho-asbest": {
+   "source": "h-vedtak",
+   "statement": "Kommunestyret vil at sanering av asbest på Vik skole skal prioriteres, og ber om en egen sak med framdrift og kostnad.",
+   "quotes": [
+    "Vik skole: Videre håndtering og sanering av asbest skal prioriteres. Kommunestyret ber om en egen sak med fremdriftsplan og kostnadsramme."
+   ]
+  },
+  "ho-skatt": {
+   "source": "h-vedtak",
+   "statement": "Kommunedirektøren skal utrede eiendomsskatt fra 2028. Det nye kommunestyret skal ta stilling høsten 2027.",
+   "quotes": [
+    "Eiendomsskatt: Kommunedirektøren skal utrede en eventuell innføring av eiendomsskatt fra 2028. Det nye kommunestyret skal ta stilling til dette høsten 2027."
+   ]
+  },
+  "ho-salg": {
+   "source": "h-vedtak",
+   "statement": "Kommunedirektøren skal starte salg av Sollihøgda barnehage. Pengene skal gå til asbestsanering på Vik skole og tiltak ved Løken barnehage.",
+   "quotes": [
+    "Kommunale bygg: Kommunedirektøren skal starte prosessen med salg av Sollihøgda barnehage. Inntektene skal brukes til nødvendig asbestsanering på Vik skole og tiltak ved Løken barnehage."
+   ]
+  },
+  "ho-organisering": {
+   "source": "h-vedtak",
+   "statement": "Kommunestyret vedtok at kommunen skal utrede mer effektiv organisering og ledelse av tjenestene.",
+   "quotes": [
+    "Organisering av tjenester: Kommunen skal utrede muligheter for mer effektiv organisering og ledelse av kommunale tjenester."
+   ]
+  },
+  "ho-minus": {
+   "source": "h-bud",
+   "statement": "Hole hadde negative regnskapsresultater i 2023, 2024 og 2025. Det har redusert disposisjonsfondet.",
+   "quotes": [
+    "Hole kommune hadde negative regnskapsresultater i 2023, 2024 og 2025. Det gir seg utslag i redusert disposisjonsfond."
+   ]
+  },
+  "ho-skatt-forslag": {
+   "source": "h-bud",
+   "statement": "Kommunedirektøren foreslo eiendomsskatt på boliger og fritidsboliger fra 2028, med høyere sats fra 2029, for å få penger til investeringer.",
+   "quotes": [
+    "Det foreslås gjeninnført eiendomsskatt på boliger og fritidsboliger fra 2028 med et bunnfradrag på kr. 400.000. Første år er skattesats 1 promille og det er lagt til grunn økning til 2 promille fra 2029.",
+    "Eiendomsskatten vil ha som hovedformål å styrke kommunens handlingsrom for nødvendige investeringer fremover"
+   ]
+  },
+  "ho-skatt-kost": {
+   "source": "h-bud",
+   "statement": "Kommunedirektøren regnet med utgifter både til å innføre eiendomsskatten og til å drive ordningen hvert år.",
+   "quotes": [
+    "I 2027 avsettes det midler til prosessen som knyttes til fastsettelse av rammer og retningslinjer, taksering m.v. anslått til mellom 2-3 mill. kroner.",
+    "Årlige driftsutgifter er anslått til 0,8 mill kr til IT løsning, fakturering og oppfølging."
+   ]
+  },
+  "ho-spar": {
+   "source": "h-bud",
+   "statement": "Kommunedirektøren foreslo innsparinger i 2027 og nær dobbelt så store innsparinger fra 2030.",
+   "quotes": [
+    "Det er for 2027 foreslått innsparinger for om lag 16 millioner kroner, og økende til om lag 31 millioner kroner fra 2030."
+   ]
+  },
+  "ho-arsverk": {
+   "source": "h-bud",
+   "statement": "I forslaget var det i 2027 planlagt om lag en sjuendedel færre årsverk i oppvekst enn i 2023.",
+   "quotes": [
+    "For 2027 planlegges en ytterligere reduksjon til 247 årsverk, som samlet innebærer 41 færre årsverk enn i 2023, tilsvarende om lag 14 prosent."
+   ]
+  },
+  "ho-selvstendig": {
+   "source": "h-bud",
+   "statement": "Det er et mål i kommuneplanens samfunnsdel at Hole skal bestå som selvstendig kommune.",
+   "quotes": [
+    "Et overordnet mål i kommuneplanens samfunnsdel er at Hole kommune skal bestå som selvstendig kommune i fremtiden."
+   ]
+  },
+  "ho-avsetning": {
+   "source": "h-bud",
+   "statement": "Tabellen i forslaget viser i tusen kroner det som settes av til disposisjonsfondet, og eiendomsskatten fra 2028 til 2030.",
+   "quotes": [
+    "Netto avsetninger til eller bruk av -10 403 9 051 8 923 22 505 31 662 31 661 disposisjonsfond",
+    "Eiendomsskatt 0 0 0 -9 800 -18 800 -18 800"
+   ]
+  },
+  "ho-vardar": {
+   "source": "h-bud",
+   "statement": "Kommunedirektøren la til grunn høyere utbytte fra 2028 og viste til et ventet salg av virksomhet fra Vardar til Å Energi.",
+   "quotes": [
+    "Det pågår en prosess i 2026 i Vardar med forventet salg av operasjonell virksomhet til Å energi. Eierskapet videreføres og det er lagt til grunn forventet økt utbytte fra 2028 i tråd med signaler fra selskapet."
+   ]
+  },
+  "ho-vardar-stopp": {
+   "source": "h-ntb",
+   "statement": "Å Energi og Vardar ble enige om ikke å gjennomføre handelen etter et varsel om økt skatt 2. desember 2026.",
+   "quotes": [
+    "Å Energi og Vardar er enige om at den planlagte transaksjonen mellom selskapene ikke gjennomføres. Bakgrunnen er et varsel om økt skatt på kraftavtaler mottatt 2. desember."
+   ]
+  },
+  "ho-ikke-inne": {
+   "source": "h-bud",
+   "statement": "Flere tiltak er under planlegging, men ikke tatt inn i forslaget: mer plass i dagsenter, flere heldøgnsplasser for personer med demens fra 2030 og ny barnehage i Vik som erstatning for Løken.",
+   "quotes": [
+    "Investeringsbehov fremover som ikke er innarbeidet",
+    "Utredning knyttet til styrke dagsenterkapasitet er under arbeid og omdisponeringer av eksisterende bygg (Sundjordet og Hole bo- og rehab) eller bygge nytt Planlegging av flere heldøgnsplasser tilrettelagt for personer med demens (behov fra 2030)",
+    "Barnehage i Viksområdet for å utvide kapasitet og erstatning for Løken barnehage"
+   ]
+  },
+  "ho-saksbeh": {
+   "source": "h-bud",
+   "statement": "Kommunen skriver at effektiv og sikker saksbehandling er avgjørende for å få bygd boliger og næring.",
+   "quotes": [
+    "Videre skal det prioriteres å utøve proaktiv arealforvaltning, med særlig vekt på effektiv og sikker saksbehandling. Dette anses å være en avgjørende faktor for å sikre nødvendig bolig- og næringsutbygging."
+   ]
+  },
+  "ho-byggesak": {
+   "source": "h-bud",
+   "statement": "Kommunedirektøren foreslo å spare om lag én million kroner i året på lavere bemanning i byggesak fra 2028.",
+   "quotes": [
+    "Redusert bemanning byggesak 0 -1 050 -1 050 -1 050"
+   ]
+  },
+  "ho-finans": {
+   "source": "h-bud",
+   "statement": "Forslaget viser at renter og avdrag, fratrukket finansinntekter, tar mer av inntektene enn kommunens egen regel hvert år fra 2027 til 2030.",
+   "quotes": [
+    "Netto finans og avdrag i % av brutto driftsinntekter",
+    "Hole 2,9 % 3,6 % 4,2 % 4,7 % 5,8 % 6,2 % 7,1 % 7,2 % 7,6 %",
+    "Handlingsreg 4,0 % 4,0 % 4,0 % 4,0 % 4,0 % 4,0 % 4,0 % 4,0 % 4,0 %"
+   ]
+  },
+  "ho-med-skatt": {
+   "source": "h-bud",
+   "statement": "Oversikten over utviklingen til 2030 er regnet med eiendomsskatt fra 2028.",
+   "quotes": [
+    "Oversikten nedenfor er basert på opprinnelig budsjett 2026, endelig resultat for 2026 vil ikke være klart før i årsoppgjøret februar 2027, og med eiendomsskatt fra 2028."
+   ]
+  },
+  "ho-teknologi": {
+   "source": "h-bud",
+   "statement": "Kommunen skriver at velferdsteknologi og hjelpemidler skal gjøre folk mer selvstendige og utsette behovet for andre tjenester.",
+   "quotes": [
+    "Velferdsteknologi og hjelpemidler skal bidra til økt selvstendighet og utsette behov for andre kommunale tjenester."
+   ]
+  },
+  "ho-forebygg": {
+   "source": "h-bud",
+   "statement": "Kommunen vil prioritere forebygging, mestring og plass i dagsenter slik at de fleste kan bo hjemme hele livet.",
+   "quotes": [
+    "Det er viktig at forebygging, mestring og dagsenterkapasitet prioriteres slik at de fleste kan bo hjemme hele livet."
+   ]
+  },
+  "ho-ikke-rom": {
+   "source": "h-bud",
+   "statement": "Kommunedirektøren fant ikke rom i driften til asbestsanering på Vik eller avvik etter tilsyn ved Løken barnehage.",
+   "quotes": [
+    "Videre er det med grunnlag i de overnevnte forhold ikke funnet rom for å avsette driftsmidler til gjennomføring av driftsprosjekter som asbestsanering Vik, utbedring av avvik etter tilsyn ved Løken barnehage og generell nødvendig økning av vedlikeholdsbudsjettet for Teknisk/Eiendom."
+   ]
+  },
+  "ho-rense": {
+   "source": "h-rense",
+   "statement": "Hole har inngått avtale om ny renseteknologi ved dagens renseanlegg, med planlagt oppstart fra januar 2027. Kommunen mener den vil oppfylle rensekravene.",
+   "quotes": [
+    "Løsningen skal installeres i tilknytning til det eksisterende renseanlegget, med planlagt oppstart fra januar 2027.",
+    "kommunen mener teknologien vil oppfylle rensekravene i ny utslippstillatelse uten å bygge et nytt renseanlegg nå."
+   ]
+  },
+  "ho-rense-prove": {
+   "source": "h-rense",
+   "statement": "Kommunen skal ta prøver for å dokumentere hvor godt anlegget renser i vanlig drift.",
+   "quotes": [
+    "Når anlegget settes i drift, vil vi gjennomføre prøvetaking og analyser for å dokumentere renseeffekten under reelle driftsforhold."
+   ]
+  }
+ },
+ "own_sources": {
+  "h-vedtak": {
+   "publisher": "Hole kommune",
+   "title": "Årsbudsjett 2027 og økonomiplan 2027–2030, kommunens egen omtale av kommunestyrets vedtak 14. desember 2026",
+   "url": "https://www.hole.kommune.no/nyheter/2026-12-16-kommunestyret-har-vedtatt-arsbudsjettet-for-2027-",
+   "read_on": "2026-12-29"
+  },
+  "h-bud": {
+   "publisher": "Hole kommune",
+   "title": "Årsbudsjett 2027 og økonomiplan 2027–2030, kommunedirektørens forslag",
+   "url": "https://www.hole.kommune.no/download/18.65ae73eb1a1ce5678b92ab3/1795086421976/%C3%85rsbudsjett_2027__konomiplan_2027_2030_16764_1_A_2799908.pdf",
+   "read_on": "2026-12-29"
+  },
+  "h-rense": {
+   "publisher": "Hole kommune",
+   "title": "Kommunen satser på ny teknologi fremfor nytt renseanlegg",
+   "url": "https://www.hole.kommune.no/nyheter/2026-11-03-kommunen-satser-pa-ny-teknologi-fremfor-nytt-renseanlegg",
+   "read_on": "2026-12-29"
+  },
+  "h-ntb": {
+   "publisher": "Å Energi",
+   "title": "Avtalt transaksjon mellom Å Energi og Vardar gjennomføres ikke, pressemelding 9. desember 2026",
+   "url": "https://kommunikasjon.ntb.no/pressemelding/19170115/avtalt-transaksjon-mellom-a-energi-og-vardar-gjennomfores-ikke?lang=no",
+   "read_on": "2026-12-29"
+  }
+ }
+}
