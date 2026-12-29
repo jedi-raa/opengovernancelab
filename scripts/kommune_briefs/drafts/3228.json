@@ -1,0 +1,580 @@
+{
+ "state": "judged",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "formannskapets innstilling og kommunedirektørens forslag til budsjett for 2027",
+  "dated": "2026-11-30"
+ },
+ "written_on": "2026-12-29",
+ "headline": {
+  "kind": "analyse",
+  "text": "Forslaget la gjelden over kommunens måltall. Formannskapet ville låne mindre",
+  "facts": [
+   "gjeld",
+   "grense",
+   "i-lan"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunen opplyser at kommunestyret har vedtatt budsjettet for 2027. Formannskapet foreslo et lite overskudd i 2027 og underskudd i 2028, 2029 og 2030. Kommunedirektøren skrev at bruk av oppsparte pensjonspenger gir lavere driftsresultat i hele planen.",
+   "facts": [
+    "vedtatt",
+    "i-res",
+    "pensjon"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Formannskapet foreslo mindre til ny Årnes skole i 2029 og 2030, og å ta ut ombyggingen av rådhuset i 2028 og 2029. Det foreslo også et større lønnskutt enn kommunedirektøren.",
+   "facts": [
+    "i-skole",
+    "i-radhus",
+    "i-lonn"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. Dere må velge hvilke bygg som skal vente, og hvordan omsorgen skal klare flere eldre.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "i-skole",
+    "i-base"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Ledige stillinger skal vurderes før de fylles",
+   "when": "Innen august 2027",
+   "status": "foreslått",
+   "until": "2027-08-31",
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo å vurdere alle ledige stillinger og helst unngå oppsigelser. Endringene skal gjennomføres og rapporteres innen august 2027. Formannskapet foreslo et kutt som øker hvert år til 2030.",
+    "facts": [
+     "stilling",
+     "august",
+     "i-lonn"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren skriver at noen kan få større arbeidsbelastning, og at tilbud kan måtte reduseres. Hvem som slutter, kan avgjøre hvor kuttet treffer.",
+    "facts": [
+     "stilling",
+     "belastning"
+    ]
+   }
+  },
+  {
+   "title": "Øvre Romerike Avfallsselskap overtar avfallet",
+   "when": "Fra 1. januar 2027",
+   "status": "vedtatt",
+   "until": "2027-01-01",
+   "fact": {
+    "kind": "fakta",
+    "text": "Øvre Romerike Avfallsselskap overtar renovasjonen. Kommunedirektøren foreslo å avvikle foretaket på Esval og flytte virksomheten til et fusjonert selskap. Kommunestyret skulle etter planen behandle saken 15. desember 2026.",
+    "facts": [
+     "esval"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren skrev at foretaket ventet underskudd og trengte penger fra kommunen i 2027. Kommunen vil fortsatt ha ansvaret for deponiet etter at det er stengt.",
+    "facts": [
+     "esval-minus",
+     "esval-ansvar"
+    ]
+   }
+  },
+  {
+   "title": "Nes er med i en forstudie om atomavfall",
+   "when": "Pågår",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Norsk nukleær dekommisjonering undersøker hvilke kommuner det er grunnlag for å arbeide videre med. Formannskapet fikk en orientering 30. november 2026.",
+    "facts": [
+     "nnd"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Å delta betyr ikke at kommunen har sagt ja til et anlegg. Det kommer flere beslutningspunkter før et sted eventuelt kan anbefales.",
+    "facts": [
+     "nnd-ja"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Foreslåtte kutt gjelder grep omsorgen kan trenge",
+   "kind": "analyse",
+   "text": "Kommunedirektøren skrev at mer effektiv drift i helse og velferd i større grad vil kreve investeringer i kompetanse, teknologi og utvikling. Formannskapet foreslo å ta ut investeringen i velferdsteknologi og byggepengene i 2030 til ny base for hjemmetjenesten. Det la inn et lite beløp til basen i 2028.",
+   "facts": [
+    "tek",
+    "i-tek",
+    "i-base"
+   ]
+  },
+  {
+   "title": "SSB venter færre elever, og kommunestyret vil beholde skolene",
+   "kind": "analyse",
+   "text": "Kommunedirektøren skrev at kommunestyrets ønske om å beholde skolestrukturen og lærernormen begrenser mulighetene for å drive billigere. SSB venter at tallet på barn fra 6 til 15 år går fra {pop:6-15:2026} til {pop:6-15:2030} i 2030. En ny Årnes skole er samtidig planlagt for flere hundre elever.",
+   "facts": [
+    "struktur",
+    "pop:6-15:2026",
+    "pop:6-15:2030",
+    "arnes"
+   ]
+  },
+  {
+   "title": "Omtrent halve låneopptaket gjelder områder gebyrene betaler",
+   "kind": "analyse",
+   "text": "I kommunedirektørens forslag går omtrent halvparten av nye lån til 2030 til selvkost, særlig vann og avløp. Innbyggerne betaler dette gjennom gebyrer. Gebyrene for både vann og avløp var høyere enn i landet i 2025.",
+   "facts": [
+    "lan-halv",
+    "selvkost",
+    "vanngebyr",
+    "gebyr"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva skal vente for at gjelden ikke skal vokse for fort?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunens egen grense gjelder netto lånegjeld mot inntektene. Kommunedirektørens forslag lå over grensen i 2027 og langt over i 2030. Formannskapet foreslo mindre lån, men innstillingen viser ikke hvor høy andelen da blir.",
+    "facts": [
+     "gjeld",
+     "grense",
+     "i-lan"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Sett en øvre ramme for nye lån hvert år",
+     "gives": "Kan tvinge fram et valg mellom prosjektene.",
+     "costs": "Bygg som trengs, kan bli forsinket og dyrere.",
+     "facts": [
+      "gjeld",
+      "i-lan"
+     ]
+    },
+    {
+     "field": "Skole",
+     "title": "Avklar størrelsen på Årnes skole før dere går videre",
+     "gives": "Kan hindre at dere bygger for stort.",
+     "costs": "Avklaringen tar tid, og kommunen må drive dagens bygg så lenge.",
+     "facts": [
+      "arnes",
+      "pop:6-15:2030"
+     ]
+    },
+    {
+     "field": "Eiendom",
+     "title": "Selg eller bruk bygg på en annen måte",
+     "gives": "Kan gi lavere driftsutgifter.",
+     "costs": "Innbyggere kan miste et tilbud eller få lengre vei.",
+     "facts": [
+      "bygg"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal omsorgen møte flere eldre?",
+   "when": "Første kvartal 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Administrasjonen vil legge fram en sak om framtidens helse- og omsorgstjenester. Kommunedirektøren viser til beregninger der helse og velferd trenger langt mer penger innen ti år hvis tilbudet er som i dag.",
+    "facts": [
+     "sak",
+     "behov"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Bruk skjermbesøk der det er faglig forsvarlig",
+     "gives": "Kan gi hjemmetjenesten mer tid til dem som trenger fysisk hjelp.",
+     "costs": "Utstyr og opplæring koster. Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "digital"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Behold planen om ny base for hjemmetjenesten",
+     "gives": "Kan frigjøre rom i sykehjemsbygget.",
+     "costs": "Gir mer lån når kommunen prøver å begrense gjelden.",
+     "facts": [
+      "i-base",
+      "sak-bygg",
+      "gjeld"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Se på legevakt sammen med nabokommuner",
+     "gives": "Kan gi flere å dele vaktene på.",
+     "costs": "Noen kan få lengre vei til legevakten.",
+     "facts": [
+      "bygg"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal ekstra penger fra staten brukes til?",
+   "when": "Første møterunde i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Formannskapet regnet med trolig å få noe mer fra staten i det endelige statsbudsjettet. Da kan noen av kuttene vurderes på nytt.",
+    "facts": [
+     "ekstra"
+    ]
+   },
+   "options": [
+    {
+     "field": "Omsorg",
+     "title": "Gjør kuttet i institusjonstjenesten mindre",
+     "gives": "Kan gi tjenesten mer rom i 2027.",
+     "costs": "Pengene kan være borte året etter, mens utgiften fortsetter.",
+     "facts": [
+      "ekstra",
+      "i-inst"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Sett pengene på fond",
+     "gives": "Kan dekke noe av underskuddet formannskapet foreslo for senere år.",
+     "costs": "Kuttene blir stående i 2027.",
+     "facts": [
+      "ekstra",
+      "i-res"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kommunen oppgir at budsjettet er vedtatt, men vedtaket ligger i en møteportal vi ikke leser. Vi vet ikke hva kommunestyret endret.",
+  "Vi har ikke lest vedtakene om skolebruksplanen og Esval.",
+  "Kommunedirektørens dokument oppgir to ulike tall for gjelden i 2030. Begge er langt over kommunens grense."
+ ],
+ "own_facts": {
+  "vedtatt": {
+   "source": "s-for",
+   "statement": "Kommunens forside opplyser at økonomiplanen for 2027–2030 med budsjett for 2027 er vedtatt.",
+   "quotes": [
+    "PS 26/152 Økonomiplan 2027-2030 med budsjett for 2027 vedtatt"
+   ]
+  },
+  "gjeld": {
+   "source": "s-sam",
+   "statement": "Kommunen har et måltall for hvor høy netto lånegjeld kan være mot driftsinntektene. I kommunedirektørens forslag er gjelden over måltallet i 2027 og langt over i 2030.",
+   "quotes": [
+    "I handlingsreglene til Nes er et av måltallene at netto lånegjeld i % av brutto driftsinntekter ikke skal overstige 70 prosent.",
+    "For 2027 er netto lånegjeld i prosent av brutto driftsinntekter på 76,4 % og gjennom planperioden stiger den til 114,1 % i 2030."
+   ]
+  },
+  "grense": {
+   "source": "s-oko",
+   "statement": "Med kommunedirektørens forslag til investeringer ligger netto lånegjeld over kommunens handlingsregel i planperioden.",
+   "quotes": [
+    "Med bakgrunn i forslag til investeringsbudsjett og tidligere opptatt lån, ligger netto lånegjeld av brutto driftsinntekter over vedtatt handlingsregel i økonomiplanperioden."
+   ]
+  },
+  "i-lan": {
+   "source": "s-inn",
+   "statement": "Formannskapet foreslo lavere låneopptak enn kommunedirektøren hvert år i 2027–2030.",
+   "quotes": [
+    "Investeringer med endringer 2027 2028 2029 2030 Investering Innstilling Endring Mitt forslag Innstilling Endring Mitt forslag Innstilling Endring Mitt forslag Innstilling Endring Mitt forslag",
+    "Bruk av lån -288 557 5 350 -283 207 -383 036 27 650 -355 386 -456 436 61 750 -394 686 -324 100 131 600 -192 500"
+   ]
+  },
+  "i-lonn": {
+   "source": "s-inn",
+   "statement": "Formannskapet foreslo å redusere personalkostnadene litt mer enn kommunedirektøren i 2027 og langt mer i 2030. Kuttet øker hvert år.",
+   "quotes": [
+    "Tiltak i driftsbudsjettet med endringer 2027 2028 2029 2030 Innstilling Endring Mitt forslag Innstilling Endring Mitt forslag Innstilling Endring Mitt forslag Innstilling Endring Mitt forslag",
+    "Reduksjon av personal-kostnader Lenke åpnes i sprettoppvindu -6 000 -1 000 -7 000 -10 000 -2 000 -12 000 -10 000 -5 000 -15 000 -10 000 -8 000 -18 000"
+   ]
+  },
+  "i-res": {
+   "source": "s-inn",
+   "statement": "Formannskapets innstilling gir et netto driftsresultat med et lite overskudd i 2027 og underskudd i 2028, 2029 og 2030. Underskuddet er svært lite i 2029. I tabellen er overskudd skrevet med minus.",
+   "quotes": [
+    "Bevilgningsoversikt drift etter § 5-4 første ledd 2027 2028 2029 2030 Innstilling Endring Mitt forslag Innstilling Endring Mitt forslag Innstilling Endring Mitt forslag Innstilling Endring Mitt forslag",
+    "Netto driftsresultat -594 -946 -1 540 12 412 -4 644 7 768 10 718 -10 465 253 29 963 -19 280 10 683"
+   ]
+  },
+  "i-skole": {
+   "source": "s-inn",
+   "statement": "Formannskapet foreslo mindre til ny Årnes skole i 2029 og 2030 enn kommunedirektøren.",
+   "quotes": [
+    "Investeringer med endringer 2027 2028 2029 2030 Investering Innstilling Endring Mitt forslag Innstilling Endring Mitt forslag Innstilling Endring Mitt forslag Innstilling Endring Mitt forslag",
+    "Ny Årnes skole Lenke åpnes i sprettoppvindu 5 000 0 5 000 28 000 0 28 000 191 000 -50 000 141 000 424 000 -150 000 274 000"
+   ]
+  },
+  "i-radhus": {
+   "source": "s-inn",
+   "statement": "Formannskapet foreslo å ta ut pengene til ombygging av rådhuset i 2028 og 2029.",
+   "quotes": [
+    "Investeringer med endringer 2027 2028 2029 2030 Investering Innstilling Endring Mitt forslag Innstilling Endring Mitt forslag Innstilling Endring Mitt forslag Innstilling Endring Mitt forslag",
+    "Ombygging av Nes rådhus Lenke åpnes i sprettoppvindu 1 000 0 1 000 36 500 -36 500 0 36 500 -36 500 0 0 0 0"
+   ]
+  },
+  "i-tek": {
+   "source": "s-inn",
+   "statement": "Formannskapet foreslo å ta ut investeringen i velferdsteknologi i 2027 og 2028.",
+   "quotes": [
+    "Investeringer med endringer 2027 2028 2029 2030 Investering Innstilling Endring Mitt forslag Innstilling Endring Mitt forslag Innstilling Endring Mitt forslag Innstilling Endring Mitt forslag",
+    "Velferdsteknologi Lenke åpnes i sprettoppvindu 1 000 -1 000 0 1 000 -1 000 0 0 0 0 0 0 0"
+   ]
+  },
+  "i-base": {
+   "source": "s-inn",
+   "statement": "Formannskapet foreslo å ta ut byggepengene i 2030 til nye lokaler for blant annet hjemmetjenesten. Det la inn et lite beløp i 2028.",
+   "quotes": [
+    "Investeringer med endringer 2027 2028 2029 2030 Investering Innstilling Endring Mitt forslag Innstilling Endring Mitt forslag Innstilling Endring Mitt forslag Innstilling Endring Mitt forslag",
+    "Nye lokaler til base for hjemmetjenesten, frisklivs- og mestringssenter, fysio og ergo Lenke åpnes i sprettoppvindu 1 500 -1 500 0 0 1 000 1 000 0 0 0 50 000 -50 000 0"
+   ]
+  },
+  "i-inst": {
+   "source": "s-inn",
+   "statement": "Formannskapet foreslo et større kutt i rammen til institusjonstjenesten enn kommunedirektøren hvert år i 2027–2030.",
+   "quotes": [
+    "Tiltak i driftsbudsjettet med endringer 2027 2028 2029 2030 Innstilling Endring Mitt forslag Innstilling Endring Mitt forslag Innstilling Endring Mitt forslag Innstilling Endring Mitt forslag",
+    "Reduksjon ramme institusjonstjenesten Lenke åpnes i sprettoppvindu -3 000 -1 000 -4 000 -3 000 -1 000 -4 000 -3 000 -1 000 -4 000 -3 000 -1 000 -4 000"
+   ]
+  },
+  "ekstra": {
+   "source": "s-inn",
+   "statement": "Formannskapets innstilling regner med trolig å få noe mer fra staten i det endelige statsbudsjettet, og åpner for å vurdere enkelte kutt på nytt i første møterunde i 2027.",
+   "quotes": [
+    "Trolig vil vi også for 2027 (som vi fikk på slutten av 2026) få noe mer å rutte med i endelig statsbudsjett etter forhandlingene, og enkelte av de aksepterte kuttene kan vurderes på nytt i behandling av sak i møterunde 1/27."
+   ]
+  },
+  "stilling": {
+   "source": "s-ord",
+   "statement": "Kommunedirektøren foreslo å vurdere hver ledig stilling og å redusere kostnader uten oppsigelser.",
+   "quotes": [
+    "Vurdere alle ledige stillinger",
+    "Når ansatte slutter, skal det vurderes om stillingen må erstattes.",
+    "Målet er å redusere kostnader uten oppsigelser, gjennom naturlig avgang og bedre utnyttelse av eksisterende ressurser."
+   ]
+  },
+  "august": {
+   "source": "s-ord",
+   "statement": "Endringene skal gjennomføres og rapporteres innen august 2027 og spare penger i 2027 og mer fra 2028, etter kommunedirektørens forslag.",
+   "quotes": [
+    "Innen august 2027 skal det gjennomføres og rapporteres endringsprosesser som gir 6 mill. kroner i innsparing i 2027 og 10 mill. kroner i helårseffekt fra 2028."
+   ]
+  },
+  "belastning": {
+   "source": "s-ord",
+   "statement": "Kommunedirektøren skriver at tiltakene kan gi økt arbeidsbelastning og at tjenestetilbud kan måtte reduseres på enkelte områder.",
+   "quotes": [
+    "Samtidig kan enkelte virksomheter oppleve økt arbeidsbelastning, omprioriteringer og lengre tid før ledige stillinger besettes. På enkelte områder kan aktivitetsnivå eller tjenestetilbud måtte reduseres."
+   ]
+  },
+  "struktur": {
+   "source": "s-ord",
+   "statement": "Kommunedirektøren skriver at kommunestyrets ønske om å beholde skolestrukturen og lærernormen begrenser mulighetene for å effektivisere.",
+   "quotes": [
+    "Kommunestyrets ønske om å beholde dagens skolestruktur og lærernorm begrenser mulighetene for framtidige effektiviseringer."
+   ]
+  },
+  "behov": {
+   "source": "s-ord",
+   "statement": "Kommunedirektøren viser til beregninger der helse og velferd trenger over to hundre millioner kroner mer innen ti år hvis dagens tilbud videreføres.",
+   "quotes": [
+    "Nye beregninger viser at helse- og velferdsområdet alene vil trenge 236 mill. kroner mer innen ti år dersom dagens tjenestetilbud videreføres."
+   ]
+  },
+  "bygg": {
+   "source": "s-ord",
+   "statement": "Kommunedirektøren anbefaler å vurdere redusert drift, endret bruk eller salg av enkelte bygg, og mer samarbeid med nabokommuner. Kulturhus, svømmehall og legevakt er nevnt.",
+   "quotes": [
+    "Derfor anbefales det å vurdere redusert drift, endret bruk eller salg av enkelte formålsbygg, samt økt samarbeid med nabokommuner. Aktuelle områder er blant annet kulturhus, svømmehall og legevakt."
+   ]
+  },
+  "esval": {
+   "source": "s-esv",
+   "statement": "Øvre Romerike Avfallsselskap overtar husholdningsrenovasjonen fra 1. januar 2027. Kommunedirektøren foreslo å avvikle Esval Miljøpark KF og flytte virksomheten til et fusjonert selskap. Kommunestyret skulle etter planen behandle saken 15. desember 2026.",
+   "quotes": [
+    "Bakgrunnen er at Nes kommune fra 1. januar 2027 blir en del av Øvre Romerike Avfallsselskap IKS (ØRAS), som overtar ansvaret for husholdningsrenovasjonen i kommunen.",
+    "Kommunedirektøren foreslår at Esval Miljøpark KF avvikles som kommunalt foretak, og at aktiviteter og verdier i foretaket overføres til det fusjonerte selskapet GreenLab Nes AS og Nes Næringsselskap AS.",
+    "Endelig behandling i kommunestyret er planlagt 15. desember 2026."
+   ]
+  },
+  "esval-ansvar": {
+   "source": "s-esv",
+   "statement": "Kommunen vil fortsatt ha det formelle ansvaret for etterdriften av deponiet.",
+   "quotes": [
+    "Kommunen vil også i framtiden ha det formelle ansvaret for etterdriften av deponiet."
+   ]
+  },
+  "esval-minus": {
+   "source": "s-sam",
+   "statement": "Esvals budsjett for 2027 viser underskudd, og foretaket vil etter kommunedirektørens syn trenge overføringer fra kommunen.",
+   "quotes": [
+    "I Esval sitt budsjett for 2027 synliggjøres et underskudd som bare delvis kan dekkes av foretakets disposisjonsfond.",
+    "Esval vil slik situasjonen er nå ha behov for overføringer fra kommunen, på 10,5 mill. kroner i 2027."
+   ]
+  },
+  "nnd": {
+   "source": "s-nnd",
+   "statement": "Norsk nukleær dekommisjonering orienterte formannskapet 30. november 2026 og undersøker hvilke kommuner det er grunnlag for å arbeide videre med. Nes deltar i utredningen.",
+   "quotes": [
+    "Nes kommune er blant kommunene som deltar i utredningen.",
+    "NND avklarer steder og undersøker i den såkalte forstudien først hvilke kommuner det er grunnlag for å arbeide videre med.",
+    "Norsk nukleær dekommisjonering (NND) holdt mandag 30/11 en orientering for formannskapet i Nes kommune"
+   ]
+  },
+  "nnd-ja": {
+   "source": "s-nnd",
+   "statement": "Deltakelse i forstudien betyr ikke at kommunen har sagt ja til anlegg. Det er flere beslutningspunkter før et sted eventuelt kan anbefales.",
+   "quotes": [
+    "Deltakelse i forstudien innebærer derfor ikke at kommunen har sagt ja til etablering av nukleære anlegg, og det vil fortsatt være flere beslutningspunkter før en konkret lokalitet eventuelt kan anbefales."
+   ]
+  },
+  "tek": {
+   "source": "s-hel",
+   "statement": "Kommunedirektøren skriver at videre effektivisering i helse og velferd i større grad vil kreve investeringer i kompetanse, teknologi og organisasjonsutvikling.",
+   "quotes": [
+    "Videre effektivisering vil i større grad kreve investeringer i kompetanse, teknologi og organisasjonsutvikling for å kunne hente ut nye gevinster."
+   ]
+  },
+  "arnes": {
+   "source": "s-inv",
+   "statement": "Kommunedirektørens plan beskriver en ny Årnes skole for flere hundre elever. Kostnaden er svært usikker, og en sammenslåing av Årnes og Østgård skoler vil påvirke den.",
+   "quotes": [
+    "Et nytt skolebygg for 500 elever + 25 elever i ressursavdeling.",
+    "Prosjektramme på totalt 769 mill. kr (2026-2032) må anses som svært grovt da verken romplan foreligger eller regulering er igangsatt. Sammenslåing av Årnes og Østgård skoler vil påvirke estimatene."
+   ]
+  },
+  "lan-halv": {
+   "source": "s-inv",
+   "statement": "I kommunedirektørens forslag går omtrent halvparten av nye lån i 2027–2030 til selvkostområdene.",
+   "quotes": [
+    "Det er i 4 årsperioden budsjettert med et samlet låneopptak på 1,45 mrd. kroner. Av dette utgjør selvkost 744,4 mill. kroner og ordinære investeringer 707,7 mill. kroner."
+   ]
+  },
+  "selvkost": {
+   "source": "s-sel",
+   "statement": "Gebyrer betaler hele utgiften på selvkostområdene. Kommunen venter at investeringer i vann og avløp gir klart høyere kommunale avgifter.",
+   "quotes": [
+    "Kommunens utgifter til disse områdene finansieres 100% av gebyrene i det enkelte område.",
+    "Investeringer i vann og avløp ligger til selvkostområdet, hvilket betyr omfattende økning av kommunale avgifter for fremtiden."
+   ]
+  },
+  "sak": {
+   "source": "s-inv",
+   "statement": "Administrasjonen vil legge fram en egen sak i løpet av første kvartal 2027, med bakgrunn i en utredning om framtidens helse- og omsorgstjenester.",
+   "quotes": [
+    "Administrasjonen vil fremme en egen sak i løpet av 1Q 2027 med bakgrunn i rapport fra konseptvalgsutredning om fremtidens helse- og omsorgstjenester gjennomført høst/ vinter 2026"
+   ]
+  },
+  "sak-bygg": {
+   "source": "s-inv",
+   "statement": "Kommunedirektørens plan sier at hjemmetjenesten trenger ny base om tre til fem år, og at sykehjemsbygget må brukes mer effektivt.",
+   "quotes": [
+    "Det vil innenfor en periode på 3-5 år være behov for nye lokaler (base) til Hjemmetjenesten, og det er også et behov for å vurdere mer effektiv bruk av arealer i sykehjemsbygget for å møte vekst og økte behov i de eldste aldersgruppene."
+   ]
+  },
+  "digital": {
+   "source": "s-dig",
+   "statement": "Kommunen tok høsten 2026 i bruk digitale hjemmetjenester. De brukes bare når det er faglig forsvarlig, og fysisk oppfølging fortsetter når det trengs.",
+   "quotes": [
+    "digitale besøk bare brukes når det er faglig forsvarlig, og at fysisk oppfølging fortsatt gis når det er behov for det"
+   ]
+  },
+  "pensjon": {
+   "source": "s-oko",
+   "statement": "Kommunedirektøren skrev at mer bruk av premiefondet i KLP gir lavere driftsresultat i 2027–2030, og at kommunen likevel kan sette av penger til fond.",
+   "quotes": [
+    "Dette er også foreslått for årene 2027-2030 og gir reduserte driftsresultat. Avsetning av overskudd til driftsfond samt finansiering av investeringer blir ivaretatt til tross for at driftsresultatet er lavt eller negativt."
+   ]
+  }
+ },
+ "own_sources": {
+  "s-for": {
+   "publisher": "Nes kommune",
+   "title": "Kommunens forside, egen melding om at budsjettet er vedtatt",
+   "url": "https://www.nes.kommune.no/",
+   "read_on": "2026-12-29"
+  },
+  "s-sam": {
+   "publisher": "Nes kommune",
+   "title": "Kommunedirektørens forslag til økonomiplan 2027–2030, sammendrag",
+   "url": "https://pub.framsikt.net/2027/nes/bm-2027-okonomiplan_2027-2030_med_budsjett_2027#/generic/summary/ceosum",
+   "read_on": "2026-12-29"
+  },
+  "s-oko": {
+   "publisher": "Nes kommune",
+   "title": "Kommunedirektørens forslag til økonomiplan 2027–2030, økonomisk utvikling",
+   "url": "https://pub.framsikt.net/2027/nes/bm-2027-okonomiplan_2027-2030_med_budsjett_2027#/generic/summary/prfrev",
+   "read_on": "2026-12-29"
+  },
+  "s-ord": {
+   "publisher": "Nes kommune",
+   "title": "Kommunedirektørens forslag til økonomiplan 2027–2030, kommunedirektøren har ordet",
+   "url": "https://pub.framsikt.net/2027/nes/bm-2027-okonomiplan_2027-2030_med_budsjett_2027#/generic/summary/introduction/791372b8-f6e3-411b-aead-e3ad564607dd-cn",
+   "read_on": "2026-12-29"
+  },
+  "s-inv": {
+   "publisher": "Nes kommune",
+   "title": "Kommunedirektørens forslag til økonomiplan 2027–2030, investeringer",
+   "url": "https://pub.framsikt.net/2027/nes/bm-2027-okonomiplan_2027-2030_med_budsjett_2027#/generic/summary/investmentplan",
+   "read_on": "2026-12-29"
+  },
+  "s-hel": {
+   "publisher": "Nes kommune",
+   "title": "Kommunedirektørens forslag til økonomiplan 2027–2030, helse og velferd",
+   "url": "https://pub.framsikt.net/2027/nes/bm-2027-okonomiplan_2027-2030_med_budsjett_2027#/budsa/orgstructuremain/3",
+   "read_on": "2026-12-29"
+  },
+  "s-sel": {
+   "publisher": "Nes kommune",
+   "title": "Kommunedirektørens forslag til økonomiplan 2027–2030, selvkost",
+   "url": "https://pub.framsikt.net/2027/nes/bm-2027-okonomiplan_2027-2030_med_budsjett_2027#/budsa/orgstructuremain/7",
+   "read_on": "2026-12-29"
+  },
+  "s-inn": {
+   "publisher": "Nes kommune",
+   "title": "Formannskapets innstilling til økonomiplan 2027–2030 med budsjett 2027",
+   "url": "https://pub.framsikt.net/2027/nes/ps-2027-samarbeidspartienes_forslag_til_fs_301126/#/polsim/politicalsimulation/",
+   "read_on": "2026-12-29"
+  },
+  "s-esv": {
+   "publisher": "Nes kommune",
+   "title": "Foreslår ny organisering av virksomheten på Esval",
+   "url": "https://www.nes.kommune.no/aktuelt-nes/foreslar-ny-organisering-av-virksomheten-pa-esval/",
+   "read_on": "2026-12-29"
+  },
+  "s-nnd": {
+   "publisher": "Nes kommune",
+   "title": "Nes kommune orientert om nasjonal lokaliseringsprosess for radioaktivt avfall",
+   "url": "https://www.nes.kommune.no/aktuelt-nes/nes-kommune-orientert-om-nasjonal-lokaliseringsprosess-for-framtidige-losninger-for-handtering-av-radioaktivt-avfall-og-brukt-atombrensel/",
+   "read_on": "2026-12-29"
+  },
+  "s-dig": {
+   "publisher": "Nes kommune",
+   "title": "Nes kommune tar i bruk digitale hjemmetjenester",
+   "url": "https://www.nes.kommune.no/aktuelt-nes/bjorn-skal-prove-ny-tjeneste-fra-hjemmesykepleien--nes-kommune-tar-i-bruk-digitale-hjemmetjenester-i-host/",
+   "read_on": "2026-12-29"
+  }
+ }
+}

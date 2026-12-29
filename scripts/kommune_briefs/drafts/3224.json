@@ -1,0 +1,551 @@
+{
+ "state": "judged",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "kommunedirektørens forslag til handlingsprogram og budsjett for 2027",
+  "dated": "2026-11-01"
+ },
+ "written_on": "2026-12-29",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Avløp blir mye dyrere, og kommunedirektøren venter en topp i byggeutgiftene rundt 2030",
+  "facts": [
+   "ra-avlop",
+   "ra-topp"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunedirektøren foreslo et budsjett uten nye innsparinger. Kommunedirektøren ventet likevel ikke å nå kommunens egne mål for overskudd og sparepenger i årene 2027–2030.",
+   "facts": [
+    "ra-ingen",
+    "ra-mal-drift",
+    "ra-mal-fond"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Disposisjonsfondet, kommunens frie sparepenger, falt til {key:free_reserve:2025} prosent av inntektene i 2025. I landet var det {land:free_reserve:2025} prosent.",
+   "facts": [
+    "key:free_reserve:2025",
+    "land:free_reserve:2025"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Tre valg bør forberedes i 2027: hvordan flere får omsorg, hvor elevene i nord skal gå, og hva eventuelle ekstra penger skal brukes til.",
+   "facts": [
+    "ra-yngre",
+    "ra-nord",
+    "ra-mer"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Vann, avløp og renovasjon blir mye dyrere",
+   "when": "1. januar 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Avløpsgebyret øker med halvparten. Kommunestyret vedtok gebyrene 9. desember 2026. Gebyret har vært lavere enn kostnadene, og underskuddet må hentes inn.",
+    "facts": [
+     "ra-avlop",
+     "ra-gebyr-vedtak"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Noe av regningen skyldes en lekkasje som ga feil fordeling mellom kommunene. Forklar innbyggerne hva som er engangsutgift, og hva som blir varig.",
+    "facts": [
+     "ra-lekkasje",
+     "ra-avlop"
+    ]
+   }
+  },
+  {
+   "title": "Billige lån må fornyes",
+   "when": "2027–2030",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Et stort lån med lav, fast rente går ut i 2027. Tre andre lån med lav rente skal fornyes i 2028, 2029 og 2030.",
+    "facts": [
+     "ra-lan"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Netto renter tok {key:net_interest:2025} prosent av inntektene i 2025, mot {land:net_interest:2025} i landet. Nye lån til høyere rente kan ta penger fra tjenestene.",
+    "facts": [
+     "key:net_interest:2025",
+     "land:net_interest:2025",
+     "ra-lan"
+    ]
+   }
+  },
+  {
+   "title": "Helsetjenestene bytter journalsystem",
+   "when": "2027",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren skrev at byttet krever mye tid. Nytt system og ny plattform for helseteknologi gir også høyere utgifter hvert år.",
+    "facts": [
+     "ra-journal",
+     "ra-journal-pris"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Byttet kommer samtidig som tjenestene skal endre arbeidsmåter for å holde budsjettet. Avklar hva som kan vente hvis ansatte får for mye på en gang.",
+    "facts": [
+     "ra-journal",
+     "ra-stram"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Yngre brukere tar veksten mens de eldste blir flere",
+   "kind": "analyse",
+   "text": "Kommunedirektøren skrev at pengene til vekst i helse trengs til tjenester for yngre med store behov, og at det påvirker veksten i eldreomsorgen mye. Samtidig venter SSB at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030.",
+   "facts": [
+    "ra-yngre",
+    "pop:80+:2026",
+    "pop:80+:2030"
+   ]
+  },
+  {
+   "title": "Reserven er liten når de store byggene kommer",
+   "kind": "analyse",
+   "text": "Fondet var {key:free_reserve:2025} prosent av inntektene i 2025, mot {key:free_reserve:2023} i 2023. Det skal vokse litt hvert år, men er under kommunens eget mål også i 2030. Kommunedirektøren venter en topp i investeringene rundt 2030 og 2031, og at gjelden går litt over kommunens eget tak i 2030.",
+   "facts": [
+    "key:free_reserve:2025",
+    "key:free_reserve:2023",
+    "ra-topp",
+    "ra-tak",
+    "ra-mal-fond"
+   ]
+  },
+  {
+   "title": "Færre flyktninger kan gi et hull i budsjettet",
+   "kind": "analyse",
+   "text": "Budsjettforslaget regner med flere flyktninger enn staten har bedt kommunen ta imot i 2027. Tjenesten har før bidratt med overskudd. Kommunens frie sparepenger var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet.",
+   "facts": [
+    "ra-flykt",
+    "ra-flykt-for",
+    "key:free_reserve:2025",
+    "land:free_reserve:2025"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan skal flere få omsorg?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren skrev at det ikke holder over tid å ha samme dekning som i dag i de mest ressurskrevende tjenestene. Si tydelig hva som skal komme i stedet.",
+    "facts": [
+     "ra-dekning"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Bytt noen besøk hjemme med digitale besøk",
+     "gives": "Kan spare reiser og gi ansatte tid til flere.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "ra-digital"
+     ]
+    },
+    {
+     "field": "Bolig",
+     "title": "Lag flere tilpassede boliger sammen med private",
+     "gives": "Kan la flere eldre klare seg lenger uten sykehjem.",
+     "costs": "Tar år å bygge, og prisen kan bli for høy for noen.",
+     "facts": [
+      "ra-bolig"
+     ]
+    },
+    {
+     "field": "Forebygging",
+     "title": "Gi familier avlastning tidligere",
+     "gives": "Kan utsette behovet for hjelp hele døgnet.",
+     "costs": "Koster før virkningen kommer, og den er usikker.",
+     "facts": [
+      "ra-avlast"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvor skal elevene i nord gå på skole?",
+   "when": "Før Rud skole bygges ut",
+   "why": {
+    "kind": "analyse",
+    "text": "De fleste nye boligene er planlagt i nord. Kommunedirektøren kalte skolestrukturen der en krevende sak i årene som kommer.",
+    "facts": [
+     "ra-nord",
+     "ra-boliger"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skole",
+     "title": "Se på skolekretsene i nord samlet",
+     "gives": "Kan gjøre behovet for nybygg mindre. Kommunedirektøren skrev at Fjerdingby skole har plass til veksten i mange år.",
+     "costs": "Noen barn kan få lengre skolevei eller bytte skole.",
+     "facts": [
+      "ra-nord",
+      "ra-ledig"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Bygg ut Rud skole som planlagt",
+     "gives": "Kan gi plass der mange nye boliger kommer.",
+     "costs": "Kan øke lånene rundt 2030, da kommunedirektøren venter at gjelden går litt over kommunens tak.",
+     "facts": [
+      "ra-rud",
+      "ra-tak"
+     ]
+    },
+    {
+     "field": "Byutvikling",
+     "title": "La nye boliger følge plassen i skolene",
+     "gives": "Kan gi jevnere vekst og færre midlertidige bygg.",
+     "costs": "Kan gi færre boliger og svakere vekst i skatten.",
+     "facts": [
+      "ra-regulering"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal eventuelle ekstra penger brukes til?",
+   "when": "Våren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Et forslag til kommunestyret ba om en sak om ekstra inntekter etter Stortingets budsjett. Vi vet ikke om forslaget ble vedtatt.",
+    "facts": [
+     "ra-mer"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Legg pengene i fondet",
+     "gives": "Kan gjøre dere tryggere mot uventede utgifter.",
+     "costs": "Tjenestene får ikke mer nå.",
+     "facts": [
+      "ra-mal-fond"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "Gi flere tett hjelp til å komme i jobb",
+     "gives": "Kan gi folk egen inntekt og lavere sosialhjelp.",
+     "costs": "Virkningen kan komme senere enn håpet.",
+     "facts": [
+      "ra-nav"
+     ]
+    },
+    {
+     "field": "Gebyrer",
+     "title": "Betal en del av økningen for avløp",
+     "gives": "Kan gjøre regningen lavere for innbyggerne.",
+     "costs": "Tar penger fra andre tjenester, og regelverket må sjekkes først. Et forslag til kommunestyret ba om en sak om dette, men vi vet ikke om det ble vedtatt.",
+     "facts": [
+      "ra-avlop",
+      "ra-demp"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi fant ikke kommunestyrets vedtak om budsjettet 9. desember 2026. Teksten bygger på forslaget, og kommunestyret kan ha endret det. Gebyrene er vedtatt.",
+  "SSB regner gjelden høyere enn kommunen selv gjør. SSBs tall kan ikke sammenlignes med kommunens eget tak.",
+  "Kommunen venter flere innbyggere i 2030 enn SSB gjør. Bygges det færre boliger, haster skoleplassene mindre."
+ ],
+ "own_facts": {
+  "ra-ingen": {
+   "source": "ra-innl",
+   "statement": "Kommunedirektøren foreslo et budsjett uten nye innsparingstiltak.",
+   "quotes": [
+    "Den positive utviklingen gir oss rom til å fortsette omstillingen uten nye innsparingstiltak."
+   ]
+  },
+  "ra-mal-drift": {
+   "source": "ra-okonomi",
+   "statement": "Kommunedirektøren venter et driftsresultat litt under kommunens eget mål i hvert av årene 2027–2030.",
+   "quotes": [
+    "Dette er litt lavere enn det vedtatte måltallet på 2,5 %, men vurdert som tilstrekkelig for planperioden"
+   ]
+  },
+  "ra-mal-fond": {
+   "source": "ra-okonomi",
+   "statement": "Kommunedirektøren venter at fondet vokser, men er under kommunens eget mål i hvert av årene 2027–2030.",
+   "quotes": [
+    "Rælingen | 13,4 % | 11,4 % | 8,2 % | 5,4 % | 5,4 % | 5,5 % | 5,9 % | 6,1 % | 6,3 %",
+    "Mål | 7,0 % | 7,0 % | 7,0 % | 7,0 % | 7,0 % | 7,0 % | 7,0 % | 7,0 % | 7,0 %"
+   ]
+  },
+  "ra-tak": {
+   "source": "ra-okonomi",
+   "statement": "Kommunedirektøren venter at gjelden er under kommunens eget tak til og med 2029, og litt over taket i 2030.",
+   "quotes": [
+    "Rælingen | 134,8 % | 128,1 % | 119,4 % | 103,8 % | 102,7 % | 96,8 % | 95,7 % | 95,9 % | 100,6 %",
+    "vi har justert måltallet fra 120 % til 100 %, i tråd med anbefalingene"
+   ]
+  },
+  "ra-topp": {
+   "source": "ra-invest",
+   "statement": "Kommunedirektøren venter at investeringene øker mye og er på topp rundt 2030 og 2031. Behovet er da større enn økonomien tåler.",
+   "quotes": [
+    "forventes volumet å øke betydelig utover i perioden, med en topp rundt 2030-2031 på nærmere 500 millioner kroner per år",
+    "Investeringsbehovet fra ca 2030 og utover er større enn den økonomiske bærekraften slik den er i dag."
+   ]
+  },
+  "ra-nord": {
+   "source": "ra-invest",
+   "statement": "Kommunedirektøren skrev at skolestrukturen nord i kommunen er en krevende sak i årene som kommer.",
+   "quotes": [
+    "skolestruktur nord i kommunen fremstår som en krevende framtidig problemstilling"
+   ]
+  },
+  "ra-rud": {
+   "source": "ra-folk",
+   "statement": "Kommunen planlegger å utvide Rud skole rundt 2031.",
+   "quotes": [
+    "For å sikre tilstrekkelig kapasitet i nordre del av kommunen planlegges en utvidelse av Rud skole rundt 2031."
+   ]
+  },
+  "ra-boliger": {
+   "source": "ra-folk",
+   "statement": "De fleste nye boligene er planlagt nord i kommunen.",
+   "quotes": [
+    "De fleste kommer nord i kommunen, spesielt på Fjerdingby, Rud og Løvenstad."
+   ]
+  },
+  "ra-regulering": {
+   "source": "ra-naer",
+   "statement": "Kommunedirektøren skrev at boligplaner må ses sammen med plassen i skolene.",
+   "quotes": [
+    "tilrettelegging for befolkningsvekst må sees særlig i sammenheng med skolekapasitet"
+   ]
+  },
+  "ra-avlop": {
+   "source": "ra-gebyr",
+   "statement": "Avløpsgebyret øker med halvparten i 2027. Det har vært lavere enn kostnadene, og underskuddet må hentes inn.",
+   "quotes": [
+    "Avløp: 50 prosent økning",
+    "Det skyldes både økte kostnader til drift og vedlikehold og at gebyret har vært lavere enn hva denne tjenesten faktisk koster kommunen."
+   ]
+  },
+  "ra-gebyr-vedtak": {
+   "source": "ra-gebyr",
+   "statement": "Kommunestyret vedtok gebyrene for 2027 9. desember 2026.",
+   "quotes": [
+    "Gebyrregulativ og betalingssatser for 2027 ble vedtatt av kommunestyret 9. desember 2026, og gjelder fra 1. januar 2027."
+   ]
+  },
+  "ra-lekkasje": {
+   "source": "ra-gebyr",
+   "statement": "En del av underskuddet på avløp er en engangsutgift. Lillestrøm hadde betalt for mye på grunn av en lekkasje.",
+   "quotes": [
+    "må dekke en engangsutgift som følge av at Lillestrøm tidligere har betalt for mye på grunn av en lekkasje"
+   ]
+  },
+  "ra-demp": {
+   "source": "ra-verbal",
+   "statement": "Et forslag til kommunestyret ba om en sak om at kommunen betaler en del av gebyrøkningen. Vi vet ikke om det ble vedtatt.",
+   "quotes": [
+    "fordele inndekningen av underskuddet på avløp over lengst mulig periode, og legge fram en sak om kommunal delfinansiering av gebyrøkningen"
+   ]
+  },
+  "ra-mer": {
+   "source": "ra-verbal",
+   "statement": "Et forslag til kommunestyret ba om en sak om hvordan ekstra inntekter i 2027 skal brukes. Vi vet ikke om det ble vedtatt.",
+   "quotes": [
+    "bes kommunedirektøren legge fram før eller i forbindelse med 1. tertialrapport 2027 om hvordan Rælingens merinntekter skal disponeres"
+   ]
+  },
+  "ra-lan": {
+   "source": "ra-hoved",
+   "statement": "Kommunen skal fornye et stort lån med lav rente i 2027. Tre andre lån med lav, fast rente skal fornyes i 2028, 2029 og 2030.",
+   "quotes": [
+    "Av dette er 100 mill et fastrentelån på 2,1 % som vil bli vesentlig dyrere fremover. Kommunen har i tillegg 3 andre fastrentelån med rente under 3 % på til sammen 550 mill som skal refinansieres i 2028, 2029 og 2030."
+   ]
+  },
+  "ra-journal": {
+   "source": "ra-helse",
+   "statement": "Journalsystemet i helsetjenestene skal byttes ut i 2027. Kommunedirektøren skrev at det krever mye tid.",
+   "quotes": [
+    "I 2027 skal det elektroniske pasientjournalsystemet skiftes ut.",
+    "Dette blir et omfattende arbeid som vil kreve mye tid og oppmerksomhet."
+   ]
+  },
+  "ra-journal-pris": {
+   "source": "ra-helse",
+   "statement": "Nytt journalsystem og ny plattform for helseteknologi gir høyere utgifter hvert år, med full virkning fra 2028.",
+   "quotes": [
+    "samt til ny plattform for helseteknologi, som samlet sett vil beløpe seg til i størrelsesorden 2,5 mill. årlig med full effekt fra 2028"
+   ]
+  },
+  "ra-stram": {
+   "source": "ra-helse",
+   "statement": "Kommunedirektøren skrev at enhetene i helse får stramme budsjetter i 2027 og må endre måten de arbeider på.",
+   "quotes": [
+    "Enhetenes rammer for 2027 vil imidlertid være stramme.",
+    "Videre blir det endring av arbeidsprosesser, herunder omfordeling av oppgaver"
+   ]
+  },
+  "ra-yngre": {
+   "source": "ra-helse",
+   "statement": "Tjenestene til yngre med store behov trenger pengene som er satt av til vekst i helse. Det gir mindre rom for vekst i eldreomsorgen.",
+   "quotes": [
+    "Den betydelige økningen i yngreomsorgen påvirker i stor grad muligheten for vekst i eldreomsorgen både i 2027 og kommende år.",
+    "ha behov for alle de årlige vekstmidlene i Helse"
+   ]
+  },
+  "ra-dekning": {
+   "source": "ra-helse",
+   "statement": "Kommunedirektøren skrev at det ikke holder over tid å ha samme dekning som i dag i de mest ressurskrevende tjenestene.",
+   "quotes": [
+    "vil det ikke være bærekraftig å opprettholde dagens dekningsgrad i de mest ressurskrevende tjenestene"
+   ]
+  },
+  "ra-digital": {
+   "source": "ra-helse",
+   "statement": "Kommunen vil bytte ut noen fysiske besøk med digitale hjemmebesøk der det er forsvarlig.",
+   "quotes": [
+    "Dette inkluderer å erstatte fysiske besøk med digitale hjemmebesøk der det er forsvarlig."
+   ]
+  },
+  "ra-bolig": {
+   "source": "ra-helse",
+   "statement": "Kommunen vil ha nye boformer og tilrettelagte boliger, utviklet sammen med private.",
+   "quotes": [
+    "Nye boformer og tilrettelagte boliger for eie og leie, utviklet i samarbeid med private aktører"
+   ]
+  },
+  "ra-avlast": {
+   "source": "ra-mestring",
+   "statement": "Kommunen fikk egen avlastningsbolig og et familieteam i 2026. De er ventet å gi mer virkning i 2027.",
+   "quotes": [
+    "Etableringen av kommunal avlastningsbolig og opprettelsen av familieteamet i 2026 er viktige tiltak som forventes å gi økt effekt i løpet av 2027."
+   ]
+  },
+  "ra-nav": {
+   "source": "ra-mestring",
+   "statement": "Kommunedirektøren foreslo å bruke noe av sosialhjelpsbudsjettet på tettere hjelp til å komme i arbeid. Virkningen kan komme senere enn ventet.",
+   "quotes": [
+    "Det foreslås derfor å omdisponere deler av sosialhjelpsbudsjettet til en stillingsressurs og økt bruk av kvalifiseringsprogrammet.",
+    "da effekten kan komme senere enn forutsatt"
+   ]
+  },
+  "ra-flykt": {
+   "source": "ra-svar",
+   "statement": "Staten har bedt Rælingen bosette færre flyktninger i 2027 enn budsjettforslaget regner med.",
+   "quotes": [
+    "For 2027 er Rælingen anmodet om å bosette 28 flyktninger. Dette er 22 færre enn det budsjettet er basert på, noe som har effekt på både inntekter og utgifter."
+   ]
+  },
+  "ra-flykt-for": {
+   "source": "ra-mestring",
+   "statement": "Flyktningtjenesten har før hatt overskudd som hjalp til med å betale annen drift. For 2027 er det ikke regnet med overskudd.",
+   "quotes": [
+    "Tidligere har tjenesten hatt overskudd som har bidratt til finansiering av kommunens samlede drift.",
+    "For 2027 legges det derfor til grunn at tjenesten går i økonomisk balanse."
+   ]
+  },
+  "ra-ledig": {
+   "source": "ra-invest",
+   "statement": "Kommunedirektøren skrev at Fjerdingby skole har nok plass til ventet vekst i mange år, men ikke mye ledig plass på lengre sikt.",
+   "quotes": [
+    "Fjerdingby skole er ny og har tilstrekkelig kapasitet til å håndtere forventet befolkningsvekst i mange år framover. Befolkningsprognosene tilsier imidlertid at det heller ikke vil være vesentlig ledig kapasitet på lengre sikt."
+   ]
+  }
+ },
+ "own_sources": {
+  "ra-innl": {
+   "publisher": "Rælingen kommune",
+   "title": "Handlingsprogram 2027–2030, kommunedirektørens forslag: innledning",
+   "url": "https://pub.framsikt.net/2027/r%C3%A6lingen/bm-2027-hp_27-30#/generic/summary/introduction/df026ea9-31f9-439d-84a5-3f9eb5689203-cn",
+   "read_on": "2026-12-29"
+  },
+  "ra-okonomi": {
+   "publisher": "Rælingen kommune",
+   "title": "Handlingsprogram 2027–2030, kommunedirektørens forslag: økonomisk utvikling",
+   "url": "https://pub.framsikt.net/2027/r%C3%A6lingen/bm-2027-hp_27-30#/generic/summary/prfrev",
+   "read_on": "2026-12-29"
+  },
+  "ra-hoved": {
+   "publisher": "Rælingen kommune",
+   "title": "Handlingsprogram 2027–2030, kommunedirektørens forslag: hovedtallene",
+   "url": "https://pub.framsikt.net/2027/r%C3%A6lingen/bm-2027-hp_27-30#/generic/summary/budsum",
+   "read_on": "2026-12-29"
+  },
+  "ra-invest": {
+   "publisher": "Rælingen kommune",
+   "title": "Handlingsprogram 2027–2030, kommunedirektørens forslag: investeringer",
+   "url": "https://pub.framsikt.net/2027/r%C3%A6lingen/bm-2027-hp_27-30#/generic/summary/investmentplan",
+   "read_on": "2026-12-29"
+  },
+  "ra-folk": {
+   "publisher": "Rælingen kommune",
+   "title": "Handlingsprogram 2027–2030, kommunedirektørens forslag: befolkningsutvikling",
+   "url": "https://pub.framsikt.net/2027/r%C3%A6lingen/bm-2027-hp_27-30#/generic/summary/popstat",
+   "read_on": "2026-12-29"
+  },
+  "ra-helse": {
+   "publisher": "Rælingen kommune",
+   "title": "Handlingsprogram 2027–2030, kommunedirektørens forslag: helse",
+   "url": "https://pub.framsikt.net/2027/r%C3%A6lingen/bm-2027-hp_27-30#/budsa/orgstructuremain/2",
+   "read_on": "2026-12-29"
+  },
+  "ra-mestring": {
+   "publisher": "Rælingen kommune",
+   "title": "Handlingsprogram 2027–2030, kommunedirektørens forslag: mestring",
+   "url": "https://pub.framsikt.net/2027/r%C3%A6lingen/bm-2027-hp_27-30#/budsa/orgstructuremain/3",
+   "read_on": "2026-12-29"
+  },
+  "ra-naer": {
+   "publisher": "Rælingen kommune",
+   "title": "Handlingsprogram 2027–2030, kommunedirektørens forslag: nærmiljø",
+   "url": "https://pub.framsikt.net/2027/r%C3%A6lingen/bm-2027-hp_27-30#/budsa/orgstructuremain/4",
+   "read_on": "2026-12-29"
+  },
+  "ra-svar": {
+   "publisher": "Rælingen kommune",
+   "title": "Handlingsprogram 2027–2030, kommunedirektørens forslag: spørsmål fra politikere og svar",
+   "url": "https://pub.framsikt.net/2027/r%C3%A6lingen/bm-2027-hp_27-30#/generic/summary/introduction/72aa1e59-e823-4738-aa4c-71ec22e8c198-cn",
+   "read_on": "2026-12-29"
+  },
+  "ra-verbal": {
+   "publisher": "Rælingen kommune",
+   "title": "Handlingsprogram 2027–2030, kommunedirektørens forslag: forslag til kommunestyrets behandling",
+   "url": "https://pub.framsikt.net/2027/r%C3%A6lingen/bm-2027-hp_27-30#/generic/summary/introduction/7ba30d9f-f805-45a6-ad01-3bebfe9d3b18-cn",
+   "read_on": "2026-12-29"
+  },
+  "ra-gebyr": {
+   "publisher": "Rælingen kommune",
+   "title": "Priser og gebyrer for 2027",
+   "url": "https://www.ralingen.kommune.no/article/priser-og-gebyrer-for-2027",
+   "read_on": "2026-12-29"
+  }
+ }
+}

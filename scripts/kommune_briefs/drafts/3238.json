@@ -1,0 +1,619 @@
+{
+ "state": "unread",
+ "rests_on": "council",
+ "written_on": "2026-12-29",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Kommunestyret snudde om eiendomsskatt. Nå gjenstår det å velge form, kutt og tempo",
+  "facts": [
+   "na-skatt",
+   "na-snu",
+   "na-fase"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret vedtok budsjettet 15. desember 2026. Det strøk flere kutt som kommunedirektøren foreslo, og betaler blant annet med mindre sparing i 2027.",
+   "facts": [
+    "na-vedtak",
+    "na-strok",
+    "na-sparing"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Kommunestyret vil innføre eiendomsskatt fra 2028. Så sent som i september ønsket det ikke å gå videre med skatten. Sats og utforming er ikke bestemt.",
+   "facts": [
+    "na-skatt",
+    "na-snu",
+    "na-sats"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Forslaget lå under kommunens eget mål for netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, i alle årene. Kommunestyret godtok et svakere resultat i 2027.",
+   "facts": [
+    "na-res",
+    "na-svakere"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Eiendomsskatt skal innføres",
+   "when": "Fra 2028",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret sluttet seg prinsipielt til skatten. En utredning skal komme i 2027, tidsnok til budsjettet for 2028.",
+    "facts": [
+     "na-skatt",
+     "na-utred"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Valget er 13. september 2027. Satsen skal settes sammen med budsjettet for 2028, trolig av det nye kommunestyret.",
+    "facts": [
+     "valg",
+     "na-sats"
+    ]
+   }
+  },
+  {
+   "title": "Nye innsparinger skal finnes underveis",
+   "when": "2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret vedtok et innsparingskrav for hvert område. Vesentlige endringer i tjenestene skal utredes og avgjøres politisk.",
+    "facts": [
+     "na-fase",
+     "na-politisk"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Oppvekst har det største kravet, og helse og mestring det nest største. Det er områdene der SSB venter flere barn og eldre: {pop:6-15:2030} fra 6 til 15 år og {pop:80+:2030} på 80 år og eldre i 2030, mot {pop:6-15:2026} og {pop:80+:2026} i 2026.",
+    "facts": [
+     "na-krav-o",
+     "na-krav-h",
+     "na-krav-s",
+     "pop:6-15:2030",
+     "pop:80+:2030",
+     "pop:6-15:2026",
+     "pop:80+:2026"
+    ]
+   }
+  },
+  {
+   "title": "Vann blir klart dyrere",
+   "when": "2027 og 2028",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen har beregnet at vanngebyret for en vanlig husstand øker med mer enn en firedel i 2027, og videre i 2028. Nye investeringer er hovedforklaringen i 2027.",
+    "facts": [
+     "na-vann",
+     "na-vann28"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Avløpsgebyret øker lite, men var høyere enn i landet i 2025. Si tidlig fra til innbyggerne.",
+    "facts": [
+     "na-avlop",
+     "gebyr"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Renter og avdrag tar mer av pengene",
+   "kind": "analyse",
+   "text": "Netto utgifter til renter og avdrag er ventet å øke med mer enn halvparten fra 2026 til 2030. Gjelden er i forslaget over kommunens egen grense i hele planen. Alt i 2025 var netto lånegjeld {key:net_loan_debt:2025} prosent av inntektene, mot {land:net_loan_debt:2025} i landet. Samtidig faller tilskuddet for bosetting av flyktninger. Reserven var større enn i landet, {key:free_reserve:2025} mot {land:free_reserve:2025} prosent.",
+   "facts": [
+    "na-finans",
+    "na-gjeld",
+    "key:net_loan_debt:2025",
+    "land:net_loan_debt:2025",
+    "na-integ",
+    "key:free_reserve:2025",
+    "land:free_reserve:2025"
+   ]
+  },
+  {
+   "title": "Skolen får pengene først, sykehjemmet senere",
+   "kind": "analyse",
+   "text": "Planen har de største summene til Maura skole i 2027 og 2028. Det meste til flere plasser på sykehjemmet kommer i 2029. Andelen på 80 år og eldre på institusjon var lavere enn i landet i 2025, og kommunen skriver at det blir flere pasienter med store behov.",
+   "facts": [
+    "na-maura",
+    "na-sykehjem",
+    "inst",
+    "na-press"
+   ]
+  },
+  {
+   "title": "Innbyggerne betaler mer for vann, men mye arbeid er utsatt",
+   "kind": "analyse",
+   "text": "Kommunedirektøren tok ned investeringene i vann og avløp med omtrent en tredel. Det ble skrevet åpent at risikoen for svikt er kjent. Andelen vann som lekker ut, var høyere enn i landet i 2025, og en mindre andel av vannledningene ble fornyet.",
+   "facts": [
+    "na-vakutt",
+    "na-svikt",
+    "na-vann",
+    "lekk",
+    "vannror"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan skal eiendomsskatten utformes?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunestyret vil ha en sosialt rettferdig skatt, og har bedt om å få se flere modeller.",
+    "facts": [
+     "na-rett",
+     "na-utform"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Bruk Skatteetatens verdier for boliger",
+     "gives": "Kan gi en enklere og billigere innføring enn egen taksering.",
+     "costs": "Dere får mindre kontroll over verdiene skatten bygger på.",
+     "facts": [
+      "na-utform"
+     ]
+    },
+    {
+     "field": "Fordeling",
+     "title": "Gi bunnfradrag",
+     "gives": "Kan skjerme dem som bor i de rimeligste boligene.",
+     "costs": "Gir mindre inntekter, eller høyere skatt for andre.",
+     "facts": [
+      "na-skjerm"
+     ]
+    },
+    {
+     "field": "Innsyn",
+     "title": "Bestem på forhånd hva pengene skal gå til, og når skatten skal vurderes avviklet",
+     "gives": "Kan gjøre det lettere å se om løftene holdes.",
+     "costs": "Binder dere hvis renter eller behov endrer seg.",
+     "facts": [
+      "na-avvikle",
+      "na-skattformal"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvor skal de nye innsparingene hentes?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kravet er vedtatt, men tiltakene skal først utredes. Kommunestyret har alt skjermet flere tilbud fra kutt.",
+    "facts": [
+     "na-fase",
+     "na-politisk",
+     "na-strok"
+    ]
+   },
+   "options": [
+    {
+     "field": "Ledelse",
+     "title": "Prøv felles ledelse for barnehage og skole",
+     "gives": "Kan gi færre lederstillinger og bedre bruk av folk.",
+     "costs": "Lederne kan få mindre tid til hvert sted.",
+     "facts": [
+      "na-felles"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Bruk digital hjemmesykepleie der det passer",
+     "gives": "Kan spare reiser og gi mer tid til dem som trenger besøk.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "na-digital"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Løs flere helseoppgaver sammen med nabokommunene",
+     "gives": "Kan gi fagfolk som er vanskelige å skaffe alene.",
+     "costs": "Dere styrer mindre selv, og utredningen er først ferdig i 2028.",
+     "facts": [
+      "na-regional",
+      "na-rekrutt"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva gjør dere til sykehjemmet er utvidet?",
+   "when": "2027 til 2029",
+   "why": {
+    "kind": "analyse",
+    "text": "SSB venter flere på 80 år og eldre før de nye plassene kan stå klare.",
+    "facts": [
+     "pop:80+:2026",
+     "pop:80+:2030",
+     "na-sykehjem"
+    ]
+   },
+   "options": [
+    {
+     "field": "Omsorg",
+     "title": "La private, ideelle og frivillige gi flere tilbud",
+     "gives": "Kan gi flere plasser og mer å velge mellom.",
+     "costs": "Krever avtaler, penger og god oppfølging av kvaliteten.",
+     "facts": [
+      "na-private"
+     ]
+    },
+    {
+     "field": "Forebygging",
+     "title": "Bygg videre på hjemmebesøkene til eldre",
+     "gives": "Kan fange opp behov tidlig.",
+     "costs": "Koster tid nå, og virkningen er usikker.",
+     "facts": [
+      "na-besok"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Ta med dagtilbud når sykehjemmet planlegges",
+     "gives": "Kan avlaste familier og utsette behovet for plass.",
+     "costs": "Større bygg gir mer lån, og gjelden er alt høy.",
+     "facts": [
+      "na-mulighet",
+      "na-gjeld"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Tallene for resultat, gjeld, gebyrer og bygg er fra kommunedirektørens forslag. Investeringene ble vedtatt uten endringer, men vi har ikke funnet en ny samlet tabell etter vedtaket.",
+  "Vi har lest kortversjonen av protokollen, med vedtakene. Hvordan partiene stemte, og hva høringssvarene sa, har vi ikke lest."
+ ],
+ "own_facts": {
+  "na-vedtak": {
+   "source": "na-prot",
+   "statement": "Kommunestyret vedtok handlingsplanen for 2027–2030 og budsjettet for 2027 den 15. desember 2026, med endringer i forslaget fra kommunedirektøren.",
+   "quotes": [
+    "Vedtak i Kommunestyret - 15.12.2026 - sak 26/139 Kommunedirektørens forslag til handlingsprogram 2027-2030 og budsjett 2027, med de endringer som ble vedtatt i møte"
+   ]
+  },
+  "na-strok": {
+   "source": "na-prot",
+   "statement": "Kommunestyret strøk blant annet kutt i skole og SFO, tilrettelagte tjenester, rus og psykisk helse, kultur og idrett.",
+   "quotes": [
+    "3 Følgende kutt gjennomføres ikke:",
+    "Vi ønsker ikke kutt i svømmeopplæring, innkjøp av undervisningsmateriell, utsette å gi elevene PC eller å redusere åpningstider på SFO.",
+    "Vi ønsker å beholde våre rusforebyggende konsulenter, dagaktivitet og utekontakter."
+   ]
+  },
+  "na-sparing": {
+   "source": "na-prot",
+   "statement": "De økte utgiftene i 2027 dekkes med mindre avsetning til disposisjonsfondet.",
+   "quotes": [
+    "Økningen i driftsrammene finansieres med redusert avsetning til disposisjonsfond på 8,190 millioner kroner i 2027."
+   ]
+  },
+  "na-svakere": {
+   "source": "na-prot",
+   "statement": "Kommunestyret godtok et svakere driftsresultat i 2027 for å skjerme tilbud.",
+   "quotes": [
+    "I 2027 aksepterer vi et svakere driftsresultat for å skjerme prioriterte tilbud og forberede et mer varig inntektsgrunnlag."
+   ]
+  },
+  "na-skatt": {
+   "source": "na-prot",
+   "statement": "Kommunestyret slutter seg prinsipielt til at eiendomsskatt innføres fra skatteåret 2028.",
+   "quotes": [
+    "Kommunestyret slutter seg prinsipielt til at eiendomsskatt innføres i Nannestad fra skatteåret 2028."
+   ]
+  },
+  "na-snu": {
+   "source": "na-ord",
+   "statement": "I september 2026 ønsket ikke kommunestyret å gå videre med forberedelser til eiendomsskatt fra 2028.",
+   "quotes": [
+    "Kommunestyrets behandling 22. september 2026 ga føringer for det videre økonomiske arbeidet. Kommunestyret besluttet at det på nåværende tidspunkt ikke er ønskelig å gå videre med forberedelser til innføring av eiendomsskatt fra 2028."
+   ]
+  },
+  "na-sats": {
+   "source": "na-prot",
+   "statement": "Skattesatsen er ikke fastsatt. Den skal settes i forbindelse med budsjettet for skatteåret.",
+   "quotes": [
+    "Dette vedtaket fastsetter ikke en konkret skattesats. Sats og øvrige regler fastsettes i forbindelse med budsjettet for det kommende skatteåret."
+   ]
+  },
+  "na-utred": {
+   "source": "na-prot",
+   "statement": "Utredningen om eiendomsskatt skal legges fram i 2027, tidsnok til behandlingen av budsjettet for 2028.",
+   "quotes": [
+    "Kommunedirektøren legger fram utredningen for kommunestyret i løpet av 2027, tidsnok til behandling av budsjettet for 2028."
+   ]
+  },
+  "na-rett": {
+   "source": "na-prot",
+   "statement": "Kommunestyret vil at skatten skal være sosialt rettferdig.",
+   "quotes": [
+    "Eiendomsskatten skal utformes på en sosialt rettferdig måte"
+   ]
+  },
+  "na-utform": {
+   "source": "na-prot",
+   "statement": "Utredningen skal vise flere måter å fastsette grunnlaget på: kommunal taksering, Skatteetatens formuesgrunnlag eller en modell etter areal.",
+   "quotes": [
+    "Kommunedirektøren bes utrede hvordan ordningen kan utformes, herunder ulike metoder for å fastsette skattegrunnlaget, ved kommunal taksering eller Skatteetatens formuesgrunnlag, eller en arealbasert modell."
+   ]
+  },
+  "na-skjerm": {
+   "source": "na-prot",
+   "statement": "Utredningen skal vurdere bunnfradrag, fritak og andre måter å skjerme på.",
+   "quotes": [
+    "Utredningen skal også vurdere aktuelle skjermingstiltak, herunder bunnfradrag, fritak og andre tiltak innenfor lovens rammer."
+   ]
+  },
+  "na-avvikle": {
+   "source": "na-prot",
+   "statement": "Skatten skal avvikles så fort det er økonomisk grunnlag for det.",
+   "quotes": [
+    "Eiendomsskatten avvikles så fort det er økonomisk grunnlag for det."
+   ]
+  },
+  "na-skattformal": {
+   "source": "na-prot",
+   "statement": "Skatten skal sikre prioriterte tjenester, styrke bufferen og gi mer egne penger til investeringer.",
+   "quotes": [
+    "Eiendomsskatt fra 2028 skal bidra til å sikre prioriterte tjenester, styrke kommunens økonomiske buffer og øke egenfinansieringen av nødvendige investeringer."
+   ]
+  },
+  "na-fase": {
+   "source": "na-prot",
+   "statement": "Kommunestyret fordelte innsparingskravet i neste del av omstillingen på områdene.",
+   "quotes": [
+    "Innsparingskravet fordeles på rammeområdene slik det framgår av dette budsjettforslaget 2027–2030."
+   ]
+  },
+  "na-politisk": {
+   "source": "na-prot",
+   "statement": "Tiltak som endrer tjenestene vesentlig, skal utredes og legges fram til politisk behandling.",
+   "quotes": [
+    "Kommunedirektøren skal legge fram utredede forslag til politisk behandling når tiltak innebærer vesentlige endringer i tjenestenivå, tilgjengelighet eller tjenestestruktur."
+   ]
+  },
+  "na-krav-o": {
+   "source": "na-opp",
+   "statement": "Oppvekst fikk det største innsparingskravet i neste del av omstillingen i 2027.",
+   "quotes": [
+    "Beskrivelse tiltak | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "O5 – Fase 2: Omstilling og effektivisering – OppvekstLenke åpnes i sprettoppvindu | -6 500 | -6 500 | -6 500 | -6 500"
+   ]
+  },
+  "na-krav-h": {
+   "source": "na-helse",
+   "statement": "Helse og mestring fikk det nest største innsparingskravet i neste del av omstillingen i 2027.",
+   "quotes": [
+    "Beskrivelse tiltak | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "H7 – Fase 2: Omstilling og effektivisering – Helse og mestringLenke åpnes i sprettoppvindu | -5 000 | -5 000 | -5 000 | -5 000"
+   ]
+  },
+  "na-krav-s": {
+   "source": "na-samf",
+   "statement": "Samfunn, kultur og inkludering fikk et lavere innsparingskrav i neste del av omstillingen enn oppvekst og helse.",
+   "quotes": [
+    "Beskrivelse tiltak | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "SKI 8 – Fase 2: Omstilling og effektivisering – Samfunn, kultur og inkluderingLenke åpnes i sprettoppvindu | -3 000 | -3 000 | -3 000 | -3 000"
+   ]
+  },
+  "na-felles": {
+   "source": "na-prot",
+   "statement": "Kommunestyret vil ha utredet én felles virksomhetsleder for barnehage og skole.",
+   "quotes": [
+    "Vi ber derfor kommunedirektøren utrede muligheten for å samle barnehage og skole under én felles virksomhetsleder."
+   ]
+  },
+  "na-private": {
+   "source": "na-prot",
+   "statement": "Kommunestyret vil vite hvordan private, ideelle og frivillige kan gi mer kapasitet i eldreomsorgen.",
+   "quotes": [
+    "Vurderingen skal særlig belyse hvordan andre aktører kan bidra til økt kapasitet, større mangfold og valgfrihet, innovative løsninger og bedre ressursutnyttelse, samt understøtte målet om at flere eldre skal kunne bo trygt hjemme lengst mulig."
+   ]
+  },
+  "na-besok": {
+   "source": "na-prot",
+   "statement": "Kommunestyret ønsket å beholde hjemmebesøk hos eldre i midten av syttiårene.",
+   "quotes": [
+    "Vi ønsker å beholde kreftkoordinator i full stilling og å kunne gjennomføre hjemmebesøk hos 75-åringer."
+   ]
+  },
+  "na-res": {
+   "source": "na-utv",
+   "statement": "I kommunedirektørens forslag nås ikke målet for netto driftsresultat i noe år i planen.",
+   "quotes": [
+    "Kommunens måltall om et netto driftsresultat på 1,75 % av sum driftsinntekter nås ikke i planperioden, men det er forventet positive resultater med en nedadgående trend fra 0,7 % i 2027 til 0,4 % i 2030."
+   ]
+  },
+  "na-gjeld": {
+   "source": "na-utv",
+   "statement": "I kommunedirektørens forslag er netto lånegjeld over kommunens egen grense i alle årene fra 2027 til 2030.",
+   "quotes": [
+    "Tabell | KOSTRA 2022 | KOSTRA 2023 | KOSTRA 2024 | KOSTRA 2025 | Budsjett 2026 | Økplan 2027 | Økplan 2028 | Økplan 2029 | Økplan 2030",
+    "Nannestad | 99,3 % | 112,2 % | 110,8 % | 107,5 % | 116,6 % | 129,9 % | 131,8 % | 134,9 % | 130,1 %",
+    "Handlingsregel | 100,0 % | 100,0 % | 100,0 % | 100,0 % | 100,0 % | 100,0 % | 100,0 % | 100,0 % | 100,0 %"
+   ]
+  },
+  "na-finans": {
+   "source": "na-ord",
+   "statement": "Netto finansutgifter er i forslaget budsjettert å øke med mer enn halvparten fra 2026 til 2030.",
+   "quotes": [
+    "Netto finansutgifter er budsjettert å øke fra om lag 111 millioner kroner i 2026 til 176 millioner kroner i 2030."
+   ]
+  },
+  "na-integ": {
+   "source": "na-tall",
+   "statement": "Tilskuddet for bosetting av flyktninger faller. Kommunen har mistet flere titalls millioner kroner på to år.",
+   "quotes": [
+    "Beløpet ble redusert med 15 mill. i 2026 og med ytterligere 14 mill. i 2027, som følge av reduserte tilskuddsmidler fra IMDI."
+   ]
+  },
+  "na-vann": {
+   "source": "na-selv",
+   "statement": "Vanngebyret er beregnet å øke med mer enn en firedel fra 2026 til 2027. Nye investeringer er hovedforklaringen.",
+   "quotes": [
+    "Tjeneste | 2026 (kr) | 2027 (kr) | Endring | Hovedforklaring |",
+    "Vann | 6 049 | 7 672 | +26,8% | Nye investeringer gir 8,5 mill. kr mer i kapitalkostnader |"
+   ]
+  },
+  "na-vann28": {
+   "source": "na-selv",
+   "statement": "Vanngebyret er beregnet å øke videre i 2028.",
+   "quotes": [
+    "Vann øker med ytterligere 18,8 % i 2028 (til 9 115 kr) når investeringene får full effekt."
+   ]
+  },
+  "na-avlop": {
+   "source": "na-selv",
+   "statement": "Avløpsgebyret er beregnet å øke lite i 2027.",
+   "quotes": [
+    "Avløp | 11 513 | 11 656 | +1,2% | Høyere kapitalkostnader, lavere kjøp av tjenester |"
+   ]
+  },
+  "na-vakutt": {
+   "source": "na-ord",
+   "statement": "Kommunedirektøren tok ned investeringene i vann og avløp i planen med omtrent en tredel.",
+   "quotes": [
+    "Dette er særlig relevant innenfor vann og avløp, der investeringsnivået er redusert med fra 209 millioner kroner til 136 millioner kroner i økonomiplanperioden."
+   ]
+  },
+  "na-svikt": {
+   "source": "na-ord",
+   "statement": "Kommunedirektøren skriver at behovene ikke forsvinner når investeringer utsettes, og at risikoen ved å vente er kjent.",
+   "quotes": [
+    "Behov for vedlikehold, oppgradering og utskifting av anlegg og infrastruktur forsvinner ikke når investeringer utsettes. Når vi kjenner til behovene, kjenner vi også til risikoen ved å vente."
+   ]
+  },
+  "na-maura": {
+   "source": "na-inv",
+   "statement": "Planen har store summer til flere plasser på Maura skole i 2027 og 2028.",
+   "quotes": [
+    "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30",
+    "Maura skole - økt skolekapasitetLenke åpnes i Sprettoppvindu | 128 228 | 85 000 | 0 | 0 | 213 228"
+   ]
+  },
+  "na-sykehjem": {
+   "source": "na-inv",
+   "statement": "Det meste av pengene til flere plasser på Nannestad sykehjem ligger i 2029.",
+   "quotes": [
+    "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30",
+    "Kapasitetsutvidelse Nannestad sykehjemLenke åpnes i Sprettoppvindu | 1 000 | 0 | 150 000 | 0 | 151 000"
+   ]
+  },
+  "na-press": {
+   "source": "na-helse",
+   "statement": "Kommunen skriver at flere eldre gir press på hjemmetjenester og sykehjem, og at det stadig blir flere pasienter med ressurskrevende behov.",
+   "quotes": [
+    "Demografisk utvikling på antall eldre, som gir press på både hjemmebaserte tjenester og sykehjemsplasser. Det er stadig og kontinuerlig flere pasienter med ressurskrevende behov"
+   ]
+  },
+  "na-digital": {
+   "source": "na-helse",
+   "statement": "Digital hjemmesykepleie skal innføres i løpet av 2027.",
+   "quotes": [
+    "Digital hjemmesykepleie innføres brukt i løpet av 2027."
+   ]
+  },
+  "na-regional": {
+   "source": "na-helse",
+   "statement": "Nannestad er med i en utredning om felles helsetjenester på Øvre Romerike. Den skal være ferdig i 2028.",
+   "quotes": [
+    "Nannestad, Helse og mestring, deltar i utredning “Felles regionale helsetjenester” med til sammen 6 delprosjekter. Arbeidet skal ferdigstilles i 2028"
+   ]
+  },
+  "na-rekrutt": {
+   "source": "na-helse",
+   "statement": "Alle tjenester med turnus har problemer med å skaffe helsepersonell.",
+   "quotes": [
+    "Alle tjenester med turnusarbeid opplever utfordringer med å rekruttere helse- og omsorgspersonell"
+   ]
+  },
+  "na-mulighet": {
+   "source": "na-helse",
+   "statement": "En studie av sykehjem og heldøgns omsorgsplasser er i gang. Den ser også på dagtilbud for dem som bor hjemme.",
+   "quotes": [
+    "Mulighetsstudie for sykehjem og heldøgns omsorgsplasser er i gang satt."
+   ]
+  }
+ },
+ "own_sources": {
+  "na-prot": {
+   "publisher": "Nannestad kommune",
+   "title": "Møteprotokoll, kommunestyret 15. desember 2026, kortversjon med vedtak om budsjett 2027 og handlingsplan 2027–2030",
+   "url": "https://www.nannestad.kommune.no/contentassets/c644038a18fa434d9588c61710f68f90/kortversjon-av-kommunestyrets-protokoll-kun-med-vedtak-15.12.2026.pdf",
+   "read_on": "2026-12-29"
+  },
+  "na-ord": {
+   "publisher": "Nannestad kommune",
+   "title": "Kommunedirektørens forslag til handlingsprogram 2027–2030 og budsjett 2027: innledning",
+   "url": "https://pub.framsikt.net/2027/nannestad/bm-2027-okonomiplan_2027-2030#/generic/summary/introduction/0cad4644-30bd-4664-8004-438aa80c0771-cn",
+   "read_on": "2026-12-29"
+  },
+  "na-utv": {
+   "publisher": "Nannestad kommune",
+   "title": "Kommunedirektørens forslag til handlingsprogram 2027–2030 og budsjett 2027: økonomisk utvikling",
+   "url": "https://pub.framsikt.net/2027/nannestad/bm-2027-okonomiplan_2027-2030#/generic/summary/prfrev",
+   "read_on": "2026-12-29"
+  },
+  "na-tall": {
+   "publisher": "Nannestad kommune",
+   "title": "Kommunedirektørens forslag til handlingsprogram 2027–2030 og budsjett 2027: hovedtallene",
+   "url": "https://pub.framsikt.net/2027/nannestad/bm-2027-okonomiplan_2027-2030#/generic/summary/budsum",
+   "read_on": "2026-12-29"
+  },
+  "na-inv": {
+   "publisher": "Nannestad kommune",
+   "title": "Kommunedirektørens forslag til handlingsprogram 2027–2030 og budsjett 2027: investeringer",
+   "url": "https://pub.framsikt.net/2027/nannestad/bm-2027-okonomiplan_2027-2030#/generic/summary/investmentplan",
+   "read_on": "2026-12-29"
+  },
+  "na-selv": {
+   "publisher": "Nannestad kommune",
+   "title": "Kommunedirektørens forslag til handlingsprogram 2027–2030 og budsjett 2027: selvkost",
+   "url": "https://pub.framsikt.net/2027/nannestad/bm-2027-okonomiplan_2027-2030#/generic/summary/43120367-753d-4d98-96e2-e44b8abdbb71-cn",
+   "read_on": "2026-12-29"
+  },
+  "na-opp": {
+   "publisher": "Nannestad kommune",
+   "title": "Kommunedirektørens forslag til handlingsprogram 2027–2030 og budsjett 2027: Oppvekst",
+   "url": "https://pub.framsikt.net/2027/nannestad/bm-2027-okonomiplan_2027-2030#/budsa/orgstructuremain/4",
+   "read_on": "2026-12-29"
+  },
+  "na-helse": {
+   "publisher": "Nannestad kommune",
+   "title": "Kommunedirektørens forslag til handlingsprogram 2027–2030 og budsjett 2027: Helse og mestring",
+   "url": "https://pub.framsikt.net/2027/nannestad/bm-2027-okonomiplan_2027-2030#/budsa/orgstructuremain/5",
+   "read_on": "2026-12-29"
+  },
+  "na-samf": {
+   "publisher": "Nannestad kommune",
+   "title": "Kommunedirektørens forslag til handlingsprogram 2027–2030 og budsjett 2027: Samfunn, kultur og inkludering",
+   "url": "https://pub.framsikt.net/2027/nannestad/bm-2027-okonomiplan_2027-2030#/budsa/orgstructuremain/7",
+   "read_on": "2026-12-29"
+  }
+ }
+}

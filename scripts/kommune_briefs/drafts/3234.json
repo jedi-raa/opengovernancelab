@@ -1,0 +1,588 @@
+{
+ "state": "unread",
+ "rests_on": "council",
+ "written_on": "2026-12-29",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Gjelden vokser langt over deres eget tak, og to private barnehager er varslet lagt ned",
+  "facts": [
+   "lu-gjeld",
+   "lu-bhg"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret vedtok budsjettet 17. desember 2026. Nye tiltak for hjemmetjeneste, skole og barnehage betales i hovedsak med mer penger fra staten.",
+   "facts": [
+    "lu-vedtak",
+    "lu-stat"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Planen gir et netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, under kommunens eget mål i 2027. I 2030 er det ventet å bli negativt.",
+   "facts": [
+    "lu-res"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Tre valg haster: hvor barna skal få barnehageplass, hvordan eldre får hjelp før et nytt sykehjem kan stå klart, og hva som skal bygges først.",
+   "facts": [
+    "lu-bhg",
+    "lu-sykehjem",
+    "lu-gjeld"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "To private barnehager er varslet lagt ned",
+   "when": "Fra høsten 2027",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret har bedt om en utredning så raskt som mulig i 2027, slik at tiltak kan settes i verk før høsten.",
+    "facts": [
+     "lu-bhg",
+     "lu-bhg-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "SSB venter nesten like mange små barn framover: {pop:1-5:2026} fra 1 til 5 år i 2026 og {pop:1-5:2030} i 2030. Mange av plassene må trolig erstattes.",
+    "facts": [
+     "pop:1-5:2026",
+     "pop:1-5:2030",
+     "lu-bhg"
+    ]
+   }
+  },
+  {
+   "title": "Mer penger til langtidsplasser hvert år",
+   "when": "2027 til 2030",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Planen øker pengene til langtidsplasser hvert år. I 2026 kjøpte kommunen ti plasser utenfor eget senter.",
+    "facts": [
+     "lu-plass",
+     "lu-kjop"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030.",
+    "facts": [
+     "pop:80+:2026",
+     "pop:80+:2030"
+    ]
+   }
+  },
+  {
+   "title": "Høyere gebyrer for vann og avløp",
+   "when": "2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen skriver at gebyrene for vann og avløp får en større økning i 2027. Brukerne skal dekke det tjenesten koster.",
+    "facts": [
+     "lu-gebyr"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Begge gebyrene var høyere enn i landet i 2025.",
+    "facts": [
+     "gebyr",
+     "vanngebyr",
+     "lu-gebyr"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Utvalget bak NOU 2026: 12 mener at små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Lunner utreder alt mer samarbeid med Nittedal, Gran og Jevnaker. Ta med erfaringene derfra i høringssvaret.",
+    "facts": [
+     "lu-nabo",
+     "nou-frist"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Sparepengene når målet, men gjelden går feil vei",
+   "kind": "analyse",
+   "text": "Disposisjonsfondet, sparepengene, er ventet å holde seg over målet i hele planen. Gjelden er ventet å øke hvert år. Alt i 2025 var netto lånegjeld {key:net_loan_debt:2025} prosent av inntektene, mot {land:net_loan_debt:2025} i landet. Renter og avdrag er ventet å koste flere titalls millioner kroner mer i 2030 enn i 2027. Noe av gjelden gjelder vann og avløp, som gebyrene betaler.",
+   "facts": [
+    "lu-fond",
+    "lu-gjeld",
+    "key:net_loan_debt:2025",
+    "land:net_loan_debt:2025",
+    "lu-finans",
+    "lu-va"
+   ]
+  },
+  {
+   "title": "Mangel på sykehjemsplasser merkes i hjemmetjenesten",
+   "kind": "analyse",
+   "text": "Timene i hjemmetjenesten økte med mer enn en femdel fra august 2025 til august 2026. Kommunen skriver at mangel på langtidsplasser gjør driften vanskeligere. Andelen på 80 år og eldre på institusjon var lavere enn i landet i 2025. Det meste av pengene til nytt sykehjem kommer først i 2030.",
+   "facts": [
+    "lu-timer",
+    "lu-mangel",
+    "inst",
+    "lu-sykehjem"
+   ]
+  },
+  {
+   "title": "Mye vann lekker ut, og det store vannverket kommer sent",
+   "kind": "analyse",
+   "text": "Andelen vann som lekker ut, var høyere enn i landet i 2025, men lavere enn i 2024. Mindre av avløpsnettet ble fornyet enn i landet. Samtidig planlegger dere et nytt vannverk med Gran, med de største utgiftene i 2029 og 2030.",
+   "facts": [
+    "lekk",
+    "ror",
+    "lu-vannverk",
+    "lu-gran"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan skal dere sikre barnehageplasser i nord?",
+   "when": "Våren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunestyret vil ha svar som kan virke før høsten 2027.",
+    "facts": [
+     "lu-bhg-frist"
+    ]
+   },
+   "options": [
+    {
+     "field": "Barnehage",
+     "title": "Driv Grindvoll barnehage videre inntil behovet er klart",
+     "gives": "Kan gi plasser i nord mens dere utreder.",
+     "costs": "Koster drift av et bygg til, og løser ikke behovet på lang sikt.",
+     "facts": [
+      "lu-grindvoll"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Finn en løsning med eierne av de private barnehagene",
+     "gives": "Kan bevare tilbudet familiene kjenner.",
+     "costs": "Krever trolig mer tilskudd, og dere må vite hva reglene tillater.",
+     "facts": [
+      "lu-dialog"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Undersøk om barnehagen på Grua kan ta flere barn",
+     "gives": "Kan bruke penger som alt ligger i planen.",
+     "costs": "Blir neppe ferdig til høsten 2027, og kan gi lengre vei for noen.",
+     "facts": [
+      "lu-grua"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal eldre få hjelp før et nytt sykehjem står klart?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kjøpte plasser gir betydelige kostnader, og hjemmetjenesten har fått mange flere timer.",
+    "facts": [
+     "lu-skjermet",
+     "lu-timer"
+    ]
+   },
+   "options": [
+    {
+     "field": "Omsorg",
+     "title": "Lag en skjermet avdeling i egne lokaler",
+     "gives": "Kan erstatte noen av de dyre kjøpte plassene.",
+     "costs": "Krever ombygging og fagfolk som er vanskelige å få tak i.",
+     "facts": [
+      "lu-skjermet",
+      "lu-rekrutt"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Bruk digitalt tilsyn hos flere som bor hjemme",
+     "gives": "Kan gi trygghet og spare reiser for ansatte.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "lu-komp"
+     ]
+    },
+    {
+     "field": "Forebygging",
+     "title": "Utvid dagsenteret, som er fullt",
+     "gives": "Kan avlaste pårørende og utsette behovet for sykehjem.",
+     "costs": "Koster penger nå, og virkningen er usikker.",
+     "facts": [
+      "lu-dag"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal bygges først når gjelden alt er over taket?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Nytt sykehjem og en felles ungdomsskole har store summer i 2030. Legekontor på Roa kommer før.",
+    "facts": [
+     "lu-sykehjem",
+     "lu-ungdom",
+     "lu-lege",
+     "lu-gjeld"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Bruk overskudd til å låne mindre når fondet er over målet",
+     "gives": "Kan dempe rentene.",
+     "costs": "Mindre til reserver, og planen har underskudd i 2030.",
+     "facts": [
+      "lu-regel",
+      "lu-res"
+     ]
+    },
+    {
+     "field": "Vedlikehold",
+     "title": "La den nye vedlikeholdsplanen avgjøre rekkefølgen",
+     "gives": "Kan vise hva som haster før dere låner.",
+     "costs": "Arbeidet tar tid, og nye behov kan komme fram.",
+     "facts": [
+      "lu-vedl"
+     ]
+    },
+    {
+     "field": "Skole",
+     "title": "Avgjør ungdomsskolen før dere ruster opp flere skolebygg",
+     "gives": "Kan hindre at penger går til bygg som får ny bruk.",
+     "costs": "Elever og ansatte må vente, og en felles skole kan gi lengre vei.",
+     "facts": [
+      "lu-ungdom",
+      "lu-lub"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har lest vedtaket i kommunens digitale plan og nyhetssaken om møtet, men ikke møteprotokollen.",
+  "Teksten i planen oppgir større bruk av fondet i 2029 og 2030 enn tabellen i vedtaket. Vi har brukt tabellen.",
+  "Kildene vi leste, sier ikke hvilke to private barnehager det gjelder, eller hvor mange plasser de har."
+ ],
+ "own_facts": {
+  "lu-vedtak": {
+   "source": "lu-nytt",
+   "statement": "Kommunestyret vedtok budsjettet for 2027 og økonomiplanen 17. desember 2026.",
+   "quotes": [
+    "I dag vedtok kommunestyret budsjett for 2027 og økonomi- og handlingsplan for fireårsperioden.",
+    "Opptak av direktesending fra kommunestyrets behandling 17. desember"
+   ]
+  },
+  "lu-stat": {
+   "source": "lu-nytt",
+   "statement": "Kommunestyret styrket blant annet hjemmetjenesten, forebygging i grunnskolen og grunnbemanningen i barnehagene. De nye tiltakene betales i hovedsak med økte statlige tilskudd.",
+   "quotes": [
+    "Finansieringen av de nye tiltakene skjer i hovedsak gjennom økte statlige tilskudd som har kommet gjennom statsbudsjettet",
+    "styrke hjemmetjenesten og bemanningen på tildeling.",
+    "I barnehagene skal grunnbemanningen styrkes slik at pedagogiske leder får tatt ut plantid."
+   ]
+  },
+  "lu-res": {
+   "source": "lu-utv",
+   "statement": "Netto driftsresultat er i planen under målet i 2027 og negativt i 2030.",
+   "quotes": [
+    "Indikatornavn | Målsetting | Økonomiplan 2027 | Økonomiplan 2030",
+    "Netto driftsresultat i % av brutto driftsinntekter | 1,75 % | 1,10 % | -1,20 %"
+   ]
+  },
+  "lu-gjeld": {
+   "source": "lu-utv",
+   "statement": "Kommunen skriver at gjelden er for høy og vil vokse. Netto lånegjeld er i planen langt over kommunens mål i 2027 og enda høyere i 2030.",
+   "quotes": [
+    "Netto lånegjeld i % av brutto driftsinntekter | 85,0 % | 116,5 % | 154,2 %",
+    "Kommunen har for høy gjeld, mens disposisjonsfondet nå er innenfor handlingsreglene. Vi venter at disposisjonsfondet vil ha et tilfredsstillende nivå i hele økonomiplanperioden, mens gjelden vil vokse.",
+    "Lunner Kommune | 103,1 % | 102,2 % | 99,0 % | 96,4 % | 103,2 % | 116,5 % | 125,4 % | 141,2 % | 154,2 %"
+   ]
+  },
+  "lu-fond": {
+   "source": "lu-utv",
+   "statement": "Disposisjonsfondet er ventet å ligge over kommunens mål i hele planen.",
+   "quotes": [
+    "Forslag til økonomiplan innebærer at disposisjonsfondet vil være over måltallet på 8 prosent i hele perioden."
+   ]
+  },
+  "lu-regel": {
+   "source": "lu-utv",
+   "statement": "Når fondet har nådd målet, kan overskudd gå til å betale ned gjeld eller låne mindre. Dette er ikke lagt inn i planen.",
+   "quotes": [
+    "Når måltallet på 8 prosent er nådd, kan netto driftsresultat benyttes til å nedbetale gjeld eller redusere låneopptak i istedenfor å øke disposisjonsfondet. Dette er ikke innarbeidet i tabellen."
+   ]
+  },
+  "lu-finans": {
+   "source": "lu-tall",
+   "statement": "Netto utgifter til renter og avdrag øker i planen med flere titalls millioner kroner fra 2027 til 2030.",
+   "quotes": [
+    "| Regnskap 2025 | Oppr. bud. i fjor 2026 | Rev. bud. i fjor 2026 | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Netto finansinntekter/finansutgifter | 69 852 | 74 100 | 71 940 | 81 496 | 93 788 | 103 740 | 113 928"
+   ]
+  },
+  "lu-va": {
+   "source": "lu-utv",
+   "statement": "Tallene for gjeld har også med lån til vann og avløp, som brukerne betaler gjennom gebyrer.",
+   "quotes": [
+    "En del av investeringene ligger innenfor selvkostområdene vann og avløp, som finansieres gjennom gebyrer fra brukerne. Handlingsregelen for gjeldsgrad inkluderer også investeringer til selvkostområdene."
+   ]
+  },
+  "lu-bhg": {
+   "source": "lu-verbal",
+   "statement": "To private barnehager er varslet lagt ned fra høsten 2027. Kommunestyret har bedt om en utredning av tilbudet i hele kommunen.",
+   "quotes": [
+    "sett i lys av den varslede nedleggelsen av to private barnehager fra høsten 2027."
+   ]
+  },
+  "lu-bhg-frist": {
+   "source": "lu-verbal",
+   "statement": "Kommunestyret vil ha utredningen så raskt som mulig i 2027, slik at tiltak kan settes i verk før høsten 2027.",
+   "quotes": [
+    "Kommunestyret ber om at utredningen legges fram så raskt som mulig i 2027, og at det arbeides med nødvendig framdrift slik at aktuelle tiltak kan vurderes og eventuelt iverksettes før høsten 2027."
+   ]
+  },
+  "lu-grindvoll": {
+   "source": "lu-verbal",
+   "statement": "Kommunestyret vil ha vurdert om den kommunale Grindvoll barnehage kan drives videre inntil videre, fordi det trengs plasser i nord.",
+   "quotes": [
+    "Kommunedirektøren bes vurdere muligheten for å videreføre kommunal drift av Grindvoll barnehage inntil videre, sett i lys av behovet for barnehageplasser i den nordre delen av kommunen og usikkerheten knyttet til framtidig kapasitet."
+   ]
+  },
+  "lu-dialog": {
+   "source": "lu-verbal",
+   "statement": "Kommunestyret har bedt om samtaler med eierne av de private barnehagene, og om en ny vurdering av hva reglene tillater av ekstra tilskudd.",
+   "quotes": [
+    "Kommunedirektøren bes gå i dialog med de aktuelle private barnehagene og deres eiere for å undersøke om det finnes løsninger som kan bidra til å opprettholde eller videreføre barnehagedriften.",
+    "Kommunedirektøren bes på nytt utrede hvilke muligheter kommunen har innenfor gjeldende lov- og forskriftsverk til å benytte frivillige tilleggstilskudd til ikke-kommunale barnehager."
+   ]
+  },
+  "lu-grua": {
+   "source": "lu-inv",
+   "statement": "Planen har penger til barnehage på Grua i 2027 og 2028.",
+   "quotes": [
+    "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30",
+    "Barnehage GruaLenke åpnes i Sprettoppvindu | 2 000 | 20 000 | 0 | 0 | 22 000"
+   ]
+  },
+  "lu-plass": {
+   "source": "lu-inst",
+   "statement": "Planen øker pengene til langtidsplasser hvert år fra 2027 til 2030.",
+   "quotes": [
+    "Beskrivelse tiltak | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Økt kapasitet langttidsplasserLenke åpnes i sprettoppvindu | 4 900 | 10 375 | 15 850 | 21 325"
+   ]
+  },
+  "lu-kjop": {
+   "source": "lu-inst",
+   "statement": "I 2026 kjøpte kommunen ti langtidsplasser utenfor sitt eget senter.",
+   "quotes": [
+    "I tillegg har kommunen i 2026 kjøpt 10 langtidsplasser utenfor senteret."
+   ]
+  },
+  "lu-skjermet": {
+   "source": "lu-inst",
+   "statement": "Plassene kommunen kjøper, gjelder i hovedsak pasienter som trenger skjerming, og gir betydelige kostnader. Kommunen vil i 2027 utrede en skjermet avdeling i egne lokaler.",
+   "quotes": [
+    "Det er i hovedsak denne pasientgruppen kommunen nå kjøper eksterne plasser til, noe som medfører betydelige kostnader. I 2027 vil vi utrede muligheten for å etablere en egnet skjermet avdeling i kommunens egne lokaler."
+   ]
+  },
+  "lu-dag": {
+   "source": "lu-inst",
+   "statement": "Dagsenteret skal utsette behovet for sykehjem og støtte pårørende. Det var fullt høsten 2026.",
+   "quotes": [
+    "Tilbudet ble utvidet høsten 2025 med flere plasser og har høsten 2026 fullt belegg.",
+    "Et viktig vegvalg vil fortsatt være å forebygge eller utsette behovet for institusjonsplass. Dagsenteret er sentralt i dette arbeidet."
+   ]
+  },
+  "lu-timer": {
+   "source": "lu-hjem",
+   "statement": "Timene i hjemmetjenesten økte med mer enn en femdel fra august 2025 til august 2026.",
+   "quotes": [
+    "I august 2025 mottok 159 personer tjenester fra hjemmetjenesten, med totalt 675 timer tjenester per uke. I august 2026 var antallet økt til 185 personer og 826 timer per uke. Økningen på 22 prosent viser at behovet for hjemmetjenester vokser raskere enn det befolkningsutviklingen alene skulle tilsi."
+   ]
+  },
+  "lu-mangel": {
+   "source": "lu-hjem",
+   "statement": "Kommunen skriver at mangel på langtidsplasser gjør det stadig vanskeligere å drive hjemmetjenesten.",
+   "quotes": [
+    "Manglende kapasitet på langtidsplasser i institusjon utfordrer i økende grad driften av hjemmetjenesten."
+   ]
+  },
+  "lu-rekrutt": {
+   "source": "lu-hjem",
+   "statement": "Kommunen skriver at det er krevende å rekruttere kvalifisert helsepersonell.",
+   "quotes": [
+    "Rekruttering av kvalifisert helsepersonell er krevende, samtidig som behovet for fagkompetanse øker i takt med kompleksiteten i tjenestene."
+   ]
+  },
+  "lu-komp": {
+   "source": "lu-hjem",
+   "statement": "Hjemmetjenesten har erfaring med skjermen KOMP som digitalt tilsyn og vil bruke den til å vurdere mer teknologi.",
+   "quotes": [
+    "Vi skal blant annet bruke erfaringene med KOMP som digitalt tilsyn til å vurdere hvordan teknologi kan gi økt trygghet og bedre ressursutnyttelse."
+   ]
+  },
+  "lu-sykehjem": {
+   "source": "lu-inv",
+   "statement": "Planen har penger til nytt sykehjem. Det meste kommer i 2030.",
+   "quotes": [
+    "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30",
+    "Nytt sykehjemLenke åpnes i Sprettoppvindu | 1 000 | 2 000 | 2 000 | 56 000 | 61 000"
+   ]
+  },
+  "lu-ungdom": {
+   "source": "lu-inv",
+   "statement": "Planen har penger til å prosjektere én felles ungdomsskole i 2027 og en stor sum i 2030.",
+   "quotes": [
+    "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30",
+    "En ungdomsskoleLenke åpnes i Sprettoppvindu | 2 000 | 0 | 0 | 30 000 | 32 000"
+   ]
+  },
+  "lu-lub": {
+   "source": "lu-ved",
+   "statement": "Kommunestyret vil prosjektere løsninger for en felles ungdomsskole på Lunner ungdomsskole.",
+   "quotes": [
+    "Prosjekteringen må synliggjøre ulike løsninger som gjør det mulig å etablere en felles ungdomsskole på Lunner ungdomsskole."
+   ]
+  },
+  "lu-lege": {
+   "source": "lu-inv",
+   "statement": "Planen har penger til legekontor på Roa i 2028 og 2029.",
+   "quotes": [
+    "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30",
+    "Legekontor - RoaLenke åpnes i Sprettoppvindu | 0 | 3 000 | 33 000 | 0 | 36 000"
+   ]
+  },
+  "lu-vannverk": {
+   "source": "lu-inv",
+   "statement": "Planen har penger til et nytt interkommunalt vannverk. De største summene kommer i 2029 og 2030.",
+   "quotes": [
+    "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30",
+    "Nytt interkommunalt vannverkLenke åpnes i Sprettoppvindu | 2 800 | 8 000 | 100 000 | 84 800 | 195 600"
+   ]
+  },
+  "lu-gran": {
+   "source": "lu-inv",
+   "statement": "Gran kommune skal betale en andel av reservevannverket. Prisen er et overslag.",
+   "quotes": [
+    "Tilskudd og andre inntekter er Gran kommune sin andel av reservevannverk. Reservevannverket er ikke detaljprosjektert, så endelig pris er ikke kjent, men summen er basert på et overslag."
+   ]
+  },
+  "lu-gebyr": {
+   "source": "lu-nytt",
+   "statement": "Kommunen skriver at gebyrene for vann og avløp får en større økning i 2027, og at gebyret skal dekke det tjenesten koster.",
+   "quotes": [
+    "Det betyr at gebyret for tjenestene skal dekke inn de faktiske kostnadene ved å levere tjenesten. Vann og avløp og plan- og byggesaker er eksempler på slike selvkostområder der det i 2027 vil komme en større økning i gebyrene."
+   ]
+  },
+  "lu-vedl": {
+   "source": "lu-verbal",
+   "statement": "Kommunestyret vil ha en prioritert plan for vedlikehold av kommunens bygg innen utgangen av første halvår 2027.",
+   "quotes": [
+    "Legge fram en samlet status og en prioritert vedlikeholdsplan for kommunale bygg innen utgangen av første halvår 2027."
+   ]
+  },
+  "lu-nabo": {
+   "source": "lu-strat",
+   "statement": "Kommunestyret har bedt kommunedirektøren utrede mer samarbeid med Nittedal, Gran og Jevnaker.",
+   "quotes": [
+    "har gitt kommunedirektør i oppdrag å fortsette dialogen med Nittedal, Gran og Jevnaker for å utrede muligheter for utvidet samarbeid"
+   ]
+  }
+ },
+ "own_sources": {
+  "lu-ved": {
+   "publisher": "Lunner kommune",
+   "title": "Økonomi- og handlingsplan 2027–2030 med budsjett for 2027, kommunestyrets vedtak 17. desember 2026",
+   "url": "https://pub.framsikt.net/2027/lunner/bm-2027-okonomi_og_handlingsplan_2027_2030_vedtatt#/generic/summary/budprp",
+   "read_on": "2026-12-29"
+  },
+  "lu-nytt": {
+   "publisher": "Lunner kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunestyrets vedtak 17. desember 2026, slik kommunen selv gjengir det",
+   "url": "https://www.lunner.kommune.no/nyhetsarkiv/nyheter-forside/2026-12-18-na-er-budsjett-og-okonomiplan-vedtatt",
+   "read_on": "2026-12-29"
+  },
+  "lu-verbal": {
+   "publisher": "Lunner kommune",
+   "title": "Økonomi- og handlingsplan 2027–2030 med budsjett for 2027, vedtatt: verbalvedtak",
+   "url": "https://pub.framsikt.net/2027/lunner/bm-2027-okonomi_og_handlingsplan_2027_2030_vedtatt#/generic/summary/finplanassignmentsummary",
+   "read_on": "2026-12-29"
+  },
+  "lu-utv": {
+   "publisher": "Lunner kommune",
+   "title": "Økonomi- og handlingsplan 2027–2030 med budsjett for 2027, vedtatt: økonomisk utvikling i planperioden",
+   "url": "https://pub.framsikt.net/2027/lunner/bm-2027-okonomi_og_handlingsplan_2027_2030_vedtatt#/generic/summary/prfrev",
+   "read_on": "2026-12-29"
+  },
+  "lu-tall": {
+   "publisher": "Lunner kommune",
+   "title": "Økonomi- og handlingsplan 2027–2030 med budsjett for 2027, vedtatt: hovedtallene",
+   "url": "https://pub.framsikt.net/2027/lunner/bm-2027-okonomi_og_handlingsplan_2027_2030_vedtatt#/generic/summary/budsum",
+   "read_on": "2026-12-29"
+  },
+  "lu-inv": {
+   "publisher": "Lunner kommune",
+   "title": "Økonomi- og handlingsplan 2027–2030 med budsjett for 2027, vedtatt: investeringer",
+   "url": "https://pub.framsikt.net/2027/lunner/bm-2027-okonomi_og_handlingsplan_2027_2030_vedtatt#/generic/summary/investmentplan",
+   "read_on": "2026-12-29"
+  },
+  "lu-inst": {
+   "publisher": "Lunner kommune",
+   "title": "Økonomi- og handlingsplan 2027–2030 med budsjett for 2027, vedtatt: Institusjonstjenester",
+   "url": "https://pub.framsikt.net/2027/lunner/bm-2027-okonomi_og_handlingsplan_2027_2030_vedtatt#/generic/orgstructuremain/3/31",
+   "read_on": "2026-12-29"
+  },
+  "lu-hjem": {
+   "publisher": "Lunner kommune",
+   "title": "Økonomi- og handlingsplan 2027–2030 med budsjett for 2027, vedtatt: Enhet for hjemmetjenester",
+   "url": "https://pub.framsikt.net/2027/lunner/bm-2027-okonomi_og_handlingsplan_2027_2030_vedtatt#/generic/orgstructuremain/3/33",
+   "read_on": "2026-12-29"
+  },
+  "lu-strat": {
+   "publisher": "Lunner kommune",
+   "title": "Økonomi- og handlingsplan 2027–2030 med budsjett for 2027, vedtatt: Strategi og utvikling",
+   "url": "https://pub.framsikt.net/2027/lunner/bm-2027-okonomi_og_handlingsplan_2027_2030_vedtatt#/budsa/orgstructuremain/1",
+   "read_on": "2026-12-29"
+  }
+ }
+}

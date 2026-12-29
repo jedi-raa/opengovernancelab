@@ -1,0 +1,550 @@
+{
+ "state": "judged",
+ "rests_on": "council",
+ "written_on": "2026-12-29",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Nytt renseanlegg kan løfte gjelden over ett års inntekter, og driften når ikke deres eget mål",
+  "facts": [
+   "ah-gjeld",
+   "ah-rense-sum",
+   "ah-mal"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret vedtok budsjettet 9. desember 2026. Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, ligger under kommunens eget mål alle fire årene.",
+   "facts": [
+    "ah-vedtak",
+    "ah-mal"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Gjelden er i planen beregnet til mer enn ett års driftsinntekter i 2029 og 2030. Disposisjonsfondet, sparepengene, skal også vokse.",
+   "facts": [
+    "ah-gjeld",
+    "ah-fond"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Tre valg bør forberedes i 2027: rensing av avløp, antall skoler og barnehager, og plass til dem som venter på sykehjem.",
+   "facts": [
+    "ah-alternativ",
+    "ah-struktur",
+    "ah-ventetid"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Høyere mål for sparepengene",
+   "when": "Fra 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret har vedtatt at den frie delen av disposisjonsfondet skal være større. Det nye minstemålet er dobbelt så høyt som det gamle.",
+    "facts": [
+     "ah-fondsmal"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Fondet var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Planen bygger det opp, selv om driften ligger under deres eget mål.",
+    "facts": [
+     "key:free_reserve:2025",
+     "land:free_reserve:2025",
+     "ah-fond",
+     "ah-mal"
+    ]
+   }
+  },
+  {
+   "title": "Mer til lærere og trykte bøker, men en satsing gikk ut",
+   "when": "2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret la inn penger til flere lærere per elev og til fysiske lærebøker. Samtidig tok det ut pengene kommunedirektøren hadde foreslått til bedre resultater i lesing, skriving og matematikk.",
+    "facts": [
+     "ah-laerer",
+     "ah-lesing"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunen skriver at den bruker mindre per elev enn sammenlignbare kommuner.",
+    "facts": [
+     "ah-laerer",
+     "ah-lesing",
+     "ah-elev"
+    ]
+   }
+  },
+  {
+   "title": "Ny arealplan er på høring",
+   "when": "Frist 9. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-10",
+   "fact": {
+    "kind": "fakta",
+    "text": "Forslaget til arealdel i kommuneplanen er på høring til 9. februar 2027. Den legger rammer for hvor det kan bygges.",
+    "facts": [
+     "ah-areal"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Se den sammen med renseanlegget og skolene, så dere ikke bygger der kapasiteten mangler.",
+    "facts": [
+     "ah-areal",
+     "ah-krav",
+     "ah-struktur"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Pensjonspengene tar slutt etter de største investeringene",
+   "kind": "analyse",
+   "text": "Kommunedirektøren venter at penger fra pensjonsfondet står for om lag halvparten av bedringen i resultatet, og at virkningen faller bort i 2032 og 2033. De største investeringene i vann og avløp er planlagt i 2029 og 2030. Alt i 2025 tok netto renter {key:net_interest:2025} prosent av inntektene, mot {land:net_interest:2025} i landet.",
+   "facts": [
+    "ah-pensjon",
+    "ah-topp",
+    "key:net_interest:2025",
+    "land:net_interest:2025"
+   ]
+  },
+  {
+   "title": "Tomme omsorgsboliger, og et forslag om ventetid på sykehjem",
+   "kind": "analyse",
+   "text": "Kommunen skriver at omsorgsboliger står tomme i perioder. I et forslag til kommunestyret står det at noen venter lenge på sykehjemsplass. Andelen på 80 år og eldre på institusjon var lavere enn i landet i 2025. SSB venter at gruppen vokser fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030.",
+   "facts": [
+    "ah-tomme",
+    "ah-ventetid",
+    "inst",
+    "pop:80+:2026",
+    "pop:80+:2030"
+   ]
+  },
+  {
+   "title": "Mye areal, lite vedlikehold og færre elever",
+   "kind": "analyse",
+   "text": "Kommunen har mer areal per innbygger enn flere tilsvarende kommuner, og budsjettet til vedlikehold er langt under det Norsk Kommunalteknisk Forening anbefaler. SSB venter {pop:6-15:2030} barn i skolealder i 2030, mot {pop:6-15:2026} i 2026. Færre bygg kan gi mer til vedlikehold av resten.",
+   "facts": [
+    "ah-kvm",
+    "ah-vedlikehold",
+    "pop:6-15:2026",
+    "pop:6-15:2030"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan skal avløpet renses?",
+   "when": "I løpet av 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen har klaget på strengere krav i ny utslippstillatelse. Store beløp står i planen for 2029 og 2030, men løsning og pris er ikke avklart.",
+    "facts": [
+     "ah-krav",
+     "ah-rense-sum",
+     "ah-uavklart"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Bygg nytt rensetrinn hvis forsøket lykkes",
+     "gives": "Kan bruke anlegget dere har og det dere lærer av forsøket.",
+     "costs": "Kan gi store lån og høyere gebyrer.",
+     "facts": [
+      "ah-pilot",
+      "ah-alternativ",
+      "ah-gebyr"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Send avløpet til et annet anlegg, eller gå inn i et felles selskap",
+     "gives": "Kan dele kostnad og fagfolk med flere.",
+     "costs": "Dere styrer mindre selv, og lange ledninger koster også.",
+     "facts": [
+      "ah-alternativ"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Sett en grense for gjeld og gebyr før dere velger",
+     "gives": "Kan gjøre det lettere å si nei til for dyre løsninger.",
+     "costs": "Strengere rensekrav kan likevel komme, og da kan andre bygg måtte vente.",
+     "facts": [
+      "ah-gjeld",
+      "ah-gebyr",
+      "ah-krav"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvilke skoler og barnehager trenger dere?",
+   "when": "Prosjektet starter i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Haneborg skole ble lagt ned i 2026. Nå skal kommunen se på strukturen for skoler og barnehager.",
+    "facts": [
+     "ah-haneborg",
+     "ah-struktur"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skole",
+     "title": "Samle elever på færre skoler",
+     "gives": "Kan gi større fagmiljøer og mindre areal å drive.",
+     "costs": "Noen barn får lengre vei, og bygda kan miste et møtested.",
+     "facts": [
+      "ah-struktur",
+      "ah-kvm"
+     ]
+    },
+    {
+     "field": "Lokalsamfunn",
+     "title": "Behold skolene, og del bygget med andre",
+     "gives": "Kan holde liv i bygdene.",
+     "costs": "Sparer mindre, og byggene må fortsatt holdes ved like.",
+     "facts": [
+      "ah-kvm",
+      "ah-vedlikehold"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Selg bygg dere ikke bruker, og bruk pengene på vedlikehold",
+     "gives": "Kan stoppe forfallet i bygg som skal brukes lenge.",
+     "costs": "Salg gir penger én gang, men behovet kommer hvert år.",
+     "facts": [
+      "ah-haneborg",
+      "ah-vedlikehold"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan få plass til dem som trenger sykehjem?",
+   "when": "Kommunestyret 17. februar 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Forslaget om å utrede ventetiden er ikke vedtatt. Det er sendt til møtet i februar. Planen har penger til et demenssenter i 2028, 2029 og 2030.",
+    "facts": [
+     "ah-ventetid",
+     "ah-overfort",
+     "ah-demens"
+    ]
+   },
+   "options": [
+    {
+     "field": "Omsorg",
+     "title": "Bruk ledige omsorgsboliger med flere ansatte",
+     "gives": "Kan gi trygghet før sykehjem trengs, og mindre tap på tomme boliger.",
+     "costs": "Krever flere folk, og passer ikke for dem som er sykest.",
+     "facts": [
+      "ah-tomme",
+      "ah-bemanning"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Tilby digitalt tilsyn og varsling hjemme og i omsorgsbolig",
+     "gives": "Kan gjøre det trygt for flere å vente med sykehjem.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "ah-tekno"
+     ]
+    },
+    {
+     "field": "Arbeidsliv",
+     "title": "Bruk hele stillinger for å få og beholde fagfolk",
+     "gives": "Kan gi færre vikarer og flere kjente ansatte.",
+     "costs": "Kan kreve flere helger og nye turnuser.",
+     "facts": [
+      "ah-heltid"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Tekstene i planen bygger på kommunedirektørens forslag. I kommunestyrets vedtak er resultatet litt svakere, så pensjonspengene kan bety mer enn teksten sier.",
+  "En merknad i planen sier at renseanlegget ikke er utredet nok til å få konkrete beløp. Vi har likevel brukt beløpene i tabellen.",
+  "Kommunen skrev 26. desember 2026 at en leverandør av SMS om betalingskrav er utsatt for et dataangrep. Det var ikke avklart om opplysninger fra kommunen er berørt.",
+  "Planen har et stort beløp i 2027 til ombygging av et bygg i Setskogveien. Vi fant ikke forklart hva bygget skal brukes til."
+ ],
+ "own_facts": {
+  "ah-vedtak": {
+   "source": "ah-bud",
+   "statement": "Kommunestyret vedtok budsjettet for 2027 og planen for 2027–2030 9. desember 2026.",
+   "quotes": [
+    "Kommunestyrets vedtatte årsbudsjett 2027 og økonomiplan 2027–2030 bygger på formannskapets innstilling av 18. november 2026, med endringer vedtatt under kommunestyrets behandling 9. desember 2026."
+   ]
+  },
+  "ah-mal": {
+   "source": "ah-bud",
+   "statement": "Netto driftsresultat ligger under kommunens egen handlingsregel i alle fire årene.",
+   "quotes": [
+    "Resultatet ligger under kommunens handlingsregel på 2 prosent gjennom hele perioden."
+   ]
+  },
+  "ah-gjeld": {
+   "source": "ah-bud",
+   "statement": "Netto lånegjeld er beregnet til mer enn ett års brutto driftsinntekter i 2029 og 2030.",
+   "quotes": [
+    "Nøkkeltall | 2027 | 2028 | 2029 | 2030 |",
+    "Netto lånegjeld | 94,2 % | 92,4 % | 104,2 % | 115,5 % |",
+    "Alle nøkkeltall er oppgitt i prosent av brutto driftsinntekter."
+   ]
+  },
+  "ah-fond": {
+   "source": "ah-bud",
+   "statement": "Disposisjonsfondet er beregnet å vokse hvert år fra 2027 til 2030.",
+   "quotes": [
+    "Beregningene viser at samlet disposisjonsfond øker fra 7,3 prosent i 2027 til 12,1 prosent i 2030."
+   ]
+  },
+  "ah-fondsmal": {
+   "source": "ah-bud",
+   "statement": "Kommunestyret har doblet minstemålet for den frie delen av disposisjonsfondet fra 2027.",
+   "quotes": [
+    "Kommunestyret har vedtatt å øke handlingsregelen for disponibelt disposisjonsfond fra 4 til minimum 8 prosent av brutto driftsinntekter fra 2027."
+   ]
+  },
+  "ah-topp": {
+   "source": "ah-inv",
+   "statement": "De største investeringene i vann og avløp er planlagt i 2029 og 2030.",
+   "quotes": [
+    "Selvkostinvesteringene utgjør 677,0 millioner kroner, tilsvarende 68,6 prosent av investeringene i varige driftsmidler. Av dette er 589,5 millioner kroner planlagt i 2029 og 2030."
+   ]
+  },
+  "ah-rense-sum": {
+   "source": "ah-inv",
+   "statement": "Ombygging av sentralrenseanlegget er det største prosjektet i planen, med pengene i 2029 og 2030.",
+   "quotes": [
+    "KTD Avløp: Ombygging av sentralrenseanleggLenke åpnes i Sprettoppvindu | 0 | 504 000 | 3 000 | 1 000 | 250 000 | 250 000 | 504 000 | F1 Prosjektutredning",
+    "Investeringsprosjekter | Samlede prosjektbeløp Tidligere bevilget | Samlede prosjektbeløp Brutto prosjektutgift | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30 | Investeringsfase"
+   ]
+  },
+  "ah-uavklart": {
+   "source": "ah-inv",
+   "statement": "Omfang, løsning og kostnad for nytt renseanlegg er ikke avklart. Store prosjekter skal til kommunestyret som egne saker.",
+   "quotes": [
+    "Dette gjelder særlig investeringene knyttet til nytt renseanlegg og sambruksbygg, hvor omfang, løsninger og kostnadsanslag fortsatt er under avklaring. Større investeringsprosjekter vil bli lagt fram for kommunestyret som egne saker før endelig gjennomføring og finansiering besluttes."
+   ]
+  },
+  "ah-krav": {
+   "source": "ah-kul",
+   "statement": "Bjørkelangen sentralrenseanlegg vil ikke klare kravene som kommer. Kommunen har fått en ny utslippstillatelse med strengere krav og har klaget på den.",
+   "quotes": [
+    "Etter innføringen av EUs nye avløpsdirektiv og kommende nasjonale rensekrav vil imidlertid Bjørkelangen sentralrenseanlegg ikke tilfredsstille framtidige krav. Kommunen har mottatt ny utslippstillatelse med skjerpede krav, som er påklaget."
+   ]
+  },
+  "ah-alternativ": {
+   "source": "ah-kul",
+   "statement": "Kommunen vurderer nytt rensetrinn, å sende avløpet til et annet anlegg, eller å gå inn i et interkommunalt selskap. Saken skal behandles politisk i 2027.",
+   "quotes": [
+    "Ett mulig scenario er etablering av nytt nitrogenrensetrinn ved Bjørkelangen sentralrenseanlegg. Andre alternativer er overføring av avløpsvann til et annet renseanlegg og eventuelt medlemskap i et interkommunalt selskap (IKS). Dette vil bli et omfattende strategisk arbeid som skal behandles politisk i løpet av 2027."
+   ]
+  },
+  "ah-pilot": {
+   "source": "ah-kul",
+   "statement": "Et forsøk med rensing av nitrogen har vært i drift siden mars 2026 og skal vare i to år.",
+   "quotes": [
+    "Pilotanlegget har vært i drift siden mars 2026 og skal testes over en periode på to år. Resultatene etter vintersesongen 2027 vil være viktige for å vurdere om dette er en egnet rensemetode for kommunen."
+   ]
+  },
+  "ah-gebyr": {
+   "source": "ah-bud",
+   "statement": "De store investeringene i vann og avløp kan gi høyere gebyrer for innbyggerne.",
+   "quotes": [
+    "Dette begrenser belastningen på kommunens frie inntekter, men det høye investeringsnivået kan medføre økte gebyrer for innbyggerne."
+   ]
+  },
+  "ah-pensjon": {
+   "source": "ah-sam",
+   "statement": "Kommunedirektøren skrev at om lag halvparten av bedringen i resultatet skyldes penger fra pensjonsfondet i KLP, og at virkningen faller bort i 2032–2033.",
+   "quotes": [
+    "Om lag halvparten av resultatforbedringen i planperioden skyldes uttak fra premiefondet i KLP.",
+    "Effekten faller bort i 2032–2033 og gir derfor ikke grunnlag for varig økning i driftsnivået."
+   ]
+  },
+  "ah-laerer": {
+   "source": "ah-opp",
+   "statement": "Kommunestyret la inn mer penger til flere lærere per elev og til fysiske lærebøker. Samlet ble det mer penger til oppvekst.",
+   "quotes": [
+    "Fysiske lærebøker og konkreterLenke åpnes i sprettoppvindu | 2 000 | 2 000 | 2 000 | 2 000 SkolefruktLenke åpnes i sprettoppvindu | 300 | 600 | 600 | 600",
+    "Økt lærertetthet i grunnskolenLenke åpnes i sprettoppvindu | 3 000 | 3 000 | 3 000 | 3 000 Sum Politisk vedtak | 3 300 | 2 600 | 2 600 | 2 600"
+   ]
+  },
+  "ah-lesing": {
+   "source": "ah-opp",
+   "statement": "Kommunedirektøren foreslo penger til bedre resultater i lesing, skriving og matematikk. Kommunestyret tok dem ut igjen.",
+   "quotes": [
+    "Styrke resultatene i grunnskolen innenfor lesing, skriving og matematikk. Lenke åpnes i sprettoppvindu | -2 000 | -3 000 | -3 000 | -3 000",
+    "Styrke resultatene i grunnskolen innenfor lesing, skriving og matematikk. Lenke åpnes i sprettoppvindu | 2 000 | 3 000 | 3 000 | 3 000"
+   ]
+  },
+  "ah-elev": {
+   "source": "ah-opp",
+   "statement": "Kommunen skriver at den bruker færre ressurser per elev enn sin kommunegruppe.",
+   "quotes": [
+    "Analyser viser at Aurskog-Høland bruker færre ressurser per elev i skole enn kommunegruppe 7. Det er særlig utgifter til undervisning som er lavere enn i sammenlignbare kommuner."
+   ]
+  },
+  "ah-haneborg": {
+   "source": "ah-kul",
+   "statement": "Haneborg skole ble lagt ned høsten 2026. Bygget leies ut og brukes som lager inntil videre.",
+   "quotes": [
+    "Haneborg skole ble høsten 2026 lagt ned og benyttes inntil videre som utleieobjekt og lager."
+   ]
+  },
+  "ah-struktur": {
+   "source": "ah-opp",
+   "statement": "I 2027 starter et prosjekt som skal se på hvilke barnehager og skoler kommunen skal ha.",
+   "quotes": [
+    "I 2027 vil det også starte opp et strategisk prosjekt som ser på barnehage- og skolestruktur for fremtiden."
+   ]
+  },
+  "ah-areal": {
+   "source": "ah-hor",
+   "statement": "Forslaget til arealdel i kommuneplanen er på høring til 9. februar 2027. Det var alt kommet over hundre forslag til endret bruk av arealer.",
+   "quotes": [
+    "Forslaget til ny kommuneplanens arealdel er på høring i perioden 1. desember til 9. februar.",
+    "Kommuneplanens arealdel bestemmer hvordan arealene i kommunen kan brukes og utvikles. Den legger blant annet rammer for hvor det kan bygges boliger og næringsbygg, og hvilke områder som skal bevares.",
+    "Det har allerede kommet 144 forslag til endret arealbruk"
+   ]
+  },
+  "ah-tomme": {
+   "source": "ah-kul",
+   "statement": "Omsorgsboliger står tomme i perioder, og kommunen taper leieinntekter.",
+   "quotes": [
+    "Det er samtidig utfordrende at omsorgsboliger blir stående tomme i perioder. Dette gir tapte leieinntekter og felleskostnader som ikke dekkes inn."
+   ]
+  },
+  "ah-ventetid": {
+   "source": "ah-verb",
+   "statement": "I et forslag til kommunestyret står det at noen venter lenge på sykehjemsplass. Forslaget om å utrede dette er ikke vedtatt ennå.",
+   "quotes": [
+    "Foreløpig ikke vedtatt: Ventetid på sykehjemsplasser",
+    "Vi erfarer at noen må vente veldig lenge fra de søker om sykehjemsplass til de får søknaden behandlet. Og etter å ha mottatt et eventuelt positivt svar må de regne med å vente enda mye lenger før en sykehjemsplass blir ledig."
+   ]
+  },
+  "ah-overfort": {
+   "source": "ah-verb",
+   "statement": "Forslagene som ikke ble avgjort i budsjettmøtet, er sendt videre til kommunestyret 17. februar 2027.",
+   "quotes": [
+    "Verbalforslagene som er vedlagt protokoll overføres til neste kommunestyremøte 17. februar 2027."
+   ]
+  },
+  "ah-bemanning": {
+   "source": "ah-hel",
+   "statement": "Kommunen styrker bemanningen i to omsorgsboliger så flere kan bo der lenger.",
+   "quotes": [
+    "Særlig styrkingen av omsorgsboligene skal bidra til at flere kan bo trygt der lenger og utsette behovet for sykehjemsplass."
+   ]
+  },
+  "ah-tekno": {
+   "source": "ah-hel",
+   "statement": "Kommunen har tatt i bruk teknologi som skal gi innbyggere trygghet og gjøre dem mer selvstendige.",
+   "quotes": [
+    "Kommunen har tatt i bruk flere løsninger som støtter innbyggernes trygghet og selvstendighet og bidrar til en mer bærekraftig bruk av ressursene."
+   ]
+  },
+  "ah-heltid": {
+   "source": "ah-hel",
+   "statement": "Ansatte i omsorgstjenestene har i snitt fått større stillinger siden 2018.",
+   "quotes": [
+    "Fra 2018 til 2026 har gjennomsnittlig stillingsstørrelse økt fra 46,4 til 82,9 prosent i sykehjemstjenesten, fra 68,1 til 80,5 prosent i tjenester til hjemmeboende og fra 50,8 til 74,7 prosent i tilrettelagte tjenester."
+   ]
+  },
+  "ah-kvm": {
+   "source": "ah-kul",
+   "statement": "Kommunen har mye areal i kommunale bygg per innbygger, sammenlignet med flere tilsvarende kommuner.",
+   "quotes": [
+    "SSB/KOSTRA-tall for 2025 viser 5,23 m² kommunale formålsbygg per innbygger, noe som er høyt sammenlignet med flere tilsvarende kommuner."
+   ]
+  },
+  "ah-vedlikehold": {
+   "source": "ah-kul",
+   "statement": "Budsjettet til vedlikehold av bygg er langt under det Norsk Kommunalteknisk Forening anbefaler.",
+   "quotes": [
+    "Budsjettet er om lag 114,80 kroner per m², mens Norsk Kommunalteknisk Forening (NKF) anbefaler 663,00 kroner per m² for verdibevarende vedlikehold."
+   ]
+  },
+  "ah-demens": {
+   "source": "ah-inv",
+   "statement": "Planen har penger til et demenssenter i 2028, 2029 og 2030, med mest i 2029 og 2030.",
+   "quotes": [
+    "Investeringsprosjekter | Samlede prosjektbeløp Tidligere bevilget | Samlede prosjektbeløp Brutto prosjektutgift | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30 | Investeringsfase",
+    "Helse: DemenssenterLenke åpnes i Sprettoppvindu | 4 000 | 59 000 | 0 | 5 000 | 25 000 | 25 000 | 55 000"
+   ]
+  }
+ },
+ "own_sources": {
+  "ah-bud": {
+   "publisher": "Aurskog-Høland kommune",
+   "title": "Årsbudsjett 2027 og økonomiplan 2027–2030, kommunestyrets vedtak 9. desember 2026",
+   "url": "https://pub.framsikt.net/2027/nyeaurskog-holand/bm-2027-okonomiplan_2027-2030_kommunestyrets_vedtak#/generic/summary/budprp",
+   "read_on": "2026-12-29"
+  },
+  "ah-inv": {
+   "publisher": "Aurskog-Høland kommune",
+   "title": "Økonomiplan 2027–2030, kommunestyrets utgave: investeringer",
+   "url": "https://pub.framsikt.net/2027/nyeaurskog-holand/bm-2027-okonomiplan_2027-2030_kommunestyrets_vedtak#/generic/summary/investmentplan",
+   "read_on": "2026-12-29"
+  },
+  "ah-kul": {
+   "publisher": "Aurskog-Høland kommune",
+   "title": "Økonomiplan 2027–2030, kommunestyrets utgave: kultur og samfunnsutvikling",
+   "url": "https://pub.framsikt.net/2027/nyeaurskog-holand/bm-2027-okonomiplan_2027-2030_kommunestyrets_vedtak#/budsa/orgstructuremain/4",
+   "read_on": "2026-12-29"
+  },
+  "ah-opp": {
+   "publisher": "Aurskog-Høland kommune",
+   "title": "Økonomiplan 2027–2030, kommunestyrets utgave: oppvekst og inkludering",
+   "url": "https://pub.framsikt.net/2027/nyeaurskog-holand/bm-2027-okonomiplan_2027-2030_kommunestyrets_vedtak#/budsa/orgstructuremain/2",
+   "read_on": "2026-12-29"
+  },
+  "ah-hel": {
+   "publisher": "Aurskog-Høland kommune",
+   "title": "Økonomiplan 2027–2030, kommunestyrets utgave: helse",
+   "url": "https://pub.framsikt.net/2027/nyeaurskog-holand/bm-2027-okonomiplan_2027-2030_kommunestyrets_vedtak#/budsa/orgstructuremain/3",
+   "read_on": "2026-12-29"
+  },
+  "ah-sam": {
+   "publisher": "Aurskog-Høland kommune",
+   "title": "Økonomiplan 2027–2030, kommunestyrets utgave: kommunedirektørens sammendrag",
+   "url": "https://pub.framsikt.net/2027/nyeaurskog-holand/bm-2027-okonomiplan_2027-2030_kommunestyrets_vedtak#/generic/summary/ceosum",
+   "read_on": "2026-12-29"
+  },
+  "ah-verb": {
+   "publisher": "Aurskog-Høland kommune",
+   "title": "Økonomiplan 2027–2030, kommunestyrets utgave: verbalvedtak og forslag",
+   "url": "https://pub.framsikt.net/2027/nyeaurskog-holand/bm-2027-okonomiplan_2027-2030_kommunestyrets_vedtak#/generic/summary/finplanassignmentsummary",
+   "read_on": "2026-12-29"
+  },
+  "ah-hor": {
+   "publisher": "Aurskog-Høland kommune",
+   "title": "Kommuneplanens arealdel er på høring",
+   "url": "https://www.aurskog-holand.kommune.no/aktuelt/kommuneplanens-arealdel-legges-ut-pa-horing-1.-desember/",
+   "read_on": "2026-12-29"
+  }
+ }
+}

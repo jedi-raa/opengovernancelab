@@ -1,0 +1,536 @@
+{
+ "state": "judged",
+ "rests_on": "proposal",
+ "written_on": "2026-12-29",
+ "council_unread": {
+  "read": "formannskapets innstilling og kommunedirektørens forslag til budsjett for 2027",
+  "dated": "2026-11-23"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Overskuddet er foreslått under målet. Uten mer egne penger går gjelden over taket fra 2033",
+  "facts": [
+   "resultat",
+   "gjeldstak"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunedirektøren foreslo et budsjett med overskudd hvert år til 2030, men lavere enn kommunestyrets eget mål. Renter og avdrag er en viktig årsak. Netto lånegjeld var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet.",
+   "facts": [
+    "resultat",
+    "key:net_loan_debt:2025",
+    "land:net_loan_debt:2025"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Investeringene er fullt ut lagt inn med lån. Kommunedirektøren venter at gjelden går over kommunens egen grense fra 2033 uten mye egne penger eller andre tiltak.",
+   "facts": [
+    "laan",
+    "gjeldstak"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere må ta stilling til hvordan investeringene skal betales, hvem som skal bygge ny barnehage på Rotnes, og hvordan omsorgen skal klare flere eldre fram til Døli står klart.",
+   "facts": [
+    "gjeldstak",
+    "egen",
+    "bhg-sak",
+    "doli"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Flere plasser på Døli",
+   "when": "2027 til 2029",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo å starte byggingen av Døli pleie- og omsorgssenter i 2027. Senteret skal etter planen stå klart i løpet av 2029. Formannskapet ba om at framdriften får førsteprioritet.",
+    "facts": [
+     "doli",
+     "doli-form"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. Beløpet til drift av de nye plassene er foreløpig.",
+    "facts": [
+     "pop:80+:2026",
+     "pop:80+:2030",
+     "doli-drift"
+    ]
+   }
+  },
+  {
+   "title": "Varige innsparinger i sektorene",
+   "when": "Fra 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo varige innsparinger, fordelt mellom sektorene. I helse og velferd var kuttet ikke fordelt på konkrete tiltak.",
+    "facts": [
+     "spar",
+     "spar-helse"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Etter fire måneder av 2026 ventet kommunen et klart lavere overskudd enn budsjettert. Barnevern, sosiale tjenester i NAV og spesialundervisning er blant områdene med fare for merforbruk.",
+    "facts": [
+     "risiko",
+     "tertial"
+    ]
+   }
+  },
+  {
+   "title": "Hakadal ungdomsskole skal utredes",
+   "when": "I løpet av 2027",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret har vedtatt at skolen skal bestå. Den skal planlegges rehabilitert og utvidet. Omfang og kostnad skal utredes i en egen sak i løpet av 2027.",
+    "facts": [
+     "hakadal"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Investeringsplanen har penger til skolen fra 2029. Kommunedirektøren har lagt ny skole på Rotnes til siste halvdel av tiårsperioden.",
+    "facts": [
+     "hakadal",
+     "rotnes",
+     "hak-plan"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Rotnes skole trenger vedlikehold før nye plasser trengs",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på barn fra 6 til 15 år går fra {pop:6-15:2026} i 2026 til {pop:6-15:2030} i 2030. Kommunen skriver at skolen har et betydelig behov for vedlikehold, men at behovet for en ny skole først oppstår senere. Dere bør vite hvor lenge det gamle bygget skal brukes før dere setter det i stand.",
+   "facts": [
+    "pop:6-15:2026",
+    "pop:6-15:2030",
+    "rotnes-dilemma"
+   ]
+  },
+  {
+   "title": "Fondet kan brukes til drift eller til bygg",
+   "kind": "analyse",
+   "text": "Fondet ligger over kommunens mål, og kommunedirektøren foreslo å sette av mer hvert år. Formannskapet foreslo å bruke av disposisjonsfondet til skolebøker, veier og Nittedal kirke. Samtidig skriver kommunedirektøren at en større del av investeringene må betales med egne midler. De samme sparepengene kan ikke brukes to ganger.",
+   "facts": [
+    "fond-form",
+    "egen",
+    "fond-setter"
+   ]
+  },
+  {
+   "title": "Byggesaker med lang frist tar lengre tid enn i landet",
+   "kind": "analyse",
+   "text": "I 2025 brukte kommunen lengre tid enn landet på byggesøknader med lang frist, men kortere tid på dem med kort frist. Formannskapet ba om å få undersøkt om KI kan gi raskere behandling.",
+   "facts": [
+    "byggtid12",
+    "byggtid3",
+    "ki"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan skal gjelden holdes under grensen?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren skriver at investeringene trenger mye egne penger for at gjelden skal holde seg innenfor måltallet.",
+    "facts": [
+     "egen",
+     "gjeldstak"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Sett et årlig tak for nye lån",
+     "gives": "Kan bremse veksten i renter og avdrag.",
+     "costs": "Noen bygg må vente, og slitte bygg kan bli dyrere å sette i stand.",
+     "facts": [
+      "egen",
+      "rotnes-dilemma",
+      "utsatt"
+     ]
+    },
+    {
+     "field": "Eiendom",
+     "title": "Vurder leie og salg for hvert bygg",
+     "gives": "Kan holde gjelden nede.",
+     "costs": "Leie er en fast utgift og kan bli dyrere over byggets levetid.",
+     "facts": [
+      "leie",
+      "egen"
+     ]
+    },
+    {
+     "field": "Skatt",
+     "title": "Se planen for eiendomsskatten sammen med gjelden",
+     "gives": "Kan vise hva det koster å avvikle skatten før dere binder dere.",
+     "costs": "Innbyggere som venter på lavere skatt, kan måtte vente lenger.",
+     "facts": [
+      "skatt",
+      "skatt-form",
+      "egen"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvem skal bygge ny barnehage på Rotnes?",
+   "when": "Når saken legges fram",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen venter at plassene ikke strekker til fra 2029 eller 2030 hvis de nyeste prognosene slår til. SSB venter {pop:1-5:2030} barn fra 1 til 5 år i 2030, mot {pop:1-5:2026} i 2026. Formannskapet ba om en sak om kommunal eller privat drift.",
+    "facts": [
+     "bhg-behov",
+     "bhg-sak",
+     "pop:1-5:2026",
+     "pop:1-5:2030"
+    ]
+   },
+   "options": [
+    {
+     "field": "Kommunal drift",
+     "title": "Bygg en kommunal barnehage",
+     "gives": "Kan få egne avdelinger for barn med særskilte behov.",
+     "costs": "Kommunen må låne til bygget mens gjelden nærmer seg grensen.",
+     "facts": [
+      "bhg-stor",
+      "bhg-regi",
+      "gjeldstak"
+     ]
+    },
+    {
+     "field": "Privat drift",
+     "title": "La en privat eier bygge",
+     "gives": "Kan gi lavere låneopptak.",
+     "costs": "Kommunen må betale mer i driftstilskudd og kan få mindre styring.",
+     "facts": [
+      "bhg-regi"
+     ]
+    },
+    {
+     "field": "Trinnvis utbygging",
+     "title": "Utvid barnehagene som finnes først",
+     "gives": "Kan gi tid til å se om barnetallet vokser som ventet.",
+     "costs": "Kommunen venter et større behov senere.",
+     "facts": [
+      "bhg-trinn"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal omsorgen klare årene før Døli åpner?",
+   "when": "I 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen skriver at knapphet på helsepersonell er en stor utfordring.",
+    "facts": [
+     "doli",
+     "folk"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Bygg ut digital hjemmesykepleie",
+     "gives": "Kan gi flere trygg hjelp hjemme og frigjøre tid til dem som trenger besøk.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "digital"
+     ]
+    },
+    {
+     "field": "Organisering",
+     "title": "Bruk ny turnus og ny deling av oppgaver",
+     "gives": "Kan gi fagfolkene mer tid til oppgaver som krever helsekompetanse.",
+     "costs": "Ansatte må endre arbeidstid og vaner, og det tar tid å innføre.",
+     "facts": [
+      "turnus",
+      "folk"
+     ]
+    },
+    {
+     "field": "Forebygging",
+     "title": "Styrk dagtilbud og transport for eldre",
+     "gives": "Kan utsette behovet for mer hjelp og avlaste pårørende.",
+     "costs": "Koster penger nå, mens virkningen er usikker.",
+     "facts": [
+      "dagtilbud"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kommunestyret skulle behandle budsjettet 7. desember 2026. Vi fant ikke vedtaket. Teksten bygger på forslaget fra kommunedirektøren og innstillingen fra formannskapet.",
+  "Kommunedirektøren og formannskapet oppgir ulik tid for når planen for eiendomsskatten skal legges fram.",
+  "Gjelden etter 2030 bygger på et scenario for investeringer, ikke en vedtatt plan.",
+  "Budsjettet bruker regjeringens forslag til rammetilskudd. Etter behandlingen i Stortinget ble tilskuddet noe høyere."
+ ],
+ "own_facts": {
+  "resultat": {
+   "source": "s-bud",
+   "statement": "Kommunedirektøren budsjetterte med overskudd hvert år til 2030, men under kommunestyrets måltall. Renter og avdrag er en viktig årsak.",
+   "quotes": [
+    "Budsjettet har positive netto driftsresultater i hele økonomiplanperioden, men resultatene ligger under kommunestyrets måltall på 1,75 prosent.",
+    "Økende rente- og avdragsutgifter er en viktig årsak til at måltallet ikke nås"
+   ]
+  },
+  "gjeldstak": {
+   "source": "s-bud",
+   "statement": "Kommunedirektøren venter at gjelden går over kommunens måltall fra 2033 hvis investeringene gjennomføres uten betydelig egenfinansiering eller andre tiltak.",
+   "quotes": [
+    "Dersom investeringsprogrammet gjennomføres uten betydelig egenfinansiering eller andre kompenserende tiltak, vil gjeldsgraden overstige kommunens måltall på 105 prosent fra 2033."
+   ]
+  },
+  "laan": {
+   "source": "s-bud",
+   "statement": "Investeringene i planperioden er fullt ut betalt med lån.",
+   "quotes": [
+    "Investeringene er fullt ut lånefinansiert, og netto lånegjeld øker med om lag 800 mill. kroner i perioden."
+   ]
+  },
+  "egen": {
+   "source": "s-bud",
+   "statement": "Kommunedirektøren skriver at en større del av investeringene må betales med egne midler. Det kan komme fra bedre resultater, salg, tilskudd eller lavere investeringer.",
+   "quotes": [
+    "For å holde gjeldsutviklingen innenfor kommunens finansielle måltall må en større del av investeringene finansieres gjennom egne midler. Dette kan oppnås gjennom styrkede driftsresultater, salg av eiendeler, eksterne tilskudd eller justering av investeringsnivået.",
+    "behov for egenfinansiering i størrelsesorden 700 millioner kroner gjennom analyseperioden dersom gjeldsgraden skal holdes innenfor måltallet på 105 prosent"
+   ]
+  },
+  "doli": {
+   "source": "s-bud",
+   "statement": "Byggingen av Døli pleie- og omsorgssenter skal etter forslaget starte i 2027 og stå klart i løpet av 2029.",
+   "quotes": [
+    "Byggingen av Døli pleie- og omsorgssenter med 50 boenheter skal igangsettes i 2027 og skal etter planen stå klart i løpet av 2029."
+   ]
+  },
+  "doli-form": {
+   "source": "s-form",
+   "statement": "Formannskapet viste til at flere sykehjemsplasser ved Døli skal gis førsteprioritet, og ba kommunedirektøren sikre framdriften.",
+   "quotes": [
+    "framdriften rundt bygging av flere sykehjemsplasser ved Døli skal gis førsteprioritet. Kommunedirektøren bes sikre framdrift i prosjektet."
+   ]
+  },
+  "doli-drift": {
+   "source": "s-bud",
+   "statement": "Beløpet til drift av de nye plassene på Døli er foreløpig.",
+   "quotes": [
+    "Anslaget er basert på dagens tilgjengelige informasjon og må betraktes som foreløpig."
+   ]
+  },
+  "spar": {
+   "source": "s-bud",
+   "statement": "Kommunedirektøren foreslo varige innsparinger fra 2027, fordelt mellom sektorene etter størrelse.",
+   "quotes": [
+    "det er lagt inn varige innsparingstiltak på 13,5 mill. kroner fra 2027",
+    "Nedtrekket er fordelt mellom sektorene etter deres andel av kommunens samlede driftsrammer."
+   ]
+  },
+  "spar-helse": {
+   "source": "s-bud",
+   "statement": "Innsparingen i helse og velferd var ikke fordelt på konkrete tiltak i forslaget.",
+   "quotes": [
+    "Innsparingen er foreløpig ikke fordelt på konkrete tiltak"
+   ]
+  },
+  "risiko": {
+   "source": "s-bud",
+   "statement": "Kommunedirektøren skriver at nedtrekket gir økt økonomisk risiko, særlig for barnevern, sosiale tjenester i NAV, spesialundervisning og forsterkede barnehagetilbud.",
+   "quotes": [
+    "det foreslåtte nedtrekket innebærer en økt økonomisk risiko. Kommunen har fortsatt områder med betydelig kostnadspress og risiko for merforbruk. Dette gjelder særlig barneverntjenesten, sosiale tjenester i NAV, spesialundervisning samt forsterkede barnehagetilbud."
+   ]
+  },
+  "tertial": {
+   "source": "s-ter",
+   "statement": "Etter første tertial 2026 ventet kommunen et lavere overskudd enn i det opprinnelige budsjettet.",
+   "quotes": [
+    "gir et positivt netto driftsresultat på 8,1 mill. kroner, i opprinnelig budsjett var netto resultatet på 24,3 mill. kroner"
+   ]
+  },
+  "hakadal": {
+   "source": "s-bud",
+   "statement": "Kommunestyret har vedtatt at Hakadal ungdomsskole består og planlegges rehabilitert og utvidet. Omfang og kostnad skal utredes i en egen sak i løpet av 2027.",
+   "quotes": [
+    "Kommunestyret har vedtatt at Hakadal ungdomsskole videreføres som ungdomsskole og planlegges rehabilitert og utvidet",
+    "Behov, omfang, kostnadsramme og gjennomføring skal utredes i en egen sak i løpet av 2027."
+   ]
+  },
+  "rotnes": {
+   "source": "s-bud",
+   "statement": "Kommunedirektøren har lagt ny skole på Rotnes til siste halvdel av tiårsperioden.",
+   "quotes": [
+    "En ny skole på Rotnes er krevende å forene med hensynet til økonomisk bærekraft. Investeringen er derfor lagt til siste halvdel av tiårsperioden."
+   ]
+  },
+  "rotnes-dilemma": {
+   "source": "s-bud",
+   "statement": "Kommunen skriver at dagens Rotnes skole har et betydelig vedlikeholdsbehov, mens behovet for en ny skole først oppstår senere.",
+   "quotes": [
+    "Dagens skole har et betydelig vedlikeholdsbehov, mens befolkningsprognosene viser at behovet for en ny skole først oppstår senere i planperioden."
+   ]
+  },
+  "fond-form": {
+   "source": "s-form",
+   "statement": "Formannskapet foreslo å bruke av disposisjonsfondet til skolebøker, veier og Nittedal kirke.",
+   "quotes": [
+    "med tanke på å styrke andelen skolebøker og fysiske læremidler. Dette finansieres fra disposisjonsfondet.",
+    "for å ta igjen det dokumenterte etterslepet. Dette dekkes av disposisjonsfond.",
+    "Det avsettes inntil 3 mill. kr fra disposisjonsfondet for å finansiere dette."
+   ]
+  },
+  "ki": {
+   "source": "s-form",
+   "statement": "Formannskapet ba kommunedirektøren undersøke om KI kan gi raskere og mer effektiv behandling av byggesaker.",
+   "quotes": [
+    "Kommunedirektøren bes spesielt undersøke mulighetene for at KI kan gi raskere og mer effektiv behandling av byggesaker"
+   ]
+  },
+  "leie": {
+   "source": "s-form",
+   "statement": "Formannskapet foreslo at kommunestyret er positivt til leie framfor eie for å holde gjelden nede, men at lønnsomheten over levetiden må tas med.",
+   "quotes": [
+    "Kommunestyret er positiv til leie framfor eie som et virkemiddel for å holde gjeldsgraden nede, samtidig som vi må ta hensyn til hva som mest sannsynlig lønner seg i et livsløp"
+   ]
+  },
+  "skatt": {
+   "source": "s-bud",
+   "statement": "Kommunestyret har vedtatt at det skal lages en langsiktig plan for å avvikle eiendomsskatten. Kommunedirektøren skriver at den kommer i første halvår 2027.",
+   "quotes": [
+    "vedtok kommunestyret at det skal lages en langsiktig plan for å avvikle eiendomsskatten. Planen for avvikling vil bli lagt frem i løpet av første halvår 2027."
+   ]
+  },
+  "skatt-form": {
+   "source": "s-form",
+   "statement": "Formannskapet foreslo at planen for eiendomsskatten legges fram sammen med budsjettet for 2028 til 2031.",
+   "quotes": [
+    "Planen legges fram parallelt med framleggelse av budsjettet 2028-2031."
+   ]
+  },
+  "bhg-behov": {
+   "source": "s-bud",
+   "statement": "Kommunen venter at det mangler barnehageplasser fra 2029 eller 2030 hvis de nyeste prognosene slår til.",
+   "quotes": [
+    "Dersom de nyeste prognosene slår til, vil mangelen på plasser gjøre seg gjeldende fra 2029/2030."
+   ]
+  },
+  "bhg-sak": {
+   "source": "s-form",
+   "statement": "Formannskapet ba om en sak om hvorvidt ny barnehage på Rotnes skal være kommunal eller privat.",
+   "quotes": [
+    "Kommunedirektøren bes legge fram en sak slik at kommunestyret kan ta stilling til om ny barnehage på Rotnes skal etableres i kommunal eller privat regi."
+   ]
+  },
+  "bhg-stor": {
+   "source": "s-bud",
+   "statement": "Kommunedirektøren skriver at en ny barnehage bør kunne ha forsterkede avdelinger for barn med særskilte behov.",
+   "quotes": [
+    "Barnehagen bør utformes slik at deler av bygget kan benyttes som forsterkede avdelinger for barn med særskilte behov."
+   ]
+  },
+  "bhg-regi": {
+   "source": "s-bud",
+   "statement": "Ny barnehage er lagt inn som en kommunal investering. Bygges den privat, kommer kostnaden i hovedsak som høyere driftstilskudd.",
+   "quotes": [
+    "etableringen av nye barnehageplasser derfor lagt inn som en kommunal investering. Dersom kapasiteten i stedet bygges ut i privat regi, vil de økonomiske konsekvensene i hovedsak komme i form av økte driftstilskudd."
+   ]
+  },
+  "bhg-trinn": {
+   "source": "s-bud",
+   "statement": "Kommunedirektøren skriver at behovet først kan løses i barnehagene som finnes, og venter et ytterligere behov i årene etter.",
+   "quotes": [
+    "dette kan i første omgang håndteres innenfor eksisterende barnehagestruktur, for eksempel gjennom utvidelser eller utegrupper. Deretter viser prognosene et ytterligere behov"
+   ]
+  },
+  "folk": {
+   "source": "s-bud",
+   "statement": "Kommunen skriver at knapphet på helsepersonell er en av de store utfordringene, og at helsepersonell må brukes til oppgaver som krever helsekompetanse.",
+   "quotes": [
+    "Knapphet på helsepersonell er en av de store utfordringene helse og velferdssektoren står overfor.",
+    "Helsepersonell må prioriteres til oppgaver som krever helsekompetanse"
+   ]
+  },
+  "digital": {
+   "source": "s-bud",
+   "statement": "Digital hjemmesykepleie er under innføring i kommunen.",
+   "quotes": [
+    "Digital hjemmesykepleie og teknologiske tjenester knyttet til MILA er under implementering"
+   ]
+  },
+  "turnus": {
+   "source": "s-bud",
+   "statement": "Kommunen skal innføre et nytt turnussystem i 2027.",
+   "quotes": [
+    "Det skal implementeres et nytt turnussystem i 2027 for å kunne effektivisere og jobbe frem gode løsninger på oppgavedeling og nye arbeidstidsordninger."
+   ]
+  },
+  "dagtilbud": {
+   "source": "s-form",
+   "statement": "Formannskapet foreslo å kartlegge behovet for dagsenter og aktivitet for eldre i 2027, og ba om en sak om transport.",
+   "quotes": [
+    "Kartlegging av behov for utvidelse av dagsentertilbudet og aktivitetstilbud for eldre skal gjennomføres i 2027.",
+    "Kommunedirektøren bes legge fram en sak om aldersvennlig transport og bestillingstransport, spesielt for eldre."
+   ]
+  },
+  "fond-setter": {
+   "source": "s-bud",
+   "statement": "Disposisjonsfondet ligger over kommunens måltall. Kommunedirektøren foreslo å sette av til fondet hvert år til 2030.",
+   "quotes": [
+    "Disposisjonsfondet er på 367 mill. kroner, tilsvarende 13,9 prosent, og ligger over kommunens måltall.",
+    "Avsetninger til disposisjonsfond 64 115 27 023 35 757 27 496 11 605 21 851"
+   ]
+  },
+  "hak-plan": {
+   "source": "s-bud",
+   "statement": "Investeringsplanen har penger til Hakadal ungdomsskole fra 2029.",
+   "quotes": [
+    "HUS - Utvidelse og rehabilitering 0 0 0 0 10 000 106 000"
+   ]
+  },
+  "utsatt": {
+   "source": "s-bud",
+   "statement": "Kommunedirektøren skriver at utsatt vedlikehold kan bli vesentlig dyrere.",
+   "quotes": [
+    "Dersom kommunen utsetter vedlikehold- og rehabiliteringsbehov kan det bli vesentlig mer kostnadskrevende"
+   ]
+  }
+ },
+ "own_sources": {
+  "s-ter": {
+   "publisher": "Nittedal kommune",
+   "title": "Rapport for første tertial 2026",
+   "url": "https://pub.framsikt.net/2026/nittedal/mr-202604-1tertial2026#/generic/summary/5d93fa51-5bdd-4683-9d12-c511b1a6a030-cn",
+   "read_on": "2026-12-29"
+  },
+  "s-bud": {
+   "publisher": "Nittedal kommune",
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030",
+   "url": "https://aimblob.blob.core.windows.net/aimfiles/1b800153-fcb6-4b52-9168-e2662575f9ac.pdf",
+   "read_on": "2026-12-29"
+  },
+  "s-form": {
+   "publisher": "Nittedal kommune",
+   "title": "Formannskapets forslag til budsjett, 23. november 2026",
+   "url": "https://www.nittedal.kommune.no/nyhet/400dc3b8-014f-4d2f-a623-85e8d887dc87",
+   "read_on": "2026-12-29"
+  }
+ }
+}

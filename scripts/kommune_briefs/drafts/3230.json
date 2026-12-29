@@ -1,0 +1,597 @@
+{
+ "state": "judged",
+ "rests_on": "council",
+ "written_on": "2026-12-29",
+ "headline": {
+  "kind": "analyse",
+  "text": "Store bygg øker gjelden. Fondet skal dekke underskudd i 2028, 2029 og 2030.",
+  "facts": [
+   "gjeld",
+   "resultat",
+   "fondsbruk"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret har vedtatt budsjettet for 2027 og planen til 2030. Planen regner med omtrent balanse i 2027 og underskudd i de tre neste årene. Hovedgrunnen til svekkelsen er renter og avdrag på nye bygg. I kommunens framskriving kommer ikke overskuddet tilbake før i 2034 eller 2035.",
+   "facts": [
+    "vedtatt",
+    "resultat",
+    "svekkelse",
+    "tomt"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Disposisjonsfondet, altså sparepengene, var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Kommunestyret vedtok å bruke av fondet hvert år til 2030, og mer enn kommunedirektøren foreslo.",
+   "facts": [
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "fondsbruk",
+    "fond-kd"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere må ta stilling til hva som skal tette hullet når fondet krymper, hvor mye renterisiko dere tåler, og hvordan omsorgen skal klare flere eldre.",
+   "facts": [
+    "resultat",
+    "fondsbruk",
+    "renterisiko",
+    "eldre"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Ny barnehage, skole og idrettshall",
+   "when": "August 2027 og august 2028",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "På Oppvekstjordet bygger kommunen ny barnehage, barneskole og flerbrukshall. Barnehagen skal åpne i august 2027. Skolen og hallen skal stå klare i august 2028.",
+    "facts": [
+     "jordet",
+     "jordet-tid"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Dette er det største prosjektet i planen. Netto lånegjeld er ventet å gå fra litt over ett års inntekter i 2026 til nær det dobbelte i 2028, etter kommunens egen beregning.",
+    "facts": [
+     "storst",
+     "gjeld"
+    ]
+   }
+  },
+  {
+   "title": "Nye grenser for fond og gjeld",
+   "when": "Fra 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Minstegrensen for fondet er omtrent doblet. Grensen for gjeld som påvirkes av renten, er hevet kraftig. Kommunedirektøren skrev at det betyr å godta høyere renterisiko.",
+    "facts": [
+     "grenser",
+     "grenser-fond",
+     "grenser-gjeld"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Planen legger fondet over den nye grensen til 2030, men avstanden krymper. Samlet lånegjeld er ikke lenger et eget måltall.",
+    "facts": [
+     "fondmal",
+     "grenser-samlet"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Frist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Utvalget bak NOU 2026: 12 mener at små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg. Det anbefaler også å flytte legevakt til spesialisthelsetjenesten.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Gjerdrum har {pop:all:2026} innbyggere og er tilknyttet Jessheim legevakt. Legevakten blir berørt hvis forslaget om den blir vedtatt.",
+    "facts": [
+     "pop:all:2026",
+     "legevakt",
+     "nou12"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Ny skole mens tallet på barn er ventet å falle",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på barn fra 6 til 15 år går fra {pop:6-15:2026} til {pop:6-15:2030} i 2030, og opp til {pop:6-15:2040} i 2040. Den nye barneskolen erstatter Gjerdrum barneskole. Veståsen skole har også barnetrinn. Da blir det viktig hvordan elevene fordeles mellom de to.",
+   "facts": [
+    "pop:6-15:2026",
+    "pop:6-15:2030",
+    "pop:6-15:2040",
+    "jordet",
+    "skoler"
+   ]
+  },
+  {
+   "title": "Tilskudd faller, men oppgaver kan bestå",
+   "kind": "analyse",
+   "text": "Kommunen venter at tilskudd knyttet til flyktninger og asylmottak faller kraftig fram mot 2030. Et nytt asylmottak skulle starte i 2026. Barna der skal ha opplæring i de ordinære skolene.",
+   "facts": [
+    "tilskudd",
+    "tilskudd-hva",
+    "mottak"
+   ]
+  },
+  {
+   "title": "Pengene til erosjonssikring stopper etter 2028",
+   "kind": "analyse",
+   "text": "Planen har penger til å sikre vassdrag mot erosjon i 2027 og 2028, men ikke i 2029 og 2030. NVE har kartlagt kvikkleiresoner i kommunen. Dere bør vite om sikringen er ferdig før pengene tar slutt.",
+   "facts": [
+    "erosjon",
+    "kvikk"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva skal dekke underskuddet fra 2028?",
+   "when": "Neste økonomiplan",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen har ikke eiendomsskatt. Planen velger fondet, men kommunedirektøren skriver at eiendomsskatt og andre tiltak bør vurderes i årene som kommer.",
+    "facts": [
+     "skatt",
+     "fondsbruk"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skatt",
+     "title": "Vurder eiendomsskatt på bolig på nytt",
+     "gives": "Kan gi en fast inntekt og spare fondet.",
+     "costs": "Innbyggerne betaler mer, og kommunen skriver at avgiftene allerede er relativt høye.",
+     "facts": [
+      "skatt",
+      "avgifter"
+     ]
+    },
+    {
+     "field": "Eiendom",
+     "title": "Avklar salg av skoletomta",
+     "gives": "Kan gi overskudd ett år tidligere, etter kommunens beregning.",
+     "costs": "Kommunen kan ikke bruke tomta til noe annet senere. Prisen er usikker.",
+     "facts": [
+      "tomt"
+     ]
+    },
+    {
+     "field": "Drift",
+     "title": "Lag en liste over kutt før renteutgiftene stiger",
+     "gives": "Kan gi bedre tid til å velge.",
+     "costs": "Tjenester og ansatte blir berørt.",
+     "facts": [
+      "resultat",
+      "svekkelse"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvor mye renterisiko skal dere ta?",
+   "when": "Før de store lånene i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Litt under halvparten av gjelden hadde fast rente i august 2026, medregnet avtaler om rentebytte. En av avtalene gikk ut i september. Høyere rente kan gi mer bruk av fondet eller kutt i driften.",
+    "facts": [
+     "fast",
+     "avtale",
+     "renterisiko",
+     "gjeld"
+    ]
+   },
+   "options": [
+    {
+     "field": "Finans",
+     "title": "Bind renten på en større del av de nye lånene",
+     "gives": "Kan gjøre utgiftene lettere å forutse.",
+     "costs": "Dere kan gå glipp av lavere rente.",
+     "facts": [
+      "fast",
+      "avtale"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Avtal på forhånd hva som kuttes hvis bygget blir dyrere",
+     "gives": "Kan holde lånet nede.",
+     "costs": "Noe av det planlagte kan falle bort.",
+     "facts": [
+      "storst",
+      "renterisiko"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal omsorgen klare flere eldre?",
+   "when": "2027 til 2030",
+   "why": {
+    "kind": "analyse",
+    "text": "SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} til {pop:80+:2030} i 2030. Kommunen venter at behovet vokser raskere enn tilgangen på folk og penger.",
+    "facts": [
+     "pop:80+:2026",
+     "pop:80+:2030",
+     "eldre"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Bruk skjermbesøk til flere oppgaver som ikke krever hjelp på stedet",
+     "gives": "Kan gi ansatte mindre kjøring.",
+     "costs": "Noen kan eller vil ikke bruke det. Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "digital"
+     ]
+    },
+    {
+     "field": "Forebygging",
+     "title": "Gi flere trening og støtte før de trenger mye hjelp",
+     "gives": "Kan utsette behovet for større tjenester.",
+     "costs": "Koster nå, og virkningen er usikker.",
+     "facts": [
+      "forebygg"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Bygg fagmiljøer sammen med nabokommunene",
+     "gives": "Kan gjøre det lettere å få tak i folk.",
+     "costs": "Dere bestemmer mindre alene.",
+     "facts": [
+      "eldre",
+      "digital"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vedtaket i den vedtatte planen har fortsatt overskriften «forslag til innstilling». Vi har ikke lest møteprotokollen.",
+  "Teksten om resultat, fond og gjeld er kommunedirektørens. Etter vedtaket viser tabellene litt større underskudd enn teksten. Planen oppgir to tall for fondet i 2030. Tallet i teksten er fra forslaget. Begge er over den nye grensen.",
+  "Vi fant ikke svar på om erosjonssikringen er ferdig i 2028.",
+  "Budsjettet bruker regjeringens forslag til rammetilskudd. Etter behandlingen i Stortinget ble tilskuddet noe høyere."
+ ],
+ "own_facts": {
+  "vedtatt": {
+   "source": "s-ved",
+   "statement": "Kommunen opplyser at budsjettet for 2027 og økonomiplanen for 2027–2030 er vedtatt.",
+   "quotes": [
+    "Vårt budsjett for 2027 er sammen med økonomiplan for 2027 - 2030 vedtatt."
+   ]
+  },
+  "resultat": {
+   "source": "s-oko",
+   "statement": "Tabellen i den vedtatte planen viser et netto driftsresultat litt under null i 2027 og klart negativt i 2028, 2029 og 2030.",
+   "quotes": [
+    "Gjerdrum | 6,1 % | -1,9 % | -5,5 % | 2,8 % | -0,7 % | -0,1 % | -4,0 % | -3,3 % | -3,2 %"
+   ]
+  },
+  "svekkelse": {
+   "source": "s-oko",
+   "statement": "Svekkelsen fra 2027 til 2028 skyldes særlig renter og avdrag på investeringene.",
+   "quotes": [
+    "Svekkelsen fra 2027 til 2028 skyldes særlig økningen i netto finansutgifter. Disse øker med om lag 31,2 mill. kroner, som følge av investeringenes belastning på renter og avdrag."
+   ]
+  },
+  "fondsbruk": {
+   "source": "s-hov",
+   "statement": "Den vedtatte planen bruker av disposisjonsfondet hvert år i 2027–2030.",
+   "quotes": [
+    "| Rev. bud. i fjor 2026 | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Bruk av disposisjonsfond | -19 012 | -9 918 | -34 952 | -28 502 | -28 010"
+   ]
+  },
+  "fond-kd": {
+   "source": "s-kd",
+   "statement": "Kommunedirektøren foreslo å bruke mindre av disposisjonsfondet hvert år enn det kommunestyret vedtok.",
+   "quotes": [
+    "| Rev. bud. i fjor 2026 | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Bruk av disposisjonsfond | -19 012 | -4 040 | -33 055 | -25 705 | -25 213"
+   ]
+  },
+  "gjeld": {
+   "source": "s-oko",
+   "statement": "Kommunen beregner at netto lånegjeld går fra litt over ett års driftsinntekter i 2026 til nær det dobbelte av inntektene i 2028, og deretter litt ned.",
+   "quotes": [
+    "Netto lånegjeld øker fra 116,2 prosent av brutto driftsinntekter i revidert budsjett 2026 til 163,1 prosent i 2027. Gjeldsgraden når sitt høyeste nivå på 180,2 prosent i 2028 og avtar deretter til 168,0 prosent i 2030."
+   ]
+  },
+  "fondmal": {
+   "source": "s-oko",
+   "statement": "Fondet er ventet å ligge over minstegrensen i hele perioden, men avstanden blir mindre.",
+   "quotes": [
+    "Fondet ligger over det foreslåtte minimumsnivået på 15 prosent gjennom hele planperioden, men avstanden til minimumsnivået reduseres betydelig."
+   ]
+  },
+  "grenser": {
+   "source": "s-bud",
+   "statement": "Budsjettet setter en minstegrense for disposisjonsfondet og en øvre grense for netto renteeksponert gjeld.",
+   "quotes": [
+    "Disposisjonsfondet skal være minst 15 prosent.",
+    "Netto renteeksponert gjeld skal ikke overstige 100 prosent."
+   ]
+  },
+  "grenser-fond": {
+   "source": "s-oko",
+   "statement": "Målet for disposisjonsfondet ble foreslått omtrent doblet.",
+   "quotes": [
+    "Målet for disposisjonsfond økes fra over 7 prosent til minst 15 prosent av brutto driftsinntekter."
+   ]
+  },
+  "grenser-gjeld": {
+   "source": "s-oko",
+   "statement": "Grensen for renteeksponert gjeld ble foreslått nesten tredoblet. Kommunedirektøren skriver at kommunen da aksepterer høyere renterisiko.",
+   "quotes": [
+    "For netto renteeksponert gjeld foreslås en øvre ramme på 100 prosent av brutto driftsinntekter, mot dagens grense på under 35 prosent. Forslaget innebærer at kommunen aksepterer en høyere renterisiko i forbindelse med gjennomføringen av investeringsprogrammet."
+   ]
+  },
+  "grenser-samlet": {
+   "source": "s-bud",
+   "statement": "Samlet lånegjeld følges opp i rapportene, men er ikke et av de nye måltallene.",
+   "quotes": [
+    "Måltallene erstatter tidligere finansielle måltall. Arbeidskapital og samlet lånegjeld videreføres som oppfølgingsindikatorer i økonomi- og finansrapporteringen."
+   ]
+  },
+  "jordet": {
+   "source": "s-jor",
+   "statement": "Kommunen bygger ny flerbrukshall, ny barnehage og ny barneskole. De erstatter Gjerdrum barnehage og Gjerdrum barneskole.",
+   "quotes": [
+    "På oppvekstjordet skal vi bygge ny flerbrukshall, ny barnehage som erstatning for Gjerdrum barnehage, ny barneskole som erstatning for Gjerdrum barneskole, etablering av nye kunstgressbaner, parkeringshus og innbydende uteområder."
+   ]
+  },
+  "jordet-tid": {
+   "source": "s-jor",
+   "statement": "Barnehagen skal åpne i august 2027. Skole- og idrettsbygget skal stå klart i august 2028.",
+   "quotes": [
+    "Deretter vil det jobbes innvendig i barnehagebygget fram til åpning i august 2027.",
+    "Det vil først stå klart i august 2028 sammen med den andre nye fotballbanen og tilhørende parkeringshus som kommer der dagens barnehage ligger."
+   ]
+  },
+  "storst": {
+   "source": "s-inv",
+   "statement": "Oppvekstjordet er det største prosjektet i investeringsplanen for 2027–2030.",
+   "quotes": [
+    "Oppvekstjordet er det største prosjektet, med avsatte midler på 651,4 mill. kroner i planperioden."
+   ]
+  },
+  "tilskudd": {
+   "source": "s-hov",
+   "statement": "Planen regner med at andre generelle driftsinntekter faller hvert år fra 2027 til 2030.",
+   "quotes": [
+    "| Rev. bud. i fjor 2026 | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Andre generelle driftsinntekter | -16 798 | -17 386 | -13 334 | -7 858 | -3 355"
+   ]
+  },
+  "tilskudd-hva": {
+   "source": "s-hov",
+   "statement": "Andre generelle driftsinntekter er hovedsakelig tilskudd knyttet til bosetting av flyktninger og asylmottak.",
+   "quotes": [
+    "Sistnevnte består hovedsakelig av tilskudd knyttet til bosetting av flyktninger og asylmottak.",
+    "Reduserte flyktning- og mottaksrelaterte tilskudd demper inntektsveksten gjennom perioden."
+   ]
+  },
+  "mottak": {
+   "source": "s-asy",
+   "statement": "Et asylmottak skulle starte i Gjerdrum i 2026. Barn i skolealder skal ha opplæring i de ordinære skolene.",
+   "quotes": [
+    "Corvita Care har fått kontrakt med UDI på et ordinært asylmottak med 150 plasser i Gjerdrum.",
+    "Kontrakten med UDI i Gjerdrum har startdato 20. mai, og det er forventet en rolig oppstart.",
+    "Barn i skolealder skal ha opplæring, og de skal integreres i de ordinære skolene."
+   ]
+  },
+  "erosjon": {
+   "source": "s-inv",
+   "statement": "Planen har penger til erosjonssikring av vassdrag i 2027 og 2028, men ikke i 2029 og 2030.",
+   "quotes": [
+    "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Erosjonssikring av vassdragLenke åpnes i Sprettoppvindu | 3 000 | 2 000 | 0 | 0"
+   ]
+  },
+  "kvikk": {
+   "source": "s-kvi",
+   "statement": "NVE har kartlagt kvikkleiresoner i Gjerdrum.",
+   "quotes": [
+    "NVE har kartlagt kvikkleiresoner i Gjerdrum, og kommunen har fått overlevert to sluttrapporter."
+   ]
+  },
+  "skatt": {
+   "source": "s-inn",
+   "statement": "Gjerdrum har ikke eiendomsskatt. I juni fikk kommunestyret eiendomsskatt på bolig og bruk av fond som to alternativer. Kommunedirektøren anbefalte fond, men skriver at det er naturlig å vurdere eiendomsskatt og andre tiltak også i årene som kommer.",
+   "quotes": [
+    "Gjerdrum er blant de 8 prosent av landets kommuner som ikke har eiendomsskatt, og blant de 30 prosent som ikke har eiendomsskatt på bolig.",
+    "Det vil derfor være naturlig for Gjerdrum å vurdere både eiendomsskatt og andre tiltak også i årene som kommer.",
+    "De to alternativene var enten innføring av eiendomsskatt på bolig eller bruk av fondsmidler."
+   ]
+  },
+  "avgifter": {
+   "source": "s-inn",
+   "statement": "Kommunedirektøren skriver at de samlede kommunale avgiftene fortsatt er relativt høye, selv om plasseringen har bedret seg.",
+   "quotes": [
+    "Samtidig er summen av samlede kommunale avgifter fortsatt relativt høy, selv om Gjerdrums plassering sammenlignet med andre kommuner har bedret seg betydelig de siste årene."
+   ]
+  },
+  "tomt": {
+   "source": "s-oko",
+   "statement": "Kommunens framskriving viser positivt resultat i 2034 hvis skoletomta selges, og i 2035 uten salget. Virkningen avhenger av pris og tidspunkt.",
+   "quotes": [
+    "Med forutsetningene i beregningene blir resultatet positivt i 2034 ved salg av skoletomta og i 2035 uten dette salget.",
+    "Mulige eiendomssalg kan redusere framtidig lånebehov og finansutgifter, men virkningen avhenger av salgsbeløp og tidspunkt for gjennomføring."
+   ]
+  },
+  "renterisiko": {
+   "source": "s-oko",
+   "statement": "Kommunen skriver at høyere rente enn forutsatt kan gi større bruk av fond eller tilpasninger i driften.",
+   "quotes": [
+    "Høyere rente enn forutsatt kan øke behovet for fondsbruk eller tilpasninger i driften."
+   ]
+  },
+  "fast": {
+   "source": "s-fin",
+   "statement": "Litt under halvparten av gjelden hadde fast rente i august 2026, medregnet rentebytteavtaler.",
+   "quotes": [
+    "Avtalene hadde et samlet nominelt beløp på 300 mill. kroner på rapporteringstidspunktet. Sammen med fastrentelånene ga dette en fastrenteandel på om lag 46 prosent."
+   ]
+  },
+  "avtale": {
+   "source": "s-fin",
+   "statement": "En rentebytteavtale gikk ut i september 2026. Kommunen skriver at sikringen må vurderes på nytt.",
+   "quotes": [
+    "En rentebytteavtale på 50 mill. kroner hadde utløp i september 2026. Sikringsandelen fram mot 2027 må derfor vurderes på nytt ut fra gjennomførte disposisjoner og nye låneopptak."
+   ]
+  },
+  "eldre": {
+   "source": "s-hmo",
+   "statement": "Kommunen skriver at tallet på eldre vil øke, og at behovet for tjenester er ventet å vokse raskere enn tilgangen på penger og folk.",
+   "quotes": [
+    "Antallet eldre innbyggere vil øke, flere vil leve lenger med kroniske sykdommer og sammensatte helseutfordringer, og behovet for helse- og omsorgstjenester forventes å vokse raskere enn tilgangen på økonomiske og menneskelige ressurser."
+   ]
+  },
+  "forebygg": {
+   "source": "s-hmo",
+   "statement": "Kommunen skriver at forebygging kan utsette eller redusere behovet for omfattende tjenester.",
+   "quotes": [
+    "Gjennom målrettet forebyggende arbeid skal flere kunne opprettholde funksjonsevne og livskvalitet lengre, og behovet for omfattende tjenester kan utsettes eller reduseres."
+   ]
+  },
+  "digital": {
+   "source": "s-dig",
+   "statement": "Gjerdrum innfører digitale hjemmetjenester sammen med fire andre kommuner. Oppgaver som krever fysisk hjelp, gjøres fortsatt ved hjemmebesøk.",
+   "quotes": [
+    "Nå starter Gjerdrum kommune, sammen med Eidsvoll, Hurdal, Nannestad og Nes, innføringen av digitale hjemmetjenester gjennom samarbeidet i Digital Gardermoen IKS (DGI).",
+    "Oppgaver som krever fysisk tilstedeværelse, som praktisk hjelp, observasjoner eller medisinske prosedyrer, vil fortsatt utføres gjennom ordinære hjemmebesøk."
+   ]
+  },
+  "legevakt": {
+   "source": "s-akt",
+   "statement": "Gjerdrum er tilknyttet Jessheim legevakt.",
+   "quotes": [
+    "Nettlege er en digital helsetjeneste som testes ut hos noen kommuner, og vi som er tilknyttet Jessheim legevakt er fra i dag 1. juli med i ordningen."
+   ]
+  },
+  "skoler": {
+   "source": "s-opp",
+   "statement": "Gjerdrum har to skoler for barnetrinnet: Gjerdrum barneskole og Veståsen skole.",
+   "quotes": [
+    "Gjerdrum barneskole har 270 elever fra 1.–7. trinn",
+    "Veståsen skole er en to-parallell 1-7 skole, med 304 elever"
+   ]
+  }
+ },
+ "own_sources": {
+  "s-ved": {
+   "publisher": "Gjerdrum kommune",
+   "title": "Kommunens egen melding om at budsjettet er vedtatt",
+   "url": "https://www.gjerdrum.kommune.no/aktuelt/se-hvordan-vi-fordeler-pengene-i-2027/",
+   "read_on": "2026-12-29"
+  },
+  "s-bud": {
+   "publisher": "Gjerdrum kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunestyrets vedtak, budsjettvedtak",
+   "url": "https://pub.framsikt.net/2027/gjerdrum/bm-2027-2027-2030#/generic/summary/introduction/60ed76ff-c8f4-423a-af50-c374c7ca7d5c-cn",
+   "read_on": "2026-12-29"
+  },
+  "s-inn": {
+   "publisher": "Gjerdrum kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunestyrets vedtak, kommunedirektørens innledning",
+   "url": "https://pub.framsikt.net/2027/gjerdrum/bm-2027-2027-2030#/generic/summary/introduction/cd4f4c06-7183-4810-9112-f8a2ae3972fd-cn",
+   "read_on": "2026-12-29"
+  },
+  "s-hov": {
+   "publisher": "Gjerdrum kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunestyrets vedtak, hovedtallene",
+   "url": "https://pub.framsikt.net/2027/gjerdrum/bm-2027-2027-2030#/generic/summary/budsum",
+   "read_on": "2026-12-29"
+  },
+  "s-kd": {
+   "publisher": "Gjerdrum kommune",
+   "title": "Kommunedirektørens forslag til økonomiplan 2027–2030, hovedtallene",
+   "url": "https://pub.framsikt.net/2027/gjerdrum/bm-2027-plan_2027-2023#/generic/summary/budsum",
+   "read_on": "2026-12-29"
+  },
+  "s-oko": {
+   "publisher": "Gjerdrum kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunestyrets vedtak, økonomisk utvikling",
+   "url": "https://pub.framsikt.net/2027/gjerdrum/bm-2027-2027-2030#/generic/summary/prfrev",
+   "read_on": "2026-12-29"
+  },
+  "s-inv": {
+   "publisher": "Gjerdrum kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunestyrets vedtak, investeringer",
+   "url": "https://pub.framsikt.net/2027/gjerdrum/bm-2027-2027-2030#/generic/summary/investmentplan",
+   "read_on": "2026-12-29"
+  },
+  "s-fin": {
+   "publisher": "Gjerdrum kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunestyrets vedtak, finansforvaltning",
+   "url": "https://pub.framsikt.net/2027/gjerdrum/bm-2027-2027-2030#/generic/summary/9653f6da-796d-4b3d-b442-0a3a206a43e9-cn",
+   "read_on": "2026-12-29"
+  },
+  "s-hmo": {
+   "publisher": "Gjerdrum kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunestyrets vedtak, helse, mestring og omsorg",
+   "url": "https://pub.framsikt.net/2027/gjerdrum/bm-2027-2027-2030#/budsa/orgstructuremain/S19",
+   "read_on": "2026-12-29"
+  },
+  "s-jor": {
+   "publisher": "Gjerdrum kommune",
+   "title": "Oppvekstjordet blir til",
+   "url": "https://www.gjerdrum.kommune.no/aktuelt/oppvekstjordet-blir-til/",
+   "read_on": "2026-12-29"
+  },
+  "s-asy": {
+   "publisher": "Gjerdrum kommune",
+   "title": "Asylmottaket",
+   "url": "https://www.gjerdrum.kommune.no/aktuelt/asylmottaket/",
+   "read_on": "2026-12-29"
+  },
+  "s-kvi": {
+   "publisher": "Gjerdrum kommune",
+   "title": "Informasjonsside om kvikkleire",
+   "url": "https://www.gjerdrum.kommune.no/aktuelt/informasjonsside-om-kvikkleire/",
+   "read_on": "2026-12-29"
+  },
+  "s-dig": {
+   "publisher": "Gjerdrum kommune",
+   "title": "Vi tar i bruk digitale hjemmetjenester",
+   "url": "https://www.gjerdrum.kommune.no/aktuelt/vi-tar-i-bruk-digitale-hjemmetjenester-i-host/",
+   "read_on": "2026-12-29"
+  },
+  "s-akt": {
+   "publisher": "Gjerdrum kommune",
+   "title": "Aktuelt, oversikt over kommunens nyheter",
+   "url": "https://www.gjerdrum.kommune.no/link/a3cc2a8e087447e1898ff031854dac7f.aspx",
+   "read_on": "2026-12-29"
+  },
+  "s-opp": {
+   "publisher": "Gjerdrum kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunestyrets vedtak, oppvekst",
+   "url": "https://pub.framsikt.net/2027/gjerdrum/bm-2027-2027-2030#/budsa/orgstructuremain/S12",
+   "read_on": "2026-12-29"
+  }
+ }
+}
