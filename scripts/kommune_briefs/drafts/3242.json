@@ -1,0 +1,525 @@
+{
+ "state": "unread",
+ "rests_on": "council",
+ "headline": {
+  "kind": "analyse",
+  "text": "Hurdal låner mye til vann og avløp i 2027. Fra 2028 må reserven dekke minus i driften.",
+  "facts": [
+   "hu-lan",
+   "hu-va",
+   "hu-minus"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret vedtok budsjettet og økonomiplanen 9. desember 2026. Mer enn fire av fem investeringskroner i 2027 går til vann og avløp.",
+   "facts": [
+    "hu-vedtak",
+    "hu-va"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Kommunen venter et lite pluss i 2027 og et minus som vokser hvert år fra 2028. Kommunens eget mål nås ikke i noe år.",
+   "facts": [
+    "hu-minus",
+    "hu-mal"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere må velge hvordan driften skal komme i balanse, hvordan flere eldre skal få hjelp innenfor samme ramme, og hva som haster mest i vann og avløp.",
+   "facts": [
+    "hu-minus",
+    "hu-ingen",
+    "hu-prosjekt"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Store lån til ny vannkilde og nytt avløpssystem",
+   "when": "2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "De to største prosjektene er ny vannkilde med reservevann og nytt avløpssystem. Fra 2028 er investeringene langt lavere.",
+    "facts": [
+     "hu-prosjekt",
+     "hu-lan"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunen skriver at investeringene vil påvirke gebyrene. Årsgebyrene for både vann og avløp var alt høyere enn i landet i 2025.",
+    "facts": [
+     "hu-gebyrvekst",
+     "gebyr",
+     "vanngebyr"
+    ]
+   }
+  },
+  {
+   "title": "Driften går i minus",
+   "when": "Fra 2028",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Planen bruker av disposisjonsfondet, kommunens reserve, hvert år fra 2028. I 2030 er fondet klart under kommunens eget mål.",
+    "facts": [
+     "hu-fond"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunen skriver at den vanlige driften betyr mer for svekkelsen enn renter og avdrag. Lavere investeringer alene retter det altså ikke opp.",
+    "facts": [
+     "hu-drift"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Et utvalg mener at små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg. Det anbefaler også å flytte legevakten til spesialisthelsetjenesten.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Hurdal har {pop:all:2026} innbyggere i 2026. Hva vil dere svare? Dere utreder alt felles helsetjenester med fem andre kommuner.",
+    "facts": [
+     "pop:all:2026",
+     "hu-seks"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Ny vannkilde får mye penger, leting etter lekkasjer lite",
+   "kind": "analyse",
+   "text": "Andelen vann som lekker ut av ledningene i Hurdal, var høyere enn i landet i 2025, og høyere enn året før. Budsjettet for 2027 setter av langt mer til ny vannkilde og reservevann enn til å finne lekkasjer. Kommunen skriver at begge deler skal gjøre vannforsyningen sikrere.",
+   "facts": [
+    "lekk",
+    "hu-rader",
+    "hu-robust"
+   ]
+  },
+  {
+   "title": "Flere eldre, men ingen ekstra penger til omsorg",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030 og {pop:80+:2040} i 2040. Helse og omsorg får ikke ekstra midler i 2027. Rammen er den samme i 2027, 2028, 2029 og 2030. Kommunen merker alt økt press, særlig i tilrettelagte tjenester.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "pop:80+:2040",
+    "hu-ingen",
+    "hu-flat"
+   ]
+  },
+  {
+   "title": "Lånene øker mens renten er høy fra før",
+   "kind": "analyse",
+   "text": "Netto renter tok {key:net_interest:2025} prosent av inntektene i 2025, mot {land:net_interest:2025} i landet. I 2027 kommer store nye lån. Mer enn tre firedeler av lånene har flytende eller kort rente, så en renteøkning kan merkes raskt.",
+   "facts": [
+    "key:net_interest:2025",
+    "land:net_interest:2025",
+    "hu-lan",
+    "hu-rente"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan skal driften komme i balanse fra 2028?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen skriver at å fortsette med dagens drift ikke er nok til å få balanse i hele perioden. Nytt kommunestyre velges 13. september 2027.",
+    "facts": [
+     "hu-tilpass",
+     "valg"
+    ]
+   },
+   "options": [
+    {
+     "field": "Integrering",
+     "title": "Lag en plan for å trappe ned i takt med tilskuddet",
+     "gives": "Kan hindre at faste utgifter blir stående når inntekten faller bort.",
+     "costs": "Flyktninger som trenger hjelp lenge, kan få mindre oppfølging.",
+     "facts": [
+      "hu-integ",
+      "hu-varig"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Del flere kontortjenester med nabokommunene",
+     "gives": "Kan gi større fagmiljøer og lavere utgifter. Regnskap, lønn og arkiv er alt i gang.",
+     "costs": "Dere styrer mindre selv, og det tar tid å bli enige.",
+     "facts": [
+      "hu-vest"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Vurder høyere eiendomsskatt",
+     "gives": "Kan dekke noe av minuset uten kutt i tjenester.",
+     "costs": "Innbyggerne betaler mer, samtidig som gebyrene kan øke.",
+     "facts": [
+      "hu-eskatt",
+      "hu-gebyrvekst"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal flere eldre få hjelp innenfor samme ramme?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen vil gå gjennom bemanningen på sykehjemmet. Den skriver at sykehjemmet har flere ansatte per beboer og flere plasser enn flere sammenlignbare kommuner.",
+    "facts": [
+     "hu-sykehjem"
+    ]
+   },
+   "options": [
+    {
+     "field": "Omsorg",
+     "title": "Flytt noe innsats fra sykehjemmet til hjelp hjemme",
+     "gives": "Kan la flere få hjelp tidlig og bo hjemme lenger.",
+     "costs": "De på sykehjemmet kan få mindre tid. Flere plasser kan trengs senere.",
+     "facts": [
+      "hu-sykehjem",
+      "pop:80+:2030"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Gi flere tilsyn på skjerm når det passer",
+     "gives": "Kan spare reiser. Ordningen er i gang hos noen få.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når det trengs. Det passer ikke for alle.",
+     "facts": [
+      "hu-digital"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Prøv ut felles tilbud med nabokommunene",
+     "gives": "Kan gi sterkere fagmiljø for demens, psykisk helse og rus.",
+     "costs": "Prosjektet er tidlig, og noen kan få lengre vei.",
+     "facts": [
+      "hu-seks",
+      "hu-seks-om"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva haster mest i vann og avløp?",
+   "when": "Tidlig i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Hovedplanen for vann og avløp skal være ferdig revidert i 2027, samme år som de store prosjektene har fått penger.",
+    "facts": [
+     "hu-hovedplan",
+     "hu-prosjekt"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Finn lekkasjene først med sonemålere og digitale vannmålere",
+     "gives": "Kan vise hvor mye vann dere kan spare før dere velger størrelse på anlegget.",
+     "costs": "Målere tetter ingen rør. Det må settes av folk og penger til å reparere.",
+     "facts": [
+      "hu-rader",
+      "lekk"
+     ]
+    },
+    {
+     "field": "Planlegging",
+     "title": "Del prosjektene i trinn etter den nye hovedplanen",
+     "gives": "Kan spre lånene og gi bedre kontroll med kostnadene.",
+     "costs": "Reservevann kan komme senere, og prisene kan stige.",
+     "facts": [
+      "hu-hovedplan",
+      "hu-prosjekt"
+     ]
+    },
+    {
+     "field": "Finans",
+     "title": "Bind renten på en større del av lånene",
+     "gives": "Kan gi mer forutsigbare utgifter.",
+     "costs": "Dere får mindre igjen hvis renten faller.",
+     "facts": [
+      "hu-rente"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Planen oppgir to tall for gjelden i 2027. Teksten sier at den er så vidt over kommunens egen grense, tabellen på samme side at den er under.",
+  "Budsjettet bygger på regjeringens forslag til statsbudsjett. Vi har ikke sett om det er rettet etter Stortingets vedtak.",
+  "Vi har ikke lest hvor mye gebyrene er ventet å stige."
+ ],
+ "own_facts": {
+  "hu-vedtak": {
+   "source": "s-nytt",
+   "statement": "Kommunestyret vedtok økonomiplanen for 2027–2030 den 9. desember 2026.",
+   "quotes": [
+    "Kommunestyret vedtok 9. desember økonomiplan for 2027-2030"
+   ]
+  },
+  "hu-lan": {
+   "source": "s-invest",
+   "statement": "Investeringene i varige driftsmidler er mye høyere i 2027 enn i 2028, 2029 og 2030, og betales i hovedsak med lån.",
+   "quotes": [
+    "Investeringsnivået er vesentlig høyere i 2027 enn i resten av planperioden.",
+    "Kommunens investeringer finansieres i hovedsak gjennom låneopptak."
+   ]
+  },
+  "hu-va": {
+   "source": "s-invest",
+   "statement": "Mer enn fire femdeler av investeringene i varige driftsmidler i 2027 gjelder vann og avløp.",
+   "quotes": [
+    "I 2027 er det budsjettert med 108,7 mill. kroner til investeringer innen selvkostområdet, tilsvarende om lag 84 prosent av investeringene i varige driftsmidler."
+   ]
+  },
+  "hu-prosjekt": {
+   "source": "s-invest",
+   "statement": "De største prosjektene i 2027 er ny vannkilde og reservevann, og nytt avløpssystem.",
+   "quotes": [
+    "De største prosjektene er etablering av ny vannkilde og reservevannforsyning med en ramme på 57,0 mill. kroner og nytt avløpssystem med en ramme på 27,7 mill. kroner."
+   ]
+  },
+  "hu-rader": {
+   "source": "s-invest",
+   "statement": "I 2027 er det satt av langt mer til ny vannkilde og reservevann enn til lekkasjesøk og digitale vannmålere.",
+   "quotes": [
+    "Ny vannkilde/reservevannLenke åpnes i Sprettoppvindu | 57 000 | 0 | 0 | 0",
+    "Lekkasjesøk og utsetting sonemålereLenke åpnes i Sprettoppvindu | 600 | 0 | 0 | 0",
+    "Digitale vannmålereLenke åpnes i Sprettoppvindu | 650 | 0 | 0 | 0"
+   ]
+  },
+  "hu-gebyrvekst": {
+   "source": "s-invest",
+   "statement": "Kommunen skriver at investeringene vil påvirke gebyrene framover.",
+   "quotes": [
+    "Det betydelige investeringsnivået vil derfor påvirke gebyrutviklingen fremover."
+   ]
+  },
+  "hu-minus": {
+   "source": "s-utv",
+   "statement": "Planen har positivt netto driftsresultat i 2027 og negativt resultat som svekkes hvert år fra 2028. Bruken av fondet skal dekke de negative resultatene.",
+   "quotes": [
+    "Fra 2028 blir resultatet negativt, og svekkes gradvis gjennom planperioden.",
+    "Fondsbruken skal dekke negative netto driftsresultater og overføringer fra drift til investering."
+   ]
+  },
+  "hu-mal": {
+   "source": "s-utv",
+   "statement": "Netto driftsresultat er under kommunens eget mål i hele planperioden.",
+   "quotes": [
+    "Netto driftsresultat ligger under kommunens handlingsregel på 3 prosent gjennom hele planperioden."
+   ]
+  },
+  "hu-fond": {
+   "source": "s-utv",
+   "statement": "Planen bruker av disposisjonsfondet hvert år fra 2028. Fondet faller hvert år og er i 2030 klart under kommunens mål.",
+   "quotes": [
+    "Fra 2028 forventes fondet gradvis redusert, til 14,9 prosent i 2028, 13,4 prosent i 2029 og 11,3 prosent i 2030.",
+    "Disposisjonsfondet er kommunens viktigste økonomiske reserve",
+    "Kommunens handlingsregel er at disposisjonsfondet skal utgjøre minst 15 prosent av brutto driftsinntekter."
+   ]
+  },
+  "hu-drift": {
+   "source": "s-utv",
+   "statement": "Utviklingen i den vanlige driften betyr mest for svekkelsen i netto driftsresultat, skriver kommunen.",
+   "quotes": [
+    "utviklingen i den ordinære driften har størst betydning for svekkelsen i netto driftsresultat gjennom planperioden."
+   ]
+  },
+  "hu-tilpass": {
+   "source": "s-utv",
+   "statement": "Kommunen skriver at dagens driftsnivå alene ikke er nok til å sikre balanse i hele planperioden.",
+   "quotes": [
+    "videreføring av dagens driftsnivå alene ikke er tilstrekkelig til å sikre balanse gjennom hele planperioden."
+   ]
+  },
+  "hu-integ": {
+   "source": "s-hoved",
+   "statement": "Andre generelle driftsinntekter er i hovedsak integreringstilskudd. De faller til under en firedel fra 2027 til 2030.",
+   "quotes": [
+    "Andre generelle driftsinntekter består i hovedsak av integreringstilskudd knyttet til bosetting av flyktninger.",
+    "Andre generelle driftsinntekter reduseres fra 13,2 mill. kroner i 2027 til 2,2 mill. kroner i 2030."
+   ]
+  },
+  "hu-varig": {
+   "source": "s-hoved",
+   "statement": "Kommunen skriver at varige utgifter ikke bør betales med inntekter som faller bort.",
+   "quotes": [
+    "Det er særlig viktig å sikre at varige driftsutgifter ikke finansieres av inntekter som gradvis faller bort."
+   ]
+  },
+  "hu-eskatt": {
+   "source": "s-hoved",
+   "statement": "Eiendomsskatten er budsjettert til mer enn åtte millioner kroner i 2027 og øker litt hvert år i planen.",
+   "quotes": [
+    "Beløp i 1000\n | Rev. bud. i fjor 2026 | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Eiendomsskatt | -8 200 | -8 400 | -8 600 | -8 800 | -9 000"
+   ]
+  },
+  "hu-robust": {
+   "source": "s-org",
+   "statement": "Kommunen vil sikre vannforsyningen både ved å redusere lekkasjer og ved å utvikle reservevann.",
+   "quotes": [
+    "Dette omfatter både reduksjon av lekkasjer i ledningsnettet og videre utvikling av reservevannsløsninger for å styrke beredskapen ved driftsavbrudd, forurensningshendelser eller bortfall av ordinær vannkilde."
+   ]
+  },
+  "hu-vest": {
+   "source": "s-org",
+   "statement": "Gardermoen Vest-samarbeidet omfatter regnskap, lønn, HR og arkiv, og samarbeid om økonomi og innkjøp. Det skal utvikles videre i 2027.",
+   "quotes": [
+    "Gjennom etablerte samarbeid innen regnskap, lønn, HR og arkiv, samt samarbeid om økonomi og innkjøp, er det lagt et grunnlag for mer robuste fagmiljøer og effektiv tjenesteproduksjon."
+   ]
+  },
+  "hu-ingen": {
+   "source": "s-helse",
+   "statement": "Helse og omsorg får ikke ekstra midler i 2027. Samtidig opplever tjenesten økt press, særlig i tilrettelagte tjenester.",
+   "quotes": [
+    "Kommunalområdet helse og omsorg er ikke tilført ekstra midler i budsjettforslaget for 2027. Samtidig opplever tjenesteområdet økt press som følge av flere innbyggere med behov for lovpålagte helse- og omsorgstjenester, særlig innen tilrettelagte tjenester."
+   ]
+  },
+  "hu-flat": {
+   "source": "s-helse",
+   "statement": "Rammen til helse og omsorg er den samme i 2027, 2028, 2029 og 2030.",
+   "quotes": [
+    "Ramme 2027-2030 |  | 85 084 | 85 084 | 85 084 | 85 084"
+   ]
+  },
+  "hu-sykehjem": {
+   "source": "s-helse",
+   "statement": "Kommunen vil gå gjennom bemanning og pleiefaktor ved sykehjemmet. Den skriver at pleiefaktoren og sykehjemsdekningen er høyere enn i flere sammenlignbare kommuner.",
+   "quotes": [
+    "Kommunalområdet vil derfor gjennomgå bemanning og pleiefaktor ved sykehjemmet. Sykehjemmet har i dag en høyere pleiefaktor og en høyere sykehjemsdekning enn flere sammenlignbare kommuner"
+   ]
+  },
+  "hu-digital": {
+   "source": "s-digital",
+   "statement": "Digitale hjemmebesøk startet høsten 2026. I september var tre tjenestemottakere med. Besøkene skal ikke erstatte hjemmesykepleien.",
+   "quotes": [
+    "Digitale besøk skal ikke erstatte hjemmesykepleien.",
+    "Og Hurdal som allerede er i gang hos tre tjenestemottakere har denne tilbakemeldingen."
+   ]
+  },
+  "hu-seks": {
+   "source": "s-seks",
+   "statement": "Eidsvoll, Gjerdrum, Hurdal, Nannestad, Nes og Ullensaker utreder felles regionale helsetjenester. Ingenting er bestemt om tjenestene.",
+   "quotes": [
+    "Kommunene Eidsvoll, Gjerdrum, Hurdal, Nannestad, Nes og Ullensaker har startet prosjektet Felles regionale helsetjenester i Gardermoregionen.",
+    "Prosjektet er i en tidlig fase og det er ikke fattet beslutninger om endringer i tjenestetilbudet."
+   ]
+  },
+  "hu-seks-om": {
+   "source": "s-seks",
+   "statement": "Prosjektet ser blant annet på tilbud innen psykisk sykdom og rus, og på plasser for eldre med kognitive utfordringer.",
+   "quotes": [
+    "Tjenester og botilbud som omfatter psykisk sykdom og rus",
+    "Forsterkede plasser/boløsninger for eldre med kognitive utfordringer, som blant annet demenslandsby"
+   ]
+  },
+  "hu-hovedplan": {
+   "source": "s-planer",
+   "statement": "Revisjonen av hovedplanen for vann og avløp skal fullføres i 2027.",
+   "quotes": [
+    "Prioriteringer for 2027\nFullføre revisjon av hovedplan for vann og avløp og klargjøre handlings- og investeringsprogram for planperioden"
+   ]
+  },
+  "hu-rente": {
+   "source": "s-finans",
+   "statement": "Mer enn tre firedeler av lånene har flytende rente eller kort rentebinding.",
+   "quotes": [
+    "Samlet har 78,37 prosent av låneporteføljen flytende rente eller kort rentebinding."
+   ]
+  }
+ },
+ "own_sources": {
+  "s-nytt": {
+   "publisher": "Hurdal kommune",
+   "title": "Økonomiplan 2027–2030, kommunens nyhet om vedtaket",
+   "url": "https://www.hurdal.kommune.no/aktuelt/okonomiplan-2027---2030/",
+   "read_on": "2026-12-29"
+  },
+  "s-invest": {
+   "publisher": "Hurdal kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, vedtatt 9. desember 2026: investeringer",
+   "url": "https://pub.framsikt.net/2027/hurdal/bm-2027-okplan-27-30-vedtatt#/generic/summary/investmentplan",
+   "read_on": "2026-12-29"
+  },
+  "s-utv": {
+   "publisher": "Hurdal kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, vedtatt 9. desember 2026: økonomisk utvikling",
+   "url": "https://pub.framsikt.net/2027/hurdal/bm-2027-okplan-27-30-vedtatt#/generic/summary/prfrev",
+   "read_on": "2026-12-29"
+  },
+  "s-hoved": {
+   "publisher": "Hurdal kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, vedtatt 9. desember 2026: hovedtallene",
+   "url": "https://pub.framsikt.net/2027/hurdal/bm-2027-okplan-27-30-vedtatt#/generic/summary/budsum",
+   "read_on": "2026-12-29"
+  },
+  "s-org": {
+   "publisher": "Hurdal kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, vedtatt 9. desember 2026: organisasjon og samfunnsutvikling",
+   "url": "https://pub.framsikt.net/2027/hurdal/bm-2027-okplan-27-30-vedtatt#/budsa/orgstructuremain/10",
+   "read_on": "2026-12-29"
+  },
+  "s-helse": {
+   "publisher": "Hurdal kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, vedtatt 9. desember 2026: helse og omsorg",
+   "url": "https://pub.framsikt.net/2027/hurdal/bm-2027-okplan-27-30-vedtatt#/budsa/orgstructuremain/30",
+   "read_on": "2026-12-29"
+  },
+  "s-planer": {
+   "publisher": "Hurdal kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, vedtatt 9. desember 2026: status for kommunale planer",
+   "url": "https://pub.framsikt.net/2027/hurdal/bm-2027-okplan-27-30-vedtatt#/generic/summary/planstrcity",
+   "read_on": "2026-12-29"
+  },
+  "s-finans": {
+   "publisher": "Hurdal kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, vedtatt 9. desember 2026: finansforvaltning",
+   "url": "https://pub.framsikt.net/2027/hurdal/bm-2027-okplan-27-30-vedtatt#/generic/summary/e4bd7179-637b-4a97-9416-7d1ff2649ba0-cn",
+   "read_on": "2026-12-29"
+  },
+  "s-digital": {
+   "publisher": "Hurdal kommune",
+   "title": "Hurdals digitale hjemmesykepleiere, 23. september 2026",
+   "url": "https://www.hurdal.kommune.no/aktuelt/her-er-hurdals-digitale-hjemmesykepleiere--ny-tjeneste-er-i-gang-i-kommunen/",
+   "read_on": "2026-12-29"
+  },
+  "s-seks": {
+   "publisher": "Hurdal kommune",
+   "title": "Seks kommuner utreder samarbeid om helse og omsorg, 14. september 2026",
+   "url": "https://www.hurdal.kommune.no/aktuelt/seks-kommuner-utreder-samarbeid-om-fremtidens-helse--og-omsorgstjenester/",
+   "read_on": "2026-12-29"
+  }
+ },
+ "written_on": "2026-12-29",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ }
+}

@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "council",
  "written_on": "2026-12-29",
  "generated_by": {
@@ -8,7 +8,7 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Kommunestyret snudde om eiendomsskatt. Nå gjenstår det å velge form, kutt og tempo",
+  "text": "Kommunestyret snudde og vil ha eiendomsskatt fra 2028. Formen er ikke bestemt",
   "facts": [
    "na-skatt",
    "na-snu",
@@ -51,10 +51,11 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kommunestyret sluttet seg prinsipielt til skatten. En utredning skal komme i 2027, tidsnok til budsjettet for 2028.",
+    "text": "Kommunestyret sluttet seg prinsipielt til skatten. En utredning skal komme i 2027, tidsnok til budsjettet for 2028. Vedtaket sier at satsen det første året etter loven ikke kan være over én promille.",
     "facts": [
      "na-skatt",
-     "na-utred"
+     "na-utred",
+     "na-promille"
     ]
    },
    "here": {
@@ -108,10 +109,11 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Avløpsgebyret øker lite, men var høyere enn i landet i 2025. Si tidlig fra til innbyggerne.",
+    "text": "Avløpsgebyret øker lite, men var høyere enn i landet i 2025. Septikkgebyret er beregnet å øke med omtrent halvparten i 2027.",
     "facts": [
      "na-avlop",
-     "gebyr"
+     "gebyr",
+     "na-septikk"
     ]
    }
   }
@@ -120,7 +122,7 @@
   {
    "title": "Renter og avdrag tar mer av pengene",
    "kind": "analyse",
-   "text": "Netto utgifter til renter og avdrag er ventet å øke med mer enn halvparten fra 2026 til 2030. Gjelden er i forslaget over kommunens egen grense i hele planen. Alt i 2025 var netto lånegjeld {key:net_loan_debt:2025} prosent av inntektene, mot {land:net_loan_debt:2025} i landet. Samtidig faller tilskuddet for bosetting av flyktninger. Reserven var større enn i landet, {key:free_reserve:2025} mot {land:free_reserve:2025} prosent.",
+   "text": "I forslaget øker netto utgifter til renter og avdrag med mer enn halvparten fra 2026 til 2030. Gjelden er i forslaget over kommunens egen grense i hele planen. Alt i 2025 var netto lånegjeld {key:net_loan_debt:2025} prosent av inntektene, mot {land:net_loan_debt:2025} i landet. Samtidig faller tilskuddet for bosetting av flyktninger. Reserven var i 2025 større enn i landet, {key:free_reserve:2025} mot {land:free_reserve:2025} prosent.",
    "facts": [
     "na-finans",
     "na-gjeld",
@@ -132,20 +134,21 @@
    ]
   },
   {
-   "title": "Skolen får pengene først, sykehjemmet senere",
+   "title": "Nye skoleplasser kommer før nye sykehjemsplasser",
    "kind": "analyse",
-   "text": "Planen har de største summene til Maura skole i 2027 og 2028. Det meste til flere plasser på sykehjemmet kommer i 2029. Andelen på 80 år og eldre på institusjon var lavere enn i landet i 2025, og kommunen skriver at det blir flere pasienter med store behov.",
+   "text": "Planen har store summer til Maura skole i 2027 og 2028. Sykehjemmet skal rehabiliteres fra 2027, men det meste av pengene til flere plasser kommer i 2029. Andelen på 80 år og eldre på institusjon var lavere enn i landet i 2025, og kommunen skriver at det blir flere pasienter med store behov.",
    "facts": [
     "na-maura",
     "na-sykehjem",
     "inst",
-    "na-press"
+    "na-press",
+    "na-rehab"
    ]
   },
   {
-   "title": "Innbyggerne betaler mer for vann, men mye arbeid er utsatt",
+   "title": "Innbyggerne betaler mer for vann, mens planlagte investeringer er tatt ned",
    "kind": "analyse",
-   "text": "Kommunedirektøren tok ned investeringene i vann og avløp med omtrent en tredel. Det ble skrevet åpent at risikoen for svikt er kjent. Andelen vann som lekker ut, var høyere enn i landet i 2025, og en mindre andel av vannledningene ble fornyet.",
+   "text": "Kommunedirektøren tok ned investeringene i vann og avløp med omtrent en tredel. Kommunedirektøren skriver at risikoen ved å vente er kjent. Andelen vann som lekker ut, var høyere enn i landet i 2025, og en mindre andel av vannledningene ble fornyet.",
    "facts": [
     "na-vakutt",
     "na-svikt",
@@ -203,7 +206,7 @@
    "when": "2027",
    "why": {
     "kind": "analyse",
-    "text": "Kravet er vedtatt, men tiltakene skal først utredes. Kommunestyret har alt skjermet flere tilbud fra kutt.",
+    "text": "Kravet er vedtatt, men tiltak som endrer tjenestene vesentlig, skal utredes først. Kommunestyret har alt skjermet flere tilbud fra kutt.",
     "facts": [
      "na-fase",
      "na-politisk",
@@ -274,7 +277,7 @@
     },
     {
      "field": "Bygg",
-     "title": "Ta med dagtilbud når sykehjemmet planlegges",
+     "title": "Bygg flere plasser på dagtilbud sammen med sykehjemmet",
      "gives": "Kan avlaste familier og utsette behovet for plass.",
      "costs": "Større bygg gir mer lån, og gjelden er alt høy.",
      "facts": [
@@ -467,7 +470,7 @@
   },
   "na-integ": {
    "source": "na-tall",
-   "statement": "Tilskuddet for bosetting av flyktninger faller. Kommunen har mistet flere titalls millioner kroner på to år.",
+   "statement": "Tilskuddet for bosetting av flyktninger faller. Det ble tatt ned i 2026 og igjen i 2027, til sammen med nær tretti millioner kroner.",
    "quotes": [
     "Beløpet ble redusert med 15 mill. i 2026 og med ytterligere 14 mill. i 2027, som følge av reduserte tilskuddsmidler fra IMDI."
    ]
@@ -556,7 +559,31 @@
    "source": "na-helse",
    "statement": "En studie av sykehjem og heldøgns omsorgsplasser er i gang. Den ser også på dagtilbud for dem som bor hjemme.",
    "quotes": [
-    "Mulighetsstudie for sykehjem og heldøgns omsorgsplasser er i gang satt."
+    "Mulighetsstudie for sykehjem og heldøgns omsorgsplasser er i gang satt.",
+    "Vi inkluderer også arealer for utvidelse av dagaktivitetsplasser for hjemmebiende i denne utredningen."
+   ]
+  },
+  "na-septikk": {
+   "source": "na-selv",
+   "statement": "Gebyret for septikk er beregnet å øke med omtrent halvparten i 2027, fordi et underskudd skal hentes inn.",
+   "quotes": [
+    "Tjeneste | 2026 (kr) | 2027 (kr) | Endring | Hovedforklaring |",
+    "Septikk (minirenseanlegg) | 2 092 | 3 137 | +50,0% | Gebyret har ikke dekket kostnadene; underskudd på 5,1 mill. kr hentes inn |"
+   ]
+  },
+  "na-promille": {
+   "source": "na-prot",
+   "statement": "Vedtaket sier at satsen det første året etter loven ikke kan være høyere enn én promille.",
+   "quotes": [
+    "Første års sats kan etter loven ikke\noverstige én promille."
+   ]
+  },
+  "na-rehab": {
+   "source": "na-inv",
+   "statement": "Planen har penger til rehabilitering av Nannestad sykehjem hvert år fra 2027 til 2029.",
+   "quotes": [
+    "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30",
+    "Rehabilitering av Nannestad sykehjemLenke åpnes i Sprettoppvindu | 20 000 | 20 000 | 20 000 | 0 | 60 000"
    ]
   }
  },

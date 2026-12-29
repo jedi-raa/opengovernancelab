@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "kommunedirektørens forslag til budsjett, og endringene posisjonen foreslo",
@@ -12,10 +12,12 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Ingen skoler legges ned. Da kan mye av innsparingen budsjettforslaget bygde på, utebli",
+  "text": "Ingen skoler legges ned. Da kan innsparingen budsjettforslaget regnet med, utebli",
   "facts": [
    "ei-skoler",
-   "ei-effekt"
+   "ei-effekt",
+   "ei-svekkes",
+   "ei-teknisk"
   ]
  },
  "summary": [
@@ -107,7 +109,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Behovet for hjelp varer lenger enn tilskuddet, skriver kommunedirektøren. Tapet må dekkes av hele budsjettet.",
+    "text": "Behovet for hjelp varer lenger enn tilskuddet, skriver kommunedirektøren. Tapet må håndteres i hele kommunens omstilling, mener kommunedirektøren.",
     "facts": [
      "ei-flykt-behov"
     ]
@@ -116,9 +118,9 @@
  ],
  "patterns": [
   {
-   "title": "Skolevedtaket demper gjelden, men svekker driften",
+   "title": "Skolevedtaket kan dempe gjelden, men svekke driften de første årene",
    "kind": "analyse",
-   "text": "Kommunedirektørens forslag hadde gjeld over kommunens egen grense i alle årene, og et fond under målet i 2027 og 2030. Uten ny ungdomsskole på Dal regnet posisjonen med nærmere en milliard kroner mindre i investeringer. Men innsparingen fra skoler og barnehager ble tatt ut igjen, og netto driftsresultat i posisjonens forslag var nær null i 2027.",
+   "text": "Kommunedirektørens forslag hadde gjeld over kommunens egen grense i alle årene, og et fond under målet i alle de samme årene. Uten ny ungdomsskole på Dal regnet posisjonen med nærmere en milliard kroner mindre i investeringer. Men posisjonen tok også ut innsparingen fra skoler og barnehager. Netto driftsresultat i posisjonens forslag var nær null i 2027, men bedre enn i kommunedirektørens i 2030.",
    "facts": [
     "ei-gjeld",
     "ei-fond",
@@ -141,7 +143,7 @@
   {
    "title": "Skatten kan gå ned mens gebyrene går opp",
    "kind": "analyse",
-   "text": "Posisjonen foreslo lavere eiendomsskatt hvert år. Samtidig er gebyrene for vann og avløp foreslått klart opp i 2027, og de store utgiftene til nitrogenrensing kommer i 2029 og 2030. Begge gebyrene var høyere enn i landet i 2025.",
+   "text": "Posisjonen foreslo lavere sats for eiendomsskatten hvert år. Samtidig er gebyrene for vann og avløp foreslått opp med en tidel i 2027, mens alle gebyrene samlet øker klart mindre. De store utgiftene til nitrogenrensing kommer i 2029 og 2030. Begge gebyrene var høyere enn i landet i 2025.",
    "facts": [
     "ei-skatt",
     "ei-gebyr",
@@ -169,9 +171,10 @@
      "field": "Ledelse",
      "title": "La flere skoler dele rektor og administrasjon",
      "gives": "Kan spare penger uten å ta fra elevene.",
-     "costs": "Lederne får flere steder å følge opp.",
+     "costs": "Lederne får flere steder å følge opp, og slikt samarbeid sparer ofte mindre enn ventet.",
      "facts": [
-      "ei-rektor"
+      "ei-rektor",
+      "ei-ledelse"
      ]
     },
     {
@@ -187,7 +190,7 @@
     {
      "field": "Eiendom",
      "title": "Selg bygg og tomter dere ikke trenger",
-     "gives": "Kan gi mindre lån og lavere renter.",
+     "gives": "Kan gi mindre lån og lavere utgifter til renter.",
      "costs": "Pengene kommer én gang, og salg tar tid.",
      "facts": [
       "ei-salg"
@@ -219,7 +222,7 @@
      "field": "Forebygging",
      "title": "Start forebyggende hjemmebesøk",
      "gives": "Kan oppdage behov tidlig.",
-     "costs": "Krever en ny stilling, og virkningen kommer senere.",
+     "costs": "Krever en ny stilling, og virkningen er usikker.",
      "facts": [
       "ei-besok"
      ]
@@ -241,10 +244,10 @@
    "when": "Før budsjettet for 2028",
    "why": {
     "kind": "analyse",
-    "text": "Kommunen venter behov for mer kapasitet i løpet av 2030-tallet. Dal barneskole skal samtidig bygges ut.",
+    "text": "Kommunen venter behov for mer kapasitet i løpet av 2030-tallet. Dal barneskole skal også oppgraderes.",
     "facts": [
      "ei-ldip",
-     "ei-dal-trinn"
+     "ei-dal"
     ]
    },
    "options": [
@@ -371,10 +374,11 @@
   },
   "ei-fond": {
    "source": "ei-regler",
-   "statement": "I kommunedirektørens forslag er disposisjonsfondet under kommunens mål i 2027 og 2030.",
+   "statement": "I kommunedirektørens forslag er disposisjonsfondet under kommunens mål i alle årene fra 2027 til 2030.",
    "quotes": [
-    "Indikatornavn | Målsetting | Økonomiplan 2027 | Økonomiplan 2030",
-    "Disposisjonsfond i % av brutto driftsinntekter | 15,0 % | 11,9 % | 12,7 %"
+    "Tabell | KOSTRA 2022 | KOSTRA 2023 | KOSTRA 2024 | KOSTRA 2025 | Budsjett 2026 | Økplan 2027 | Økplan 2028 | Økplan 2029 | Økplan 2030",
+    "Eidsvoll | 16,3 % | 14,6 % | 10,0 % | 10,7 % | 10,7 % | 11,9 % | 13,1 % | 13,5 % | 12,7 %",
+    "Handlingsregel | 15,0 % | 15,0 % | 15,0 % | 15,0 % | 15,0 % | 15,0 % | 15,0 % | 15,0 % | 15,0 %"
    ]
   },
   "ei-milliard": {
@@ -393,7 +397,7 @@
   },
   "ei-pos-res": {
    "source": "ei-posisjon",
-   "statement": "Netto driftsresultat i posisjonens forslag var et overskudd nær null i 2027.",
+   "statement": "Netto driftsresultat i posisjonens forslag var et overskudd nær null i 2027. I 2030 var det bedre enn i kommunedirektørens forslag.",
    "quotes": [
     "Netto driftsresultat -20 760 20 241 -519 -23 612 20 859 -2 753 -10 500 1 150 -9 350 549 -13 342 -12 793"
    ]
@@ -517,9 +521,9 @@
   },
   "ei-gebyr": {
    "source": "ei-by",
-   "statement": "Gebyrene for vann og avløp er foreslått å øke med en tidel hver i 2027.",
+   "statement": "Gebyrene for vann og avløp er foreslått å øke med en tidel hver i 2027. Alle gebyrene samlet øker klart mindre.",
    "quotes": [
-    "Vann og avløp øker begge med 10 % I 2027. Det er særlig planlagte investeringer som gir økende kapitalkostnader utover i perioden."
+    "Samlet gebyrøkning fra 2026 til 2027 er ca 3,5 %. Vann og avløp øker begge med 10 % I 2027."
    ]
   },
   "ei-nitrogen": {
@@ -535,6 +539,13 @@
    "statement": "Eidsvoll, Ullensaker, Nes, Nannestad, Gjerdrum og Hurdal ser på hvordan de kan utvikle helse- og omsorgstjenester sammen.",
    "quotes": [
     "Kommunene Eidsvoll, Ullensaker, Nes, Nannestad, Gjerdrum og Hurdal har startet prosjektet Felles regionale helsetjenester i Gardermoregionen."
+   ]
+  },
+  "ei-ledelse": {
+   "source": "ei-slutt",
+   "statement": "Sluttrapporten om skoler og barnehager viser til at samarbeid om ledelse og administrasjon ofte sparer mindre enn ventet.",
+   "quotes": [
+    "Selv om administrasjonen kan bli mer oversiktlig og enkelte oppgaver kan samordnes, blir innsparingene ofte mindre enn forventet."
    ]
   }
  },
@@ -597,6 +608,12 @@
    "publisher": "Eidsvoll kommune",
    "title": "Seks kommuner utreder samarbeid om fremtidens helse- og omsorgstjenester",
    "url": "https://www.eidsvoll.kommune.no/nyheter/seks-kommuner-utreder-samarbeid-om-fremtidens-helse--og-omsorgstjenester/",
+   "read_on": "2026-12-29"
+  },
+  "ei-slutt": {
+   "publisher": "Eidsvoll kommune",
+   "title": "Sluttrapport: Fremtidig barnehage- og skolestruktur i Eidsvoll",
+   "url": "https://www.eidsvoll.kommune.no/contentassets/e2a6150202e54d4f881517944fcad27a/sluttrapport-fremtidig-barnehage--og-skolestruktur-i-eidsvoll.pdf",
    "read_on": "2026-12-29"
   }
  }
