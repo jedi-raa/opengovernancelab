@@ -1,0 +1,491 @@
+{
+ "state": "unread",
+ "rests_on": "council",
+ "written_on": "2026-12-30",
+ "headline": {
+  "kind": "analyse",
+  "text": "Reservene gir dere tid til å legge om. I 2027 må skoler, omsorg og bygg få en varig løsning.",
+  "facts": [
+   "q-fond",
+   "q-tid",
+   "q-sak",
+   "q-sorb",
+   "q-invplan"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret vedtok budsjettet 17. desember 2026. Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Budsjettet viser et minus på over åtti millioner kroner i 2027 og på over førti millioner i 2030.",
+   "facts": [
+    "q-ved",
+    "q-res"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Om lag syttifem millioner kroner hentes fra disposisjonsfondet, kommunens reserve, i 2027. Målet er at omstillingen skal gå over lengre tid.",
+   "facts": [
+    "q-fond",
+    "q-tid"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Femten sykehjemsplasser går ut, og alle skolene skal gjennomgås. Dere må velge før reserven er brukt ned. Kommunedirektøren ventet at den er under kommunens mål i 2029.",
+   "facts": [
+    "q-sorb",
+    "q-sak",
+    "q-dfond"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Femten sykehjemsplasser i Sørbyen legges ned",
+   "when": "2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret vedtok også å kutte en av to nattevakter i hjemmetjenesten i Biri. Hjemmetjenesten får mer penger, men først fra 2028.",
+    "facts": [
+     "q-sorb",
+     "q-natt",
+     "q-styrk"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "I 2027 kan hjemmetjenesten få flere oppgaver før den får flere ansatte. Kommunedirektøren pekte selv på risikoen ved å flytte oppgavene dit.",
+    "facts": [
+     "q-styrk",
+     "q-kreves"
+    ]
+   }
+  },
+  {
+   "title": "Lundstein skole består, med ny ledelse",
+   "when": "Fra høsten 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret sa nei til å legge ned skolen. Lundstein og Fredheim får felles ledelse og felles skolekrets.",
+    "facts": [
+     "q-lund"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Det er vurdert å spare om lag en million kroner i 2028. Kommunedirektøren regnet med om lag fem millioner i året ved nedlegging. Forskjellen må dekkes et annet sted.",
+    "facts": [
+     "q-lspar",
+     "q-lned"
+    ]
+   }
+  },
+  {
+   "title": "Avløpsgebyret er lagt opp til å falle, så stige",
+   "when": "2027–2031",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "I kommunedirektørens forslag går gebyret ned i 2027 fordi oppsparte gebyrpenger betales tilbake. Så er det lagt opp til femten prosent økning hvert år i 2028–2031.",
+    "facts": [
+     "q-avl"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Flertallet utsetter noe av byggingen på Rambekk renseanlegg og venter at staten bidrar. Kommer ikke statens penger, kan innbyggerne få regningen gjennom gebyret.",
+    "facts": [
+     "q-ramb",
+     "q-avl"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Færre plasser mens flere blir gamle",
+   "kind": "analyse",
+   "text": "SSB venter {diff:80+:2026:2030} flere innbyggere på 80 år og eldre i 2030. Andelen i den alderen som bor på institusjon, var lavere enn i landet i 2025. Nå går femten plasser til ut, og et nytt omsorgssenter i sentrum skyves ut i tid.",
+   "facts": [
+    "diff:80+:2026:2030",
+    "inst",
+    "q-sorb",
+    "q-oms"
+   ]
+  },
+  {
+   "title": "Færre elever, men kostbare skolebygg",
+   "kind": "analyse",
+   "text": "SSB venter {diff:6-15:2026:2030} færre barn i alderen seks til femten år i 2030. Kommunedirektøren skriver at flere bygg trenger vedlikehold. Samtidig er det foreslått sju hundre og femti millioner kroner til ny ungdomsskole i Hunndalen. Gjennomgangen av skolene bør se elevtall, vedlikehold og nybygg samlet.",
+   "facts": [
+    "diff:6-15:2026:2030",
+    "q-vedl",
+    "q-hunn",
+    "q-sak"
+   ]
+  },
+  {
+   "title": "Gjelden har to regninger",
+   "kind": "analyse",
+   "text": "Kommunedirektøren regnet med gjeld på over hundre og sytti prosent av driftsinntektene i 2030. Målet er under åtti. Om lag førtito prosent av gjelden kan gjelde tjenester som gebyrene betaler. Resten konkurrerer med skole og omsorg. Det flertallet utsetter på Rambekk, gjelder gebyrdelen.",
+   "facts": [
+    "q-gjeld",
+    "q-selvk",
+    "q-ramb",
+    "q-avl"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan skal skolene se ut når elevtallet faller?",
+   "when": "Tidlig i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunestyret har bestilt en gjennomgang av alle skolene. Kommunedirektørens forslag regnet med å spare fem millioner kroner i året fra 2029 på færre enheter i sentrumsområdet.",
+    "facts": [
+     "q-sak",
+     "q-sent"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skolestruktur",
+     "title": "Samle elever på færre skoler",
+     "gives": "Kan gi større fagmiljøer og færre bygg å vedlikeholde.",
+     "costs": "Noen får lengre skolevei, og bygda eller bydelen mister en møteplass.",
+     "facts": [
+      "q-sak",
+      "q-vedl"
+     ]
+    },
+    {
+     "field": "Ledelse",
+     "title": "Behold skolene, men del ledelse og lærere",
+     "gives": "Elevene kan bli der de bor.",
+     "costs": "Sparer mindre, og byggene må fortsatt vedlikeholdes.",
+     "facts": [
+      "q-lund",
+      "q-lspar",
+      "q-vedl"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvem tar over når sykehjemsplassene går ut?",
+   "when": "Før plassene stenges i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Hjemmetjenesten får ingen styrking i 2027. Høsten 2027 skal sektoren også innføre ny pasientjournal.",
+    "facts": [
+     "q-styrk",
+     "q-sensor"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Ta i bruk sensorer og digitalt tilsyn hjemme først",
+     "gives": "Kan gi trygghet om natta og færre unødige besøk.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "q-sensor",
+      "q-natt"
+     ]
+    },
+    {
+     "field": "Omprioritering",
+     "title": "Flytt noe av styrkingen fram til 2027",
+     "gives": "Hjemmetjenesten kan være klar når plassene går ut.",
+     "costs": "Mer må hentes fra reserven eller fra en annen tjeneste.",
+     "facts": [
+      "q-styrk",
+      "q-fond"
+     ]
+    },
+    {
+     "field": "Bolig",
+     "title": "Gi flere omsorgsboliger bemanning hele døgnet",
+     "gives": "Kan være et trinn mellom hjem og sykehjem.",
+     "costs": "Krever flere ansatte og noe ombygging.",
+     "facts": [
+      "q-hdo"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvilke bygg skal vente?",
+   "when": "Når investeringsplanen revideres",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunestyret har bedt om en plan som prioriterer mellom prosjektene. Gjelden er foreslått å bli over det dobbelte av målet i 2030.",
+    "facts": [
+     "q-invplan",
+     "q-gjeld"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Sett et tak for lån som ikke dekkes av gebyrer",
+     "gives": "Kan verne pengene til drift.",
+     "costs": "Et ønsket bygg må ut eller bli mindre.",
+     "facts": [
+      "q-selvk",
+      "q-gjeld"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Forenkle ungdomsskolen og bygg i trinn",
+     "gives": "Kan gi elevene ny skole med lavere lån først.",
+     "costs": "Lengre byggetid, og prisen kan stige.",
+     "facts": [
+      "q-hunn"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vedtaket er lest i kommunens egen omtale og i budsjettet som ble vedtatt. Møteprotokollen er ikke lest.",
+  "Tallene for gjeld og gebyr er fra kommunedirektørens forslag i oktober. Endringene i kommunestyret kan ha flyttet dem noe.",
+  "Vi har ikke funnet hvilken dato plassene i Sørbyen stenges."
+ ],
+ "own_facts": {
+  "q-ved": {
+   "source": "g-vedtak",
+   "statement": "Kommunestyret vedtok samarbeidspartienes budsjett for 2027 den 17. desember 2026.",
+   "quotes": [
+    "Samarbeidspartienes (Sp, H, V, KrF og Frp) budsjett ble vedtatt i kommunestyret torsdag 17. desember."
+   ]
+  },
+  "q-fond": {
+   "source": "g-vedtak",
+   "statement": "Flertallet planlegger å bruke om lag syttifem millioner kroner fra disposisjonsfondet i 2027.",
+   "quotes": [
+    "Flertallet planlegger å bruke 74,8 millioner kroner fra disposisjonsfondet i 2027, mot 78,1 millioner som kommunedirektøren foreslo i oktober."
+   ]
+  },
+  "q-tid": {
+   "source": "g-vedtak",
+   "statement": "Fondet brukes for å gi omstillingen lengre tid.",
+   "quotes": [
+    "Dette gjøres for å gjøre de omstillingene kommunen må gjennom i kommende år, mindre smertefulle ved at omstillingene kan gjøres gjennom en lengre periode."
+   ]
+  },
+  "q-res": {
+   "source": "g-ps",
+   "statement": "Det vedtatte budsjettet har et negativt netto driftsresultat på over åtti millioner kroner i 2027 og over førti millioner i 2030.",
+   "quotes": [
+    "Netto driftsresultat\t86 960\t-4 650\t82 310\t72 968\t-6 665\t66 303\t65 688\t-2 823\t62 865\t49 629\t-2 227\t47 402",
+    "Sum disponeringer eller dekning av netto driftsresultat\t-86 960\t4 650\t-82 310\t-72 968\t6 665\t-66 303\t-65 688\t2 823\t-62 865\t-49 629\t2 227\t-47 402"
+   ]
+  },
+  "q-gjeld": {
+   "source": "g-maal",
+   "statement": "I kommunedirektørens forslag blir netto lånegjeld over hundre og sytti prosent av driftsinntektene i 2030. Målet er under åtti.",
+   "quotes": [
+    "Finansielle måltall | Mål\n | 2027\n | 2030",
+    "Netto lånegjeld i prosent av brutto driftsinntekter | Under 80 %\n | 123,7 %\n | 172,7 %"
+   ]
+  },
+  "q-dfond": {
+   "source": "g-utv",
+   "statement": "Kommunedirektøren ventet at disposisjonsfondet blir lavere enn målet i 2029.",
+   "quotes": [
+    "Allerede i 2029 forventes disposisjonsfondet å være lavere enn måltallet."
+   ]
+  },
+  "q-invplan": {
+   "source": "g-maal",
+   "statement": "Kommunestyret har vedtatt at det skal lages en revidert investeringsplan som prioriterer mellom nye og eksisterende prosjekter.",
+   "quotes": [
+    "Det ble samtidig vedtatt at netto driftsresultat skal nærme seg 1,75 prosent på sikt, og at det skal utarbeides en revidert investeringsplan med vurdering og prioritering av både nye og eksisterende prosjekter."
+   ]
+  },
+  "q-lund": {
+   "source": "g-vedtak",
+   "statement": "Lundstein skole legges ikke ned. Lundstein og Fredheim skoler får felles ledelse og felles skolekrets fra høsten 2027.",
+   "quotes": [
+    "Likevel blir det endringer for denne skolen fra høsten 2027. Samarbeidspartiene ønsker å slå sammen skoleledelsen ved Lundstein og Fredheim skoler. I tillegg blir det en felles skolekrets for disse skolene."
+   ]
+  },
+  "q-sak": {
+   "source": "g-vedtak",
+   "statement": "Politikerne har bestilt en sak på nyåret med en større gjennomgang av alle skolene.",
+   "quotes": [
+    "Politikerne har også bestilt en sak på nyåret der de vil ha en større gjennomgang av alle skolene i kommunen som følge av at vi får færre elever i åra som kommer."
+   ]
+  },
+  "q-lspar": {
+   "source": "g-vedtak",
+   "statement": "Felles ledelse er vurdert å spare om lag en million kroner i 2028.",
+   "quotes": [
+    "Det er vurdert at dette vil gi en innsparing på 320.000 kroner for neste år og en million kroner i 2028."
+   ]
+  },
+  "q-lned": {
+   "source": "g-opp",
+   "statement": "Kommunedirektøren regnet med å spare om lag fem millioner kroner i året i oppvekst på å legge ned Lundstein skole.",
+   "quotes": [
+    "En avvikling av Lundstein skole vil etter kommunedirektørens vurdering gi en årlig innsparing på om lag 5 millioner kroner innen oppvekstsektoren"
+   ]
+  },
+  "q-sent": {
+   "source": "g-opp",
+   "statement": "Kommunedirektørens forslag regner med fem millioner kroner i året fra 2029 på færre enheter for barnehage og skole i sentrumsområdet.",
+   "quotes": [
+    "Beskrivelse tiltak | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Oppvekst - redusere antall enheter barnehager /skole i sentrumsområdetLenke åpnes i sprettoppvindu | 0 | 0 | -5 000 | -5 000"
+   ]
+  },
+  "q-vedl": {
+   "source": "g-opp",
+   "statement": "Kommunedirektøren skriver at flere skole- og barnehagebygg har betydelige behov for vedlikehold.",
+   "quotes": [
+    "Gjøvik kommune har i dag en omfattende barnehage- og skolestruktur sett i forhold til antall barn. Samtidig har flere av byggene betydelige vedlikeholdsbehov."
+   ]
+  },
+  "q-sorb": {
+   "source": "g-vedtak",
+   "statement": "Kommunestyret vedtok å legge ned femten sykehjemsplasser i Sørbyen.",
+   "quotes": [
+    "Den andre saken som ble bredt diskutert var kommunedirektørens forslag om å legge ned 15 sykehjemsplasser i Sørbyen.",
+    "Dette var et forslag, som etter lang ordveksling, ble vedtatt med 23 stemmer"
+   ]
+  },
+  "q-kreves": {
+   "source": "g-hel",
+   "statement": "Kommunedirektøren skriver at nedleggingen flytter oppgaver til hjemme- og korttidstjenestene, og at det er en risiko.",
+   "quotes": [
+    "Det er knyttet risiko til oppgaveforskyvningen det medfører til hjemme- og korttidstjenester."
+   ]
+  },
+  "q-natt": {
+   "source": "g-vedtak",
+   "statement": "Kommunestyret vedtok å kutte en av to nattevakter i hjemmetjenesten i Biri.",
+   "quotes": [
+    "Også forslaget om å kutte en av to nattevakter ved hjemmetjenesten i Biri ble vedtatt."
+   ]
+  },
+  "q-styrk": {
+   "source": "g-ps",
+   "statement": "Hjemmetjenesten får tre millioner kroner mer i 2028, seks i 2029 og ni i 2030. For 2027 er det ikke lagt inn noe.",
+   "quotes": [
+    "Tiltak i driftsbudsjettet med endringer\n\t2027\t2028\t2029\t2030",
+    "Styrking av årsverk i hjemmetjenesten\nLenke åpnes i sprettoppvindu\n\t0\t0\t0\t0\t3 000\t3 000\t0\t6 000\t6 000\t0\t9 000\t9 000"
+   ]
+  },
+  "q-hdo": {
+   "source": "g-ps",
+   "statement": "Det er lagt inn penger for å bedre kapasiteten i heldøgns bemannede omsorgsboliger.",
+   "quotes": [
+    "I tillegg legger vi midler i investeringsplanen for å bedre kapasiteten på heldøgns bemannende omsorgsboliger."
+   ]
+  },
+  "q-sensor": {
+   "source": "g-hel",
+   "statement": "Kommunen vil bruke mer sensorteknologi. Høsten 2027 krever innføringen av ny pasientjournal ekstraordinær innsats i hele sektoren.",
+   "quotes": [
+    "Implementeringen vil kreve ekstraordinær innsats fra hele sektoren høsten 2027.",
+    "Økt bruk av sensorteknologi og digitale samhandlingsløsninger."
+   ]
+  },
+  "q-hunn": {
+   "source": "g-inv",
+   "statement": "Kommunedirektørens forslag setter av sju hundre og femti millioner kroner til ny ungdomsskole i Hunndalen i 2027–2030.",
+   "quotes": [
+    "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30",
+    "Eiendom - Skole - Hunndalen - Ny ungdomsskole Lenke åpnes i Sprettoppvindu | 75 000 | 175 000 | 300 000 | 200 000 | 750 000 | 62 200 | 0 | 0 | 0 | 0 | 0"
+   ]
+  },
+  "q-ramb": {
+   "source": "g-ps",
+   "statement": "Flertallet utsetter noe av investeringen på Rambekk renseanlegg fordi det venter at staten bidrar.",
+   "quotes": [
+    "På investeringssiden har vi lagt inn en forventing om at staten vil komme med en finansieringsløsning for de store kravene til nitrogenrensing som er påført kommunene i oslofjordområdet. Dette synliggjøres gjennom å utsette noe av den store investeringen på Rambekk."
+   ]
+  },
+  "q-avl": {
+   "source": "g-geb",
+   "statement": "I kommunedirektørens forslag går avløpsgebyret ned i 2027 fordi oppsparte gebyrpenger betales tilbake. Deretter er det lagt opp til femten prosent økning hvert år i 2028–2031, særlig på grunn av nytt renseanlegg på Rambekk.",
+   "quotes": [
+    "Avløpsgebyret reduseres med 13,9 prosent i 2027. Reduksjonen skyldes tilbakeføring av tidligere opparbeidet selvkostfond og er ikke uttrykk for lavere kostnader på området.",
+    "Det er lagt opp til en årlig gebyrøkning på 15 prosent i perioden 2028–2031. Bakgrunnen er særlig forventede kapitalkostnader knyttet til nytt renseanlegg på Rambekk som følge av krav til nitrogenrensing."
+   ]
+  },
+  "q-selvk": {
+   "source": "g-utv",
+   "statement": "Om lag førtito prosent av gjelden kan gjelde vann, avløp og andre tjenester som gebyrene betaler.",
+   "quotes": [
+    "Av netto lånegjeld kan selvkostandelen utgjøre om lag 42 prosent."
+   ]
+  },
+  "q-oms": {
+   "source": "g-ps",
+   "statement": "Flertallet skyver pengene til et nytt helse- og omsorgssenter i sentrum lenger ut i tid.",
+   "quotes": [
+    "Vi har også forskjøvet de midlene som er avsatt til et nytt helse og omsorsgssenter ut i investeringsplanen i tråd med hva vi har fått til svar om kapasitet og fremtidig behov for institusjonsplasser i sentrum."
+   ]
+  }
+ },
+ "own_sources": {
+  "g-vedtak": {
+   "publisher": "Gjøvik kommune",
+   "title": "Budsjett for 2027 i Gjøvik vedtatt i kommunestyret 17. desember 2026, kommunens egen omtale",
+   "url": "https://www.gjovik.kommune.no/aktuelt/budsjett-for-2027-i-gjovik-vedtatt.66612.aspx",
+   "read_on": "2026-12-30"
+  },
+  "g-ps": {
+   "publisher": "Gjøvik kommune",
+   "title": "Samarbeidspartienes budsjett for omstilling 2027–2030, vedtatt i kommunestyret 17. desember 2026",
+   "url": "https://pub.framsikt.net/2027/gjovik/ps-2027-samarbeidspartienes_budsjett_for_omstilling/#/polsim/politicalsimulation/",
+   "read_on": "2026-12-30"
+  },
+  "g-maal": {
+   "publisher": "Gjøvik kommune",
+   "title": "Styringsdokument 2027–2030, kommunedirektørens forslag, kapittel Finansielle måltall",
+   "url": "https://pub.framsikt.net/2027/gjovik/bm-2027-styringsdokument_2027-2030_ny#/generic/summary/introduction/dd8122d2-32e8-48f0-adc8-f58c3605522d-cn",
+   "read_on": "2026-12-30"
+  },
+  "g-utv": {
+   "publisher": "Gjøvik kommune",
+   "title": "Styringsdokument 2027–2030, kommunedirektørens forslag, kapittel Økonomisk utvikling i planperioden",
+   "url": "https://pub.framsikt.net/2027/gjovik/bm-2027-styringsdokument_2027-2030_ny#/generic/summary/prfrev",
+   "read_on": "2026-12-30"
+  },
+  "g-opp": {
+   "publisher": "Gjøvik kommune",
+   "title": "Styringsdokument 2027–2030, kommunedirektørens forslag, kapittel Sektor oppvekst",
+   "url": "https://pub.framsikt.net/2027/gjovik/bm-2027-styringsdokument_2027-2030_ny#/budsa/orgstructuremain/2",
+   "read_on": "2026-12-30"
+  },
+  "g-hel": {
+   "publisher": "Gjøvik kommune",
+   "title": "Styringsdokument 2027–2030, kommunedirektørens forslag, kapittel Sektor helse og omsorg",
+   "url": "https://pub.framsikt.net/2027/gjovik/bm-2027-styringsdokument_2027-2030_ny#/budsa/orgstructuremain/3",
+   "read_on": "2026-12-30"
+  },
+  "g-inv": {
+   "publisher": "Gjøvik kommune",
+   "title": "Styringsdokument 2027–2030, kommunedirektørens forslag, kapittel Investeringer i økonomiplanen",
+   "url": "https://pub.framsikt.net/2027/gjovik/bm-2027-styringsdokument_2027-2030_ny#/generic/summary/investmentplan",
+   "read_on": "2026-12-30"
+  },
+  "g-geb": {
+   "publisher": "Gjøvik kommune",
+   "title": "Styringsdokument 2027–2030, kommunedirektørens forslag, kapittel Selvkostkalkyle og gebyrutvikling",
+   "url": "https://pub.framsikt.net/2027/gjovik/bm-2027-styringsdokument_2027-2030_ny#/generic/summary/0a60fadb-5596-4d6e-a19a-14dc8f0578dc-cn",
+   "read_on": "2026-12-30"
+  }
+ }
+}

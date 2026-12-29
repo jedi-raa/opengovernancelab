@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "kommunedirektørens forslag til budsjett for 2027",
@@ -17,7 +17,7 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, var {key:net_operating_result:2025} prosent av inntektene i 2025. Kommunedirektøren foreslo minus hvert år fram til 2030 også. Sparepengene dekker hullet, og de faller under kommunens eget mål i 2029.",
+   "text": "Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, var {key:net_operating_result:2025} prosent av inntektene i 2025. Kommunedirektøren foreslo minus hvert år fram til 2030. I forslaget dekker sparepengene hullet, og de faller under kommunens eget mål i 2029.",
    "facts": [
     "key:net_operating_result:2025",
     "u-minus",
@@ -35,7 +35,7 @@
   },
   {
    "kind": "analyse",
-   "text": "Gjelden går langt over kommunens egen grense i 2030 hvis alt i forslaget bygges. Høsten 2027 må dere velge hva som skal kuttes og hva som kan vente.",
+   "text": "Gjelden går langt over kommunens egen grense i 2030 hvis alt i forslaget bygges. Etter forslaget får dere en sak om hva som skal kuttes, i august eller september 2027.",
    "facts": [
     "u-gjeld",
     "u-prosjekt"
@@ -58,7 +58,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Sier dere ja til takseringen, bruker dere penger på en skatt som ikke er endelig vedtatt. Avklar først om det er flertall for den.",
+    "text": "Takseringen koster penger før skatten er endelig vedtatt. Avklar først om det er flertall for den.",
     "facts": [
      "u-takst",
      "u-skatt"
@@ -80,7 +80,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "NVE venter store mengder tunnelstein og hyppigere endringer i vannstanden i Norefjorden. Detaljplanen er ikke godkjent ennå. Si tidlig hva lokalsamfunnet trenger.",
+    "text": "NVE venter store mengder tunnelstein og hyppigere endringer i vannstanden i Norefjorden. NVE må godkjenne en detaljplan før arbeidet kan starte. Si tidlig hva lokalsamfunnet trenger.",
     "facts": [
      "u-stein",
      "u-nve"
@@ -126,7 +126,7 @@
   {
    "title": "Omsorgen starter 2027 med et kutt som ikke ble gjort",
    "kind": "analyse",
-   "text": "Etter august 2026 ventet kommunen at helse og omsorg ville bruke over sju millioner kroner mer enn budsjettet det året. Et kutt i bemanningen ble ikke gjennomført, og pengene er lagt tilbake for 2027. Det kan tyde på at et kutt på tjue millioner blir krevende.",
+   "text": "Etter august 2026 ventet kommunen at helse og omsorg ville bruke over sju millioner kroner mer enn budsjettet det året. Et kutt i bemanningen ble ikke gjennomført, og pengene er lagt tilbake i forslaget for 2027. Det kan tyde på at det blir krevende å kutte tjue millioner i hele kommunen.",
    "facts": [
     "u-over",
     "u-ikke",
@@ -136,7 +136,7 @@
   {
    "title": "Dyre døgn på sykehjemmet, og flere eldre senere",
    "kind": "analyse",
-   "text": "Et døgn på institusjon kostet mer enn i landet i 2025. En langtidsavdeling er stengt, og kommunen regner plassene som nok i ti år. SSB venter {pop:80+:2040} innbyggere på 80 år og eldre i 2040, mot {pop:80+:2026} i 2026, og færre fra 19 til 66 år.",
+   "text": "Et døgn på institusjon kostet mer enn snittet i landet i 2025. En langtidsavdeling er stengt, og kommunen regner dagens dekning av plasser som nok i ti år. SSB venter {pop:80+:2040} innbyggere på 80 år og eldre i 2040, mot {pop:80+:2026} i 2026, og færre fra 19 til 66 år.",
    "facts": [
     "dogn",
     "u-avd",
@@ -148,11 +148,11 @@
  ],
  "decisions": [
   {
-   "title": "Hvordan skal dere finne tjue millioner kroner?",
+   "title": "Hvordan skal dere få driften ut av minus?",
    "when": "August eller september 2027",
    "why": {
     "kind": "analyse",
-    "text": "Forslaget regner med tomme stillinger i 2027, uten noe beløp for årene etter. Å kutte i vedlikeholdet i 2027 kan gi høyere kostnader senere.",
+    "text": "Forslaget sparer på tomme stillinger og vedlikehold i 2027, men ikke fra 2028, når driften skal ned med tjue millioner kroner.",
     "facts": [
      "u-stopp",
      "u-vedl",
@@ -163,12 +163,13 @@
     {
      "field": "Skatt",
      "title": "Innfør eiendomsskatten slik det er foreslått",
-     "gives": "Kan gi en fast inntekt som ikke følger kraftprisen.",
-     "costs": "Folk og hytteeiere betaler mer, og takseringen tar av sparepengene.",
+     "gives": "Kan gi en inntekt som ikke følger kraftprisen.",
+     "costs": "Folk og hytteeiere betaler mer. Skatten er alt regnet inn i forslaget, som likevel går i minus.",
      "facts": [
       "u-skatt",
       "u-takst",
-      "u-pris"
+      "u-pris",
+      "u-minus"
      ]
     },
     {
@@ -179,16 +180,6 @@
      "facts": [
       "u-skole",
       "diff:6-15:2026:2030"
-     ]
-    },
-    {
-     "field": "Økonomi",
-     "title": "Bruk en fast og lav kraftpris i driften",
-     "gives": "Kan gjøre driften mindre sårbar når prisen faller.",
-     "costs": "Kuttene må bli større med en gang.",
-     "facts": [
-      "u-kraftfond",
-      "u-pris"
      ]
     }
    ]
@@ -239,11 +230,11 @@
    ]
   },
   {
-   "title": "Hvordan skal omsorgen klare seg med færre folk?",
+   "title": "Hvordan skal omsorgen klare seg når færre er i arbeidsfør alder?",
    "when": "2027",
    "why": {
     "kind": "analyse",
-    "text": "Mange ansatte i helse og omsorg er seniorer. SSB venter {diff:19-66:2026:2040} færre innbyggere fra 19 til 66 år i 2040.",
+    "text": "Kommunen skriver at mange ansatte er seniorer. SSB venter {diff:19-66:2026:2040} færre innbyggere fra 19 til 66 år i 2040 enn i 2026.",
     "facts": [
      "u-senior",
      "diff:19-66:2026:2040"
@@ -261,7 +252,7 @@
     },
     {
      "field": "Fagfolk",
-     "title": "Samle sykepleierne i ett team",
+     "title": "Samle sykepleierne i ett team, slik det er foreslått",
      "gives": "Kan gi bedre bruk av kompetansen.",
      "costs": "Det kan gi mer kjøring, og noen brukere kan møte flere ansatte.",
      "facts": [
@@ -270,11 +261,12 @@
     },
     {
      "field": "Bolig",
-     "title": "Gjør den stengte avdelingen om til noe annet for eldre",
+     "title": "Bruk den stengte avdelingen til noe annet for eldre når helsehuset er klart",
      "gives": "Kan gi flere et sted å bo nær hjelp.",
-     "costs": "Ombygging koster, og plassene kan trengs senere.",
+     "costs": "Avdelingen er kontor for psykisk helse og rus fram til da. Ombygging koster, og plassene kan trengs senere.",
      "facts": [
       "u-avd",
+      "u-kontor",
       "pop:80+:2040"
      ]
     }
@@ -283,8 +275,8 @@
  ],
  "unsure": [
   "Vi har lest kommunedirektørens forslag fra oktober 2026. Vi har ikke funnet kommunestyrets vedtak om budsjettet, så tall og tiltak kan være endret.",
-  "Kommunen oppgir ulike tall for minuset og sparepengene i samme dokument. De tallene vi har lest, viser minus hvert år og et fond under målet i 2030.",
-  "Kommunen ventet et ekstra utbytte fra Vardar høsten 2026. Vi vet ikke om det kom."
+  "Kommunen oppgir ulike tall for minuset og sparepengene i samme dokument.",
+  "Etter august 2026 skrev kommunen at det kan komme et ekstra utbytte fra Vardar. Vi vet ikke om det kom."
  ],
  "own_facts": {
   "u-minus": {
@@ -316,6 +308,7 @@
    "source": "bud",
    "statement": "Etter kommunens egen ordning skal kraftinntekter over en viss pris til et eget fond. Forslaget setter av langt mindre enn ordningen tilsier i 2027 og ingenting de neste årene.",
    "quotes": [
+    "Nore og Uvdal kommune har opprettet et eget fond for kraftinntekter, der inntekt over 45 ør pr kWh skal avsettes til fondet.",
     "I økonomiplanen skulle det med bakgrunn i dette avsettes 14 mill. kroner i 2027 og 4,4 mill kroner i de påfølgende årene, men det ikke er funnet mulighet for avsetning av mer enn 3,1 millioner kroner i 2027, og ingen avsetninger i de påfølgende årene."
    ]
   },
@@ -328,9 +321,11 @@
   },
   "u-skatt": {
    "source": "bud",
-   "statement": "Kommunedirektøren foreslo eiendomsskatt på boliger og fritidsboliger fra 2028, med én promille det første året og tre promille i 2030.",
+   "statement": "Kommunedirektøren foreslo eiendomsskatt på boliger og fritidsboliger fra 2028, med én promille det første året og tre promille i 2030. Inntekten er regnet inn i forslaget.",
    "quotes": [
-    "Videre har kommunedirektøren i sitt forslag lagt opp til innføring av eiendomsskatt også for boliger og fritidsboliger fra og med 2028. Med 1 promille i 2028, 2 promille i 2029 og 3 promille i 2030."
+    "Videre har kommunedirektøren i sitt forslag lagt opp til innføring av eiendomsskatt også for boliger og fritidsboliger fra og med 2028. Med 1 promille i 2028, 2 promille i 2029 og 3 promille i 2030.",
+    "Bevilgningsoversikt drift etter § 5-4 første ledd\nBeløp i 1000\n | Regnskap 2025 | Oppr. budsjett 2026 | Øk.plan 2027 | Øk.plan 2028 | Øk.plan 2029 | Øk.plan 2030",
+    "Eiendomsskatt | -47 295 | -49 000 | -49 000 | -52 500 | -56 000 | -59 500"
    ]
   },
   "u-takst": {
@@ -405,7 +400,7 @@
   },
   "u-avd": {
    "source": "hel",
-   "statement": "Budsjettet forutsetter at en langtidsavdeling på sykehjemmet fortsatt er stengt. Kommunen regner dagens tall på institusjonsplasser som nok de neste ti årene.",
+   "statement": "Budsjettet forutsetter at en langtidsavdeling på sykehjemmet fortsatt er stengt. Kommunen regner dagens dekning av institusjonsplasser som nok de neste ti årene.",
    "quotes": [
     "Fortsatt holde langtidsavdeling stengt",
     "Basert på dagens prognoser er det rimelig å ta utgangspunkt i at dagens institusjonsdekning vil være tilstrekkelig i neste ti-årsperiode, og at man skal fortsette å dreie tjenestene fra institusjon til hjemmeboende og omsorgsboliger."
@@ -468,6 +463,13 @@
    "statement": "NVE skriver at utbyggingen gir store mengder tunnelstein og hyppigere endringer i vannstanden i Norefjorden, med følger for natur, miljø og lokalsamfunn.",
    "quotes": [
     "Utbyggingen vil blant annet gi store mengder tunnelstein og hyppigere vannstandsvariasjoner i Norefjorden, med konsekvenser for natur, miljø og lokalsamfunnet."
+   ]
+  },
+  "u-kontor": {
+   "source": "hel",
+   "statement": "Den stengte langtidsavdelingen brukes som kontor for psykisk helse og rus, i påvente av helsehuset.",
+   "quotes": [
+    "slik at denne avdelingen også i overskuelig framtid kan fungere som velegnede kontorlokaler for avdeling psykisk helse og rus, i påvente av helsehus."
    ]
   }
  },

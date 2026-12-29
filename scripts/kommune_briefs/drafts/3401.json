@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "formannskapets innstilling til budsjett for 2027",
@@ -8,7 +8,7 @@
  "written_on": "2026-12-30",
  "headline": {
   "kind": "analyse",
-  "text": "Nytt sykehjem i 2029 gir store minus, og innstillingen legger ned to skoler før det.",
+  "text": "Store minus fra 2029, når nytt sykehjem skal åpne, og to skoler kan bli lagt ned før det.",
   "facts": [
    "k-sykedrift",
    "k-res",
@@ -27,7 +27,7 @@
   },
   {
    "kind": "fakta",
-   "text": "Kommunen når ikke sitt eget mål for netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt. Gjelden går over kommunens egen grense i 2027, og over hundre prosent av inntektene i 2028.",
+   "text": "I planen når kommunen ikke sitt eget mål for netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt. Gjelden går over kommunens egen grense i 2027, og over hundre prosent av inntektene i 2028.",
    "facts": [
     "k-maal",
     "k-gjeld"
@@ -35,7 +35,7 @@
   },
   {
    "kind": "analyse",
-   "text": "Tre valg henger sammen: skolene i Brandval og Austmarka, bemanningen på det nye sykehjemmet, og badet.",
+   "text": "Tre valg bør dere se samlet: skolene i Brandval og Austmarka, bemanningen på det nye sykehjemmet, og badet.",
    "facts": [
     "k-skole",
     "k-sykedrift",
@@ -58,7 +58,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Over hundre elever må bytte skole. Skolebehovsplanen sier at Roverud har plass til dem.",
+    "text": "Blir det vedtatt, må over hundre elever bytte skole. Skolebehovsplanen sier at Roverud har plass til barneskoleelevene.",
     "facts": [
      "k-skoleelev"
     ]
@@ -71,15 +71,16 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Planen har over en milliard kroner til bygget. Det skal gi nær åtti nye plasser, som er beregnet å koste godt over hundre millioner kroner i året å drive.",
+    "text": "Planen har over en milliard kroner til institusjonsplasser, omsorgsbygg og vaskeri, og regner med tilskudd fra Husbanken. Sykehjemmet skal gi nær åtti nye plasser, som er beregnet å koste godt over hundre millioner kroner i året å drive.",
     "facts": [
      "k-sykeinv",
+     "k-tilskudd",
      "k-sykedrift"
     ]
    },
    "here": {
     "kind": "analyse",
-    "text": "Kommunen skriver at den mangler plasser i dag. SSB venter {diff:80+:2026:2030} flere innbyggere på 80 år og eldre i 2030.",
+    "text": "Kommunen skriver at den mangler institusjonsplasser. SSB venter {diff:80+:2026:2030} flere innbyggere på 80 år og eldre i 2030.",
     "facts": [
      "k-mangel",
      "diff:80+:2026:2030"
@@ -93,9 +94,10 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Den alminnelige satsen øker med én promille. For boliger og fritidseiendommer er satsen fire promille i innstillingen.",
+    "text": "Den alminnelige satsen, som blant annet gjelder næring, øker med én promille. For boliger og fritidseiendommer er satsen fire promille i innstillingen.",
     "facts": [
      "k-skatt",
+     "k-naering",
      "k-bolig"
     ]
    },
@@ -103,26 +105,28 @@
     "kind": "analyse",
     "text": "Forklar bedriftene hva økningen går til, og hvor lenge den skal vare.",
     "facts": [
-     "k-skatt"
+     "k-skatt",
+     "k-naering"
     ]
    }
   }
  ],
  "patterns": [
   {
-   "title": "Skolene betaler en liten del av sykehjemmet",
+   "title": "Skolekuttet dekker lite av driften på sykehjemmet",
    "kind": "analyse",
-   "text": "Færre skoler og færre elever er regnet til nær seksten millioner kroner spart i 2030. Driften av sykehjemmet er beregnet til godt over hundre millioner i året. SSB venter {diff:6-15:2026:2030} færre barn i skolealder i 2030.",
+   "text": "Færre skoler og færre elever er regnet til nær seksten millioner kroner spart i 2030, og to og en halv million til i miljø og samfunn. Driften av sykehjemmet er beregnet til godt over hundre millioner i året. SSB venter {diff:6-15:2026:2030} færre barn i skolealder i 2030.",
    "facts": [
     "k-skolekr",
+    "k-skolebygg",
     "k-sykedrift",
     "diff:6-15:2026:2030"
    ]
   },
   {
-   "title": "Planen trenger friskere ansatte og flere av dem",
+   "title": "Sykefraværet skal ned når sykehjemmet åpner",
    "kind": "analyse",
-   "text": "Sykefraværet var nær ti prosent så langt i 2026. Planen regner med at det går ned fra 2029, samme år som nær åtti nye plasser skal ha folk. SSB venter {diff:19-66:2026:2040} færre innbyggere fra 19 til 66 år i 2040.",
+   "text": "Sykefraværet i kommunen var nær ti prosent så langt i 2026. I helse og mestring regner planen med færre vikarer fra 2029 fordi fraværet skal ned, samme år som nær åtti nye plasser skal ha folk. SSB venter {diff:19-66:2026:2040} færre innbyggere fra 19 til 66 år i 2040.",
    "facts": [
     "k-syk",
     "k-syksp",
@@ -131,16 +135,16 @@
    ]
   },
   {
-   "title": "Gode år nå kan skjule det som kommer",
+   "title": "Overskudd og sparepenger i 2025, stort forbruk fra 2029",
    "kind": "analyse",
-   "text": "Netto driftsresultat var {key:net_operating_result:2025} prosent av inntektene i 2025, over landet. Sparepengene var også større enn i landet. Planen bruker mer enn halvannet hundre millioner kroner av dem i 2029 og 2030, og kommunedirektøren skriver at fondene ikke er en varig løsning.",
+   "text": "Netto driftsresultat var {key:net_operating_result:2025} prosent av inntektene i 2025, over landet. Sparepengene var også større enn i landet. Planen bruker mer enn halvannet hundre millioner kroner av dem i 2029 og 2030. Når pensjonskostnader som er skjøvet fram, er trukket fra, er de under anbefalt nivå etter 2029.",
    "facts": [
     "key:net_operating_result:2025",
     "land:net_operating_result:2025",
     "key:free_reserve:2025",
     "land:free_reserve:2025",
     "k-fond",
-    "k-varig"
+    "k-premie"
    ]
   }
  ],
@@ -247,7 +251,7 @@
      "field": "Bygg",
      "title": "Rehabiliter badet som planlagt",
      "gives": "Kan gi et godt bad i mange år.",
-     "costs": "Mer lån når gjelden alt er over grensen.",
+     "costs": "Mer lån når gjelden etter planen alt er over grensen.",
      "facts": [
       "k-bad",
       "k-gjeld"
@@ -257,7 +261,7 @@
      "field": "Samarbeid",
      "title": "Legg ned badet og kjøp svømmetimer hos naboer",
      "gives": "Kan spare over seks millioner kroner i året.",
-     "costs": "Innbyggerne mister et bad, og elevene får lengre vei.",
+     "costs": "Innbyggerne mister et bad, og elevene kan få lengre vei.",
      "facts": [
       "k-badned"
      ]
@@ -305,13 +309,6 @@
     "Bruk av disposisjonsfond | 0 | 0 | 0 | 0 | 0 | -86 994 | -78 371"
    ]
   },
-  "k-varig": {
-   "source": "inn",
-   "statement": "Kommunedirektøren skriver at fondene gir tid til omstilling, men ikke er en varig løsning.",
-   "quotes": [
-    "Fondene gir oss nødvendig tid til omstilling, men de er ingen varig løsning."
-   ]
-  },
   "k-maal": {
    "source": "oko",
    "statement": "Kommunen når ikke sitt eget mål for netto driftsresultat i planperioden. Til sammen mangler over tre hundre millioner kroner.",
@@ -348,7 +345,7 @@
   },
   "k-mangel": {
    "source": "hel",
-   "statement": "Kommunen skriver at den mangler institusjonsplasser og kjøper plasser av andre. Mange korttidsplasser er i bruk av folk som har vedtak om langtidsplass.",
+   "statement": "Kommunen skriver at den mangler institusjonsplasser. Mange korttidsplasser er i bruk av folk som har vedtak om langtidsplass.",
    "quotes": [
     "Kongsvinger kommune er i mangel av institusjonsplasser. Befolkningsframskrivingen tilsier en mangel på rundt 59 institusjonsplasser i 2025. Dette forsøkes løses via kjøp av eksterne plasser, fokus på hjemmerehabilitering og økte hjemmetjenester.",
     "Mange av kommunenes korttidsplasser blir i stor grad belagt av pasienter med vedtak om langtidsplass i sykehjem."
@@ -444,6 +441,35 @@
    "statement": "For boliger og fritidseiendommer er satsen satt til fire promille i innstillingen.",
    "quotes": [
     "For bolig- og fritidseiendommer settes satsen til 4,0 ‰ og for ubebygde tomter 7 ‰ jf. esktl. §12."
+   ]
+  },
+  "k-tilskudd": {
+   "source": "oko",
+   "statement": "Planen regner med tilskudd til investeringene fra Husbanken til sykehjemsplasser og fra NVE til flomverk, til sammen over to hundre og femti millioner kroner.",
+   "quotes": [
+    "Det ligger inne forutsetninger om tilskudd til investeringer i perioden på 266 mill. kr. Dette er tilskudd fra Husbanken til sykehjemsplasser og fra NVE til flomverk ved Gjemselund."
+   ]
+  },
+  "k-naering": {
+   "source": "pres",
+   "statement": "Kommunedirektøren presenterte den alminnelige eiendomsskatten som skatten på blant annet næring.",
+   "quotes": [
+    "Alminnelig eiendomsskatt (næring etc.) fra"
+   ]
+  },
+  "k-skolebygg": {
+   "source": "mil",
+   "statement": "I miljø og samfunn er endret skolestruktur og færre elever regnet til to og en halv million kroner spart i året fra 2028, i tillegg til det oppvekst og læring sparer.",
+   "quotes": [
+    "Beskrivelse tiltak | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Endret skolestruktur alternativ 4 inkl forventet elevtallsnedgangLenke åpnes i sprettoppvindu | -367 | -2 500 | -2 500 | -2 500"
+   ]
+  },
+  "k-premie": {
+   "source": "oko",
+   "statement": "Når premieavvik, pensjonskostnader som er skjøvet fram, er trukket fra, er disposisjonsfondet under anbefalt nivå etter 2029.",
+   "quotes": [
+    "Disposisjonsfond korrigert for premieavvik som andel av brutto driftsinntekt\nAndelen er under anbefalt nivå for årene etter 2029."
    ]
   }
  },

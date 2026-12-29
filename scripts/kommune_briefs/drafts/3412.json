@@ -1,0 +1,352 @@
+{
+ "state": "unread",
+ "rests_on": "none",
+ "council_unread": {
+  "read": null,
+  "dated": null
+ },
+ "written_on": "2026-12-30",
+ "headline": {
+  "kind": "analyse",
+  "text": "Løten planlegger én barneskole for hele kommunen, mens SSB venter færre skolebarn",
+  "facts": [
+   "p-slaa",
+   "diff:6-15:2026:2030"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunen skal bygge ny barneskole, flerbrukshall og svømmehall i Skøienhagan. Barneskolen skal erstatte alle barneskolene i Løten. Senere skal ungdomsskolen bygges ny.",
+   "facts": [
+    "p-660",
+    "p-ved",
+    "p-slaa"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Løten hadde lavere gjeld og større reserve enn landet i 2025. Netto lånegjeld var {key:net_loan_debt:2025} prosent av driftsinntektene, mot {land:net_loan_debt:2025} i landet. Disposisjonsfondet, kommunens reserve, var {key:free_reserve:2025} prosent, mot {land:free_reserve:2025}. Store skolebygg kan endre begge deler.",
+   "facts": [
+    "key:net_loan_debt:2025",
+    "land:net_loan_debt:2025",
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "p-660"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "SSB venter {diff:80+:2026:2030} flere innbyggere på 80 år og eldre i 2030. Skolebygg og omsorg bør ses i samme regnestykke.",
+   "facts": [
+    "diff:80+:2026:2030",
+    "p-660"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Barneskolene samles i Skøienhagan",
+   "when": "Åpningsår er ikke funnet",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Plasseringen er vedtatt. Mange elever vil ha krav på skoleskyss fordi de får mer enn fire kilometer til skolen.",
+    "facts": [
+     "p-ved",
+     "p-skyss"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Små barn kan få lengre dager med buss. Bygdene trenger svar på hva de gamle skolene skal brukes til. Det var ikke avklart i november 2025.",
+    "facts": [
+     "p-skyss",
+     "p-etter"
+    ]
+   }
+  },
+  {
+   "title": "Ny felles legevakt i Stange",
+   "when": "Byggestart satt til første halvår 2027",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Løten deler Hedmarken legevakt med Hamar, Ringsaker og Stange. Legevakta skal leie et nybygg. Det pågår en prosess for å gjøre Stange til vertskommune.",
+    "facts": [
+     "p-delt",
+     "p-vakt",
+     "p-vert"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Ringsaker skriver at fast lønn til legene er blitt betydelig dyrere. Løten er med i det samme samarbeidet og bør få vite hva egen andel blir.",
+    "facts": [
+     "p-lonn",
+     "p-delt"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-03",
+   "fact": {
+    "kind": "fakta",
+    "text": "Et utvalg mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse- og omsorgstjenestene. Det anbefaler også å flytte ansvaret for legevakt til spesialisthelsetjenesten.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Løten har {pop:all:2026} innbyggere. Dere bør svare på hva dere mener om begge deler.",
+    "facts": [
+     "pop:all:2026",
+     "nou12"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Skolene planlegges større enn barnetallet",
+   "kind": "analyse",
+   "text": "De to skolene er dimensjonert for til sammen godt over ni hundre elever. I 2026 var det {pop:6-15:2026} barn i alderen seks til femten år i Løten, og SSB venter {pop:6-15:2040} i 2040. Plassen kan være en trygg reserve, men den koster også å varme opp, vaske og betale for.",
+   "facts": [
+    "p-660",
+    "pop:6-15:2026",
+    "pop:6-15:2040"
+   ]
+  },
+  {
+   "title": "Legevakta får nytt bygg mens ansvaret kan flyttes",
+   "kind": "analyse",
+   "text": "Byggestart er satt til første halvår 2027. Samtidig er det på høring å flytte ansvaret for legevakt til spesialisthelsetjenesten. En lang leieavtale bør si hva som skjer om ansvaret flyttes.",
+   "facts": [
+    "p-vakt",
+    "nou12",
+    "nou-frist"
+   ]
+  },
+  {
+   "title": "Vannet lekker, og avløpsrørene fornyes ikke",
+   "kind": "analyse",
+   "text": "Andelen vann som lekker ut, var høyere enn i landet i 2025. Andelen av avløpsnettet som ble fornyet, var null. Gebyrene for vann og avløp var høyere enn i landet. Skal rør skiftes, bør det samkjøres med gravingen i Skøienhagan.",
+   "facts": [
+    "lekk",
+    "ror",
+    "gebyr",
+    "vanngebyr",
+    "p-660"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvor stor skal den nye barneskolen være?",
+   "when": "Før byggekontrakt",
+   "why": {
+    "kind": "analyse",
+    "text": "Barneskolen er dimensjonert for over seks hundre elever. SSB venter {diff:6-15:2026:2030} færre barn i alderen seks til femten år i 2030.",
+    "facts": [
+     "p-660",
+     "diff:6-15:2026:2030"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Bygg mindre, og gjør det lett å bygge på",
+     "gives": "Kan gi lavere lån og mindre areal å drive.",
+     "costs": "Tegningene må endres, og det kan bli trangt om flere flytter hit.",
+     "facts": [
+      "p-660",
+      "diff:6-15:2026:2030"
+     ]
+    },
+    {
+     "field": "Sambruk",
+     "title": "Behold størrelsen, men fyll den med flere tjenester",
+     "gives": "Kulturskole, helsestasjon eller lag kan bruke ledige rom.",
+     "costs": "Skolen må planlegges for flere brukere, og noen må styre bruken.",
+     "facts": [
+      "p-660"
+     ]
+    },
+    {
+     "field": "Skyss",
+     "title": "Bruk mer på trygg skolevei",
+     "gives": "Flere kan gå eller sykle, og behovet for buss kan bli mindre.",
+     "costs": "Veier og kryssinger koster, og de fjerneste elevene må fortsatt kjøres.",
+     "facts": [
+      "p-sykkel",
+      "p-skyss"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan får dere rom til omsorg ved siden av skolen?",
+   "when": "I økonomiplanen",
+   "why": {
+    "kind": "analyse",
+    "text": "SSB venter {diff:80+:2026:2040} flere innbyggere på 80 år og eldre i 2040. Etter SSBs framskriving trengs {omsorg:add:2040} mer i året til omsorg hvis hver av dem får samme beløp som i dag. Det er et regnestykke, ikke en prognose.",
+    "facts": [
+     "diff:80+:2026:2040",
+     "omsorg:add:2040"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Ta i bruk digitalt tilsyn og varsling hjemme",
+     "gives": "Kan gi trygghet om natta og spare noen besøk.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "hjemme",
+      "diff:80+:2026:2030"
+     ]
+    },
+    {
+     "field": "Etterbruk",
+     "title": "Undersøk om en gammel skole kan bli omsorgsboliger",
+     "gives": "Kan gi boliger i bygda og bruk av et tomt bygg.",
+     "costs": "Ombygging kan bli dyr, og kommunen får ikke salgsinntekt.",
+     "facts": [
+      "p-etter",
+      "p-slaa"
+     ]
+    },
+    {
+     "field": "Omprioritering",
+     "title": "Flytt penger når barnetallet går ned",
+     "gives": "Omsorg kan få mer uten at budsjettet vokser.",
+     "costs": "Skolen får mindre, samtidig som den nye skolen skal betales.",
+     "facts": [
+      "diff:6-15:2026:2030",
+      "p-660"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kommunens nettsider er stengt for programmer. Vi har ikke lest budsjettet for 2027 eller kommunestyrets vedtak.",
+  "Opplysningene om skolen er fra november 2025. Størrelse, pris og framdrift kan være endret siden.",
+  "Vi har ikke funnet om avtalen om ny legevakt er inngått."
+ ],
+ "own_facts": {
+  "p-660": {
+   "source": "o-ref",
+   "statement": "Løten skal bygge ny barneskole for over seks hundre elever, flerbrukshall og svømmehall. Senere kommer en ungdomsskole for over tre hundre elever.",
+   "quotes": [
+    "Barneskolen dimensjoneres for 660 elever.",
+    "Ungdomsskolen dimensjoneres for 315 elever.",
+    "Løten kommune skal etterhvert også bygge ny ungdomsskole."
+   ]
+  },
+  "p-ved": {
+   "source": "o-inn",
+   "statement": "Den nye barneskolen er vedtatt plassert i Skøienhagan.",
+   "quotes": [
+    "Ny barneskole er vedtatt plassert i"
+   ]
+  },
+  "p-slaa": {
+   "source": "o-not",
+   "statement": "Den nye barneskolen slår sammen alle barneskolene i kommunen.",
+   "quotes": [
+    "Kort fortalt skal det innenfor planområdet planlegges for ny barneskole som slår sammen alle nåværende barneskoler i Løten kommune"
+   ]
+  },
+  "p-skyss": {
+   "source": "o-not",
+   "statement": "Mange av elevene vil ha krav på skoleskyss fordi den nye skolen ligger mer enn fire kilometer unna. Det gir flere skolebusser.",
+   "quotes": [
+    "Mange av elevene i barneskolen vil ha krav på skoleskyss som følge av avstand til ny skole på mer enn 4 km. Dette vil medføre flere skolebusser, og at mange små barn vil måtte reise med buss eller kjøres med privatbil til skolen."
+   ]
+  },
+  "p-etter": {
+   "source": "o-ref",
+   "statement": "Hva barneskolene skal brukes til etterpå, var ikke avklart i november 2025. En egen plan skulle startes etter nyttår.",
+   "quotes": [
+    "hva blir etterbruken av barneskolene? Et eget arbeid med plan for etterbruk starter opp etter nyttår."
+   ]
+  },
+  "p-sykkel": {
+   "source": "o-not",
+   "statement": "Notatet sier at trygg infrastruktur er en forutsetning for at sykkel skal bli et godt alternativ til bil og skolebuss.",
+   "quotes": [
+    "God, sammenhengende og trygg infrastruktur er uansett en forutsetning for å gjøre dette til et attraktivt alternativ til bil eller skolebuss"
+   ]
+  },
+  "p-vakt": {
+   "source": "o-ring",
+   "statement": "Hedmarken legevakt skal leie nybygg i Stange. Målet var avtale før jul 2026, og byggestart er satt til første halvår 2027.",
+   "quotes": [
+    "Målet er å inngå en avtale før jul og byggestart er satt til første halvår 2027.",
+    "Kommunestyret vedtok i k.sak 104/2024 at Hedmarken interkommunale legevakt skal leie nye lokaler i Drengestua på Åkershagen i Stange kommune."
+   ]
+  },
+  "p-delt": {
+   "source": "o-ring",
+   "statement": "Løten er en av fire kommuner i samarbeidet om Hedmarken legevakt.",
+   "quotes": [
+    "Kommunene som samarbeider om Hedmarken legevakt på Åkershagan i Stange kommune er Ringsaker, Hamar, Stange og Løten."
+   ]
+  },
+  "p-lonn": {
+   "source": "o-ring",
+   "statement": "Ringsaker skriver at fast lønn til legevaktslegene har vist seg betydelig dyrere, og at eierne bør gå gjennom finansieringen sammen.",
+   "quotes": [
+    "Erfaringene så langt viser imidlertid at fastlønn som lønnsmodell er betydelig dyrere enn tidligere ordninger basert på honorar og stykkprisfinansiering.",
+    "Det er nødvendig at eierkommunene i fellesskap gjennomgår finansieringsmodellen og vurderer tiltak som kan sikre en bærekraftig driftsøkonomi over tid"
+   ]
+  },
+  "p-vert": {
+   "source": "o-ham",
+   "statement": "Det pågår en prosess for å flytte vertskommunerollen for legevakta fra Hamar til Stange.",
+   "quotes": [
+    "Det pågår en prosess for å overføre vertskommunerollen til Stange kommune i forbindelse med etablering av en ny, felles og permanent legevakt lokalisert i Stange."
+   ]
+  }
+ },
+ "own_sources": {
+  "o-ref": {
+   "publisher": "Løten kommune",
+   "title": "Referat fra oppstartsmøte 13. november 2025, områderegulering Skøienhagan, Løten kommune, hos Innlandet fylkeskommune",
+   "url": "https://innlandetfylke.no/regionalt-planforum/_f/p31/i8be34647-4eff-4ca4-80ab-fb9902cd7fc2/referat-oppstartsmote-omraderegulering-skoienhagan-loten-kommune.pdf",
+   "read_on": "2026-12-30"
+  },
+  "o-inn": {
+   "publisher": "Løten kommune",
+   "title": "Sak meldt til Regionalt planforum 2025, områderegulering Skøienhagan, Løten kommune, hos Innlandet fylkeskommune",
+   "url": "https://innlandetfylke.no/regionalt-planforum/_f/p31/i7c2e7583-10ac-4b3b-9e94-8e15dd0cccb0/innmelding-av-sak-omraderegulering-skoienhagan-loten-kommune.pdf",
+   "read_on": "2026-12-30"
+  },
+  "o-not": {
+   "publisher": "Løten kommune",
+   "title": "Notat til oppstartsmøte 12. november 2025, områderegulering Skøienhagan, Løten kommune, hos Innlandet fylkeskommune",
+   "url": "https://innlandetfylke.no/regionalt-planforum/_f/p31/ie8d65def-6a3d-413b-b361-556eb475c616/notat-til-oppstartsmote-omraderegulering-skoienhagan-loten-kommune.pdf",
+   "read_on": "2026-12-30"
+  },
+  "o-ring": {
+   "publisher": "Ringsaker kommune",
+   "title": "Budsjett 2027, kapittel Legetjenester",
+   "url": "https://pub.framsikt.net/2027/ringsaker/bm-2027-budsjett_2027#/budsa/orgstructuremain/53",
+   "read_on": "2026-12-30"
+  },
+  "o-ham": {
+   "publisher": "Hamar kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kapittel Helse og mestring",
+   "url": "https://pub.framsikt.net/2027/hamar/bm-2027-hop_2027-2030#/budsa/orgstructuremain/7",
+   "read_on": "2026-12-30"
+  }
+ }
+}
