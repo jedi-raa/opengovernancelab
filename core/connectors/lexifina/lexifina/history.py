@@ -33,7 +33,37 @@ WAITS = (2, 5, 15)  # seconds before each new try
 # The commit the check was made for, and the day Lexifina says it read Lovdata's data (REPRODUCE.md). A newer one comes in only by a reviewed change here.
 COMMIT = "3abe234042eb427213b64d15f0e5a11e521dbf5c"
 AS_OF = "2026-10-29"
-LAWS = {"law:2018-06-22-83": "kommuneloven", "law:2008-06-27-71": "plan-og-bygningsloven", "law:2021-06-18-97": "barnevernsloven"}
+LAWS = {
+    "law:2018-06-15-40": "andsverkloven",
+    "law:2005-06-17-62": "arbeidsmiljoloven",
+    "law:2019-06-14-21": "arveloven",
+    "law:2021-06-18-97": "barnevernsloven",
+    "law:2009-06-19-97": "dyrevelferdsloven",
+    "law:2003-05-23-35": "ehandelsloven",
+    "law:2007-06-29-73": "eiendomsmeglingsloven",
+    "law:2017-06-16-65": "eierseksjonsloven",
+    "law:2024-12-13-76": "ekomloven",
+    "law:2020-12-18-146": "finansavtaleloven",
+    "law:2015-04-10-17": "finansforetaksloven",
+    "law:2002-06-21-34": "forbrukerkjopsloven",
+    "law:2018-06-01-23": "hvitvaskingsloven",
+    "law:2018-06-22-83": "kommuneloven",
+    "law:2017-06-16-51": "likestillings-og-diskrimineringsloven",
+    "law:2009-01-09-2": "markedsforingsloven",
+    "law:2009-06-19-100": "naturmangfoldloven",
+    "law:2006-05-19-16": "offentleglova",
+    "law:2023-06-09-30": "opplaeringslova",
+    "law:2018-06-15-38": "personopplysningsloven",
+    "law:2008-06-27-71": "plan-og-bygningsloven",
+    "law:2007-06-29-81": "samvirkelova",
+    "law:2018-06-01-24": "sikkerhetsloven",
+    "law:2016-05-27-14": "skatteforvaltningsloven",
+    "law:2005-05-20-28": "straffeloven",
+    "law:2005-06-17-90": "tvisteloven",
+    "law:2024-03-08-9": "universitets-og-hoyskoleloven",
+    "law:2023-06-16-62": "valgloven",
+    "law:2010-03-26-9": "vergemalsloven",
+}
 _ACT = re.compile(r"lov-(\d{4}-\d{2}-\d{2}-\d+)@lovdata\.invalid")
 _DAY = re.compile(r"\d{4}-\d{2}-\d{2}")
 _HEADING = re.compile(r"#+ § ?(\d+(?: ?[A-Z])?(?:-\d+)?(?: ?[a-zæøå])?)\. ?(.*)")

@@ -1,13 +1,13 @@
 // ---- one search bar, with suggestions while the reader types -----------------------------------------------------------
 // The bar in the header and the one on the start pages work alike (the owner, 26 Dec 2026: one compact bar, as the large
 // search engines have it). The reader does not choose where to search. While they type, a list opens under the bar with the
-// places they may be after: the paragraph a citation names, kommuner, laws and regulations by name, and services. Enter
+// places they may be after: the paragraph a citation names, our own pages and the ministries (ownpages.js), kommuner, laws and regulations by name, and services. Enter
 // searches everything. An empty bar shows the pages the reader last looked at, from their own browser.
 //
-// What is typed is matched here in the browser. The names of the laws, the services and the kommuner are fetched the first
-// time a letter is typed, not when the page opens. The words are not sent anywhere: the files asked for are the same whatever
+// What is typed is matched here in the browser. The names of the laws, the services, the kommuner and the ministries are fetched the first
+// time a letter is typed, not when the page opens, and so is the code that knows our own pages. The words are not sent anywhere: the files asked for are the same whatever
 // is typed, except that a whole citation ("matloven § 7") fetches the file of that law.
-const SUGGEST = { laws: 5, kommuner: 3, services: 3, seen: 5, wait: 120 };
+const SUGGEST = { laws: 5, kommuner: 3, services: 3, pages: 3, seen: 5, wait: 120 };
 const fewer = n => window.innerWidth <= 640 ? Math.min(n, n === SUGGEST.laws ? 3 : 2) : n;   // a phone: the way to the whole search stays above the keyboard
 // The words as a search for names: the last word may be half written.
 const halfWritten = q => /[\p{L}\p{N}]{2}$/u.test(q) ? q + "*" : q;
@@ -56,20 +56,21 @@ function suggestFor(form, field, id) {
       if (still()) { draw([{ name: "Sist sett", options: pages.map(t => option(t.hash, t.label)) }], "Listen ligger bare i nettleseren din."); tell(options.length); }
       return; }
     let lost = false;
-    const lose = error => { if (error && error.failed) lost = true; return null; };   // the foot of the list says that suggestions are missing; Enter still searches
-    const got = { cite: null, laws: null, near: null };
+    const lose = error => { if (error && (error.failed || error.reload)) lost = true; return null; };   // the foot of the list says that suggestions are missing; Enter still searches
+    const got = { cite: null, laws: null, near: null, ministries: null };
     const show = () => { if (!still()) return;
       const cited = got.cite ? got.cite.data.sections.slice(0, 3) : [], laws = got.laws ? got.laws.data : [], kommuner = got.near && !CITES.test(q) ? kommunerFor(got.near.kommuner, q).slice(0, fewer(SUGGEST.kommuner)) : [];
       const services = got.near && !CITES.test(q) && q.length > 2 ? servicesFor(got.near.types, q).slice(0, fewer(SUGGEST.services)) : [];
       draw([{ name: "Gå rett til", options: cited.map(s => option("#section/" + enc(s.id), docName(s.document_title, s.document_short_title) + " " + sectionHead(s.number),
           [sectionOwnTitle(s.number, s.title), inForceWords(s.document_in_force_state, s.document_in_force_next, kindOfId(s.document_id), s.document_in_force_decree)].filter(Boolean).join(" · "))) },
+        { name: "Sider hos oss", options: CITES.test(q) || typeof ownSuggestions === "undefined" ? [] : ownSuggestions(got.ministries || [], q, option) },
         { name: kommuner.length > 1 ? "Kommuner" : "Kommune", options: kommuner.map(k => option("#kommune/" + enc(k.code), typedBold(k.name, q))) },
         { name: "Lover og forskrifter", options: laws.map(r => option("#document/" + enc(r.id), typedBold(docName(r.title, r.short_title), q), [KIND[r.kind] || r.kind, inForceWords(r.in_force_state, null, r.kind, r.in_force_decree)].filter(Boolean).join(" · "))) },
         { name: "Tjenester (listen er skrevet av KI, ikke validert)", options: services.map(t => option("#service-type/" + enc(t.id), typedBold(t.label, q))) },
         { options: [option("#search/alt/" + enc(q), "Søk i alt etter «" + q + "»")] }], lost ? "Vi fikk ikke hentet alle forslagene. Enter søker likevel." : window.innerWidth <= 640 ? "" : "Enter søker i alt. Piltastene velger et forslag."); };
     show();   // the way to the whole search is there at once
     const part = (name, asked) => asked.catch(lose).then(found => { got[name] = found; show(); });
-    await Promise.all([CITES.test(q) ? part("cite", api("/cite", { q })) : part("laws", lawNames(q, fewer(SUGGEST.laws))), CITES.test(q) ? null : part("near", besideOnce())]);
+    await Promise.all([CITES.test(q) ? part("cite", api("/cite", { q })) : part("laws", lawNames(q, fewer(SUGGEST.laws))), CITES.test(q) ? null : part("near", besideOnce()), CITES.test(q) ? null : part("ministries", fetchPart("search").then(() => { show(); return ministriesOnce(); }))]);   // our own pages need no list
     if (still()) tell(options.length);
   }
   field.addEventListener("input", () => { clearTimeout(timer); turn += 1; mark(-1); timer = setTimeout(look, field.value.trim() ? SUGGEST.wait : 0); });

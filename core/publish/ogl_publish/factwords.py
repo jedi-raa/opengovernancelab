@@ -27,6 +27,7 @@ from __future__ import annotations
 import json
 import re
 from collections.abc import Callable, Iterable, Mapping
+from datetime import date
 from typing import Any
 
 INPUT, SOURCE = "fact_words", "fact-words"
@@ -50,6 +51,13 @@ def one_line(text: Any) -> str:
 
 def _keys(value: Any) -> bool:
     return isinstance(value, list) and all(isinstance(k, str) and len(k) >= SHORTEST_KEY and k == one_line(k) for k in value)
+
+
+def _is_day(value: Any) -> bool:
+    try:
+        return date.fromisoformat(value).isoformat() == value
+    except (TypeError, ValueError):
+        return False
 
 
 def is_place(place: Any) -> bool:
@@ -91,6 +99,8 @@ def faults(fact: Mapping[str, Any]) -> list[str]:
         wrong.append("place_not_read")
     if "no_proof" in has and fact["no_proof"] != REFUSED:
         wrong.append("reason_not_known")
+    if "asked_on" in fact and not (fact.get("no_proof") == REFUSED and _is_day(fact["asked_on"])):
+        wrong.append("asked_on_not_read")
     return wrong
 
 

@@ -3,16 +3,21 @@ from __future__ import annotations
 
 import functools
 import gzip
+import http.client
 import os
 import re
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
 import urllib.robotparser
-from typing import Any
+from collections.abc import Callable
+from typing import Any, TypeVar
 
 AGENT = os.environ.get("OGL_AGENT", "opengovernancelab-linkcheck")   # the name scripts/source_passages.mjs uses
 ALTERNATIVE = "Do not go around it. Use another source, and say so in the summary."
+PAUSE = 2.0   # seconds before robots.txt is asked for again: what the site asks for is in the file we did not get
+T = TypeVar("T")
 
 
 class Refused(OSError):
@@ -55,9 +60,13 @@ def _body(answer: Any, most: int) -> bytes:
 @functools.lru_cache(maxsize=None)
 def _rules(root: str) -> tuple[str, urllib.robotparser.RobotFileParser]:
     host, rules = urllib.parse.urlsplit(root).hostname or "", urllib.robotparser.RobotFileParser()
-    try:
+
+    def read() -> str:
         with _open(f"{root}/robots.txt", 30, False) as answer:
-            said = _body(answer, 2_000_000).decode("utf-8-sig", "replace")   # a byte order mark would hide the first line, and with it the rules for all
+            return _body(answer, 2_000_000).decode("utf-8-sig", "replace")   # a byte order mark would hide the first line, and with it the rules for all
+
+    try:
+        said = once_more(read, lambda: time.sleep(PAUSE), f"{root}/robots.txt")
     except urllib.error.HTTPError as error:
         if error.code in (401, 403, 429) or error.code >= 500:
             return f"{host} refuses programs ({error.code}). {ALTERNATIVE}", rules
@@ -66,6 +75,24 @@ def _rules(root: str) -> tuple[str, urllib.robotparser.RobotFileParser]:
         return f"{host} gave no answer ({error})", rules
     rules.parse([] if "<html" in said[:500].lower() else said.splitlines())
     return "", rules
+
+
+def reset(error: BaseException) -> bool:
+    """Whether the connection was reset, while connecting or while reading. A site that closes it without a word (``RemoteDisconnected``) has not reset it."""
+    cause = getattr(error, "reason", error)   # urllib wraps what happens before the answer in a URLError
+    return isinstance(cause, ConnectionResetError) and not isinstance(cause, http.client.RemoteDisconnected)
+
+
+def once_more(ask: Callable[[], T], wait: Callable[[], None], url: str) -> T:
+    """``ask``, and once more after ``wait`` when the site reset the connection (issue #1195). No other failure is asked again."""
+    try:
+        return ask()
+    except OSError as error:
+        if not reset(error):
+            raise
+        print(f"[asking] {url} reset the connection, asking once more: {error}")
+    wait()
+    return ask()
 
 
 def quoted(url: str) -> str:

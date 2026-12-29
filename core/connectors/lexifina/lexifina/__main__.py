@@ -47,13 +47,15 @@ def fetch(out: Path) -> int:
 
 def run_check(versions: Path, laws: Path, packs: list[Path], out: Path) -> int:
     about, *rows = (json.loads(line) for line in versions.read_text("utf-8").splitlines())
-    acts = check.announcements(packs, {r["act"] for r in rows})
+    named = check.notes(laws, {r["law"] for r in rows})
+    # Also the acts Lovdata's notes name and the history has no version for: a gap is shown only with words that stand in the act.
+    acts = check.announcements(packs, {r["act"] for r in rows} | {act for sections in named.values() for note in sections.values() for act, _, _ in note})
     by_ai = check.read_lines()
-    found = check.check(rows, acts, check.notes(laws, {r["law"] for r in rows}), by_ai, about["as_of"])
+    found = check.check(rows, acts, named, by_ai, about["as_of"])
     sections = sum(len(x["sections"]) for x in found["laws"].values())
     print(f"[lexifina] {len(rows)} changes: " + ", ".join(f"{k} {n}" for k, n in found["changes"].items()) + f"; {sections} sections pass, {len(found['held_back'])} reasons to hold one back")
     for h in found["held_back"]:
-        print(f"[lexifina] held back: {h['law']} § {h['number']}: {h['why']} ({h['act']}, {h['day'] or 'no day'})")
+        print(f"[lexifina] held back: {h['law']} § {h['number']}: {h['why']}" + (f" ({h['act']}, {h['day'] or 'no day'})" if "act" in h else ""))
     empty = [law for law, x in found["laws"].items() if not x["sections"]]
     if empty:
         print(f"error: nothing is left of {', '.join(empty)}", file=sys.stderr)

@@ -15,6 +15,7 @@ import pytest
 
 from lexifina import check, history
 from lexifina.__main__ import main
+from lexifina.wording import found_in, wording
 from ogl_publish import earlierlaw
 from ogl_publish.export import export
 from ogl_publish.store import load
@@ -25,7 +26,7 @@ from test_publish import LAW, S1, make_build
 ROOT = Path(__file__).parents[1]
 L, NAME = "law:2001-01-01-1", "proveloven"
 FIRST, SECOND, SILENT = "2001-01-01-1", "2010-06-18-20", "2015-06-19-30"
-AI = {"generated_by": {"model": "M", "version": "1"}, "read_on": "2026-12-26", "review_status": "unreviewed", "versions": [], "no_new_wording": [], "gaps": []}
+AI = {"generated_by": {"model": "M", "version": "1"}, "read_on": "2026-12-26", "review_status": "unreviewed", "versions": [], "no_new_wording": [], "gaps": [], "not_shown": []}
 ONE = ("Formål", "Kommunen skal gi hjelp.\nStaten betaler for det.")
 TWO = ("Formål", "Kommunen skal gi god hjelp.\nStaten betaler for det.")
 
@@ -55,6 +56,53 @@ def test_a_wording_that_stands_in_its_act_passes():
 def test_a_wording_the_act_does_not_give_is_held_back(said):
     found = checked([ROWS[0], row(SECOND, "2010-07-01", ("Formål", said))])
     assert [h["why"] for h in found["held_back"]] == ["wording_not_found"] and not found["laws"][L]["sections"]
+
+
+LAW_LINE = "I lov 1. januar 2001 nr. 1 om prøve gjøres følgende endringer:"
+OLD = "(1) Kommunen skal gi hjelp. Hjelpen er gratis.\n(2) Hjelpen kan være\na) råd, eller\nb) penger.\n(3) Fylkesmannen fører tilsyn."
+
+
+@pytest.mark.parametrize("does, new, passes", [
+    (["§ 1 andre ledd bokstav b skal lyde:", "b)", "mat."], OLD.replace("penger", "mat"), True),
+    (["§ 1 andre ledd bokstav b skal lyde:", "b)", "mat."], OLD, False),                                                   # the change is not made
+    (["§ 1 andre ledd bokstav b skal lyde:", "b)", "mat."], OLD.replace("penger", "mat").replace(" Hjelpen er gratis.", ""), False),  # a sentence nobody touched is gone
+    (["§ 1 andre ledd bokstav b skal lyde:", "b)", "mat."], OLD.replace("penger", "mat").replace("skal gi", "gi"), False),  # and a word
+    (["§ 1 andre ledd bokstav b skal lyde:", "b)", "mat."], OLD.replace("b) penger.", "b) "), False),                      # a letter with no words
+    (["§ 1 nytt fjerde ledd skal lyde:", "(4) Kongen kan gi forskrift."], OLD + "\n(4) Kongen kan gi forskrift.", True),
+    (["§ 1 nytt fjerde ledd skal lyde:", "(4) Kongen kan gi forskrift."], "(4) Kongen kan gi forskrift.\n" + OLD, False),   # not where it belongs
+    (["§ 1 første ledd andre punktum oppheves."], OLD.replace(" Hjelpen er gratis.", ""), True),
+    (["§ 1 første ledd andre punktum oppheves."], "(1) Kommunen skal gi hjelp.\n(3) Fylkesmannen fører tilsyn.", False),    # more is gone than the act takes out
+    (["I §§ 1 og 2 endres «Fylkesmannen» til «Statsforvalteren»."], OLD.replace("Fylkesmannen", "Statsforvalteren"), True),
+    (["I §§ 1 og 2 endres «Fylkesmannen» til «Statsforvalteren»."], OLD.replace("Fylkesmannen", "Statsforvalteren").replace("gratis", "dyr"), False),
+    (["§ 1 skal lyde:", "§ 1. Formål", "Kommunen gir hjelp.", "Staten betaler."], "Kommunen gir hjelp.\nStaten betaler.", True),
+    (["§ 1 skal lyde:", "§ 1. Formål", "Kommunen gir hjelp.", "Staten betaler."], "Kommunen gir hjelp.", False),             # the last paragraph is lost
+    (["§ 1 skal lyde:", "§ 1. Formål", "Kommunen gir hjelp.", "Staten betaler."], "Staten betaler.\nKommunen gir hjelp.", False),
+    (["Nåværende § 9 blir § 1."], "Kongen kan gi forskrift.", True),                                                       # the words § 9 had
+    (["Nåværende § 9 blir § 1."], "Kongen skal gi forskrift.", False),
+])
+def test_a_change_is_worked_out_from_the_act(does, new, passes):
+    before, other = row(FIRST, "2001-02-01", ("Formål", OLD)), row(FIRST, "2001-02-01", ("Formål", "Kongen kan gi forskrift."), "9")
+    found = found_in(row(SECOND, "2010-07-01", ("Formål", new)), before, [LAW_LINE, *does, "II", "Loven trer i kraft straks."], {"9": {wording(other)}})
+    assert bool(found) is passes
+
+
+def test_a_section_an_ai_found_a_fault_in_is_held_back():
+    found = checked(ai={**AI, "not_shown": [{"law": L, "number": "1", "why": "x"}]})
+    assert [h["why"] for h in found["held_back"]] == ["ai_found_a_fault"] and not found["laws"][L]["sections"]
+
+
+def test_a_version_that_begins_on_another_day_than_the_note_says_is_held_back():
+    assert [h["why"] for h in checked(note=((SECOND, "2011-01-01", ""),))["held_back"]] == ["another_day_in_the_note"]
+    assert not checked(note=((SECOND, "2011-01-01", ""), (SECOND, None, "")))["held_back"]   # the note leaves one of the days open
+
+
+def test_a_change_that_was_never_the_law_by_itself_is_no_gap():
+    third = "2010-06-25-40"
+    acts = {**ACTS, SILENT: ["§ 1 annet ledd skal lyde:", "Fylket betaler for det."], third: ["I lov 18. juni 2010 nr. 20 om endringer gjøres følgende endringer:"]}
+    assert checked(acts=acts, note=((SECOND, "2010-07-01", ""), (FIRST[:-1] + "9", "2001-01-15", "")))["held_back"] == []                 # before the law took effect
+    rows = [ROWS[0], row(third, "2010-07-01", TWO)]
+    acts[third] += ACTS[SECOND]
+    assert checked(rows, acts, ((SECOND, "2010-07-01", ""), (third, "2010-07-01", "")))["held_back"] == []   # changed by a later act before the day came
 
 
 def test_what_an_ai_has_read_passes_only_with_the_wording_that_was_read():
@@ -162,11 +210,22 @@ def test_a_pack_that_is_not_there_stops_the_check_and_writes_nothing(tmp_path):
     assert not (tmp_path / "out").exists()
 
 
+def test_the_run_reads_the_acts_only_the_notes_name_and_logs_a_fault_without_an_act(tmp_path, monkeypatch, capsys):
+    (tmp_path / "v.jsonl").write_text(json.dumps({"repository": "r", "commit": "c", "licence": "l", "as_of": "2026-10-29"}) + "\n" + json.dumps(ROWS[0]) + "\n", "utf-8")
+    asked = []
+    monkeypatch.setattr(check, "notes", lambda pack, laws: {ROWS[0]["law"]: {"1-1": [("2001-01-01-1", None, "")]}})
+    monkeypatch.setattr(check, "announcements", lambda packs, acts: asked.append(acts) or {})
+    monkeypatch.setattr(check, "check", lambda *_: {"laws": {ROWS[0]["law"]: {"sections": {"1-1": {}}}}, "changes": {}, "held_back": [{"law": "law:x", "number": "2", "why": "ai_found_a_fault"}]})
+    assert main(["check", "--versions", str(tmp_path / "v.jsonl"), "--laws", "x", "--pack", "x", "--out", str(tmp_path / "out")]) == 0
+    assert asked == [{ROWS[0]["act"], "2001-01-01-1"}] and "law:x § 2: ai_found_a_fault\n" in capsys.readouterr().out
+
+
 def test_the_list_of_what_an_ai_read_is_marked_and_holds_no_law_text():
     said = check.read_lines()
     assert said["review_status"] == "unreviewed" and said["generated_by"]["model"] and said["read_on"]
     assert all(set(v) == {"law", "number", "day", "act", "checksum", "why"} and v["why"] for v in said["versions"])
-    assert [(g["number"], g["day"]) for g in said["gaps"]] == [("26-1", "2018-04-20")]
+    assert [(g["number"], g["day"]) for g in said["gaps"]] == [("26-1", "2018-04-20"), ("34-7", "2009-01-01"), ("34-7", "2021-07-01")]
+    assert not {(v["law"], v["number"]) for v in said["not_shown"]} & {(v["law"], v["number"]) for v in said["versions"]}
 
 
 # --- what is exported -----------------------------------------------------------------------------------------------------------

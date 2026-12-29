@@ -34,7 +34,7 @@ from ogl_publish.tvilling.common import MAX_FILE_BYTES, TvillingError
 from ogl_publish.tvilling.named import names_somebody
 from ogl_publish.tvilling.pack import Pack
 
-from . import __version__, energy, ks, land, nature, places, statistics
+from . import __version__, energy, ks, land, life, nature, places, statistics
 from .web import SourceError, Web, without_question
 
 FILE = "tvilling_pack.tar.gz"
@@ -42,7 +42,8 @@ STORED = f"https://github.com/yazzamanz/opengovernancelab/releases/download/tvil
 OLD_DAYS = 95
 NAME = re.compile(r"[a-z0-9-]+\.json")
 AI = {"generated_by": [{"model": "Claude Opus", "version": "5.6"}], "written_on": "2026-12-28", "review_status": "unreviewed"}
-MARKS = {"ks": {"file": "win.json", "part": "ks, sys", "from": "KS Digital", **AI}, "cables": {"file": "lag-kabel.json", "part": "links", "from": "NVE-RME og Store norske leksikon", **AI}}
+MARKS = {"ks": {"file": "win.json", "part": "ks, sys", "from": "KS Digital", **AI}, "cables": {"file": "lag-kabel.json", "part": "links", "from": "NVE-RME og Store norske leksikon", **AI},
+         "life": {"file": "life.json", "part": "neg", "from": "SSB", **AI, "written_on": "2026-12-29"}}  # which event of the page SSB's words belong to; the figures are SSB's
 
 FLOW = {"Fraunhofer ISE": energy.ENERGY_CHARTS, "Statnett": energy.STATNETT}  # one of them gave the flow, and only that one is named as read
 
@@ -75,6 +76,7 @@ SOURCES: dict[str, list[dict[str, Any]]] = {
     "deposits": [_source("NGU", "Mineralressurser, faktaark", "https://geo.ngu.no/kart/mineralressurser_mobil/", "NLOD")],
     "oil": [_source("Sokkeldirektoratet", "Faktasider og faktakart", "https://factpages.sodir.no/", "NLOD")],
     "cables": [_source("Fraunhofer ISE", "Energy-Charts, målt flyt over grensene", "https://www.energy-charts.info/", "CC BY 4.0"), _source("Statnett", "Fysisk flyt over grensene", energy.STATNETT[1]), *[_source(s[0].split(",")[0], s[0], s[1]) for s in (energy.NVE_2025, energy.NVE_2021, energy.SNL)]],
+    "life": [*_ssb(*life.TABLES), _source("SSB", "Negative livshendelser: hvem rammes mest?", life.ARTICLE, "CC BY 4.0")],
     "ks": [_source("KS Digital", "Tjenestene, og oversikt over avtaler og påkobling", ks.START)],
 }
 
@@ -103,7 +105,7 @@ def jobs(web: Web, today: date) -> dict[str, Callable[[], Made]]:
         "places": lambda: lags(places.layers(web)), "nve": lambda: lags(nature.nve(web)), "series": lambda: ({"lag-ref.json": {"oil": energy.oil_series(energy.oil(web)["tot"], year), **statistics.electricity(web)}}, {}),
         "areas": lambda: lags({"zone": statistics.power_areas(web, web.features(f"{nature.NVE}/Nettomraader/MapServer/0", thin=800))}), "fish": lambda: lags(nature.fish(web)), "gear": lambda: lags({"gear": nature.gear(web)}),
         "rights": lambda: lags({"right": nature.mineral_rights(web)}), "critical": lambda: lags({"min": nature.critical_minerals(web)}), "deposits": lambda: lags({"dep": nature.deposits(web)}),
-        "oil": lambda: ({"oil.json": energy.oil(web)}, {}), "cables": lambda: lags({"kabel": energy.cables(web, today)}), "ks": lambda: ({}, {"ks": ks.both(web, today.isoformat())}),
+        "oil": lambda: ({"oil.json": energy.oil(web)}, {}), "cables": lambda: lags({"kabel": energy.cables(web, today)}), "life": lambda: (life.journey(web), {}), "ks": lambda: ({}, {"ks": ks.both(web, today.isoformat())}),
     }
 
 

@@ -1,14 +1,14 @@
 """Each version held against what Norsk Lovtidend announced, before the portal shows it (the steps of docs/lab/2026-12-26-lexifina-older-versions.md).
 
-1. The new wording is looked for in the announcement of the act (``found``):
-   ``whole``: the whole section stands there word for word;
-   ``parts``: only the parts the act names have changed, and every new word stands there;
-   ``read``: neither, and the change is in ``read_by_ai.json``: an AI has read it against the act and found it right. The line has the checksum
-   of the wording that was read, so another wording is not taken for it.
-   Anything else is not found, and the section is held back.
+1. The new wording is held against the announcement of the act (``wording.found_in``): it stands there ``whole``, or the act's ``parts`` put into the
+   wording before give it. Or it is ``read``: the program cannot settle it, and the change is in ``read_by_ai.json``, which means that an AI has read it
+   against the act and found it right. The line has the checksum of the wording that was read, so another wording is not taken for it.
+   Anything else is not found, and the section is held back. So is a section in ``not_shown``: an AI has read it and found a fault.
 2. Lovdata's note under the section is held against the versions: an act in force that the note names and no version comes from is a
    change that is missing. ``read_by_ai.json`` says of each one either why it gave no new wording (``no_new_wording``), or that the version is missing
    (``gap``): the time from that day is then said to be a gap. An act that is not in the file holds the section back.
+   The day a version begins must be one the note gives for that act, where it gives any (or the day of the act, when it says it is in force from a day
+   before it was made, or the first day of the law).
 
 Whether the newest version is what the law says today is asked when the site is written (ogl_publish.earlierlaw), for only then is today's text there.
 """
@@ -28,28 +28,14 @@ from typing import Any
 from lxml import html
 
 from .history import number_key
+from .wording import about, found_in, named_as, renumbered, rules, run, sentences, wording, words
 
 READ = Path(__file__).parent / "read_by_ai.json"
 REWRITTEN = 0.5  # less than half the words are the same: the number may have been given to another rule, and no difference between the two is shown
 _BLOCKS = {"article", "li", "ul", "ol", "h2", "h3", "h4", "p", "section", "br", "tr"}
-_ORDINALS = {"første": 1, "fyrste": 1, "andre": 2, "annet": 2, "anna": 2, "tredje": 3, "fjerde": 4, "femte": 5, "sjette": 6, "sjuende": 7, "syvende": 7,
-             "åttende": 8, "niende": 9, "tiende": 10, "ellevte": 11, "tolvte": 12}
-_CHANGES = re.compile(r"(skal (?:nytt? |ny )?.{0,60}lyde|oppheves|blir (?:ny|nytt|nåværende|§)|erstattes|endres til|tilføyes|utgår|strykes|flyttes)", re.IGNORECASE)
-_STARTS = re.compile(r"(Ny|Nye|Nytt|Nåværende|§|I |Kapit|Over|Del|Etter|Til|Lov|Første|Følgende|Romer|[A-ZÆØÅ]\w+ ?(del|ledd))")
-_OTHER_LAW = re.compile(r"(gjøres|gjerast|gjerest|gjer ein).{0,40}(endring|følg)|følgende endring")
-_LAW_LINE = re.compile(r"(\d+\.? ?)?(I )?[Ll]ov \d+\. ?\w+ \d{4} nr")
 _MONTHS = ("jan", "feb", "mar", "apr", "mai", "jun", "jul", "aug", "sep", "okt", "nov", "des")
 _DATE = r"\d{1,2}\.? [a-z]+\.? \d{4}"
 _ACT_IN_NOTE = re.compile(rf"({_DATE}) nr\. (\d+)\b\s*(\((?:[^()]|\([^()]*\))*\))?")
-
-
-def words(text: str) -> list[str]:
-    return re.sub(r"[^\w§]+", " ", text).lower().split()
-
-
-def run(text: str) -> str:
-    """The words in a row with a space at each end, so that a search finds whole words only."""
-    return " " + " ".join(words(text)) + " "
 
 
 def checksum(text: str | None) -> str:
@@ -98,64 +84,6 @@ def announcements(packs: Iterable[Path], acts: set[str]) -> dict[str, list[str]]
     return found
 
 
-def about(lines: list[str], law: str) -> list[str]:
-    """The part of an act that changes this law: one act often changes many."""
-    year, month, day, number = law.split(":")[1].split("-")
-    names = ("januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember")
-    called, out, inside = f"{int(day)}. {names[int(month) - 1]} {year} nr. {number}", [], False
-    for line in lines:
-        if (_OTHER_LAW.search(line) and re.search(r"\d{4} nr", line)) or _LAW_LINE.match(line):
-            inside = called in line
-        if inside:
-            out.append(line)
-    return out
-
-
-def _named_paragraphs(lines: list[str], number: str) -> tuple[bool, bool, set[int]]:
-    """Whether a line of the act says it changes the section, whether it names the section and no paragraph (ledd), and the paragraphs it names."""
-    named, whole, said = set(), False, False
-    place = re.compile(r"§+ ?" + re.escape(number) + r"(?![\w-]| [a-zæøå]\b(?! ))")
-    for line in lines:
-        if not (_CHANGES.search(line) and len(line) < 600 and line.endswith((":", ".")) and _STARTS.match(line) and place.search(line)):
-            continue
-        said = True
-        whole = whole or "ledd" not in line
-        here = {_ORDINALS[w] for w in re.findall(r"\w+", line.lower()) if w in _ORDINALS}
-        named |= set(range(min(here), max(here) + 1)) if here and " til " in line else here
-    return said, whole, named
-
-
-def _paragraphs(text: str) -> list[str]:
-    out: list[str] = []
-    for line in filter(str.strip, text.split("\n")):
-        if out and re.match(r"\s*([-–*]|\(?[a-zæøå]{1,2}[.)]|\d+[.)])\s", line):  # a point belongs to the paragraph before it
-            out[-1] += " " + line
-        else:
-            out.append(line)
-    return [run(p) for p in out]
-
-
-def found_in(row: Mapping[str, Any], before: Mapping[str, Any] | None, lines: list[str] | None) -> str | None:
-    """``whole``, ``parts`` or None. ``before`` is the version this one replaced."""
-    if lines is None or row["text"] is None:
-        return None
-    head = f"§ {row['number']} {row['title']}\n"
-    act = run("\n".join(lines))
-    if run(head + row["text"]) in act:
-        return "whole"
-    if before is None or before["text"] is None:
-        return None
-    old, new = words(f"§ {before['number']} {before['title']}\n{before['text']}"), words(head + row["text"])
-    changes = [c for c in difflib.SequenceMatcher(None, old, new, autojunk=False).get_opcodes() if c[0] != "equal"]
-    if any(" " + " ".join(new[c:d]) + " " not in act for kind, _, _, c, d in changes if kind != "delete"):
-        return None
-    here = about(lines, row["law"])
-    said, whole, named = _named_paragraphs(here, row["number"])
-    after = _paragraphs(row["text"])
-    gone = {n for n, p in enumerate(_paragraphs(before["text"]), 1) if p not in after}
-    return "parts" if said and (whole or (named and gone <= named)) else None
-
-
 # --- Lovdata's note under each section -----------------------------------------------------------------------------------------
 
 def notes(pack: Path, laws: Iterable[str]) -> dict[str, dict[str, list[tuple[str, str | None, str]]]]:
@@ -200,13 +128,18 @@ def check(rows: list[dict[str, Any]], acts: Mapping[str, list[str]], named: Mapp
     gaps = {(r["law"], number_key(r["number"]), r["act"]): r for r in by_ai["gaps"]}
     of: dict[str, dict[str, list[dict[str, Any]]]] = defaultdict(lambda: defaultdict(list))
     before: dict[tuple[str, str], dict[str, Any]] = {}
-    held: list[dict[str, Any]] = []
+    had: dict[str, dict[str, set[str]]] = defaultdict(lambda: defaultdict(set))
+    held: list[dict[str, Any]] = [{"law": r["law"], "number": r["number"], "why": "ai_found_a_fault"} for r in by_ai["not_shown"]]
+    first: dict[str, str] = {}
+    for row in rows:
+        first[row["law"]] = min(first.get(row["law"], row["day"]), row["day"])
     tally: Counter[str] = Counter()
     for row in rows:
         place = (row["law"], row["file"])
-        found = found_in(row, before.get(place), acts.get(row["act"]))
-        before[place] = row
         key = number_key(row["number"])
+        found = found_in(row, before.get(place), acts.get(row["act"]), had[row["law"]])
+        before[place] = row
+        had[row["law"]][key].add(wording(row))
         if found is None:
             line = read.get((row["law"], key, row["day"], row["act"]))
             found = "read" if line and line["checksum"] == checksum(row["text"]) else "not_found"
@@ -219,11 +152,33 @@ def check(rows: list[dict[str, Any]], acts: Mapping[str, list[str]], named: Mapp
         out = {}
         for key, versions in sections.items():
             have, missing, formerly, same_wording = {v["act"] for v in versions}, [], [], []
+            ruled = {}  # the day and the number the section had before, for each time an act gave it this one
+            for v in versions:
+                for old in renumbered(about(acts.get(v["act"]) or [], law), v["number"]):
+                    ruled[old] = v["day"]
+            for v in versions:
+                days = [day for act, day, _ in named[law].get(key, []) if act == v["act"]]
+                if days and None not in days and v["day"] not in (*days, v["act"][:10], first[law]) and v["found"] != "read":
+                    held.append({"law": law, "number": v["number"], "why": "another_day_in_the_note", "act": v["act"], "day": v["day"]})
             for act, day, said in named[law].get(key, []):
                 if (day or "") <= as_of:
                     formerly += [{"number": n, "day": day} for n in re.findall(r"tidligere § ([\d-]+(?: ?[a-zæøå](?![a-zæøå]))?)", said)]
                 if act in have or "Kongen bestemmer" in said or (day or act[:10]) > as_of:
                     continue
+                if (day or act[:10]) < first[law]:
+                    continue  # it changed the law before any of it was in force
+                if any(v["day"] == day and v["act"] > act and named_as(f"law:{act}").search("\n".join(acts.get(v["act"]) or [])) for v in versions):
+                    continue  # a later act changed it before it took effect, and that wording is here
+                later = re.search(rf"endret ved lov ({_DATE}) nr\. (\d+)", said)
+                if later and f"{day_of(later[1])}-{later[2]}" in have:
+                    continue  # the change was itself changed before it took effect, and that wording is here
+                if any((day or act[:10]) < moved and act in {v["act"] for v in sections.get(old, ())} for old, moved in ruled.items()):
+                    continue  # it changed the section while it had its former number, and the version stands there
+                same_day = [v for v in versions if v["day"] <= (day or act[:10])] or versions[:1]
+                orders = rules(about(acts.get(act) or [], law), versions[-1]["number"])
+                new = [x for rule in orders for x in sentences("\n".join(rule.gives))]
+                if new and all(rule.gives for rule in orders) and all(x in run(f"§ {same_day[-1]['number']} {same_day[-1]['title']}\n{same_day[-1]['text']}") for x in new):
+                    continue  # the words it gives were there already
                 gap = gaps.get((law, key, act))
                 if gap and run(gap["quote"]) in run("\n".join(acts.get(act) or [])):  # the page quotes the act, so the words must be the act's own
                     missing.append({k: gap[k] for k in ("day", "act", "quote")})

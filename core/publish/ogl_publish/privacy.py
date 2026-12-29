@@ -75,6 +75,7 @@ _BODY = "the public body that owns the form or is responsible for the service"
 _MANAGES = "the public body that manages a reporting duty"
 _REPORTS_AT = "the web address where a reporting duty is met"
 _KOMMUNE = "a kommune, by SSB's name for it"
+_HOW_MANY = "how many people in the whole country, by SSB, or SSB's own names for the kinds of household"
 _WEB = "the web address of the form"
 _COMMENT = "a directorate's own comment to a section, from its published rundskriv"
 _MADE_UP = "a figure for a made-up person, whose id says so"
@@ -156,6 +157,7 @@ NAMED: dict[tuple[str, str], str] = {
     ("tvilling/data.json", "names"): "groups of services that a kommune spends money on",
     ("tvilling/lag-kabel.json", "name"): "a power link between Norway and another country",
     ("tvilling/lag-ref.json", "name"): "a series of figures, such as the electricity made each year",
+    **{("tvilling/life.json", field): _HOW_MANY for field in ("birth", "born", "fodt")},
     ("feed/changes.xml", "author"): _PROJECT,
     ("feed/changes.xml", "name"): _PROJECT,
     ("feed/changes-with-forms.xml", "author"): _PROJECT,

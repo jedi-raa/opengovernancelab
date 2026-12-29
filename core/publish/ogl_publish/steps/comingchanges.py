@@ -25,6 +25,14 @@ changes (``wording_by`` ``mark``). In a regulation it mostly does not, and this 
 annet ledd skal lyde:", by its link (``heading``). An act that changes a section on two days has all its changes to the section in both rows; the marks do not
 say which belongs to which day.
 
+**The title** (issue #1217). A change of a document's title has no note under a part. Lovdata says it in the header, in the field for other
+information (``miscInformation``), in one of two ways: a law has a sentence of its own, "Lovens tittel endres ved lov 19 juni 2026 nr. 48 (i kraft
+1 jan 2027 …)", read as ``law_graph_agent.section_notes`` reads it (issue #1108); a regulation names the title in the act's own bracket, "Endres ved
+forskrift 18 des 2026 nr. 3087 (i kraft 1 jan 2027, bl.a. tittel)". Both give a row that ``stands_under`` ``title``, with no section, and change
+``change``. The amending act says it too, in a line of its own, "Lovens tittel skal lyde:" or "Forskriftens tittel skal lyde:", with the new title on the
+next line. Those are the row's ``wording`` (``wording_by`` ``heading``). When the act has such a line for the document and the header names the act as a coming
+change without naming the title, as it does for forskrift 20 juni 2025 nr. 1152, the row is made too, and its ``note`` is the header's words on the act.
+
 **A kommune's duties** (``duty``). ``section``: the section is an unreviewed candidate for a duty on a kommune. ``wording``: the new
 words are, read by the same rules; a section that is to be added has no text in the pack, so this is the only way it can be
 found. ``within``: the note stands on a chapter or a document that has such sections. It says that the change touches a
@@ -42,6 +50,7 @@ from collections.abc import Iterable, Mapping
 from pathlib import Path
 from typing import Any
 
+from law_graph_agent import section_notes
 from law_graph_agent.kept import Kept
 from lxml import html as lxml_html
 from ogl_ontology.duties import duty_statements
@@ -65,7 +74,7 @@ COMING_CHANGE = Table(
         Column("id", nullable=False, description="20 hex digits of sha256 over the part, the act, the change, the timing and the date"),
         Column("document_id", nullable=False), Column("section_id", description="the section the note stands under, when it is a row of section"),
         Column("part", description="what the note stands under, as the pack names it: § 3-1, a chapter's or an annex's heading. Null for the whole document"),
-        Column("stands_under", nullable=False, description="section, chapter (also an annex or a part), document or header"),
+        Column("stands_under", nullable=False, description="section, chapter (also an annex or a part), document, header, or title (the header's words on a change of the title)"),
         Column("change", nullable=False, description=", ".join(CHANGES)),
         Column("timing", nullable=False, description=", ".join(TIMINGS)),
         Column("date", description="YYYY-MM-DD, always after in_force_as_of of the document. Null when no date is given"),
@@ -110,6 +119,10 @@ _ISO = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
 _SAYS_CHANGE = re.compile(r"\b(?:lyde|lyda|opphev\w*|blir|vert|utgår|endres|endrast|slettes|strykes|tilføyes)\b.{0,80}$", re.IGNORECASE)
 _LEFT_OUT = re.compile(r"^[\s–—-]*$")  # "– – –": Lovdata has left out what is in force already
 _HREF = re.compile(r"^(?P<kind>lov|forskrift)/(?P<date>\d{4}-\d{2}-\d{2})(?:-(?P<number>\d+))?(?:/(?P<rest>.*))?$")
+# The line in an amending act that opens a new title: "Lovens tittel skal lyde:", "Forskriftens korttittel skal lyde:".
+_TITLE_LINE = re.compile(r"^(?:lov(?:en|a)s|forskrift(?:en|a)s)\s+(?:kor)?t?tittel\s+skal\s+lyd[ae]\s*:$", re.IGNORECASE)
+# The title named in an act's own bracket in the header: "(i kraft 1 jan 2027, bl.a. tittel)", "(korttittel tilføyd)", "(m.a. tittelen)".
+_TITLE_SAID = re.compile(r"\b(?:kor)?t?tittel(?:en)?\b", re.IGNORECASE)
 _AMENDS = re.compile(r"^(?:midlertidig\s+)?(?:lov|forskrift|vedtak|delegering\w*)\b.{0,40}?\b(?:endring\w*|oppheving\w*|opphevelse\w*)\b", re.IGNORECASE)
 
 
@@ -295,6 +308,39 @@ def _by_headings(main: Any) -> list[dict[str, Any]]:
     return out
 
 
+def _header_acts(root: Any) -> list[dict[str, Any]]:
+    """The acts the header's field for other information names as changing the document, each with ``title``: whether the header says the act changes the title."""
+    found = []
+    for field in (dd for dd in root.iter("dd") if "miscInformation" in _classes(dd)):
+        text, links = _with_links(field)
+        begins = [0, *(m.end() for m in section_notes._SENTENCE_RE.finditer(text))]
+        for begin, end in zip(begins, [*begins[1:], len(text)], strict=True):
+            sentence = text[begin:end]
+            whole = bool(section_notes._TITLE_NOTE_RE.match(sentence.lstrip()))   # "Lovens tittel endres ved lov …"
+            for act in read_note(sentence, [(at - begin, href) for at, href in links if begin <= at < end]):
+                if act["coming"] or act["times"]:
+                    words = " ".join(sentence.split()).rstrip(" .") if whole else act["words"]   # a sentence on the title is kept whole: it says what the act does
+                    found.append({**act, "words": words, "change": "change", "title": whole or bool(_TITLE_SAID.search(act["said"]))})
+    return found
+
+
+def _new_titles(main: Any) -> dict[str, list[dict[str, Any]]]:
+    """What an amending act says a document's title shall be, by the document: the line "Lovens tittel skal lyde:" and the line after it."""
+    found: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for block in main.iter("article"):
+        if "defaultP" not in _classes(block) or not _TITLE_LINE.match(says := _text(block)):
+            continue
+        after = block.getnext()
+        holder = next((a for a in block.iterancestors() if "document-change" in _classes(a)), None)
+        target = holder.get("data-document") if holder is not None else None
+        if target is None:   # without Lovdata's wrapping: the line before, "I forskrift 20. juni 2025 nr. 1152 … gjøres følgende endringer:"
+            opening = next((b for b in block.itersiblings(preceding=True) if b.tag == "article" and re.search(r"gjøres\s+(?:det\s+)?følgende\s+endring", _text(b))), None)
+            target = next((h for a in opening.iter("a") if (m := _HREF.match(h := a.get("href") or "")) and not m["rest"]), None) if opening is not None else None
+        if (m := _HREF.match(target or "")) and after is not None and "defaultP" in _classes(after) and (words := _text(after)):
+            found[_document_id(m["kind"], m["date"], m["number"])].append({"says": says, "words": [words]})
+    return dict(found)
+
+
 def read_file(item: tuple[str, str]) -> dict[str, Any] | None:
     """The document's header, the notes that can say something of the future, and the parts it marks as changed in other documents."""
     name, markup = item
@@ -326,7 +372,8 @@ def read_file(item: tuple[str, str]) -> dict[str, Any] | None:
             if paths and (lines := _lines(element)):
                 changes.append({"paths": sorted(paths), "says": lines[0], "words": lines[1:]})
     marked = bool(changes)
-    return {"document": _document_id(refid["kind"], refid["date"], refid["number"]), "file": name, "notes": notes, "changes": changes if marked else _by_headings(main), "marked": marked}
+    return {"document": _document_id(refid["kind"], refid["date"], refid["number"]), "file": name, "notes": notes, "changes": changes if marked else _by_headings(main), "marked": marked,
+            "header": _header_acts(root), "titles": _new_titles(main)}
 
 
 def _wording(changes: Iterable[Mapping[str, Any]], document: str, note: Mapping[str, Any]) -> tuple[list[dict[str, Any]], bool]:
@@ -383,10 +430,10 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     rows: dict[str, dict[str, Any]] = {}
 
     def put(document: str, *, under: str, part: str | None, change: str, timing: str, date: str | None, note: str, act: str | None = None, section: str | None = None,
-            who: str | None = None, itself: str | None = None, wording: tuple[list[dict[str, Any]], bool] = ([], False), inside: list[str] | None = None) -> None:
+            who: str | None = None, itself: str | None = None, wording: tuple[list[dict[str, Any]], bool] = ([], False), inside: list[str] | None = None, by: str | None = None) -> None:
         touched = [s for s in (inside if inside is not None else [section] if section else []) if s in duties]
         levels, how = _levels(duties[s] for s in touched), None
-        if change != "heading" and has_duties:
+        if change != "heading" and under != "title" and has_duties:   # a title puts no duty on anyone
             if touched:
                 how = "section" if section else "within"
             elif new := [s for piece in wording[0] for line in piece["words"] for s in (duty_statements(line, document) or other_statements(line, document))]:
@@ -394,7 +441,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         key = "\n".join((document, section or f"{under} {part}", act or "", change, timing, date or "", note if not (act or date) else ""))
         row = {"id": hashlib.sha256(key.encode()).hexdigest()[:20], "document_id": document, "section_id": section, "part": part, "stands_under": under, "change": change, "timing": timing,
                "date": date, "decided_by": who, "act_id": act, "act_title": documents[act]["title"] if act in documents else None, "act_in_build": act in documents, "note": note,
-               "change_itself": itself, "wording": wording[0], "wording_by": ("mark" if files[act]["marked"] else "heading") if wording[0] and act else None, "wording_cut": wording[1], "duty": how, "duty_levels": levels if how else [], "duty_sections": sorted(touched) if how else []}
+               "change_itself": itself, "wording": wording[0], "wording_by": (by or ("mark" if files[act]["marked"] else "heading")) if wording[0] and act else None, "wording_cut": wording[1], "duty": how, "duty_levels": levels if how else [], "duty_sections": sorted(touched) if how else []}
         rows.setdefault(row["id"], row)
 
     named: set[str] = set()
@@ -403,7 +450,10 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
             continue
         as_of = documents[document]["in_force_as_of"]
         lov_id = document.split(":", 1)[1]
-        for note in file["notes"]:
+        # The title: an act the header says changes it, or one the header names as coming whose own words give a new title (issue #1217).
+        title = {"under": "title", "anchor": None, "part": "Tittelen", "inside": [],
+                 "acts": [a for a in file["header"] if a["title"] or document in files.get(a["act"], {}).get("titles", {})]}
+        for note in [*file["notes"], title]:
             section = f"section:{lov_id}:{note['anchor']}" if note["under"] == "section" else None
             section = section if section in sections else None
             inside = in_document[document] if note["under"] == "document" else [f"section:{lov_id}:{a}" for a in note["inside"]] if note["under"] == "chapter" else None
@@ -413,13 +463,19 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
                     ahead = [("not_stated", None, None)]
                 if "uaktuell" in act["words"]:  # Lovdata's word for a change that will not come
                     ahead = []
-                late += bool(act["coming"] and act["times"] and not ahead)
+                if note["under"] == "title":   # a day a title change ends at would be a guess at what ends
+                    ahead = [t for t in ahead if t[0] != "until"]
+                else:
+                    late += bool(act["coming"] and act["times"] and not ahead)
                 if ahead:
                     named.add(act["act"])
-                wording = _wording(files.get(act["act"], {"changes": ()})["changes"], document, note) if ahead else ([], False)
+                if note["under"] == "title":
+                    wording, by = (files.get(act["act"], {}).get("titles", {}).get(document, []), False), "heading"
+                else:
+                    wording, by = _wording(files.get(act["act"], {"changes": ()})["changes"], document, note) if ahead else ([], False), None
                 for kind, date, who in ahead:
                     put(document, under=note["under"], part=note["part"], section=section, inside=inside, act=act["act"], date=date, who=who, note=act["words"], itself=act["itself"],
-                        change="ends" if kind == "until" else act["change"], timing="in_force" if kind == "until" else kind, wording=wording if kind != "until" else ([], False))
+                        change="ends" if kind == "until" else act["change"], timing="in_force" if kind == "until" else kind, wording=wording if kind != "until" else ([], False), by=by)
 
     for document, row in documents.items():
         raw, as_of = (row["date_in_force_raw"] or "").strip(), row["in_force_as_of"]
@@ -448,12 +504,14 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.check_none("coming changes: every date is after the day of the pack", [r["id"] for r in out if r["date"] and r["date"] <= documents[r["document_id"]]["in_force_as_of"]])
     build.check_none("coming changes: a row has a date exactly when its timing is one of a date", [r["id"] for r in out if (r["date"] is not None) != (r["timing"] in ("in_force", "effect"))])
     build.check_none("coming changes: every section stands in the document of its row", [r["id"] for r in out if r["section_id"] and not r["section_id"].startswith(f"section:{r['document_id'].split(':', 1)[1]}:")])
+    build.check_none("coming changes: a change of the title stands under no section and is named by an act", [r["id"] for r in out if r["stands_under"] == "title" and (r["section_id"] or not r["act_id"])])
     build.check_none("coming changes: every timing, change and duty is one of those named", [r["id"] for r in out if r["timing"] not in TIMINGS or r["change"] not in CHANGES or r["duty"] not in (None, *DUTY)])
     build.notes["coming_changes"] = {
         "rows": len(out), "by_timing": dict(sorted(Counter(r["timing"] for r in out).items())), "by_change": dict(sorted(Counter(r["change"] for r in out).items())),
         "documents_and_dates": len({(r["document_id"], r["date"]) for r in out if r["date"]}),
         "touch_a_possible_duty": dict(sorted(Counter(r["duty"] for r in out if r["duty"]).items())) if has_duties else None,
-        "with_the_new_words": sum(bool(r["wording"]) for r in out), "files_not_read": unread,
+        "with_the_new_words": sum(bool(r["wording"]) for r in out),
+        "title": {"rows": sum(r["stands_under"] == "title" for r in out), "with_the_new_title": sum(r["stands_under"] == "title" and bool(r["wording"]) for r in out)}, "files_not_read": unread,
         "notes_that_say_will_change_with_a_date_that_has_passed": late,
         "what_is_not_here": "acts passed that Lovdata has not noted; proposals; local regulations; which of an act's changes to a section belongs to which day",
     }

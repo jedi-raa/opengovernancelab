@@ -4,408 +4,120 @@
   "model": "Claude Opus",
   "version": "5.6"
  },
- "read_on": "2026-12-26",
+ "read_on": "2026-12-28",
  "review_status": "unreviewed",
  "versions": [
   {
-   "law": "law:2018-06-22-83",
-   "number": "7-3",
-   "day": "2021-06-01",
-   "act": "2021-05-07-34",
-   "checksum": "e4ff8ca44475c765",
-   "why": "The act changes a word or a phrase in a list of sections and does not print the new text; the change here is that word and nothing else."
+   "law": "law:2019-06-14-21",
+   "number": "42",
+   "day": "2021-01-01",
+   "act": "2020-12-18-149",
+   "checksum": "f3f07fa0b79242e5",
+   "why": "The act moves the second paragraph of § 43 here as a new fifth paragraph; the words are those § 43 had."
   },
   {
-   "law": "law:2018-06-22-83",
-   "number": "20-4",
-   "day": "2021-06-01",
-   "act": "2021-05-07-34",
-   "checksum": "0aaf07337bad69b2",
-   "why": "The act changes a word or a phrase in a list of sections and does not print the new text; the change here is that word and nothing else."
+   "law": "law:2019-06-14-21",
+   "number": "43",
+   "day": "2021-01-01",
+   "act": "2020-12-18-149",
+   "checksum": "8dc315f9b544eff3",
+   "why": "The act moves the second paragraph to § 42, and it is gone from here."
   },
   {
-   "law": "law:2018-06-22-83",
-   "number": "30-2",
-   "day": "2021-06-01",
-   "act": "2021-05-07-34",
-   "checksum": "c547e61e2ce2012c",
-   "why": "The act changes a word or a phrase in a list of sections and does not print the new text; the change here is that word and nothing else."
+   "law": "law:2005-06-17-62",
+   "number": "8-2",
+   "day": "2006-01-01",
+   "act": "2005-06-17-62",
+   "checksum": "83cf37712143baf1",
+   "why": "The act names this section and gives the change in a form the program does not match; every changed word was read against the act and stands there."
   },
   {
-   "law": "law:2018-06-22-83",
-   "number": "30-3",
-   "day": "2021-06-01",
-   "act": "2021-05-07-34",
-   "checksum": "b0c98f242f286045",
-   "why": "The act changes a word or a phrase in a list of sections and does not print the new text; the change here is that word and nothing else."
+   "law": "law:2005-06-17-62",
+   "number": "10-4",
+   "day": "2006-01-01",
+   "act": "2005-12-21-121",
+   "checksum": "54d287035f4fbe8b",
+   "why": "Every word that is new stands in the act, everything the act gives for this section is there, and only what it replaces is gone."
   },
   {
-   "law": "law:2018-06-22-83",
-   "number": "30-4",
-   "day": "2021-06-01",
-   "act": "2021-05-07-34",
-   "checksum": "fec53d4497572c13",
-   "why": "The act changes a word or a phrase in a list of sections and does not print the new text; the change here is that word and nothing else."
+   "law": "law:2005-06-17-62",
+   "number": "15-11",
+   "day": "2006-01-01",
+   "act": "2005-12-21-121",
+   "checksum": "f2163f2e7d38178b",
+   "why": "The act names this section and gives the change in a form the program does not match; every changed word was read against the act and stands there."
   },
   {
-   "law": "law:2018-06-22-83",
-   "number": "30-6",
-   "day": "2021-06-01",
-   "act": "2021-05-07-34",
-   "checksum": "64b2425f717d7893",
-   "why": "The act changes a word or a phrase in a list of sections and does not print the new text; the change here is that word and nothing else."
+   "law": "law:2005-06-17-62",
+   "number": "10-4",
+   "day": "2007-01-01",
+   "act": "2006-12-15-69",
+   "checksum": "f3b645bf35d5a6a6",
+   "why": "The act names this section and gives the change in a form the program does not match; every changed word was read against the act and stands there."
   },
   {
-   "law": "law:2018-06-22-83",
-   "number": "30-7",
-   "day": "2021-06-01",
-   "act": "2021-05-07-34",
-   "checksum": "d2faca38b6e011e6",
-   "why": "The act changes a word or a phrase in a list of sections and does not print the new text; the change here is that word and nothing else."
+   "law": "law:2005-06-17-62",
+   "number": "15-4",
+   "day": "2007-01-01",
+   "act": "2006-12-15-69",
+   "checksum": "99bd46264a9f059a",
+   "why": "The act takes out the sentences or the paragraph that are gone here, and nothing else has changed."
   },
   {
-   "law": "law:2018-06-22-83",
-   "number": "24-2",
+   "law": "law:2005-06-17-62",
+   "number": "14-13",
+   "day": "2008-07-01",
+   "act": "2007-12-21-118",
+   "checksum": "e6d08f79f2cde3ed",
+   "why": "The act names this section and gives the change in a form the program does not match; every changed word was read against the act and stands there."
+  },
+  {
+   "law": "law:2005-06-17-62",
+   "number": "17-1",
+   "day": "2015-07-01",
+   "act": "2015-04-24-21",
+   "checksum": "04a2514c71a9836c",
+   "why": "The act takes out the sentences or the paragraph that are gone here, and nothing else has changed."
+  },
+  {
+   "law": "law:2005-06-17-62",
+   "number": "10-11",
+   "day": "2017-07-01",
+   "act": "2017-06-16-42",
+   "checksum": "e8e1b2a150ea4be1",
+   "why": "The act names this section and gives the change in a form the program does not match; every changed word was read against the act and stands there."
+  },
+  {
+   "law": "law:2005-06-17-62",
+   "number": "2 A-7",
    "day": "2021-07-01",
    "act": "2021-06-18-127",
-   "checksum": "daedbd348226a803",
-   "why": "The act changes a word or a phrase in a list of sections and does not print the new text; the change here is that word and nothing else."
+   "checksum": "a36d5a1d187fbe3d",
+   "why": "The act names this section and gives the change in a form the program does not match; every changed word was read against the act and stands there."
   },
   {
-   "law": "law:2018-06-22-83",
-   "number": "7-2 a",
-   "day": "2022-01-01",
-   "act": "2021-04-23-24",
-   "checksum": "6c179f21e6f62b62",
-   "why": "A temporary section, taken out on the day the act says it ends."
+   "law": "law:2005-06-17-62",
+   "number": "18-2",
+   "day": "2021-07-01",
+   "act": "2021-06-18-127",
+   "checksum": "63907f9891d487d4",
+   "why": "The act names this section and gives the change in a form the program does not match; every changed word was read against the act and stands there."
   },
   {
-   "law": "law:2018-06-22-83",
-   "number": "5-6",
-   "day": "2023-07-01",
-   "act": "2023-06-02-21",
-   "checksum": "828a35d93323f906",
-   "why": "The act counts, renumbers or names the paragraphs in another way than the program; the new words stand in the act and are in the right place."
+   "law": "law:2005-06-17-62",
+   "number": "14-9",
+   "day": "2022-07-01",
+   "act": "2022-03-18-10",
+   "checksum": "6280ea4460eb0ad3",
+   "why": "Every word that is new stands in the act, everything the act gives for this section is there, and only what it replaces is gone."
   },
   {
-   "law": "law:2018-06-22-83",
-   "number": "5-12",
-   "day": "2023-07-01",
-   "act": "2023-06-02-21",
-   "checksum": "cc5cc104aec4dfed",
-   "why": "The act counts, renumbers or names the paragraphs in another way than the program; the new words stand in the act and are in the right place."
-  },
-  {
-   "law": "law:2018-06-22-83",
-   "number": "7-12",
-   "day": "2023-07-01",
-   "act": "2023-06-02-21",
-   "checksum": "90430ea7c1139a02",
-   "why": "The act counts, renumbers or names the paragraphs in another way than the program; the new words stand in the act and are in the right place."
-  },
-  {
-   "law": "law:2018-06-22-83",
-   "number": "23-6",
-   "day": "2023-07-01",
-   "act": "2023-06-02-21",
-   "checksum": "2931f5c9151986ea",
-   "why": "The act counts, renumbers or names the paragraphs in another way than the program; the new words stand in the act and are in the right place."
-  },
-  {
-   "law": "law:2018-06-22-83",
-   "number": "3-2",
-   "day": "2026-01-01",
-   "act": "2025-06-20-96",
-   "checksum": "c026144e6f434086",
-   "why": "The act changes a word or a phrase in a list of sections and does not print the new text; the change here is that word and nothing else."
-  },
-  {
-   "law": "law:2008-06-27-71",
-   "number": "23-7",
-   "day": "2010-07-01",
-   "act": "2009-05-08-27",
-   "checksum": "65c425dc43b2afc2",
-   "why": "The act has one more sentence, which the decrees FOR-2010-06-18-896, FOR-2011-04-29-479 and FOR-2012-06-22-574 postponed; it never took effect."
-  },
-  {
-   "law": "law:2008-06-27-71",
-   "number": "24-1",
-   "day": "2010-07-01",
-   "act": "2009-05-08-27",
-   "checksum": "fb2c1642352f335b",
-   "why": "Letter a is left out until 1 January 2013, the day FOR-2012-06-22-574 sets for it."
-  },
-  {
-   "law": "law:2008-06-27-71",
-   "number": "21-5",
-   "day": "2010-07-01",
-   "act": "2010-06-25-48",
-   "checksum": "3a398a7eb5d988f6",
-   "why": "The act changes a word or a phrase in a list of sections and does not print the new text; the change here is that word and nothing else."
-  },
-  {
-   "law": "law:2008-06-27-71",
-   "number": "12-7",
-   "day": "2012-01-01",
-   "act": "2011-06-24-30",
-   "checksum": "c0a7de0e40da17e5",
-   "why": "The act changes a word or a phrase in a list of sections and does not print the new text; the change here is that word and nothing else."
-  },
-  {
-   "law": "law:2008-06-27-71",
-   "number": "31-2",
-   "day": "2012-08-10",
-   "act": "2012-08-10-61",
-   "checksum": "dc1619053c7c2443",
-   "why": "The act counts, renumbers or names the paragraphs in another way than the program; the new words stand in the act and are in the right place."
-  },
-  {
-   "law": "law:2008-06-27-71",
-   "number": "29-7 a",
-   "day": "2014-06-20",
-   "act": "2014-06-20-52",
-   "checksum": "1dbf009f5da3b315",
-   "why": "The act writes the number without a space; the words are the same."
-  },
-  {
-   "law": "law:2008-06-27-71",
-   "number": "29-7 b",
-   "day": "2014-06-20",
-   "act": "2014-06-20-52",
-   "checksum": "ff696e9a7891606a",
-   "why": "The act writes the number without a space; the words are the same."
-  },
-  {
-   "law": "law:2008-06-27-71",
-   "number": "29-7 c",
-   "day": "2014-06-20",
-   "act": "2014-06-20-52",
-   "checksum": "85c5b979449036e6",
-   "why": "The act writes the number without a space; the words are the same."
-  },
-  {
-   "law": "law:2008-06-27-71",
-   "number": "19-2",
-   "day": "2015-07-01",
-   "act": "2014-06-20-52",
-   "checksum": "49d2fd292d8da0dc",
-   "why": "The act counts, renumbers or names the paragraphs in another way than the program; the new words stand in the act and are in the right place."
-  },
-  {
-   "law": "law:2008-06-27-71",
-   "number": "21-9",
-   "day": "2015-07-01",
-   "act": "2014-06-20-52",
-   "checksum": "62685e75eee7654f",
-   "why": "The act counts, renumbers or names the paragraphs in another way than the program; the new words stand in the act and are in the right place."
-  },
-  {
-   "law": "law:2008-06-27-71",
-   "number": "12-7",
-   "day": "2016-01-01",
-   "act": "2013-06-21-100",
-   "checksum": "54e71163f18db549",
-   "why": "The act changes a word or a phrase in a list of sections and does not print the new text; the change here is that word and nothing else."
-  },
-  {
-   "law": "law:2008-06-27-71",
-   "number": "23-3 b",
-   "day": "2016-01-01",
-   "act": "2014-06-20-52",
-   "checksum": "2a738d9374b56c95",
-   "why": "The act writes the number without a space; the words are the same."
-  },
-  {
-   "law": "law:2008-06-27-71",
-   "number": "29-7 c",
-   "day": "2017-07-01",
-   "act": "2017-06-21-97",
-   "checksum": "3b48ffad5ee89eb3",
-   "why": "The act changes a word or a phrase in a list of sections and does not print the new text; the change here is that word and nothing else."
-  },
-  {
-   "law": "law:2008-06-27-71",
-   "number": "32-8 a",
-   "day": "2017-07-01",
-   "act": "2017-06-21-97",
-   "checksum": "3f97c85f6a735d0d",
-   "why": "The act writes the number without a space; the words are the same."
-  },
-  {
-   "law": "law:2008-06-27-71",
-   "number": "16-12",
-   "day": "2018-01-01",
-   "act": "2017-05-11-26",
-   "checksum": "913994aef27a84b2",
-   "why": "The act changes a word or a phrase in a list of sections and does not print the new text; the change here is that word and nothing else."
-  },
-  {
-   "law": "law:2008-06-27-71",
-   "number": "20-9",
-   "day": "2021-01-01",
-   "act": "2020-05-26-50",
-   "checksum": "6c179f21e6f62b62",
-   "why": "A temporary section, taken out on the day the act says it ends."
-  },
-  {
-   "law": "law:2008-06-27-71",
-   "number": "20-9",
-   "day": "2021-06-01",
-   "act": "2020-12-18-151",
-   "checksum": "6c179f21e6f62b62",
-   "why": "A temporary section, taken out on the day the act says it ends."
-  },
-  {
-   "law": "law:2008-06-27-71",
-   "number": "3-2",
-   "day": "2021-06-01",
-   "act": "2021-05-07-34",
-   "checksum": "6601e7195b05a567",
-   "why": "The act changes a word or a phrase in a list of sections and does not print the new text; the change here is that word and nothing else."
-  },
-  {
-   "law": "law:2008-06-27-71",
-   "number": "5-6",
-   "day": "2021-06-01",
-   "act": "2021-05-07-34",
-   "checksum": "d4cb3abac6f16f3d",
-   "why": "The act changes a word or a phrase in a list of sections and does not print the new text; the change here is that word and nothing else."
-  },
-  {
-   "law": "law:2008-06-27-71",
-   "number": "8-4",
-   "day": "2021-06-01",
-   "act": "2021-05-07-34",
-   "checksum": "36cf61d845d87f7f",
-   "why": "The act changes a word or a phrase in a list of sections and does not print the new text; the change here is that word and nothing else."
-  },
-  {
-   "law": "law:2008-06-27-71",
-   "number": "8-5",
-   "day": "2021-06-01",
-   "act": "2021-05-07-34",
-   "checksum": "ed901e46090821ec",
-   "why": "The act changes a word or a phrase in a list of sections and does not print the new text; the change here is that word and nothing else."
-  },
-  {
-   "law": "law:2008-06-27-71",
-   "number": "9-5",
-   "day": "2021-06-01",
-   "act": "2021-05-07-34",
-   "checksum": "3c3fda129c7baa79",
-   "why": "The act changes a word or a phrase in a list of sections and does not print the new text; the change here is that word and nothing else."
-  },
-  {
-   "law": "law:2008-06-27-71",
-   "number": "11-15",
-   "day": "2021-06-01",
-   "act": "2021-05-07-34",
-   "checksum": "1a1371940e445b56",
-   "why": "The act changes a word or a phrase in a list of sections and does not print the new text; the change here is that word and nothing else."
-  },
-  {
-   "law": "law:2008-06-27-71",
-   "number": "20-9",
-   "day": "2021-12-01",
-   "act": "2021-05-28-48",
-   "checksum": "6c179f21e6f62b62",
-   "why": "A temporary section, taken out on the day the act says it ends."
-  },
-  {
-   "law": "law:2008-06-27-71",
-   "number": "8-5",
-   "day": "2024-06-21",
-   "act": "2024-06-21-52",
-   "checksum": "cb2705467ae39d7a",
-   "why": "The act changes a word or a phrase in a list of sections and does not print the new text; the change here is that word and nothing else."
-  },
-  {
-   "law": "law:2008-06-27-71",
-   "number": "11-12",
-   "day": "2024-06-21",
-   "act": "2024-06-21-52",
-   "checksum": "0c307e5ce3b32d8c",
-   "why": "The act changes a word or a phrase in a list of sections and does not print the new text; the change here is that word and nothing else."
-  },
-  {
-   "law": "law:2008-06-27-71",
-   "number": "11-14",
-   "day": "2024-06-21",
-   "act": "2024-06-21-52",
-   "checksum": "5bc815bde96866e8",
-   "why": "The act changes a word or a phrase in a list of sections and does not print the new text; the change here is that word and nothing else."
-  },
-  {
-   "law": "law:2008-06-27-71",
-   "number": "11-15",
-   "day": "2024-06-21",
-   "act": "2024-06-21-52",
-   "checksum": "8ea33345c9b4d146",
-   "why": "The act changes a word or a phrase in a list of sections and does not print the new text; the change here is that word and nothing else."
-  },
-  {
-   "law": "law:2008-06-27-71",
-   "number": "12-8",
-   "day": "2024-06-21",
-   "act": "2024-06-21-52",
-   "checksum": "5421dd0947edb4c2",
-   "why": "The act changes a word or a phrase in a list of sections and does not print the new text; the change here is that word and nothing else."
-  },
-  {
-   "law": "law:2008-06-27-71",
-   "number": "12-10",
-   "day": "2024-06-21",
-   "act": "2024-06-21-52",
-   "checksum": "8e27d8aa214601f7",
-   "why": "The act changes a word or a phrase in a list of sections and does not print the new text; the change here is that word and nothing else."
-  },
-  {
-   "law": "law:2008-06-27-71",
-   "number": "12-12",
-   "day": "2024-06-21",
-   "act": "2024-06-21-52",
-   "checksum": "a7dea2c23cbd50f9",
-   "why": "The act changes a word or a phrase in a list of sections and does not print the new text; the change here is that word and nothing else."
-  },
-  {
-   "law": "law:2008-06-27-71",
-   "number": "11-7",
-   "day": "2025-07-01",
-   "act": "2025-06-20-93",
-   "checksum": "3a9bc7c5a77969e4",
-   "why": "The act changes a word or a phrase in a list of sections and does not print the new text; the change here is that word and nothing else."
-  },
-  {
-   "law": "law:2008-06-27-71",
-   "number": "12-5",
-   "day": "2025-07-01",
-   "act": "2025-06-20-93",
-   "checksum": "860a0b567a14ffe1",
-   "why": "The act changes a word or a phrase in a list of sections and does not print the new text; the change here is that word and nothing else."
-  },
-  {
-   "law": "law:2008-06-27-71",
-   "number": "13-3",
-   "day": "2025-07-01",
-   "act": "2025-06-20-93",
-   "checksum": "c9acb3785151b12a",
-   "why": "The act changes a word or a phrase in a list of sections and does not print the new text; the change here is that word and nothing else."
-  },
-  {
-   "law": "law:2008-06-27-71",
-   "number": "15-1",
-   "day": "2025-07-01",
-   "act": "2025-06-20-93",
-   "checksum": "aa1a6f8d9a76a14e",
-   "why": "The act changes a word or a phrase in a list of sections and does not print the new text; the change here is that word and nothing else."
-  },
-  {
-   "law": "law:2008-06-27-71",
-   "number": "15-2",
-   "day": "2025-07-01",
-   "act": "2025-06-20-93",
-   "checksum": "66464a41f88420ff",
-   "why": "The act changes a word or a phrase in a list of sections and does not print the new text; the change here is that word and nothing else."
+   "law": "law:2021-06-18-97",
+   "number": "18-2",
+   "day": "2023-01-01",
+   "act": "2021-06-18-97",
+   "checksum": "bb1ae31f462495a4",
+   "why": "The section is only a list of amendments to other laws, which neither Lexifina nor Lovdata prints."
   },
   {
    "law": "law:2021-06-18-97",
@@ -433,43 +145,11 @@
   },
   {
    "law": "law:2021-06-18-97",
-   "number": "1-2",
-   "day": "2023-01-01",
-   "act": "2022-06-17-45",
-   "checksum": "7ffb514639ceb351",
-   "why": "The act changes a word or a phrase in a list of sections and does not print the new text; the change here is that word and nothing else."
-  },
-  {
-   "law": "law:2021-06-18-97",
-   "number": "6-1",
-   "day": "2023-01-01",
-   "act": "2022-06-17-45",
-   "checksum": "16b3b8cc25af2052",
-   "why": "The act changes a word or a phrase in a list of sections and does not print the new text; the change here is that word and nothing else."
-  },
-  {
-   "law": "law:2021-06-18-97",
-   "number": "6-2",
-   "day": "2023-01-01",
-   "act": "2022-06-17-45",
-   "checksum": "02cc68d162efbdc2",
-   "why": "The act changes a word or a phrase in a list of sections and does not print the new text; the change here is that word and nothing else."
-  },
-  {
-   "law": "law:2021-06-18-97",
-   "number": "10-10",
-   "day": "2023-01-01",
-   "act": "2022-06-17-45",
-   "checksum": "430f060799e9b478",
-   "why": "The act changes a word or a phrase in a list of sections and does not print the new text; the change here is that word and nothing else."
-  },
-  {
-   "law": "law:2021-06-18-97",
-   "number": "13-4",
-   "day": "2023-01-01",
-   "act": "2022-06-17-45",
-   "checksum": "63338475397f284a",
-   "why": "The act changes a word or a phrase in a list of sections and does not print the new text; the change here is that word and nothing else."
+   "number": "12-11",
+   "day": "2023-09-01",
+   "act": "2023-06-16-42",
+   "checksum": "86f37d2596aa7bcb",
+   "why": "Every word that is new stands in the act, everything the act gives for this section is there, and only what it replaces is gone."
   },
   {
    "law": "law:2021-06-18-97",
@@ -481,50 +161,566 @@
   },
   {
    "law": "law:2021-06-18-97",
-   "number": "15-7",
+   "number": "12-11",
    "day": "2026-01-01",
    "act": "2025-06-20-39",
-   "checksum": "a25befb68c1b2b01",
-   "why": "The act counts, renumbers or names the paragraphs in another way than the program; the new words stand in the act and are in the right place."
-  }
- ],
- "no_new_wording": [
+   "checksum": "b1abffee38c28604",
+   "why": "A part of what the act says of this section takes effect on a later day (Lovdata's note says so), and is not in this wording. The rest is as the act gives it."
+  },
   {
-   "law": "law:2018-06-22-83",
-   "number": "31-6",
-   "act": "2019-05-24-17",
-   "why": "The act changes the list of amendments to other laws in this section. Neither Lexifina nor Lovdata prints that list."
+   "law": "law:2021-06-18-97",
+   "number": "16-3",
+   "day": "2026-01-01",
+   "act": "2025-06-20-39",
+   "checksum": "bef5aa1022d3697e",
+   "why": "A part of what the act says of this section takes effect on a later day (Lovdata's note says so), and is not in this wording. The rest is as the act gives it."
+  },
+  {
+   "law": "law:2021-06-18-97",
+   "number": "5-1",
+   "day": "2026-06-19",
+   "act": "2026-06-19-35",
+   "checksum": "581268dad9dc82a0",
+   "why": "A part of what the act says of this section takes effect on a later day (Lovdata's note says so), and is not in this wording. The rest is as the act gives it."
+  },
+  {
+   "law": "law:2007-06-29-73",
+   "number": "2-3",
+   "day": "2009-12-28",
+   "act": "2009-06-19-103",
+   "checksum": "9b4a101d1e01e74f",
+   "why": "The act names this section and gives the change in a form the program does not match; every changed word was read against the act and stands there."
+  },
+  {
+   "law": "law:2007-06-29-73",
+   "number": "1-2",
+   "day": "2012-07-01",
+   "act": "2012-05-25-27",
+   "checksum": "310392d175285f0c",
+   "why": "Every word that is new stands in the act, everything the act gives for this section is there, and only what it replaces is gone."
+  },
+  {
+   "law": "law:2017-06-16-65",
+   "number": "23",
+   "day": "2020-01-01",
+   "act": "2019-04-10-13",
+   "checksum": "13e2912bbd417e38",
+   "why": "Every word that is new stands in the act, everything the act gives for this section is there, and only what it replaces is gone."
+  },
+  {
+   "law": "law:2015-04-10-17",
+   "number": "19-17",
+   "day": "2019-01-01",
+   "act": "2018-03-23-2",
+   "checksum": "460580bc5cdfed91",
+   "why": "Every word that is new stands in the act, everything the act gives for this section is there, and only what it replaces is gone."
+  },
+  {
+   "law": "law:2015-04-10-17",
+   "number": "20A-1",
+   "day": "2019-01-01",
+   "act": "2018-03-23-2",
+   "checksum": "a6c5b69ea35aed5e",
+   "why": "The act names this section and gives the change in a form the program does not match; every changed word was read against the act and stands there."
+  },
+  {
+   "law": "law:2015-04-10-17",
+   "number": "20-25",
+   "day": "2022-06-01",
+   "act": "2021-06-18-100",
+   "checksum": "2853069ea358c526",
+   "why": "Every word that is new stands in the act, everything the act gives for this section is there, and only what it replaces is gone."
+  },
+  {
+   "law": "law:2015-04-10-17",
+   "number": "11-16",
+   "day": "2025-08-01",
+   "act": "2025-04-10-11",
+   "checksum": "b757473e972f1ef0",
+   "why": "The act names this section and gives the change in a form the program does not match; every changed word was read against the act and stands there."
+  },
+  {
+   "law": "law:2015-04-10-17",
+   "number": "11-19",
+   "day": "2025-08-01",
+   "act": "2025-04-10-11",
+   "checksum": "39fce5561efbdbcb",
+   "why": "The act names this section and gives the change in a form the program does not match; every changed word was read against the act and stands there."
+  },
+  {
+   "law": "law:2015-04-10-17",
+   "number": "2-1",
+   "day": "2026-07-01",
+   "act": "2026-06-19-40",
+   "checksum": "8ea537af1af58375",
+   "why": "A part of what the act says of this section takes effect on a later day (Lovdata's note says so), and is not in this wording. The rest is as the act gives it."
+  },
+  {
+   "law": "law:2015-04-10-17",
+   "number": "8-5",
+   "day": "2026-07-01",
+   "act": "2026-06-19-40",
+   "checksum": "07b783f636551614",
+   "why": "A part of what the act says of this section takes effect on a later day (Lovdata's note says so), and is not in this wording. The rest is as the act gives it."
+  },
+  {
+   "law": "law:2018-06-01-23",
+   "number": "4",
+   "day": "2020-01-01",
+   "act": "2019-03-15-6",
+   "checksum": "a6776c7e1ce2a194",
+   "why": "Every word that is new stands in the act, everything the act gives for this section is there, and only what it replaces is gone."
+  },
+  {
+   "law": "law:2018-06-01-23",
+   "number": "2",
+   "day": "2023-01-01",
+   "act": "2022-03-18-12",
+   "checksum": "8983307bceb93ca9",
+   "why": "Every word that is new stands in the act, everything the act gives for this section is there, and only what it replaces is gone."
+  },
+  {
+   "law": "law:2018-06-01-23",
+   "number": "2",
+   "day": "2024-07-01",
+   "act": "2024-06-25-60",
+   "checksum": "7727b544301a601b",
+   "why": "Every word that is new stands in the act, everything the act gives for this section is there, and only what it replaces is gone."
+  },
+  {
+   "law": "law:2018-06-01-23",
+   "number": "2",
+   "day": "2025-07-01",
+   "act": "2025-05-27-19",
+   "checksum": "619c21c4d9195fc8",
+   "why": "Every word that is new stands in the act, everything the act gives for this section is there, and only what it replaces is gone."
   },
   {
    "law": "law:2018-06-22-83",
-   "number": "31-6",
-   "act": "2019-06-21-55",
-   "why": "The act changes the list of amendments to other laws in this section. Neither Lexifina nor Lovdata prints that list."
+   "number": "24-2",
+   "day": "2021-07-01",
+   "act": "2021-06-18-127",
+   "checksum": "daedbd348226a803",
+   "why": "The act changes a word or a phrase in a list of sections and does not print the new text; the change here is that word and nothing else."
+  },
+  {
+   "law": "law:2018-06-22-83",
+   "number": "7-2 a",
+   "day": "2022-01-01",
+   "act": "2021-04-23-24",
+   "checksum": "6c179f21e6f62b62",
+   "why": "A temporary section, taken out on the day the act says it ends."
+  },
+  {
+   "law": "law:2018-06-22-83",
+   "number": "7-12",
+   "day": "2023-07-01",
+   "act": "2023-06-02-21",
+   "checksum": "90430ea7c1139a02",
+   "why": "The act counts, renumbers or names the paragraphs in another way than the program; the new words stand in the act and are in the right place."
+  },
+  {
+   "law": "law:2017-06-16-51",
+   "number": "26 b",
+   "day": "2020-01-01",
+   "act": "2019-12-20-110",
+   "checksum": "4a4f06e1ea636aa9",
+   "why": "The act names this section and gives the change in a form the program does not match; every changed word was read against the act and stands there."
+  },
+  {
+   "law": "law:2009-01-09-2",
+   "number": "42",
+   "day": "2018-01-01",
+   "act": "2017-06-16-49",
+   "checksum": "b2437c2fc76c5ae1",
+   "why": "The act names this section and gives the change in a form the program does not match; every changed word was read against the act and stands there."
+  },
+  {
+   "law": "law:2009-01-09-2",
+   "number": "41",
+   "day": "2020-07-01",
+   "act": "2020-05-20-42",
+   "checksum": "b3c81e05557933ef",
+   "why": "The act names this section and gives the change in a form the program does not match; every changed word was read against the act and stands there."
+  },
+  {
+   "law": "law:2009-01-09-2",
+   "number": "42",
+   "day": "2020-07-01",
+   "act": "2020-05-20-42",
+   "checksum": "1cd76f510d52b545",
+   "why": "The act names this section and gives the change in a form the program does not match; every changed word was read against the act and stands there."
+  },
+  {
+   "law": "law:2009-01-09-2",
+   "number": "48",
+   "day": "2021-01-01",
+   "act": "2020-03-27-15",
+   "checksum": "20e57022d244f47f",
+   "why": "Every word that is new stands in the act, everything the act gives for this section is there, and only what it replaces is gone."
+  },
+  {
+   "law": "law:2009-06-19-100",
+   "number": "78",
+   "day": "2009-07-01",
+   "act": "2009-06-19-100",
+   "checksum": "6c179f21e6f62b62",
+   "why": "The section is only a list of amendments to other laws, which neither Lexifina nor Lovdata prints."
+  },
+  {
+   "law": "law:2023-06-09-30",
+   "number": "4-5",
+   "day": "2026-08-01",
+   "act": "2026-02-13-6",
+   "checksum": "0832d77a5be97e2a",
+   "why": "The act gives the new second paragraph and the new wording of the last one, which it renumbers; the others are as they were."
+  },
+  {
+   "law": "law:2008-06-27-71",
+   "number": "35-1",
+   "day": "2009-07-01",
+   "act": "2008-06-27-71",
+   "checksum": "6c179f21e6f62b62",
+   "why": "The section is only a list of amendments to other laws, which neither Lexifina nor Lovdata prints."
   },
   {
    "law": "law:2008-06-27-71",
    "number": "23-7",
+   "day": "2010-07-01",
+   "act": "2009-05-08-27",
+   "checksum": "65c425dc43b2afc2",
+   "why": "The act has one more sentence, which the decrees FOR-2010-06-18-896, FOR-2011-04-29-479 and FOR-2012-06-22-574 postponed; it never took effect."
+  },
+  {
+   "law": "law:2008-06-27-71",
+   "number": "24-1",
+   "day": "2010-07-01",
+   "act": "2009-05-08-27",
+   "checksum": "fb2c1642352f335b",
+   "why": "Letter a is left out until 1 January 2013, the day FOR-2012-06-22-574 sets for it."
+  },
+  {
+   "law": "law:2008-06-27-71",
+   "number": "32-8",
+   "day": "2014-06-20",
    "act": "2014-06-20-52",
-   "why": "The act gives again the wording already in force, without the sentence that never took effect."
+   "checksum": "720cf51587abece8",
+   "why": "A part of what the act says of this section takes effect on a later day (Lovdata's note says so), and is not in this wording. The rest is as the act gives it."
+  },
+  {
+   "law": "law:2008-06-27-71",
+   "number": "32-9",
+   "day": "2015-10-01",
+   "act": "2015-06-19-65",
+   "checksum": "c3f4fcb595ecdbd4",
+   "why": "The act takes out the sentences or the paragraph that are gone here, and nothing else has changed."
+  },
+  {
+   "law": "law:2008-06-27-71",
+   "number": "20-7",
+   "day": "2020-01-01",
+   "act": "2019-06-21-52",
+   "checksum": "54c2154dbdc9a2ca",
+   "why": "Every word that is new stands in the act, everything the act gives for this section is there, and only what it replaces is gone."
   },
   {
    "law": "law:2008-06-27-71",
    "number": "20-9",
-   "act": "2024-06-25-53",
-   "why": "The act gives the temporary rule again in the same words, for a longer time."
+   "day": "2021-01-01",
+   "act": "2020-05-26-50",
+   "checksum": "6c179f21e6f62b62",
+   "why": "A temporary section, taken out on the day the act says it ends."
   },
   {
    "law": "law:2008-06-27-71",
    "number": "20-9",
-   "act": "2026-06-12-22",
-   "why": "The act gives the temporary rule again in the same words, for a longer time."
+   "day": "2021-06-01",
+   "act": "2020-12-18-151",
+   "checksum": "6c179f21e6f62b62",
+   "why": "A temporary section, taken out on the day the act says it ends."
   },
   {
    "law": "law:2008-06-27-71",
-   "number": "20-10",
-   "act": "2026-06-12-22",
-   "why": "The act gives the temporary rule again in the same words, for a longer time."
+   "number": "20-9",
+   "day": "2021-12-01",
+   "act": "2021-05-28-48",
+   "checksum": "6c179f21e6f62b62",
+   "why": "A temporary section, taken out on the day the act says it ends."
   },
+  {
+   "law": "law:2008-06-27-71",
+   "number": "6-4",
+   "day": "2023-07-01",
+   "act": "2023-06-16-73",
+   "checksum": "1765c0ec1a01701e",
+   "why": "Every word that is new stands in the act, everything the act gives for this section is there, and only what it replaces is gone."
+  },
+  {
+   "law": "law:2008-06-27-71",
+   "number": "11-8",
+   "day": "2025-07-01",
+   "act": "2025-06-20-93",
+   "checksum": "7349e4a03e980b3e",
+   "why": "Every word that is new stands in the act, everything the act gives for this section is there, and only what it replaces is gone."
+  },
+  {
+   "law": "law:2007-06-29-81",
+   "number": "130",
+   "day": "2013-07-01",
+   "act": "2013-06-14-41",
+   "checksum": "b1efdbe5a22cc10e",
+   "why": "The act names this section and gives the change in a form the program does not match; every changed word was read against the act and stands there."
+  },
+  {
+   "law": "law:2007-06-29-81",
+   "number": "27",
+   "day": "2014-01-01",
+   "act": "2013-06-21-75",
+   "checksum": "7810568da1dc55d2",
+   "why": "Every word that is new stands in the act, everything the act gives for this section is there, and only what it replaces is gone."
+  },
+  {
+   "law": "law:2018-06-01-24",
+   "number": "11-4",
+   "day": "2024-06-14",
+   "act": "2023-06-20-77",
+   "checksum": "3e561b674e91ebad",
+   "why": "Every word that is new stands in the act, everything the act gives for this section is there, and only what it replaces is gone."
+  },
+  {
+   "law": "law:2016-05-27-14",
+   "number": "1-1",
+   "day": "2017-01-01",
+   "act": "2016-12-20-120",
+   "checksum": "a4ec7028289be15b",
+   "why": "Every word that is new stands in the act, everything the act gives for this section is there, and only what it replaces is gone."
+  },
+  {
+   "law": "law:2016-05-27-14",
+   "number": "7-2",
+   "day": "2017-01-01",
+   "act": "2016-12-20-120",
+   "checksum": "db9fd951d0547424",
+   "why": "Every word that is new stands in the act, everything the act gives for this section is there, and only what it replaces is gone."
+  },
+  {
+   "law": "law:2016-05-27-14",
+   "number": "7-3",
+   "day": "2017-12-19",
+   "act": "2017-12-19-128",
+   "checksum": "3457fbcb37983482",
+   "why": "Every word that is new stands in the act, everything the act gives for this section is there, and only what it replaces is gone."
+  },
+  {
+   "law": "law:2016-05-27-14",
+   "number": "9-5",
+   "day": "2019-12-20",
+   "act": "2019-12-20-101",
+   "checksum": "52d7e518ca75e86a",
+   "why": "Every word that is new stands in the act, everything the act gives for this section is there, and only what it replaces is gone."
+  },
+  {
+   "law": "law:2005-05-20-28",
+   "number": "402",
+   "day": "2015-10-01",
+   "act": "2008-03-07-4",
+   "checksum": "6c179f21e6f62b62",
+   "why": "The section is only a list of amendments to other laws, which neither Lexifina nor Lovdata prints."
+  },
+  {
+   "law": "law:2005-05-20-28",
+   "number": "39",
+   "day": "2015-10-01",
+   "act": "2008-06-20-47",
+   "checksum": "34023537e35837ec",
+   "why": "The act names this section and gives the change in a form the program does not match; every changed word was read against the act and stands there."
+  },
+  {
+   "law": "law:2005-05-20-28",
+   "number": "44",
+   "day": "2015-10-01",
+   "act": "2009-06-19-74",
+   "checksum": "28c2c5c16851396e",
+   "why": "The act changes a word or takes one out and does not print the new text; the change here is that word and nothing else."
+  },
+  {
+   "law": "law:2005-05-20-28",
+   "number": "74",
+   "day": "2015-10-01",
+   "act": "2009-06-19-74",
+   "checksum": "01af17d1f1b4051d",
+   "why": "Every word that is new stands in the act, everything the act gives for this section is there, and only what it replaces is gone."
+  },
+  {
+   "law": "law:2005-05-20-28",
+   "number": "107",
+   "day": "2015-10-01",
+   "act": "2009-06-19-74",
+   "checksum": "f5cdab6f6dda5587",
+   "why": "The act changes a word or a phrase in a list of sections and does not print the new text; the change here is that word and nothing else."
+  },
+  {
+   "law": "law:2005-05-20-28",
+   "number": "144",
+   "day": "2015-10-01",
+   "act": "2009-06-19-74",
+   "checksum": "a6570fb7c02df43f",
+   "why": "The act changes a word or a phrase in a list of sections and does not print the new text; the change here is that word and nothing else."
+  },
+  {
+   "law": "law:2005-05-20-28",
+   "number": "411",
+   "day": "2015-10-01",
+   "act": "2009-06-19-74",
+   "checksum": "60ff641c4d1ef594",
+   "why": "The act gives § 401 this number and prints it; its heading stands apart from the text."
+  },
+  {
+   "law": "law:2005-05-20-28",
+   "number": "272",
+   "day": "2015-10-01",
+   "act": "2010-06-25-46",
+   "checksum": "b0e57bc710289cbd",
+   "why": "Every word that is new stands in the act, everything the act gives for this section is there, and only what it replaces is gone."
+  },
+  {
+   "law": "law:2005-05-20-28",
+   "number": "79",
+   "day": "2015-10-01",
+   "act": "2013-06-21-85",
+   "checksum": "e3e8cc2cf0803522",
+   "why": "Every word that is new stands in the act, everything the act gives for this section is there, and only what it replaces is gone."
+  },
+  {
+   "law": "law:2005-05-20-28",
+   "number": "240",
+   "day": "2015-10-01",
+   "act": "2014-03-28-9",
+   "checksum": "a375df7e67bf33bb",
+   "why": "Point b is empty in this version. Another act gave the section new words from the same day, so this one was never the law and is not shown."
+  },
+  {
+   "law": "law:2005-05-20-28",
+   "number": "203",
+   "day": "2015-10-01",
+   "act": "2014-05-09-16",
+   "checksum": "b312dcb10eff8524",
+   "why": "The act names this section and gives the change in a form the program does not match; every changed word was read against the act and stands there."
+  },
+  {
+   "law": "law:2005-05-20-28",
+   "number": "58",
+   "day": "2015-10-01",
+   "act": "2015-06-19-65",
+   "checksum": "7feab5ef6994bd05",
+   "why": "Every word that is new stands in the act, everything the act gives for this section is there, and only what it replaces is gone."
+  },
+  {
+   "law": "law:2005-05-20-28",
+   "number": "131",
+   "day": "2017-07-01",
+   "act": "2017-06-21-90",
+   "checksum": "c629574fb9ee4615",
+   "why": "The act names this section and gives the change in a form the program does not match; every changed word was read against the act and stands there."
+  },
+  {
+   "law": "law:2005-05-20-28",
+   "number": "196",
+   "day": "2017-07-01",
+   "act": "2017-06-21-90",
+   "checksum": "b41d6b5c92585e08",
+   "why": "The act names this section and gives the change in a form the program does not match; every changed word was read against the act and stands there."
+  },
+  {
+   "law": "law:2005-05-20-28",
+   "number": "80",
+   "day": "2020-10-01",
+   "act": "2019-06-21-48",
+   "checksum": "99fb885af35de5df",
+   "why": "Every word that is new stands in the act, everything the act gives for this section is there, and only what it replaces is gone."
+  },
+  {
+   "law": "law:2005-05-20-28",
+   "number": "59",
+   "day": "2024-09-01",
+   "act": "2023-12-20-110",
+   "checksum": "ce17e719db0a0090",
+   "why": "Every word that is new stands in the act, everything the act gives for this section is there, and only what it replaces is gone."
+  },
+  {
+   "law": "law:2005-06-17-90",
+   "number": "37-3",
+   "day": "2008-01-01",
+   "act": "2005-06-17-90",
+   "checksum": "6c179f21e6f62b62",
+   "why": "The section is only a list of amendments to other laws, which neither Lexifina nor Lovdata prints."
+  },
+  {
+   "law": "law:2005-06-17-90",
+   "number": "32-11",
+   "day": "2008-01-01",
+   "act": "2007-01-26-3",
+   "checksum": "f38abdbd8db36e46",
+   "why": "The act changes a word or takes one out and does not print the new text; the change here is that word and nothing else."
+  },
+  {
+   "law": "law:2005-06-17-90",
+   "number": "28 A-1",
+   "day": "2016-04-22",
+   "act": "2016-04-22-3",
+   "checksum": "33e80f6060b93e3a",
+   "why": "The act names this section and gives the change in a form the program does not match; every changed word was read against the act and stands there."
+  },
+  {
+   "law": "law:2005-06-17-90",
+   "number": "28 A-3",
+   "day": "2016-04-22",
+   "act": "2016-04-22-3",
+   "checksum": "8b9107944bab1318",
+   "why": "The act names this section and gives the change in a form the program does not match; every changed word was read against the act and stands there."
+  },
+  {
+   "law": "law:2005-06-17-90",
+   "number": "4-4",
+   "day": "2021-07-01",
+   "act": "2016-06-17-55",
+   "checksum": "ea55122aa6dfb751",
+   "why": "A part of what the act says of this section takes effect on a later day (Lovdata's note says so), and is not in this wording. The rest is as the act gives it."
+  },
+  {
+   "law": "law:2005-06-17-90",
+   "number": "6-14",
+   "day": "2024-01-01",
+   "act": "2023-05-11-13",
+   "checksum": "39a8d1b3f1c956e3",
+   "why": "The act changes a word or takes one out and does not print the new text; the change here is that word and nothing else."
+  },
+  {
+   "law": "law:2005-06-17-90",
+   "number": "3-3",
+   "day": "2024-06-21",
+   "act": "2024-06-21-46",
+   "checksum": "9611e2c411b58c19",
+   "why": "A part of what the act says of this section takes effect on a later day (Lovdata's note says so), and is not in this wording. The rest is as the act gives it."
+  },
+  {
+   "law": "law:2023-06-16-62",
+   "number": "5-11",
+   "day": "2024-06-21",
+   "act": "2024-06-21-51",
+   "checksum": "fe34caa94264ccdf",
+   "why": "Every word that is new stands in the act, everything the act gives for this section is there, and only what it replaces is gone."
+  },
+  {
+   "law": "law:2010-03-26-9",
+   "number": "102",
+   "day": "2013-07-01",
+   "act": "2010-03-26-9",
+   "checksum": "bb1ae31f462495a4",
+   "why": "The section is only a list of amendments to other laws, which neither Lexifina nor Lovdata prints."
+  }
+ ],
+ "no_new_wording": [
   {
    "law": "law:2021-06-18-97",
    "number": "3-3",
@@ -532,82 +728,34 @@
    "why": "The act gives the temporary rule again in the same words, for a longer time."
   },
   {
-   "law": "law:2021-06-18-97",
-   "number": "10-7",
-   "act": "2022-06-17-45",
-   "why": "The act changed the section under its earlier number, 10-9 or 10-10; the versions there have it."
+   "law": "law:2020-12-18-146",
+   "number": "8-3",
+   "act": "2023-06-16-59",
+   "why": "The act changes the list of amendments to other laws in this section. Neither Lexifina nor Lovdata prints that list."
   },
   {
-   "law": "law:2021-06-18-97",
-   "number": "10-12",
-   "act": "2022-06-17-45",
-   "why": "The act changed the section under its earlier number, 10-9 or 10-10; the versions there have it."
+   "law": "law:2017-06-16-51",
+   "number": "44",
+   "act": "2017-12-19-115",
+   "why": "The act changes the list of amendments to other laws in this section. Neither Lexifina nor Lovdata prints that list."
   },
   {
-   "law": "law:2021-06-18-97",
-   "number": "10-13",
-   "act": "2022-06-17-45",
-   "why": "The act changed the section under its earlier number, 10-9 or 10-10; the versions there have it."
+   "law": "law:2005-06-17-90",
+   "number": "37-3",
+   "act": "2007-06-29-80",
+   "why": "The act changes the list of amendments to other laws in this section. Neither Lexifina nor Lovdata prints that list."
   },
   {
-   "law": "law:2021-06-18-97",
-   "number": "11-1",
-   "act": "2024-06-25-53",
-   "why": "The act gives the temporary rule again in the same words, for a longer time."
+   "law": "law:2009-01-09-2",
+   "number": "48 b",
+   "act": "2014-05-09-16",
+   "why": "The act makes one paragraph a part of the one before it and gives no new words."
   },
   {
-   "law": "law:2021-06-18-97",
-   "number": "11-1",
-   "act": "2026-06-12-22",
-   "why": "The act gives the temporary rule again in the same words, for a longer time."
-  },
-  {
-   "law": "law:2021-06-18-97",
-   "number": "11-3",
-   "act": "2024-06-25-53",
-   "why": "The act gives the temporary rule again in the same words, for a longer time."
-  },
-  {
-   "law": "law:2021-06-18-97",
-   "number": "11-3",
-   "act": "2026-06-12-22",
-   "why": "The act gives the temporary rule again in the same words, for a longer time."
-  },
-  {
-   "law": "law:2021-06-18-97",
-   "number": "12-11",
-   "act": "2024-06-25-53",
-   "why": "The act gives the temporary rule again in the same words, for a longer time."
-  },
-  {
-   "law": "law:2021-06-18-97",
-   "number": "12-11",
-   "act": "2026-06-12-22",
-   "why": "The act gives the temporary rule again in the same words, for a longer time."
-  },
-  {
-   "law": "law:2021-06-18-97",
-   "number": "17-3",
-   "act": "2024-06-25-53",
-   "why": "The act gives the temporary rule again in the same words, for a longer time."
-  },
-  {
-   "law": "law:2021-06-18-97",
-   "number": "17-3",
-   "act": "2026-06-12-22",
-   "why": "The act gives the temporary rule again in the same words, for a longer time."
-  },
-  {
-   "law": "law:2021-06-18-97",
-   "number": "2-7",
-   "act": "2024-06-25-53",
-   "why": "The act gives the temporary rule again in the same words, for a longer time."
-  },
-  {
-   "law": "law:2021-06-18-97",
-   "number": "2-7",
-   "act": "2026-06-12-22",
-   "why": "The act gives the temporary rule again in the same words, for a longer time."
+   "law": "law:2005-05-20-28",
+   "number": "262",
+   "act": "2018-12-20-114",
+   "why": "The act makes one paragraph a part of the one before it and gives no new words."
   }
  ],
  "gaps": [
@@ -618,6 +766,69 @@
    "day": "2018-04-20",
    "quote": "I § 26-1 skal «lov om eigedomsregistrering» endrast til «matrikkellova».",
    "source": "https://lovdata.no/dokument/LTI/lov/2018-04-20-12"
+  },
+  {
+   "law": "law:2005-06-17-90",
+   "number": "34-7",
+   "act": "2007-12-21-119",
+   "day": "2009-01-01",
+   "quote": "I lov 17. juni 2005 nr. 90 om mekling og rettergang i sivile tvister (tvisteloven) skal § 34-7 lyde: (1) Til sikring av immaterialrettigheter kan retten som midlertidig forføyning mot mottakeren eller dennes representant, beslutte at tollmyndighetene skal holde varer tilbake fra frigjøring, når innførsel eller utførsel av varene vil utgjøre et inngrep i en immaterialrettighet. Retten kan beslutte dette selv om mottakeren eller dennes representant er ukjent. Forføyningen skal i så fall besluttes uten innkalling til muntlig forhandling, og det skal ikke fastsettes en frist for saksøkeren til å reise søksmål om kravet. Fra det tidspunkt tollmyndighetene holder varer tilbake i samsvar med forføyningen, får mottakeren eller dennes representant stilling som saksøkt. (2) For midlertidige forføyninger etter paragrafen her gjelder i tillegg til loven her reglene i tolloven §§ 15-1 til 15-5. § 34-4 gjelder ikke.",
+   "source": "https://lovdata.no/dokument/LTI/lov/2007-12-21-119"
+  },
+  {
+   "law": "law:2005-06-17-90",
+   "number": "34-7",
+   "act": "2020-06-12-67",
+   "day": "2021-07-01",
+   "quote": "§ 34-7 andre ledd første punktum lyde: For midlertidige forføyninger etter paragrafen her gjelder i tillegg til loven her reglene i tolloven §§ 15-3 til 15-6, § 15-9 og § 15-10.",
+   "source": "https://lovdata.no/dokument/LTI/lov/2020-06-12-67"
+  }
+ ],
+ "not_shown": [
+  {
+   "law": "law:2009-06-19-97",
+   "number": "39",
+   "why": "Lexifina's file has only the words this section gives another act (dyrehelsepersonelloven § 14), and does not say so."
+  },
+  {
+   "law": "law:2015-04-10-17",
+   "number": "23-3",
+   "why": "Lexifina's file begins the list at number 3: numbers 1 and 2 are left out."
+  },
+  {
+   "law": "law:2005-06-17-62",
+   "number": "1-6",
+   "why": "Point c is empty from 26 June 2009 to 1 January 2020. The act of 19 June 2009 no. 83 gives it the words «sivile tjenestepliktige og tjenestepliktige i sivilforsvaret»."
+  },
+  {
+   "law": "law:2003-05-23-35",
+   "number": "6",
+   "why": "Point h is empty from 1 January 2012 to 1 January 2019. The act of 18 November 2011 no. 42 gives it new words."
+  },
+  {
+   "law": "law:2017-06-16-65",
+   "number": "49",
+   "why": "Point f says § 22 in the version of 1 January 2021. Norsk Lovtidend corrected it to § 22 a on 7 December 2020."
+  },
+  {
+   "law": "law:2009-06-19-100",
+   "number": "29",
+   "why": "Lexifina lets the wording from the act of 20 June 2014 no. 50 begin on 1 January 2016. Lovdata's note says 20 June 2014."
+  },
+  {
+   "law": "law:2005-05-20-28",
+   "number": "5",
+   "why": "The words after the list of points in the first paragraph are run into the line before the list («foretattnår handlingene»)."
+  },
+  {
+   "law": "law:2005-05-20-28",
+   "number": "8",
+   "why": "The words after the list of points are run into the line before the list («går inn underkan ikke straffesak reises»)."
+  },
+  {
+   "law": "law:2005-05-20-28",
+   "number": "81",
+   "why": "The words after the points of letter b are run into the line before them («overskredet grensene forog særlige grunner»)."
   }
  ]
 }

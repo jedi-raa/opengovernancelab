@@ -38,7 +38,7 @@ needs_chrome = pytest.mark.skipif(CHROME is None and not os.environ.get("CI"), r
 # move a part there. Raise the limit only when every visitor needs what is new.
 PAGE_AND_READER = 510
 FIRST_DATA = {"build.json", "hearings.json", "links_noted.json", "pyramid_picture.json"}
-PARTS = {"figures", "lab", "sim", "twin", "workbench"}
+PARTS = {"figures", "lab", "search", "sim", "twin", "workbench"}
 
 
 def _compressed(text: str) -> float:
@@ -148,16 +148,29 @@ async function run() {
   view().prepend(w.eval("frontPyramid.part()")); await wait(() => fetched().includes("data/pyramid_picture.json"), "the small pyramid's data"); await tick(300); out.first = fetched();
   // a part that is gone since the page was opened
   let back = head_((n, put) => { if (n.src) n.src = n.src.replace("parts/", "parts/gone-"); put(); }); w.location.hash = "arbeidsbenk"; await wait(() => /ikke hentet denne delen/.test(view().textContent), "the words for the workbench"); out.gone = [head(), [...view().querySelectorAll("button")].map(b => b.textContent)];
+  w.location.hash = "search/alt/prøviing"; await wait(() => view().querySelector(".notfetched button"), "the search without its part");
+  out.spellingGone = [d.getElementById("q").value, view().querySelector(".notfetched button").textContent];
   w.location.hash = "tilgjengelighet"; await wait(() => /^Tilgjengelighet/.test(head()), "a page without a fault");   // so that the next words are the Twin's own
   w.location.hash = "utforsk"; await wait(() => d.querySelector(".on-its-way"), "the line at the foot"); await wait(() => !d.querySelector(".on-its-way"), "its end"); out.twinGone = [head(), twin(), d.title];
   view().append(w.eval(`(() => { const row = { kind: "law", date: "2100-02-02", title: "Prøveloven", short_title: null, document_id: "law:1", levels: [] }, p = lawPicture.part({ today: "2100-01-01", dated: [row], undated: [], bills: [], open: [], eu: [] }); setTimeout(() => lawPicture.start(p)); return p.node; })()`));
   await wait(() => d.querySelector(".le-picture .notfetched"), "the words beside the calendar"); out.pictureGone = [...d.querySelectorAll(".le-picture .notfetched > *")].map(e => e.textContent); back();
+  // our own pages in the search: the first search fetches them, or the first letter that is typed
+  const type = words => { const q = d.getElementById("q"); q.focus(); q.value = words; q.dispatchEvent(new w.Event("input")); }, offered = () => [...d.querySelectorAll("#q-forslag [role=option]")].map(o => o.getAttribute("href")), parts = () => fetched().filter(p => /^parts/.test(p));
+  back = head_((n, put) => { if (n.src) n.src = n.src.replace("parts/", "parts/gone-"); put(); }); w.location.hash = "search/alt/skjemaer"; await wait(() => /^Søk på/.test(head()), "the search without the part"); out.searchGone = [...view().querySelectorAll(".notfetched > *")].map(e => e.textContent).concat(head());
+  w.location.hash = "tilgjengelighet"; await wait(() => /^Tilgjengelighet/.test(head()), "a page before the typing"); type("skjemaer"); await wait(() => /Enter søker likevel/.test(d.querySelector("#search .suggest").textContent), "the words under the search bar"); out.typedGone = offered(); back();
+  await open_("tilgjengelighet"); await wait(() => /^Tilgjengelighet/.test(head()), "a page before the search"); d.getElementById("q").focus(); await tick(300); out.focused = parts(); type("skjemaer"); await wait(() => offered().includes("#forms"), "our page among the suggestions"); out.typed = [offered()[0], parts()];
   // the reader goes on while the part is fetched
   back = head_((n, put) => setTimeout(put, 300)); w.location.hash = "arbeidsbenk/skjema"; await tick(60); w.location.hash = "utforsk"; await tick(60); w.location.hash = "tilgjengelighet"; await wait(() => /^Tilgjengelighet/.test(head()), "the page gone to"); await tick(900); out.wentOn = [head(), twin(), w.eval("typeof workbench + typeof exploreView")]; back();
   // and each opens, from a link and from its own address
   w.location.hash = "utforsk"; await wait(twin, "the Twin"); out.linked = w.getComputedStyle(d.getElementById("xp")).position; w.location.hash = "tilgjengelighet"; await wait(() => !twin(), "the Twin closed");
-  out.direct = {}; for (const hash of ["utforsk", "simnorge", "simnorge/gulvet", "simnorge/ressurser", "produksjon", "lab", "lab/felt", "lab/scenario", "arbeidsbenk/skjema", "arbeidsbenk/paragraf", "arbeidsbenk/motet"]) {
+  out.direct = {}; for (const hash of ["utforsk", "simnorge", "simnorge/gulvet", "simnorge/ressurser", "produksjon", "lab", "lab/felt", "lab/scenario", "arbeidsbenk/skjema", "arbeidsbenk/paragraf", "arbeidsbenk/motet", "search/alt/skjemaer"]) {
     await open_(hash); await wait(() => twin() || !/Henter/.test(view().textContent), hash); out.direct[hash] = [twin() ? "Tvillingen" : view().textContent, fetched().filter(p => /^parts/.test(p))]; }
+  await open_("search/alt/prøviing");
+  const suggestion = () => view().querySelector(".nohits a[href^='#search/']");
+  await wait(suggestion, "a spelling to try");
+  out.spelling = [d.getElementById("q").value, suggestion().getAttribute("href"), fetched().filter(p => /^parts/.test(p))];
+  suggestion().click(); await wait(() => frame.contentDocument?.querySelector("#view .beside"), "the service after choosing the spelling");
+  out.chosen = frame.contentDocument.getElementById("q").value;
 }
 run().catch(e => { out.error = String(e && e.stack || e); }).finally(() => { document.getElementById("out").textContent = JSON.stringify(out); });
 </script>"""
@@ -193,9 +206,17 @@ def test_the_front_page_asks_for_no_part_and_only_the_data_it_shows(visited):
 @needs_chrome
 def test_every_part_opens_from_its_own_address_and_only_that_part_is_fetched(visited):
     assert {hash: {_part(p) for p in parts} for hash, (_, parts) in visited["direct"].items()} == {
-        hash: {"figures" if hash in ("simnorge/ressurser", "produksjon") else {"utforsk": "twin", "simnorge": "sim", "lab": "lab", "arbeidsbenk": "workbench"}[hash.split("/")[0]]} for hash in visited["direct"]}
+        hash: {"figures" if hash in ("simnorge/ressurser", "produksjon") else {"utforsk": "twin", "simnorge": "sim", "lab": "lab", "arbeidsbenk": "workbench", "search": "search"}[hash.split("/")[0]]} for hash in visited["direct"]}
     assert not [hash for hash, (text, _) in visited["direct"].items() if re.search("is not defined|ikke hentet denne delen", text)]
     assert visited["linked"] == "fixed"   # its style came with it
+    assert "Rett til siden" in visited["direct"]["search/alt/skjemaer"][0]
+
+
+@needs_chrome
+def test_our_own_pages_come_with_the_first_letter_that_is_typed_and_a_search_without_them_still_answers(visited):
+    assert visited["focused"] == [] and visited["typed"][0] == "#forms" and {_part(p) for p in visited["typed"][1]} == {"search"}
+    assert visited["searchGone"] == ["Vi fikk ikke hentet sidene våre som kan passe akkurat nå. Det betyr ikke at noe mangler.", "Last siden på nytt", "Søk på «skjemaer»"]
+    assert visited["typedGone"] == ["#search/alt/skjemaer"]
 
 
 @needs_chrome
@@ -204,3 +225,11 @@ def test_a_part_that_is_gone_is_told_of_and_a_reader_who_goes_on_is_left_alone(v
     assert visited["twinGone"] == ["Det gikk ikke", False, "Det gikk ikke – Forvaltningstvilling Norge"]
     assert visited["pictureGone"] == ["Vi fikk ikke hentet pyramiden akkurat nå. Det betyr ikke at noe mangler.", "Last siden på nytt"]   # to try again asks for the same file, which is gone
     assert visited["wentOn"][0].startswith("Tilgjengelighet") and visited["wentOn"][1:] == [False, "objectobject"]   # both had come
+
+
+@needs_chrome
+def test_the_search_part_offers_a_spelling_and_waits_for_the_reader_to_choose_it(visited):
+    word, href, parts = visited["spelling"]
+    assert [_part(p) for p in parts] == ["search"]
+    assert word == "prøviing" and href == "#search/alt/pr%C3%B8ving" and visited["chosen"] == "prøving"
+    assert visited["spellingGone"] == ["prøviing", "Last siden på nytt"]

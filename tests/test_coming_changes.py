@@ -74,21 +74,26 @@ def test_power_that_is_delivered_is_not_the_word_for_in_force():
     assert act["times"] == [("effect", "2023-01-01", None)]
 
 
-def lovdata_file(dokid: str, title: str, body: str) -> str:
-    return document_file(dokid, title, f'<dt class="refid">RefID</dt><dd class="refid">{dokid.split("/", 1)[1]}</dd>', body)
+def lovdata_file(dokid: str, title: str, body: str, field: str = "") -> str:
+    misc = f'<dt class="miscInformation">Annet om dokumentet</dt><dd class="miscInformation">{field}</dd>' if field else ""
+    return document_file(dokid, title, f'{misc}<dt class="refid">RefID</dt><dd class="refid">{dokid.split("/", 1)[1]}</dd>', body)
 
 
 def noted(number: str, words: str, note: str) -> str:
     return legal_article(number, f"paragraf-{number}", words).replace("</article></article>", "</article>" + NOTE.format(note) + "</article>")
 
 
-def build_of(tmp_path: Path, drafts: list[dict] | None = None, note1: str = "Endres ved lov 19 juni 2026 nr. 35 (i kraft 1 jan 2027).") -> Build:
-    law = lovdata_file("NL/lov/2001-01-01-1", "Lov om prøving",
+def build_of(tmp_path: Path, drafts: list[dict] | None = None, note1: str = "Endres ved lov 19 juni 2026 nr. 35 (i kraft 1 jan 2027).",
+             law_field: str = "", reg_field: str = "", more_regs: dict[str, str] | None = None) -> Build:
+    law = lovdata_file("NL/lov/2001-01-01-1", "Lov om prøving", field=law_field, body=
                         noted("1", "Kommunen skal prøve.", note1)
                         + noted("2", "Tekst.", "Endres ved lov 19 juni 2026 nr. 35 (i kraft 1 jan 2020). Tilføyes ved lov 12 juni 2026 nr. 22 (i kraft fra den tid Kongen bestemmer).")
                         + '<section class="attachment" id="vedlegg-1" data-name="vedlegg1"><h2>Vedlegg 1. Satser</h2>' + NOTE.format("Endres ved lov 12 juni 2026 nr. 22 (med virkning fra 1 juli 2028).") + "</section>")
+    # The act's opening and its line on the title are written as Lovdata writes lov 19 juni 2026 nr. 48 (konkursloven's new title, issue #1217).
     amending = lovdata_file("NL/lov/2026-06-19-35", "Lov om endringer i prøveloven",
-                        '<article class="change" data-change-part="lov/2001-01-01-1/§1"><article class="defaultP">§ 1 skal lyde:</article><article class="legalP">Kommunen skal prøve hvert år.</article></article>')
+                        '<article class="document-change" data-document="lov/2001-01-01-1"><article class="defaultP">I <a href="lov/2001-01-01-1">lov 1. januar 2001 nr. 1 om prøving</a> gjøres følgende endringer:</article>'
+                        '<article class="defaultP" margin-top="true">Lovens tittel skal lyde:</article><article class="defaultP"><strong>Lov om prøving og kontroll (prøveloven)</strong></article>'
+                        '<article class="change" data-change-part="lov/2001-01-01-1/§1"><article class="defaultP">§ 1 skal lyde:</article><article class="legalP">Kommunen skal prøve hvert år.</article></article></article>')
     graph = small_graph()
     graph["nodes"] += [{"id": ACT, "type": "law", "title": "Lov om endringer i prøveloven", "eli": "https://lovdata.no/eli/lov/2026/06/19/35", "lov_id": "2026-06-19-35", "date_in_force": "2027-01-01"}]
     (tmp_path / "graph.json").write_text(json.dumps(graph), "utf-8")
@@ -97,7 +102,8 @@ def build_of(tmp_path: Path, drafts: list[dict] | None = None, note1: str = "End
     lovdata = dict(source="lovdata", licence="NLOD-2.0", licence_verified=True, attribution="Lovdata, NLOD 2.0")
     build = Build([Input(name="law_graph", path=str(tmp_path / "graph.json"), **lovdata),
                    Input(name="laws_pack", path=str(pack(tmp_path / "laws.tar.bz2", {"nl/nl-20010101-001.xml": law, "nl/nl-20260619-035.xml": amending})), **lovdata),
-                   Input(name="regulations_pack", path=str(pack(tmp_path / "regs.tar.bz2", {"sf/sf-20020202-0002.xml": lovdata_file("SF/forskrift/2002-02-02-2", "Forskrift om prøving av barnehager", legal_article("1", "paragraf-1", "Tekst."))})), **lovdata),
+                   Input(name="regulations_pack", path=str(pack(tmp_path / "regs.tar.bz2", {"sf/sf-20020202-0002.xml": lovdata_file("SF/forskrift/2002-02-02-2", "Forskrift om prøving av barnehager", legal_article("1", "paragraf-1", "Tekst."), reg_field),
+                                                                                       **(more_regs or {})})), **lovdata),
                    Input(name="kommune_duties", path=str(tmp_path / "duties.jsonl"), **lovdata),
                    Input(name="model_drafts", path=str(tmp_path / "drafts.jsonl"), source="drafts", licence="Apache-2.0", licence_verified=False, attribution="Utkast")])
     for step in (lawgraph.run, duties.run, comingchanges.run, changetexts.run):
@@ -121,6 +127,56 @@ def test_each_part_act_and_day_is_a_row_and_a_day_that_has_passed_is_none(tmp_pa
     assert all(c["passed"] for c in build.checks), [c for c in build.checks if not c["passed"]]
     # the act itself is not listed when the notes name what it changes
     assert not [r for r in build.rows("coming_change") if r["document_id"] == ACT]
+
+
+# Issue #1217. The header's words, as Lovdata writes them in the pack of 29 Dec 2026: konkursloven (lov 8 juni 1984 nr. 58) has the sentence of its own,
+# forskrift 28 des 1993 nr. 1257 names the title in the act's bracket, and forskrift 20 juni 2025 nr. 1152 does not name it, while the act's own text gives a new title.
+LAW_TITLE = ('Se ikrafttredelseslov 8 juni 1984 nr. 60. Lovens tittel endres ved lov <a href="lov/2026-06-19-35">19 juni 2026 nr. 35</a> '
+             '(i kraft 1 jan 2027 iflg. <a href="forskrift/2026-11-13-2341">res. 13 nov 2026 nr. 2341</a>).')
+REG_TITLE = ('<strong>Endret</strong> ved forskrifter <a href="forskrift/1996-12-19-1321">19 des 1996 nr. 1321</a> (bl.a. tittel), <a href="forskrift/2023-11-03-1776">3 nov 2023 nr. 1776</a>.<br /> '
+             '<strong>Endres</strong> ved forskrift <a href="forskrift/2026-12-18-3087">18 des 2026 nr. 3087</a> (i kraft 1 jan 2027, bl.a. tittel).')
+REG_UNSAID = '<strong>Endres</strong> ved forskrift <a href="forskrift/2026-12-15-2865">15 des 2026 nr. 2865</a> (i kraft 1 jan 2027).'
+REG_ACT_2865 = lovdata_file("SF/forskrift/2026-12-15-2865", "Forskrift om endring i forskrift om prøving av barnehager",
+                            '<article class="defaultP">I <a href="forskrift/2002-02-02-2">forskrift 2. februar 2002 nr. 2 om prøving av barnehager</a> gjøres følgende endringer:</article>'
+                            '<article class="defaultP" margin-top="true">Forskriftens tittel skal lyde:</article><article class="defaultP"><i>Forskrift om prøving av barnehager og skoler</i></article>'
+                            '<article class="defaultP" margin-top="true">Forskriftens korttittel skal lyde:</article><article class="defaultP"><i>Prøveforskriften</i></article>')
+
+
+def titles(build: Build) -> list[tuple]:
+    return [(r["document_id"], r["act_id"], r["part"], r["section_id"], r["change"], r["timing"], r["date"], r["note"]) for r in build.rows("coming_change") if r["stands_under"] == "title"]
+
+
+def test_a_law_whose_header_says_its_title_will_change_has_a_row_with_the_new_title(tmp_path: Path):
+    build = build_of(tmp_path, law_field=LAW_TITLE)
+    assert titles(build) == [(LAW, ACT, "Tittelen", None, "change", "in_force", "2027-01-01",
+                              "Lovens tittel endres ved lov 19 juni 2026 nr. 35 (i kraft 1 jan 2027 iflg. res. 13 nov 2026 nr. 2341)")]
+    (row,) = [r for r in build.rows("coming_change") if r["stands_under"] == "title"]
+    assert (row["wording"], row["wording_by"], row["duty"]) == ([{"says": "Lovens tittel skal lyde:", "words": ["Lov om prøving og kontroll (prøveloven)"]}], "heading", None)
+    assert all(c["passed"] for c in build.checks), [c for c in build.checks if not c["passed"]]
+    assert build.notes["coming_changes"]["title"] == {"rows": 1, "with_the_new_title": 1}
+
+
+def test_a_regulation_whose_header_names_the_title_in_the_bracket_has_a_row_and_a_change_that_has_come_has_none(tmp_path: Path):
+    build = build_of(tmp_path, reg_field=REG_TITLE)
+    assert titles(build) == [(REG, "forskrift:2026-12-18-3087", "Tittelen", None, "change", "in_force", "2027-01-01", "Endres ved forskrift 18 des 2026 nr. 3087 (i kraft 1 jan 2027, bl.a. tittel)")]
+    assert all(c["passed"] for c in build.checks), [c for c in build.checks if not c["passed"]]
+
+
+def test_the_acts_own_line_on_the_title_gives_a_row_when_the_header_names_the_act_and_not_the_title(tmp_path: Path):
+    build = build_of(tmp_path, reg_field=REG_UNSAID, more_regs={"sf/sf-20261215-2865.xml": REG_ACT_2865})
+    (row,) = [r for r in build.rows("coming_change") if r["stands_under"] == "title"]
+    assert (row["act_id"], row["date"], row["note"]) == ("forskrift:2026-12-15-2865", "2027-01-01", "Endres ved forskrift 15 des 2026 nr. 2865 (i kraft 1 jan 2027)")
+    assert row["wording"] == [{"says": "Forskriftens tittel skal lyde:", "words": ["Forskrift om prøving av barnehager og skoler"]},
+                              {"says": "Forskriftens korttittel skal lyde:", "words": ["Prøveforskriften"]}]
+    # without the act's line, a header that does not name the title gives no row on it
+    (tmp_path / "without").mkdir()
+    assert not titles(build_of(tmp_path / "without", reg_field=REG_UNSAID))
+
+
+def test_a_sentence_that_only_mentions_a_title_gives_no_row(tmp_path: Path):
+    field = ('Inntil endringen var tittelen lov om prøving. <strong>Endres</strong> ved lov <a href="lov/2026-06-12-22">12 juni 2026 nr. 22</a> (i kraft 1 jan 2027). '
+             'Rettelser: 27.09.2018 (tilføyd overskrift før § 17-7a).')
+    assert not titles(build_of(tmp_path, law_field=field))
 
 
 def test_the_new_words_of_a_regulation_are_read_from_the_line_that_opens_the_change(tmp_path: Path):

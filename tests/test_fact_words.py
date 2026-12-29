@@ -3,8 +3,12 @@
 from __future__ import annotations
 
 import json
+import socket
+import struct
 import sys
+import threading
 from datetime import date, timedelta
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import pytest
@@ -152,6 +156,8 @@ def test_a_fact_that_is_true_in_force_or_not_stays_when_the_law_comes_into_force
     ({"no_proof": "refused"}, []), ({"no_proof": "not_read"}, ["reason_not_known"]), ({"no_proof": "refused", "find": [PLACE]}, ["more_than_one_proof"]),
     ({"find": [{"words": ["n"]}]}, ["place_not_read"]), ({"find": [{"words": [SAID], "said": SAID}]}, ["place_not_read"]), ({"find": [{"words": [SAID], "url": "https://example.no"}]}, ["place_not_read"]),
     ({"find": [{"section_id": "s1", "words": [SAID]}]}, ["place_not_read"]),
+    ({"no_proof": "refused", "asked_on": "2026-12-29"}, []), ({"no_proof": "refused", "asked_on": "29.12.2026"}, ["asked_on_not_read"]),
+    ({"passages": [SAID], "asked_on": "2026-12-29"}, ["asked_on_not_read"]),
 ])
 def test_a_fact_has_one_proof_or_says_plainly_why_not(fact: dict, wrong: list[str]):
     assert faults({"source": "plan", "statement": "Et bygg.", **fact}) == wrong
@@ -169,6 +175,25 @@ def test_a_fact_without_proof_stops_the_build_and_the_note_counts_the_rest(tmp_p
     build = with_briefs(tmp_path / "said", brief)
     assert [c for c in build.checks if not c["passed"]] == []
     assert build.notes["kommune_brief"]["proof"] == {"facts": 6, "words": 1, "ssb": 3, "worked_out": 1, "without": ["0301 bygg: refused"]}
+
+
+def test_the_day_the_site_said_no_goes_with_the_fact_to_the_page(tmp_path: Path):
+    brief = held()
+    del brief["facts"]["bygg"]["passages"]
+    brief["facts"]["bygg"].update(no_proof="refused", asked_on="2026-12-29")
+    build = with_briefs(tmp_path, brief)
+    build.write(tmp_path / "builds")
+    facts = build.rows("kommune_brief")[0]["facts"]
+    assert next((f["no_proof"], f["asked_on"]) for f in facts if f["id"] == "bygg") == ("refused", "2026-12-29")
+    assert [f["id"] for f in facts if "asked_on" in f] == ["bygg"]
+
+
+def test_no_summary_says_regjeringen_said_no_unless_it_was_asked():
+    """Issue #1134. No program that reads for the summaries asks regjeringen.no, so «refused» needs the day somebody did."""
+    briefs = [d for line in DRAFTS.read_text("utf-8").splitlines() if (d := json.loads(line))["kind"] in ("kommune_brief", "country_brief", "ministry_brief")]
+    said = {f"{b['id']} {n}": f.get("asked_on") for b in briefs for n, f in b["facts"].items()
+            if f.get("no_proof") == "refused" and "regjeringen.no" in str(f.get("url", b["sources"][f["source"]]["url"]))}
+    assert said == {"country_brief-EAK budsjett": "2026-12-29", "kommune_brief-3212 budsjett27": "2026-12-29"}
 
 
 def test_every_fact_in_the_repositorys_summaries_has_its_proof():
@@ -273,6 +298,71 @@ def test_a_source_that_has_changed_its_words_is_not_quoted_from_before(tmp_path:
     assert (row["words"], row["why"], row["read_on"]) == (None, "not_found", None)
 
 
+@pytest.fixture
+def server(monkeypatch):
+    """A site on this machine. It does to each request for a page what stands next in ``answers``: "reset", "close" or a status code. ``robots`` holds the same for robots.txt, which else answers."""
+    monkeypatch.setattr(fact_words.asking, "PAUSE", 0)
+    for name in ("http_proxy", "HTTP_PROXY", "all_proxy", "ALL_PROXY"):
+        monkeypatch.delenv(name, raising=False)
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            rules = self.path == "/robots.txt"
+            (self.server.asked_robots if rules else self.server.asked).append(self.path)
+            todo = (self.server.robots.pop(0) if self.server.robots else 200) if rules else self.server.answers.pop(0)
+            if isinstance(todo, int):
+                return self.answer(todo, b"User-agent: *\nDisallow: /closed\n" if rules else PAGE)
+            if todo == "reset":   # lingering for no time sends a reset instead of an orderly end
+                self.connection.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER, struct.pack("ii", 1, 0))
+                self.connection.close()
+            self.close_connection = True
+
+        def answer(self, status, body):
+            self.send_response(status)
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *args):
+            pass
+
+    with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as site:
+        site.asked, site.answers, site.asked_robots, site.robots = [], [], [], []
+        threading.Thread(target=site.serve_forever, daemon=True).start()
+        yield site
+        site.shutdown()
+
+
+@pytest.mark.parametrize("answers, path, asked, words, why", [
+    (["reset", 200], "/a", 2, [SAID], None),
+    (["reset", "reset"], "/a", 2, None, "not_read"),
+    (["close"], "/a", 1, None, "not_read"),
+    ([403], "/a", 1, None, "not_read"),
+    ([429], "/a", 1, None, "not_read"),
+    ([503], "/a", 1, None, "not_read"),
+    ([], "/closed", 0, None, "not_read"),
+])
+def test_a_reset_connection_is_asked_once_more_and_nothing_else_is(server, answers: list, path: str, asked: int, words, why):
+    server.answers = list(answers)
+    url = f"http://127.0.0.1:{server.server_port}{path}"
+    (row,) = fact_words.run({"k": (url, PLACE)}, date(2026, 12, 27), pause=0)
+    assert (len(server.asked), row["words"], row["why"]) == (asked, words, why)
+
+
+@pytest.mark.parametrize("robots, path, asked_robots, asked, words", [
+    (["reset"], "/a", 2, 1, [SAID]),
+    (["reset"], "/closed", 2, 0, None),
+    (["reset", "reset"], "/a", 2, 0, None),
+    (["close"], "/a", 1, 0, None),
+    ([403], "/a", 1, 0, None),
+    ([429], "/a", 1, 0, None),
+])
+def test_robots_txt_is_asked_once_more_after_a_reset_and_still_obeyed(server, robots: list, path: str, asked_robots: int, asked: int, words):
+    server.robots, server.answers = list(robots), [200]
+    (row,) = fact_words.run({"k": (f"http://127.0.0.1:{server.server_port}{path}", PLACE)}, date(2026, 12, 27), pause=0)
+    assert (len(server.asked_robots), len(server.asked), row["words"]) == (asked_robots, asked, words)
+
+
 def test_the_ministries_site_and_lovdata_are_never_asked():
     for url in ("https://www.regjeringen.no/no/x", "https://lovdata.no/x"):
         with pytest.raises(OSError):
@@ -285,6 +375,7 @@ def test_the_ministries_site_and_lovdata_are_never_asked():
 @pytest.mark.parametrize("fact, said, not_said", [
     ({"passages": [SAID], "proof": "words", "no_proof": None, "also": [{"title": "Tabellen", "url": "https://example.no/tabell.csv"}]}, ["Står i kilden", f"«{SAID}»", "Se også", "Tabellen"], "Ikke vist"),
     ({"passages": [], "proof": None, "no_proof": "refused", "also": []}, ["Ikke vist med kildens ord", "slipper ikke programmet vårt inn", "Åpne kilden og se selv."], "Står i kilden"),
+    ({"passages": [], "proof": None, "no_proof": "refused", "asked_on": "2026-12-29", "also": []}, ["slapp ikke programmet vårt inn da vi spurte 29.12.2026", "Åpne kilden og se selv."], "slipper ikke"),
     ({"passages": [], "proof": None, "no_proof": "not_read", "also": []}, ["Ikke vist med kildens ord", "svarte ikke da siden ble laget"], "Står i kilden"),
     ({"passages": [], "proof": None, "no_proof": "not_found", "also": []}, ["Ikke vist med kildens ord", "fant ikke igjen ordene"], "Står i kilden"),
 ])

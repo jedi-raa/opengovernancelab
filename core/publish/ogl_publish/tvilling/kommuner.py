@@ -7,7 +7,7 @@ from collections import Counter, defaultdict
 from functools import cached_property
 from typing import Any
 
-from .common import Files, Source, key
+from .common import Files, Source, joined, key
 from .texts import Documents
 
 COUNTIES = {"03": "Oslo", "11": "Rogaland", "15": "Møre og Romsdal", "18": "Nordland", "31": "Østfold", "32": "Akershus", "33": "Buskerud", "34": "Innlandet", "39": "Vestfold", "40": "Telemark",
@@ -207,8 +207,7 @@ def folk(source: Source, pack: dict[str, Any]) -> dict[str, Any] | None:
     cuts = {0, 6, 20, 67, 80, *(a["age_from"] for s in services for a in s["ages"]), *(a["age_to"] + 1 for s in services for a in s["ages"] if a["age_to"] is not None),
             *(edge for rows in money.values() for a, b, _ in rows["ages"] for edge in (a, None if b is None else b + 1) if edge is not None)}
     cuts = sorted(c for c in cuts if c < 105)
-    join = lambda year: [sum(year[a:b]) for a, b in zip(cuts, [*cuts[1:], None])]  # noqa: E731
-    out = {"cuts": cuts, "y": ages["from"], "k": {code: [join(year) for year in years] for code, years in ages["kommuner"].items()},
+    out = {"cuts": cuts, "y": ages["from"], "k": {code: [joined(year, cuts) for year in years] for code, years in ages["kommuner"].items()},
            "s": [{"id": s["service"], "n": s["title"], "one": s["kroner_for_one"], "many": s["many"], "what": s["what"], "links": [[link["words"], link["url"]] for link in s["links"]],
                   "ages": [[a["age_from"], a["age_to"], a["users"]] for a in s["ages"]]} for s in services]}
     for name in ("tax", "pen"):

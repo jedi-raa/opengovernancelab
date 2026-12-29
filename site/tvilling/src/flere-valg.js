@@ -100,7 +100,7 @@ function drawTree() {
     g.globalAlpha =
       hot === r || hot?.id === r.id || sel === r
         ? 0.6
-        : !t && !b.o.s && !r.still && !r.tile && !A.notime && !A.yearly
+        : !t && !b.o.s && !r.still && r.tile == null && !A.notime && !A.yearly
           ? lit(r)
             ? 0.7
             : 0.2

@@ -2804,9 +2804,11 @@ td .kib {
 }
 @media (max-width: 560px) {
   #top .brand.brand {
-    font-size: 0;
-    gap: 0;
     margin-right: 2px;
+  }
+  /* No room for the name; the button "Tvillingen" beside it leads to the same place. */
+  #top .brand .name {
+    display: none;
   }
   #top .brand .kim.kim {
     width: 40px;

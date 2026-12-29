@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Any
 
 from ..portal import served
-from . import bodies, kommuner, lists, maps, marks, money, rules, texts, topics
+from . import bodies, kommuner, lifeevents, lists, maps, marks, money, rules, texts, topics
 from .common import Files, Source, TvillingError
 from .pack import Pack
 
@@ -91,12 +91,13 @@ def write(out: Path, site: Path, portal_site: Path, pack_folder: Path | None = N
         files.write("lag-folk.json", folk)
     topics.write_table(files, every, folk)
     topics.write_work_surface(files, every)
+    lifeevents.write(files, source)
     missing = pack.missing()
     if not maps.write_map(files, source, bydeler.get("shapes", {})):
         missing.append({"file": "map.json", "what": "Kartet: grensene til kommunene", "source": "Kartverket", "why": None})
     if not source.has("farekart.json"):
         missing.append({"file": "../data/farekart/*.json", "what": "Farekartet: flom, skred, kvikkleire og stormflo", "source": "NVE og Kartverket", "why": None})
-    pack.copy(files, source)
+    pack.copy(files, source, folk and folk["cuts"])
     files.write("om.json", {"law_read_to": source.last_day.isoformat(), "outside_read_on": pack.read_on, "outside_files": pack.file_days, "read_on": read_on(source), "missing": missing, "sources": pack.sources, "ai": marks.of(source) + pack.ai, "read": sorted(source.seen)})
 
     page, later = served(site)

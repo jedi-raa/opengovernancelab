@@ -29,6 +29,7 @@ from . import __version__
 
 ROBOT = "opengovernancelab-tvilling-pack"
 NAME = {"User-Agent": f"{ROBOT}/{__version__}"}
+SSB_PAUSE = 2.1  # seconds: SSB lets one address ask 30 questions a minute (https://www.ssb.no/en/api/pxwebapiv2)
 PAGE = 1000  # features in one answer from a map service
 
 __all__ = ["Patience", "SourceError", "Web"]
@@ -82,7 +83,7 @@ class Web:
     def __init__(self, cache: Path | None = None) -> None:
         self.cache = cache
         self.notes: list[str] = []  # what one source could not give while another could
-        self.pauses: dict[str, float] = {}  # seconds between two questions to a host whose robots.txt asks for it
+        self.pauses: dict[str, float] = {"data.ssb.no": SSB_PAUSE}  # seconds between two questions to a host whose robots.txt or guide asks for it
 
     def bytes(self, address: str, timeout: float = 120.0, headers: dict[str, str] | None = None, patience: Patience | None = None) -> bytes:
         name = hashlib.sha256(address.encode("utf-8")).hexdigest()[:24]

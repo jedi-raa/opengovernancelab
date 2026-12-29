@@ -13,6 +13,7 @@ import pytest
 
 from ogl_ontology.services import read_drafts
 
+from test_portal_access import _in_chrome
 from test_portal_failed_fetch import needs_chrome, used  # noqa: F401  (the fixture that uses the page while requests fail)
 from test_rundskriv_comments_portal import find, needs_node, render, text
 
@@ -135,6 +136,84 @@ def test_no_hits_is_never_a_dead_end():
     words = text(render("noHits", {"__args": ["section", "kutt i barnehage", areas, {}]}))
     assert "Prøv ett ord om gangen: «kutt», «barnehage»." in words and "Eller velg herfra" not in words
     assert "Prøv også «sykehjem»." in text(render("noHits", {"__args": ["section", "sjukeheim", areas, {}]}))
+
+
+def no_hits(q, near=None, where="alt"):
+    """Supply the names synchronously in the view runner. No other word is searched for (issue #1007)."""
+    types = TYPES + [{"label": "Tillatelse til utvidet overtid", "legal_basis": [{"document_short_title": "Arbeidsmiljøloven – aml"}]}]
+    ministries = [{"ministry": "Kunnskapsdepartementet"}, {"ministry": "Finansdepartementet"}]
+    draw = """((where, q, near, types, ministries) => {
+      globalThis.spellingHint = (where, asked) => spellingLinks(where, asked, types, ministries);
+      return noHits(where, q, [], near);
+    })"""
+    return render(draw, {"__args": [where, q, near, types, ministries]})
+
+
+@needs_node
+@pytest.mark.parametrize("q, word", [
+    ("sosialhjelpp", "sosialhjelp"), ("sosialjelp", "sosialhjelp"), ("skjenkebeviling", "skjenkebevilling"),
+    ("kunskapsdepartementet", "kunnskapsdepartementet"), ("finansdepartmentet", "finansdepartementet"), ("arbeidsmiljølven", "arbeidsmiljøloven"),
+    ("sosialhjepl", "sosialhjelp"), ("Skolx", "skole"),
+])
+def test_a_misspelling_offers_one_link_to_try_the_word(q, word):
+    node = no_hits(q)
+    assert f"Mente du «{word}»?" in text(node)
+    assert [a["attrs"]["href"] for a in find(node, "a") if a["attrs"]["href"].startswith("#search/")] == ["#search/alt/" + quote(word)]
+
+
+@needs_node
+@pytest.mark.parametrize("q", ["jernbane", "xyzzy", "skol", "skole", "sosialjelpp", "arbeidsmiljølven § 1"])
+def test_no_spelling_for_a_distant_short_or_known_word_or_a_citation(q):
+    assert "Mente du" not in text(no_hits(q))
+
+
+@needs_node
+def test_a_hit_above_rules_out_a_spelling_link():
+    assert "Mente du" not in text(no_hits("sosialjelp", near={}))
+
+
+@needs_node
+def test_the_same_suggestion_appears_once_and_keeps_the_chosen_search():
+    node = no_hits("sosialjelp sosialhjelpp", where="section")
+    assert [a["attrs"]["href"] for a in find(node, "a")].count("#search/section/sosialhjelp") == 1
+
+
+@needs_chrome
+def test_a_retry_offers_a_spelling_only_if_every_search_came_back_empty(tmp_path):
+    """Fail one group on each visit, then press the page's retry button. Only the last retry finds a hit."""
+    reader = """<script>
+    const group = location.search.slice(1);
+    let first = true;
+    async function api(path, params = {}) {
+      const part = path === "/search" ? params.in : path.slice(1);
+      if (first && part === group) { first = false; throw Object.assign(new Error(), { failed: true }); }
+      const data = part === "service-types" ? [{ label: "Økonomisk stønad (sosialhjelp)" }]
+        : part === "outside_text" && part === group ? [{ id: "outside_text:law:2001-01-01-1:vedlegg-1", document_id: "law:2001-01-01-1",
+            document_title: "Prøveloven", title: "Vedlegg 1", headings_above: [] }] : [];
+      return { data, build: {}, provenance: [], caveats: [], caveats_nb: [], caveats_nb_short: [], page: { next_after: null } };
+    }
+    </script>"""
+    run = """<!doctype html><meta charset="utf-8"><pre id="out"></pre><script>
+    (async () => {
+      const out = {};
+      for (const group of ["service-types", "document", "outside_text"]) {
+        const frame = document.createElement("iframe");
+        frame.src = "index.html?" + group + "#search/alt/sosialhjelpp";
+        await new Promise(done => { frame.onload = done; document.body.append(frame); });
+        const at = s => frame.contentDocument.querySelector(s);
+        const state = () => [at(".notfetched") && "failed", at('.nohits a[href="#search/alt/sosialhjelp"]') && "spelling", at("#funn-utenfor") && "hit"].filter(Boolean);
+        const before = state();
+        at(".notfetched button").click();
+        await new Promise(done => setTimeout(done, 0));
+        out[group] = [before, state()];
+        frame.remove();
+      }
+      document.getElementById("out").textContent = JSON.stringify(out);
+    })();
+    </script>"""
+    seen = _in_chrome(tmp_path, reader, run)
+    assert seen["service-types"] == seen["document"] == [["failed"], ["spelling"]]
+    assert seen["outside_text"] == [["failed"], ["hit"]]
 
 
 @needs_node

@@ -542,8 +542,8 @@ wc -l "$WORK/law-changes/law_changes.jsonl"
 step "Norsk Lovtidend avd. II: local regulations"
 wc -l "$WORK/local-regulations/local_regulations.jsonl"
 
-# What the sections of three laws said on earlier days (issues #556 and #578): the versions Lexifina has put together from the same packs, from its open
-# repository norway-law (its own work CC0 1.0, as its README states). About a thousand small files are asked for at raw.githubusercontent.com, each at a fixed
+# What the sections of 29 laws said on earlier days (issues #556 and #578): the versions Lexifina has put together from the same packs, from its open
+# repository norway-law (its own work CC0 1.0, as its README states). About six thousand small files are asked for at raw.githubusercontent.com, each at a fixed
 # commit, and kept in the store, so they are asked for once. Each is held against the act in the packs above. The owner said yes to this source on
 # 26 Dec 2026. They stand beside the build and are no part of it: when they cannot be read or do not pass, the site is published without them.
 # Set OGL_LEXIFINA_DIR to a folder that already holds lexifina_versions.jsonl to build without asking.

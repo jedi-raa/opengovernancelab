@@ -9,7 +9,7 @@ each address once, finds the whole sentence or the whole line of a table round e
 
 **How a site is asked.** Through ``scripts/kommune_briefs/asking.py``: robots.txt first, lovdata.no and regjeringen.no never, and a site that
 refuses programs is left alone. One address at a time is asked for per site, with a pause
-as long as its robots.txt asks for.
+as long as its robots.txt asks for. When the site resets the connection, the address or robots.txt is asked for once more after a pause; no other failure is.
 
 **A source that does not answer stops nothing.** With ``OGL_KEPT_DIR`` (the build's cache) what was read is kept. It is used for
 ``KEPT_DAYS`` days without asking again, and for ``MOST_DAYS`` when the source does not answer, always with the day it was read. After that the fact stands
@@ -146,11 +146,14 @@ def run(wanted: Mapping[str, tuple[str, Mapping[str, Any]]], today: date, folder
     found: dict[str, dict[str, Any]] = {k: held[k] for k in wanted if k in young}
 
     def ask(addresses: Mapping[str, list[str]]) -> None:
+        def wait(url: str) -> None:
+            time.sleep(max(pause, asking.delay(url)) if get is asking.get else pause)
+
         for n, (url, keys) in enumerate(addresses.items()):
             if n:
-                time.sleep(max(pause, asking.delay(url)) if get is asking.get else pause)
+                wait(url)
             try:
-                text, why = text_of(url, get), factwords.NOT_FOUND
+                text, why = asking.once_more(lambda: text_of(url, get), lambda: wait(url), url), factwords.NOT_FOUND
             except (OSError, ValueError) as error:   # refused, no answer, or no file this program can read
                 text, why = None, factwords.NOT_READ
                 print(f"[words] {url} was not read: {error}")

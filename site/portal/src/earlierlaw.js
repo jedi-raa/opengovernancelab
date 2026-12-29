@@ -1,5 +1,5 @@
 // ---- what a section said on an earlier day, before this portal began to keep the wordings (issue #578) -------------------
-// Three laws have it. Lexifina has put the versions together from Norsk Lovtidend, and the build shows only those that were held
+// 29 laws have it. Lexifina has put the versions together from Norsk Lovtidend, and the build shows only those that were held
 // against the announcement and whose newest version is the text the portal has. A time whose wording is missing is said to be missing.
 const dayBefore = text => { const d = new Date(text + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10); };
 const actLink = act => announced("lov/" + act, actWords("lov/" + act));

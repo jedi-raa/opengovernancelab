@@ -122,12 +122,14 @@ async function hearingsNow(place, kommune) {
   const body = await api("/hearings").catch(notThere);
   if (body) place.replaceChildren(openHearings(body, kommune));
 }
+// One open hearing in few words: here and among the hits of a search (ownpages.js).
+const openHearing = (h, now) => el("li", {}, requestTag(h, now), el("span", { class: "tag strong" }, hearingDate(h, true)), el("span", { class: "tag" }, daysLeft(hearingEnd(h), now)), " ",
+  outside(h.url, hearingTitle(h)), el("div", { class: "soft" }, h.cases ? [h.committee, " · ", h.written ? "skriftlig innspill" : "muntlig høring"] : [h.ministry, " · sendt ut " + day(h.published)]));
 function openHearings(body, kommune, now = Date.now()) {
   const SHOWN = 3, open = openOnes(body.data, now).filter(h => !kommune || h.may_concern_kommuner);
   return el("section", { class: "block", id: "horinger-na", "aria-labelledby": "horinger-na-tittel" }, el("h2", { id: "horinger-na-tittel" }, "Høringer du kan svare på nå"),
     el("p", {}, openWords(open, body.data.ministry_consultations, kommune ? " som kan angå kommuner" : ""), open.length > SHOWN ? " Her er de " + number(SHOWN) + " med kortest frist." : null, kommune ? [" Et program har valgt ut fra ordene i teksten. Det kan ta feil. ", notReviewed()] : null),
-    open.length ? el("ul", { class: "list" }, open.slice(0, SHOWN).map(h => el("li", {}, requestTag(h, now), el("span", { class: "tag strong" }, hearingDate(h, true)), el("span", { class: "tag" }, daysLeft(hearingEnd(h), now)), " ",
-      outside(h.url, hearingTitle(h)), el("div", { class: "soft" }, h.cases ? [h.committee, " · ", h.written ? "skriftlig innspill" : "muntlig høring"] : [h.ministry, " · sendt ut " + day(h.published)])))) : null,
+    open.length ? el("ul", { class: "list" }, open.slice(0, SHOWN).map(h => openHearing(h, now))) : null,
     readNotes(body),
     el("p", { class: "go" }, link("horinger", "Se alle høringene"), " · ", link("horinger/kommune", "Se dem som kan angå kommuner")));
 }

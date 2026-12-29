@@ -490,37 +490,42 @@ async function search(asked, q) {   // asked: "alt" (everything), "section" (the
   const block = answer => { if (!answer || !answer.failed) return citationBlock((answer || {}).data);
     const node = notFetched("paragrafen du søkte etter", async () => { const now = block(await lookUp()); now ? node.replaceWith(now) : node.remove(); }); return node; };
   const citing = CITES.test(q) ? lookUp() : null;
+  // A retry can change whether to offer a spelling.
+  const retry = again => () => { if (!movedOn()) return body.data.length || citing ? again() : route(); };
   // Kommuner and services stand above the word hits (issue #462). A citation has said which section it wants, and gets none.
-  const lookThere = () => lookBeside().catch(error => error && error.failed ? { failed: true } : null);
+  const lookThere = () => besideOnce().catch(error => error && error.failed ? { failed: true } : null);
   const beside = found => { if (!found || !found.failed) return found ? besideBlock(found, q) : null;
-    const node = notFetched("tjenestene og kommunene", async () => { const now = beside(await lookThere()); now ? node.replaceWith(now) : node.remove(); }); return node; };
+    const node = notFetched("tjenestene og kommunene", retry(async () => { const now = beside(await lookThere()); now ? node.replaceWith(now) : node.remove(); })); return node; };
   const looking = citing ? null : lookThere();
+  // The portal's own pages, the ministries, the bills and law decisions a reference names, and the consultations stand first (issue #1005).
+  // Their code comes with the first search. A file that is gone says so in its own place, and the word hits still stand.
+  const lookingPages = citing ? null : fetchPart("search").then(() => ownHits(q)).catch(error => error && error.reload ? notFetched("sidene våre som kan passe", () => location.reload(), "Last siden på nytt") : null);
   // The texts outside the sections are searched beside the sections and stand in a list of their own (issue #619). null: a build that cannot search them.
   const lookOutside = () => api("/search", { q, in: "outside_text", limit: 50 }).catch(error => error && error.failed ? { failed: true } : null);
   const asideOf = found => { if (!found || !found.failed) return found ? outsideHits(found) : null;
-    const node = notFetched("treffene utenfor paragrafene", async () => { const now = asideOf(await lookOutside()); now ? node.replaceWith(now) : node.remove(); }); return node; };
+    const node = notFetched("treffene utenfor paragrafene", retry(async () => { const now = asideOf(await lookOutside()); now ? node.replaceWith(now) : node.remove(); })); return node; };
   const lookingOutside = where === "section" ? lookOutside() : null;
   // The names, when everything is searched. A citation has said which law it wants, and gets no list of names.
   const lookNames = () => lawNames(q, FEW).catch(error => error && error.failed ? { failed: true } : null);
   const namesOf = found => { if (!found || !found.failed) return found ? nameHits(found, q) : null;
-    const node = notFetched("lovene og forskriftene med disse ordene i navnet", async () => { const now = namesOf(await lookNames()); now ? node.replaceWith(now) : node.remove(); }); return node; };
+    const node = notFetched("lovene og forskriftene med disse ordene i navnet", retry(async () => { const now = namesOf(await lookNames()); now ? node.replaceWith(now) : node.remove(); })); return node; };
   const lookingNames = all && !citing ? lookNames() : null;
   const body = await api("/search", { q, in: where, limit: 50 });
   const cited = citing ? block(await citing) : null;
-  const found = looking ? await looking : null, near = beside(found), named = await lookingNames, names = namesOf(named), apart = await lookingOutside, aside = asideOf(apart), many = apart && apart.data ? apart.data.length : 0;
+  const own = await lookingPages, found = looking ? await looking : null, near = beside(found), named = await lookingNames, names = namesOf(named), apart = await lookingOutside, aside = asideOf(apart), many = apart && apart.data ? apart.data.length : 0;
   if (movedOn()) return;
   const items = body.data.map(row => where === "section"
     ? el("li", {}, link("section/" + enc(row.id), sectionLabel(row.number, row.title)),
          row.status && row.status !== "in_force" ? el("span", { class: "tag" }, "opphevet paragraf") : null, inForceTag(row.document_in_force_state, null, kindOfId(row.document_id), row.document_in_force_decree),
          el("div", { class: "soft" }, marked(row.snippet)), el("div", { class: "crumbs" }, link("document/" + enc(row.document_id), docName(row.document_title, row.document_short_title))))
     : el("li", {}, el("span", { class: "tag" }, KIND[row.kind] || row.kind), link("document/" + enc(row.id), row.title), " ", inForceTag(row.in_force_state, null, row.kind, row.in_force_decree)));
-  const count = body.data.length ? hitCount(body.data) : where === "section" && many ? "Ingen treff" : "0 treff", split = near || names || many;
-  show(searchKinds(shown, q), cited, el("h1", { class: "small" }, split ? "Søk på «" + q + "»" : count + " på «" + q + "»"), named && named.named ? [names, near] : [near, names],   // the law that is called what was asked for stands first
+  const count = body.data.length ? hitCount(body.data) : where === "section" && many ? "Ingen treff" : "0 treff", split = own || near || names || many;
+  show(searchKinds(shown, q), cited, el("h1", { class: "small" }, split ? "Søk på «" + q + "»" : count + " på «" + q + "»"), own, named && named.named ? [names, near] : [near, names],   // the law that is called what was asked for stands first
     split ? el("h2", {}, count + (where === "section" ? " i paragrafene" : " blant navnene på lover og forskrifter")) : null,
     many && body.data.length ? el("p", {}, el("button", { type: "button", class: "jump", onclick: () => { aside.scrollIntoView(); aside.focus({ preventScroll: true }); } }, "Se også " + hitCount(apart.data) + " i vedlegg og annen tekst utenfor paragrafene")) : null,
-    !near && found && body.data.length && found.types.length ? nothingBeside() : null,
-    near || names ? openableSources(body.provenance) : null,   // Lovdata is the source of the word hits, not of the services above them
-    body.data.length ? el("ul", { class: "list" }, items) : many ? null : noHits(shown, q, (found && found.areas) || [], near || names, where === "section" && !(apart && apart.data)), aside, caveats(body));
+    !own && !near && found && body.data.length && found.types.length ? nothingBeside() : null,
+    own || near || names ? openableSources(body.provenance) : null,   // Lovdata is the source of the word hits, not of the services above them
+    body.data.length ? el("ul", { class: "list" }, items) : many ? null : noHits(shown, q, (found && found.areas) || [], own || near || names, where === "section" && !(apart && apart.data)), aside, caveats(body));
   foot(body, apart && apart.data ? apart : null);
 }
 

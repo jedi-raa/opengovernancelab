@@ -52,6 +52,15 @@ def test_a_part_can_be_read_in_one_sitting():
             assert sum(map(len, lines)) / len(lines) < 80, name
 
 
+def test_the_logo_leads_to_the_code_and_the_name_to_the_twin():
+    """The owner, 29 Dec 2026. The drawing is hidden from screen readers, so the link has a name of its own, which says that a new window opens."""
+    brand = PAGE[PAGE.index('<div class="brand">'):PAGE.index("</nav>", PAGE.index('<div class="brand">'))]
+    code, name = re.findall(r"<a\s[^>]*>", brand)
+    for words in ('href="https://github.com/yazzamanz/opengovernancelab"', 'target="_blank"', 'rel="noopener"', 'aria-label="Åpen kildekode: se koden på GitHub (åpnes i nytt vindu)"'):
+        assert words in code, words
+    assert name == '<a class="name" href="#tvillingen">'
+
+
 def test_the_page_is_a_page_of_the_portal_and_not_the_draft():
     assert '<html lang="nb">' in PAGE and "Forvaltningstvilling Norge</title>" in PAGE
     assert "claude.ai" not in PAGE

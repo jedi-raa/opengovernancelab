@@ -29,6 +29,11 @@ def key(document_id: str) -> str:
     return ("l" if document_id.startswith("law:") else "f") + document_id.split(":")[1]
 
 
+def joined(year: list[int], cuts: list[int]) -> list[int]:
+    """People by one-year age, joined in groups that begin at ``cuts``."""
+    return [sum(year[a:b]) for a, b in zip(cuts, [*cuts[1:], None])]
+
+
 def tail(section_id: str | None) -> str | None:
     """A section's own id inside its document: ``section:1957-06-28-16:kapittel-1-paragraf-3`` as ``kapittel-1-paragraf-3``."""
     return section_id.split(":", 2)[2] if section_id and section_id.count(":") > 1 else None

@@ -10,6 +10,8 @@ related:
 
 # Do Lexifina's older versions of three laws match Norsk Lovtidend?
 
+> **Corrected 28 December 2026.** The script behind this note was weaker than the note says. When faults were put in on purpose, it let most of them pass. A stricter check has replaced it, and the 629 sections shown for these three laws pass that one too. See [the note on 29 laws](2026-12-28-lexifina-whole-corpus.md).
+
 **Yes, with one gap.** [lexifina/norway-law](https://github.com/lexifina/norway-law) holds 1,014 changes of a section in kommuneloven, plan- og bygningsloven and barnevernsloven. Each was compared with the announcement of the act that made it. No wrong wording was found. One change is missing: plan- og bygningsloven § 26-1 has one outdated law name from 20 April 2018 to 1 July 2025.
 
 **Recommendation:** use their versions as a source for the laws that pass the same check, law by law, and show no section that fails it. The rest of this note says what the check must hold.

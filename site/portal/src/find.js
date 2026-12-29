@@ -112,10 +112,19 @@ function besideBlock(found, q) {
 }
 // Word hits, but no service and no kommune: one line says so, with the ways on.
 const nothingBeside = () => el("p", { class: "soft" }, "Vi fant ingen tjeneste eller kommune med disse ordene. ", link("service-types", "Se alle tjenestene"), " · ", link("kommune", "Finn en kommune"));
+const longWord = w => /^\p{L}{5,}$/u.test(w);
+function spellingHint(where, asked) {
+  const box = el("div", { role: "status" });
+  fetchPart("search").then(() => showSpellings(box, where, asked))
+    .catch(() => { if (box.isConnected) box.append(notFetched("staveforslagene", () => location.reload(), "Last siden på nytt")); });
+  return box;
+}
 // No word hits: what to try, and, when nothing stands above either, the ways in. Never a dead end.
 function noHits(where, q, areas, near, sectionsOnly) {
   const words = tellingWords(q), again = [...words.filter(w => ALSO_WRITTEN[w]).map(w => ALSO_WRITTEN[w]), ...(wordsIn(q).length > 1 ? words.filter(w => !ALSO_WRITTEN[w]) : [])];
+  const asked = near || sectionsOnly || CITES.test(q) ? [] : words.filter(longWord);
   return el("div", { class: "nohits" },
+    asked.length ? spellingHint(where, asked) : null,
     el("p", {}, "Ingen treff. Søket i lovteksten finner ord slik de er skrevet der, på bokmål eller nynorsk, og gjetter ikke på andre former. En stjerne til slutt finner ord som begynner slik." + (sectionsOnly ? " Vedlegg og annen tekst utenfor paragrafene er ikke med i dette søket." : "")),
     again.length ? el("p", {}, again.length > 1 ? "Prøv ett ord om gangen: " : "Prøv også ", again.map((w, i) => [i ? ", " : "", link("search/" + where + "/" + enc(w), "«" + w + "»")]), ".") : null,
     near ? null : el("p", {}, "Eller velg herfra:"),

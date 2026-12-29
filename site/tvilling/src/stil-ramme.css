@@ -175,15 +175,22 @@ p {
   --claude-color: #fff;
   --claude-background: transparent;
 }
+/* The drawing leads to the code on GitHub and the name to the Twin (the owner, 29 Dec 2026). */
 .brand {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #fff;
   font-weight: 600;
-  text-decoration: none;
   margin-right: 10px;
   white-space: nowrap;
+}
+.brand a {
+  color: #fff;
+  text-decoration: none;
+}
+.brand .code {
+  display: flex;
+  padding: 5px 0;
 }
 .brand .kim {
   --l1: #fff;
