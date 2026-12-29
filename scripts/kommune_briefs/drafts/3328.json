@@ -1,0 +1,482 @@
+{
+ "state": "unread",
+ "rests_on": "council",
+ "written_on": "2026-12-29",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "To skoler får penger til mellomtrinnet igjen fra 2028. Planen går i minus i 2030.",
+  "facts": [
+   "a-skole",
+   "a-res"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret vedtok budsjettet enstemmig 17. desember 2026. Skolen skal fryse inntil ti stillinger fra august 2027.",
+   "facts": [
+    "a-vedtak",
+    "a-eval"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, synker i planen og er under null i 2030. I rådmannens forslag lå også 2029 under kommunens eget mål. Sparepengene i disposisjonsfondet var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet.",
+   "facts": [
+    "a-res",
+    "a-mal",
+    "key:free_reserve:2025",
+    "land:free_reserve:2025"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Sparepengene gir tid, men planen tærer på dem fra 2029. Dere må velge om skolene, sykehjemsplassene fra 2028 og svaret om legevakt og små kommuner.",
+   "facts": [
+    "a-fond",
+    "a-eval",
+    "a-seng",
+    "nou12",
+    "key:free_reserve:2025"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Femte til sjuende trinn ved Nordbygdene og Torpo",
+   "when": "Fra budsjettåret 2028",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Rådmannen foreslo å flytte trinnene til Nedre-Ål skule fra august 2027. Kommunestyret vedtok at driften av dem ved de to skolene skal inn i rammen igjen fra 2028.",
+    "facts": [
+     "a-flytt",
+     "a-skole"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Punktet i vedtaket nevner ikke høsten 2027. Rammen til oppvekst er høyere enn i rådmannens kapittel også i 2027. Gi foreldre og ansatte et tydelig svar.",
+    "facts": [
+     "a-skole",
+     "a-ramme"
+    ]
+   }
+  },
+  {
+   "title": "Seks sykehjemsplasser stenges i ett år",
+   "when": "2027",
+   "status": "vedtatt",
+   "until": "2027-12-31",
+   "fact": {
+    "kind": "fakta",
+    "text": "Stengingen er et ettårig tiltak i budsjettet. Rådmannen skriver at framskrivinger tilsier behov for alle plassene i nær framtid.",
+    "facts": [
+     "a-seng"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Den vedtatte rammen til helse og omsorg er høyere igjen fra 2028. Langtidsavdelingen har hatt nesten fullt belegg, så det er viktig hvilke plasser som stenges.",
+    "facts": [
+     "a-sengved",
+     "a-belegg"
+    ]
+   }
+  },
+  {
+   "title": "Nye takster for eiendomsskatten",
+   "when": "Takseres i 2027, gjelder fra 2028",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Alle eiendommer med eiendomsskatt skal takseres på nytt. I 2027 justeres takstene opp med fem prosent, men ikke for boliger med høy skredrisiko.",
+    "facts": [
+     "a-takst",
+     "a-kontor"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunestyrevalget er 13. september 2027. Det nye kommunestyret får ta stilling til satsene for 2028.",
+    "facts": [
+     "valg",
+     "a-takst"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Lånene koster mer, mens utbyttet står stille",
+   "kind": "analyse",
+   "text": "Netto lånegjeld var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet. I planen øker renter og avdrag hvert år, mens utbyttet er like stort fra 2027 til 2030. Familiens hus og Ål helsetun er de største byggeprosjektene.",
+   "facts": [
+    "key:net_loan_debt:2025",
+    "land:net_loan_debt:2025",
+    "a-rente",
+    "a-utbytte",
+    "a-bygg"
+   ]
+  },
+  {
+   "title": "Framskrivingen starter høyere enn folketallet er nå",
+   "kind": "analyse",
+   "text": "SSB venter at innbyggertallet går fra {pop:all:2026} i 2026 til {pop:all:2030} i 2030. Kommunens egen tabell viser at tallet falt til under fem tusen i løpet av 2026. Kontroller tallene før dere bruker dem til å planlegge skoler og barnehager.",
+   "facts": [
+    "pop:all:2026",
+    "pop:all:2030",
+    "a-folk"
+   ]
+  },
+  {
+   "title": "Plasser stenges mens flere blir gamle",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. Samtidig stenger kommunen seks plasser i 2027 og halverer en stilling for velferdsteknologi og e-helse. Det kan gjøre det vanskeligere å gi mer hjelp hjemme.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "a-seng",
+    "a-ehelse"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvilke skoler skal Ål ha?",
+   "when": "2027, når Oppvekst 2030 rulleres",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunestyret vil ha en grundig evaluering av skoletilbudet. Elevtallet faller, og rådmannen skriver at mulighetene må utredes.",
+    "facts": [
+     "a-eval",
+     "a-elever",
+     "a-strukt"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skole",
+     "title": "Behold trinnene, og del lærere mellom skolene",
+     "gives": "Elevene kan bli på skolen sin, og fagfolk kan brukes flere steder.",
+     "costs": "Den store innsparingen fra ny struktur uteblir. Ansatte må reise mer.",
+     "facts": [
+      "a-skole",
+      "a-strukt"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Utred to barneskoler i stedet for tre",
+     "gives": "Rådmannen har regnet seg til at det gir størst innsparing.",
+     "costs": "Elever kan få lengre vei, og ei bygd mister skolen. Klasserommene ved Nedre-Ål kan bli trange.",
+     "facts": [
+      "a-strukt",
+      "a-trangt"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Samle barnehage og skole i et oppvekstsenter",
+     "gives": "Kan holde liv i et lite skolested og gi færre bygg å drive.",
+     "costs": "Krever ombygging. Ved Torpo går det ikke sammen med mulige plasser til elever med omfattende behov.",
+     "facts": [
+      "a-strukt",
+      "a-senter"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal erstatte ettårskuttet i omsorgen?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Plassene er stengt for ett år. Rådmannen venter behov for alle i nær framtid, men planen har underskudd i 2030.",
+    "facts": [
+     "a-seng",
+     "a-res"
+    ]
+   },
+   "options": [
+    {
+     "field": "Omsorg",
+     "title": "Åpne plassene igjen, og bruk ledige korttidsplasser bedre",
+     "gives": "Kan møte behovet rådmannen venter.",
+     "costs": "Innsparingen i 2027 faller bort. Rom og bemanning må tilpasses.",
+     "facts": [
+      "a-seng",
+      "a-belegg"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Flytt penger fra byggeplaner til hjelp hjemme og e-helse",
+     "gives": "Kan gi flere mulighet til å bo hjemme lenger.",
+     "costs": "Byggeprosjekter får mindre eller må vente. Penger til bygg kan ikke uten videre brukes til lønn.",
+     "facts": [
+      "a-ehelse",
+      "a-bygg"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "La forprosjektet i 2027 vise hvor mange plasser som trengs",
+     "gives": "Kan gi ett svar om behovet før dere låner til et stort bygg.",
+     "costs": "Svaret kommer etter at plassene er stengt, og et bygg øker lånekostnadene.",
+     "facts": [
+      "a-forpro",
+      "a-bygg",
+      "a-rente"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen, og hvem skal ha legevakten?",
+   "when": "Innen 2. februar 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Et utvalg vil flytte legevakten til spesialisthelsetjenesten. Det mener også at små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg. Ål er vertskommune for legevakten i dag.",
+    "facts": [
+     "nou12",
+     "nou-frist",
+     "a-legevakt"
+    ]
+   },
+   "options": [
+    {
+     "field": "Samarbeid",
+     "title": "Svar sammen med kommunene i legevaktsamarbeidet",
+     "gives": "Kan gi et felles svar om vakter og ansatte.",
+     "costs": "Fristen er kort, og kommunene kan være uenige.",
+     "facts": [
+      "nou-frist",
+      "a-legevakt"
+     ]
+    },
+    {
+     "field": "Organisering",
+     "title": "Svar alene, og vis hva Ål kan klare selv",
+     "gives": "Kan få fram hva vertsrollen betyr for Ål.",
+     "costs": "Krever ærlige tall for økonomi og bemanning på kort tid.",
+     "facts": [
+      "nou12",
+      "nou-frist",
+      "a-legevakt"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Budsjettdokumentet har fortsatt rådmannens tekst og tall for flyttingen av femte til sjuende trinn i kapittelet om oppvekst. Vi har brukt vedtaket og tabellene bakerst.",
+  "Vedtaket nevner ikke stengingen av sykehjemsplassene særskilt. Vi bygger på at den ligger i rammen for 2027.",
+  "Møteprotokollen er ikke lest for seg. Vedtaket er lest slik det er gjengitt i kommunens budsjettdokument."
+ ],
+ "own_facts": {
+  "a-vedtak": {
+   "source": "a-ved",
+   "statement": "Kommunestyret vedtok enstemmig handlings- og økonomiplanen for 2027–2030 og budsjettet for 2027.",
+   "quotes": [
+    "Ål kommunestyre vedtek handlings -og økonomiplan for 2027-2030, og årsbudsjett 2027 med slike hovudpunkt:",
+    "2027samrøystes vedteke, med endringar som vart tilrådde av fleirtalet i formannskapet/økonomiplanutvalet"
+   ]
+  },
+  "a-skole": {
+   "source": "a-ved",
+   "statement": "Kommunestyret vedtok at driften av femte til sjuende trinn ved Nordbygdene og Torpo skule skal legges inn igjen i driftsrammen fra budsjettåret 2028.",
+   "quotes": [
+    "Frå neste budsjettår (2028) skal drift 5.-7. trinn Nordbygdene og Torpo skule leggjast inn att driftsramma."
+   ]
+  },
+  "a-flytt": {
+   "source": "a-ved",
+   "statement": "Rådmannen foreslo å flytte femte til sjuende trinn fra Torpo og Nordbygdene skule til Nedre-Ål skule fra august 2027, og regnet det som en innsparing.",
+   "quotes": [
+    "I dette framlegget ligg det inne flytting av 5.–7. trinn frå både Torpo og Nordbygdene skule til Nedre-Ål skule frå august -27, med innsparingsestimat 3,4 mill. kr."
+   ]
+  },
+  "a-ramme": {
+   "source": "a-ved",
+   "statement": "I kommunestyrets vedtatte tabell er rammen til oppvekst høyere i alle fire årene enn i rådmannens kapittel om oppvekst, der flyttingen av trinnene er regnet inn.",
+   "quotes": [
+    "Oppvekst  180 562  173 052  177 959  180 017  172 971  172 971  172 971",
+    "Ramme 2027-2030  175 517  165 771  165 771  165 771",
+    "Skulestruktur - flytting 5.-7. Innsparingstiltak  -3 400  -7 000  -7 000  -7 000"
+   ]
+  },
+  "a-eval": {
+   "source": "a-ved",
+   "statement": "Budsjettet fryser inntil ti stillinger i skolen fra august 2027. Kommunestyret krever at kvaliteten blir vurdert, og at skoletilbudet blir grundig evaluert når strategien Oppvekst 2030 rulleres i 2027.",
+   "quotes": [
+    "Når me i budsjett for 2027 frys inntil 10 stillingar, må ein som ein konsekvens av dette, sjå på kvaliteten på tenestene våre.",
+    "Ein må difor i samband med rulleringa av strategidokumentet i 2027 - oppvekst 2030 - gjere ein grundig evaluering av skuletilbodet i Ål.",
+    "«Fryse» inntil 10 stillingar skole frå 010827"
+   ]
+  },
+  "a-elever": {
+   "source": "a-ved",
+   "statement": "Kommunens tabell viser at elevtallet i grunnskolen har falt siden 2022, og venter at det går videre ned i 2027.",
+   "quotes": [
+    "SUM  528  499  480  469  458  443",
+    "Elevar ved den einskilde skule i perioden 2022-28:"
+   ]
+  },
+  "a-strukt": {
+   "source": "a-ved",
+   "statement": "Rådmannen peker på å flytte trinn fra én skole til en annen, å lage oppvekstsenter eller å gå fra tre til to barneskoler. Størst beregnet innsparing gir to barneskoler. Rådmannen skriver at mulighetene må utredes.",
+   "quotes": [
+    "flytting av 5.–7. trinn ved ein skule til ein annan: ca. 4 mill. kr",
+    "reduksjon frå 3 til 2 barneskular: ca. 8 mill. kr.",
+    "Det må utgreiast ulike moglegheiter, med fordelar, ulemper og eksakte innsparingar."
+   ]
+  },
+  "a-trangt": {
+   "source": "a-ved",
+   "statement": "Oppvekstsektoren skriver at flytting gir store klasser og trange klasserom ved Nedre-Ål skule, men kan gi høyere tetthet av lærere med godkjent utdanning.",
+   "quotes": [
+    "I så fall vil klasseromma bli svært tronge.",
+    "På den andre sida kan flytting av 3 trinn frå Torpo skule og Nordbygdene skule gje høgare tettleik av lærar med godkjent utdanning."
+   ]
+  },
+  "a-senter": {
+   "source": "a-ved",
+   "statement": "Et oppvekstsenter ved Torpo skule vil kreve forholdsvis store tilpasninger av bygget, og går ikke sammen med mulige nye plasser der til elever med omfattende behov.",
+   "quotes": [
+    "Dette vil krevja forholdsvis store bygningsmessige tilpasningar ift barnehagedrift.",
+    "Dette vil heller ikkje vera mogleg samstundes med mogleg etablering av 6-8 plassar til elevar med omfattande behov ved Torpo skule"
+   ]
+  },
+  "a-res": {
+   "source": "a-ved",
+   "statement": "Netto driftsresultat i den vedtatte planen synker fra 2027 til 2029 og er under null i 2030. Inntekter står med minus i tabellen.",
+   "quotes": [
+    "Netto driftsresultat  -32 953  -7 152  -25 628  -11 127  -9 607  -3 017  1 081",
+    "2025  budsjett  budsjett  2027  2028  2029  2030"
+   ]
+  },
+  "a-fond": {
+   "source": "a-ved",
+   "statement": "I den vedtatte planen er avsetningen til disposisjonsfondet positiv i 2027 og 2028, men negativ i 2029 og 2030.",
+   "quotes": [
+    "Avsetningar til  3 592  1 032  22 942  7 911  2 890  -3 699  -7 544 disposisjonsfond"
+   ]
+  },
+  "a-mal": {
+   "source": "a-ved",
+   "statement": "Kommunen bruker som mål at netto driftsresultat over tid bør være minst 1,75 prosent. I rådmannens tabell ligger 2029 og 2030 under målet.",
+   "quotes": [
+    "Teknisk berekningsutval for kommunal og fylkeskommunal økonomi (TBU) tilrår at denne indikatoren over tid bør ligge på minst 1,75 %.",
+    "Ål  9,2 %  21,9 %  17,5 %  3,9 %  0,9 %  1,7 %  2,1 %  1,3 %  0,8 %",
+    "Handlingsregel  1,8 %  1,8 %  1,8 %  1,8 %  1,8 %  1,8 %  1,8 %  1,8 %  1,8 %"
+   ]
+  },
+  "a-rente": {
+   "source": "a-ved",
+   "statement": "I planen øker både renteutgifter og avdrag hvert år fra 2027 til 2030. Renteutgiftene øker med mer enn halvparten i perioden.",
+   "quotes": [
+    "Renteutgifter  19 197  15 454  17 454  17 707  18 937  26 344  29 828",
+    "Avdrag på lån  11 904  12 965  15 565  16 522  17 020  18 448  19 912"
+   ]
+  },
+  "a-utbytte": {
+   "source": "a-ved",
+   "statement": "Planen regner med like stort utbytte hvert år fra 2027 til 2030. Det er under halvparten av utbyttet i regnskapet for 2025. Nesten alt kommer fra Ål kraftverk KF.",
+   "quotes": [
+    "Utbytte  -123 519  -55 250  -81 950  -58 400  -58 400  -58 400  -58 400",
+    "Ål kraftverk KF 57 mill. kr"
+   ]
+  },
+  "a-bygg": {
+   "source": "a-ved",
+   "statement": "De to største byggeprosjektene i planen er ombyggingen av Familiens hus i 2027 og 2028 og Ål helsetun, der det meste av pengene står i 2029.",
+   "quotes": [
+    "Familiens hus - bruksendring og  0  1 000  22 000 35 000  0  0  57 000",
+    "Ål helsetun - forprosjekt  29 081  8 800  1 000  5 000 50 000  0  56 000"
+   ]
+  },
+  "a-seng": {
+   "source": "a-ved",
+   "statement": "Rådmannen foreslo å stenge seks sykehjemsplasser som et ettårig tiltak i 2027. Begrunnelsen for ett år er at framskrivinger tilsier behov for alle plassene i nær framtid.",
+   "quotes": [
+    "Dette er lagt inn som eit 1-årig tiltak, då framskrivingar tilseier at det er behov for alle sjukeheimsplassane i nær framtid.",
+    "Stenging av 6 sengeplassar Innsparingstiltak  -2 415  0  0  0"
+   ]
+  },
+  "a-sengved": {
+   "source": "a-ved",
+   "statement": "I kommunestyrets vedtatte tabell er rammen til helse og omsorg lavere i 2027 enn i budsjettet for 2026 slik det er revidert, og høyere igjen fra 2028.",
+   "quotes": [
+    "Helse og omsorg  237 341  220 129  225 537  221 981  230 370  230 342  230 342"
+   ]
+  },
+  "a-belegg": {
+   "source": "a-ved",
+   "statement": "Langtidsavdelingen har hatt et belegg opp mot fullt de siste årene. Korttidsavdelingen har i snitt ligget klart lavere.",
+   "quotes": [
+    "Dei siste åra har beleggsprosenten på korttidsavdelingen gjennomsnittleg vore på mellom 60- 70 %. På langtidsavdelinga har beleggsprosenten vore opp mot 100 %."
+   ]
+  },
+  "a-ehelse": {
+   "source": "a-ved",
+   "statement": "Helse- og omsorgssektoren halverer en stilling for velferdsteknologi og e-helse, og skriver at det kan gjøre det vanskelig å sette av nok ressurser til framtidens utfordringer.",
+   "quotes": [
+    "sektoren foreslår at denne  avsette nok ressursar stillinga blir redusert med 50 %  til å møte framtida"
+   ]
+  },
+  "a-forpro": {
+   "source": "a-ved",
+   "statement": "Et forprosjekt i 2024 pekte på at Ål må ha flere sykehjemsplasser. Et nytt i 2026 antydet at behovet er noe mindre presserende. Et nytt forprosjekt for Ål helsesenter er planlagt i 2027.",
+   "quotes": [
+    "Det er gjennomført eit forprosjekt i 2024 som peika på at Ål kommune må etablere fleire sjukeheimplassar.",
+    "antyda at behovet for nye sjukeheimplassar er noko mindre presserande. Planen er å byggje om Familiens hus først og parallelt arbeide med eit nytt forprosjekt for Ål helsesenter i 2027."
+   ]
+  },
+  "a-takst": {
+   "source": "a-ved",
+   "statement": "Kommunen skal taksere alle eiendommer med eiendomsskatt på nytt i 2027. De nye takstene gjelder fra 2028.",
+   "quotes": [
+    "Det skal gjennomførast ny alminneleg taksering av skattepliktige eigedomar i 2027 med heimel i Esktl. § A-3 andre ledd. Dei nye takstane skal gjelde frå skatteåret 2028."
+   ]
+  },
+  "a-kontor": {
+   "source": "a-ved",
+   "statement": "I 2027 justeres takstene opp med fem prosent. Boliger med høy skredrisiko er unntatt.",
+   "quotes": [
+    "Ål kommune vil utføra ei kontorjustering etter Esktl. § 8 A-4 med 5% i 2027.",
+    "Bustader med risiko for ras større enn 1/1000 vert untatt for kontorjustering av eigedomsskatt i 2027."
+   ]
+  },
+  "a-folk": {
+   "source": "a-ved",
+   "statement": "Kommunens tabell viser at folketallet falt fra over fem tusen ved inngangen til 2026 til under fem tusen ved utgangen av det siste kvartalet som er med for 2026.",
+   "quotes": [
+    "Folketal ved inngangen av  4 650  4 862  5 007  4 835  5 106",
+    "Folketalet ved utgangen av  4 862  5 007  4 835  5 106  4 876"
+   ]
+  },
+  "a-legevakt": {
+   "source": "a-ved",
+   "statement": "Ål er vertskommune for det interkommunale legevaktsamarbeidet og for legevaktsentralen.",
+   "quotes": [
+    "Interkommunale ansvar og samarbeidsområde der Ål er vertskommune:",
+    "Legevaktsentral   Interkommunalt legevaktsamarbeid"
+   ]
+  }
+ },
+ "own_sources": {
+  "a-ved": {
+   "publisher": "Ål kommune",
+   "title": "Handlings- og økonomiplan 2027–2030 og årsbudsjett 2027, kommunestyrets vedtak 17. desember 2026",
+   "url": "https://aal.kommune.no/filer/handlings-og-okonomiplan-for-2027-2030-arsbudsjett-2027-kommunestyret-17.12.26.pdf",
+   "read_on": "2026-12-29"
+  }
+ }
+}

@@ -1,0 +1,567 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "kommunedirektørens forslag til budsjett for 2027 og de to politiske endringsforslagene",
+  "dated": null
+ },
+ "written_on": "2026-12-29",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Reserven var ventet å ende akkurat på deres egen grense i 2026, og planen for bygg krever mer lån enn kommunen selv regner som forsvarlig",
+  "facts": [
+   "fond7",
+   "overlan"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunedirektøren foreslo å øke eiendomsskatten på næring i 2027 og 2028. Det borgerlige forslaget ville holde satsen uendret de to årene og så senke den. Kommunestyret skulle behandle budsjettet 15. desember 2026.",
+   "facts": [
+    "eskatt",
+    "borg-eskatt",
+    "behandling"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "I høst ventet kommunen et stort merforbruk i 2026, mest i helse og omsorg. Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, var {key:net_operating_result:2025} prosent av inntektene i 2025, mot {land:net_operating_result:2025} i landet.",
+   "facts": [
+    "merforbruk",
+    "key:net_operating_result:2025",
+    "land:net_operating_result:2025"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere må avgjøre hvilke bygg som skal vente, hvordan helse og omsorg skal holde budsjettet, og hva som skal bygge opp reserven.",
+   "facts": [
+    "overlan",
+    "merforbruk",
+    "balanse",
+    "regler"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "SFO får nye priser",
+   "when": "Fra 1. februar 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen opplyser at politikerne har vedtatt nye priser for SFO fra 1. februar 2027.",
+    "facts": [
+     "sfo-vedtatt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren foreslo lavere pris for deltidsplass og høyere betaling for heltidsplass med gratis kjernetid. Vi vet ikke om vedtaket ble slik.",
+    "facts": [
+     "sfo-forslag",
+     "sfo-vedtatt"
+    ]
+   }
+  },
+  {
+   "title": "Færre ansatte på institusjonene er foreslått",
+   "when": "Høsten 2026 og 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo å ta bort femten årsverk i institusjonstjenesten, i hovedsak når noen slutter. Det rødgrønne forslaget ville beholde ti av dem.",
+    "facts": [
+     "aarsverk",
+     "rg-aarsverk"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. Nye institusjonsplasser er planlagt ferdige i løpet av 2032.",
+    "facts": [
+     "pop:80+:2026",
+     "pop:80+:2030",
+     "plasser"
+    ]
+   }
+  },
+  {
+   "title": "Ny plan for hvor det kan bygges",
+   "when": "Frist 31. januar 2027",
+   "status": "på høring",
+   "until": "2027-01-31",
+   "fact": {
+    "kind": "fakta",
+    "text": "Arealdelen av kommuneplanen for 2027–2037 er på høring. Fristen for innspill er 31. januar 2027.",
+    "facts": [
+     "areal"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren skriver at veksten, særlig på Jessheim, vil kreve store investeringer. Derfor bør arealplanen og planen for bygg ses sammen.",
+    "facts": [
+     "areal",
+     "jessheim"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Kravet til reserven ble senket mens reserven falt",
+   "kind": "analyse",
+   "text": "Disposisjonsfondet, som er reserven, var {key:free_reserve:2023} prosent av inntektene i 2023 og {key:free_reserve:2025} i 2025, mot {land:free_reserve:2025} i landet. I mai 2026 senket kommunestyret sitt eget minstekrav. I høst ventet kommunen å ende akkurat på det nye kravet. Kommunedirektøren skriver at høy gjeld og lave inntekter tilsier en større reserve.",
+   "facts": [
+    "key:free_reserve:2023",
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "senket",
+    "fond7",
+    "hoyere"
+   ]
+  },
+  {
+   "title": "Gjelden nærmer seg taket",
+   "kind": "analyse",
+   "text": "Netto lånegjeld var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet. I forslaget nærmer gjelden seg kommunens eget tak i 2030. Med byggene som er planlagt i 2031 og 2032, brytes taket, skriver kommunedirektøren.",
+   "facts": [
+    "key:net_loan_debt:2025",
+    "land:net_loan_debt:2025",
+    "tak"
+   ]
+  },
+  {
+   "title": "Kommunen venter flere skolebarn, SSB venter færre",
+   "kind": "analyse",
+   "text": "Kommunens egen prognose har flere barn i grunnskolealder i 2030 enn i 2026. SSB venter at tallet går fra {pop:6-15:2026} til {pop:6-15:2030}. På lang sikt venter også SSB flere: {pop:6-15:2040} i 2040. Forskjellen kan bety noe for hvor raskt nye skoler trengs, men SSBs tall viser ikke hvor i kommunen barna bor.",
+   "facts": [
+    "prognose",
+    "pop:6-15:2026",
+    "pop:6-15:2030",
+    "pop:6-15:2040"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvilke bygg skal komme først, og hva må vente?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren skriver at investeringene må ned. Anslaget for den nye ungdomsskolen på Skogmo i planperioden har økt med om lag halvparten på ett år.",
+    "facts": [
+     "overlan",
+     "skogmo"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skole",
+     "title": "Bygg Skogmo, og prøv de neste skolene mot nye barnetall",
+     "gives": "Kan gi plass på Jessheim og hindre at dere bygger for tidlig andre steder.",
+     "costs": "Skoleprosjektene henger sammen, så en utsettelse kan forsinke flere.",
+     "facts": [
+      "skoler",
+      "prognose",
+      "pop:6-15:2030"
+     ]
+    },
+    {
+     "field": "Eiendom",
+     "title": "Lag en enklere standard for nye bygg",
+     "gives": "Kan gi lavere byggekostnader. Det borgerlige forslaget ber om en slik sak tidlig i 2027.",
+     "costs": "Mindre areal kan gi færre funksjoner og mindre plass til idrett og nærmiljø.",
+     "facts": [
+      "standard"
+     ]
+    },
+    {
+     "field": "Finansiering",
+     "title": "Vurder leie eller andre avtaler for noen av byggene",
+     "gives": "Kan gi mindre lån nå. Kommunedirektøren vil ha slike løsninger vurdert.",
+     "costs": "Leie må betales over driften og kan bli dyrere over tid.",
+     "facts": [
+      "altfin"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal helse og omsorg holde budsjettet?",
+   "when": "Våren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Forslaget går bare opp hvis tiltakene fra 2026 virker fra starten av 2027. I høst skrev kommunen at tiltakene i helse ikke hadde virket så tidlig som ventet.",
+    "facts": [
+     "balanse",
+     "sen-effekt"
+    ]
+   },
+   "options": [
+    {
+     "field": "Arbeid",
+     "title": "Få vikarpoolen raskt i gang",
+     "gives": "Kan gi mindre dyr innleie og flere kjente ansatte for brukerne.",
+     "costs": "Krever folk som kan flytte mellom steder, og penger til å starte.",
+     "facts": [
+      "vikarpool",
+      "merforbruk"
+     ]
+    },
+    {
+     "field": "Rus og psykisk helse",
+     "title": "Bruk Dal pleiehjem til egne plasser",
+     "gives": "Kan gi færre kjøpte plasser og et tilbud nærmere hjemmet.",
+     "costs": "Kommunedirektøren skriver at innsparingen er usikker. Drift og renhold av bygget kommer i tillegg.",
+     "facts": [
+      "dal"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Velg én helsetjeneste å dele med nabokommunene først",
+     "gives": "Kan gi sterkere fagmiljø og mindre sårbar drift.",
+     "costs": "Tar tid, og dere får mindre styring alene.",
+     "facts": [
+      "region"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal bygge opp reserven?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "I kommunedirektørens forslag når den årlige sparingen ikke kommunens eget krav i noe år fram til 2030. Det borgerlige forslaget setter av mindre hvert år.",
+    "facts": [
+     "regler",
+     "borg-fond"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skatt",
+     "title": "La næringseiendom betale mer",
+     "gives": "Kan gi en jevn inntekt uten skatt på boliger.",
+     "costs": "Bedriftene får høyere utgifter, og det kan påvirke hvor de etablerer seg.",
+     "facts": [
+      "eskatt",
+      "rg-eskatt"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Spar med kunstig intelligens og enklere arbeidsmåter",
+     "gives": "Kan frigjøre tid i administrasjonen. Det borgerlige forslaget regner med økende innsparing.",
+     "costs": "Kommunedirektøren skriver at tidligere generelle krav om digitalisering ikke har latt seg nå som forutsatt.",
+     "facts": [
+      "ki",
+      "dig-feil"
+     ]
+    },
+    {
+     "field": "Investering",
+     "title": "Flytt penger fra bygg som kan vente, til lavere gjeld",
+     "gives": "Kan gi lavere renter og avdrag, slik at mer kan spares.",
+     "costs": "De som venter på hall, museum eller oppgradering, må vente lenger.",
+     "facts": [
+      "altfin",
+      "overlan"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke funnet kommunestyrets vedtak om budsjettet for 2027. Vi vet ikke hvilket forslag som fikk flertall. En av kommunens nettsider svarte ikke da vi lette.",
+  "Kommunedirektørens forslag bygger på statsbudsjettet fra oktober. Stortinget har siden vedtatt et høyere rammetilskudd.",
+  "Kommunens prognose og SSBs framskriving er begge usikre."
+ ],
+ "own_facts": {
+  "behandling": {
+   "source": "okonomi",
+   "statement": "Kommunestyret skulle behandle budsjettet for 2027 den 15. desember 2026.",
+   "quotes": [
+    "Kommunestyret behandler saken 15.12.26"
+   ]
+  },
+  "eskatt": {
+   "source": "kd",
+   "statement": "Kommunedirektøren foreslo å øke eiendomsskatten på næringseiendom i 2027 og en gang til i 2028.",
+   "quotes": [
+    "Eiendomsskattesatsen for næringseiendommer for 2026 var på 2,75 promille. I budsjettet for 2027 er denne foreslått økt til 3,75 promille.",
+    "Videre er det lagt opp til at man øker skattesatsen til 4,75 promille i 2028 som vil gi en eiendomsskatteinntekt på 148. mill kroner."
+   ]
+  },
+  "borg-eskatt": {
+   "source": "borg",
+   "statement": "Det borgerlige forslaget holder satsen for eiendomsskatt uendret i 2027 og 2028 og senker den i 2029 og 2030.",
+   "quotes": [
+    "Eiendomsskatten i budsjett 2027 og økonomiplanperioden 2027 - 2030: • 2027 - 2,75 promille • 2028 - 2,75 promille • 2029 - 2,50 promille • 2030 - 2,00 promille"
+   ]
+  },
+  "rg-eskatt": {
+   "source": "rg",
+   "statement": "Det rødgrønne forslaget øker eiendomsskatten på næringseiendom videre i 2029 og 2030, uten eiendomsskatt på boliger.",
+   "quotes": [
+    "Samtidig legger vi opp til en videre opptrapping av eiendomsskatten på næringseiendom, uten å innføre eiendomsskatt på boliger."
+   ]
+  },
+  "borg-fond": {
+   "source": "borg",
+   "statement": "Det borgerlige forslaget setter av mindre til disposisjonsfondet enn kommunedirektørens forslag hvert år fra 2027 til 2030.",
+   "quotes": [
+    "Avsetninger til disposisjonsfond 15 660 -11 818 3 842 58 160 -41 002 17 158 74 761 -23 098 51 663 98 984 -36 079 62 905"
+   ]
+  },
+  "merforbruk": {
+   "source": "q3",
+   "statement": "Etter tredje kvartal ventet kommunen et samlet merforbruk i tjenestene i 2026. Helsevern og sosial omsorg hadde det klart største, knyttet til blant annet vikarer, overtid og sosialhjelp.",
+   "quotes": [
+    "Prognosen for 2026 viser et samlet merforbruk på 54,5 mill. kroner, som er 11,4 mill. kroner bedre enn ved mai-rapporteringen.",
+    "Merforbruket er hovedsakelig knyttet til høy bruk av vikarer og overtid, samt økte utgifter til økonomisk sosialhjelp og kjøp av plasser innen rus/psykiatri. Prognosen for 2026 viser et samlet merforbruk på 59,1 mill. kroner."
+   ]
+  },
+  "sen-effekt": {
+   "source": "q3",
+   "statement": "Kommunen skrev etter tredje kvartal 2026 at tiltakene i helse ikke hadde fått så tidlig effekt som forventet.",
+   "quotes": [
+    "Tiltakene som er iverksatt innefor Helse har ikke fått så tidlig effekt som forventet."
+   ]
+  },
+  "fond7": {
+   "source": "q3",
+   "statement": "Etter tredje kvartal 2026 ventet kommunen at disposisjonsfondet blir redusert og ender akkurat på kommunens eget minstekrav ved årets slutt.",
+   "quotes": [
+    "Dette vil innebære at disposisjonsfondet reduseres til 7 prosent av brutto driftsinntekter.",
+    "Dette er akkurat på handlingsregelen som sier at disposisjonsfondet skal utgjøre minst 7 % av brutto driftsinntekter."
+   ]
+  },
+  "senket": {
+   "source": "kd",
+   "statement": "Kommunestyret senket 12. mai 2026 sitt eget minstekrav til disposisjonsfondet.",
+   "quotes": [
+    "Handlingsreglene ble sist vedtatt i kommunestyret 12.05.2026 i behandlingen av Økonomisk rapportering 1.kvartal 2026 hvor den finansielle handlingsregelen for disposisjonsfond ble endret fra 10% til 7% av samlede driftsinntekter."
+   ]
+  },
+  "hoyere": {
+   "source": "kd",
+   "statement": "Kommunedirektøren skriver at høy gjeld og lave frie inntekter tilsier at disposisjonsfondet bør ligge høyere.",
+   "quotes": [
+    "Ullensaker kommune har høy gjeld med høye finanskostnader, samt lave frie inntekter sett i forhold til landet, og er derfor mer utsatt for svingninger i økonomien. Dette tilsier at disposisjonsfondet bør ligge i det høyere sjiktet."
+   ]
+  },
+  "regler": {
+   "source": "kd",
+   "statement": "I kommunedirektørens forslag settes det av mindre til disposisjonsfondet enn kommunens eget krav i alle årene fra 2027 til 2030.",
+   "quotes": [
+    "I årene 2027 - 2030 vil det tilføres midler til disposisjonsfondet i alle årene, men alle årene er under det finansielle måltallet på 1,75%."
+   ]
+  },
+  "overlan": {
+   "source": "kd",
+   "statement": "Kommunedirektøren skriver at de planlagte investeringene gir mer lån enn det et forsvarlig lånenivå tilsier, og at investeringsbehovet må ned.",
+   "quotes": [
+    "Utviklingen fremover viser at ved å gjennomføre de investeringene som ligger i kommunens planer, vil kommunens samlede låneportefølje bli høyere enn det et forsvarlig lånenivå tilsier.",
+    "Det vil påvirke handlingsrommet til kommunen og det må jobbes for å ta ned investeringsbehovet fremover for å kunne over tid komme ned på et forsvarlig nivå."
+   ]
+  },
+  "tak": {
+   "source": "kd",
+   "statement": "I kommunedirektørens forslag nærmer gjelden seg kommunens eget tak i 2030. Med de planlagte investeringene i 2031 og 2032 brytes taket.",
+   "quotes": [
+    "I 2030 øker lånegjelden til 145,7 prosent av brutto driftsinntekter, og nærmer seg dermed grensen i handlingsregelen på 150 prosent",
+    "Med de investeringene som ligger inne i perioden 2031 og 2032 vil kommunen bryte handlingsregelen på gjeldsgraden også."
+   ]
+  },
+  "skogmo": {
+   "source": "kd",
+   "statement": "Anslaget for ny ungdomsskole på Skogmo i planperioden har økt med om lag halvparten siden planen året før.",
+   "quotes": [
+    "Ny ungdomsskole på Skogmo – estimert kostnad i perioden er økt fra 600 mill. kroner i forhold til fjorårets plan, til 918 mill. kroner."
+   ]
+  },
+  "skoler": {
+   "source": "kd",
+   "statement": "Kommunedirektøren skriver at veksten på Jessheim krever mer skoleplass, og at skoleprosjektene er tett koblet sammen.",
+   "quotes": [
+    "Særlig på Jessheim er veksten så stor at eksisterende kapasitet ikke vil være tilstrekkelig, og det er derfor nødvendig med flere koordinerte investeringer innen skoleområdet.",
+    "Tidslinjen illustrerer at prosjektene er tett sammenkoblet, og at framdriften i ett prosjekt påvirker flere andre."
+   ]
+  },
+  "jessheim": {
+   "source": "kd",
+   "statement": "Kommunedirektøren skriver at den planlagte veksten, særlig på Jessheim, vil kreve store investeringer.",
+   "quotes": [
+    "Den planlagte veksten, særlig på Jessheim, vil kreve store investeringer i både sosial og teknisk infrastruktur, blant annet innen skole og helse."
+   ]
+  },
+  "prognose": {
+   "source": "kd",
+   "statement": "Kommunens egen prognose fra våren 2026 har flere barn i grunnskolealder i 2030 enn i 2026.",
+   "quotes": [
+    "Befolkningsframskrivingene som ligger til grunn for budsjett 2027 og økonomiplan 2027–2030, ble utarbeidet våren 2026 i modellverktøyet Kompas og er fremstilt i tabellen nedenfor.",
+    "2026 2027 2028 2029 2030 2031 2032 2033 2034 2035 2036",
+    "Grunnskole (6- 5 865 5 886 5 911 5 940 5 975 6 086"
+   ]
+  },
+  "altfin": {
+   "source": "kd",
+   "statement": "Kommunedirektøren vil ha andre måter å finansiere bygg på vurdert, og bedre bruk av bygg kommunen har.",
+   "quotes": [
+    "Alternative løsninger og finansieringsmodeller skal vurderes, samtidig som eksisterende bygg, eiendommer og infrastruktur utnyttes bedre."
+   ]
+  },
+  "standard": {
+   "source": "borg",
+   "statement": "Det borgerlige forslaget ber om en sak om enklere og rimeligere kommunale bygg innen utgangen av mars 2027.",
+   "quotes": [
+    "Kommunestyret ber kommunedirektøren innen utgangen av første kvartal 2027 legge frem en sak om enklere og rimeligere kommunale bygg, med særlig vekt på en felles standard for fremtidige idrettshaller.",
+    "Saken skal vise hvordan byggekostnadene kan reduseres betydelig gjennom enklere løsninger, mindre areal og bruk av byggkonsepter som har fungert godt i andre kommuner."
+   ]
+  },
+  "aarsverk": {
+   "source": "kd",
+   "statement": "Kommunedirektøren foreslo å redusere institusjonstjenesten med femten årsverk, ti høsten 2026 og fem fra 2027, i hovedsak gjennom naturlig avgang.",
+   "quotes": [
+    "For å bringe bemanningen i samsvar med vedtatte økonomiske rammer foreslås det å redusere bemanningen med 10 årsverk høsten 2026 og ytterligere 5 årsverk fra 2027.",
+    "Det er igangsatt et omstillingsarbeid i institusjonstjenesten hvor målet er å redusere bemanningen med om lag 15 årsverk, i hovedsak gjennom naturlig avgang."
+   ]
+  },
+  "rg-aarsverk": {
+   "source": "rg",
+   "statement": "Det rødgrønne forslaget ville reversere ti av de femten årsverkene.",
+   "quotes": [
+    "Reversere reduksjonen tilsvarende ti av de femten årsverkene kommunedirektøren foreslår å kutte i institusjonstjenesten."
+   ]
+  },
+  "plasser": {
+   "source": "kd",
+   "statement": "Prosjektet for flere institusjonsplasser er planlagt ferdig i løpet av 2032.",
+   "quotes": [
+    "Det planlegges for økt kapasitet for å dekke inn fremtidig vekst på institusjonsplasser. Prosjektet er planlagt ferdigstilt i løpet av 2032."
+   ]
+  },
+  "balanse": {
+   "source": "kd",
+   "statement": "Kommunedirektøren skriver at budsjettbalanse i helse og omsorg i 2027 forutsetter at tiltakene fra 2026 virker ved inngangen til året.",
+   "quotes": [
+    "Det er gjennom 2026 arbeidet systematisk med å gjennomføre både vedtatte tiltak fra økonomiplanen 2026 og nye tiltak i 2026. Budsjettbalanse i 2027 forutsetter at disse tiltakene er iverksatt og gir forventet effekt ved inngangen til året."
+   ]
+  },
+  "vikarpool": {
+   "source": "kd",
+   "statement": "Kommunen arbeider med en egen vikarpool for å redusere kostbar innleie.",
+   "quotes": [
+    "Kommunen arbeider også med å etablere en egen vikarpool som skal videreutvikles i planperioden.",
+    "redusere sårbarhet ved sykefravær og fravær, samt redusere behovet for kostbar ekstern innleie."
+   ]
+  },
+  "dal": {
+   "source": "kd",
+   "statement": "Kommunen har kjøpt tidligere Dal pleiehjem til tjenester innen rus og psykisk helse. Innsparingen er usikker, og drift og renhold av bygget er ikke regnet med.",
+   "quotes": [
+    "Kommunen har kjøpt tidligere Dal pleiehjem, og det arbeides med å tilpasse bygget til nye kommunale tjenester innen rus og psykisk helse.",
+    "Det er knyttet usikkerhet til størrelsen på besparelsene, da disse vil avhenge av både utformingen av botilbudet og hvilke brukergrupper som tildeles plass.",
+    "Kostnader til forvaltning, drift og vedlikehold (FDV) samt renhold er ikke inkludert i beregningene, men er meldt inn av KOMEI."
+   ]
+  },
+  "region": {
+   "source": "nytt",
+   "statement": "Ullensaker og fem nabokommuner har startet et prosjekt om felles regionale helsetjenester.",
+   "quotes": [
+    "Kommunene Eidsvoll, Ullensaker, Nes, Nannestad, Gjerdrum og Hurdal har startet prosjektet Felles regionale helsetjenester i Gardermoregionen. Målet er å utforske om man kan utvikle mer bærekraftige helsetjenester gjennom samarbeid, til det beste for innbyggere og ansatte i alle seks kommuner."
+   ]
+  },
+  "ki": {
+   "source": "borg",
+   "statement": "Det borgerlige forslaget regner med innsparing fra blant annet kunstig intelligens og enklere arbeidsprosesser. Beløpet øker hvert år fram til 2030.",
+   "quotes": [
+    "Smart ressursbruk og 0 -7 500 -7 500 0 -10 000 -10 000 0 -12 500 -12 500 0 -15 000 -15 000",
+    "Det skal legges særlig vekt på bruk av kunstig intelligens, automatisering, digitalisering og forbedring av arbeidsprosesser."
+   ]
+  },
+  "dig-feil": {
+   "source": "kd",
+   "statement": "Kommunedirektøren skriver at generelle krav om digitalisering og effektivisering i helse og omsorg ikke har latt seg realisere som forutsatt.",
+   "quotes": [
+    "Dette gjelder blant annet generelle digitaliserings- og effektiviseringskrav som ikke har latt seg realisere i forutsatt omfang"
+   ]
+  },
+  "sfo-vedtatt": {
+   "source": "sfo",
+   "statement": "Kommunen opplyser at politikerne har vedtatt endring i betalingen for SFO fra 1. februar 2027.",
+   "quotes": [
+    "Politikerne i Ullensaker har vedtatt endring i oppholdsbetaling på SFO med virkning fra 01.02.2027."
+   ]
+  },
+  "sfo-forslag": {
+   "source": "kd",
+   "statement": "Kommunedirektøren foreslo lavere pris for deltidsplass i SFO og høyere betaling for heltidsplass med gratis kjernetid.",
+   "quotes": [
+    "Forslaget innebærer lavere pris for deltidsplass og høyere betaling for familier med heltidsplass og gratis kjernetid."
+   ]
+  },
+  "areal": {
+   "source": "nytt",
+   "statement": "Forslaget til arealdel av kommuneplanen for 2027–2037 er på høring til 31. januar 2027.",
+   "quotes": [
+    "Forslaget til kommuneplanens arealdel 2027–2037 er nå på høring. Vi inviterer innbyggere, grunneiere, næringsliv og andre interesserte til å komme med innspill innen 31. januar 2027."
+   ]
+  }
+ },
+ "own_sources": {
+  "kd": {
+   "publisher": "Ullensaker kommune",
+   "title": "Budsjett og økonomiplan 2027–2030, kommunedirektørens forslag etter statsbudsjettet",
+   "url": "https://www.ullensaker.kommune.no/contentassets/2e9071b838a445258b792f9dadca0da4/budsjett--og-okonomiplan-2027-2030-versjon-etter-statsbudsjettet.pdf",
+   "read_on": "2026-12-29"
+  },
+  "borg": {
+   "publisher": "Ullensaker kommune",
+   "title": "Borgerlig budsjettforslag 2027, økonomiplanperioden 2027–2030",
+   "url": "https://www.ullensaker.kommune.no/contentassets/2e9071b838a445258b792f9dadca0da4/24-11-2026-borgerlig-budsjett-2027---okonomiplanperioden-2027-2030.pdf",
+   "read_on": "2026-12-29"
+  },
+  "rg": {
+   "publisher": "Ullensaker kommune",
+   "title": "Rødgrønt budsjettforslag 2027–2030",
+   "url": "https://www.ullensaker.kommune.no/contentassets/2e9071b838a445258b792f9dadca0da4/rodgront-budsjettforslag-2027---ferdig.pdf",
+   "read_on": "2026-12-29"
+  },
+  "okonomi": {
+   "publisher": "Ullensaker kommune",
+   "title": "Økonomi, kommunens side om budsjettet",
+   "url": "https://www.ullensaker.kommune.no/publisert-innhold/politikk-og-organisasjon/okonomi/",
+   "read_on": "2026-12-29"
+  },
+  "q3": {
+   "publisher": "Ullensaker kommune",
+   "title": "Politisk rapportering 3. kvartal 2026",
+   "url": "https://pub.framsikt.net/2026/ullensaker/mr-202609-politisk_rapportering_per_mai_2026#/generic/summary/48f086b1-1c80-467e-ba55-c5d1585e4c41-cn",
+   "read_on": "2026-12-29"
+  },
+  "nytt": {
+   "publisher": "Ullensaker kommune",
+   "title": "Aktuelt, kommunens nyheter",
+   "url": "https://www.ullensaker.kommune.no/aktuelt/",
+   "read_on": "2026-12-29"
+  },
+  "sfo": {
+   "publisher": "Ullensaker kommune",
+   "title": "Nye SFO-priser",
+   "url": "https://www.ullensaker.kommune.no/aktuelt/nye-sfo-priser/",
+   "read_on": "2026-12-29"
+  }
+ }
+}

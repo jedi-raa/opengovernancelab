@@ -1,0 +1,604 @@
+{
+ "state": "judged",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "kommunedirektørens forslag til budsjett for neste år og økonomiplan",
+  "dated": "2026-11-05"
+ },
+ "written_on": "2026-12-29",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Forslaget tar av fondet i 2027, og renter og avdrag øker kraftig fram mot 2030",
+  "facts": [
+   "fond27",
+   "lan"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunedirektøren foreslo å bruke om lag ti millioner kroner av disposisjonsfondet for å få budsjettet for 2027 til å gå opp. Fondet falt fra {key:free_reserve:2023} prosent av inntektene i 2023 til {key:free_reserve:2025} prosent i 2025.",
+   "facts": [
+    "fond27",
+    "key:free_reserve:2023",
+    "key:free_reserve:2025"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Det var {key:net_operating_result:2025} prosent i 2025, og kommunen venter minus også i 2026. Renter og avdrag øker i forslaget med mer enn halvparten fra 2026 til 2030. Statsforvalteren har gitt penger til omstilling, som også kan bidra til at dere unngår ROBEK, registeret over kommuner i økonomisk ubalanse.",
+   "facts": [
+    "key:net_operating_result:2025",
+    "brukt",
+    "lan",
+    "robekfare"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere må ta stilling til nye inntekter eller flere kutt, hvilke bygg som kommer først, og hvordan omsorgen skal klare flere eldre med en lavere ramme.",
+   "facts": [
+    "eskatt",
+    "uklart",
+    "store",
+    "helseram",
+    "pop:80+:2026",
+    "pop:80+:2030"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Færre lærere i skolen",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Forslaget kutter mellom fire og fem lærerstillinger. Der går Alsvåg skole fra fire til tre grupper fra 1. august 2027.",
+    "facts": [
+     "larere",
+     "grupper"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "SSB venter at tallet på barn fra 6 til 15 år går fra {pop:6-15:2026} i 2026 til {pop:6-15:2030} i 2030. Spør om kuttet går raskere enn nedgangen.",
+    "facts": [
+     "larere",
+     "pop:6-15:2026",
+     "pop:6-15:2030"
+    ]
+   }
+  },
+  {
+   "title": "Vann og avløp blir dyrere",
+   "when": "Fra 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Samlet gebyr for vann, avløp og feiing er foreslått opp mer enn en femdel i 2027. Avløp øker mest.",
+    "facts": [
+     "gebyr"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunen venter at det samlede gebyret mer enn dobles fra 2025 til 2030. Mer enn halvparten av de nye lånene går til det kommunen kaller selvkost, der brukerne skal betale.",
+    "facts": [
+     "gebyr",
+     "selvkost"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Et utvalg mener at små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse- og omsorgstjenestene.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Dere utreder felles tjenestekontor med fire naboer, og forslaget har en prøve med Øksnes som vertskommune. Svaret kan bygge på det.",
+    "facts": [
+     "nou12",
+     "kontor",
+     "fagmiljo",
+     "pilot"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Planen regner med flere innbyggere, SSB med færre",
+   "kind": "analyse",
+   "text": "Planen regner med at folketallet øker fram til 2030, og rammetilskuddet er justert etter det. SSB venter {pop:all:2030} i 2030, mot {pop:all:2026} i 2026. Får SSB rett, kan inntektene bli lavere enn planen sier.",
+   "facts": [
+    "vekst",
+    "pop:all:2030",
+    "pop:all:2026"
+   ]
+  },
+  {
+   "title": "Omsorgen får en lavere ramme mens flere blir gamle",
+   "kind": "analyse",
+   "text": "Rammen til helse og omsorg er lavere i 2028 enn i 2026 og den samme til 2030, før lønnsveksten er lagt til. SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} til {pop:80+:2030} i samme tid. Tjenesten har brukt mer enn rammen fire år på rad.",
+   "facts": [
+    "helseram",
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "over",
+    "lonn"
+   ]
+  },
+  {
+   "title": "Skolen kutter, selv om den alt bruker mindre enn landet",
+   "kind": "analyse",
+   "text": "En analyse kommunen fikk i april, viser at Øksnes bruker mindre på grunnskole og mer på pleie og omsorg enn landet, justert for behov. Likevel foreslås det å kutte lærerstillinger. Omsorgen skal også spare.",
+   "facts": [
+    "nivaa",
+    "larere",
+    "uklart"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Nye inntekter eller flere kutt?",
+   "when": "Våren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Fondet er under kommunens eget mål i 2027, og kommunen venter mindre fra havbruksfondet enn den regnet med før. Skal eiendomsskatt starte i 2028, bør takseringen begynne i 2027.",
+    "facts": [
+     "res27",
+     "havbruk",
+     "takst"
+    ]
+   },
+   "options": [
+    {
+     "field": "Inntekt",
+     "title": "Innfør eiendomsskatt fra 2028",
+     "gives": "Kan gi en sikrere inntekt enn havbruksfondet og bygge opp en buffer.",
+     "costs": "Folk og bedrifter må betale mer, samtidig som gebyrene øker. Kommunedirektøren skriver om tydelige politiske signaler om nei i denne valgperioden.",
+     "facts": [
+      "signal",
+      "eskatt",
+      "takst",
+      "havbruk",
+      "gebyr"
+     ]
+    },
+    {
+     "field": "Skole",
+     "title": "Utred å legge ned Alsvåg skole",
+     "gives": "Kan spare noen millioner kroner i året fra 2029.",
+     "costs": "Barn kan få lengre skolevei, og bygda kan miste en møteplass. Kommunedirektøren har det på en ønskeliste, men ikke i budsjettet.",
+     "facts": [
+      "alsvag"
+     ]
+    },
+    {
+     "field": "Eiendom",
+     "title": "Bruk færre bygg, og selg eller riv resten",
+     "gives": "Kan spare over ti millioner kroner i året hvis arealet går ned med nær en tredel, etter analysens anslag.",
+     "costs": "Tar tid, og noen tjenester og lag må flytte.",
+     "facts": [
+      "areal"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvilke bygg skal komme først?",
+   "when": "Før nye lån tas opp i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Forslaget er over kommunens egen grense for gjeld fra 2028. I 2030 skal utbyggingen av institusjoner starte. Kommunen peker på at den har fond som bør trekkes fra gjelden.",
+    "facts": [
+     "tak",
+     "sykehjem",
+     "sparefond"
+    ]
+   },
+   "options": [
+    {
+     "field": "Omsorg",
+     "title": "La plasser til eldre gå foran andre nye bygg",
+     "gives": "Kan gi plass når flere blir gamle.",
+     "costs": "Bo-tun eller andre bygg må vente.",
+     "facts": [
+      "sykehjem",
+      "store"
+     ]
+    },
+    {
+     "field": "Finans",
+     "title": "Hold dere under egen grense for gjeld",
+     "gives": "Kan gi mer penger til skole og omsorg senere.",
+     "costs": "Flere prosjekter må utsettes. Veier og bygg venter alt.",
+     "facts": [
+      "tak",
+      "lan",
+      "utsatt"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal omsorgen klare flere eldre?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Forslaget kutter årsverk ved Elvelund og lager seks korttidsplasser i Lyngveien. Andre sparetiltak er ikke ferdig utformet.",
+    "facts": [
+     "uklart",
+     "elvelund"
+    ]
+   },
+   "options": [
+    {
+     "field": "Tildeling",
+     "title": "Gå gjennom hvem som får hjemmetjenester, og hvor mye",
+     "gives": "Kan gi mer tid til dem med store behov.",
+     "costs": "Noen får mindre hjelp. Forslaget regner alt med strammere praksis.",
+     "facts": [
+      "mange",
+      "praksis"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Samarbeid: Gjør prøven med felles tjenestekontor fast",
+     "gives": "Kan gi et sterkere fagmiljø.",
+     "costs": "Ansvar og økonomi må avklares først.",
+     "facts": [
+      "kontor",
+      "fagmiljo",
+      "pilot"
+     ]
+    },
+    {
+     "field": "Marked",
+     "title": "Selg korttidsplasser til en nabokommune",
+     "gives": "Kan gi betydelige inntekter til driften.",
+     "costs": "Egne innbyggere kan trenge plassene. Forslaget legger alt opp til salg.",
+     "facts": [
+      "salg"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke funnet kommunestyrets vedtak fra desember 2026. Teksten bygger på kommunedirektørens forslag. Formannskapets innstilling ligger i en innsynsportal vi ikke har lest.",
+  "Forslaget bygger på statsbudsjettet fra i høst, uten Stortingets endringer i desember.",
+  "Analysen fra april bruker foreløpige tall for 2025."
+ ],
+ "own_facts": {
+  "fond27": {
+   "source": "ram",
+   "statement": "Kommunedirektøren foreslo å bruke om lag ti millioner kroner av disposisjonsfondet for å få budsjettet for 2027 til å gå opp.",
+   "quotes": [
+    "For å saldere budsjettet har kommunedirektøren sett det nødvendig å foreslå bruk av 10 mill. kroner fra disposisjonsfondet."
+   ]
+  },
+  "brukt": {
+   "source": "ram",
+   "statement": "Netto driftsresultat har vært negativt siden 2023, og kommunen venter minus også i 2026. Fra 2023 til 2025 brukte kommunen over femti millioner kroner av disposisjonsfondet.",
+   "quotes": [
+    "Rapporteringer hittil i år viser at også regnskapet for 2026 vil bli avlagt med negativt netto driftsresultat, men med bedring i resultatet. Som følge av dårlige driftsresultat er det i perioden 2023-2025 brukt 52,8 mill. kr av disposisjonsfondet."
+   ]
+  },
+  "lan": {
+   "source": "tall",
+   "statement": "Renter og avdrag på lån øker i forslaget med mer enn halvparten fra budsjettet for 2026 til 2030.",
+   "quotes": [
+    "| Regnskap 2025 | Oppr. bud. i fjor 2026 | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Renteutgifter | 29 670 | 31 278 | 38 372 | 48 693 | 54 737 | 58 489\nAvdrag på lån | 27 535 | 28 900 | 29 950 | 38 210 | 44 270 | 47 100"
+   ]
+  },
+  "tak": {
+   "source": "mal",
+   "statement": "Kommunens egen grense er at netto lånegjeld ikke bør være høyere enn et fast nivå, målt mot inntektene. Forslaget er over grensen fra 2028 til 2030.",
+   "quotes": [
+    "Netto lånegjeld i prosent av brutto driftsinntekter bør ikke overstige 180 %",
+    "Tabell | KOSTRA 2022 | KOSTRA 2023 | KOSTRA 2024 | KOSTRA 2025 | Budsjett 2026 | Økplan 2027 | Økplan 2028 | Økplan 2029 | Økplan 2030",
+    "Øksnes Kommune | 93,5 % | 103,8 % | 106,3 % | 108,0 % | 129,3 % | 162,7 % | 181,2 % | 191,1 % | 191,2 %"
+   ]
+  },
+  "sparefond": {
+   "source": "mal",
+   "statement": "Kommunen skriver at den har store ubundne investeringsfond, og at de bør trekkes fra når gjelden vurderes.",
+   "quotes": [
+    "Øksnes kommune har ubundne investeringsfond ved inngangen til økonomiplanperioden med 167 mill. kr. Disse bør gå til fratrekk i netto lånegjeld"
+   ]
+  },
+  "res27": {
+   "source": "mal",
+   "statement": "Netto driftsresultat er negativt i forslaget for 2027. Disposisjonsfondet er da under kommunens eget mål på fem prosent.",
+   "quotes": [
+    "Indikatornavn | Målsetting | Økonomiplan 2027 | Økonomiplan 2030",
+    "Netto driftsresultat i % av brutto driftsinntekter | 1,8 % | -1,2 % | 2,5 %",
+    "Disposisjonsfond i % av brutto driftsinntekter | 5,0 % | 3,6 % | 5,5 %"
+   ]
+  },
+  "larere": {
+   "source": "opp",
+   "statement": "Forslaget kutter mellom fire og fem lærerstillinger og en del av en miljøterapeutstilling i grunnskolen.",
+   "quotes": [
+    "I sum legges det opp til å kutte 4,5 lærerstillinger og 0,75 miljøterapautstillinger innenfor grunnskoleområdet."
+   ]
+  },
+  "grupper": {
+   "source": "opp",
+   "statement": "Alsvåg skole går fra fire til tre undervisningsgrupper fra 1. august 2027. Gruppene blir noe større, men innenfor lærernormen.",
+   "quotes": [
+    "Skolen har frem til og med inneværende år vært organisert hovedsklig i fire undervisningsgrupper. Fra 1.8.2027 organiseres skolen i en tredeling. dette vil gi noe større elevgrupper, men fremdeles innenfor vedtatt lærernorm."
+   ]
+  },
+  "alsvag": {
+   "source": "opp",
+   "statement": "Kommunedirektøren har nedlegging av Alsvåg skole på en liste over ønskede tiltak, med en innsparing på noen millioner kroner i året fra 2029. Skolen er likevel med i budsjettet i alle fire årene.",
+   "quotes": [
+    "| Endringskode | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030\nLegge ned drift ved Alsvåg skoleLenke åpnes i Sprettoppvindu | Innsparingstiltak | 0 | -1 600 | -3 800 | -3 800",
+    "Alsvåg skole | 10 511 | 9 583 | 9 896 | 8 138 | 8 149 | 8 149 | 8 149"
+   ]
+  },
+  "gebyr": {
+   "source": "sam",
+   "statement": "Samlet gebyr for vann, avløp og feiing er foreslått opp mer enn en femdel fra 2026 til 2027. Avløp øker mest, med mer enn en tredel. Kommunen venter at det samlede gebyret mer enn dobles fra 2025 til 2030.",
+   "quotes": [
+    "Fra 2026 til 2027 foreslås en samlet gebyrøkning på rundt 21,48 %, hvor avløp øker mest i prosent med 35,99 %.",
+    "I perioden 2025 til 2030 øker samlet gebyr med kr 18 109, fra kr 11 896 i 2025 til kr 30 005 i 2030."
+   ]
+  },
+  "selvkost": {
+   "source": "tall",
+   "statement": "Mer enn halvparten av de nye lånene fra 2027 til 2030 går til det kommunen kaller selvkost. Der skal brukerne betale kostnadene.",
+   "quotes": [
+    "Det er i perioden 2027-2030 lagt opp til økt bruk av lån med ca. 736 mill. kr, fordelt på 340 mill. kr til ordinære investeringer og 396 mill. kr til selvkost."
+   ]
+  },
+  "elvelund": {
+   "source": "hel",
+   "statement": "Forslaget kutter mellom fire og fem årsverk ved Elvelund og bruker tre årsverk på seks nye korttidsplasser i Lyngveien. Kommunen skriver at korttidsplassene er nødvendige for å gjøre endringen.",
+   "quotes": [
+    "Omleggingen ved Elvelund innebærer en reduksjon på 4,25 årsverk.",
+    "Etablering og drift av seks korttidsplasser i Lyngveien krever samtidig en bemanningsøkning tilsvarende 3 årsverk.",
+    "For å kunne gjennomføre denne omleggingen er etablering av seks korttidsplasser i Lyngveien en nødvendig forutsetning."
+   ]
+  },
+  "salg": {
+   "source": "hel",
+   "statement": "Forslaget åpner for å selge plasser i Lyngveien til en nabokommune. Kommunen skriver at det kan gi betydelige inntekter.",
+   "quotes": [
+    "Det foreslås samtidig å legge til rette for salg av plasser i Lyngveien til nabokommune. Dette vil kunne gi betydelige inntekter og bidra til å finansiere driften av tilbudet."
+   ]
+  },
+  "vekst": {
+   "source": "ram",
+   "statement": "Økonomiplanen regner med at folketallet skal øke fram til 1. januar 2030. Kommunen skriver at rammetilskuddet er justert etter dette.",
+   "quotes": [
+    "Rammetilskudd er hentet fra statsbudsjettet og KS sin prognosemodell for skatt og rammetilskudd. Det er justert iht. forventet befolkningsutvikling og sammensetning, jfr. kommunedirektørens målsetting. Det er lagt inn forutsetning at folketallet i perioden skal øke fra dagens 4635 innbyggere pr 01.07.2026 til 4 675 innbyggere per 01.01.2030."
+   ]
+  },
+  "helseram": {
+   "source": "hel",
+   "statement": "Rammen til helse, omsorg og mestring er lavere i 2028 enn i budsjettet for 2026, og den er den samme i 2029 og 2030.",
+   "quotes": [
+    "| Regnskap 2025 | Budsjett 2026 | Rev.budsjett 2026 | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Sum | 251 483 | 239 413 | 242 039 | 237 764 | 230 478 | 230 478 | 230 478"
+   ]
+  },
+  "over": {
+   "source": "hel",
+   "statement": "Helse og omsorg har brukt mer enn rammen de siste fire årene.",
+   "quotes": [
+    "Regnskapet har de siste fire årene ligget over sektorens økonomiske ramme"
+   ]
+  },
+  "uklart": {
+   "source": "hel",
+   "statement": "Helse og omsorg skal spare flere millioner kroner fast fra 2027. Tiltakene er ikke ferdig utformet.",
+   "quotes": [
+    "Helse, omsorg og mestring gis et varig omstillingskrav på 4,0 mill. kroner fra 2027.",
+    "Tiltakene konkretiseres og gevinstberegnes før gjennomføring."
+   ]
+  },
+  "nivaa": {
+   "source": "ana",
+   "statement": "I 2025 brukte Øksnes mindre på grunnskole og mer på pleie og omsorg enn landet, når tallene er justert for behov.",
+   "quotes": [
+    "Utgifter korrigert for\nutgiftsbehov",
+    "Grunnskole                            -6,2 %\nPleie og omsorg                        8,2 %"
+   ]
+  },
+  "mange": {
+   "source": "ana",
+   "statement": "Analysen sier at en svært høy andel av innbyggerne får hjemmetjenester, om lag dobbelt så mange som i landet.",
+   "quotes": [
+    "I Øksnes er det en svært høy andel som får hjemmebaserte tjenester, med 6,5\n     prosent av innbyggeren. Dette er mer enn i alle andre kommuner, og dobbelt så\n     mange som landsgjennomsnittet."
+   ]
+  },
+  "eskatt": {
+   "source": "ram",
+   "statement": "Eiendomsskatt er ikke med i økonomiplanen. Kommunedirektøren viser den som et mulig tiltak hvis kommunestyret vil, og mener det blir svært krevende å bygge opp en buffer uten nye inntekter.",
+   "quotes": [
+    "Kommunedirektøren vurderer samtidig at det vil være svært krevende å bygge opp et tilstrekkelig økonomisk handlingsrom og en nødvendig buffer uten nye inntektskilder. Eiendomsskatt er derfor ikke innarbeidet som en inntektsforutsetning i økonomiplanen for 2027–2030, men er synliggjort som et mulig tiltak som kan innarbeides dersom kommunestyret fatter politisk vedtak om dette."
+   ]
+  },
+  "signal": {
+   "source": "ram",
+   "statement": "Kommunedirektøren skriver at det er gitt tydelige politiske signaler om at det ikke er ønsket å innføre eiendomsskatt i denne valgperioden.",
+   "quotes": [
+    "Det er gitt tydelige politiske signaler om at det ikke ønskes innført eiendomsskatt i inneværende valgperiode."
+   ]
+  },
+  "takst": {
+   "source": "ram",
+   "statement": "Kommunen må taksere eiendommene i god tid, helst året før skatten starter. Kommunedirektørens skisse har skatten med fra 2028.",
+   "quotes": [
+    "Det må derfor foretas retakseringer og kartlegginger i god tid før skatten innføres, helst starte arbeidet med dette et år i forveien. Det foreslås derfor å gjeninnføre eiendomsskatt fra og med 2028"
+   ]
+  },
+  "havbruk": {
+   "source": "ram",
+   "statement": "Kommunen venter lavere inntekter fra havbruksfondet, fordi området gikk fra grønn til gul sone i 2026. Kommunen skriver at eiendomsskatt er en sikrere inntekt.",
+   "quotes": [
+    "Innføring av eiendomsskatt vil kunne erstatte inntekter fra havbruksfondet, og være en mer sikker inntektskilde.",
+    "Vårt område er omgjort fra grønn til gul sone.",
+    "Dette igjen vil resultere i reduserte inntekter fra Havbruksfondet i forhold til hva som er beregnet tidligere."
+   ]
+  },
+  "sykehjem": {
+   "source": "inv",
+   "statement": "Utbygging eller nybygg av institusjoner er ført opp med flere hundre millioner kroner fra 2030 til 2033.",
+   "quotes": [
+    "framtidig utbygging eller nybygg av institusjoner. Sistnevnte er alene lagt inn med 450 mill. kroner i perioden 2030–2"
+   ]
+  },
+  "store": {
+   "source": "inv",
+   "statement": "Bo-tun og silanlegget på Sommarøy er ført opp med store beløp fra 2027 til 2029.",
+   "quotes": [
+    "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Bygging Bo-tun/9644Lenke åpnes i Sprettoppvindu | 5 000 | 50 000 | 35 000 | 0",
+    "Silanlegg Sommarøy/9626-350Lenke åpnes i Sprettoppvindu | 25 000 | 80 000 | 20 000 | 0"
+   ]
+  },
+  "utsatt": {
+   "source": "ram",
+   "statement": "Asfaltering av veier og oppgradering av kommunale bygg er utsatt på grunn av økonomien.",
+   "quotes": [
+    "Med bakgrunn i en anstrengt økonomisk situasjon er flere investeringsprosjekt utsatt i økonomiplanperioden, dette bl.a. asfaltering av veier og oppgradering av kommunale bygg."
+   ]
+  },
+  "areal": {
+   "source": "ana",
+   "statement": "Analysen anslår at kommunen kan spare over ti millioner kroner i året hvis arealet går ned med nær en tredel.",
+   "quotes": [
+    "Øksnes har 32 910 kvm formålsbygg",
+    "Ved å redusere antall kvm 5 kvm vil Øksens ha\n23 000kvm bygg og redusere kostnadene med\nom lag 13 millioner kroner"
+   ]
+  },
+  "kontor": {
+   "source": "kon",
+   "statement": "Andøy, Bø, Lødingen, Sortland og Øksnes utreder et felles tjenestekontor for helse og omsorg. Det er ikke bestemt.",
+   "quotes": [
+    "Andøy, Bø, Lødingen, Sortland og Øksnes utreder muligheten for et felles tjenestekontor for helse- og omsorgstjenester.",
+    "Det er ikke besluttet å etablere et felles tjenestekontor."
+   ]
+  },
+  "fagmiljo": {
+   "source": "kon",
+   "statement": "Kommunen skriver at fagmiljøene er små og sårbare ved sykdom, ferie og bytte av ansatte.",
+   "quotes": [
+    "I dag er fagmiljøene små og sårbare både ved sykdom, ferie og utskifting av ansatte."
+   ]
+  },
+  "lonn": {
+   "source": "ram",
+   "statement": "Pengene til lønnsvekst ligger samlet i en egen post og blir delt ut til sektorene etterpå.",
+   "quotes": [
+    "Lønnsøkningen budsjetteres samlet på felleskonto på hovedansvar 8 og fordeles til sektorene etter at det er gjort beregninger av resultat av lønnsoppgjøret."
+   ]
+  },
+  "pilot": {
+   "source": "hel",
+   "statement": "I forslaget er Øksnes vertskommune for en prøve med felles tjenestekontor. Tre nabokommuner har meldt behov fra 1. januar 2027.",
+   "quotes": [
+    "Tre nabokommuner har meldt behov for bistand til tjenestekontorfunksjonen fra 1. januar 2027. Samarbeidet etableres som en pilot i forlengelsen av prosjektet ILAG Tjenestesamarbeid – felles tjenestekontor, med Øksnes som vertskommune."
+   ]
+  },
+  "praksis": {
+   "source": "hel",
+   "statement": "Strammere vedtakspraksis i tjenestekontoret er alt et av omstillingstiltakene i forslaget.",
+   "quotes": [
+    "Tjenestekontor - Strammere vedtakspraksis og riktigere tjenestenivå"
+   ]
+  },
+  "robekfare": {
+   "source": "sor",
+   "statement": "Statsforvalteren har gitt Øksnes omstillingsmidler og skrev at de også kan bidra til å forebygge en eventuell innmelding i ROBEK.",
+   "quotes": [
+    "For kommunene Hadsel, Hamarøy, Sortland, Sømna og Øksnes kan omstillingsmidlene også bidrag til å forebygge en eventuell innmelding i ROBEK."
+   ]
+  }
+ },
+ "own_sources": {
+  "ram": {
+   "publisher": "Øksnes kommune",
+   "title": "Økonomiplan 2027–2030, kommunedirektørens forslag: Økonomiske rammebetingelser",
+   "url": "https://pub.framsikt.net/2027/oksnes/bm-2027-okonomiplan_2027-2030#/generic/summary/00142074-1703-45e9-bd09-12d05c4d9dfe-cn",
+   "read_on": "2026-12-29"
+  },
+  "tall": {
+   "publisher": "Øksnes kommune",
+   "title": "Økonomiplan 2027–2030, kommunedirektørens forslag: Hovedtallene i budsjettforslaget",
+   "url": "https://pub.framsikt.net/2027/oksnes/bm-2027-okonomiplan_2027-2030#/generic/summary/budsum",
+   "read_on": "2026-12-29"
+  },
+  "mal": {
+   "publisher": "Øksnes kommune",
+   "title": "Økonomiplan 2027–2030, kommunedirektørens forslag: Økonomisk utvikling i planperioden",
+   "url": "https://pub.framsikt.net/2027/oksnes/bm-2027-okonomiplan_2027-2030#/generic/summary/prfrev",
+   "read_on": "2026-12-29"
+  },
+  "opp": {
+   "publisher": "Øksnes kommune",
+   "title": "Økonomiplan 2027–2030, kommunedirektørens forslag: Barn og familie",
+   "url": "https://pub.framsikt.net/2027/oksnes/bm-2027-okonomiplan_2027-2030#/budsa/orgstructuremain/2",
+   "read_on": "2026-12-29"
+  },
+  "hel": {
+   "publisher": "Øksnes kommune",
+   "title": "Økonomiplan 2027–2030, kommunedirektørens forslag: Helse, omsorg og mestring",
+   "url": "https://pub.framsikt.net/2027/oksnes/bm-2027-okonomiplan_2027-2030#/budsa/orgstructuremain/3",
+   "read_on": "2026-12-29"
+  },
+  "sam": {
+   "publisher": "Øksnes kommune",
+   "title": "Økonomiplan 2027–2030, kommunedirektørens forslag: Samfunn og næring",
+   "url": "https://pub.framsikt.net/2027/oksnes/bm-2027-okonomiplan_2027-2030#/budsa/orgstructuremain/6",
+   "read_on": "2026-12-29"
+  },
+  "inv": {
+   "publisher": "Øksnes kommune",
+   "title": "Økonomiplan 2027–2030, kommunedirektørens forslag: Investeringer i økonomiplanen",
+   "url": "https://pub.framsikt.net/2027/oksnes/bm-2027-okonomiplan_2027-2030#/generic/summary/investmentplan",
+   "read_on": "2026-12-29"
+  },
+  "ana": {
+   "publisher": "Øksnes kommune",
+   "title": "Omstilling og kostnadsdrivere, økonomianalyse for Øksnes, april 2026",
+   "url": "https://www.oksnes.kommune.no/_f/p1/if8f31947-3eae-4a44-a3fd-7decf2941f26/okonomianalyse-oksnes_290426_sendt.pdf",
+   "read_on": "2026-12-29"
+  },
+  "kon": {
+   "publisher": "Øksnes kommune",
+   "title": "Kommunene utreder felles tjenestekontor",
+   "url": "https://www.oksnes.kommune.no/nyheter/kommunene-utreder-felles-tjenestekontor.10959.aspx",
+   "read_on": "2026-12-29"
+  },
+  "sor": {
+   "publisher": "Sortland kommune",
+   "title": "Formannskapets innstilling til budsjett 2027 i Sortland, som gjengir brevet fra Statsforvalteren",
+   "url": "https://www.sortland.kommune.no/_f/p4/i0d26f3be-22d0-459b-bd26-aedd20a8c0af/formannskapets-innstilling-budsjett-og-okonomiplan-2027-2030.pdf",
+   "read_on": "2026-12-29"
+  }
+ }
+}

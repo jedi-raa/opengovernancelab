@@ -1,0 +1,414 @@
+{
+ "state": "judged",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "formannskapets innstilling til budsjett for 2027",
+  "dated": "2026-11-24"
+ },
+ "written_on": "2026-12-29",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Budsjettforslaget for 2027 går så vidt i pluss, og riving av den gamle skolen er ikke regnet med",
+  "facts": [
+   "r-netto",
+   "r-ikkemed"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "analyse",
+   "text": "Formannskapet foreslo et netto driftsresultat på under en halv prosent av inntektene i 2027. Det er det som er igjen når drift, renter og avdrag er betalt. Målet i det samme forslaget er to prosent.",
+   "facts": [
+    "r-netto",
+    "r-mal"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Kostnader til å rive den gamle skolebygningen og bygge nytt er ikke med i økonomiplanen. Kommunedirektøren skriver at planen gir et vesentlig mer positivt bilde enn om et større byggeprosjekt var tatt med.",
+   "facts": [
+    "r-ikkemed"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Oppvekst og helse og omsorg skal spare etter forslaget to millioner kroner i året fra 2028. Enhetene skal selv finne ut hvordan.",
+   "facts": [
+    "r-spare"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Oppvekst og helse og omsorg skal spare etter forslaget",
+   "when": "Fra 2027, mer fra 2028",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo å spare én million kroner i 2027 og to millioner årlig fra 2028, likt fordelt på de to områdene. Formannskapet endret ikke dette.",
+    "facts": [
+     "r-spare",
+     "r-endring"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Det kan bli vanskelig å spare på vaktene i helse og omsorg. Kommunedirektøren skriver at en liten øykommune trenger grunnbemanning hele døgnet, også når det er få pasienter.",
+    "facts": [
+     "r-spare",
+     "r-grunn"
+    ]
+   }
+  },
+  {
+   "title": "Renovasjonsgebyret er foreslått økt, og vannavgiften kan også øke",
+   "when": "Renovasjon fra 1. januar 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Formannskapet gikk inn for å øke renovasjonsgebyret med en femtedel. Vannrenseanlegget har for liten kapasitet, og kommunedirektøren la til grunn at vannavgiften dekker renter og avdrag på et nytt.",
+    "facts": [
+     "r-renov",
+     "r-vann"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Husstandene kan få flere økninger etter hverandre. Årsgebyret for vann var høyere enn i landet i 2025.",
+    "facts": [
+     "r-renov",
+     "r-vann",
+     "vanngebyr"
+    ]
+   }
+  },
+  {
+   "title": "Utbygging av fiskerihavna krever penger fra staten",
+   "when": "Når staten bevilger penger",
+   "status": "uavklart",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kystverket skriver at fiskerihavna på Røst er regulert og ferdig prosjektert. Kystverket regner prosjektet som klart til oppstart i 2027, hvis det får penger over statsbudsjettet.",
+    "facts": [
+     "r-havn"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Utbyggingen kan bety mye for øya. Kystverket skriver at mye av fiskeeksporten går med lastebil og ferge, og at innseilingen er problematisk for ferga.",
+    "facts": [
+     "r-ferge"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Resultatet i 2025 var høyere enn det som er foreslått for 2027",
+   "kind": "analyse",
+   "text": "I 2025 var netto driftsresultat {key:net_operating_result:2025} prosent av inntektene, og disposisjonsfondet, kommunens frie sparepenger, var {key:free_reserve:2025} prosent. Begge var høyere enn i landet. Men kommunedirektøren forklarer 2025 hovedsakelig med høyere inntekter, og skriver at den foreløpige veksten fra staten ikke dekker lønns- og prisveksten.",
+   "facts": [
+    "key:net_operating_result:2025",
+    "land:net_operating_result:2025",
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "r-2025",
+    "r-vekst"
+   ]
+  },
+  {
+   "title": "Omsorgen skal spare etter forslaget, mens SSB venter flere av de eldste",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2040} i 2040. SSB venter også at det blir {per80:2040} innbyggere i arbeidsfør alder for hver av dem, mot {per80:2026} i 2026. Det kan gjøre det vanskeligere å finne ansatte og vikarer.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2040",
+    "per80:2026",
+    "per80:2040",
+    "r-spare",
+    "r-turnus"
+   ]
+  },
+  {
+   "title": "Tilsyn og egne svar peker på svake punkter i beredskapen",
+   "kind": "analyse",
+   "text": "DSB fant i 2026 flere avvik og mangler i brann- og redningsvesenet. Kommunen svarer selv at beredskapsplanen ikke inneholder en plan for krisekommunikasjon, og at den helhetlige risikoanalysen ikke er forankret i kommunestyret. Kommunedirektøren skriver at kommunen må vurdere å gå inn i interkommunale løsninger for brannvesenet for å oppfylle lovkravene.",
+   "facts": [
+    "r-brann",
+    "dsb-ku-crisis-communication",
+    "dsb-ku-ros-council",
+    "r-grunn"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva skal skje med den gamle skolebygningen?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Det finnes et vedtak om riving, men 2027 er foreslått brukt til ny utredning. Et nytt bygg kan gi renter og avdrag som ikke ligger i planen. Kommunedirektøren venter at gjelden i 2027 og 2028 er under kommunens eget tak, men klart over nivået KS anbefaler.",
+    "facts": [
+     "r-skole",
+     "r-ikkemed"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Riv, og vent med å bestemme om dere skal bygge nytt",
+     "gives": "Kan fjerne et bygg i svært dårlig stand uten å binde kommunen til et nybygg.",
+     "costs": "Kostnaden til riving ligger ikke i planen, og behovet for lokaler blir stående.",
+     "facts": [
+      "r-skole",
+      "r-ikkemed"
+     ]
+    },
+    {
+     "field": "Kultur",
+     "title": "La lag og foreninger være med og si hvilke lokaler øya trenger",
+     "gives": "Kan gi lokaler som passer behovet bedre.",
+     "costs": "Det tar tid, og bygget kan forfalle videre imens.",
+     "facts": [
+      "r-skole"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal oppvekst og helse og omsorg spare?",
+   "when": "Tidlig i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Beløpene er foreslått, men tiltakene er ikke valgt. Kommunestyret kan be om å få se følgene først.",
+    "facts": [
+     "r-spare"
+    ]
+   },
+   "options": [
+    {
+     "field": "Personell",
+     "title": "Bygg opp faste vikarer på øya",
+     "gives": "Kan gi mindre innleie og overtid.",
+     "costs": "Det er få tilkallingsvikarer i dag, og opplæring kan koste penger først.",
+     "facts": [
+      "r-turnus",
+      "r-spare"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Del tjenester med andre kommuner, slik dere arbeider med for NAV",
+     "gives": "Kan gjøre små tjenester mindre sårbare.",
+     "costs": "Færre fagfolk kan være til stede på Røst, og avtaler tar tid.",
+     "facts": [
+      "r-nav",
+      "r-spare"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Før 2. februar 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Utvalget bak NOU 2026: 12 mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg. For Røst, med {pop:all:2026} innbyggere, er et viktig spørsmål hva som må finnes på øya. Kommunedirektøren kaller folketallet den mest kritiske rammen for kommunens bærekraft.",
+    "facts": [
+     "nou12",
+     "nou-frist",
+     "pop:all:2026"
+    ]
+   },
+   "options": [
+    {
+     "field": "Demokrati",
+     "title": "Send en egen høringsuttalelse om hva et øysamfunn må ha på stedet",
+     "gives": "Kan gi departementet erfaring fra en liten øykommune.",
+     "costs": "Det krever arbeid i en liten administrasjon rett over nyttår.",
+     "facts": [
+      "nou-frist",
+      "r-grunn"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Skriv en felles uttalelse med andre øykommuner",
+     "gives": "Kan veie tyngre og dele på arbeidet.",
+     "costs": "Det som er særlig for Røst, kan bli borte.",
+     "facts": [
+      "nou-frist"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke funnet kommunestyrets budsjettvedtak fra desember 2026. Beløp og gebyrer kan være endret.",
+  "Forslaget bygger på statens tall fra oktober. Etter Stortingets vedtak er rammetilskuddet til Røst litt høyere.",
+  "Vi har ikke funnet ut om staten har bevilget penger til fiskerihavna."
+ ],
+ "own_facts": {
+  "r-netto": {
+   "source": "r-tab",
+   "statement": "Formannskapets forslag gir et lite positivt netto driftsresultat i 2027 og et større i årene etter. I tabellen betyr minus overskudd.",
+   "quotes": [
+    "(Tall i hele 1000 kr) 2025 2026 2027 2028 2029 2030",
+    "9. Sum driftsinntekter -111 438 -100 388 -102 966 -103 193 -99 913 -99 716",
+    "24. NETTO DRIFTSRESULTAT -7 381 -567 -359 -2 844 -2 907 -3 184"
+   ]
+  },
+  "r-mal": {
+   "source": "r-fsk",
+   "statement": "Formannskapet foreslo at netto driftsresultat skal være to prosent av driftsinntektene.",
+   "quotes": [
+    "3.1. Måltall for resultatgrad (netto driftsresultat i % av driftsinntekter): 2,0"
+   ]
+  },
+  "r-skole": {
+   "source": "r-bud",
+   "statement": "Den gamle skolebygningen er i svært dårlig teknisk stand, og det finnes et tidligere politisk vedtak om riving. Kommunedirektøren foreslo å utrede løsninger i 2027 før kommunen binder seg til riving og nybygg, også sett sammen med behovet for kultur- og aktivitetslokaler.",
+   "quotes": [
+    "Den gamle skolebygningen har over tid vært vurdert å være i svært dårlig teknisk stand, og det foreligger et tidligere politisk vedtak om riving.",
+    "Det er også aktuelt å se framtidig bruk av området i sammenheng med behovet for kultur- og aktivitetslokaler.",
+    "Det anbefales derfor å prioritere videre utredning framfor å binde kommunen til riving og nybygg på nåværende tidspunkt."
+   ]
+  },
+  "r-ikkemed": {
+   "source": "r-bud",
+   "statement": "Kostnader til å rive den gamle skolebygningen og bygge nytt er ikke med. Kommunedirektøren skriver at økonomiplanen derfor gir et vesentlig mer positivt bilde enn om et større byggeprosjekt var regnet inn.",
+   "quotes": [
+    "Kostnader til eventuell riving og oppføring av nytt bygg er ikke tatt med.",
+    "Det er derfor viktig å være oppmerksom på at økonomiplanen gir et vesentlig mer positivt bilde av kommunens framtidige økonomiske handlingsrom enn dersom kostnadene ved et større byggeprosjekt hadde vært innarbeidet."
+   ]
+  },
+  "r-spare": {
+   "source": "r-bud",
+   "statement": "Kommunedirektøren foreslo å spare én million kroner i 2027 og to millioner årlig fra 2028, likt fordelt på oppvekst og helse og omsorg. Hver enhet skal selv finne tilpasningene.",
+   "quotes": [
+    "Det foreslås innsparinger på til sammen kr 1 mill. i 2027, økende til kr 2 mill. årlig fra 2028, fordelt likt mellom oppvekst og helse og omsorg.",
+    "Den enkelte enhet har ansvar for å konkretisere og gjennomføre nødvendige tilpasninger innenfor vedtatte rammer, gjeldende fullmakter og lovpålagte krav."
+   ]
+  },
+  "r-endring": {
+   "source": "r-fsk",
+   "statement": "Formannskapet fulgte kommunedirektørens innstilling med noen endringer. Innsparingene i oppvekst og helse og omsorg er ikke blant endringene.",
+   "quotes": [
+    "Som kommunedirektørens innstilling men med følgende endringer:"
+   ]
+  },
+  "r-grunn": {
+   "source": "r-bud",
+   "statement": "Kommunedirektøren skriver at Røst trenger en grunnbemanning hele døgnet også når det er få pasienter og brukere, og at det begrenser muligheten for å redusere bemanningen.",
+   "quotes": [
+    "Som liten øykommune har Røst behov for en grunnbemanning som ivaretar døgnkontinuerlig drift og nødvendig beredskap, uavhengig av kortvarige variasjoner i antall pasienter og brukere. Dette begrenser mulighetene for å redusere bemanningen i perioder med lavere belegg."
+   ]
+  },
+  "r-2025": {
+   "source": "r-bud",
+   "statement": "Kommunedirektøren forklarer resultatet i 2025 hovedsakelig med høyere inntekter.",
+   "quotes": [
+    "Hovedårsaken til resultatet i 2025 skyldes høyere inntekter."
+   ]
+  },
+  "r-vekst": {
+   "source": "r-bud",
+   "statement": "Kommunedirektøren skriver at den foreløpige veksten i overføringene fra staten ikke dekker forventet lønns- og prisvekst.",
+   "quotes": [
+    "De foreløpige statlige overføringene viser en begrenset inntektsvekst som ikke kompenserer for forventet lønns- og prisvekst."
+   ]
+  },
+  "r-renov": {
+   "source": "r-fsk",
+   "statement": "Formannskapet gikk i november inn for å øke renovasjonsgebyret med en femtedel fra 1. januar 2027.",
+   "quotes": [
+    "økes renovasjonsgebyrer i Røst kommune med 20 % med virkning fra 01.01.2027"
+   ]
+  },
+  "r-vann": {
+   "source": "r-bud",
+   "statement": "Vannrenseanlegget har ikke nok kapasitet. Kommunedirektøren la til grunn at renter og avdrag på et nytt anlegg dekkes gjennom vannavgiften.",
+   "quotes": [
+    "Dagens renseanlegg har ikke nok kapasitet til å møte behovet.",
+    "Det forutsettes her at renter og avdrag dekkes inn ved endring i vannavgift."
+   ]
+  },
+  "r-ferge": {
+   "source": "r-port",
+   "statement": "Kystverket skriver at innseilingen er problematisk for ferga, og at store mengder av fiskeeksporten fra Røst går med lastebil og ferge.",
+   "quotes": [
+    "For ferga er innseilingen problematisk, og snuarealet ved fergeleiet svært begrenset.",
+    "Store mengder av fiskeeksporten fra Røst skjer via lastebiler og ferga."
+   ]
+  },
+  "r-brann": {
+   "source": "r-bud",
+   "statement": "DSB førte tilsyn i 2026 og fant flere avvik og mangler i brann- og redningsvesenet. Kommunedirektøren skriver at kommunen må vurdere interkommunale løsninger for å oppfylle lovkravene.",
+   "quotes": [
+    "Det har også vært gjennomført tilsyn fra DSB i 2026, hvor det er avdekket flere avvik og mangler i brann og redningsvesenet. Deler av disse er av en slik art at man må vurdere å tilslutte seg interkommunale løsninger for å oppfylle lovkravene."
+   ]
+  },
+  "r-nav": {
+   "source": "r-bud",
+   "statement": "NAV Røst har én ansatt fysisk til stede. Kommunen arbeider med et vertskommunesamarbeid om de kommunale NAV-tjenestene, og en avtale må behandles politisk.",
+   "quotes": [
+    "NAV Røst har per 2026 en sårbar bemanningssituasjon med kun én ansatt fysisk til stede.",
+    "Røst kommune arbeider derfor i 2026 med å etablere et vertskommunesamarbeid for de kommunale NAV-tjenestene. En ny avtale skal behandles politisk før den eventuelt kan tre i kraft."
+   ]
+  },
+  "r-turnus": {
+   "source": "r-bud",
+   "statement": "Røst har få tilkallingsvikarer, og kommunen vil styrke tilgangen på dem og redusere innleie og overtid.",
+   "quotes": [
+    "Styrke tilgangen på tilkallingsvikarer og redusere behovet for ekstern innleie og overtid."
+   ]
+  },
+  "r-havn": {
+   "source": "r-kyst",
+   "statement": "Kystverket skriver at fiskerihavna på Røst er regulert og ferdig prosjektert, og at oppstart krever penger over statsbudsjettet.",
+   "quotes": [
+    "Tiltaket er nå regulert og ferdigprosjektert.",
+    "Oppstart forutsetter bevilgning over statsbudsjettet."
+   ]
+  }
+ },
+ "own_sources": {
+  "r-bud": {
+   "publisher": "Røst kommune",
+   "title": "Årsbudsjett 2027 og økonomiplan 2027–2030, kommunedirektørens forslag",
+   "url": "https://rost.kommune.no/_f/p2/ibbe5e33e-87d1-4232-96d0-f27d7e9808e8/arsbudsjett-2027-og-okonomiplan-2027-2030-rev2.pdf",
+   "read_on": "2026-12-29"
+  },
+  "r-fsk": {
+   "publisher": "Røst kommune",
+   "title": "Møteprotokoll, formannskapet 24. november 2026",
+   "url": "https://rost.kommune.no/_f/p2/ia13594e5-4dd8-499c-82b5-ae0d6ba54276/moteprotokoll-fsk241126.pdf",
+   "read_on": "2026-12-29"
+  },
+  "r-tab": {
+   "publisher": "Røst kommune",
+   "title": "Budsjettskjemaer etter formannskapets vedtak 24. november 2026",
+   "url": "https://rost.kommune.no/_f/p2/i813808d4-cff8-49d1-81cc-fca06dd2e07a/forskriftsskjemaer-formannskapets-vedtak.pdf",
+   "read_on": "2026-12-29"
+  },
+  "r-port": {
+   "publisher": "Kystverket",
+   "title": "Kystverkets porteføljeprioritering for 2026",
+   "url": "https://www.kystverket.no/contentassets/19c1c10084fe40e78e25e6fafb7d609f/kystverkets-portefoljeprioritering-for-2026.pdf",
+   "read_on": "2026-12-29"
+  },
+  "r-kyst": {
+   "publisher": "Kystverket",
+   "title": "Innseiling Røst",
+   "url": "https://www.kystverket.no/utbygging/farleds--og-fiskerihavnprosjekt/store-prosjekt/innseilingrost/",
+   "read_on": "2026-12-29"
+  }
+ }
+}

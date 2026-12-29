@@ -1,0 +1,521 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "kommunedirektørens forslag til budsjett og økonomiplan",
+  "dated": "2026-11-05"
+ },
+ "written_on": "2026-12-29",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Kommunedirektøren foreslo færre senger på Sollia. SSB venter flere på 80 år og eldre.",
+  "facts": [
+   "senger",
+   "pop:80+:2026",
+   "pop:80+:2030"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunedirektøren skriver at Skiptvet styrer mot trangere tider. Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, ligger i forslaget under kommunens egen regel hvert år til 2030.",
+   "facts": [
+    "trangt",
+    "ndr"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Disposisjonsfondet, altså reserven, var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet.",
+   "facts": [
+    "key:free_reserve:2025",
+    "land:free_reserve:2025"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere må velge om hallen på Kirkelund skal bygges, hvor mange omsorgsplasser dere trenger, og hva dere vil svare om små kommuner.",
+   "facts": [
+    "hall",
+    "senger",
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "nou12",
+    "nou-frist"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Færre senger på Sollia og ny drift i Torggården",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo fire færre senger i drift på Sollia, som et midlertidig tiltak. Belegget har vært om lag to tredeler i 2026. Torggården bofellesskap skal gå fra døgnbemanning til oppfølging på dag og kveld. Om natten skal hjemmesykepleien rykke ut.",
+    "facts": [
+     "senger",
+     "torg"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. Avtal på forhånd hva som skal til for å åpne sengene.",
+    "facts": [
+     "senger",
+     "pop:80+:2026",
+     "pop:80+:2030"
+    ]
+   }
+  },
+  {
+   "title": "Buss for tog på Østre linje",
+   "when": "Fram til sommeren 2027, kanskje til desember",
+   "status": "vedtatt",
+   "until": "2027-12-31",
+   "fact": {
+    "kind": "fakta",
+    "text": "Togene mellom Oslo, Mysen og Rakkestad skal erstattes med buss fram til sommeren. Det kan bli forlenget til desember 2027.",
+    "facts": [
+     "tog"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Ordførerne langs linjen skriver at mange trenger toget til jobb og skole. Avklar hvem i Skiptvet som rammes.",
+    "facts": [
+     "togbruk"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Utvalget bak NOU 2026: 12 mener at små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg. Det anbefaler også å flytte legevakten til spesialisthelsetjenesten.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Skiptvet har {pop:all:2026} innbyggere og kjøper legevakt fra Indre Østfold.",
+    "facts": [
+     "pop:all:2026",
+     "legevakt"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Budsjettet regner med mer vekst enn SSB venter",
+   "kind": "analyse",
+   "text": "Forslaget bygger på én prosent flere innbyggere. SSB venter at folketallet går fra {pop:all:2026} i 2026 til {pop:all:2030} i 2030, som er lavere vekst per år. Kommunen skriver også at den trenger en permanent utslippstillatelse for å kunne bygge flere boliger.",
+   "facts": [
+    "vekst",
+    "pop:all:2026",
+    "pop:all:2030",
+    "utslipp"
+   ]
+  },
+  {
+   "title": "Helse skal klare seg med mindre i 2028",
+   "kind": "analyse",
+   "text": "I forslaget faller rammen til helse og mestring med nær sju millioner kroner fra 2027 til 2028. Det er blant annet lagt inn mindre til ressurskrevende brukere, og den utgiften kaller kommunedirektøren usikker. Ved utgangen av august 2026 hadde området brukt over fire millioner mer enn budsjettert så langt.",
+   "facts": [
+    "ramme",
+    "grunner",
+    "usikre",
+    "over"
+   ]
+  },
+  {
+   "title": "Vannet er dyrt, og avtalen om det er sagt opp",
+   "kind": "analyse",
+   "text": "Skiptvets årsgebyr for vann var høyere enn i landet i 2025, og en større andel av vannet lakk ut. Avtalen om å kjøpe vann fra Indre Østfold er sagt opp. Administrasjonen finner det lite sannsynlig å få billigere vann på annen måte.",
+   "facts": [
+    "vanngebyr",
+    "lekk",
+    "vann"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Skal dere bygge ny hall på Kirkelund?",
+   "when": "Når forprosjektet er klart",
+   "why": {
+    "kind": "analyse",
+    "text": "Hallen er satt til nær hundre millioner kroner, det meste i 2028. Med klasserom kan skolen samles på ett sted. SSB venter at tallet på barn fra 6 til 15 år går fra {pop:6-15:2026} i 2026 til {pop:6-15:2030} i 2030. Kommunen venter at renter og avdrag øker, men at gjelden holder seg under dens egen grense.",
+    "facts": [
+     "hall",
+     "ettbygg",
+     "pop:6-15:2026",
+     "pop:6-15:2030",
+     "gjeldsregel",
+     "rente"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Bygg hallen med klasserom, som i forslaget",
+     "gives": "Kan samle skolen. Det kan gi innsparing fra 2028.",
+     "costs": "Gir mer gjeld mens flere lån mister rentebindingen. Prisen kan være usikker.",
+     "facts": [
+      "hall",
+      "stordrift",
+      "rente",
+      "usikre"
+     ]
+    },
+    {
+     "field": "Skole",
+     "title": "Regn først på klasserom uten ny hall",
+     "gives": "Kan samle skolen for mindre penger når elevtallet går ned.",
+     "costs": "Idretten får ikke hallen, og garderobene i svømmehallen må løses for seg.",
+     "facts": [
+      "hall",
+      "ettbygg",
+      "pop:6-15:2030"
+     ]
+    },
+    {
+     "field": "Eierskap",
+     "title": "Vurder å selge aksjer i Østfold Energi for å låne mindre",
+     "gives": "Kan dempe utgiftene til renter og avdrag.",
+     "costs": "Dere gir fra dere mulig utbytte.",
+     "facts": [
+      "inntekt",
+      "rente"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvor mange omsorgsplasser trenger dere fram mot 2030?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "For hver innbygger på 80 år og eldre er det {per80:2026} innbyggere fra 19 til 66 år i 2026. SSBs framskriving gir {per80:2030} i 2030. Kommunedirektøren vil utrede å samle heldøgnsomsorgen ved Sollia.",
+    "facts": [
+     "per80:2026",
+     "per80:2030",
+     "samle"
+    ]
+   },
+   "options": [
+    {
+     "field": "Helse",
+     "title": "Sett en grense for belegg eller ventetid som åpner sengene",
+     "gives": "Kan gjøre kuttet tryggere for eldre.",
+     "costs": "Dere må ha penger og folk klare på kort varsel.",
+     "facts": [
+      "senger"
+     ]
+    },
+    {
+     "field": "Forebygging",
+     "title": "Bruk en del av innsparingen på hverdagsmestring",
+     "gives": "Kan hjelpe flere til å klare seg hjemme lenger.",
+     "costs": "Mindre går til å bedre økonomien, og virkningen er usikker.",
+     "facts": [
+      "mestring",
+      "senger"
+     ]
+    },
+    {
+     "field": "Bolig",
+     "title": "Samle tilbudene ved Sollia trinn for trinn",
+     "gives": "Kan gi bedre bruk av ansatte og lokaler.",
+     "costs": "Beboere kan måtte flytte. Hver flytting må vurderes for seg.",
+     "facts": [
+      "samle",
+      "torg"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva vil Skiptvet svare om små kommuner?",
+   "when": "Innen 2. februar 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Utvalget tar opp både små kommuner og legevakten, som dere kjøper av naboen.",
+    "facts": [
+     "nou12",
+     "nou-frist",
+     "legevakt"
+    ]
+   },
+   "options": [
+    {
+     "field": "Demokrati",
+     "title": "Si at Skiptvet vil bestå, og vis hvordan omsorgen kan bemannes",
+     "gives": "Kan bevare lokal styring og kort vei til tjenestene.",
+     "costs": "Dere må vise hvordan en liten kommune med lav reserve skal klare det.",
+     "facts": [
+      "nou12",
+      "key:free_reserve:2025"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Skriv et felles svar med nabokommunene",
+     "gives": "Kan vise hva samarbeidet om legevakt gir i dag.",
+     "costs": "Naboene kan ønske noe annet, og fristen er kort.",
+     "facts": [
+      "legevakt",
+      "nou-frist"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kommunestyret skulle etter planen vedta budsjettet 15. desember 2026. Vi har ikke funnet vedtaket eller formannskapets innstilling. Noe kan være avgjort på en annen måte.",
+  "Vi har ikke funnet hvor mange fra Skiptvet som bruker toget på Østre linje."
+ ],
+ "own_facts": {
+  "ndr": {
+   "source": "s-utv",
+   "statement": "I forslaget ligger netto driftsresultat under kommunens egen handlingsregel i hele planperioden.",
+   "quotes": [
+    "Vi har sett over tid at driftsresultatet vårt er bedret fra de svake årene 2022–2023, men det ligger gjennom hele planperioden under handlingsregelen på 1,75 prosent."
+   ]
+  },
+  "trangt": {
+   "source": "s-forord",
+   "statement": "Kommunedirektøren skriver at kommunen styrer mot trangere tider, og foreslår tiltak.",
+   "quotes": [
+    "Vi ser at vi styrer mot trangere tider i årene som kommer."
+   ]
+  },
+  "senger": {
+   "source": "s-helse",
+   "statement": "Kommunedirektøren foreslo fire færre senger i drift på Sollia i 2027. Tiltaket er kalt midlertidig. Belegget har vært om lag to tredeler i 2026.",
+   "quotes": [
+    "Gjennomsnittlig belegg ved Sollia i 2026 har vært 66 prosent, med særlig mye ledig kapasitet ved to enheter.",
+    "Samlet innebærer dette en reduksjon på fire senger, til 28 senger i drift.",
+    "I 2027 legges det opp til en midlertidig reduksjon i antall institusjonssenger i drift."
+   ]
+  },
+  "torg": {
+   "source": "s-helse",
+   "statement": "Kommunedirektøren foreslo å bytte døgnbemanningen i Torggården bofellesskap med ambulant oppfølging på dag og kveld. Om natten skal hjemmesykepleien rykke ut.",
+   "quotes": [
+    "Det foreslås å endre driftsformen ved Torggården bofellesskap fra døgnbemanning til ambulant oppfølging på dag og kveld. Hvilende nattevakt avvikles, og nattlige behov ivaretas gjennom oppkall til våken nattevakt i hjemmesykepleien."
+   ]
+  },
+  "ramme": {
+   "source": "s-helse",
+   "statement": "Rammen til helse og mestring faller i forslaget fra 2027 til 2028 med nær sju millioner kroner.",
+   "quotes": [
+    "Beskrivelse tiltak | Tiltak | Avdeling | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Ramme 2027-2030 |  |  | 123 032 | 116 272 | 116 272 | 117 122"
+   ]
+  },
+  "grunner": {
+   "source": "s-helse",
+   "statement": "I forslaget er det lagt inn mindre penger til ressurskrevende brukere i 2028 enn i 2027, og større innsparinger på Torggården og samling av aktivitetssentre.",
+   "quotes": [
+    "Avvikle drift Torggården og over på ambulerende virksomhetLenke åpnes i sprettoppvindu |  | Helse og mestring | -1 000 | -2 000 | -2 000 | -2 000",
+    "Effekt av å samle Borgund og RingenLenke åpnes i sprettoppvindu |  | Helse og mestring | 0 | -1 000 | -1 000 | -1 000",
+    "Økte kostnader ressurskrevende brukereLenke åpnes i sprettoppvindu |  | Helse og mestring | 4 000 | 1 000 | 1 000 | 1 000"
+   ]
+  },
+  "usikre": {
+   "source": "s-svar",
+   "statement": "Kommunedirektøren nevner blant annet salg av eiendom, prisen på ny idrettshall, ressurskrevende brukere og bemanning i helse som usikre punkter.",
+   "quotes": [
+    "Salg av fast eiendom til budsjettert salgspris kan være et usikkerhetsmoment i dagens eiendomsmarked.",
+    "Vi mener at vi har budsjettert riktig ift ny idrettshall, men også her kan det hefte usikkerhet for tallene som er oppført i økonomiplanperioden.",
+    "På driftssiden hefter det usikkerhet rundt ressurskrevende brukere."
+   ]
+  },
+  "over": {
+   "source": "s-tert",
+   "statement": "Ved utgangen av august 2026 hadde helse og mestring brukt over fire millioner kroner mer enn budsjettert så langt. Kommunen hadde samlet brukt mindre enn budsjettert, og ventet balanse for året.",
+   "quotes": [
+    "| Budsjett hiå. 2026 | Regnskap hiå. 2026 | Avvik hiå. | Budsjett 2026 | Årsprognose | Prognose årsavvik",
+    "Helse og mestring | 79 009 | 83 621 | -4 612 | 112 664 | 112 664 | 0",
+    "Sum disponering | 218 066 | 211 573 | 6 493 | 325 334 | 325 334 | 0"
+   ]
+  },
+  "hall": {
+   "source": "s-inv",
+   "statement": "Forslaget har nær hundre millioner kroner til ny idrettshall med garderober og mulighet for klasserom for de to yngste klassene og SFO. Det meste ligger i 2028. Kommunestyret må vedta prosjektet særskilt.",
+   "quotes": [
+    "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30",
+    "Ny idrettshall med garderober og mulighet for klasserom for 1. og 2. klasse samt SFOLenke åpnes i Sprettoppvindu | 2 500 | 62 500 | 25 000 | 0 | 90 000",
+    "For at prosjektet skal realiseres, må det imidlertid vedtas av kommunestyret."
+   ]
+  },
+  "ettbygg": {
+   "source": "s-forord",
+   "statement": "Med hallen kan Skiptvetskolen samles i «ett bygg», skriver kommunedirektøren.",
+   "quotes": [
+    "Hvis kommunestyret velger å gå videre med et slikt prosjekt vil vi kunne samle Skiptvetskolen 1-10 i “ett bygg”."
+   ]
+  },
+  "stordrift": {
+   "source": "s-opp",
+   "statement": "Forslaget regner med innsparing fra stordriftsfordeler i skolen fra 2028.",
+   "quotes": [
+    "Stordriftsfordeler Skiptvetskolen 1-10Lenke åpnes i sprettoppvindu |  | Oppvekst | 0 | -1 000 | -2 500 | -2 500",
+    "Beskrivelse tiltak | Tiltak | Avdeling | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030"
+   ]
+  },
+  "rente": {
+   "source": "s-utv",
+   "statement": "Kommunen venter at renter og avdrag på investeringslån øker fra 2027 til slutten av perioden. Rentebindingen på flere lån opphører de neste tre årene.",
+   "quotes": [
+    "Kommunen vil betale rundt 33,3 mill. kr i renter og avdrag på investeringslån i 2027 og vil øke til 39,3 mill. kr i slutten perioden.",
+    "I løpet av neste 3 år vil rentebindingen på flere lån opphøre og det må vurderes ved hvert låneopptak om nye lån skal tas opp med flytende eller fast rente."
+   ]
+  },
+  "gjeldsregel": {
+   "source": "s-inv",
+   "statement": "Lånegjelden ligger i forslaget under kommunens egen grense i hele planperioden.",
+   "quotes": [
+    "Handlingsregelen legger til grunn at lånegjelden ikke bør overstige 120 prosent av driftsinntektene. Skiptvet ligger under denne grensen i hele planperioden."
+   ]
+  },
+  "vekst": {
+   "source": "s-utv",
+   "statement": "Budsjettforslaget bygger på én prosent befolkningsvekst.",
+   "quotes": [
+    "Det er lagt 1 % befolkningsvekst i tråd med samfunnsplanen."
+   ]
+  },
+  "utslipp": {
+   "source": "s-plt",
+   "statement": "Kommunen har en midlertidig utslippstillatelse og vil ha en permanent, slik at det blir mulig med mer boligbygging.",
+   "quotes": [
+    "Hovedfokus er å få på plass en permanent utslippstillatelse, slik at det blir mulig med ytterligere boligbygging i kommunen.",
+    "Vi har i dag en midlertidig utslippstillatelse, og må derfor gjennomføre nødvendige tiltak på renseanlegg og ledningsnett for å oppnå rensegrad som tilfredsstiller Statsforvalterens krav."
+   ]
+  },
+  "vann": {
+   "source": "s-plt",
+   "statement": "Avtalen med Indre Østfold om drikkevann er sagt opp. Administrasjonen finner det lite sannsynlig å få billigere vann på annen måte, og foreslår en ny avtale mens alternativer vurderes videre.",
+   "quotes": [
+    "Avtalen med Indre Østfold kommune om levering av drikkevann er sagt opp, og det arbeides med å finne alternative løsninger.",
+    "Vi foreslår i inngå ny avtale med IØK i løpet av ett år eller to, men at vi samtidig fortsetter arbeidet med å se på alternative løsninger for produksjon eller levering av vann.",
+    "Vurderingene så langt viser at den er lite sannsynlig å finne billigere måter å sikre tilstrekkelig mengde trygt drikkevann til kommunen en leveranse fra IØK."
+   ]
+  },
+  "tog": {
+   "source": "s-tog",
+   "statement": "Togene på Østre linje skal erstattes med buss fram til sommeren. Det kan bli forlenget til desember 2027.",
+   "quotes": [
+    "Bakgrunnen for møtet er beslutningen om å innstille togtrafikken på Østre linje mellom Oslo, Mysen og Rakkestad.",
+    "Togtilbudet på Østfoldbanens østre linje, linje R22, skal erstattes med buss frem til sommeren. Innstillingen kan bli forlenget til desember 2027."
+   ]
+  },
+  "togbruk": {
+   "source": "s-tog",
+   "statement": "Ordførerne skriver at mange er avhengige av toget til jobb og skole, og ber om at alternativer blir vurdert.",
+   "quotes": [
+    "Mange er avhengige av toget for å komme seg til jobb, skole og andre aktiviteter i Oslo-området og resten av Østlandet.",
+    "De ber også om at alternative løsninger blir vurdert grundig."
+   ]
+  },
+  "inntekt": {
+   "source": "s-forord",
+   "statement": "Kommunedirektøren peker på salg av aksjer i Østfold Energi, ny energiproduksjon og eiendomsskatt på bolig og fritidsbolig som mulige inntekter.",
+   "quotes": [
+    "Vi kan som enkelte nabokommuner vurdere å selge aksjer i Østfold Energi, det vil gi en inntekt som igjen kan dempe gjeldskostnadene våre.",
+    "En annen mulighet er å si ja til eiendomsskatt på bolig og fritidsboliger."
+   ]
+  },
+  "samle": {
+   "source": "s-helse",
+   "statement": "Kommunedirektøren vil utrede å samle heldøgnsomsorgen under én ledelse med Sollia-tunet som tyngdepunkt. Flytting er ikke besluttet.",
+   "quotes": [
+    "Kommunedirektøren vil utrede hvordan heldøgnsomsorgen kan samles under én ledelse, med Sollia-tunet som felles tyngdepunkt.",
+    "Flytting, endret boligstatus, ombygging og eiendomsdisponering er ikke lagt til grunn som besluttede tiltak"
+   ]
+  },
+  "mestring": {
+   "source": "s-helse",
+   "statement": "Kommunen vil styrke tjenesten for hverdagsmestring i planperioden.",
+   "quotes": [
+    "Hverdagsmestringstjenesten styrkes i økonomiplanperioden."
+   ]
+  },
+  "legevakt": {
+   "source": "s-helse",
+   "statement": "Skiptvet kjøper døgnplasser og legevakt fra Indre Østfold.",
+   "quotes": [
+    "Kommunen kjøper 50 døgnplasser KAD i Indre Østfold, helsehus og legevaktstjenester ved Indre Østfold mandag til fredag kveld og natt, samt helger/helligdager."
+   ]
+  }
+ },
+ "own_sources": {
+  "s-forord": {
+   "publisher": "Skiptvet kommune",
+   "title": "Kommunedirektørens forslag til budsjett og økonomiplan 2027–2030, forord",
+   "url": "https://pub.framsikt.net/2027/skiptvet/bm-2027-budsjett_2027_2030#/generic/summary/introduction/7ee408cc-7f5a-4d69-baa2-a489ef0647fd-cn",
+   "read_on": "2026-12-29"
+  },
+  "s-utv": {
+   "publisher": "Skiptvet kommune",
+   "title": "Kommunedirektørens forslag til budsjett og økonomiplan 2027–2030, økonomisk utvikling",
+   "url": "https://pub.framsikt.net/2027/skiptvet/bm-2027-budsjett_2027_2030#/generic/summary/prfrev",
+   "read_on": "2026-12-29"
+  },
+  "s-helse": {
+   "publisher": "Skiptvet kommune",
+   "title": "Kommunedirektørens forslag til budsjett og økonomiplan 2027–2030, helse og mestring",
+   "url": "https://pub.framsikt.net/2027/skiptvet/bm-2027-budsjett_2027_2030#/budsa/orgstructuremain/31",
+   "read_on": "2026-12-29"
+  },
+  "s-plt": {
+   "publisher": "Skiptvet kommune",
+   "title": "Kommunedirektørens forslag til budsjett og økonomiplan 2027–2030, plan, landbruk og teknikk",
+   "url": "https://pub.framsikt.net/2027/skiptvet/bm-2027-budsjett_2027_2030#/budsa/orgstructuremain/41",
+   "read_on": "2026-12-29"
+  },
+  "s-inv": {
+   "publisher": "Skiptvet kommune",
+   "title": "Kommunedirektørens forslag til budsjett og økonomiplan 2027–2030, investeringer",
+   "url": "https://pub.framsikt.net/2027/skiptvet/bm-2027-budsjett_2027_2030#/generic/summary/investmentplan",
+   "read_on": "2026-12-29"
+  },
+  "s-svar": {
+   "publisher": "Skiptvet kommune",
+   "title": "Kommunedirektørens forslag til budsjett og økonomiplan 2027–2030, politiske spørsmål og svar",
+   "url": "https://pub.framsikt.net/2027/skiptvet/bm-2027-budsjett_2027_2030#/generic/summary/introduction/aed9c7c6-3b81-465c-8d13-489185673502-cn",
+   "read_on": "2026-12-29"
+  },
+  "s-opp": {
+   "publisher": "Skiptvet kommune",
+   "title": "Kommunedirektørens forslag til budsjett og økonomiplan 2027–2030, oppvekst",
+   "url": "https://pub.framsikt.net/2027/skiptvet/bm-2027-budsjett_2027_2030#/budsa/orgstructuremain/21",
+   "read_on": "2026-12-29"
+  },
+  "s-tert": {
+   "publisher": "Skiptvet kommune",
+   "title": "Tertialrapport 2 2026",
+   "url": "https://pub.framsikt.net/2026/skiptvet/mr-202608-tertialrapport_2_2026-1#/generic/summary/decisions",
+   "read_on": "2026-12-29"
+  },
+  "s-tog": {
+   "publisher": "Skiptvet kommune",
+   "title": "Krisemøte med samferdselsministeren om togtrafikken på østre linje, 21. desember 2026",
+   "url": "https://www.skiptvet.kommune.no/nyhetsarkiv/nyheter/2026-12-21-krisemote-med-samferdselsministeren-om-togtrafikken-pa-ostre-linje",
+   "read_on": "2026-12-29"
+  }
+ }
+}

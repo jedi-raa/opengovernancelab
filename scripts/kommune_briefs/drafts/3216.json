@@ -1,0 +1,572 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "formannskapets innstilling til budsjett for 2027",
+  "dated": "2026-11-23"
+ },
+ "written_on": "2026-12-29",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Rådmannens plan har ingen nye lån til investeringer i 2027 og 2028. Så kommer regningen for nye omsorgsboliger, og i 2030 går gjelden over kommunens eget tak.",
+  "facts": [
+   "v-lan",
+   "v-boligar",
+   "v-tak"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Formannskapet sluttet seg 23. november 2026 til rådmannens forslag til budsjett for 2027, med to tillegg. Kommunestyret skulle behandle saken 14. desember.",
+   "facts": [
+    "v-innst",
+    "v-kst"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. I forslaget er det positivt hvert år, men under kommunens eget mål alle de fire årene.",
+   "facts": [
+    "v-res"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Disposisjonsfondet, kommunens sparepenger, var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Lånegjelden var {key:net_loan_debt:2025} prosent, mot {land:net_loan_debt:2025}.",
+   "facts": [
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "key:net_loan_debt:2025",
+    "land:net_loan_debt:2025"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Tre valg peker seg ut: hvordan omsorgsboligene skal bygges, hvordan regningen fra 2031 skal betales, og hva som skal skje med Grevlingen ungdomsskole.",
+   "facts": [
+    "v-bolig",
+    "v-2031",
+    "v-grev"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Nye omsorgsboliger samles i Vestby nord",
+   "when": "2027 til 2030",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Rådmannen foreslo å samle nye boliger med heldøgns omsorg i Vestby nord, i stedet for ved Steinløkka og Speiderveien. Det meste av pengene er ført opp i 2029.",
+    "facts": [
+     "v-bolig",
+     "v-boligar"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. Med denne planen kommer mye av byggingen sent i perioden.",
+    "facts": [
+     "pop:80+:2026",
+     "pop:80+:2030",
+     "v-boligar"
+    ]
+   }
+  },
+  {
+   "title": "De siste leilighetene på Solhøy skal åpne",
+   "when": "2027",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Leilighetene er for personer med demens eller kognitiv svikt. Kommunestyret har flyttet penger dit fra den forsterkede skjermede enheten på sykehjemmet, som blir del av en annen avdeling.",
+    "facts": [
+     "v-solhoy",
+     "v-skjermet"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Rådmannen skriver at enheten fjernet behovet for å kjøpe spesialplasser utenfor kommunen. Følg med på om det fortsatt holder etter omleggingen.",
+    "facts": [
+     "v-kjop",
+     "v-skjermet"
+    ]
+   }
+  },
+  {
+   "title": "Legevakten blir dyrere",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Moss har bygget nye lokaler til den felles legevakten. Husleien øker, og Vestby må betale flere millioner kroner mer i året.",
+    "facts": [
+     "v-legevakt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Et statlig utvalg anbefaler å flytte ansvaret for legevakt til spesialisthelsetjenesten. Høringsfristen er 2. februar 2027. Spør Moss hva som skjer med husleien hvis ansvaret flyttes.",
+    "facts": [
+     "nou12",
+     "nou-frist",
+     "v-legevakt"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Salg av eiendom utsetter lånene",
+   "kind": "analyse",
+   "text": "Investeringsfondet betaler det meste av investeringene i 2027 og 2028. Etter det er det ikke ført opp mer bruk av fondet, og kommunen må låne. Planen regner også med salg av tomter i sentrum, og salget av skoletomta er skjøvet til 2029. Blir det forsinket igjen, kan lånebehovet øke.",
+   "facts": [
+    "v-fond",
+    "v-lan",
+    "v-egen",
+    "v-tomt"
+   ]
+  },
+  {
+   "title": "Målet er senket, men nås likevel ikke",
+   "kind": "analyse",
+   "text": "Kommunestyret senket målet for driftsresultatet i forrige plan. Forslaget ligger under også det nye målet. En generell reserve er noe av grunnen: uten den ville 2027 nådd målet. Reserven kan trengs. I 2026 kom skatten inn lavere enn budsjettert i alle de åtte første månedene, og kommunalområdene ventet et merforbruk.",
+   "facts": [
+    "v-senket",
+    "v-res",
+    "v-reserve",
+    "v-skatt",
+    "v-over"
+   ]
+  },
+  {
+   "title": "Kvikkleire undersøkes mens arealplanen blir til",
+   "kind": "analyse",
+   "text": "Mulige områder med kvikkleire skal undersøkes med boringer vinteren 2026/2027. Samtidig er en ny arealdel under arbeid, med høringsfrist 23. desember 2026. Be om å få se resultatene før dere vedtar hvor det kan bygges.",
+   "facts": [
+    "v-leire",
+    "v-horing"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan skal omsorgsboligene bygges?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Boligene er hovedgrepet for flere eldre, men gir store utgifter til renter og avdrag. SSB venter {pop:80+:2040} innbyggere på 80 år og eldre i 2040. Behovet kan altså vokse videre etter at boligene står ferdig.",
+    "facts": [
+     "v-bolig",
+     "v-2031",
+     "pop:80+:2040"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Bygg i to trinn",
+     "gives": "Kan spre lånene og gi tid til å se hvor stort behovet blir.",
+     "costs": "Rådmannen ville samle boligene for å få stordriftsfordeler. To trinn kan bli dyrere samlet.",
+     "facts": [
+      "v-bolig",
+      "v-lan"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "La digital hjemmetjeneste vise hva den kan avlaste først",
+     "gives": "Målet for 2027 er at om lag en av ti mottakere får hjelp helt eller delvis digitalt. Det kan utsette behovet for plass for noen.",
+     "costs": "Krever opplæring, og passer ikke for alle. Virker det dårligere enn ventet, kommer boligene for sent.",
+     "facts": [
+      "v-digital"
+     ]
+    },
+    {
+     "field": "Boligpolitikk",
+     "title": "Få fram flere vanlige boliger for eldre i sentrum",
+     "gives": "Flere kan bo hjemme lenger, nær butikker og tjenester.",
+     "costs": "Kommunen styrer ikke tempoet. Rådmannen skriver at mange utbyggere venter på grunn av renten.",
+     "facts": [
+      "v-sentrum",
+      "v-utbygger"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal regningen fra 2031 betales?",
+   "when": "Før neste handlingsprogram",
+   "why": {
+    "kind": "analyse",
+    "text": "Rådmannen regner med at vedlikehold, renter og avdrag på omsorgsboligene svekker resultatet med over hundre millioner kroner i året etter 2030. Den nye reserven til vedlikehold er langt mindre. Høyere rente enn forutsatt gjør det vanskeligere.",
+    "facts": [
+     "v-2031",
+     "v-vedlres",
+     "v-rente"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "La merinntekter gå til fond eller lavere gjeld",
+     "gives": "Rådmannen anbefalte å styrke resultatet. Det gir mer å gå på når lånene kommer.",
+     "costs": "Mindre til tjenester nå, også der behovet øker.",
+     "facts": [
+      "v-mer",
+      "v-tak"
+     ]
+    },
+    {
+     "field": "Eiendom",
+     "title": "Bruk eiendomsstrategien til å velge hvilke bygg dere skal beholde",
+     "gives": "Færre bygg kan gi mindre vedlikehold. Barnehagene har ledig plass en periode.",
+     "costs": "Noen kan miste et tilbud i nærheten, og plassene kan trengs senere.",
+     "facts": [
+      "v-strategi",
+      "v-vedl",
+      "v-bhg"
+     ]
+    },
+    {
+     "field": "Budsjett",
+     "title": "Flytt ubrukt generell reserve til vedlikehold ved årets slutt",
+     "gives": "Kan ta unna noe av arbeidet før det hoper seg opp.",
+     "costs": "Pengene kan ikke samtidig styrke resultatet eller dekke svikt i skatten.",
+     "facts": [
+      "v-reserve",
+      "v-vedl",
+      "v-skatt"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Skal Grevlingen ungdomsskole bygges om?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Formannskapet ville sette av penger til et forprosjekt. Rådmannen la ikke inn penger til selve ombyggingen. Det høyeste kostnadsanslaget er mer enn dobbelt så høyt som det laveste.",
+    "facts": [
+     "v-innst",
+     "v-grev"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Gi forprosjektet en øvre ramme for kostnaden",
+     "gives": "Dere får et sikrere tall og vet hva som er mulig innenfor rammen.",
+     "costs": "Forprosjektet koster penger og binder ingen løsning.",
+     "facts": [
+      "v-innst",
+      "v-grev"
+     ]
+    },
+    {
+     "field": "Skole",
+     "title": "La ansatte og elever peke ut de viktigste endringene",
+     "gives": "Små endringer kan komme raskere enn en full ombygging.",
+     "costs": "Løser kanskje ikke hovedproblemet med rommene.",
+     "facts": [
+      "v-grev"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Vent til dere vet hva omsorgsboligene koster",
+     "gives": "Holder gjelden nede når kommunen allerede er på vei over taket.",
+     "costs": "Elever og ansatte må bruke dagens rom lenger.",
+     "facts": [
+      "v-tak",
+      "v-grev"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke funnet kommunestyrets vedtak fra desember 2026. Kommunens budsjettside viste fortsatt formannskapets innstilling da vi leste den.",
+  "Forslaget bygger på regjeringens budsjett fra oktober. Stortinget har siden endret rammetilskuddet, så inntektene kan bli noe annerledes.",
+  "Kommunens egne tall for gjeld og driftsresultat i 2025 er lavere enn SSBs tall her. Taket for gjeld gjelder kommunens egen måte å regne på."
+ ],
+ "own_facts": {
+  "v-innst": {
+   "source": "v-fsk",
+   "statement": "Formannskapet innstilte 23. november 2026 på rådmannens forslag, med ett tillegg til vikarer i barnehagene og ett til et forprosjekt for Grevlingen ungdomsskole. Tilleggene fikk fem stemmer.",
+   "quotes": [
+    "Vikarbudsjett i barnehage økes med 1 million. Netto driftsresultat reduseres tilsvarende.",
+    "Det avsettes 1.5 million til forprosjekt Grevlingen ungdomsskole i 2027. Bruk av disposisjonsfond økes tilsvarende.",
+    "Endringsforslaget fra Høyre fikk fem stemmer og ble vedtatt (1 SP, 1 FRP, 3 H)."
+   ]
+  },
+  "v-kst": {
+   "source": "v-fsk",
+   "statement": "Kommunestyret skulle behandle handlingsprogrammet 14. desember 2026.",
+   "quotes": [
+    "Kommunestyret                                             14.12.2026"
+   ]
+  },
+  "v-res": {
+   "source": "v-okon",
+   "statement": "Rådmannen budsjetterte med et positivt netto driftsresultat hvert år i 2027–2030, men under kommunens mål på 1,0 prosent alle fire årene.",
+   "quotes": [
+    "I rådmannen sitt forslag til handlingsprogram 2027-2030 er det budsjettert med et positivt netto driftsresultat på 0,26 prosent i 2027. Netto driftsresultat er på 0,80 prosent i 2028 og 0,86 prosent i 2029, og på 0,32 prosent i 2030.",
+    "Netto driftsresultat i prosent av brutto driftsinntekter på minst 1,0 prosent"
+   ]
+  },
+  "v-senket": {
+   "source": "v-okon",
+   "statement": "Kommunestyret senket målet for netto driftsresultat i handlingsprogrammet for 2026–2029, og begrunnet det med den økonomiske situasjonen.",
+   "quotes": [
+    "I handlingsprogrammet for 2026-2029 vedtok kommunestyret en nedjustering av handlingsregelen fra 1,75 prosent til 1,0 prosent. Begrunnelsen for nedjusteringen var den økonomiske situasjonen i Vestby kommune."
+   ]
+  },
+  "v-reserve": {
+   "source": "v-fsk",
+   "statement": "Uten den generelle reserven ville resultatet i 2027 vært over målet på 1,0 prosent. Reserven skal dekke inntektssvikt og uforutsette utgifter.",
+   "quotes": [
+    "Dersom budsjettet hadde blitt lagt frem uten den generelle reserveposten på 20 millioner kroner, ville netto driftsresultat i 2027 vært på 1,19 prosent.",
+    "Reserveposten reduserer dermed det formelle resultatet, men styrker kommunens evne til å håndtere inntektssvikt og uforutsette utgifter."
+   ]
+  },
+  "v-tak": {
+   "source": "v-okon",
+   "statement": "Kommunens tak er en netto lånegjeld på 125 prosent av driftsinntektene. I rådmannens plan er den under taket i 2027–2029 og over i 2030.",
+   "quotes": [
+    "Netto lånegjeld i prosent av brutto driftsinntekter på under 125 prosent",
+    "Netto lånegjeld i % av brutto driftsinntekter | 125,0 % | 112,8 % | 127,9 %"
+   ]
+  },
+  "v-lan": {
+   "source": "v-okon",
+   "statement": "Planen har ingen nye lån til investeringer i 2027 og 2028, men store lån i 2029 og 2030.",
+   "quotes": [
+    "Tall i 1000 kroner | 2027 | 2028 | 2029 | 2030 | Totalt |",
+    "Bruk av lån | 0 | 0 | -369 634 | -172 680 | -542 314 |"
+   ]
+  },
+  "v-egen": {
+   "source": "v-okon",
+   "statement": "Den høye egenfinansieringen henger sammen med salg av næringseiendommer, ventet salg av tomter i Vestby sentrum og tilskudd fra Husbanken.",
+   "quotes": [
+    "Den høye egenfinansieringen henger sammen med inntekter fra salg av næringseiendommer, forventede inntekter fra salg av tomter i Vestby sentrum og investeringstilskudd fra Husbanken."
+   ]
+  },
+  "v-fond": {
+   "source": "v-inv",
+   "statement": "Investeringsfondet betaler det meste av investeringene i 2027 og 2028. I 2029 og 2030 er det ikke ført opp bruk av fondet.",
+   "quotes": [
+    "| Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Bruk av ubundet investeringsfond | -101 990 | -217 832 | 0 | 0",
+    "Sum finansieringsbehov | 113 550 | 225 052 | 544 754 | 295 056"
+   ]
+  },
+  "v-tomt": {
+   "source": "v-fsk",
+   "statement": "Salget av to tomter, blant dem skoletomta, er skjøvet til 2029.",
+   "quotes": [
+    "I handlingsprogrammet 2027–2030 er salg av S5 og B5 (skoletomta) skjøvet til 2029."
+   ]
+  },
+  "v-bolig": {
+   "source": "v-fsk",
+   "statement": "Rådmannen foreslo 48 nye heldøgns omsorgsboliger i Vestby nord, i stedet for å bygge ved Steinløkka og Speiderveien. Grunnen var bedre bruk av ressursene og stordriftsfordeler.",
+   "quotes": [
+    "Rådmannen foreslår å bygge ny heldøgns omsorgsbolig, istedenfor å etablere dette ved Steinløkka og Speiderveien som tidligere foreslått. Dette for å sikre bedre ressursutnyttelse og stordriftsfordeler.",
+    "Rådmannen foreslår å bygge 48 nye heldøgns omsorgsboliger i Vestby nord til 420 millioner kroner"
+   ]
+  },
+  "v-boligar": {
+   "source": "v-inv",
+   "statement": "Det meste av pengene til omsorgsboligene er ført opp i 2029.",
+   "quotes": [
+    "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30",
+    "Omsorgsboliger, heldøgn omsorgLenke åpnes i Sprettoppvindu | 10 000 | 10 000 | 300 000 | 100 000 | 420 000"
+   ]
+  },
+  "v-2031": {
+   "source": "v-fsk",
+   "statement": "Rådmannen har regnet ut at vedlikehold, renter og avdrag på de nye omsorgsboligene til sammen svekker resultatet med om lag 114 millioner kroner i året fra perioden 2031–2034.",
+   "quotes": [
+    "Som tabellen viser, vil det langsiktige vedlikeholdet samt renter og avdrag i forbindelse med nye omsorgsboliger, årlig påvirke netto driftsresultat negativt med om lag 114 millioner kroner."
+   ]
+  },
+  "v-vedl": {
+   "source": "v-fsk",
+   "statement": "Kommunen har kartlagt byggene. Om lag 90 prosent av vedlikeholdsbehovet er ventet å komme i 2031–2035.",
+   "quotes": [
+    "Dette er særlig kritisk ettersom om lag 90 prosent av det samlede vedlikeholdsbehovet er forventet å inntreffe i perioden 2031–2035."
+   ]
+  },
+  "v-vedlres": {
+   "source": "v-fsk",
+   "statement": "Rådmannen foreslo en ny reserve til langsiktig vedlikehold, på 5 millioner kroner i 2027, 2028 og 2030 og 20 millioner i 2029.",
+   "quotes": [
+    "Rådmannen foreslår at det etableres ny reservepost til langsiktig vedlikehold på 5,0 millioner kroner årlig i 2027, 2028 og 2030. For 2029 økes avsetningen til 20,0 millioner kroner."
+   ]
+  },
+  "v-rente": {
+   "source": "v-fsk",
+   "statement": "Blir renten ett prosentpoeng høyere enn forutsatt, øker renteutgiftene med om lag 28 millioner kroner i 2027.",
+   "quotes": [
+    "Dersom renten blir ett prosentpoeng høyere enn forutsatt i handlingsprogrammet, vil renteutgiftene øke med om lag 28 millioner kroner i 2027, utover det som er innarbeidet i budsjettet."
+   ]
+  },
+  "v-mer": {
+   "source": "v-fsk",
+   "statement": "Rådmannen mente at merinntekter, for eksempel etter budsjettforlik på Stortinget, bør styrke resultatet og ikke gå til økt aktivitet.",
+   "quotes": [
+    "Eventuelle merinntekter, for eksempel som følge av budsjettforlik på Stortinget, bør derfor ikke benyttes til økt aktivitet, men til å forbedre netto driftsresultat og styrke det økonomiske handlingsrommet."
+   ]
+  },
+  "v-strategi": {
+   "source": "v-fsk",
+   "statement": "Kommunen skal i 2027 starte arbeidet med en overordnet eiendomsstrategi.",
+   "quotes": [
+    "For å sikre en mer forutsigbar og strategisk forvaltning av kommunens bygninger vil det i 2027 igangsettes arbeid med en overordnet eiendomsstrategi."
+   ]
+  },
+  "v-bhg": {
+   "source": "v-fsk",
+   "statement": "Rådmannen venter ikke behov for flere barnehageplasser i planperioden. Kommunen vil fortsatt ha overkapasitet en periode.",
+   "quotes": [
+    "Innen barnehagesektoren forventes ikke behov for kapasitetsutvidelse i planperioden, kommunen vil fortsatt ha en periode med overkapasitet."
+   ]
+  },
+  "v-skatt": {
+   "source": "v-t2",
+   "statement": "Skatten kom inn lavere enn budsjettert i alle de åtte første månedene av 2026.",
+   "quotes": [
+    "Skatteinngangen har vært lavere enn budsjettert samtlige av årets åtte første måneder."
+   ]
+  },
+  "v-over": {
+   "source": "v-t2",
+   "statement": "Kommunalområdene ventet et samlet merforbruk på 3,334 millioner kroner i 2026.",
+   "quotes": [
+    "Kommunalområdene anslår et samlet merforbruk på 3,334 millioner kroner ved utgangen av 2026."
+   ]
+  },
+  "v-solhoy": {
+   "source": "v-oms",
+   "statement": "De siste 19 leilighetene på Solhøy, for personer med demens eller kognitiv svikt, er planlagt åpnet i 2027.",
+   "quotes": [
+    "For å møte det framtidige behovet planlegges de siste 19 leilighetene i Solhøy 3. etasje åpnet i 2027. Tilbudet skal være rettet mot personer med demens eller kognitiv svikt."
+   ]
+  },
+  "v-skjermet": {
+   "source": "v-oms",
+   "statement": "Kommunestyret har vedtatt å flytte penger fra den forsterkede skjermede enheten på sykehjemmet til Solhøy. Enheten blir del av en annen avdeling.",
+   "quotes": [
+    "Kommunestyret har vedtatt (K-sak 76/26) å omdisponere midler fra den forsterkede skjermede enheten ved sykehjemmet til åpning av de resterende leilighetene på Solhøy 3.etg, med helårseffekt.",
+    "Forsterket skjermet enhet med inntil fire plasser integreres i eksisterende skjermet avdeling på sykehjemmet"
+   ]
+  },
+  "v-kjop": {
+   "source": "v-oms",
+   "statement": "Rådmannen skriver at behovet for å kjøpe spesialplasser utenfor kommunen falt bort etter at enheten ble opprettet.",
+   "quotes": [
+    "Etter etableringen av forsterket skjermet enhet har behovet for kjøp av eksterne spesialplasser falt bort."
+   ]
+  },
+  "v-legevakt": {
+   "source": "v-oms",
+   "statement": "Moss har bygget nye lokaler til den felles legevakten. Høyere husleie øker Vestbys utgifter med 5 millioner kroner i året.",
+   "quotes": [
+    "Som følge av at Sykehuset Østfold ikke har fornyet leieavtalen for legevakten, har Moss kommune bygget nye legevaktslokaler.",
+    "For Vestby kommune medfører dette en økning i utgiftene på 5 millioner kroner årlig."
+   ]
+  },
+  "v-digital": {
+   "source": "v-oms",
+   "statement": "Målet for 2027 er at om lag 10 prosent av dem som får hjemmetjenester, skal få hele eller deler av tilbudet digitalt.",
+   "quotes": [
+    "Målet for 2027 er at ca. 10 prosent av pasientene som mottar hjemmetjenester, skal få hele eller deler av tjenestetilbudet digitalt."
+   ]
+  },
+  "v-sentrum": {
+   "source": "v-oms",
+   "statement": "Kommunen vil legge til rette for flere sentrumsnære boliger tilpasset eldre.",
+   "quotes": [
+    "Vestby kommune vil derfor legge til rette for etablering av flere sentrumsnære boliger tilpasset eldre innbyggere."
+   ]
+  },
+  "v-utbygger": {
+   "source": "v-fsk",
+   "statement": "Rådmannen skriver at rentenivået gjør at svært mange utbyggere venter med å sette i gang.",
+   "quotes": [
+    "Dagens rentenivå gjør at svært mange utbyggere er avventende til å sette i gang"
+   ]
+  },
+  "v-leire": {
+   "source": "v-fsk",
+   "statement": "En vurdering har funnet 14 mulige aktsomhetsområder for kvikkleire. Kommunestyret vedtok i 2025 at alle skal undersøkes med boringer. Arbeidet er planlagt vinteren 2026/2027.",
+   "quotes": [
+    "En geoteknisk vurdering har avdekket 14 mulige aktsomhetsområder. I 2025 vedtok kommunestyret (K-sak 87/25) at alle områdene skal undersøkes nærmere ved geotekniske boringer. Arbeidet er planlagt gjennomført vinteren 2026/2027."
+   ]
+  },
+  "v-horing": {
+   "source": "v-areal",
+   "statement": "Forslaget til arealdel i kommuneplanen var på høring til 23. desember 2026.",
+   "quotes": [
+    "Kommunestyret har vedtatt å legge forslag til arealdelen av kommuneplan på høring. Frist for merknader er 23. desember 2026."
+   ]
+  },
+  "v-grev": {
+   "source": "v-fsk",
+   "statement": "To notater fra 2022 anslo ombygging av Grevlingen til mellom 58 og 123 millioner kroner. Rådmannen la ikke inn penger til ombygging i 2027–2030.",
+   "quotes": [
+    "Notatene viste imidlertid betydelige variasjoner i kostnadsanslagene, hvor det laveste anslaget var på 58 millioner og det høyeste var på 123 millioner.",
+    "Rådmannen har ikke innarbeidet budsjettmidler til ombygging av Grevlingen ungdomsskole i handlingsprogrammet for 2027-2030."
+   ]
+  }
+ },
+ "own_sources": {
+  "v-fsk": {
+   "publisher": "Vestby kommune",
+   "title": "Saksutskrift, formannskapet 23. november 2026: Handlingsprogram 2027–2030, innstilling til kommunestyret",
+   "url": "https://www.vestby.kommune.no/download/18.19b38ff71a217c90fff2008/1796037219713/Saksutskrift%20Formannskapet%2023.11.2026%20Handlingsprogram%202027-2030.pdf",
+   "read_on": "2026-12-29"
+  },
+  "v-okon": {
+   "publisher": "Vestby kommune",
+   "title": "Rådmannens forslag til handlingsprogram 2027–2030, økonomisk utvikling i planperioden",
+   "url": "https://pub.framsikt.net/2027/vestby/bm-2027-handlingsprogram_2027-2029#/generic/summary/prfrev",
+   "read_on": "2026-12-29"
+  },
+  "v-inv": {
+   "publisher": "Vestby kommune",
+   "title": "Rådmannens forslag til handlingsprogram 2027–2030, investeringer",
+   "url": "https://pub.framsikt.net/2027/vestby/bm-2027-handlingsprogram_2027-2029#/generic/summary/investmentplan",
+   "read_on": "2026-12-29"
+  },
+  "v-oms": {
+   "publisher": "Vestby kommune",
+   "title": "Rådmannens forslag til handlingsprogram 2027–2030, pleie og omsorg",
+   "url": "https://pub.framsikt.net/2027/vestby/bm-2027-handlingsprogram_2027-2029#/budsa/orgstructuremain/38",
+   "read_on": "2026-12-29"
+  },
+  "v-areal": {
+   "publisher": "Vestby kommune",
+   "title": "Arealdelen, kommuneplan: høring til 23. desember 2026",
+   "url": "https://www.vestby.kommune.no/nyhetsarkiv/nyheter-forsiden/2026-10-13-arealdelen---kommuneplan---horing-til-23.-desember-2026",
+   "read_on": "2026-12-29"
+  },
+  "v-t2": {
+   "publisher": "Vestby kommune",
+   "title": "Tertialrapport 2, 2026",
+   "url": "https://pub.framsikt.net/2026/vestby/mr-202608-tertialrapport_2#/generic/summary/171dfc14-7f5a-4771-93a1-0c1818f91f0d-cn",
+   "read_on": "2026-12-29"
+  }
+ }
+}

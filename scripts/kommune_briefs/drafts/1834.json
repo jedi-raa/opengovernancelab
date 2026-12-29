@@ -1,0 +1,510 @@
+{
+ "state": "judged",
+ "rests_on": "older",
+ "council_unread": {
+  "read": "økonomiplanen fra i fjor og kommunens eget grunnlag for budsjettet for 2027",
+  "dated": "2026-10-14"
+ },
+ "written_on": "2026-12-29",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Lurøy har store sparepenger, men planen fra i fjor går i minus hvert år til 2029.",
+  "facts": [
+   "key:free_reserve:2025",
+   "land:free_reserve:2025",
+   "l-minus"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Disposisjonsfondet, sparepengene deres, var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Planen fra i fjor nesten halverer andelen fra 2026 til 2029.",
+   "facts": [
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "l-fond"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. I planen er det under null hvert år. Budsjettet for 2025 var også i minus, men resultatet ble {key:net_operating_result:2025} prosent av inntektene.",
+   "facts": [
+    "l-minus",
+    "l-b25",
+    "key:net_operating_result:2025"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere må velge hvordan helse og omsorg skal se ut, hva som skal få driften i balanse, og hva som skal skje med skolen i Aldersund.",
+   "facts": [
+    "l-tre",
+    "l-minus",
+    "l-aldersund"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Fergekaien i Stokkvågen skal etter planen stenge",
+   "when": "9. august til 15. november 2027",
+   "status": "på høring",
+   "until": "2027-11-15",
+   "fact": {
+    "kind": "fakta",
+    "text": "Kaien skal etter planen være stengt i rundt tre måneder. Fylkeskommunen foreslår at fergen fra Lovund går til Nesna, med færre avganger.",
+    "facts": [
+     "l-ferge"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Innbyggere og bedrifter har frist 5. januar 2027 for å gi kommunen innspill. Fylkeskommunen skriver at dere ikke kan regne med fergen som reserve for hurtigbåten mens kaien er stengt.",
+    "facts": [
+     "l-innspill"
+    ]
+   }
+  },
+  {
+   "title": "Mindre penger fra havbruk",
+   "when": "Fra 2026",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen venter lavere utbetalinger fra Havbruksfondet framover. Den høye utbetalingen annethvert år uteblir i 2026.",
+    "facts": [
+     "l-havbruk"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Egen regel begrenser hvor mye av pengene som kan gå til drift. Det demper virkningen der, men det kan bli mindre til å bygge for.",
+    "facts": [
+     "l-regel",
+     "l-havbruk"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høring til 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Et utvalg mener at små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg. Det vil også flytte legevakten til spesialisthelsetjenesten.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Lurøy har {pop:all:2026} innbyggere. Hva vil dere svare, og hva betyr det for valget dere selv skal gjøre om omsorgen?",
+    "facts": [
+     "pop:all:2026",
+     "nou12",
+     "l-tre"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Gjelden er lav, men stiger mye i planen",
+   "kind": "analyse",
+   "text": "SSB viser at netto lånegjeld var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet. I planen fra i fjor stiger gjelden til mer enn tre firedeler av inntektene fra 2027. Det er over grensen i budsjettrundskrivet, men under den høyere grensen i planen selv.",
+   "facts": [
+    "key:net_loan_debt:2025",
+    "land:net_loan_debt:2025",
+    "l-gjeld",
+    "l-tak"
+   ]
+  },
+  {
+   "title": "Mangelen på folk koster allerede",
+   "kind": "analyse",
+   "text": "Helse, sosial og omsorg brukte nesten seks millioner kroner mer enn budsjettert de åtte første månedene i 2026. Kommunen skriver at mangel på folk har gitt høyere utgifter til vikarer og byråer. SSB viser at andelen med helsefaglig utdanning er lavere enn i landet, og gikk ned i 2025.",
+   "facts": [
+    "l-over",
+    "l-vikar",
+    "fag"
+   ]
+  },
+  {
+   "title": "Flere innbyggere, men færre elever er ventet",
+   "kind": "analyse",
+   "text": "SSB venter at folketallet går fra {pop:all:2026} i 2026 til {pop:all:2030} i 2030, men at tallet på barn fra 6 til 15 år går fra {pop:6-15:2026} til {pop:6-15:2030}. Kommunens egen arbeidsgruppe venter et kraftig fall ved Onøy og Konsvik.",
+   "facts": [
+    "pop:all:2026",
+    "pop:all:2030",
+    "pop:6-15:2026",
+    "pop:6-15:2030",
+    "l-elev"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvilken vei skal helse og omsorg gå?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Med dagens modell kan behovet for ansatte øke med rundt halvparten til 2050, ifølge rapporten. Kommunestyret har bedt om mer vekt på spredte tjenester. Administrasjonen anbefaler å samle noe mer.",
+    "facts": [
+     "l-behov",
+     "l-spredt",
+     "l-tre",
+     "l-samle"
+    ]
+   },
+   "options": [
+    {
+     "field": "Helse",
+     "title": "Samle korttidsplasser, og få flere sykehjemsplasser på Lurøy",
+     "gives": "Kan gi sterkere fagmiljøer.",
+     "costs": "Noen kan få lengre vei til plassen, og det må investeres.",
+     "facts": [
+      "l-samle"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Styrk hjemmetjenesten og bruk mer teknologi før dere bygger",
+     "gives": "Kan la flere bo hjemme i egen krets.",
+     "costs": "Krever opplæring, og passer ikke for alle.",
+     "facts": [
+      "l-tre"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "Bruk mer på å beholde de ansatte dere har",
+     "gives": "Kan gi færre vikarer.",
+     "costs": "Løser ikke hele behovet når flere blir gamle.",
+     "facts": [
+      "l-vikar",
+      "l-behov"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal driften komme i pluss?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Planen fra i fjor går i minus hvert år. Kommunedirektøren skrev i fjor at Lurøy ikke kan fortsette å øke driftsutgiftene og samtidig investere mye. I oktober 2026 skrev kommunen at en kursendring er nødvendig. Fondet gir tid til å velge.",
+    "facts": [
+     "l-minus",
+     "l-advar",
+     "l-fond",
+     "l-kurs"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Ranger byggene, og utsett dem som ikke gir lavere drift",
+     "gives": "Kan gi mindre lån og renter.",
+     "costs": "Kretser som venter på et bygg, kan måtte vente lenger.",
+     "facts": [
+      "l-laan",
+      "l-gjeld"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Lag en plan som viser veien mot null, år for år",
+     "gives": "Kan gjøre det klart hva som må gjøres når.",
+     "costs": "Noen tilbud må trolig bli mindre.",
+     "facts": [
+      "l-minus"
+     ]
+    },
+    {
+     "field": "Næring",
+     "title": "Sett havbrukspengene av til bygg i gode år",
+     "gives": "Kan gi mindre lån.",
+     "costs": "Mindre å bruke på andre tiltak, og inntekten er usikker.",
+     "facts": [
+      "l-havbruk",
+      "l-regel"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal skje med skolen i Aldersund?",
+   "when": "Rapport senest høsten 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Elevene går midlertidig i Konsvik. Kommunestyret vedtok i 2024 at det ikke ønsker å legge ned for godt, men kommunen venter samtidig færre elever i Konsvik.",
+    "facts": [
+     "l-aldersund",
+     "l-ikke",
+     "l-elev"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skole",
+     "title": "Åpne igjen når det er nok elever, og avtal tallet nå",
+     "gives": "Kan gi familiene et klart svar.",
+     "costs": "Skolen i Konsvik kan bli mindre.",
+     "facts": [
+      "l-aldersund",
+      "l-elev"
+     ]
+    },
+    {
+     "field": "Nærmiljø",
+     "title": "Behold barnehagen, og gjør skoledelen til et møtested",
+     "gives": "Kan gi bygda et samlingssted.",
+     "costs": "Barna får fortsatt skolevei til Konsvik.",
+     "facts": [
+      "l-aldersund",
+      "l-ikke"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kommunestyret skulle vedta budsjettet for 2027 den 9. desember 2026. Vi har verken funnet vedtaket eller forslaget. Tallene for årene framover er fra planen som ble vedtatt i desember 2025, og kan være endret.",
+  "Kommunestyret skulle behandle rapporten om helse og omsorg 23. oktober 2026. Vi har ikke funnet hva det vedtok.",
+  "Økonomiplanen bruker en høyere grense for gjelden enn budsjettrundskrivet. Vi vet ikke hvilken som gjelder."
+ ],
+ "own_facts": {
+  "l-minus": {
+   "source": "utv",
+   "statement": "Økonomiplanen fra desember 2025 har negativt netto driftsresultat hvert år fra 2026 til 2029. Kommunens eget mål er et positivt resultat.",
+   "quotes": [
+    "Lurøy | 13,3 % | 25,1 % | 10,7 % | 21,4 % | -2,2 % | -4,1 % | -5,5 % | -5,1 % | -4,1 %",
+    "Netto driftsresultat i % av brutto driftsinntekter | 2,0 % | -4,1 % | -4,1 %",
+    "Tabell | KOSTRA 2021 | KOSTRA 2022 | KOSTRA 2023 | KOSTRA 2024 | Budsjett 2025 | Økplan 2026 | Økplan 2027 | Økplan 2028 | Økplan 2029"
+   ]
+  },
+  "l-b25": {
+   "source": "utv",
+   "statement": "Kommunens budsjett for 2025 hadde et negativt netto driftsresultat.",
+   "quotes": [
+    "Lurøy | 13,3 % | 25,1 % | 10,7 % | 21,4 % | -2,2 % | -4,1 % | -5,5 % | -5,1 % | -4,1 %",
+    "Tabell | KOSTRA 2021 | KOSTRA 2022 | KOSTRA 2023 | KOSTRA 2024 | Budsjett 2025 | Økplan 2026 | Økplan 2027 | Økplan 2028 | Økplan 2029"
+   ]
+  },
+  "l-fond": {
+   "source": "utv",
+   "statement": "Økonomiplanen fra desember 2025 bruker så mye av disposisjonsfondet at andelen nesten halveres fra 2026 til 2029. Det er da fortsatt godt over kommunens eget minstemål.",
+   "quotes": [
+    "Disposisjonsfond i % av brutto driftsinntekter | 10,0 % | 48,7 % | 27,6 %",
+    "Indikatornavn | Målsetting | Økonomiplan 2026 | Økonomiplan 2029"
+   ]
+  },
+  "l-gjeld": {
+   "source": "utv",
+   "statement": "I økonomiplanen fra desember 2025 stiger gjelden til mer enn tre firedeler av inntektene i 2027, 2028 og 2029. Det er under grensen som planen selv bruker.",
+   "quotes": [
+    "Lurøy | 24,2 % | 17,6 % | 22,5 % | 18,6 % | 36,5 % | 63,7 % | 77,5 % | 79,0 % | 76,7 %",
+    "Tabell | KOSTRA 2021 | KOSTRA 2022 | KOSTRA 2023 | KOSTRA 2024 | Budsjett 2025 | Økplan 2026 | Økplan 2027 | Økplan 2028 | Økplan 2029",
+    "Netto lånegjeld i % av brutto driftsinntekter | 80,0 % | 63,7 % | 76,7 %"
+   ]
+  },
+  "l-tak": {
+   "source": "rund",
+   "statement": "Budsjettrundskrivet setter kommunens øvre grense for gjelden til tre firedeler av inntektene.",
+   "quotes": [
+    "Gjeldsgrad maksimalt 75% av bruttoinntekter"
+   ]
+  },
+  "l-advar": {
+   "source": "kom",
+   "statement": "Kommunedirektøren skrev i fjor at Lurøy ikke kan fortsette å øke driftsutgiftene og samtidig investere mye.",
+   "quotes": [
+    "Lurøy kommune kan ikke fortsette å øke driftsutgifter og samtidig holde et høyt investeringsnivå."
+   ]
+  },
+  "l-havbruk": {
+   "source": "tert",
+   "statement": "Kommunen venter lavere utbetalinger fra Havbruksfondet framover. Den høye utbetalingen som har kommet annethvert år, uteblir i 2026.",
+   "quotes": [
+    "Det forventes lavere utbetalinger fra Havbruksfondet fremover.",
+    "I 2026 forventes det en utbetaling i samme størrelsesorden som i 2025 (18,1 MNOK), og vi får ikke den “høye” utbetalingen som tidligere har kommet annet hvert år."
+   ]
+  },
+  "l-regel": {
+   "source": "rund",
+   "statement": "Kommunens regel begrenser hvor mye av Havbruksfondet som kan gå til drift. Kommunestyret vedtar hvert år hva som går til investeringer.",
+   "quotes": [
+    "Driftsbudsjettet kan ikke salderes med mer enn 5% av samlede innbetalinger fra",
+    "Bruk av havbruksfondet til investeringer vedtas årlig av kommunestyret"
+   ]
+  },
+  "l-over": {
+   "source": "drift",
+   "statement": "Helse, sosial og omsorg brukte nesten seks millioner kroner mer enn budsjettert de åtte første månedene i 2026.",
+   "quotes": [
+    "Helse, sosial og omsorg | 77 756 | 83 687 | -5 931",
+    "Avdelinger | Budsjett hiå. | Regnskap hiå. | Avvik hiå."
+   ]
+  },
+  "l-vikar": {
+   "source": "tert",
+   "statement": "Kommunen skriver at mangel på folk i omsorgen har gitt høyere utgifter til vikarer og bemanningsbyråer i 2026.",
+   "quotes": [
+    "Manglende bemanning i omsorgssektoren har medført høyere utgifter til vikarer og bemanningsbyråer, mens teknisk etat får utsettelser i ulike investerings- og vedlikeholdsprosjekter grunnet manglende bemanning."
+   ]
+  },
+  "l-tre": {
+   "source": "nytt",
+   "statement": "En rapport til kommunestyret viser tre veier for helse og omsorg: dagens modell, gradvise forbedringer eller en større endring. Administrasjonen anbefaler den siste som retning på lang sikt.",
+   "quotes": [
+    "Rapporten beskriver tre ulike muligheter for veien videre.",
+    "Administrasjonen anbefaler scenario 2 som den langsiktige retningen for utviklingen av tjenestene. Eventuelle endringer vil skje gradvis over tid."
+   ]
+  },
+  "l-behov": {
+   "source": "nytt",
+   "statement": "Beregninger i rapporten viser at behovet for ansatte i helse og omsorg kan øke med rundt halvparten fra 2025 til 2050 hvis dagens modell fortsetter.",
+   "quotes": [
+    "Hvis tjenestene organiseres på samme måte som i dag, viser beregningene at behovet for ansatte kan øke fra 79 årsverk i 2025 til 121 årsverk i 2050."
+   ]
+  },
+  "l-samle": {
+   "source": "nytt",
+   "statement": "Forslaget som administrasjonen anbefaler, gir flere sykehjemsplasser ved Lurøy omsorgssenter og samler korttidsplasser. Rapporten anbefaler færre omsorgsboliger med folk på jobb hele døgnet.",
+   "quotes": [
+    "øke antall sykehjemsplasser ved Lurøy omsorgssenter fra 13 til 20",
+    "samle korttids- og rehabiliteringsplasser for å bygge sterkere fagmiljøer",
+    "Rapporten anbefaler samtidig færre heldøgnsbemannede omsorgsboliger enn i dag."
+   ]
+  },
+  "l-spredt": {
+   "source": "rund",
+   "statement": "Kommunestyret ba i juni 2026 om at arbeidet legger mer vekt på å beholde tjenester spredt i kommunen.",
+   "quotes": [
+    "Kommunestyret ber om at man i enda større grad vektlegger bestillingen om å"
+   ]
+  },
+  "l-ferge": {
+   "source": "ferge",
+   "statement": "Fergekaien i Stokkvågen skal etter planen være stengt fra 9. august til 15. november 2027. Fylkeskommunen foreslår at fergen fra Lovund går til Nesna i den tiden, med færre avganger.",
+   "quotes": [
+    "Fergekaien i Stokkvågen skal etter planen stenges 9. august 2027 for utbedring, med planlagt gjenopptakelse av ordinær drift 15. november 2027.",
+    "Økt seilingsavstand til Nesna sammenlignet med Stokkvågen medfører imidlertid lengre overfartstid og dermed redusert frekvens i sambandet sammenlignet med ordinært rutetilbud."
+   ]
+  },
+  "l-innspill": {
+   "source": "ferge",
+   "statement": "Fristen for å gi kommunen innspill om fergerutene er 5. januar 2027. Fylkeskommunen skriver at fergene ikke kan ventes å hjelpe ved feil på hurtigbåten mens kaien er stengt.",
+   "quotes": [
+    "bes sende sine innspill innen 5. januar 2027.",
+    "Dagens faste beredskapsordninger, der fergene benyttes til å avhjelpe situasjonen ved driftsforstyrrelser i hurtigbåttilbudet, vil ikke kunne påregnes opprettholdt i perioden fergekaien i Stokkvågen er stengt."
+   ]
+  },
+  "l-elev": {
+   "source": "opp",
+   "statement": "En arbeidsgruppe i kommunen venter klart færre elever fram til 2030, og et kraftig fall ved Onøy og Konsvik.",
+   "quotes": [
+    "stabilt de siste 10 årene, men fram til 2030 vil andelen elever gå ned med nesten",
+    "Onøy og Konsvik vil oppleve et kraftig fall i elevtallet og det inntreffer nokså likt i"
+   ]
+  },
+  "l-aldersund": {
+   "source": "opp",
+   "statement": "Elevene fra Aldersund går midlertidig på skole i Konsvik. Kommunestyret skal få en rapport om skoledrift i Aldersund senest høsten 2027, og en løsning kan settes i verk høsten 2028.",
+   "quotes": [
+    "midlertidig flyttet til Konsvik oppvekstsenter og det foreligger et vedtak om",
+    "Status rapport legges frem for kommunestyret senest høsten 2027, med mulighet"
+   ]
+  },
+  "l-ikke": {
+   "source": "opp",
+   "statement": "Kommunestyret vedtok i mars 2024 at det ikke ønsker å legge ned skoledriften i Aldersund for godt.",
+   "quotes": [
+    "Kommunestyret ønsker ikke en permanent nedleggelse av skoledriften ved"
+   ]
+  },
+  "l-laan": {
+   "source": "kd",
+   "statement": "Kommunen planla i oktober 2026 et nytt lån på flere titalls millioner kroner.",
+   "quotes": [
+    "planlegges et låneopptak på ca 90 millioner kroner."
+   ]
+  },
+  "l-kurs": {
+   "source": "kd",
+   "statement": "Kommunen skrev i oktober 2026 at driftsutgiftene har økt markant fra 2021, og at en kursendring er nødvendig.",
+   "quotes": [
+    "Markant økning i driftsutgifter fra 2021. En kursendring er nødvendig for å sikre en bærekraftig økonomisk utvikling"
+   ]
+  }
+ },
+ "own_sources": {
+  "utv": {
+   "publisher": "Lurøy kommune",
+   "title": "Økonomiplan 2026–2029 og budsjett 2026: økonomisk utvikling",
+   "url": "https://pub.framsikt.net/2026/lur%C3%B8y/bm-2026-eukonomiplan_og_budsjett_2026#/generic/summary/prfrev",
+   "read_on": "2026-12-29"
+  },
+  "kom": {
+   "publisher": "Lurøy kommune",
+   "title": "Økonomiplan 2026–2029 og budsjett 2026: kommunedirektørens budsjettkommentar",
+   "url": "https://pub.framsikt.net/2026/lur%C3%B8y/bm-2026-eukonomiplan_og_budsjett_2026#/generic/summary/59a3b4ec-2e09-4fd5-bf65-fb963c5e682d-cn",
+   "read_on": "2026-12-29"
+  },
+  "tert": {
+   "publisher": "Lurøy kommune",
+   "title": "2. tertial 2026: sammendrag",
+   "url": "https://pub.framsikt.net/2026/lur%C3%B8y/mr-202608-2tertialrapport2026#/generic/summary/foreword-2",
+   "read_on": "2026-12-29"
+  },
+  "drift": {
+   "publisher": "Lurøy kommune",
+   "title": "2. tertial 2026: økonomirapportering drift",
+   "url": "https://pub.framsikt.net/2026/lur%C3%B8y/mr-202608-2tertialrapport2026#/generic/summary/centralstatusandintroduction",
+   "read_on": "2026-12-29"
+  },
+  "rund": {
+   "publisher": "Lurøy kommune",
+   "title": "Budsjettrundskriv 2027, 14. oktober 2026",
+   "url": "https://www.luroy.kommune.no/_f/p3/i9fb17151-c3c4-4778-aec7-a605b12ef5a6/budsjettrundskriv-2027-pr-141026.pdf",
+   "read_on": "2026-12-29"
+  },
+  "kd": {
+   "publisher": "Lurøy kommune",
+   "title": "Budsjettdugnad 22.–23. oktober 2026, kommunedirektørens presentasjon",
+   "url": "https://www.luroy.kommune.no/_f/p3/id67d6fb5-cdd1-4eef-a393-c8b3d6793303/prensentasjon-kd-og-okonmisjef.pdf",
+   "read_on": "2026-12-29"
+  },
+  "hso": {
+   "publisher": "Lurøy kommune",
+   "title": "Budsjettdugnad 22. oktober 2026, helse, sosial og omsorg",
+   "url": "https://www.luroy.kommune.no/_f/p3/ibfb0f83c-7ed0-4d0b-9801-6f58becafe82/budsjettdugnad-2026-hso.pdf",
+   "read_on": "2026-12-29"
+  },
+  "ferge": {
+   "publisher": "Lurøy kommune",
+   "title": "Høring om midlertidige ruteendringer i fergesambandene",
+   "url": "https://www.luroy.kommune.no/aktuelt/horing-midlertidige-ruteendringer-i-fergesambandene-stokkvagen-lovund-og-stokkvagen-trana.12303.aspx",
+   "read_on": "2026-12-29"
+  },
+  "nytt": {
+   "publisher": "Lurøy kommune",
+   "title": "Vi skal fortsatt ha gode helse- og omsorgstjenester i Lurøy",
+   "url": "https://www.luroy.kommune.no/aktuelt/vi-skal-fortsatt-ha-gode-helse-og-omsorgstjenester-i-luroy-ogsa-i-fremtiden.11999.aspx",
+   "read_on": "2026-12-29"
+  },
+  "opp": {
+   "publisher": "Lurøy kommune",
+   "title": "Oppvekst i Lurøy 2030",
+   "url": "https://www.luroy.kommune.no/_f/p3/i7768a1b3-3ada-4e0f-b6b1-aa853d8ff471/oppvekst-i-luroy-2030.pdf",
+   "read_on": "2026-12-29"
+  }
+ }
+}

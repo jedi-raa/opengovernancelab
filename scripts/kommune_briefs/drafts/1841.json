@@ -1,0 +1,490 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "formannskapets innstilling til budsjett for 2027 og økonomiplan til 2030",
+  "dated": "2026-12-01"
+ },
+ "written_on": "2026-12-29",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Fauske planlegger et stort omsorgsbygg uten buffer og med gammelt merforbruk å dekke",
+  "facts": [
+   "bygg",
+   "buffer",
+   "dekning"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunedirektøren skriver at Fauske har brukt for mye i tre år og ikke har noen buffer. Disposisjonsfondet var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet.",
+   "facts": [
+    "buffer",
+    "key:free_reserve:2025",
+    "land:free_reserve:2025"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Det var {key:net_operating_result:2025} prosent i 2025. Kommunens mål er fem prosent eller mer, og budsjettforslaget ligger langt under målet hvert år til 2030.",
+   "facts": [
+    "key:net_operating_result:2025",
+    "mal",
+    "indikator"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "To valg haster: hvor stort omsorgsbygget i Eiaveien skal være, og hvordan skolen skal spare når kuttet for 2026 ikke lot seg gjennomføre som planlagt.",
+   "facts": [
+    "eiaveien",
+    "juni-skole"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Nytt sykehjem og omsorgsboliger i Eiaveien",
+   "when": "Byggestart planlagt i 2028, ferdig i 2030",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Budsjettforslaget har godt over en halv milliard kroner til omsorgsboliger og institusjonsplasser fra 2028 til 2030. Lånegjelden er ventet å øke fra litt over inntektene i 2027 til om lag en firedel over i 2030, ifølge kommunedirektøren.",
+    "facts": [
+     "bygg",
+     "indikator"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunens mål er en gjeld på høyst tre firedeler av inntektene. Samtidig venter SSB at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2040} i 2040.",
+    "facts": [
+     "mal",
+     "pop:80+:2026",
+     "pop:80+:2040"
+    ]
+   }
+  },
+  {
+   "title": "Skolen må spare, men formannskapet vil dempe kuttet",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo nye kutt i oppvekst og opplæring fra 2027. Formannskapet ville gi skolen tre millioner kroner mer, blant annet for å beholde tre miljøterapeuter ved Vestmyra skole.",
+    "facts": [
+     "kutt",
+     "mer-skole"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Samarbeidsutvalget ved Vestmyra skole skriver at kuttene først virker fra august 2027, og at det ikke er realistisk å ta hele innsparingen på fem måneder.",
+    "facts": [
+     "vestmyra"
+    ]
+   }
+  },
+  {
+   "title": "Gammelt merforbruk dekkes over lengre tid",
+   "when": "2027 til 2029",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "I juni vedtok kommunestyret å dekke merforbruket fra 2024 og 2025 i 2026 og 2027. Budsjettforslaget dekker en liten del av tidligere merforbruk i 2027, det meste i 2028 og resten i 2029.",
+    "facts": [
+     "juni-dekning",
+     "dekning"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Prognosen etter andre tertial 2026 var et merforbruk på flere titalls millioner kroner. Overskudd må først gå til å dekke merforbruk, så det kan ta tid før dere får en reserve.",
+    "facts": [
+     "prognose"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Innsparinger som ikke ble noe av i 2026, må dekkes nå",
+   "kind": "analyse",
+   "text": "Kommunestyret slo i juni fast at nedtrekket ikke kunne tas som planlagt i skolen alene. I budsjettforslaget for oppvekst og opplæring står over ti millioner kroner i innsparinger fra 2026 som ikke ble noe av. Nye kutt er lagt inn. Fra 2028 kommer et større omstillingskrav både her og i helse og omsorg.",
+   "facts": [
+    "juni-skole",
+    "urealisert",
+    "kutt",
+    "krav-skole",
+    "krav-helse"
+   ]
+  },
+  {
+   "title": "Omsorgsbygget er ventet senere enn det ble sagt i sommer",
+   "kind": "analyse",
+   "text": "I juli sa kommunen at det var to til tre år til nytt sykehjem og nye omsorgsboliger var på plass. Formannskapet viser til ferdig bygg i 2030. Behovet for sykehjemsplasser har over tid vært større enn kapasiteten, og det tidligere sykehjemmet Moveien er tatt i bruk midlertidig.",
+   "facts": [
+    "moveien",
+    "eiaveien"
+   ]
+  },
+  {
+   "title": "Fauske er mer utsatt for renten enn landet",
+   "kind": "analyse",
+   "text": "Netto renter tok {key:net_interest:2025} prosent av inntektene i 2025, mot {land:net_interest:2025} i landet. Kommunedirektøren oppgir økte rentekostnader som den viktigste årsaken til gapet i 2027, før nye behov er regnet med. De store lånene til omsorgsbygget kommer i tillegg fra 2028.",
+   "facts": [
+    "key:net_interest:2025",
+    "land:net_interest:2025",
+    "rente",
+    "bygg",
+    "lan"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvor stort omsorgsbygg har dere råd til?",
+   "when": "Kommunestyret i februar 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Formannskapet vil ha en oppdatert plan til kommunestyrets møte i februar. Bygget trengs, men gjelden er ventet å gå enda lenger fra kommunens eget mål.",
+    "facts": [
+     "eiaveien",
+     "moveien",
+     "indikator",
+     "mal"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Åpne bygget trinnvis",
+     "gives": "Kan gi de første plassene tidligere og spre låneopptaket.",
+     "costs": "Samlet pris kan bli høyere, og driften kan bli delt på flere steder lenger.",
+     "facts": [
+      "eiaveien",
+      "lan"
+     ]
+    },
+    {
+     "field": "Eierskap",
+     "title": "Selg aksjer og bruk pengene til å betale ned gjeld",
+     "gives": "Kan gi lavere renter og avdrag. Høyre, FrP og INP ba om en utredning.",
+     "costs": "Utbytte faller bort, og kommunen får mindre å si i selskapene.",
+     "facts": [
+      "aksjer"
+     ]
+    },
+    {
+     "field": "Omsorg",
+     "title": "Bygg færre plasser og styrk hjelpen hjemme",
+     "gives": "Kan gi lavere lån og la flere bo hjemme lenger.",
+     "costs": "Krever flere fagfolk i hjemmetjenesten. Plassmangelen kan vare lenger.",
+     "facts": [
+      "moveien",
+      "bygg",
+      "rekruttering"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal skolen spare så kuttet holder?",
+   "when": "Før skoleåret starter i august 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "SSB venter at tallet på barn fra 6 til 15 år går fra {pop:6-15:2026} i 2026 til {pop:6-15:2030} i 2030. Færre elever gir mindre penger fra staten, skriver kommunedirektøren.",
+    "facts": [
+     "pop:6-15:2026",
+     "pop:6-15:2030",
+     "elever"
+    ]
+   },
+   "options": [
+    {
+     "field": "Struktur",
+     "title": "Avklar skolestrukturen i 2027",
+     "gives": "Kan gi varige innsparinger i stedet for nye små kutt hvert år.",
+     "costs": "Noen barn kan få lengre skolevei, og bygder kan miste en møteplass.",
+     "facts": [
+      "struktur",
+      "elever"
+     ]
+    },
+    {
+     "field": "Skolemiljø",
+     "title": "Skjerm miljøterapeutene og spar på annet enn elevkontakt",
+     "gives": "Kan fange opp elever før hjelpebehovet vokser.",
+     "costs": "Innsparingen må tas i administrasjon, innkjøp eller andre tjenester.",
+     "facts": [
+      "mer-skole",
+      "vestmyra"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Senk sparekravet i 2027 til det som kan gjennomføres",
+     "gives": "Kan gi et budsjett som holder.",
+     "costs": "Det gamle merforbruket kan ta lengre tid å dekke.",
+     "facts": [
+      "vestmyra",
+      "dekning"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kommunestyret vedtok budsjettet 15. desember 2026. Vedtaket ligger i en møteportal som vi ikke leser med program. Det kan avvike fra formannskapets innstilling.",
+  "Tallene for årene fram til 2030 er kommunedirektørens. Formannskapet økte utgiftene i 2027 og bygget på foreløpige anslag for inntektene.",
+  "Vi vet ikke sikkert om prognosen for merforbruk i 2026 kommer i tillegg til merforbruket fra 2024 og 2025. Teksten er uklar."
+ ],
+ "own_facts": {
+  "buffer": {
+   "source": "innl",
+   "statement": "Kommunedirektøren skriver at kommunen har hatt overforbruk de siste tre årene, er svært utsatt for rentesvingninger og ikke har buffer til uforutsette kostnader.",
+   "quotes": [
+    "Fauske kommune har drevet med overforbruk de siste 3 årene.",
+    "Når vår høye lånegjeld i tillegg gjør oss svært utsatt for rentesvingninger, og alle pengene kommunen har tilgjengelig allerede inngår i ordinær drift, har vi ingen buffer til å absorbere uforutsette kostnader."
+   ]
+  },
+  "elever": {
+   "source": "innl",
+   "statement": "Kommunedirektøren skriver at færre elever gir mindre penger fra staten til skolene, men at budsjettene til oppvekst og opplæring likevel har økt betydelig.",
+   "quotes": [
+    "Når det blir færre elever, får kommunen mindre penger fra staten til å drive skoler. Likevel har budsjettene til oppvekst og opplæring økt betydelig."
+   ]
+  },
+  "mal": {
+   "source": "inn",
+   "statement": "Kommunens egne langsiktige mål er netto driftsresultat på minst fem prosent, disposisjonsfond på minst ti prosent og gjeld på høyst tre firedeler av inntektene.",
+   "quotes": [
+    "Gjeldsnivå på 75 % av inntektene eller lavere.",
+    "Disposisjonsfond på 10 % av driftsinntektene eller høyere.",
+    "Netto driftsresultat på 5 % eller høyere."
+   ]
+  },
+  "indikator": {
+   "source": "bær",
+   "statement": "Kommunedirektørens forslag gir netto driftsresultat på mellom null og tre prosent hvert år fra 2027 til 2030. Netto lånegjeld øker fra litt over inntektene til om lag en firedel over.",
+   "quotes": [
+    "Indikator | Budsjett 2027 | Budsjett 2028 | Budsjett 2029 | Budsjett 2030 | Netto driftsresultat i % av brutto driftsinntekter | 0,3 % | 1,9 % | 1,5 % | 2,2 %",
+    "Netto lånegjeld i % av brutto driftsinntekter | 103 % | 106 % | 117 % | 126 %"
+   ]
+  },
+  "prognose": {
+   "source": "bær",
+   "statement": "Prognosen etter andre tertial 2026 var et merforbruk på flere titalls millioner kroner. Overskudd må først gå til å dekke merforbruk.",
+   "quotes": [
+    "prognosen per 2. tertial 2026 tilsier et merforbruk på ca. 37 mill. NOK.",
+    "Alle tilgjengelige overskudd må prioriteres til inndekning av merforbruk før reelt handlingsrom oppstår."
+   ]
+  },
+  "dekning": {
+   "source": "tab",
+   "statement": "Kommunedirektørens forslag dekker tidligere merforbruk i 2027, 2028 og 2029. Det meste tas i 2028.",
+   "quotes": [
+    "Regnskap 2025 | Oppr. budsjett 2026 | Rev. budsjett 2026 | Øk.plan 2027 | Øk.plan 2028 | Øk.plan 2029 | Øk.plan 2030",
+    "Dekning av tidligere års merforbruk i driftsregnskapet | 0 | 0 | 0 | 4 839 | 23 912 | 5 701 | 0"
+   ]
+  },
+  "lan": {
+   "source": "tab",
+   "statement": "Bruken av lån til egne investeringer øker i forslaget fra 2027 til 2028 og mer enn tredobles fra 2028 til 2029.",
+   "quotes": [
+    "Regnskap 2025 | Oppr. budsjett 2026 | Rev. budsjett 2026 | Øk.plan 2027 | Øk.plan 2028 | Øk.plan 2029 | Øk.plan 2030",
+    "Bruk av lån | 23 321 | -43 425 | -48 281 | -51 070 | -82 958 | -293 827 | -290 876"
+   ]
+  },
+  "bygg": {
+   "source": "inv",
+   "statement": "Kommunedirektørens forslag har godt over en halv milliard kroner til omsorgsboliger med heldøgns omsorg og institusjonsplasser fra 2028 til 2030.",
+   "quotes": [
+    "Beløp i 1000 Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30",
+    "HDO-boliger og institusjonsplasserLenke åpnes i Sprettoppvindu | 0 | 75 000 | 350 000 | 345 000 | 770 000"
+   ]
+  },
+  "rente": {
+   "source": "opp",
+   "statement": "Kommunedirektøren oppgir økte rentekostnader som den viktigste årsaken til at utgiftene ved å videreføre dagens drift er større enn inntektene i 2027.",
+   "quotes": [
+    "Gjennomgangen resulterte i en konsekvensjustert ramme med et gap på 13,5 mill. kr. i 2027, noe som betyr at de forventede utgiftene overstiger inntektene. Den viktigste årsaken til gapet er økte rentekostnader."
+   ]
+  },
+  "eiaveien": {
+   "source": "inn",
+   "statement": "Formannskapet vil ha en oppdatert plan for Eiaveien til kommunestyret i februar 2027, med byggestart i 2028 og ferdig bygg i 2030. Trinnvis åpning skal dokumenteres hvis den er aktuell.",
+   "quotes": [
+    "Kommunedirektøren bes til kommunestyrets møte i februar 2027 legge frem en oppdatert fremdrifts- og beslutningsplan mot planlagt byggestart i 2028 og ferdigstillelse i 2030.",
+    "Antall boliger, husleienivå, belegg, innflytting og eventuell trinnvis åpning skal dokumenteres."
+   ]
+  },
+  "mer-skole": {
+   "source": "inn",
+   "statement": "Formannskapet ville øke rammen til skole og integrering med tre millioner kroner i 2027, til tre miljøterapeutårsverk ved Vestmyra skole og et mindre kutt i skolens bemanning.",
+   "quotes": [
+    "Rammen til skole og integrering økes med 3 millioner kroner i 2027: 1 026 000 kroner til videreføring av tre miljøterapeutårsverk ved Vestmyra skole og 1 974 000 kroner til å begrense reduksjonen i skolens bemanning."
+   ]
+  },
+  "aksjer": {
+   "source": "inn",
+   "statement": "Høyre, FrP og INP ba om en utredning av nedsalg av kommunens aksjer i flere selskaper, også av hva det betyr for utbytte, renter, avdrag og eierskap.",
+   "quotes": [
+    "Kommunedirektøren bes derfor utrede mulige nedsalg av aksjene i SKS, ISE, ISE Produksjon Røyrvatn AS og Saltens Gruppen, herunder forventet salgsverdi, konsekvenser for kommunens fremtidige utbytteinntekter, mulige reduksjoner i rente- og avdragsforpliktelser, samt betydningen for kommunens strategiske eierskap og lokale arbeidsplasser."
+   ]
+  },
+  "kutt": {
+   "source": "ovo",
+   "statement": "Kommunedirektørens forslag har nye tiltak i oppvekst og opplæring som samlet kutter over femten millioner kroner i 2027 og over tretti millioner i 2030.",
+   "quotes": [
+    "Beskrivelse tiltak | Tiltak | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Sum Nye tiltak | | -16 433 | -28 875 | -31 471 | -33 082"
+   ]
+  },
+  "urealisert": {
+   "source": "ovo",
+   "statement": "I rammen for oppvekst og opplæring er det lagt inn over ti millioner kroner i året for innsparingstiltak fra 2026 som ikke er realisert.",
+   "quotes": [
+    "Beskrivelse tiltak | Tiltak | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Ikke realiserte innsparingstiltak fra 2026 -OPPVEKST OG OPPLÆRINGLenke åpnes i sprettoppvindu | | 13 652 | 14 233 | 14 712 | 14 712"
+   ]
+  },
+  "krav-skole": {
+   "source": "ovo",
+   "statement": "I oppvekst og opplæring kommer et økt omstillingskrav på over ti millioner kroner i 2028. Det øker videre i 2029 og 2030.",
+   "quotes": [
+    "Beskrivelse tiltak | Tiltak | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Økt omstillingskrav i økonomiplanperiodenLenke åpnes i sprettoppvindu | | 0 | -11 700 | -14 000 | -16 400"
+   ]
+  },
+  "krav-helse": {
+   "source": "hel",
+   "statement": "I helse og omsorg kommer et økt omstillingskrav på flere millioner kroner i 2028. Det øker videre i 2029 og 2030.",
+   "quotes": [
+    "Beskrivelse tiltak | Tiltak | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Økt omstillingskrav i økonomiplanperiodenLenke åpnes i sprettoppvindu | | 0 | -8 400 | -10 000 | -11 700"
+   ]
+  },
+  "rekruttering": {
+   "source": "hel",
+   "statement": "Kommunedirektøren skriver at rekruttering av kompetanse er den største utfordringen i helse og omsorg.",
+   "quotes": [
+    "Helse- og omsorgsbehovet øker, og det er først og fremst rekruttering av kompetanse som er den største utfordringen for å klare å imøtekomme behovene."
+   ]
+  },
+  "struktur": {
+   "source": "ovo",
+   "statement": "Utredning av framtidig skolestruktur er et oppdrag i planperioden.",
+   "quotes": [
+    "Utredning av framtidig skolestruktur"
+   ]
+  },
+  "juni-skole": {
+   "source": "jun",
+   "statement": "Kommunestyret slo i juni 2026 fast at det vedtatte nedtrekket ikke kunne gjennomføres som planlagt innen skoleområdet alene, og ba om en ny sak.",
+   "quotes": [
+    "Kommunestyret slo fast at det vedtatte nedtrekket ikke kan gjennomføres som planlagt innen skoleområdet alene. Det skal utarbeides en ny sak med alternative tiltak og konsekvensvurderinger innen 1. november."
+   ]
+  },
+  "juni-dekning": {
+   "source": "jun",
+   "statement": "Kommunestyret vedtok i juni 2026 å dekke inn merforbruket fra 2024 i 2026 og merforbruket fra 2025 i 2027.",
+   "quotes": [
+    "Merforbruk fra 2024 og 2025 dekkes inn i henholdsvis 2026 og 2027, og ubrukte investeringsmidler overføres til 2026."
+   ]
+  },
+  "moveien": {
+   "source": "mov",
+   "statement": "Kommunen skrev i juli 2026 at behovet for sykehjemsplasser over tid har vært større enn kapasiteten. Moveien ble tatt i bruk midlertidig. Nytt sykehjem og nye omsorgsboliger var ventet om to til tre år.",
+   "quotes": [
+    "Behovet for sykehjemsplasser har over tid vært større enn kapasiteten.",
+    "Vi er i forprosjektet for bygging av nye heldøgns omsorgsboliger og nytt sykehjem, noe som vil øke kapasiteten betydelig. Det er fortsatt to til tre år før dette er på plass.",
+    "Moveien har tidligere vært sykehjem, og mange kjenner stedet fra før. Nå tas bygget i bruk igjen som et midlertidig tilbud"
+   ]
+  },
+  "vestmyra": {
+   "source": "ves",
+   "statement": "Samarbeidsutvalget ved Vestmyra skole skriver at kuttene først virker fra 1. august 2027, at det ikke er realistisk å ta hele innsparingen på fem måneder, og at sårbare elever kan få mindre oppfølging.",
+   "quotes": [
+    "De forespeilte nedtrekkene vil ikke få virkning før 1. august 2027. Det betyr at hele innsparingen må tas i løpet av 5 måneder. Dette gjelder også for de andre skolene i kommunen. SU ser ikke at dette er realistisk.",
+    "Reversering av miljøterapeutstillingene vil legge ytterligere press på de ansatte i skolene, samtidig som oppfølging av sårbare elever nødvendigvis vil bli redusert."
+   ]
+  }
+ },
+ "own_sources": {
+  "inn": {
+   "publisher": "Fauske kommune",
+   "title": "Formannskapets innstilling 1. desember 2026: årsbudsjett 2027 og handlings- og økonomiplan 2027–2030",
+   "url": "https://www.fauske.kommune.no/download/18.7f2426201a2180a52421776/1796205374983/Formannskapets%20innstilling%20-%20Budsjett%202027.pdf",
+   "read_on": "2026-12-29"
+  },
+  "innl": {
+   "publisher": "Fauske kommune",
+   "title": "Kommunedirektørens forslag til handlings- og økonomiplan 2027–2030: innledning",
+   "url": "https://pub.framsikt.net/2027/fauske/bm-2027-handlings-_og_okonomiplan_2027-2030#/generic/summary/introduction/91dd572a-a2d9-4310-9b59-571cf3f9d3db-cn",
+   "read_on": "2026-12-29"
+  },
+  "bær": {
+   "publisher": "Fauske kommune",
+   "title": "Kommunedirektørens forslag til handlings- og økonomiplan 2027–2030: kommunaløkonomisk bærekraft",
+   "url": "https://pub.framsikt.net/2027/fauske/bm-2027-handlings-_og_okonomiplan_2027-2030#/generic/summary/e18ccfd2-397b-4706-869f-f7e2b9e61cdc-cn",
+   "read_on": "2026-12-29"
+  },
+  "tab": {
+   "publisher": "Fauske kommune",
+   "title": "Kommunedirektørens forslag til handlings- og økonomiplan 2027–2030: budsjettoversikter",
+   "url": "https://pub.framsikt.net/2027/fauske/bm-2027-handlings-_og_okonomiplan_2027-2030#/generic/summary/budprp",
+   "read_on": "2026-12-29"
+  },
+  "inv": {
+   "publisher": "Fauske kommune",
+   "title": "Kommunedirektørens forslag til handlings- og økonomiplan 2027–2030: investeringer",
+   "url": "https://pub.framsikt.net/2027/fauske/bm-2027-handlings-_og_okonomiplan_2027-2030#/generic/summary/investmentplan",
+   "read_on": "2026-12-29"
+  },
+  "opp": {
+   "publisher": "Fauske kommune",
+   "title": "Kommunedirektørens forslag til handlings- og økonomiplan 2027–2030: oppsummering",
+   "url": "https://pub.framsikt.net/2027/fauske/bm-2027-handlings-_og_okonomiplan_2027-2030#/generic/summary/11ee3652-af84-4dc9-9bdb-509478bfcefb-cn",
+   "read_on": "2026-12-29"
+  },
+  "ovo": {
+   "publisher": "Fauske kommune",
+   "title": "Kommunedirektørens forslag til handlings- og økonomiplan 2027–2030: oppvekst og opplæring",
+   "url": "https://pub.framsikt.net/2027/fauske/bm-2027-handlings-_og_okonomiplan_2027-2030#/budsa/orgstructuremain/4",
+   "read_on": "2026-12-29"
+  },
+  "hel": {
+   "publisher": "Fauske kommune",
+   "title": "Kommunedirektørens forslag til handlings- og økonomiplan 2027–2030: helse og omsorg",
+   "url": "https://pub.framsikt.net/2027/fauske/bm-2027-handlings-_og_okonomiplan_2027-2030#/budsa/orgstructuremain/5",
+   "read_on": "2026-12-29"
+  },
+  "jun": {
+   "publisher": "Fauske kommune",
+   "title": "Sammendrag av kommunestyret 9. juni 2026",
+   "url": "https://www.fauske.kommune.no/nyheter-forside/2026-06-11-sammendrag-av-kommunestyre-9.-juni-2026",
+   "read_on": "2026-12-29"
+  },
+  "mov": {
+   "publisher": "Fauske kommune",
+   "title": "Flere får et tilbud i Moveien",
+   "url": "https://www.fauske.kommune.no/nyheter-forside/2026-07-14-flere-far-et-tilbud-i-moveien",
+   "read_on": "2026-12-29"
+  },
+  "ves": {
+   "publisher": "Fauske kommune",
+   "title": "Uttalelse fra samarbeidsutvalget ved Vestmyra skole om budsjett 2027",
+   "url": "https://www.fauske.kommune.no/download/18.4f43cd4a1a217f3e2ff23/1795699580025/Uttalelse%20fra%20SU%20%E2%80%93%20SMU,%20Vestmyra%20Skole,%20vedr%C3%B8rende%20kommunedirekt%C3%B8rens%20forslag%20til%20budsjett%202027.pdf",
+   "read_on": "2026-12-29"
+  }
+ }
+}

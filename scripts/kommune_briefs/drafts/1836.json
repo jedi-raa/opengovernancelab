@@ -1,0 +1,535 @@
+{
+ "state": "judged",
+ "rests_on": "council",
+ "written_on": "2026-12-29",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Rødøy sa nei til å flytte elever og samle sykehjemsplasser, men skal bruke stadig mindre havbrukspenger i driften",
+  "facts": [
+   "r-knei",
+   "r-kmaal"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret vedtok budsjettet 15. desember. Det tok ut to av kommunedirektørens forslag fra 2028: å overføre elevene i Øresvik til Lurøy og å samle sykehjemsplassene på ett sted.",
+   "facts": [
+    "r-knei",
+    "r-samle"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Utbetalingen fra Havbruksfondet for 2026 ble om lag to femdeler lavere enn kommunedirektøren regnet med i forslaget.",
+   "facts": [
+    "r-utbet",
+    "r-bundet"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere har beholdt skolene og sykehjemmene, men må finne ut hvordan driften skal bære dem. Kommunedirektøren viste i november at netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, ligger under kommunens eget mål hvert år til 2030. Havbrukspenger ut over kommunens egen regel er da holdt utenfor.",
+   "facts": [
+    "r-knei",
+    "r-resultat"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Helsehuset i Jektvik skal stå ferdig",
+   "when": "September 2027",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Bygget skal etter planen stå ferdig i september 2027. Kommunen regner med at det skal bedre driftsbudsjettet.",
+    "facts": [
+     "r-helsehus"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunestyret vedtok at Rødøya fortsatt skal ha legekontor. Innsparingen på ny legestruktur ble byttet med en like stor innsparing i helse og omsorg fra 2028. Vedtaket sier ikke hva som skal kuttes.",
+    "facts": [
+     "r-klege"
+    ]
+   }
+  },
+  {
+   "title": "Barnevernet skal ut av samarbeidet med Bodø",
+   "when": "Fra 1. januar 2028",
+   "status": "vedtatt",
+   "until": "2028-01-01",
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret sa opp avtalen med Bodø. Det vil arbeide mot en felles tjeneste i regionen, med utgangspunkt i at Rana blir vertskommune.",
+    "facts": [
+     "r-kbarnevern"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Den endelige beslutningen om samarbeidsavtale og økonomi kommer i egen sak. Den må være klar før avtalen med Bodø går ut.",
+    "facts": [
+     "r-kbarnevern"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Et utvalg mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg. Det anbefaler også å flytte legevakten til spesialisthelsetjenesten.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Rødøy hadde {pop:all:2026} innbyggere ved inngangen til 2026. Hva vil dere svare, med et nytt helsehus på vei?",
+    "facts": [
+     "pop:all:2026",
+     "nou12",
+     "r-helsehus"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Tre vedtak i 2026 holder på dagens skoler og sykehjem",
+   "kind": "analyse",
+   "text": "I februar vedtok kommunestyret at det vil beholde skolestrukturen. I juni videreførte det hovedstrukturen i helse og omsorg mens et prosjekt på øyene pågår. I desember tok det ut to endringer kommunedirektøren foreslo fra 2028. Kommunedirektøren skrev at mer inngripende tiltak blir nødvendige fra da av.",
+   "facts": [
+    "r-skolevedtak",
+    "r-omsorgsvedtak",
+    "r-knei",
+    "r-2028"
+   ]
+  },
+  {
+   "title": "Regnestykket for sparepengene bygger på mer havbrukspenger enn dere fikk",
+   "kind": "analyse",
+   "text": "Disposisjonsfondet, altså sparepengene, var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Kommunedirektøren ventet i november at hele fondet er reservert ved inngangen til 2027, og at det vokser fram til 2030. Det forutsatte en større utbetaling fra Havbruksfondet i 2026 enn den som kom.",
+   "facts": [
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "r-bundet",
+    "r-utbet"
+   ]
+  },
+  {
+   "title": "Flere eldre er ventet, mens institusjonene har noe overkapasitet",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030 og {pop:80+:2040} i 2040. Kommunedirektøren skrev i november at institusjonene har noe overkapasitet. Forslaget om å samle plassene er tatt ut, men dere må fortsatt vite hvor mange plasser dere trenger.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "pop:80+:2040",
+    "r-ledig",
+    "r-knei"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan skal dere spare når skoler og sykehjem består?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunestyret tok ut innsparinger fra 2028. Vedtaket bruker mer av fondet og regner med mindre utgifter til flyktninger og økt eiendomsskatt. Kommunen venter samtidig om lag en firedel færre elever fram til skoleåret som starter i 2030.",
+    "facts": [
+     "r-knei",
+     "r-kfond",
+     "r-elever"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skole",
+     "title": "Slå sammen ungdomstrinnene i Jektvik og Tjongsfjord",
+     "gives": "Kan gi større klassemiljø og mindre utgifter, mens de yngste blir der de er.",
+     "costs": "Noen kan få lengre skolevei. Det kan stride mot vedtaket om å beholde skolestrukturen.",
+     "facts": [
+      "r-sammen",
+      "r-sammenutenfor",
+      "r-skolevedtak"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "Innfør årsturnus på begge omsorgssentrene",
+     "gives": "Kan gi mindre dyr innleie i feriene.",
+     "costs": "Ett årsverk ved hvert senter flyttes til å dekke ferier, så den daglige driften får mindre.",
+     "facts": [
+      "r-turnus"
+     ]
+    },
+    {
+     "field": "Eiendom",
+     "title": "Selg flere bygg som ikke er i bruk",
+     "gives": "Kan gi penger til vedlikehold og færre bygg å ta vare på.",
+     "costs": "Kommunestyret har sagt at formålsbygg som ikke er vedtatt solgt, ligger fast. Salg tar tid, og prisen er usikker.",
+     "facts": [
+      "r-selg",
+      "r-ksalg"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvor mange sykehjemsplasser trenger dere, og hvor?",
+   "when": "I 2027, før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Forslaget om å samle plassene ved Alderstun og ha færre av dem ble tatt ut. Spørsmålet om overkapasitet er ikke løst med det.",
+    "facts": [
+     "r-samle",
+     "r-knei",
+     "r-ledig"
+    ]
+   },
+   "options": [
+    {
+     "field": "Omsorg",
+     "title": "Tilpass antall plasser på begge omsorgssentrene",
+     "gives": "Kan gi lavere utgifter uten å samle plassene på ett sted.",
+     "costs": "Det blir færre plasser mens SSB venter flere innbyggere på 80 år og eldre.",
+     "facts": [
+      "r-ledig",
+      "pop:80+:2030"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Bruk digital oppfølging hjemme på øyene først",
+     "gives": "Kan gi erfaring før dere velger.",
+     "costs": "Innsparingen kommer senere, og noen trenger mer hjelp enn løsningen kan gi.",
+     "facts": [
+      "r-prosjekt",
+      "r-omsorgsvedtak"
+     ]
+    },
+    {
+     "field": "Fagfolk",
+     "title": "Ta opp igjen forslaget om å samle plassene",
+     "gives": "Kan gjøre det lettere å ha nok fagfolk til stede.",
+     "costs": "Noen kan komme lenger fra familien, og kommunestyret har nettopp tatt forslaget ut.",
+     "facts": [
+      "r-samle",
+      "r-knei"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvilke branntiltak skal komme først?",
+   "when": "Kommunestyret i februar 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Nødvendige branntiltak etter et ettersyn sto blant ønskede tiltak i kommunedirektørens forslag. Kommunestyret har bedt om en sak der de prioriteres over flere år. Samtidig ligger en ny flerbrukshall inne uten lån.",
+    "facts": [
+     "r-brann",
+     "r-kbrann",
+     "r-hall"
+    ]
+   },
+   "options": [
+    {
+     "field": "Beredskap",
+     "title": "Ta de mest alvorlige branntiltakene i 2027",
+     "gives": "Kan gi sikrere bygg tidlig.",
+     "costs": "Pengene må finnes i et år der budsjettet alt er vedtatt.",
+     "facts": [
+      "r-brann",
+      "r-kbrann"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Vent med hallen på Nordnesøy",
+     "gives": "Kan frigjøre egne penger til sikkerhet.",
+     "costs": "Nordnesøy må vente på en hall kommunestyret har vedtatt.",
+     "facts": [
+      "r-hall",
+      "r-kbrann"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Lån til hallen, og bruk egne penger på branntiltakene",
+     "gives": "Kan la begge deler komme i gang.",
+     "costs": "Renter og avdrag tar mer av en drift som i forslaget alt er under målet.",
+     "facts": [
+      "r-hall",
+      "r-brann",
+      "r-resultat"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Tallene for driftsresultat og fond er kommunedirektørens fra november. Vi har ikke funnet nye tall etter vedtaket, eller etter at utbetalingen fra Havbruksfondet ble kjent.",
+  "Kommunestyret økte inntektene for 2027 ut fra forslaget til statsbudsjett. Vi vet ikke om Stortingets vedtak er regnet inn.",
+  "Vi har ikke funnet rapporten bak branntiltakene, og vet ikke hvilke bygg den gjelder."
+ ],
+ "own_facts": {
+  "r-resultat": {
+   "source": "r-hovedtall",
+   "statement": "Netto driftsresultat, justert etter kommunens regel for havbrukspenger, er under kommunens eget mål hvert år i forslaget og nær null i 2030.",
+   "quotes": [
+    "Nto dr res % - justert | 1,46 % | 0,28 % | 0,14 % | 0,05 % |",
+    "Det framgår av oppstillingen over at man ikke oppnår kravet om 1,75 % i hele økonomiplanperioden."
+   ]
+  },
+  "r-bundet": {
+   "source": "r-hovedtall",
+   "statement": "Kommunedirektøren ventet i november at hele disposisjonsfondet er reservert ved inngangen til 2027. Det forutsatte om lag 40 millioner kroner fra Havbruksfondet. Fondet er ventet å vokse i planperioden.",
+   "quotes": [
+    "Det innebærer at disposisjonsfondet i sin helthet er reservert til tidligere vedtak, flyktningefond og Havbruksfond.",
+    "Det understrekes at dette forutsetter en overføring fra Havbruksfond på ca 40 Mnok.",
+    "I økonomiplanperioden 2027-2030 vil disposisjonsfondet styrke seg med 75 Mnok med den foreslåtte investeringsplanen og tilhørende finansieringsplan."
+   ]
+  },
+  "r-2028": {
+   "source": "r-hovedtrekk",
+   "statement": "Kommunedirektøren skriver at mer inngripende tiltak blir nødvendige fra og med 2028.",
+   "quotes": [
+    "Imidlertid blir mer inngripende tiltak nødvendige for å overholde handlingsregelen og nedtrappingsplanen for bruk av Havbruksfondmidler i driften fra og med 2028."
+   ]
+  },
+  "r-skolevedtak": {
+   "source": "r-februar",
+   "statement": "Kommunestyret vedtok enstemmig i februar 2026 at det vil opprettholde dagens skolestruktur.",
+   "quotes": [
+    "Kommunestyret presiserer at vi ønsker å opprettholde og sikre dagens skolestruktur med å utrede oppvekstsenter i alle skolekretsene. Vedtak: Som innstillingen. Enstemmig."
+   ]
+  },
+  "r-omsorgsvedtak": {
+   "source": "r-juni",
+   "statement": "Kommunestyret vedtok i juni 2026 å videreføre hovedstrukturen i helse og omsorg mens et utviklingsprosjekt på Gjerdøya og Nordnesøy pågår.",
+   "quotes": [
+    "Dagens hovedstruktur for helse- og omsorgstjenestene videreføres under prosjektperioden for utviklingsprosjektet på Gjerdøya og Nordnesøy."
+   ]
+  },
+  "r-elever": {
+   "source": "r-oppvekst",
+   "statement": "Kommunen har fem skoler og venter at elevtallet faller med om lag en firedel fram til skoleåret som starter i 2030. Også i Øresvik er det ventet færre elever.",
+   "quotes": [
+    "Rødøy kommune har pr. i dag 5 skoler med til sammen 134 elever i 1. - 10. klasse.",
+    "| Jektvik | Nesøy | Rødøy | Tjongsfjord | Øresvik | Totalt | 2026/27 | 34 | 11 | 26 | 52 | 11 | 134 |",
+    "2030/31 | 23 | 8 | 24 | 36 | 9 | 100 |"
+   ]
+  },
+  "r-sammen": {
+   "source": "r-hovedtrekk",
+   "statement": "Kommunedirektøren foreslo også å slå sammen skolene i Jektvik og Tjongsfjord, eller bare ungdomstrinnene.",
+   "quotes": [
+    "legges det inn forslag om sammenslåing av ungdomstrinnene ved, eller sammenslåing av Jektvik og Tjongsfjord skoler."
+   ]
+  },
+  "r-sammenutenfor": {
+   "source": "r-oppvekst",
+   "statement": "Sammenslåing av Jektvik og Tjongsfjord står blant ønskede tiltak, og innsparingen er størst når hele skolene slås sammen.",
+   "quotes": [
+    "Sammenslåing av Jektvik og Tjongsfjord skolerLenke åpnes i Sprettoppvindu | 1 | Innsparingstiltak | 0 | 0 | -1 700 | -4 000",
+    "Sammenslåing ungdomstrinn Jektvik - TjongsfjordLenke åpnes i Sprettoppvindu | 1 | Innsparingstiltak | 0 | 0 | -700 | -1 500"
+   ]
+  },
+  "r-samle": {
+   "source": "r-helse",
+   "statement": "Forslaget er å samle sykehjemsplassene ved Alderstun fra 2028 og ha færre av dem. Rødøya omsorgssenter skal fortsatt gi heldøgns omsorg.",
+   "quotes": [
+    "Rødøy Kommune bør samle tjenestetilbudet for institusjonstjenester 253(Sykehjem) ved Alderstun Omsorgssenter og dermed redusere antall tilgjengelige plasser fra 20(18) til 12 plasser.",
+    "Tjenestemottakere som har behov for kontinuelig omsorg, men ikke medisinsk oppfølging vil få denne tjenesten på etablerte plasser for heldøgns omsorg ved Alderstun og Rødøya Omsorgssenter.",
+    "Samle institusjonstjenester - Helse og omsorgLenke åpnes i sprettoppvindu | 0 | -850 | -850 | -850"
+   ]
+  },
+  "r-ledig": {
+   "source": "r-hovedtrekk",
+   "statement": "Kommunedirektøren skriver at omsorgsinstitusjonene har noe overkapasitet i dag.",
+   "quotes": [
+    "Omsorgsinstitusjonene har i dag noe overkapasitet som foreslås tatt ned"
+   ]
+  },
+  "r-turnus": {
+   "source": "r-helse",
+   "statement": "Kommunen planlegger årsturnus på omsorgssentrene for å bruke mindre dyr innleie og overtid i feriene. Ett årsverk ved hvert senter flyttes for å dekke ferier.",
+   "quotes": [
+    "Vi vil utarbeide årsturnuser for våre tjenester som leverer omsorgstjenester på 24/7-basis.",
+    "Dette innebærer at ett årsverk på hvert omsorgssenter anvendes til å dekke opp i ferier i en årsturnus. Dette vil derfor være en reduksjon av drift."
+   ]
+  },
+  "r-helsehus": {
+   "source": "r-hovedtrekk",
+   "statement": "Helsehuset i Jektvik skal etter planen stå ferdig i september 2027 og er ventet å bedre driftsbudsjettet.",
+   "quotes": [
+    "har god framdrift, og skal etter planen stå ferdig i september 2027. Det forutsettes at etableringen av helsesenteret skal gi positiv effekt på kommunens driftsbudsjett"
+   ]
+  },
+  "r-brann": {
+   "source": "r-teknisk",
+   "statement": "Nødvendige branntiltak etter et ettersyn i 2026 står på listen over ønskede tiltak i forslaget.",
+   "quotes": [
+    "Ønskede tiltak Beløp i 1000 | Prioritet | Endringskode | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 Brannvern - nødvendige tiltak etter ettersyn i 2026Lenke åpnes i Sprettoppvindu | 1 | Nytt tiltak | 5 970 | 0 | 0 | 0"
+   ]
+  },
+  "r-hall": {
+   "source": "r-innstilling",
+   "statement": "Kommunestyret har vedtatt en flerbrukshall på Nordnesøy. Forslaget legger den inn i 2027 og 2028 uten lån.",
+   "quotes": [
+    "Kommunestyret vedtok i kommunestyresak 34/2026 utbygging av flerbrukshall på Nordnesøy.",
+    "Prosjektet er innarbeidet i økonomiplan for 2027 og 2028. Prosjektet er innarbeidet i økonomiplan uten låneopptak."
+   ]
+  },
+  "r-selg": {
+   "source": "r-hovedtrekk",
+   "statement": "Kommunedirektøren anbefaler å selge mest mulig av de eldre byggene som ikke er i bruk, for å få penger til vedlikehold.",
+   "quotes": [
+    "mest mulig av den eldre bygningsmassen som er tatt ut av bruk, sammen med de eldste utleieboligene selges. Dette vil frigjøre kapital til å utføre vedlikehold på øvrig bygningsmasse"
+   ]
+  },
+  "r-kmaal": {
+   "source": "r-des15",
+   "statement": "Kommunestyret vedtok 15. desember 2026 at havbrukspengene i driften skal trappes ned hvert år fra 2027 til 2030.",
+   "quotes": [
+    "Årlige budsjetterte inntekter fra havbruksfond til drift: Årstall 2027 2028 2029 2030 MNOK 13 9 7,5 5"
+   ]
+  },
+  "r-knei": {
+   "source": "r-des15",
+   "statement": "Kommunestyret tok ut to av kommunedirektørens innsparinger fra 2028: å overføre elevene i Øresvik til Lurøy og å samle institusjonstjenestene.",
+   "quotes": [
+    "Oppvekst Elever ved Øresvik skole 0 358 855 855 Tiltaket tas ut i sin helhet.",
+    "Helse og omsorg Samle institusjonstjenester 0 850 850 850 Tiltaket tas ut i sin helhet."
+   ]
+  },
+  "r-klege": {
+   "source": "r-des15",
+   "statement": "Kommunestyret vedtok hovedlegekontor i Jektvik og legekontor på Rødøya. Innsparingen på ny legestruktur ble byttet med en like stor innsparing i helse og omsorg fra 2028.",
+   "quotes": [
+    "Struktur legedager skal opprettholdes som vedtatt i kommunestyret, med hovedlegekontor i Jektvik og legekontor på Rødøya.",
+    "Helse og omsorg Innsparing helse og 0 -390 -390 -390 Innsparing helse og omsorg omsorg. i økonomiplanperioden."
+   ]
+  },
+  "r-kfond": {
+   "source": "r-des15",
+   "statement": "Vedtaket bruker mer av disposisjonsfondet fra 2028 til 2030. Det skal dekkes av mindreforbruk i flyktningtjenesten og flyktningfond, og ventet økning i eiendomsskatt.",
+   "quotes": [
+    "Sum disponeringer Bruk av disposisjonsfond 1 949 -1 896 -1 868 -1 768 Merforbruk av eller dekning av disposisjonsfond i perioden netto driftsresultat 2028-2030 dekkes av mindreforbruk i flyktningetjenesten og flyktningefond, og forventet økning i eiendomsskatt."
+   ]
+  },
+  "r-kbrann": {
+   "source": "r-des15",
+   "statement": "Kommunestyret ba om en sak i februar om oppgradering av brannvern, med prioritering over planperioden.",
+   "quotes": [
+    "Kommunestyret ber om sak angående oppgradering av brannvern med prioritering over økonomiplanperioden, til kommunestyremøtet i februar."
+   ]
+  },
+  "r-ksalg": {
+   "source": "r-des15",
+   "statement": "Kommunestyret vedtok en liste over boliger og andre bygg som skal selges. Formålsbygg som ikke er vedtatt solgt, ligger fast.",
+   "quotes": [
+    "I forbindelse med forslag om salg av formålsbygg bes administrasjonen å avhende boligmasse etter følgende liste:",
+    "Formålsbygg som ikke er vedtatt solgt ligger fast."
+   ]
+  },
+  "r-kbarnevern": {
+   "source": "r-des15",
+   "statement": "Kommunestyret vedtok å si opp barnevernsavtalen med Bodø og arbeide mot en felles tjeneste fra 2028, med Rana som anbefalt vertskommune. Endelig beslutning kommer i egen sak.",
+   "quotes": [
+    "Rødøy kommune sier opp vertskommuneavtale med Bodø kommune om barnevern f.o.m. 01.01.27. Avtalen har ett år oppsigelsestid, og vi kan derfor tre ut av avtalen f.o.m. 01.01.28.",
+    "Implementeringsarbeidet skal ta utgangspunkt i anbefalingen om Rana kommune som vertskommune.",
+    "Endelig beslutning om tilknytning til vertskommunesamarbeid om barnevernstjenester, herunder samarbeidsavtale, økonomiske forpliktelser og delegering av myndighet, legges fram for kommunestyret i egen sak."
+   ]
+  },
+  "r-utbet": {
+   "source": "r-des10",
+   "statement": "Utbetalingen fra Havbruksfondet for 2026 ble offentliggjort 9. desember. Den er om lag to femdeler lavere enn kommunedirektøren hadde regnet med i budsjettforslaget.",
+   "quotes": [
+    "Havbruksfondet, utbetalinger for 2026 offentliggjort 9. desember – Rødøy kommune får kr. 23 621 179."
+   ]
+  },
+  "r-prosjekt": {
+   "source": "r-des10",
+   "statement": "Omsorgsprosjektet på øyene er ventet å starte 1. februar 2027, med digital hjemmeoppfølging som en del.",
+   "quotes": [
+    "prosjektet kjøres derfor med egne ressurser. Forventet oppstart 1. februar 2027.",
+    "Digital hjemmeoppfølging blir en del av prosjektet, utstyr innkjøpt og testes nå ut."
+   ]
+  }
+ },
+ "own_sources": {
+  "r-innstilling": {
+   "publisher": "Rødøy kommune",
+   "title": "Kommunedirektørens forslag til økonomiplan 2027–2030: innstilling",
+   "url": "https://pub.framsikt.net/2027/rodoy/bm-2027-forslag#/generic/summary/8aa3071c-7cef-40db-a2c7-40eaa6adfc80-cn",
+   "read_on": "2026-12-29"
+  },
+  "r-hovedtrekk": {
+   "publisher": "Rødøy kommune",
+   "title": "Kommunedirektørens forslag til økonomiplan 2027–2030: hovedtrekk",
+   "url": "https://pub.framsikt.net/2027/rodoy/bm-2027-forslag#/generic/summary/e21253a4-f655-4874-b5d8-151d5d16e303-cn",
+   "read_on": "2026-12-29"
+  },
+  "r-hovedtall": {
+   "publisher": "Rødøy kommune",
+   "title": "Kommunedirektørens forslag til økonomiplan 2027–2030: hovedtallene",
+   "url": "https://pub.framsikt.net/2027/rodoy/bm-2027-forslag#/generic/summary/budsum",
+   "read_on": "2026-12-29"
+  },
+  "r-oppvekst": {
+   "publisher": "Rødøy kommune",
+   "title": "Kommunedirektørens forslag til økonomiplan 2027–2030: oppvekst",
+   "url": "https://pub.framsikt.net/2027/rodoy/bm-2027-forslag#/budsa/orgstructuremain/20",
+   "read_on": "2026-12-29"
+  },
+  "r-helse": {
+   "publisher": "Rødøy kommune",
+   "title": "Kommunedirektørens forslag til økonomiplan 2027–2030: helse og omsorg",
+   "url": "https://pub.framsikt.net/2027/rodoy/bm-2027-forslag#/budsa/orgstructuremain/40",
+   "read_on": "2026-12-29"
+  },
+  "r-teknisk": {
+   "publisher": "Rødøy kommune",
+   "title": "Kommunedirektørens forslag til økonomiplan 2027–2030: teknisk og samferdsel",
+   "url": "https://pub.framsikt.net/2027/rodoy/bm-2027-forslag#/budsa/orgstructuremain/90",
+   "read_on": "2026-12-29"
+  },
+  "r-februar": {
+   "publisher": "Rødøy kommune",
+   "title": "Møteprotokoll, kommunestyret 24. februar 2026",
+   "url": "https://www.rodoy.kommune.no/_f/p2/ic8a2f98f-5a04-4aef-9a12-2f36060426ee/moteprotokoll-kst-2026_02_24-signert-26022026.pdf",
+   "read_on": "2026-12-29"
+  },
+  "r-juni": {
+   "publisher": "Rødøy kommune",
+   "title": "Møteprotokoll, kommunestyret 24. juni 2026",
+   "url": "https://www.rodoy.kommune.no/_f/p2/if8b38b9a-5400-4f81-9ae5-1fb6824c3f2c/moteprotokoll-kst-2026_06_24.pdf",
+   "read_on": "2026-12-29"
+  },
+  "r-des15": {
+   "publisher": "Rødøy kommune",
+   "title": "Møteprotokoll, kommunestyret 15. desember 2026",
+   "url": "https://www.rodoy.kommune.no/_f/p2/iaf4e3217-4edd-4cd0-bcd8-32760d1ca512/moteprotokoll-kst-2026_12_15-signert-18122026.pdf",
+   "read_on": "2026-12-29"
+  },
+  "r-des10": {
+   "publisher": "Rødøy kommune",
+   "title": "Møteprotokoll, kommunestyret 10. desember 2026",
+   "url": "https://www.rodoy.kommune.no/_f/p2/i979bede2-4f7b-461c-8783-8e93026afa68/moteprotokoll-kst-2026_12_10-signert-11122026.pdf",
+   "read_on": "2026-12-29"
+  }
+ }
+}

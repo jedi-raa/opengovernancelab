@@ -1,0 +1,451 @@
+{
+ "state": "judged",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "posisjonens forslag til økonomiplan 2027–2030, som formannskapet sendte på høring",
+  "dated": "2026-11-24"
+ },
+ "written_on": "2026-12-29",
+ "headline": {
+  "kind": "analyse",
+  "text": "Dere forbereder Vest-Lofoten med liten reserve og et skolevalg som ikke er avklart.",
+  "facts": [
+   "v-ny",
+   "key:free_reserve:2025",
+   "land:free_reserve:2025",
+   "v-prosess",
+   "v-uttatt"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Vestvågøy og Moskenes blir Vest-Lofoten kommune fra 2028. Kommunestyret for den nye kommunen velges høsten 2027.",
+   "facts": [
+    "v-ny",
+    "v-valg",
+    "valg"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Reserven var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Posisjonens forslag har et lite underskudd i 2027. I 2030 ligger det under kommunens egen regel for driften.",
+   "facts": [
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "v-minus"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Tre valg venter: hvilke skoler dere skal ha, hvordan reserven skal bygges opp, og hva som skal gjøres først med vann og avløp.",
+   "facts": [
+    "v-prosess",
+    "v-avsett",
+    "v-ramme"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Vestvågøy blir del av en ny kommune",
+   "when": "1. januar 2028",
+   "status": "vedtatt",
+   "until": "2028-01-01",
+   "fact": {
+    "kind": "fakta",
+    "text": "Begge kommunestyrene har enstemmig vedtatt å slå seg sammen. Flere avtaler med andre kommuner må sies opp og forhandles på nytt.",
+    "facts": [
+     "v-ny",
+     "v-avt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Dagens kommunestyre kan ta valg om skoler og avtaler i 2027 som får følger for det nye.",
+    "facts": [
+     "v-valg",
+     "v-avt",
+     "v-prosess"
+    ]
+   }
+  },
+  {
+   "title": "Statens støtte til sammenslåingen er ikke avklart",
+   "when": "2027",
+   "status": "uavklart",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Regjeringen foreslo ordninger som ville gi Vest-Lofoten flere titalls millioner kroner. I desember skrev fellesnemnda at det fortsatt er noe usikkerhet om ordningene.",
+    "facts": [
+     "v-stotte",
+     "v-usikker"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Posisjonens forslag har penger til ny kommune i 2027, men ingenting på den linjen fra 2028.",
+    "facts": [
+     "v-engang"
+    ]
+   }
+  },
+  {
+   "title": "Skolene kan tidligst avgjøres i februar",
+   "when": "Tidligst februar 2027",
+   "status": "uavklart",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen varslet en egen sak om skolestruktur i desember, med to måneders høring. Endelig vedtak kan tidligst komme i februar 2027.",
+    "facts": [
+     "v-prosess"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Posisjonen ville ta innsparingen på skolestruktur ut av planen. Blir skoler likevel slått sammen, kan planen måtte endres.",
+    "facts": [
+     "v-uttatt"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Posisjonen ville droppe skolekuttet og sette av mindre",
+   "kind": "analyse",
+   "text": "Posisjonen ville ta ut skolekuttet og senke eiendomsskatten litt. Det samme forslaget setter av mindre til fondet enn kommunedirektøren ville, hvert år fra 2028 til 2030. Reserven var {key:free_reserve:2025} prosent i 2025, så det er lite å gå på hvis noe svikter.",
+   "facts": [
+    "v-uttatt",
+    "v-skatt",
+    "v-avsett",
+    "key:free_reserve:2025"
+   ]
+  },
+  {
+   "title": "Mye vann lekker ut, og lite av ledningene fornyes",
+   "kind": "analyse",
+   "text": "I 2025 lakk en større andel av vannet ut her enn i landet, og andelen økte fra året før. En mindre andel av vannledningene ble fornyet enn i landet. Posisjonen ville erstatte listen over tiltak med én ramme. Da kan rekkefølgen få mye å si for lekkasjene.",
+   "facts": [
+    "lekk",
+    "vannror",
+    "v-ramme"
+   ]
+  },
+  {
+   "title": "Flere eldre, men om lag samme ramme til helse",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030 og {pop:80+:2040} i 2040. I posisjonens forslag er rammen til helse og mestring om lag like stor i 2030 som i 2027.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "pop:80+:2040",
+    "v-helse"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvilke skoler skal Vestvågøy ha?",
+   "when": "Tidligst februar 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Elevtallet er ventet å falle mer, etter kommunens utredning. Flere skoler har ledig plass og bygg som trenger mye vedlikehold.",
+    "facts": [
+     "v-elev"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skole",
+     "title": "Slå sammen Ballstad og Buksnes først",
+     "gives": "Kan spare penger både på kort og lang sikt, ifølge rapporten, og berøre færre bygder enn å legge ned to skoler.",
+     "costs": "Ballstad mister skolen, og flere elever kan få lengre vei. Innsparingen blir mindre enn med to.",
+     "facts": [
+      "v-to"
+     ]
+    },
+    {
+     "field": "Lokalsamfunn",
+     "title": "Behold skolene, og fyll ledige rom med andre tjenester",
+     "gives": "Kan holde liv i bygdene og gi leie eller sparte lokaler.",
+     "costs": "Vedlikehold av byggene må fortsatt betales, og klassene kan bli små.",
+     "facts": [
+      "v-elev"
+     ]
+    },
+    {
+     "field": "Demokrati",
+     "title": "La det nye kommunestyret avgjøre",
+     "gives": "Kan gi et samlet valg for hele Vest-Lofoten.",
+     "costs": "Usikkerheten varer lenger for elever og ansatte, og eventuelle innsparinger kommer senere.",
+     "facts": [
+      "v-valg",
+      "v-prosess"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal reserven bygges opp før 2028?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Reserven er liten, og støtten fra staten er ikke avklart. Blir støtten mindre enn foreslått, kan pengene måtte komme fra andre steder.",
+    "facts": [
+     "key:free_reserve:2025",
+     "land:free_reserve:2025",
+     "v-usikker"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skatt",
+     "title": "Behold satsen for eiendomsskatt på boliger",
+     "gives": "Kan gi mer til fondet uten å kutte i tjenester.",
+     "costs": "Husholdningene betaler mer enn posisjonen ville.",
+     "facts": [
+      "v-skatt",
+      "v-avsett"
+     ]
+    },
+    {
+     "field": "Ledelse",
+     "title": "Kutt ledelsesnivåer når de to kommunene slås sammen",
+     "gives": "Kan frigjøre penger før tjenestene må kuttes.",
+     "costs": "Omstilling tar tid, og lederne kan få ansvar for flere ansatte.",
+     "facts": [
+      "v-ledelse"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Sett statlige engangspenger på fondet i stedet for i ny drift",
+     "gives": "Kan gi den nye kommunen noe å gå på.",
+     "costs": "Støtten er usikker, og selve sammenslåingen koster også penger.",
+     "facts": [
+      "v-stotte",
+      "v-usikker"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal først ut av rammen for vann og avløp?",
+   "when": "Når kommunedirektøren legger fram lista",
+   "why": {
+    "kind": "analyse",
+    "text": "Posisjonen ville la kommunedirektøren foreslå rekkefølgen. Høydebassenget i Stamsund ville den ta ut.",
+    "facts": [
+     "v-ramme",
+     "v-basseng"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknikk",
+     "title": "Finn og tett de største lekkasjene først",
+     "gives": "Kan gi mer vann ut av anleggene dere har.",
+     "costs": "Ledninger som er gamle, men tette, kan måtte vente.",
+     "facts": [
+      "lekk"
+     ]
+    },
+    {
+     "field": "Beredskap",
+     "title": "Sikre vannet til Stamsund først",
+     "gives": "Kan gjøre bygda mindre sårbar hvis en kilde faller ut.",
+     "costs": "Mindre av rammen kan gå til lekkasjer andre steder.",
+     "facts": [
+      "v-basseng",
+      "v-ramme"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kommunestyret skulle behandle planen 8. desember 2026. Vi har ikke funnet vedtaket og vet ikke om forslaget ble endret. Vi vet heller ikke om skolesaken ble sendt på høring.",
+  "Kommunedirektørens forslag har vi ikke lest. Vi har sett tallene i posisjonens forslag. Posisjonens to dokumenter har litt ulike tall.",
+  "Driftsresultatet i 2025 var høyt i SSBs tall, men reserven falt. Vi har ikke funnet forklaringen."
+ ],
+ "own_facts": {
+  "v-ny": {
+   "source": "vv-ny",
+   "statement": "Kommunestyrene i Vestvågøy og Moskenes har enstemmig vedtatt å etablere Vest-Lofoten kommune fra 2028.",
+   "quotes": [
+    "Derfor har kommunestyrene i Vestvågøy og Moskenes enstemmig vedtatt å etablere Vest-Lofoten kommune fra 2028."
+   ]
+  },
+  "v-valg": {
+   "source": "vv-sept",
+   "statement": "Ved kommunevalget i 2027 skal det velges et nytt kommunestyre for Vest-Lofoten.",
+   "quotes": [
+    "Ved kommunevalget i 2027 skal det velges et nytt kommunestyre for Vest-Lofoten kommune."
+   ]
+  },
+  "v-avt": {
+   "source": "vv-sept",
+   "statement": "Flere av dagens avtaler med andre kommuner må sies opp og forhandles på nytt, fordi Vest-Lofoten blir en ny kommune.",
+   "quotes": [
+    "Siden Vest-Lofoten kommune blir en ny kommune med nytt organisasjonsnummer, må flere av dagens interkommunale avtaler sies opp formelt og deretter reforhandles eller inngås på nytt."
+   ]
+  },
+  "v-stotte": {
+   "source": "vv-seksti",
+   "statement": "Regjeringen foreslo i oktober nye ordninger som ville gi Vest-Lofoten flere titalls millioner kroner.",
+   "quotes": [
+    "For Vest-Lofoten kommune betyr dette rundt 60 millioner kroner. 40 millioner kroner kommer som delvis kompensasjon for engangskostnader knyttet til sammenslutningen, og 20 millioner kroner kommer som et oppstartstilskudd til den nye kommunen."
+   ]
+  },
+  "v-usikker": {
+   "source": "vv-des",
+   "statement": "Fellesnemnda skrev i desember at det fortsatt er noe usikkerhet om de statlige tilskuddene etter budsjettforhandlingene på Stortinget.",
+   "quotes": [
+    "Etter budsjettforhandlingene på Stortinget er det fortsatt noe usikkerhet rundt ordningene, og fellesnemnda avventer en endelig avklaring om hva dette vil bety for Vest-Lofoten kommune."
+   ]
+  },
+  "v-engang": {
+   "source": "vv-pos",
+   "statement": "Posisjonens forslag har flere titalls millioner kroner til ny kommune i 2027 og ingenting på den linjen fra 2028.",
+   "quotes": [
+    "Kom.dir: Ny kommune\t45 232\t-3 000\t42 232\t0\t0\t0\t0\t0\t0\t0\t0\t0"
+   ]
+  },
+  "v-minus": {
+   "source": "vv-ved",
+   "statement": "Posisjonens forslag har et lite underskudd i netto driftsresultat i 2027 og ligger under kommunens egen regel i 2030.",
+   "quotes": [
+    "Netto driftsresultat 1,8 mill. kr (underskudd)",
+    "Handlingsregelen for netto driftsresultat er minst 2,0 %. Posisjonens forslag ligger på 1,2 % i 2030."
+   ]
+  },
+  "v-avsett": {
+   "source": "vv-pos",
+   "statement": "Posisjonen ville sette av mindre til disposisjonsfondet enn kommunedirektøren i 2028, 2029 og 2030.",
+   "quotes": [
+    "Beløp i 1000\nTiltak i driftsbudsjettet med endringer\n\t2027\t2028\t2029\t2030",
+    "Avsetninger til disposisjonsfond\t2 405\t681\t3 086\t24 909\t-11 306\t13 603\t23 936\t-16 388\t7 548\t29 908\t-10 716\t19 192"
+   ]
+  },
+  "v-uttatt": {
+   "source": "vv-ved",
+   "statement": "Posisjonen ville ta kommunedirektørens innsparing på skolestruktur ut av planen. Den var størst fra 2029.",
+   "quotes": [
+    "skolestruktur Mulighet 6 tas ut (+2,45 i 2027,\n+13,3 fra 2029)"
+   ]
+  },
+  "v-skatt": {
+   "source": "vv-ved",
+   "statement": "Posisjonen ville senke eiendomsskatten på boliger og fritidsboliger litt.",
+   "quotes": [
+    "Eiendomsskatt: satsen for boliger og fritidsboliger reduseres fra 4 til 3,8 promille."
+   ]
+  },
+  "v-ledelse": {
+   "source": "vv-ved",
+   "statement": "Posisjonen ba om en utredning av sektorene med mål om innsparinger, også om færre ledelsesnivåer.",
+   "quotes": [
+    "Kommunedirektøren bes i forbindelse med etablering av Nye Vest-Lofoten\nkommune iverksette utredning av kommunens sektorer med mål om økt effektivisering og\ninnsparinger ved bruk av ny teknologi, herunder også en mulig reduksjon av ledelsesnivåene i\nkommunen."
+   ]
+  },
+  "v-prosess": {
+   "source": "vv-skole",
+   "statement": "Kommunen varslet i oktober en egen sak om skolestruktur i desember, med to måneders høring. Endelig vedtak kan tidligst komme i februar 2027.",
+   "quotes": [
+    "Det vil bli fremlagt egen sak om skolestruktur i møtet i desember. Denne saken vil ha to måneder høring. Så endelig vedtak kan først bli fattet tidligst i februar i 2027."
+   ]
+  },
+  "v-elev": {
+   "source": "vv-skole",
+   "statement": "Elevtallet i kommunens skoler har falt siden 2019 og er ventet å falle mer. Flere skoler har ledig plass, og vedlikeholdet som gjenstår, er beregnet til flere hundre millioner kroner.",
+   "quotes": [
+    "Elevtallet i den kommunale grunnskolen har falt med 8,5 prosent siden 2019 og ventes å falle med ytterligere om lag 10 prosent fram mot 2036. Flere skoler har ledig kapasitet, og vedlikeholdsetterslepet på skolebyggene er beregnet til 286,5 millioner kroner."
+   ]
+  },
+  "v-to": {
+   "source": "vv-rapp",
+   "statement": "Rapporten finner størst besparelse ved å legge ned både Ballstad og Bøstad skole. Å slå sammen Ballstad og Buksnes alene gir en mindre innsparing, men den er positiv hele perioden og berører ett lokalsamfunn i stedet for to.",
+   "quotes": [
+    "Mulighet 2 alene fremstår som det mest robuste enkelttiltaket: alle kostnadspostene i modellen er\ntallfestet, effekten er positiv gjennom hele perioden (≈ 3,3 mill. kr/år i 2026/27, ≈ 2,7 mill. kr/år i\n2031/32 og ≈ 4,0 mill. kr/år i 2036/37), og det berører étt lokalsamfunn framfor to.",
+    "Av mulighetene i kapittel 10 gir en kombinasjon av Mulighet 2 og 3 (Mulighet 5) den største\ntallfestede besparelsen (≈ 11,5 mill. kr/år i 2026/27).",
+    "To skoler legges ned i samme\nprosess, tilpasningsbehovet ved Buksnes og Leknes oppstår samtidig"
+   ]
+  },
+  "v-ramme": {
+   "source": "vv-pos",
+   "statement": "Posisjonen ville erstatte listen over enkelttiltak for vann og avløp med én ramme. Kommunedirektøren skal foreslå hva som går først.",
+   "quotes": [
+    "Posisjonens budsjett er satt opp med en ramme på kr 70mill for selvkostområdet. K.dir fremlegger konkrete prioriteringer innenfor denne rammen til Formannskapet og Kommunestyret"
+   ]
+  },
+  "v-basseng": {
+   "source": "vv-ved",
+   "statement": "Posisjonen ville ta høydebassenget i Stamsund ut av investeringene og sette av penger til en sekundær vannkilde der.",
+   "quotes": [
+    "Investeringer (2027): Høydebasseng Stamsund tas ut",
+    "Sekundærvannkilde Stamsund +0,4"
+   ]
+  },
+  "v-helse": {
+   "source": "vv-pos",
+   "statement": "Rammen til helse og mestring er om lag like stor i 2030 som i 2027 i posisjonens forslag.",
+   "quotes": [
+    "Bevilgningsoversikt drift etter § 5-4 andre ledd\n\t2027\t2028\t2029\t2030",
+    "Helse og mestring\t388 979\t601\t389 580\t388 529\t601\t389 130\t388 639\t601\t389 240\t388 639\t601\t389 240"
+   ]
+  }
+ },
+ "own_sources": {
+  "vv-ved": {
+   "publisher": "Vestvågøy kommune",
+   "title": "Posisjonens forslag til vedtak, handlings- og økonomiplan 2027–2030",
+   "url": "https://www.vestvagoy.kommune.no/_f/p4/i1b8eafff-0f87-4b94-b7cc-8da9cac510ae/forslag-til-vedtak-handlings-og-okonomiplan-2027-2030-posisjonens-forslag.pdf",
+   "read_on": "2026-12-29"
+  },
+  "vv-pos": {
+   "publisher": "Vestvågøy kommune",
+   "title": "Posisjonens reviderte forslag til økonomiplan 2027–2030",
+   "url": "https://pub.framsikt.net/2027/vestvagoy/ps-2027-posisjon_2027/#/polsim/politicalsimulation/",
+   "read_on": "2026-12-29"
+  },
+  "vv-skole": {
+   "publisher": "Vestvågøy kommune",
+   "title": "Utredning skolestruktur i Vestvågøy 2026",
+   "url": "https://www.vestvagoy.kommune.no/aktuelt/utredning-skolestruktur-i-vestvagoy-2026.20721.aspx",
+   "read_on": "2026-12-29"
+  },
+  "vv-rapp": {
+   "publisher": "Vestvågøy kommune",
+   "title": "Utredning av skolestruktur, første rapport, 7. oktober 2026, laget av Lofoten Consulting",
+   "url": "https://www.vestvagoy.kommune.no/_f/p4/i635725ba-46b0-41ac-928e-aa09ca0d3b4e/utredning-skolestruktur-vestvagoy-kommune.pdf",
+   "read_on": "2026-12-29"
+  },
+  "vv-ny": {
+   "publisher": "Vestvågøy kommune",
+   "title": "Fremtidens kommune bygges nå, 28. mai 2026",
+   "url": "https://www.vestvagoy.kommune.no/aktuelt-2/fremtidens-kommune-bygges-na.20310.aspx",
+   "read_on": "2026-12-29"
+  },
+  "vv-des": {
+   "publisher": "Vestvågøy kommune",
+   "title": "Status fra Fellesnemndas møte (desember)",
+   "url": "https://www.vestvagoy.kommune.no/aktuelt/status-fra-fellesnemndas-mote-desember.20962.aspx",
+   "read_on": "2026-12-29"
+  },
+  "vv-seksti": {
+   "publisher": "Vestvågøy kommune",
+   "title": "60 millioner til Vest-Lofoten kommune gjennom nye statlige ordninger, oktober 2026",
+   "url": "https://www.vestvagoy.kommune.no/aktuelt/60-millioner-til-vest-lofoten-kommune-gjennom-nye-statlige-ordninger.20719.aspx",
+   "read_on": "2026-12-29"
+  },
+  "vv-sept": {
+   "publisher": "Vestvågøy kommune",
+   "title": "Status fra Fellesnemndas møte (september)",
+   "url": "https://www.vestvagoy.kommune.no/aktuelt/status-fra-fellesnemndas-mote-september.20663.aspx",
+   "read_on": "2026-12-29"
+  }
+ }
+}

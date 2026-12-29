@@ -1,0 +1,527 @@
+{
+ "state": "unread",
+ "rests_on": "council",
+ "written_on": "2026-12-29",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Gjelden ligger over deres egen grense i hele planen. Samtidig blir boligskatten borte og flyktningtilskuddet lavere.",
+  "facts": [
+   "l-gjeld",
+   "l-eskatt",
+   "l-integ-kutt"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret vedtok 9. desember 2026 kommunedirektørens forslag til budsjett og økonomiplan, sammen med 13 verbalforslag. Gjelden er i planen over måltallet på 80 prosent av driftsinntektene i alle fire årene.",
+   "facts": [
+    "l-vedtak",
+    "l-gjeld"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, ligger i planen så vidt på kommunens eget måltall. Disposisjonsfondet, altså sparepengene, var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet.",
+   "facts": [
+    "l-resultat",
+    "key:free_reserve:2025",
+    "land:free_reserve:2025"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Tre valg bør forberedes i 2027: hvilke byggeprosjekter som må vente, hvordan flere flyktninger kan forsørge seg selv, og hvem som skal arbeide på de nye sykehjemsplassene.",
+   "facts": [
+    "l-gjeld",
+    "l-foer",
+    "l-aaras"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Eiendomsskatten på boliger blir borte",
+   "when": "Fra 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "I 2027 skal kommunen bare skrive ut eiendomsskatt på næringseiendom. Planen regner med enda lavere inntekt fra 2028.",
+    "facts": [
+     "l-eskatt",
+     "l-vedtak"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Budsjettet for 2028 forutsetter at også satsen for næring settes ned. Det valget kommer i neste budsjett.",
+    "facts": [
+     "l-promille",
+     "l-eskatt"
+    ]
+   }
+  },
+  {
+   "title": "Mindre penger til arbeid med flyktninger",
+   "when": "2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Aktiviteten skal ned med flere titalls millioner kroner i 2027, fordi integreringstilskuddet faller. Nav mister åtte årsverk. Kommunen venter at mer må tilpasses senere.",
+    "facts": [
+     "l-integ-kutt",
+     "l-nav",
+     "l-vedtak"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Tilskuddet er ment for fem år, og de som kom i 2022, går ut av ordningen i 2027. Kommunen skriver at behovet for hjelp varer lenger enn pengene.",
+    "facts": [
+     "l-foer",
+     "l-fem"
+    ]
+   }
+  },
+  {
+   "title": "Ny arealplan skal avgjøres",
+   "when": "27. januar 2027",
+   "status": "foreslått",
+   "until": "2027-01-27",
+   "fact": {
+    "kind": "fakta",
+    "text": "Forslaget til kommuneplanens arealdel skal til formannskapet 20. januar og kommunestyret 27. januar. Kommunen har fått om lag 200 innspill, også innsigelser.",
+    "facts": [
+     "l-kpa-dato"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Planen har betydning for hvor dere kan bygge barnehager og skoler. Et vedlegg til den sier at det er krevende å finne areal.",
+    "facts": [
+     "l-areal"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Tilskuddet faller før behovet",
+   "kind": "analyse",
+   "text": "Budsjettet kutter i sosialhjelp til flyktninger og i oppfølgingen hos Nav. Samtidig får sosialhjelpen mer penger på en annen linje, fordi kommunen venter at mange husstander fortsatt trenger hjelp. Kommunestyret har også bedt om en sak om færre på sosialhjelp. Mindre oppfølging nå kan gjøre det målet vanskeligere å nå.",
+   "facts": [
+    "l-nav",
+    "l-sosial",
+    "l-foer",
+    "l-arbeidssak"
+   ]
+  },
+  {
+   "title": "Nok barnehageplasser samlet, men ikke der presset er størst",
+   "kind": "analyse",
+   "text": "Kommunen har samlet sett nok plasser i dag. Behovet for flere er særlig i Lillestrøm/Kjeller og Strømmen/Skjetten, og i Strømmen er det vanskelig å finne areal. SSB venter at tallet på barn fra 1 til 5 år går fra {pop:1-5:2026} i 2026 til {pop:1-5:2030} i 2030.",
+   "facts": [
+    "l-bhg",
+    "l-areal",
+    "pop:1-5:2026",
+    "pop:1-5:2030"
+   ]
+  },
+  {
+   "title": "Bygget kan bli klart før folkene",
+   "kind": "analyse",
+   "text": "Åråsveien skal få 46 nye plasser fra 2029, og de krever nær 93 årsverk. Telemarksforsking venter at tallet på sysselsatte som bor i kommunen, vokser mindre enn kommunens eget behov for ansatte fram til 2050. SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030.",
+   "facts": [
+    "l-aaras",
+    "tf",
+    "pop:80+:2026",
+    "pop:80+:2030"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva skal vente når gjelden er over grensen?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren skriver at Lillestrøm har høyest gjeldsbelastning av de tolv største kommunene når en ser bort fra Tromsø. Gjelden er ventet å være rundt 85 prosent av inntektene mot slutten av planen. Kommunen regner med 71 prosent i 2041.",
+    "facts": [
+     "l-asss",
+     "l-gjeld-sti"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "La et nytt prosjekt komme inn bare når et like stort skyves ut",
+     "gives": "Gjør prioriteringen synlig og kan bremse gjelden.",
+     "costs": "Skoler, idrett og omsorg må vente på hverandre. Prosjekter som venter, kan bli dyrere.",
+     "facts": [
+      "l-gjeld-sti",
+      "l-gjeld"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Bruk paviljonger og bygg dere har, før dere bygger nytt",
+     "gives": "Kan utsette lån mens dere ser hvor barnetallet vokser. Det er alt valgt for Blaker skole.",
+     "costs": "Midlertidige lokaler kan bli stående lenge og passe dårligere til undervisning.",
+     "facts": [
+      "l-paviljong"
+     ]
+    },
+    {
+     "field": "Skatt",
+     "title": "Behold dagens skattesats for næring også etter 2027",
+     "gives": "Kan gi flere millioner kroner i året til å låne mindre.",
+     "costs": "Næringslivet får høyere skatt enn planen forutsetter.",
+     "facts": [
+      "l-promille",
+      "l-eskatt"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal flere flyktninger klare seg uten sosialhjelp?",
+   "when": "Når saken dere har bestilt, kommer",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen venter flere kutt når tilskuddet faller videre. Den kaller kuttet i sosialhjelp en betydelig risiko.",
+    "facts": [
+     "l-integ-kutt",
+     "l-nav"
+    ]
+   },
+   "options": [
+    {
+     "field": "Arbeid",
+     "title": "Avtal faste opplæringsplasser med lokale arbeidsgivere",
+     "gives": "Kan gi flere egen inntekt og norsktrening på jobb.",
+     "costs": "Krever oppfølging fra Nav, som får færre ansatte. Ikke alle er klare for arbeid.",
+     "facts": [
+      "l-nav",
+      "l-arbeidssak"
+     ]
+    },
+    {
+     "field": "Utdanning",
+     "title": "Skjerm voksenopplæringen for dem som er nærmest jobb",
+     "gives": "Kan korte veien til arbeid for noen.",
+     "costs": "Voksenopplæringen har fått mindre ramme, så andre elever eller tjenester kan få mindre.",
+     "facts": [
+      "l-voksen"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Bruk en liten del av fondet til å kutte saktere i 2028",
+     "gives": "Gir tid til å se hva som virker. Fondet er i planen over kommunens minstemål.",
+     "costs": "Pengene kan bare brukes én gang, og reserven blir mindre.",
+     "facts": [
+      "l-fond",
+      "l-integ-kutt"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvem skal arbeide på de nye plassene i Åråsveien?",
+   "when": "2027, når bemanningsplanen lages",
+   "why": {
+    "kind": "analyse",
+    "text": "Arbeidet med bemanningsplaner starter i 2027. Venter dere for lenge, kan plassene stå klare uten nok ansatte.",
+    "facts": [
+     "l-aaras-plan",
+     "l-aaras"
+    ]
+   },
+   "options": [
+    {
+     "field": "Kompetanse",
+     "title": "Start rekruttering og fagopplæring to år før åpning",
+     "gives": "Kan gi et team som er klart når bygget er det.",
+     "costs": "Lønn og opplæring koster penger før plassene er i bruk.",
+     "facts": [
+      "l-aaras",
+      "l-aaras-plan"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "La den virtuelle helseavdelingen følge opp flere hjemme",
+     "gives": "Kan utsette behovet for plass for noen.",
+     "costs": "Skal først utredes i 2027. Den passer ikke for alle.",
+     "facts": [
+      "l-virtuell"
+     ]
+    },
+    {
+     "field": "Forebygging",
+     "title": "Gi Frisklivssentralen årsverket tilbake",
+     "gives": "Kan hjelpe flere til å klare seg selv lenger.",
+     "costs": "Stillingen må dekkes av et annet budsjett, og virkningen er usikker.",
+     "facts": [
+      "l-frisk"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vedtaket er lest i kommunens egen omtale av møtet. Protokollen er ikke lest, og det vedtatte budsjettet var ikke lagt ut 29. desember. Tallene kommer fra kommunedirektørens forslag.",
+  "Kommunens omtale av vedtaket oppgir lavere investeringer enn planen på nett. Vi vet ikke hvilket tall som er vedtatt.",
+  "Kommunedirektøren ville vente med noen virkninger av statsbudsjettet til Stortinget hadde vedtatt det. Vi vet ikke om de er tatt inn.",
+  "Vi har ikke funnet en åpen rapport om økonomien gjennom 2026. Statsforvalterens side om arealplanen er stengt for programmer."
+ ],
+ "own_facts": {
+  "l-vedtak": {
+   "source": "l-ks",
+   "statement": "Kommunestyret vedtok 9. desember 2026 kommunedirektørens forslag til budsjett og økonomiplan, sammen med 13 verbalforslag.",
+   "quotes": [
+    "Kommunedirektørens forslag til budsjett og økonomiplan ble vedtatt, sammen med 13 verbalforslag.",
+    "Onsdag den 9. desember holdt kommunestyret årets siste møte. Her ble blant annet budsjettet vedtatt."
+   ]
+  },
+  "l-gjeld": {
+   "source": "l-tall",
+   "statement": "Gjelden ligger over kommunens langsiktige måltall på 80 prosent av driftsinntektene gjennom hele økonomiplanperioden.",
+   "quotes": [
+    "Selv med betydelig egenfinansiering av investeringene ligger gjeldsgraden over det langsiktige måltallet på 80 prosent av brutto driftsinntekter gjennom hele økonomiplanperioden."
+   ]
+  },
+  "l-gjeld-sti": {
+   "source": "l-inv",
+   "statement": "Gjelden er i planen rundt 85 prosent av inntektene mot slutten av perioden, og går ned til 71 prosent i 2041. Måltallet er senket fra 100 til 80 prosent. Kommunedirektøren fraråder å flytte investeringer nærmere i tid uten å skyve tilsvarende beløp ut.",
+   "quotes": [
+    "I det nye forslaget vil gjelden vil ligge rundt 85 prosent av driftsinntektene i slutten av økonomiplanperioden, før den gradvis reduseres til 71 prosent i 2041.",
+    "Kommunedirektøren har derfor redusert måltallet fra 100 % lånegjeld til 80 % langsiktig lånegjeld.",
+    "Kommunedirektøren fraråder å flytte investeringer nærmere i tid, uten at det samtidig skyves tilsvarende investeringsbeløp utover i tid."
+   ]
+  },
+  "l-asss": {
+   "source": "l-intro",
+   "statement": "Kommunedirektøren skriver at Lillestrøm har høyest gjeldsbelastning av de tolv største kommunene når en ser bort fra Tromsø.",
+   "quotes": [
+    "Ser vi bort fra Tromsø, som nå er innmeldt i ROBEK, er Lillestrøm den ASSS-kommunen (de 12 største kommunene) som har høyest gjeldsbelastning."
+   ]
+  },
+  "l-resultat": {
+   "source": "l-ramme",
+   "statement": "Netto driftsresultat er i planen så vidt på kommunens måltall på 1,75 prosent.",
+   "quotes": [
+    "Netto driftsresultat i kommunedirektørens forslag er 1,76 prosent i 2027, 2029, 2030 og 1,81 prosent i 2028.",
+    "Kommunens måltall for netto driftsresultat er 1,75 prosent."
+   ]
+  },
+  "l-fond": {
+   "source": "l-ramme",
+   "statement": "Disposisjonsfondet skal etter måltallet være minst 10 prosent av driftsinntektene. Planen har det på rundt 13 til 14 prosent.",
+   "quotes": [
+    "I henhold til kommunens måltall skal disposisjonsfondet utgjøre minst 10 prosent av brutto driftsinntekter.",
+    "2028 | 1 376 441 115\n | -2 576 000\n | 4 760 000\n | 1 378 625 115\n | 13,28 %",
+    "Tabell over utviklingen i disposisjonsfondet til Lillestrøm kommune ÅR | Inngående balanse\n | Bruk\n | Avsetning\n | Utgående balanse\n | Fond i % av innt."
+   ]
+  },
+  "l-eskatt": {
+   "source": "l-tall",
+   "statement": "I 2027 skal kommunen bare skrive ut eiendomsskatt på næringseiendom. Inntekten er budsjettert lavere enn i 2026 og enda lavere fra 2028.",
+   "quotes": [
+    "For 2027, hvor kommunen kun skal skrive ut eiendomsskatt på næringseiendom, er inntektene estimert til ca. 70,7 mill. kroner med dagens sats på 2 promille.",
+    " | Rev. bud. i fjor 2026 | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030\nRammetilskudd | -3 210 334 | -3 413 700 | -3 443 100 | -3 476 700 | -3 513 200\nInntekts- og formuesskatt | -4 245 857 | -4 422 800 | -4 476 100 | -4 531 000 | -4 594 300\nEiendomsskatt | -89 300 | -72 500 | -53 700 | -53 700 | -53 700"
+   ]
+  },
+  "l-promille": {
+   "source": "l-tall",
+   "statement": "Kommunedirektøren anbefalte 2,1 promille på næringseiendom i 2027. For å nå budsjettet for 2028 må satsen ned til 1,6 promille.",
+   "quotes": [
+    "På bakgrunn av vurderingene anbefales det å fastsette promillesatsen til 2,1 promille for 2027.",
+    "For å trappe ned eiendomsskatten og nå budsjettmålet på 53,7 mill. kroner i 2028, må promillesatsen settes til 1,6 promille."
+   ]
+  },
+  "l-integ-kutt": {
+   "source": "l-integ",
+   "statement": "Kommunen må redusere aktiviteten med vel 34 millioner kroner i 2027 fordi integreringstilskuddet faller. Kommunen venter flere tilpasninger senere.",
+   "quotes": [
+    "For å tilpasse driften til et lavere inntektsnivå, må kommunen redusere aktiviteten med vel 34 millioner kroner i 2027.",
+    "Inntekten fra integreringstilskudd må forventes å bli betydelig redusert i årene fremover, noe som vil medføre ytterligere tilpasninger i aktivitetene."
+   ]
+  },
+  "l-nav": {
+   "source": "l-integ",
+   "statement": "Nav reduserer med til sammen åtte årsverk fra 2027. Kommunen kaller det en betydelig risiko å kutte i sosialhjelpen til flyktninger, fordi flere tidligere bosatte ikke er selvhjulpne.",
+   "quotes": [
+    "Nav reduserer bemanningen med til sammen åtte årsverk fra 2027. Dette har konsekvens for saksbehandlingskapasitet og veiledning / oppfølging av bosatte flyktninger",
+    "Dette representerer en betydelig risiko, gitt at flere av de tidligere bosatte flyktningen ikke er selvhjulpne og fortsatt er avhengig av supplerende sosialhjelp eller har sosialhjelp som hovedinntekt."
+   ]
+  },
+  "l-foer": {
+   "source": "l-integ",
+   "statement": "Kommunen skriver at tilskuddet faller bort før behovet for oppfølging og ytelser gjør det.",
+   "quotes": [
+    "Det er utfordrende at statlig tilskudd bortfaller før innbyggernes behov for oppfølging og ytelser faller bort."
+   ]
+  },
+  "l-voksen": {
+   "source": "l-integ",
+   "statement": "Rammen til voksenopplæringen og skolene reduseres på grunn av færre elever med flyktningbakgrunn.",
+   "quotes": [
+    "Innen skoleområdet reduseres rammene med 4,3 mill. kroner, som følge av lavere elevtall med flyktningbakgrunn, fordelt mellom voksenopplæringen (3,3 millioner) og skolene (1 millioner)."
+   ]
+  },
+  "l-sosial": {
+   "source": "l-helse",
+   "statement": "Budsjettet for sosialhjelp styrkes samtidig med et større beløp. Kommunen skriver at mange husstander fortsatt vil trenge sosialhjelp etter integreringsperioden.",
+   "quotes": [
+    "Økning i behov for sosialhjelpLenke åpnes i sprettoppvindu | 12 830 | 12 830 | 12 830 | 12 830",
+    "Mange av husstandene vil fortsatt være helt eller delvis avhengige av økonomisk sosialhjelp."
+   ]
+  },
+  "l-arbeidssak": {
+   "source": "l-verbal",
+   "statement": "Kommunestyret har bedt om en sak om hvordan kommunen kan redusere behovet for sosialhjelp og få flere ut i arbeid.",
+   "quotes": [
+    "Kommunedirektøren bes legge frem en sak som peker på hvordan Lillestrøm kommune kan jobbe målrettet for å redusere behovet for sosialhjelp og andre offentlige stønader.",
+    "Saken skal belyse hvordan vi kan få flere ut i arbeid gjennom eksempelvis sosialt entreprenørskap, men den bør også ta for seg hvordan innføring av en eventuell ungdomsgaranti kan bidra til at flere unge kommer seg inn i utdanning eller arbeid, gjerne i samarbeid med næringsliv, idrett og kultur."
+   ]
+  },
+  "l-aaras": {
+   "source": "l-helse",
+   "statement": "Åråsveien skal få 46 nye institusjonsplasser fra 2029. De krever til sammen nær 93 årsverk.",
+   "quotes": [
+    "Etter en ny gjennomgang av tomteareal skal det prosjekteres med totalt 46 nye institusjonsplasser fra 2029.",
+    "Totalt vil de 46 plassene kreve til sammen 92,85 årsverk."
+   ]
+  },
+  "l-aaras-plan": {
+   "source": "l-helse",
+   "statement": "I 2027 starter arbeidet med bemanningsplaner for Åråsveien, og gevinster av teknologi skal planlegges.",
+   "quotes": [
+    "I 2027 vil tjenesteområdet starte arbeidet med dimensjonering av tilbudet samt bemanningsplaner tilpasset målgruppen, herunder planlegging og realisering av gevinster knyttet til innføring av teknologi."
+   ]
+  },
+  "l-frisk": {
+   "source": "l-helse",
+   "statement": "Frisklivssentralen mister ett årsverk, om lag en tredjedel av bemanningen.",
+   "quotes": [
+    "En reduksjon på ett årsverk tilsvarer om lag en tredjedel av bemanningen, og vil derfor ha konsekvenser for hvor mange innbyggere som kan motta oppfølging gjennom kurs, grupper og individuelle samtaler."
+   ]
+  },
+  "l-virtuell": {
+   "source": "l-helse",
+   "statement": "En virtuell helseavdeling, med oppfølging av pasienter hjemme ved hjelp av digitale verktøy, skal utredes i 2027. Det er lagt inn midler til oppstart fra 2028.",
+   "quotes": [
+    "Dette innebærer systematisk oppfølging av pasienter i eget hjem ved hjelp av digitale verktøy, som hjemmemonitorering, videokonsultasjoner og tett tverrfaglig oppfølging.",
+    "Tiltaket vil utredes i 2027. Det er lagt inn midler til oppstart og pilotering fra 2028."
+   ]
+  },
+  "l-bhg": {
+   "source": "l-ks",
+   "statement": "Kommunen har samlet sett nok barnehageplasser i dag, men kapasiteten er presset i enkelte områder. Behovet er særlig i Lillestrøm/Kjeller og Strømmen/Skjetten.",
+   "quotes": [
+    "Selv om det samlet sett er nok barnehageplasser i dag, er kapasiteten presset i enkelte områder.",
+    "Planen peker særlig på behovet for flere barnehageplasser i Lillestrøm/Kjeller og Strømmen/Skjetten."
+   ]
+  },
+  "l-areal": {
+   "source": "l-behov",
+   "statement": "Vedlegget til arealplanen sier at det er krevende å finne areal til nye skoler og barnehager, og at behovet er stort i Strømmen.",
+   "quotes": [
+    "Det er krevende å finne areal til nye skoler og barnehager.",
+    "Det er stort behov for nye barnehageplasser i Strømmen"
+   ]
+  },
+  "l-kpa-dato": {
+   "source": "l-kpa",
+   "statement": "Forslag til kommuneplanens arealdel skal behandles i formannskapet 20. januar og i kommunestyret 27. januar 2027. Kommunen fikk om lag 200 innspill, også innsigelser.",
+   "quotes": [
+    "Forslag til vedtak av planen skal behandles i formannskapet 20.01.2027 og i kommunestyret 27.01.2027.",
+    "Kommunen har mottatt ca. 200 høringsinnspill, herunder innsigelser til planforslaget."
+   ]
+  },
+  "l-paviljong": {
+   "source": "l-inv",
+   "statement": "Utvidelsen av Kjellervolla skole er tatt ut av planen, og en paviljong vurderes. Blaker skole er også tatt ut og beholder paviljongen.",
+   "quotes": [
+    "Kjellervolla skole – utvidelse | Tatt ut, vurderer paviljong.",
+    "Blaker skole | Tatt ut, viderefører paviljong."
+   ]
+  },
+  "l-fem": {
+   "source": "l-tall",
+   "statement": "Det store kullet som ble bosatt i 2022, går ut av den femårige tilskuddsperioden fra 2027.",
+   "quotes": [
+    "Dette skyldes både lavere bosetting i 2025 og 2026 sammenlignet med tidligere år, og at det store bosettingskullet fra 2022 går ut av den femårige tilskuddsperioden fra 2027."
+   ]
+  }
+ },
+ "own_sources": {
+  "l-ks": {
+   "publisher": "Lillestrøm kommune",
+   "title": "Kommunestyremøte 9. desember 2026: budsjett 2027 og økonomiplan 2027–2030 vedtatt, kommunens egen omtale",
+   "url": "https://www.lillestrom.kommune.no/aktuelt/nyhetsarkiv/2026/kommunestyremote-9.-desember",
+   "read_on": "2026-12-29"
+  },
+  "l-verbal": {
+   "publisher": "Lillestrøm kommune",
+   "title": "Verbalvedtak for 2027, kommunens egen omtale",
+   "url": "https://www.lillestrom.kommune.no/aktuelt/nyhetsarkiv/2026/vedtatte-verbalforslag-for-2027/",
+   "read_on": "2026-12-29"
+  },
+  "l-kpa": {
+   "publisher": "Lillestrøm kommune",
+   "title": "Kommuneplanens arealdel har vært på høring og skal sluttbehandles",
+   "url": "https://www.lillestrom.kommune.no/planer-og-samfunnsutvikling/kommuneplan/revisjon-av-kommuneplan/",
+   "read_on": "2026-12-29"
+  },
+  "l-behov": {
+   "publisher": "Lillestrøm kommune",
+   "title": "Offentlige og allmenne behov, vedlegg til forslag til kommuneplanens arealdel",
+   "url": "https://www.lillestrom.kommune.no/contentassets/c68ed8e65f844bbab7564322f25fdaaf/5.2.5-offentlige-og-allmenne-behov.pdf",
+   "read_on": "2026-12-29"
+  },
+  "l-intro": {
+   "publisher": "Lillestrøm kommune",
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030, behov for å prioritere kjerneoppgavene",
+   "url": "https://pub.framsikt.net/2027/lillestrom/bm-2027-okplan_til_web2027-2030#/generic/summary/introduction/af7707cb-3bb5-4c2e-bcfc-958dc1389954-cn",
+   "read_on": "2026-12-29"
+  },
+  "l-integ": {
+   "publisher": "Lillestrøm kommune",
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030, reduksjon av integreringstilskudd og konsekvenser",
+   "url": "https://pub.framsikt.net/2027/lillestrom/bm-2027-okplan_til_web2027-2030#/generic/summary/introduction/de709f9b-dd0b-4012-8226-c0aaf7429744-cn",
+   "read_on": "2026-12-29"
+  },
+  "l-ramme": {
+   "publisher": "Lillestrøm kommune",
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030, økonomiske rammebetingelser",
+   "url": "https://pub.framsikt.net/2027/lillestrom/bm-2027-okplan_til_web2027-2030#/generic/summary/introduction/159dcdf9-6d91-4e1f-83f1-6fb4d0f1b7b8-cn",
+   "read_on": "2026-12-29"
+  },
+  "l-tall": {
+   "publisher": "Lillestrøm kommune",
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030, hovedtallene",
+   "url": "https://pub.framsikt.net/2027/lillestrom/bm-2027-okplan_til_web2027-2030#/generic/summary/budsum",
+   "read_on": "2026-12-29"
+  },
+  "l-inv": {
+   "publisher": "Lillestrøm kommune",
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030, investeringer",
+   "url": "https://pub.framsikt.net/2027/lillestrom/bm-2027-okplan_til_web2027-2030#/generic/summary/investmentplan",
+   "read_on": "2026-12-29"
+  },
+  "l-helse": {
+   "publisher": "Lillestrøm kommune",
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030, helse og mestring",
+   "url": "https://pub.framsikt.net/2027/lillestrom/bm-2027-okplan_til_web2027-2030#/budsa/orgstructuremain/3",
+   "read_on": "2026-12-29"
+  }
+ }
+}

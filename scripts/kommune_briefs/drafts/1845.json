@@ -1,0 +1,537 @@
+{
+ "state": "judged",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "formannskapets innstilling til budsjett og økonomiplan, og kommunedirektørens budsjettforslag",
+  "dated": "2026-12-01"
+ },
+ "written_on": "2026-12-29",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Med helsehuset går gjelden over kommunens egen grense i 2027. Gevinstene er planlagt fra 2029.",
+  "facts": [
+   "gjeld",
+   "helsehus-inv",
+   "gevinst"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "I forslaget er gjelden over kommunestyrets grense hvert år fra 2027 til 2030. Driftsresultatet, det som er igjen når drift, renter og avdrag er betalt, er under målet i 2027.",
+   "facts": [
+    "gjeld",
+    "resultat"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere går inn i byggetiden med en reserve på {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Forslaget bruker av den i 2028 og 2029.",
+   "facts": [
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "fondsbruk"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "To valg bør tas i 2027: hvordan gevinstene ved helsehuset skal bli virkelige, og hvordan skolene skal drives med trangere rammer.",
+   "facts": [
+    "gevinst",
+    "vikar",
+    "skole-kost",
+    "oppvekstplan"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Helsehuset skal bygges",
+   "when": "2027 og 2028",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kontrakten med entreprenøren ble signert 24. november 2026. Nesten hele byggesummen er lagt til 2027 og 2028.",
+    "facts": [
+     "kontrakt",
+     "helsehus-inv"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren regner med rundt seksten millioner kroner i årlige kapitalkostnader. Gevinstplanen og husleien er samlet anslått til under halvparten. Mindre bruk av vikarer og overtid utredes.",
+    "facts": [
+     "kapital",
+     "gevinst",
+     "narvar"
+    ]
+   }
+  },
+  {
+   "title": "Forslag om høyere gebyrer for vann og avløp",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo gebyrer for vann, avløp og feiing som samlet øker med rundt en tredel. Formannskapet ba om nye satser, og ville dekke tidligere underskudd i 2027 med statstilskudd og disposisjonsfond.",
+    "facts": [
+     "gebyr-opp",
+     "gebyr-fms"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Årsgebyret for vann var høyere enn i landet i 2025. SSBs tall for hvor mye av vannledningene som fornyes, var null det året.",
+    "facts": [
+     "vanngebyr",
+     "vannror"
+    ]
+   }
+  },
+  {
+   "title": "Færre stillinger i skole og barnehage",
+   "when": "Fra 1. august 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Forslaget tar bort en pedagogstilling ved Straumen skole og en fagarbeiderstilling i barnehagen på Røsvik. En pedagogstilling til på Straumen skal stå tom fram til november 2027.",
+    "facts": [
+     "kutt-skole",
+     "kutt-rosvik"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "SSB venter omtrent like mange barn i skolealder framover: {pop:6-15:2026} i 2026 og {pop:6-15:2030} i 2030. Kommunedirektøren viser til fallet siden 2010, og mener driften ikke er tilpasset nok.",
+    "facts": [
+     "pop:6-15:2026",
+     "pop:6-15:2030",
+     "elevfall"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Utvalget bak NOU 2026: 12 mener at små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse- og omsorgstjenestene.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Formannskapet gikk 1. desember inn for samarbeid framfor tvungen sammenslåing. Helse og omsorg har samtidig vansker med å rekruttere riktig kompetanse.",
+    "facts": [
+     "nou-svar",
+     "folk"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "2029 ser ut til å bli det trangeste året",
+   "kind": "analyse",
+   "text": "I forslaget øker avdragene med rundt ti millioner kroner i 2029. Et analyseselskap venter samtidig mindre enn halvparten så mye fra Havbruksfondet som i 2028. Budsjettet går i minus, og fondet dekker det. Anslagene kan bomme: I 2026 fikk kommunen langt mindre enn selskapet ventet.",
+   "facts": [
+    "avdrag",
+    "havbruk",
+    "resultat",
+    "fondsbruk",
+    "havbruk26",
+    "havbruk26-anslag"
+   ]
+  },
+  {
+   "title": "Eiendomsskatten står stille i planen, men risikoen øker",
+   "kind": "analyse",
+   "text": "Forslaget har like mye eiendomsskatt hvert år til 2030. Kommunedirektøren skrev samtidig at risikoen for inntektsfall øker fra 2028. To vannkraftverk står for det meste av skattegrunnlaget for vannkraft. I planen er slike inntekter brukt fullt ut, og en nedgang vil ifølge saksframlegget merkes svært hardt. Slik SSB regner, var netto lånegjeld {key:net_loan_debt:2025} prosent av inntektene i 2025.",
+   "facts": [
+    "skatt-flat",
+    "skatt-risiko",
+    "to-verk",
+    "alt-brukt",
+    "key:net_loan_debt:2025"
+   ]
+  },
+  {
+   "title": "Den største gevinsten av helsehuset henger på folk",
+   "kind": "analyse",
+   "text": "Kommunedirektøren kalte mindre overtid og sykefravær den største enkeltgevinsten i planen for helsehuset. Vikarutgiftene i døgntjenestene tilsvarer rundt en firedel av fast lønn. Samtidig venter SSB færre i yrkesaktiv alder: {per80:2026} innbyggere fra 19 til 66 år for hver på 80 år og eldre i 2026, og {per80:2030} i 2030.",
+   "facts": [
+    "storst-gevinst",
+    "vikar",
+    "per80:2026",
+    "per80:2030"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan skal gevinstene ved helsehuset bli virkelige?",
+   "when": "I 2027, før neste økonomiplan",
+   "why": {
+    "kind": "analyse",
+    "text": "Kapitalkostnadene er større enn de tallfestede gevinstene, og 2029 går i minus i forslaget.",
+    "facts": [
+     "kapital",
+     "gevinst",
+     "resultat"
+    ]
+   },
+   "options": [
+    {
+     "field": "Arbeidsmiljø",
+     "title": "Start nå med sykefravær og vikarbruk, med mål for hver avdeling",
+     "gives": "Kan gi flere millioner kroner og mer stabile tjenester.",
+     "costs": "Krever ledertid, og kanskje flere faste stillinger først. Effekten er usikker.",
+     "facts": [
+      "narvar",
+      "vikar"
+     ]
+    },
+    {
+     "field": "Omsorg",
+     "title": "Flytt noen stillinger fra sykehjem til omsorgsboliger og hjemmetjeneste",
+     "gives": "Kan la flere bo hjemme lenger og dempe behovet for sykehjemsplasser.",
+     "costs": "Sykehjemmet får færre på jobb.",
+     "facts": [
+      "flytt",
+      "pop:80+:2030"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Sett av mer av havbrukspengene i 2028 til 2029",
+     "gives": "Kan dempe underskuddet i 2029 og spare fondet.",
+     "costs": "Tjenestene får mindre i 2028. Inntekten i 2028 er et anslag.",
+     "facts": [
+      "havbruk",
+      "resultat",
+      "fondsbruk"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal skolene drives med trangere rammer?",
+   "when": "Når oppvekstplanen behandles våren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Skolen er området der kommunedirektøren ser størst mulighet for omstilling. Plassene koster klart mer på de to små oppvekstsentrene enn på Straumen. Målet er likevel å prøve å beholde dagens skoler.",
+    "facts": [
+     "skole-kost",
+     "struktur-mal",
+     "oppvekstplan"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skole",
+     "title": "Behold tre skoler, men la dem dele lærere og fag",
+     "gives": "Kan gi elevene på små skoler flere faglærere uten lengre skolevei.",
+     "costs": "Lærere må reise mer. Byggene koster like mye.",
+     "facts": [
+      "skole-kost",
+      "struktur-mal"
+     ]
+    },
+    {
+     "field": "Rekruttering",
+     "title": "Tilby bolig og utdanning til nye ansatte på Nordsia",
+     "gives": "Kan holde tilbudet oppe når erfarne ansatte slutter.",
+     "costs": "Koster penger nå.",
+     "facts": [
+      "nordsia"
+     ]
+    },
+    {
+     "field": "Struktur",
+     "title": "Få utredet både dagens skoler og færre skoler, med kostnad og reisevei",
+     "gives": "Kan gi dere tall å velge ut fra, i stedet for antakelser.",
+     "costs": "Kan skape uro i bygdene, og færre skoler kan gi lang reisevei.",
+     "facts": [
+      "skole-kost",
+      "struktur-mal"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke funnet hva kommunestyret vedtok om budsjettet. Saken skulle opp 17. desember 2026. Gebyrene kan være endret.",
+  "Budsjettforslaget viser to sett tall for driftsresultat og gjeld. For 2029 viser den ene et lite overskudd og den andre et underskudd. Vi har brukt underskuddet, som også står i saksframlegget.",
+  "Tallene i forslaget bygger på en beregning av statstilskuddet fra oktober 2026, før Stortingets vedtak."
+ ],
+ "own_facts": {
+  "gjeld": {
+   "source": "s-bud",
+   "statement": "I forslaget er netto lånegjeld over kommunestyrets grense for gjeldsgrad i hvert av årene 2027–2030.",
+   "quotes": [
+    "Nøkkeltall Mål 2022 2023 2024 2025 2026 2027 2028 2029 2030",
+    "Netto lånegjeld 53,4 53,4 51,8 55,1 55,35 82,74 101,08 95,33 89,04 maks 75%",
+    "Som en ser av tabellen, vil kommunen allerede i 2027 være utenfor vedtatte måltall"
+   ]
+  },
+  "resultat": {
+   "source": "s-bud",
+   "statement": "I forslaget er netto driftsresultat under kommunestyrets mål i 2027 og negativt i 2029.",
+   "quotes": [
+    "Netto driftsresultat i perioden 2026-2027, større enn 2 %.",
+    "Netto driftsresultat, en bør merke seg at dette måltall er negativt i 2029.",
+    "Netto driftsresultat 1,5 4,8 4,5 4,6 4,01 1,69 0,13 0,39 0,77 min. 2%"
+   ]
+  },
+  "helsehus-inv": {
+   "source": "s-bud",
+   "statement": "Sørfold helsehus er beregnet til over fire hundre millioner kroner brutto. Nesten alt er lagt til 2027 og 2028.",
+   "quotes": [
+    "Sørfold helsehus 428,4 208,5 mill kr 202,4 mill kr"
+   ]
+  },
+  "kapital": {
+   "source": "s-bud",
+   "statement": "Kommunedirektøren regner med at helsehuset gir rundt seksten millioner kroner i årlige kapitalkostnader.",
+   "quotes": [
+    "Det nye helsehuset tilfører om lag 15,9 mill. kr i årlige kapitalkostnader"
+   ]
+  },
+  "gevinst": {
+   "source": "s-bud",
+   "statement": "Gevinstplanen for helsehuset er anslått til nær seks millioner kroner ved full effekt, innfaset fra 2029. Nye omsorgsboliger er anslått å gi litt over en million i leie.",
+   "quotes": [
+    "Gevinstplan Sørfold helsehus: Optimalisering av drift ved samlokalisering, 5,94 mill. kr ved full effekt, innfases fra 2029.",
+    "Leieinntekter omsorgsboliger: 12 nye boliger i tilknytning til helsehuset, 1,2 mill. kr ved full drift."
+   ]
+  },
+  "narvar": {
+   "source": "s-bud",
+   "statement": "Mindre bruk av vikarer og overtid er anslått til flere millioner kroner, og er under utredning.",
+   "quotes": [
+    "Nærværsarbeid – redusert vikar- og overtidsbruk: Områdets andel av felles nærværstiltak; potensial 3–7 mill. kr."
+   ]
+  },
+  "storst-gevinst": {
+   "source": "s-bud",
+   "statement": "Kommunedirektøren skriver at redusert overtid og sykefravær er den største enkeltgevinsten i planen for helsehuset.",
+   "quotes": [
+    "Redusert sykefravær er også nødvendig for å nå gevinstene ved Sørfold helsehus. Redusert overtid og sykefravær er den største enkeltgevinsten i planen."
+   ]
+  },
+  "vikar": {
+   "source": "s-bud",
+   "statement": "Vikarutgiftene i de døgndrevne tjenestene tilsvarer i gjennomsnitt rundt en firedel av fast lønn.",
+   "quotes": [
+    "Døgndrevne tjenester skiller seg ut ved at de er delvis sammenlignbare og har det største vikar- og erstatningsbehovet.",
+    "Vikarutgifter tilsvarer i gjennomsnitt 26 % av fast lønn."
+   ]
+  },
+  "flytt": {
+   "source": "s-bud",
+   "statement": "Kommunen skal analysere om bemanning på sykehjem kan reduseres og ressursene overføres til omsorgsboliger.",
+   "quotes": [
+    "skal det analyseres om man kan redusere bemanningen på sykehjem og heller overføre disse ressursene til omsorgsboliger."
+   ]
+  },
+  "avdrag": {
+   "source": "s-bud",
+   "statement": "I forslaget øker avdragene med rundt ti millioner kroner fra 2028 til 2029.",
+   "quotes": [
+    "Avdrag på lån 15 120 14 760 14 763 14 763 24 763 24 763"
+   ]
+  },
+  "fondsbruk": {
+   "source": "s-bud",
+   "statement": "Forslaget bruker av disposisjonsfondet i 2028 og 2029, rundt ni millioner kroner i 2028 og litt mindre i 2029.",
+   "quotes": [
+    "Bruk av disposisjonsfond 0 0 0 -9 000 -8 441 0"
+   ]
+  },
+  "havbruk": {
+   "source": "s-bud",
+   "statement": "Kontali Analyse har anslått utbetalingene fra Havbruksfondet til mer enn dobbelt så mye i 2028 som i 2029.",
+   "quotes": [
+    "2028 12,3 8,7 21,0 Auksjonsår",
+    "2029 – 8,8 8,8 Mellomår",
+    "Tabell: Estimerte utbetalinger til Sørfold kommune (mill. kr). Kilde: Kontali Analyse, 25.08.2026."
+   ]
+  },
+  "havbruk26": {
+   "source": "s-havbruk",
+   "statement": "Sørfold fikk rundt ti og en halv million kroner fra Havbruksfondet i 2026.",
+   "quotes": [
+    "Utbetaling frå Havbruksfondet 2026",
+    "FAUSKE | \n3 671 911 | \nSØRFOLD | \n10 636 411 |"
+   ]
+  },
+  "havbruk26-anslag": {
+   "source": "s-bud",
+   "statement": "Kontali Analyse hadde i august 2026 anslått utbetalingen for 2026 til over sytten millioner kroner.",
+   "quotes": [
+    "2026 9,6 8,0 17,6 Auksjonsår",
+    "Kontali Analyse har på oppdrag fra kommunen anslått utbetalingene i et notat av 25. august 2026."
+   ]
+  },
+  "skatt-flat": {
+   "source": "s-bud",
+   "statement": "Forslaget regner med like mye eiendomsskatt hvert år i 2027–2030.",
+   "quotes": [
+    "Eiendomsskatt -50 800 -51 500 -51 500 -51 500 -51 500 -51 500"
+   ]
+  },
+  "skatt-risiko": {
+   "source": "s-bud",
+   "statement": "Kommunedirektøren skriver at risikoen for fall i eiendomsskatten øker fra 2028.",
+   "quotes": [
+    "Risikoen for inntektsfall øker fra 2028 og utover, når høyprisårene 2022 og 2023 gradvis faller ut av snittet og erstattes."
+   ]
+  },
+  "to-verk": {
+   "source": "s-bud",
+   "statement": "To vannkraftverk utgjør det meste av eiendomsskattegrunnlaget for vannkraft.",
+   "quotes": [
+    "To vannkraftverk utgjør alene om lag 84 prosent av eiendomsskattegrunnlaget for vannkraft."
+   ]
+  },
+  "kutt-skole": {
+   "source": "s-bud",
+   "statement": "Straumen skole får en pedagogstilling mindre fra 1. august 2027, og en annen pedagogstilling står tom fra 1. januar til 31. oktober 2027.",
+   "quotes": [
+    "Ved Straumen skole legger vi opp til omstilling i driften med reduksjon på 100 % pedagogstilling fra 01.08.27. I tillegg settes en 100 % pedagogstilling med godkjent permisjon uten lønn vakant i perioden 01.01.27–31.10.27."
+   ]
+  },
+  "kutt-rosvik": {
+   "source": "s-bud",
+   "statement": "På Røsvik er det foreslått en fagarbeiderstilling mindre fra 1. august 2027, fordi barnetallet i barnehagen går ned.",
+   "quotes": [
+    "Fra høsten 2027 går barnetallet i barnehagen ned, mens elevtallet på skolen øker. I budsjettforslaget for 2027 er det derfor foreslått en reduksjon på 100 % fagarbeiderstilling fra 01.08.27."
+   ]
+  },
+  "skole-kost": {
+   "source": "s-bud",
+   "statement": "Kommunedirektøren mener grunnskolen har størst mulighet for omstilling. En skoleplass koster vesentlig mer på de to små oppvekstsentrene enn på Straumen skole.",
+   "quotes": [
+    "Kostnaden per skoleplass er vesentlig høyere ved de to små oppvekstsentrene enn ved Straumen skole.",
+    "Grunnskolen er området med størst omstillingspotensiale, og det vil være et politisk valg hvordan ressursbruken skal endres."
+   ]
+  },
+  "struktur-mal": {
+   "source": "s-bud",
+   "statement": "Blant tiltakene fra samfunnsplanen er å bestrebe seg på å beholde dagens skole- og barnehagestruktur.",
+   "quotes": [
+    "Bestrebe seg på å opprettholde dagens skole- og barnehagestruktur"
+   ]
+  },
+  "oppvekstplan": {
+   "source": "s-bud",
+   "statement": "En ny oppvekstplan kommer til politisk behandling våren 2027.",
+   "quotes": [
+    "Planen kommer til politisk behandling våren 2027 og vil prege kommunens arbeid med barn og unge i årene framover."
+   ]
+  },
+  "nordsia": {
+   "source": "s-bud",
+   "statement": "Nordsia oppvekstsenter har mange ansatte med høy alder, og venter at det blir svært vanskelig å skaffe kvalifiserte folk.",
+   "quotes": [
+    "Den største utfordringen innenfor området i budsjettåret 2027 finner man på Nordsia oppvekstsenter hvor gjennomsnittsalderen blant de ansatte er høy.",
+    "Vi tror at det vil bli svært utfordrende å skaffe kvalifisert personale til stillinger."
+   ]
+  },
+  "folk": {
+   "source": "s-bud",
+   "statement": "Helse, velferd og omsorg har høyt sykefravær og vansker med å rekruttere riktig kompetanse.",
+   "quotes": [
+    "Sektoren står overfor store utfordringer framover på grunn av en aldrende befolkning, økte forventninger, høyt sykefravær og vanskeligheter med å rekruttere riktig kompetanse."
+   ]
+  },
+  "kontrakt": {
+   "source": "s-kontrakt",
+   "statement": "Kontrakten om å bygge Sørfold helsehus ble underskrevet 24. november 2026.",
+   "quotes": [
+    "Tirsdag 24. november ble kontrakten mellom Sørfold kommune og Lag Entreprenør AS formelt underskrevet på Sørfold rådhus."
+   ]
+  },
+  "gebyr-opp": {
+   "source": "s-gebyr",
+   "statement": "Kommunedirektøren foreslo gebyrer for vann, avløp og feiing som samlet øker med rundt en tredel fra 2026 til 2027.",
+   "quotes": [
+    "GEBYRUTVIKLING FOR VANN, AVLØP OG FEIING.",
+    "Fra 2026 til 2027 foreslås en samlet gebyr økning på rundt 32,99 %"
+   ]
+  },
+  "gebyr-fms": {
+   "source": "s-prot",
+   "statement": "Formannskapet ba 1. desember 2026 om nye satser for vann og avløp. Det ville dekke tidligere underskudd for vann med ekstra statstilskudd og for avløp med disposisjonsfondet.",
+   "quotes": [
+    "Administrasjon bes fremme forslag om nye satser på vann og avløpavgiften til kommunestyret 17. desember.",
+    "Inndekning av tidligere års underskudd på vannavgiften dekkes av Sørfold kommune med 1,2 millioner for 2027. Finansieres av ekstrabevilgning rammetilskudd staten.",
+    "Inndekning av tidligere års underskudd på avløpsavgiften dekkes med 1,077 millioner for 2027. Finansieres av kommunens disposisjonsfond."
+   ]
+  },
+  "nou-svar": {
+   "source": "s-prot",
+   "statement": "Formannskapet gikk 1. desember 2026 inn for et høringssvar som foretrekker samarbeid framfor tvungen sammenslåing.",
+   "quotes": [
+    "mener samarbeid mellom kommuner gjennom interkommunale løsninger og helsefellesskap er en bedre vei å gå enn tvangssammenslåing av kommuner."
+   ]
+  },
+  "elevfall": {
+   "source": "s-bud",
+   "statement": "Kommunedirektøren skriver at antallet barn i grunnskolealder har gått ned siden 2010, og at driften ikke synes å være tilpasset dette i tilstrekkelig grad.",
+   "quotes": [
+    "Antallet barn i grunnskolealder har gått ned fra 245 i 2010 til 165 i 2026. Driftsnivået synes ikke å være tilpasset denne utviklingen i tilstrekkelig grad."
+   ]
+  },
+  "alt-brukt": {
+   "source": "s-bud",
+   "statement": "Saksframlegget sier at inntekter fra havbruksfond, konsesjonskraft og eiendomsskatt er tatt inn i sin helhet i økonomiplanen, og at en nedgang vil merkes svært hardt.",
+   "quotes": [
+    "På grunn av at inntekter (havbruksfond/konsesjonskraft/eiendomsskatt) er tatt inn i sin helhet i økonomiplanperioden, vil enderinger/nedgang merkes svært hardt."
+   ]
+  }
+ },
+ "own_sources": {
+  "s-havbruk": {
+   "publisher": "Nærings- og fiskeridepartementet",
+   "title": "Utbetalinga frå Havbruksfondet er klar, pressemelding hos NTB Kommunikasjon",
+   "url": "https://kommunikasjon.ntb.no/pressemelding/19171001/utbetalinga-fra-havbruksfondet-er-klar?publisherId=14943704",
+   "read_on": "2026-12-29"
+  },
+  "s-bud": {
+   "publisher": "Sørfold kommune",
+   "title": "Økonomiplan 2027–2030, drifts- og investeringsbudsjett 2027, kommunedirektørens forslag",
+   "url": "https://www.sorfold.kommune.no/download/18.25c4156c1a21809a612285e/1796114557831/%C3%98konomiplan%202027-2030%20-%20Drifts-%20og%20investeringsbudsjett%202027.pdf",
+   "read_on": "2026-12-29"
+  },
+  "s-prot": {
+   "publisher": "Sørfold kommune",
+   "title": "Møteprotokoll, formannskapet 1. desember 2026",
+   "url": "https://www.sorfold.kommune.no/download/18.1c5cb3ee1a217d9f0a3350b/1796228999680/Signert%20protokoll%20FMS%2001.12.2026.pdf",
+   "read_on": "2026-12-29"
+  },
+  "s-gebyr": {
+   "publisher": "Sørfold kommune",
+   "title": "Betalingssatser og gebyrer 2027 for selvkostområdene, kommunedirektørens forslag",
+   "url": "https://www.sorfold.kommune.no/download/18.25c4156c1a21809a6122857/1796114541086/Betalingssatser_gebyrer%202027%20-%20Selvkost%20(1).pdf",
+   "read_on": "2026-12-29"
+  },
+  "s-kontrakt": {
+   "publisher": "Sørfold kommune",
+   "title": "Kontrakt signert for Sørfold helsehus",
+   "url": "https://www.sorfold.kommune.no/nyhetsarkiv/nyheter-forside/2026-12-02-kontrakt-signert-for-sorfold-helsehus",
+   "read_on": "2026-12-29"
+  }
+ }
+}

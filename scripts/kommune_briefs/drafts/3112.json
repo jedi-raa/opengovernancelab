@@ -1,0 +1,422 @@
+{
+ "state": "judged",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "kommunedirektørens forslag til økonomiplan og budsjett for 2027",
+  "dated": "2026-11-05"
+ },
+ "written_on": "2026-12-29",
+ "headline": {
+  "kind": "analyse",
+  "text": "Kommunedirektøren foreslo å tappe fondet med nær en tredel for to gang- og sykkelveier",
+  "facts": [
+   "r-fond",
+   "r-vei"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Forslaget til budsjett for 2027 har et underskudd. Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, er om lag minus fem prosent av inntektene. Hovedgrunnen er to gang- og sykkelveier. Uten dem er resultatet så vidt under null.",
+   "facts": [
+    "r-forslag",
+    "r-resultat"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Dere gikk inn i 2026 med mye på fond. Disposisjonsfondet, altså sparepengene, var etter SSBs tall {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet.",
+   "facts": [
+    "key:free_reserve:2025",
+    "land:free_reserve:2025"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "I forslaget er resultatet under én prosent også i 2028 og 2029. Kommunestyret godtar én prosent når fondet er stort nok. Fondet er det, men resultatet når ikke dit før i 2030.",
+   "facts": [
+    "r-aar",
+    "r-regel",
+    "r-fond"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "To gang- og sykkelveier er foreslått betalt av fondet",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret har vedtatt gang- og sykkelvei på strekningene Tomb–Hafell og Slangsvoldveien. Kommunen skriver at den ikke kan låne til dem, fordi de ligger langs fylkesvei. Kommunedirektøren foreslo å ta pengene fra disposisjonsfondet.",
+    "facts": [
+     "r-vei"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "For Slangsvoldveien venter kommunen å få penger tilbake til fondet over flere år. For Tomb–Hafell forhandlet dere i november med fylkeskommunen om hvem som betaler hva.",
+    "facts": [
+     "r-slang",
+     "r-deling"
+    ]
+   }
+  },
+  {
+   "title": "Kommunedirektøren venter mye høyere renteutgifter",
+   "when": "2026 til 2030",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren venter nær dobbelt så høye renteutgifter i 2030 som i 2026. Den langsiktige gjelden er ventet å øke med mer enn halvparten.",
+    "facts": [
+     "r-rente",
+     "r-gjeld"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "En del av lånene gjelder vann og avløp. De belaster den vanlige driften til hvert prosjekt er ferdig. Forsinkelser kan ta penger fra andre tjenester.",
+    "facts": [
+     "r-va"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Et utvalg anbefaler at spesialisthelsetjenesten tar over legevakten. Det mener også at små kommuner må slå seg sammen hvis kommunene fortsatt skal ha helse og omsorg.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Råde har {pop:all:2026} innbyggere. Avklar i januar om dere vil svare.",
+    "facts": [
+     "pop:all:2026",
+     "nou12",
+     "nou-frist"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Sykehjemmet venter på boligene på Øvre Langbråten",
+   "kind": "analyse",
+   "text": "Nye boliger for personer med rus- og psykiske helseutfordringer skal etter planen være klare våren 2029. Da kan beboere flytte dit, og «Blå» avdeling på helsehuset kan bli til midlertidige sykehjemsplasser. Et nytt eller ombygd sykehjem er planlagt ferdig i 2035. SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} allerede i 2030. Blir boligene forsinket, kan det også forsinke sykehjemsplassene.",
+   "facts": [
+    "r-langb",
+    "r-bla",
+    "r-helsehus",
+    "pop:80+:2026",
+    "pop:80+:2030"
+   ]
+  },
+  {
+   "title": "Rammen til omsorg er lik hvert år i planen, men flere blir gamle",
+   "kind": "analyse",
+   "text": "I planen er rammen til helse og omsorg like stor hvert år. En felles post øker, men vi har ikke funnet hvor mye av den som er til omsorg. Med samme beløp per innbygger på 80 år og eldre som i dag blir omsorgen {omsorg:add:2030} dyrere fram til 2030. Det er vår utregning fra SSBs framskriving, ikke en prognose. Virksomhetene må i 2027 også dekke en del av lønns- og prisveksten selv.",
+   "facts": [
+    "r-flat",
+    "omsorg:add:2030",
+    "r-ramme"
+   ]
+  },
+  {
+   "title": "Barna i barnehagealder kan komme senere enn barnehagen",
+   "kind": "analyse",
+   "text": "Ny barnehage er planlagt åpnet høsten 2029. SSB venter at tallet på barn fra 1 til 5 år går fra {pop:1-5:2026} i 2026 til {pop:1-5:2030} i 2030 og {pop:1-5:2040} i 2040. Kommunen skriver at boligbyggingen har gått saktere enn ønsket. Tenk på det når dere velger størrelse.",
+   "facts": [
+    "r-bhg",
+    "r-bolig",
+    "pop:1-5:2026",
+    "pop:1-5:2030",
+    "pop:1-5:2040"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan skal fondet bygges opp igjen etter gang- og sykkelveiene?",
+   "when": "Før byggestart i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Forslaget tar nær en tredel av fondet på ett år. Samtidig øker gjelden og renteutgiftene i forslaget.",
+    "facts": [
+     "r-fond",
+     "r-gjeld",
+     "r-rente"
+    ]
+   },
+   "options": [
+    {
+     "field": "Samarbeid",
+     "title": "Avklar delingen med fylkeskommunen før dere binder dere til Tomb–Hafell",
+     "gives": "En likere deling kan spare fondet for flere millioner.",
+     "costs": "Byggingen kan bli forsinket, og fylkeskommunen kan stå på sitt.",
+     "facts": [
+      "r-deling",
+      "r-vei"
+     ]
+    },
+    {
+     "field": "Trafikk",
+     "title": "Bygg Slangsvoldveien først og Tomb–Hafell senere",
+     "gives": "Kan fordele uttaket fra fondet over flere år.",
+     "costs": "De som bor langs Tomb–Hafell, må vente lenger på gang- og sykkelveien. Prisen kan øke.",
+     "facts": [
+      "r-slang",
+      "r-vei"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Vedta at en fast del av framtidige overskudd går til fondet",
+     "gives": "Kan gi en tydelig vei tilbake til en større buffer.",
+     "costs": "Mindre penger til tjenestene i de årene det gjelder.",
+     "facts": [
+      "r-slang",
+      "r-aar"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal omsorgen klare årene før nytt sykehjem?",
+   "when": "2027, når helse- og omsorgsplanen revideres",
+   "why": {
+    "kind": "analyse",
+    "text": "For hver innbygger på 80 år og eldre er det {per80:2026} innbyggere fra 19 til 66 år i 2026. SSBs framskriving gir {per80:2030} i 2030. Sykehjemmet er planlagt ferdig i 2035. Arbeidet med å revidere helse- og omsorgsplanen starter i 2027.",
+    "facts": [
+     "per80:2026",
+     "per80:2030",
+     "r-helsehus",
+     "r-hoplan"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Gi digital hjemmesykepleie til flere, og mål hvor mye tid det sparer",
+     "gives": "Kan gi færre reiser og mer tid til dem som trenger besøk.",
+     "costs": "Krever utstyr og opplæring først, og passer ikke for alle.",
+     "facts": [
+      "r-digital"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "Innfør fleksibel turnus på flere avdelinger",
+     "gives": "Kan gi flere hele stillinger og færre ukjente ansatte hos brukerne.",
+     "costs": "Krever enighet med de ansatte og tid til planlegging.",
+     "facts": [
+      "r-turnus"
+     ]
+    },
+    {
+     "field": "Bolig",
+     "title": "Gjør ferdig forprosjektet for eldretun før dere velger størrelse på sykehjemmet",
+     "gives": "Tilrettelagte boliger kan gjøre at noen trenger sykehjem senere.",
+     "costs": "Eldretun er ikke i investeringsplanen. Det kan konkurrere om de samme lånene.",
+     "facts": [
+      "r-eldretun",
+      "r-gjeld"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Formannskapet ga sin innstilling 19. november, og kommunestyret skulle vedta budsjettet 3. desember 2026. Vi har ikke fått lest innstillingen eller vedtaket. Alt om 2027–2030 bygger på kommunedirektørens forslag fra november. Det er laget før Stortinget vedtok statsbudsjettet.",
+  "Tabellen med rammer per tjeneste har årstall som ser ut til å være forskjøvet med ett år. Rammen til helse og omsorg er lik i de fire siste kolonnene."
+ ],
+ "own_facts": {
+  "r-forslag": {
+   "source": "nyhet",
+   "statement": "Kommunedirektøren la fram forslaget til økonomiplan 2027–2030 og budsjett for 2027 den 5. november 2026. Kommunen skriver at økonomien bedres gradvis gjennom perioden.",
+   "quotes": [
+    "la torsdag 5. november frem sitt forslag til økonomiplan og handlingsprogram 2027-30 og årsbudsjett 2027.",
+    "Økonomiplanen viser en gradvis forbedring av kommunens økonomi gjennom planperioden"
+   ]
+  },
+  "r-resultat": {
+   "source": "plan",
+   "statement": "Kommunedirektørens forslag har et netto driftsresultat på om lag minus fem prosent i 2027 og litt over én prosent i 2030. Det svake resultatet skyldes i hovedsak to gang- og sykkelveier. Uten dem er resultatet i 2027 så vidt under null.",
+   "quotes": [
+    "Netto driftsresultat utvikler seg fra -47,3 mill. kroner (-5,05%) i 2027 til 16,6 mill. kroner (1,53%) i 2030.",
+    "Det svake netto driftsresultatet i starten av planperioden skyldes i hovedsak finansieringen av gang- og sykkelveiene på strekningene Tomb-Hafell og Slangsvoldveien. Holdes disse prosjektene utenfor, vil netto driftsresultat i 2027 være om lag -0,3%."
+   ]
+  },
+  "r-aar": {
+   "source": "plan",
+   "statement": "I kommunedirektørens forslag er netto driftsresultat under én prosent i 2027, 2028 og 2029, og over én prosent i 2030.",
+   "quotes": [
+    "2025 2026 2027 2028 2029 2030 Utvikling av Netto driftsresultat i % 1,80 % -0,09 % -5,05 % 0,27 % 0,45 % 1,53 %"
+   ]
+  },
+  "r-regel": {
+   "source": "plan",
+   "statement": "Kommunestyret godtar et netto driftsresultat på én prosent hvis disposisjonsfondet samtidig er minst åtte prosent av driftsinntektene.",
+   "quotes": [
+    "Kommunestyret har vedtatt at et netto driftsresultat på 1 prosent kan aksepteres dersom disposisjonsfondet samtidig utgjør minimum 8 prosent av driftsinntektene."
+   ]
+  },
+  "r-fond": {
+   "source": "plan",
+   "statement": "I kommunedirektørens forslag faller disposisjonsfondet med nær en tredel fra 2026 til 2027. Målt mot inntektene er det over ti prosent i hele perioden.",
+   "quotes": [
+    "2025 2026 2027 2028 2029 2030 Utvikling av Disposisjonsfondet (mill kr) 147,5 144,4 99,3 101,8 106,5 123,0 Utvikling av Disposisjonsfondet (prosent) 16,0 % 16,1 % 10,6 % 10,3 % 10,3 % 11,3 %"
+   ]
+  },
+  "r-vei": {
+   "source": "plan",
+   "statement": "Gang- og sykkelveiene Tomb–Hafell og Slangsvoldveien er foreslått betalt av disposisjonsfondet i 2027. Kommunestyret har vedtatt at de skal etableres. De ligger langs fylkesvei, og kommunen skriver at den derfor ikke kan låne til dem.",
+   "quotes": [
+    "En vesentlig del av bruken av disposisjonsfondet er knyttet til kommunestyrets vedtak om etablering av gang- og sykkelvei på strekningene Tomb–Hafell og Slangsvoldveien. Siden prosjektene ligger langs en fylkeskommunal vei og i utgangspunktet er en fylkeskommunal oppgave, har kommunen ikke anledning til å finansiere dette gjennom lånefinansiering.",
+    "Samlet vil dette belaste disposisjonsfondet med 44,5 mill. kroner i 2027."
+   ]
+  },
+  "r-deling": {
+   "source": "plan",
+   "statement": "Kommunen og fylkeskommunen forhandler om kostnaden for Tomb–Hafell. Kommunen har gått inn for å dele likt. Budsjettforslaget bygger på fylkeskommunens syn, der kommunen betaler det meste.",
+   "quotes": [
+    "Kommunens utgangspunkt har vært en kostnadsdeling på 50/50, mens fylkeskommunens utgangspunkt har vært 70/30. I forslag til budsjett er fylkeskommunens kostnadsdeling lagt til grunn, hvor Råde kommune dekker 70 % av kostnadene og Østfold fylkeskommune 30 %."
+   ]
+  },
+  "r-slang": {
+   "source": "plan",
+   "statement": "Kommunen forskutterer veien langs Slangsvoldveien. Bidrag fra utbyggere og tilbakebetalt merverdiavgift skal komme over flere år og gå tilbake til disposisjonsfondet.",
+   "quotes": [
+    "Kommunen vil forskuttere kostnadene for prosjektet. Det legges til grunn at kostnadene dekkes gjennom allerede innbetalte og framtidige bidrag fra utbyggere på Eplehagen boligfelt.",
+    "Tilbakebetaling av merverdiavgiftskompensasjon og anleggsbidrag fra utbyggerne vil skje over flere år. Disse tilbakeføres til disposisjonsfondet etter hvert som innbetalingene mottas."
+   ]
+  },
+  "r-rente": {
+   "source": "plan",
+   "statement": "I kommunedirektørens forslag nesten dobles renteutgiftene fra 2026 til 2030. Også avdragene øker.",
+   "quotes": [
+    "Regnskap 2025 Budsjett 2026 Budsjett 2027 Budsjett 2028 Budsjett 2029 Budsjett 2030",
+    "Renteutgifter 34 266 364 32 793 000 40 316 000 51 964 000 58 536 000 62 740 000 Avdrag på lån 24 628 851 26 250 000 24 983 000 29 354 000 32 425 000 35 928 000"
+   ]
+  },
+  "r-gjeld": {
+   "source": "plan",
+   "statement": "I kommunedirektørens forslag øker den langsiktige gjelden med mer enn halvparten fra 2026 til 2030.",
+   "quotes": [
+    "Utvikling lånegjeld: 2026 2027 2028 2029 2030 Langsiktig gjeld 781,3 1005,9 1159,2 1276,5 1323,3"
+   ]
+  },
+  "r-va": {
+   "source": "plan",
+   "statement": "Forslaget har investeringer i vann og avløp. Renter og avdrag på lånene belaster kommunens vanlige drift fram til hvert prosjekt er ferdig.",
+   "quotes": [
+    "Det er i perioden 2027-30 lagt inn kr 236,5 mill. til investeringer i vann og avløp.",
+    "Det betyr at fra lånet tas opp og frem til prosjektet er ferdig vil renter og avdrag belastes det ordinære driftsresultatet."
+   ]
+  },
+  "r-langb": {
+   "source": "plan",
+   "statement": "Nye omsorgsboliger på Øvre Langbråten for personer med rus- og psykiske helseutfordringer er planlagt i 2027–2029. Målet er at de er klare våren 2029.",
+   "quotes": [
+    "Den største\nsatsingen i perioden er etableringen av nye omsorgsboliger på Øvre Langbråten for personer med\nrus- og psykiske helseutfordringer.",
+    "Prosjektet er planlagt gjennomført i perioden 2027–2029. Målet er at omsorgsboligene skal stå ferdige og kunne tas i bruk våren 2029."
+   ]
+  },
+  "r-bla": {
+   "source": "plan",
+   "statement": "Når boligene på Øvre Langbråten er ferdige, kan beboerne på «Blå» avdeling på helsehuset flytte dit. Avdelingen skal da pusses opp og brukes til midlertidige sykehjemsplasser til et tilbygg eller nybygg står klart.",
+   "quotes": [
+    "Når dette prosjektet står ferdig, vil dagens beboere ved «Blå» avdeling kunne flytte inn i nye og mer tilpassede boliger. Dette vil frigjøre arealer ved helsehuset. Kommunen vil rehabilitere disse arealene og de vil bli tatt i bruk som midlertidige sykehjemsplasser i perioden fram til et framtidig tilbygg eller nybygg står klart."
+   ]
+  },
+  "r-helsehus": {
+   "source": "plan",
+   "statement": "Byggeprosjektet for sykehjemmet er i kommunedirektørens plan tenkt startet i 2029 og ferdig i 2035.",
+   "quotes": [
+    "Oppstarten av byggeprosjektet Nytt/rehabilitering sykehjemsbygg - Fremtidens helsetjenester starter opp i 2029 med ferdigstillelse i 2035."
+   ]
+  },
+  "r-ramme": {
+   "source": "plan",
+   "statement": "Kommunedirektøren øker ikke virksomhetenes rammer like mye som den ventede lønns- og prisveksten. Virksomhetene må ta forskjellen selv.",
+   "quotes": [
+    "I statsbudsjettet er den kommunale deflatoren beregnet til 3,8 %, som uttrykker forventet samlet lønns- og prisvekst i kommunesektoren. Kommunedirektøren har ikke økt virksomhetenes rammer tilsvarende denne veksten, og virksomhetene må derfor håndtere differansen innenfor egne budsjettrammer gjennom effektiv drift og prioriteringer."
+   ]
+  },
+  "r-flat": {
+   "source": "plan",
+   "statement": "Rammen til helse, omsorg og rehabilitering er det samme beløpet i de fire siste kolonnene i kommunedirektørens plan. En felles post for rammer, skatt og finans øker samtidig.",
+   "quotes": [
+    "Helse, omsorg og rehabilitering 227 426 510 229 599 596 240 845 248 240 845 248 240 845 248 240 845 248",
+    "Rammer, skatt og finans -28 788 208 1 096 133 2 231 926 21 025 814 40 660 201 59 982 404"
+   ]
+  },
+  "r-bhg": {
+   "source": "plan",
+   "statement": "Ny kommunal barnehage på Strømnesåsen er planlagt i 2027–2029, og målet er å åpne høsten 2029. Den skal tilpasses både dagens behov og ventet vekst i befolkningen.",
+   "quotes": [
+    "Barnehagen skal dimensjoneres med utgangspunkt i både dagens behov og forventet befolkningsvekst",
+    "Prosjektet planlegges gjennomført i perioden 2027-2029, med mål om at den nye barnehagen skal stå ferdig og tas i bruk høsten 2029."
+   ]
+  },
+  "r-bolig": {
+   "source": "plan",
+   "statement": "Boligbyggingen har de siste årene gått noe saktere enn kommunen ønsket.",
+   "quotes": [
+    "Boligbyggingen har de siste årene utviklet seg noe langsommere enn ønsket."
+   ]
+  },
+  "r-digital": {
+   "source": "plan",
+   "statement": "Kommunen har tatt i bruk digital hjemmeoppfølging og arbeider med å utvide digital hjemmesykepleie.",
+   "quotes": [
+    "Digital hjemmeoppfølging er allerede etablert, og kommunen arbeider videre med utvikling og utvidelse av digital hjemmesykepleie."
+   ]
+  },
+  "r-hoplan": {
+   "source": "plan",
+   "statement": "Arbeidet med å revidere helse- og omsorgsplanen starter i 2027.",
+   "quotes": [
+    "Arbeidet med revisjon av helse- og omsorgsplanen starter i 2027 og vil legge føringer for den videre utviklingen av tjenestene."
+   ]
+  },
+  "r-turnus": {
+   "source": "plan",
+   "statement": "Fleksibel turnus er innført ved én avdeling, og kommunen skriver at erfaringene er gode. Målet er å utvide ordningen til flere avdelinger.",
+   "quotes": [
+    "Ordningen ble innført mars 2025, og har i løpet av 2026 blitt etablert ved én avdeling med gode erfaringer og positive resultater.",
+    "I planperioden er målet å videreføre og utvide ordningen til flere avdelinger."
+   ]
+  },
+  "r-eldretun": {
+   "source": "plan",
+   "statement": "Eldretun, et tilrettelagt bofellesskap, er ikke lagt inn i kommunedirektørens investeringsplan. Forprosjekteringen er videreført til 2027.",
+   "quotes": [
+    "Alle prosjektene er lagt inn i investeringsplan, bortsett fra eldretun hvor forprosjektering er videreført til 2027."
+   ]
+  }
+ },
+ "own_sources": {
+  "plan": {
+   "publisher": "Råde kommune",
+   "title": "Økonomiplan og handlingsprogram 2027–2030 og årsbudsjett 2027, kommunedirektørens forslag",
+   "url": "https://www.rade.kommune.no/_f/p1/if3641ec3-7281-4356-8ebc-eff4feea8a83/okonomiplan-og-handlingsprogram-2027-30-rade-kommune.pdf",
+   "read_on": "2026-12-29"
+  },
+  "nyhet": {
+   "publisher": "Råde kommune",
+   "title": "Kommunedirektørens forslag til økonomiplan 2027–2030 og årsbudsjett 2027, 5. november 2026",
+   "url": "https://www.rade.kommune.no/nyheter/kommunedirektorens-forslag-til-okonomiplan-og-handlingsprogram-2027-30-og-arsbudsjett-2027.21377.aspx",
+   "read_on": "2026-12-29"
+  }
+ }
+}

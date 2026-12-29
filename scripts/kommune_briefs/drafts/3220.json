@@ -1,0 +1,485 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "formannskapets innstilling til budsjett og handlingsprogram",
+  "dated": "2026-11-23"
+ },
+ "written_on": "2026-12-29",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Formannskapet vil ha nytt sykehjem i 2030. Før det kom med, var resultatet da regnet til null.",
+  "facts": [
+   "en-sykehjem",
+   "en-null",
+   "en-ikkelan"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Formannskapet foreslo 23. november 2026 å bygge ut Ignagard. Kommunedirektøren skrev at det ikke er økonomisk rom for et nytt sykehjem slik situasjonen er i dag.",
+   "facts": [
+    "en-sykehjem",
+    "en-ikkerom"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Kommunen skriver at den har de laveste inntektene per innbygger i landet. Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, ligger i kommunedirektørens forslag under kommunens eget mål i 2027, 2029 og 2030. Kommunalområdene ventet et merforbruk på flere millioner kroner i 2026.",
+   "facts": [
+    "en-lavest",
+    "en-mal",
+    "en-merforbruk"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Det viktigste valget er hvordan sykehjemmet skal betales når lånene samtidig blir dyrere.",
+   "facts": [
+    "en-fondsbruk",
+    "en-rente"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Nytt sykehjem på Ignagard",
+   "when": "2028 til 2030",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Formannskapet foreslo å betale det meste av byggingen med lån. De nye utgiftene skal for det meste dekkes av lavere overskudd eller disposisjonsfondet.",
+    "facts": [
+     "en-lan",
+     "en-fondsbruk"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren hadde regnet resultatet i 2030 til null. Formannskapet la til utgifter på flere titalls millioner kroner det året. Legges tallene sammen, blir det et minus.",
+    "facts": [
+     "en-fondsbruk",
+     "en-null"
+    ]
+   }
+  },
+  {
+   "title": "Mindre penger til oppvekst",
+   "when": "2027 til 2030",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Forslaget kutter i rammen fordi kommunen venter færre barn i skolealder. Kuttet er om lag åtte ganger så stort i 2029 som i 2027. Prosjekthuset, en egen opplæringsarena, foreslo formannskapet å la gå ut 2027.",
+    "facts": [
+     "en-elever",
+     "en-prosjekt",
+     "en-prosjekt-f"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "SSB venter at tallet på innbyggere fra 6 til 15 år går fra {pop:6-15:2026} i 2026 til {pop:6-15:2030} i 2030, men så opp til {pop:6-15:2040} i 2040. Kommunedirektøren skrev selv at planen er sårbar om tallene blir annerledes.",
+    "facts": [
+     "pop:6-15:2026",
+     "pop:6-15:2030",
+     "pop:6-15:2040",
+     "en-sarbar"
+    ]
+   }
+  },
+  {
+   "title": "Flateby renseanlegg må utvides",
+   "when": "2027 til 2029",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "En ny utslippstillatelse stiller strengere krav til rensingen. Kommunen venter midlertidig høyere gebyr på grunn av utbyggingen.",
+    "facts": [
+     "en-flateby"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Årsgebyret for avløp var allerede høyere enn i landet i 2025. Si tidlig fra hva utbyggingen betyr for regningen.",
+    "facts": [
+     "gebyr",
+     "en-flateby"
+    ]
+   }
+  },
+  {
+   "title": "Hvem skal ha ansvaret for legevakten?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Utvalget bak NOU 2026: 12 anbefaler å flytte legevakt til spesialisthelsetjenesten. Det mener også at små kommuner må slå seg sammen hvis kommunene fortsatt skal ha helse- og omsorgstjenestene.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Forslaget kan få betydning for hvem som skal drive omsorgen dere nå vil bygge for.",
+    "facts": [
+     "nou12",
+     "nou-frist",
+     "en-sykehjem"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Plassene mangler allerede før tallet på eldre vokser",
+   "kind": "analyse",
+   "text": "Gjennom 2026 lå i snitt mer enn ti personer med vedtak om langtidsplass på korttidsavdelingen, og sykehjemmet måtte kjøpe plasser. SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030 og {pop:80+:2040} i 2040. Å vente koster også.",
+   "facts": [
+    "en-korttid",
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "pop:80+:2040"
+   ]
+  },
+  {
+   "title": "Gjelden er lav, men renten på den stiger",
+   "kind": "analyse",
+   "text": "Netto lånegjeld var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet. Likevel venter kommunedirektøren at rentekostnadene nær dobles fra 2027 til 2030, mest fordi tre avtaler om fast rente går ut. Lånene til sykehjemmet kommer i tillegg.",
+   "facts": [
+    "key:net_loan_debt:2025",
+    "land:net_loan_debt:2025",
+    "en-rente",
+    "en-lan",
+    "en-ikkelan"
+   ]
+  },
+  {
+   "title": "Fondet er mindre fritt enn det ser ut",
+   "kind": "analyse",
+   "text": "Disposisjonsfondet var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Kommunen skriver at om lag halvparten er satt av til premieavvik på pensjon. Uten den delen er fondet under kommunens eget mål. Det er dette fondet formannskapet foreslo å bruke av.",
+   "facts": [
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "en-premie",
+    "en-fondsbruk"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan skal nye sykehjemsplasser betales?",
+   "when": "Før byggingen starter i 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Formannskapets forslag bruker overskudd eller fond til å dekke faste utgifter. Det kan ikke fortsette i mange år.",
+    "facts": [
+     "en-fondsbruk",
+     "en-premie"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Utred eiendomsskatt sammen med sykehjemmet",
+     "gives": "Kan gi en fast inntekt til en fast utgift.",
+     "costs": "Innbyggere og kanskje bedrifter må betale mer.",
+     "facts": [
+      "en-skatt",
+      "en-fondsbruk"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Bygg i trinn, og bestem neste trinn når kostnadene er kjent",
+     "gives": "Kan gi lavere lån i starten og mer tid til å se hva driften koster.",
+     "costs": "Kommunen må kjøpe plasser lenger, og flere trinn kan bli dyrere samlet.",
+     "facts": [
+      "en-lan",
+      "en-ikkelan"
+     ]
+    },
+    {
+     "field": "Teknologi og hjemmetjeneste",
+     "title": "Styrk digital hjemmesykepleie før dere fastsetter tallet på plasser",
+     "gives": "Flere kan få hjelp hjemme, og behovet for nye årsverk kan bli mindre.",
+     "costs": "Det erstatter ikke sykehjem for dem som trenger pleie hele døgnet.",
+     "facts": [
+      "en-digital",
+      "en-korttid"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal dere møte dyrere lån?",
+   "when": "Før den første avtalen om fast rente går ut i 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Renten øker mens driftsresultatet går mot null. Hver krone ekstra i rente må da tas fra tjenester eller sparing.",
+    "facts": [
+     "en-rente",
+     "en-null"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Hold fast på sparingen til rentefondet, og vurder ny fast rente",
+     "gives": "Kan gi jevnere utgifter i årene etter 2030.",
+     "costs": "Mindre penger til tjenester nå. Fast rente kan vise seg å bli dyrere enn flytende.",
+     "facts": [
+      "en-rentefond",
+      "en-rente"
+     ]
+    },
+    {
+     "field": "Eiendom",
+     "title": "Selg eller steng bygg dere kan klare dere uten",
+     "gives": "Kan gi lavere driftsutgifter og mindre behov for lån.",
+     "costs": "Lag og innbyggere kan miste lokaler, og et salg gir penger én gang.",
+     "facts": [
+      "en-bygg",
+      "en-rente"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kommunestyret skulle behandle budsjettet 7. desember 2026. Vi fant ikke vedtaket på kommunens nettsider. Teksten bygger på formannskapets innstilling og kommunedirektørens forslag.",
+  "Minuset i 2030 er vårt regnestykke ut fra to tabeller. Kommunen kan ha regnet på nytt etterpå.",
+  "Forslaget bygger på rammetilskuddet regjeringen foreslo i oktober. Etter Stortingets vedtak ble det noe høyere."
+ ],
+ "own_facts": {
+  "en-sykehjem": {
+   "source": "en-inn",
+   "statement": "Formannskapet foreslo 23. november 2026 å bygge ut Ignagard med et nytt sykehjem, med mål om at det kan tas i bruk i løpet av 2030.",
+   "quotes": [
+    "Prosjektet med nytt sykehjem på Ignagard gjennomføres med mål om at sykehjemmet står ferdig og kan tas i bruk i løpet av 2030.",
+    "Nytt sykehjem – utvidelse Ignagard | 0 | 165000 | 180000 | 105000 |",
+    "Kommunedirektørens forslag med endringer fra AP, H og V - for 5 stemmer"
+   ]
+  },
+  "en-lan": {
+   "source": "en-inn",
+   "statement": "I formannskapets innstilling betales det meste av byggingen på Ignagard med lån. I 2030 er det også ført opp et stort tilskudd fra Husbanken.",
+   "quotes": [
+    "Investering (1000 kr) | 2027 | 2028 | 2029 | 2030 |",
+    "Investeringstilskudd Husbanken | 0 | 0 | 0 | 112 800 |",
+    "Bruk av lån | 0 | 132 000 | 144 000 | 28 800 |"
+   ]
+  },
+  "en-fondsbruk": {
+   "source": "en-inn",
+   "statement": "Formannskapet foreslo å dekke det meste av de nye utgiftene til sykehjemmet med lavere overskudd eller bruk av disposisjonsfondet. Beløpet er flere titalls millioner kroner i 2030.",
+   "quotes": [
+    "Drift (1000 kr) | 2027 | 2028 | 2029 | 2030 |",
+    "Redusert overskudd / bruk av disposisjonsfond | -1710 | -7300 | -13950 | -29850 |",
+    "Nytt sykehjem (utvidelse Ignagard) – renter og avdrag | 0 | 7 300 | 14 400 | 22 000 |"
+   ]
+  },
+  "en-null": {
+   "source": "en-hoved",
+   "statement": "Kommunedirektøren regnet driftsresultatet i 2030 til null, og ventet at kommunen må bruke av fondet fra 2031 om utviklingen fortsetter.",
+   "quotes": [
+    "Resultatet svekkes imidlertid mot slutten av planperioden, og i 2030 er netto driftsresultat beregnet til 0 prosent.",
+    "Dersom utviklingen fortsetter som lagt til grunn i økonomiplanen, vil det fra 2031 være nødvendig å benytte disposisjonsfondet"
+   ]
+  },
+  "en-ikkelan": {
+   "source": "en-hoved",
+   "statement": "Kommunedirektørens forslag har ikke med lån til utvidelsen av Ignagard. Det har penger til å kjøpe inntil ti sykehjemsplasser utenfor kommunen.",
+   "quotes": [
+    "Det er ikke innarbeidet låneopptak til utvidelse av Ignagard sykehjem i planperioden.",
+    "I HP for 2027-2030 er det derfor avsatt midler til kjøp av inntil 10 plasser, med en samlet kostnad på 20 mill. kroner mot slutten av perioden."
+   ]
+  },
+  "en-ikkerom": {
+   "source": "en-tilp",
+   "statement": "Kommunedirektøren skrev at det ikke er økonomisk handlingsrom for å investere i nytt sykehjem slik situasjonen er i dag.",
+   "quotes": [
+    "Slik situasjonen er i dag er det ikke økonomisk handlingsrom for investeringer i nytt sykehjem, heldøgnsplasser i omsorgsbolig og elevplasser"
+   ]
+  },
+  "en-mal": {
+   "source": "en-okon",
+   "statement": "I kommunedirektørens forslag ligger driftsresultatet under kommunens eget mål i 2027, 2029 og 2030.",
+   "quotes": [
+    "Tabell | KOSTRA 2022 | KOSTRA 2023 | KOSTRA 2024 | KOSTRA 2025 | Budsjett 2026 | Økplan 2027 | Økplan 2028 | Økplan 2029 | Økplan 2030",
+    "Enebakk | 0,2 % | -0,2 % | -0,8 % | 2,5 % | 1,4 % | 0,8 % | 1,8 % | 1,5 % | 0,0 %",
+    "Handlingsregel | 1,8 % | 1,8 % | 1,8 % | 1,8 % | 1,8 % | 1,8 % | 1,8 % | 1,8 % | 1,8 %"
+   ]
+  },
+  "en-premie": {
+   "source": "en-okon",
+   "statement": "Om lag halvparten av disposisjonsfondet er satt av til premieavvik på pensjon. Uten den delen er fondet under kommunens eget mål.",
+   "quotes": [
+    "Det er også verdt å merke seg at ca. halvparten av disposisjonsfondet er satt av til premieavvik pensjoner. Uten disse midlene er disposisjonsfondet under det vedtatte måltallet."
+   ]
+  },
+  "en-rente": {
+   "source": "en-hoved",
+   "statement": "Kommunedirektøren venter at rentekostnadene på vanlige lån nær dobles fra 2027 til 2030. Hovedårsaken er at tre avtaler om fast rente går ut.",
+   "quotes": [
+    "Rentekostnadene knyttet til ordinære lån, eksklusive Husbanklån, er anslått å øke med om lag 25 mill. kroner fra 2027 til 2030. Dette innebærer en tilnærmet dobling av rentekostnadene i løpet av fireårsperioden.",
+    "Hovedårsaken er at tre fastrenteavtaler utløper i henholdsvis 2028, 2029 og 2030."
+   ]
+  },
+  "en-rentefond": {
+   "source": "en-hoved",
+   "statement": "Kommunedirektøren vil spare til et rentefond fram til 2029, og nevner også nye avtaler om fast rente.",
+   "quotes": [
+    "Det settes av midler til fondet frem til 2029",
+    "Kompenserende tiltak kan være å binde nye lån mot fastrente, avsette midler til et rentefond"
+   ]
+  },
+  "en-merforbruk": {
+   "source": "en-hoved",
+   "statement": "Kommunalområdene meldte etter andre tertial 2026 om et samlet ventet merforbruk på flere millioner kroner.",
+   "quotes": [
+    "Kommunalområdene rapporterte samlet et forventet merforbruk på om lag 9,9 mill. kroner ved utgangen av 2. tertial 2026."
+   ]
+  },
+  "en-lavest": {
+   "source": "en-innt",
+   "statement": "Kommunen viser til kommuneproposisjonen for 2027 og skriver at Enebakk har de laveste inntektene per innbygger av kommunene i landet.",
+   "quotes": [
+    "Ifølge Kommuneproposisjonen for 2027 er Enebakk den kommunene i Norge med lavest inntekter per innbygger."
+   ]
+  },
+  "en-skatt": {
+   "source": "en-innt",
+   "statement": "Kommunedirektøren nevner eiendomsskatt som en ny inntektskilde, og skriver at kommunen uten nye inntekter får svært krevende prioriteringer.",
+   "quotes": [
+    "Uten nye inntektskilder, som eiendomsskatt, vil kommunen stå overfor svært krevende prioriteringer som kan gå ut over tjenestekvalitet, vedlikehold og nødvendige investeringer."
+   ]
+  },
+  "en-korttid": {
+   "source": "en-helse",
+   "statement": "Gjennom hele 2026 lå i snitt mer enn ti personer med vedtak om langtidsplass på korttidsavdelingen på Ignagard. Sykehjemmet måtte derfor kjøpe plasser.",
+   "quotes": [
+    "Gjennom hele 2026 har den medisinske korttidsavdelingen på Ignagard hatt i snitt 13 personer med langstidsvedtak liggende på korttidsavdelingen.",
+    "Dette medfører at sykehjemmet har måttet kjøpe plasser for å sikre ivaretagelse av innbyggere i behov for avlastning- og korttidsopphold i 2026."
+   ]
+  },
+  "en-digital": {
+   "source": "en-helse",
+   "statement": "Digital hjemmesykepleie ble valgt for innføring høsten 2026. Kommunen venter at det reduserer behovet for flere årsverk.",
+   "quotes": [
+    "valgte kommunalområdet og heller bruke avsatte midler til innføring av digital hjemmesykepleie høsten 2026.",
+    "Digital hjemmesykepleie vil effektivisere måten tjenesten jobber på og redusere behovet for oppøkning av årsverk inn i tjenesten"
+   ]
+  },
+  "en-elever": {
+   "source": "en-opp",
+   "statement": "Forslaget kutter i rammen til oppvekst fordi kommunen venter færre barn i skolealder. Kuttet er om lag åtte ganger så stort i 2029 og 2030 som i 2027. Nedgangen vil særlig merkes i grunnskolen.",
+   "quotes": [
+    "For å tilpasse ressursbruken til den demografiske utviklingen legges det inn følgende rammereduksjon i økonomiplanperioden:\nTiltak | 2027\n | 2028\n | 2029\n | 2030\n | \nNedgang i tiltak og ressurser – demografiske endringer | -1 030\n | -3 969\n | -8 084\n | -8 084",
+    "Nedgangen vil særlig påvirke grunnskolen. Prognoser basert på barnehagedata viser at elevtallet forventes å synke frem mot 2030."
+   ]
+  },
+  "en-sarbar": {
+   "source": "en-hoved",
+   "statement": "Kommunedirektøren skrev at en vesentlig del av innsparingene bygger på at det blir færre barn og elever, og at det gjør planen sårbar.",
+   "quotes": [
+    "En vesentlig del av de planlagte innsparingene er basert på forventet nedgang i antall barn og elever, noe som kan gi lavere ressursbehov.",
+    "Samtidig innebærer dette en sårbarhet dersom demografiske utviklingstrekk og tjenestebehov endrer seg eller ikke følger forventet retning."
+   ]
+  },
+  "en-prosjekt": {
+   "source": "en-opp",
+   "statement": "Kommunedirektøren foreslo å avvikle Prosjekthuset som egen opplæringsarena fra august 2027 og flytte ansvar og kompetanse til nærskolene.",
+   "quotes": [
+    "Kommunedirektøren foreslår derfor å avvikle tilbudet som egen opplæringsarena fra august 2027. Ansvar og kompetanse skal tilbakeføres til nærskolene."
+   ]
+  },
+  "en-prosjekt-f": {
+   "source": "en-inn",
+   "statement": "Formannskapet foreslo å la Prosjekthuset gå ut 2027, og ba om en plan for hvordan nærskolene skal ivareta elevene, før sommeren 2027.",
+   "quotes": [
+    "Omdisponering av midler fra Prosjekthuset utsettes til 1.1.2028. Kommunedirektøren legger fram en plan for hvordan nærskolene skal ivareta elevene og deres vedtak, før sommeren 2027."
+   ]
+  },
+  "en-flateby": {
+   "source": "en-inv",
+   "statement": "Flateby renseanlegg må oppgraderes og utvides fordi en ny utslippstillatelse stiller strengere krav. Kommunen venter midlertidig høyere gebyr på grunn av dette.",
+   "quotes": [
+    "Ny utslippstillatelse fra Statsforvalteren stiller strengere krav til rensing ved Flateby renseanlegg, noe som gjør en oppgradering og kapasitetsutvidelse nødvendig.",
+    "Investeringen forventes å gi en midlertidig gebyrøkning på om lag 1 500 kroner per år for en normalbolig."
+   ]
+  },
+  "en-bygg": {
+   "source": "en-miljo",
+   "statement": "Kommunen vil i planperioden vurdere å selge bygg og eiendom, og å ta enkelte bygg ut av bruk.",
+   "quotes": [
+    "Kommunalområdet vil i planperioden vurdere avhending av bygg og eiendom, og enkelte bygg kan vurderes å ikke brukes."
+   ]
+  }
+ },
+ "own_sources": {
+  "en-inn": {
+   "publisher": "Enebakk kommune",
+   "title": "Formannskapets innstilling til handlingsprogram 2027–2030, 23. november 2026",
+   "url": "https://pub.framsikt.net/2027/enebakk/bm-2027-hp-intern#/generic/summary/d5fc51d2-6cd1-419b-b94c-c12d58c490e7-cn",
+   "read_on": "2026-12-29"
+  },
+  "en-hoved": {
+   "publisher": "Enebakk kommune",
+   "title": "Handlingsprogram 2027–2030, forslag: hovedtallene i budsjettforslaget",
+   "url": "https://pub.framsikt.net/2027/enebakk/bm-2027-hp-intern#/generic/summary/budsum",
+   "read_on": "2026-12-29"
+  },
+  "en-okon": {
+   "publisher": "Enebakk kommune",
+   "title": "Handlingsprogram 2027–2030, forslag: økonomisk utvikling i planperioden",
+   "url": "https://pub.framsikt.net/2027/enebakk/bm-2027-hp-intern#/generic/summary/prfrev",
+   "read_on": "2026-12-29"
+  },
+  "en-innt": {
+   "publisher": "Enebakk kommune",
+   "title": "Handlingsprogram 2027–2030, forslag: fremtidige inntekter",
+   "url": "https://pub.framsikt.net/2027/enebakk/bm-2027-hp-intern#/generic/summary/d4666207-2c1a-48da-86c6-ba59eb464eb5-cn",
+   "read_on": "2026-12-29"
+  },
+  "en-tilp": {
+   "publisher": "Enebakk kommune",
+   "title": "Handlingsprogram 2027–2030, forslag: framtidig utvikling og tilpasning av driften",
+   "url": "https://pub.framsikt.net/2027/enebakk/bm-2027-hp-intern#/generic/summary/35ac73f4-3135-4ef4-a204-98592aea254e-cn",
+   "read_on": "2026-12-29"
+  },
+  "en-inv": {
+   "publisher": "Enebakk kommune",
+   "title": "Handlingsprogram 2027–2030, forslag: investeringer",
+   "url": "https://pub.framsikt.net/2027/enebakk/bm-2027-hp-intern#/generic/summary/investmentplan",
+   "read_on": "2026-12-29"
+  },
+  "en-helse": {
+   "publisher": "Enebakk kommune",
+   "title": "Handlingsprogram 2027–2030, forslag: helse og mestring",
+   "url": "https://pub.framsikt.net/2027/enebakk/bm-2027-hp-intern#/budsa/orgstructuremain/3",
+   "read_on": "2026-12-29"
+  },
+  "en-opp": {
+   "publisher": "Enebakk kommune",
+   "title": "Handlingsprogram 2027–2030, forslag: kultur og oppvekst",
+   "url": "https://pub.framsikt.net/2027/enebakk/bm-2027-hp-intern#/budsa/orgstructuremain/2",
+   "read_on": "2026-12-29"
+  },
+  "en-miljo": {
+   "publisher": "Enebakk kommune",
+   "title": "Handlingsprogram 2027–2030, forslag: miljø og samfunn",
+   "url": "https://pub.framsikt.net/2027/enebakk/bm-2027-hp-intern#/budsa/orgstructuremain/4",
+   "read_on": "2026-12-29"
+  }
+ }
+}

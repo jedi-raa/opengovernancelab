@@ -1,0 +1,573 @@
+{
+ "state": "judged",
+ "rests_on": "council",
+ "written_on": "2026-12-29",
+ "headline": {
+  "kind": "analyse",
+  "text": "Planen når ikke egne mål for drift, fond og gjeld. Innbyggerne skal betale nytt renseanlegg.",
+  "facts": [
+   "h-mal",
+   "h-gjeldrens"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret vedtok forslaget fra Kristelig Folkeparti, Høyre og Arbeiderpartiet. Det tar bort foreslåtte kutt i barnevernet og helsestasjonen.",
+   "facts": [
+    "h-vedtak",
+    "h-familie"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "I 2027 går driften med underskudd. Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, er under null. Også i 2030 er resultat, fond og gjeld dårligere enn kommunens egne mål. I 2027 skal kommunen bruke om lag tre ganger så mye av sparepengene i disposisjonsfondet som den setter av. Fra 2028 setter den av mer enn den bruker.",
+   "facts": [
+    "h-mal",
+    "h-fondbruk"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Tre spørsmål er store: hvor sykehjemsplassene skal være, om en skole skal legges ned, og hva dere gjør hvis renseanlegget blir dyrere.",
+   "facts": [
+    "h-a3",
+    "h-nedlegg",
+    "h-rensdisp"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Nytt renseanlegg for nitrogen",
+   "when": "Innen 2031",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen er pålagt å rense avløpet for nitrogen. Anlegget øker den samlede gjelden, og innbyggerne skal betale for det over gebyrene.",
+    "facts": [
+     "h-renskrav",
+     "h-gjeldrens"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Planen forutsetter blant annet dispensasjon til å bygge i et naturreservat. Erfaringstall fra andre kommuner er minst dobbelt så høye som beløpet i planen.",
+    "facts": [
+     "h-rensdisp",
+     "h-rensdyr"
+    ]
+   }
+  },
+  {
+   "title": "Penger til ombygging av Karrestad",
+   "when": "2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Budsjettet har penger til å bygge om deler av Karrestad i 2027. Målet er å klargjøre sykehjemsplasser.",
+    "facts": [
+     "h-karr",
+     "h-karr36"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. Planen har også penger til nye plasser fra 2028.",
+    "facts": [
+     "pop:80+:2026",
+     "pop:80+:2030",
+     "h-karr"
+    ]
+   }
+  },
+  {
+   "title": "Mindre penger til oppvekst fram mot 2030",
+   "when": "2028 til 2030",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Rammen for undervisning og oppvekst er lavere i 2030 enn i 2027. I kommunedirektørens forslag kom den største innsparingen i 2030 fra en mindre vikarpool. En mindre del kom fra å legge ned én skole fra høsten 2029.",
+    "facts": [
+     "h-oppvedtak",
+     "h-nedlegg",
+     "h-vikar"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "SSB venter {pop:6-15:2030} innbyggere fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. De tre partiene endret ikke innsparingen fra nedleggelsen i forslaget til formannskapet. Vi forstår vedtaket slik at den ligger inne.",
+    "facts": [
+     "pop:6-15:2030",
+     "pop:6-15:2026",
+     "h-nedlegg",
+     "h-oppramme",
+     "h-vedtak"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Overskuddet i 2030 hviler på pensjonspenger og omstilling",
+   "kind": "analyse",
+   "text": "Kommunen venter at mer bruk av premiefondet i pensjonskassen og høyere renteinntekter bedrer budsjettet mer i 2030 enn hele overskuddet det året. I tillegg kommer innsparinger i helse og mestring fra 2028, som sto i forslaget.",
+   "facts": [
+    "h-premie",
+    "h-res30",
+    "h-omst"
+   ]
+  },
+  {
+   "title": "Gjelden har gått ned som andel av inntektene, men er høyere i 2030 i planen",
+   "kind": "analyse",
+   "text": "SSB viser at netto lånegjeld gikk fra {key:net_loan_debt:2023} prosent av inntektene i 2023 til {key:net_loan_debt:2025} prosent i 2025. I planen er den høyere i 2030 enn i 2027. Nitrogenanlegget øker gjelden, mens gjelden utenom vann, avløp og renovasjon går ned etter 2027.",
+   "facts": [
+    "key:net_loan_debt:2023",
+    "key:net_loan_debt:2025",
+    "h-mal",
+    "h-gjeldrens",
+    "h-gjeldann"
+   ]
+  },
+  {
+   "title": "HRP planlegger med en lavere andel eldre på sykehjem",
+   "kind": "analyse",
+   "text": "HRP bruker som langsiktig mål at en lavere andel av dem på 80 år og eldre har langtidsplass enn i dag. HRP skriver at det forutsetter styrkede tilbud utenfor institusjon. I 2025 var andelen på 80 år og eldre som fikk hjemmetjenester, lavere enn i landet.",
+   "facts": [
+    "h-dekn",
+    "h-hjem",
+    "hjemme"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvor skal sykehjemsplassene være på lang sikt?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "HRP anbefaler å utvikle Bergheim og bygge ett nytt sted. Vi har ikke lest om kommunestyret har valgt.",
+    "facts": [
+     "h-a3"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Utvikle Bergheim og velg en ny tomt i tillegg",
+     "gives": "Kan gjøre kommunen mindre sårbar enn med alt på ett sted.",
+     "costs": "Krever ny tomt og trolig nye lån. Gjelden er over målet.",
+     "facts": [
+      "h-a3",
+      "h-mal"
+     ]
+    },
+    {
+     "field": "Drift",
+     "title": "Samle sykehjemmene på Bergheim",
+     "gives": "Kan samle fagfolk og gjøre vaktene lettere å bemanne.",
+     "costs": "Kommunen blir avhengig av én tomt.",
+     "facts": [
+      "h-a2"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "Prøv en ny deling av oppgaver på Karrestad først",
+     "gives": "Kan gi helsepersonell mer tid til pasientene, og erfaring før dere bygger.",
+     "costs": "Krever opplæring, og løser ikke behovet for bygg.",
+     "facts": [
+      "h-oppg",
+      "h-karr36"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Skal en skole legges ned fra høsten 2029?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Flere skolebygg har ledig plass. KS Konsulent har erkjent to feil i en rapport om skolestruktur. Kommunen hadde 30. november foreløpig ingen tegn til at de hadde betydning. Nytt kommunestyre velges 13. september 2027.",
+    "facts": [
+     "h-ledig",
+     "h-ksk",
+     "valg"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skole",
+     "title": "Lag et nytt grunnlag, og send en konkret skole på høring",
+     "gives": "Familier og ansatte kan få noe konkret å svare på.",
+     "costs": "Det tar tid, og skolen kan miste ansatte underveis.",
+     "facts": [
+      "h-struktur",
+      "h-ksk"
+     ]
+    },
+    {
+     "field": "Tilrettelegging",
+     "title": "Bruk ledige rom til elever som trenger et tettere tilbud",
+     "gives": "Kan gi flere plasser i forsterkede avdelinger, som har begrenset kapasitet.",
+     "costs": "Rommene må tilpasses, og innsparingen må finnes et annet sted.",
+     "facts": [
+      "h-ledig",
+      "h-forsterk"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva gjør dere hvis renseanlegget blir dyrere?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Beløpet i planen forutsetter et kompakt anlegg ved dagens renseanlegg. Uten dispensasjon endres kostnaden, og innbyggerne betaler over gebyrene.",
+    "facts": [
+     "h-rensdisp",
+     "h-gjeldrens"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknikk",
+     "title": "Regn ut en reserveløsning nå",
+     "gives": "Kan vise innbyggerne hva gebyrene kan bli i begge tilfeller.",
+     "costs": "Utredningen koster penger.",
+     "facts": [
+      "h-rensdyr",
+      "h-rensdisp"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Spør nabokommuner om felles anlegg eller drift",
+     "gives": "Kan dele kostnader og fagfolk.",
+     "costs": "Kan ta tid når fristen er 2031.",
+     "facts": [
+      "h-samarb",
+      "h-renskrav"
+     ]
+    },
+    {
+     "field": "Finansiering",
+     "title": "Søk mer statlig støtte før dere tar opp de store lånene",
+     "gives": "Kan dempe gebyrene.",
+     "costs": "Svaret er usikkert. Miljødirektoratet har før gitt en del av et beløp kommunen søkte om.",
+     "facts": [
+      "h-md",
+      "h-gjeldrens"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke lest hva kommunestyret vedtok om sykehjemsstruktur og skolekretser høsten 2026.",
+  "Vi fant ikke listen over innsparinger i den vedtatte utgaven. Innsparingene på skole og omstilling er hentet fra kommunedirektørens forslag.",
+  "Mye tekst i den vedtatte utgaven er fra kommunedirektørens forslag."
+ ],
+ "own_facts": {
+  "h-vedtak": {
+   "source": "bv",
+   "statement": "Kommunestyret vedtok budsjettforslaget fra Kristelig Folkeparti, Høyre og Arbeiderpartiet. Det bygger på kommunedirektørens forslag.",
+   "quotes": [
+    "Kristelig folkeparti, Høyre og Arbeiderpartiets forslag til budsjett 2027 og økonomiplan 2027 - 2030 vedtas i henhold til:",
+    "Forslaget bygger på kommunedirektørens forslag med de endringer som fremkommer i Krf, Høyre og AP sitt forslag i budsjettverktøyet Framsikt."
+   ]
+  },
+  "h-mal": {
+   "source": "ut",
+   "statement": "Netto driftsresultat, disposisjonsfond og netto lånegjeld er alle dårligere enn kommunens egne mål både i 2027 og i 2030. Driftsresultatet er under null i 2027.",
+   "quotes": [
+    "Indikatornavn | Målsetting | Økonomiplan 2027 | Økonomiplan 2030",
+    "Netto driftsresultat i % av brutto driftsinntekter | 1,8 % | -0,5 % | 1,7 %",
+    "Netto lånegjeld i % av brutto driftsinntekter | 75,0 % | 118,7 % | 148,7 %\nDisposisjonsfond i % av brutto driftsinntekter | 8,5 % | 5,7 % | 7,9 %"
+   ]
+  },
+  "h-fondbruk": {
+   "source": "bv",
+   "statement": "I 2027 skal kommunen bruke om lag tre ganger så mye av disposisjonsfondet som den setter av. Fra 2028 setter den av mer enn den bruker.",
+   "quotes": [
+    "Beløp i 1000\n | Regnskap 2025 | Rev. budsjett 2026 | Oppr. budsjett 2027 | Øk.plan 2027 | Øk.plan 2028 | Øk.plan 2029 | Øk.plan 2030",
+    "Avsetninger til disposisjonsfond | 47 994 | 22 396 | 20 293 | 20 293 | 26 009 | 52 115 | 75 538",
+    "Bruk av disposisjonsfond | 0 | -42 850 | -62 020 | -62 020 | -22 791 | -28 970 | -14 155"
+   ]
+  },
+  "h-res30": {
+   "source": "bv",
+   "statement": "Netto driftsresultat i vedtaket er et overskudd på litt over seksti millioner kroner i 2030.",
+   "quotes": [
+    "Beløp i 1000\n | Regnskap 2025 | Rev. budsjett 2026 | Oppr. budsjett 2027 | Øk.plan 2027 | Øk.plan 2028 | Øk.plan 2029 | Øk.plan 2030",
+    "Netto driftsresultat | -82 497 | -31 839 | 17 421 | 17 421 | 586 | -31 673 | -62 596"
+   ]
+  },
+  "h-premie": {
+   "source": "vm",
+   "statement": "Kommunen skal bruke mer av premiefondet i pensjonskassen. Sammen med høyere renteinntekter er det ventet å bedre budsjettet med nær sytti millioner kroner i 2030.",
+   "quotes": [
+    "Tabellen viser at premiefondsstrategien, kombinert med økte renteinntekter, gir en gradvis økende budsjettavlastning: om lag 14 mkr i 2027, 37,2 mkr i 2028, 55,2 mkr i 2029, og 69,2 mkr i 2030."
+   ]
+  },
+  "h-gjeldrens": {
+   "source": "ut",
+   "statement": "Et nytt nitrogenrenseanlegg vil øke kommunens samlede gjeld i planperioden. Den delen av gjelden skal innbyggerne betale over vann- og avløpsgebyrene.",
+   "quotes": [
+    "I planperioden må det investeres i et nytt nitrogenrenseanlegg som vil øke kommunens totale gjeldsgrad. Denne gjelden vil ikke påvirke kommunekassen sin gjeld, da den skal betales av innbyggerne over vann- og avløpsgebyrene, men likevel påvirke gjeldsgrad, rentekostnader og avdragstørrelser i planperioden og i lang tid etter det."
+   ]
+  },
+  "h-gjeldann": {
+   "source": "ut",
+   "statement": "Gjelden utenom vann, avløp og renovasjon øker noe i 2027 og går ned de neste årene i planen.",
+   "quotes": [
+    "Som tabellen viser øker gjelden noe i 2027 for deretter å reduseres de neste årene slik at netto nedbetaling av gjeld utover VAR-gjeld blir på nær 82 mkr i planperioden."
+   ]
+  },
+  "h-renskrav": {
+   "source": "va",
+   "statement": "Kommunen er pålagt å rense avløpet for nitrogen. Anlegget skal være ferdig innen 2031.",
+   "quotes": [
+    "Halden kommune er pålagt å etablere nitrogenrensing ved kommunens avløpsrenseanlegg, i tråd med nasjonale og europeiske krav. Statsforvalteren følger opp at kommunen etterlever disse kravene, og anlegget skal være ferdigstilt innen 2031."
+   ]
+  },
+  "h-rensdisp": {
+   "source": "va",
+   "statement": "Beløpet i planen forutsetter blant annet at Statsforvalteren gir dispensasjon til å bygge i naturreservatet ved dagens renseanlegg. Ellers endres kostnaden.",
+   "quotes": [
+    "De presenterte tallene er basert på en forutsetning om at vi får dispensasjon fra Statsforvalter til å gå inn i naturreservatet og bygge et kompaktanlegg på allerede eksisterende avløpsrenseanlegg, samt at separeringstakten økes slik at vi oppnår forventet rensegrad. Dersom disse forutsetningene ikke innfris, vil kostnadsbildet endres."
+   ]
+  },
+  "h-rensdyr": {
+   "source": "va",
+   "statement": "Det er ikke gjort detaljerte beregninger av kostnaden. Erfaringstall fra andre kommuner er minst dobbelt så høye som beløpet i planen.",
+   "quotes": [
+    "Det er per i dag ikke gjennomført detaljerte beregninger for kostnadene ved bygging av et nytt nitrogenrenseanlegg i Halden. Erfaringstall fra andre kommuner som har bygget tilsvarende anlegg, viser en normalkostnad på om lag 2,5-4 milliarder kroner.",
+    "Det forventede investeringsbehovet på 1,235 mrd er inkludert i planperioden 2027–2030."
+   ]
+  },
+  "h-samarb": {
+   "source": "vm",
+   "statement": "Kommunen skal undersøke muligheter for tettere samarbeid med andre kommuner og private.",
+   "quotes": [
+    "Samarbeid: Det skal undersøkes muligheter for tettere samarbeid med både andre kommuner og private aktører."
+   ]
+  },
+  "h-md": {
+   "source": "md",
+   "statement": "Miljødirektoratet har gitt kommunen en del av tilskuddet den søkte om til arbeidet med et kompaktanlegg for nitrogenfjerning i Remmendalen.",
+   "quotes": [
+    "Remmendalen RA - kompaktanlegg nitrogenfjerning II",
+    "Avsluttet - Delvis innvilget"
+   ]
+  },
+  "h-omst": {
+   "source": "kd",
+   "statement": "Kommunedirektøren foreslo innsparinger gjennom omstilling i helse og mestring fra 2028. De øker hvert år til 2030.",
+   "quotes": [
+    "Omstilling 2027 - 2030                                                        0                 -20 000                        -40 000                  -60 000"
+   ]
+  },
+  "h-nedlegg": {
+   "source": "kd",
+   "statement": "Kommunedirektøren la inn innsparing fra nedleggelse av én skole fra høsten 2029. Forslaget sier ikke hvilken skole.",
+   "quotes": [
+    "Endring i skolestruktur fra og med høsten 2029 – nedleggelse av skole",
+    "I dette arbeidet er det vurdert at det\nkan være mulig å legge ned én skole. Aktuelle skoler og mulige kombinasjoner av strukturelle endringer er identifisert."
+   ]
+  },
+  "h-oppramme": {
+   "source": "sam",
+   "statement": "De tre partiene la til penger til oppvekst i forslaget, men endret ikke innsparingen fra nedleggelse av en skole i listen sin.",
+   "quotes": [
+    "Sum Kommunalavdeling Undervisning & Oppvekst\t0\t3 800\t3 800\t0\t3 800\t3 800\t0\t3 800\t3 800\t0\t3 800\t3 800",
+    "Kommunalavdeling Undervisning & Oppvekst\t909 583\t3 800\t913 383\t900 312\t3 800\t904 112\t893 423\t3 800\t897 223\t883 653\t3 800\t887 453"
+   ]
+  },
+  "h-oppvedtak": {
+   "source": "bv",
+   "statement": "Rammen for undervisning og oppvekst i 2030 er lavere enn i 2027 i kommunestyrets vedtak.",
+   "quotes": [
+    "Beløp i 1000\n | Regnskap 2025 | Rev. budsjett 2026 | Oppr. budsjett 2027 | Øk.plan 2027 | Øk.plan 2028 | Øk.plan 2029 | Øk.plan 2030",
+    "Kommunalavdeling Undervisning & Oppvekst | 858 356 | 894 675 | 913 683 | 913 683 | 904 112 | 897 223 | 887 453"
+   ]
+  },
+  "h-struktur": {
+   "source": "op",
+   "statement": "Kommunen mener det er nødvendig å vurdere skolestrukturen på nytt i planperioden.",
+   "quotes": [
+    "På bakgrunn av utviklingen i elevtall og kapasitet fremstår det derfor som nødvendig å vurdere skolestrukturen på nytt i planperioden."
+   ]
+  },
+  "h-ledig": {
+   "source": "op",
+   "statement": "Flere skolebygg har ledig plass, og kommunen venter mer ledig plass når elevtallet går ned.",
+   "quotes": [
+    "Halden kommune har allerede overkapasitet i flere skolebygg. Andelen ledig kapasitet vil ventelig øke når elevtallet er forventet å gå ytterligere ned de neste årene."
+   ]
+  },
+  "h-forsterk": {
+   "source": "op",
+   "statement": "De tre forsterkede avdelingene i skolen har begrenset kapasitet.",
+   "quotes": [
+    "Halden kommune har i dag tre forsterkede avdelinger ved Tistedal, Risum og Strupe skoler. Avdelingene har begrenset kapasitet."
+   ]
+  },
+  "h-ksk": {
+   "source": "ksk",
+   "statement": "KS Konsulent har erkjent to feil i rapporten om skolestruktur i Halden. Kommunen undersøkte 30. november om feilene hadde betydning, og hadde ingen tegn til det.",
+   "quotes": [
+    "Til Halden kommune har KS Konsulent erkjent to feil.",
+    "Vi undersøker om de påviste feilene i rapporten hadde betydning for de sentrale vurderingene. Vi har foreløpig ingen indikasjoner på at feilene har hatt betydning for de sentrale vurderingene."
+   ]
+  },
+  "h-familie": {
+   "source": "vb",
+   "statement": "Kommunestyret tok bort kuttene kommunedirektøren hadde foreslått til barnevernet og helsestasjonen i 2027.",
+   "quotes": [
+    "Kommunedirektøren har i sitt forslag lagt inn en rammereduksjon på 1 million kroner til barnevernet og 1 million kroner til helsestasjonen i 2027. Samarbeidspartiene tilbakefører disse midlene slik at barnevernet og helsestasjonen kan videreføre dagens arbeid."
+   ]
+  },
+  "h-karr": {
+   "source": "iv",
+   "statement": "Budsjettet har penger til å bygge om deler av Karrestad i 2027, og til nye sykehjemsplasser fra 2028 til 2030.",
+   "quotes": [
+    "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Ombygging deler av KarrestadLenke åpnes i Sprettoppvindu | 36 000 | 0 | 0 | 0",
+    "Nye sykehjemsplasserLenke åpnes i Sprettoppvindu | 0 | 16 000 | 40 000 | 20 000"
+   ]
+  },
+  "h-karr36": {
+   "source": "kd",
+   "statement": "Pengene skal gjøre det mulig å klargjøre sykehjemsplasser på Karrestad. Omfanget var ikke endelig bestemt da forslaget ble lagt fram.",
+   "quotes": [
+    "Det er i 2027 satt av 36 mill. kroner til nødvendige tiltak for å kunne klargjøre inntil 36 sykehjemsplasser ved Karrestad.",
+    "Endelig omfang og hvilke tiltak som kan\ngjennomføres, konkretiseres gjennom videre planlegging og prosjektering."
+   ]
+  },
+  "h-a3": {
+   "source": "hrp",
+   "statement": "HRP anbefaler å utvikle Bergheim og bygge en ny hovedlokasjon. Alternativet er å samle driften på Bergheim. Anbefalingen er ikke et tomtevalg eller en investeringsbeslutning.",
+   "quotes": [
+    "Hovedvalget står mellom A2, som samler sykehjemsdriften ved Bergheim, og A3, som kombinerer videre\nutvikling av Bergheim med en ny hovedlokasjon.",
+    "HRP anbefaler A3 som strategisk hovedretning.",
+    "Anbefalingen innebærer ikke et endelig tomtevalg eller en investeringsbeslutning."
+   ]
+  },
+  "h-a2": {
+   "source": "hrp",
+   "statement": "HRP skriver at samling på Bergheim gir best grunnlag for å samle fagmiljøet, men gjør kommunen avhengig av én tomt.",
+   "quotes": [
+    "A2 gir de sterkeste isolerte forutsetningene for samling av fagmiljø, bemanningsfleksibilitet og stordrift.\nSamtidig innebærer alternativet høy tomte- og konsentrasjonsavhengighet ved Bergheim."
+   ]
+  },
+  "h-dekn": {
+   "source": "hrp",
+   "statement": "HRP bruker som langsiktig mål at en lavere andel av dem på 80 år og eldre har langtidsplass i sykehjem enn i dag.",
+   "quotes": [
+    "Dagens dekningsgrad for langtidsplasser i sykehjem er om lag 9,1 prosent av befolkningen 80 år og eldre.",
+    "Fordi mulighetsstudien først og fremst vurderer framtidig struktur\nog kapasitet for langtidsplasser, brukes 8 prosent som langsiktig strategisk styringsmål."
+   ]
+  },
+  "h-hjem": {
+   "source": "hrp",
+   "statement": "HRP skriver at en lavere dekning av sykehjemsplasser forutsetter at tilbudene utenfor institusjon styrkes.",
+   "quotes": [
+    "Dette forutsetter\nat tilbudene utenfor institusjon og lengre ned i innsatstrappen styrkes, og at dagens kapasitets- og\npasientflytutfordringer håndteres bedre."
+   ]
+  },
+  "h-oppg": {
+   "source": "vb",
+   "statement": "Kommunestyret vil at oppgaver i helsesektoren skal fordeles etter kompetanse, og viser til Tåsen-modellen i Oslo.",
+   "quotes": [
+    "Det må være riktig oppgavedeling etter kompetanse. Kommunen må aktivt lære av gode løsninger i andre kommuner, som Tåsen-modellen i Oslo. Ved å fordele praktiske og administrative oppgaver riktig, frigjøres helsepersonell til pasientnært arbeid og omsorg."
+   ]
+  },
+  "h-vikar": {
+   "source": "kd",
+   "statement": "Den største innsparingen kommunedirektøren foreslo i oppvekst i 2030, er færre ansatte i vikarpoolen for skolene.",
+   "quotes": [
+    "Reduksjon av kommunal vikarpool for lærere og nedleggelse av vikarpool for miljøarbeidere -4 200 -13 400 -14 700 -23 000",
+    "Antall lærerårsverk i vikarpoolen begrenses til maksimalt 10 årsverk. Vikarpool for miljøarbeidere avvikles."
+   ]
+  }
+ },
+ "own_sources": {
+  "bv": {
+   "publisher": "Halden kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunestyrets vedtak 17. desember 2026",
+   "url": "https://pub.framsikt.net/2027/halden/bm-2027-ks_okplan27-30_budsjett27#/generic/summary/budprp",
+   "read_on": "2026-12-29"
+  },
+  "ut": {
+   "publisher": "Halden kommune",
+   "title": "Økonomiplan 2027–2030 med årsbudsjett 2027, vedtatt utgave: Økonomisk utvikling i planperioden",
+   "url": "https://pub.framsikt.net/2027/halden/bm-2027-ks_okplan27-30_budsjett27#/generic/summary/prfrev",
+   "read_on": "2026-12-29"
+  },
+  "vb": {
+   "publisher": "Halden kommune",
+   "title": "Økonomiplan 2027–2030 med årsbudsjett 2027, vedtatt utgave: Verbalvedtak",
+   "url": "https://pub.framsikt.net/2027/halden/bm-2027-ks_okplan27-30_budsjett27#/generic/summary/finplanassignmentsummary",
+   "read_on": "2026-12-29"
+  },
+  "va": {
+   "publisher": "Halden kommune",
+   "title": "Økonomiplan 2027–2030 med årsbudsjett 2027, vedtatt utgave: Vann, avløp, renovasjon og havn",
+   "url": "https://pub.framsikt.net/2027/halden/bm-2027-ks_okplan27-30_budsjett27#/budsa/orgstructuremain/19",
+   "read_on": "2026-12-29"
+  },
+  "iv": {
+   "publisher": "Halden kommune",
+   "title": "Økonomiplan 2027–2030 med årsbudsjett 2027, vedtatt utgave: Investeringer",
+   "url": "https://pub.framsikt.net/2027/halden/bm-2027-ks_okplan27-30_budsjett27#/generic/summary/investmentplan",
+   "read_on": "2026-12-29"
+  },
+  "op": {
+   "publisher": "Halden kommune",
+   "title": "Økonomiplan 2027–2030 med årsbudsjett 2027, vedtatt utgave: Undervisning og oppvekst",
+   "url": "https://pub.framsikt.net/2027/halden/bm-2027-ks_okplan27-30_budsjett27#/budsa/orgstructuremain/14",
+   "read_on": "2026-12-29"
+  },
+  "vm": {
+   "publisher": "Halden kommune",
+   "title": "Økonomiplan 2027–2030 med årsbudsjett 2027, vedtatt utgave: Andre viktige momenter",
+   "url": "https://pub.framsikt.net/2027/halden/bm-2027-ks_okplan27-30_budsjett27#/generic/summary/91d5c1cf-5255-4959-a069-d6a343311d94-cn",
+   "read_on": "2026-12-29"
+  },
+  "kd": {
+   "publisher": "Halden kommune",
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030, 29. oktober 2026",
+   "url": "https://www.halden.kommune.no/_f/p1/iaf72ad96-5d95-4f52-ba35-f8f42ba523b5/budsjett-2027-og-okonomiplan-2027-2030.pdf",
+   "read_on": "2026-12-29"
+  },
+  "sam": {
+   "publisher": "Halden kommune",
+   "title": "Budsjettforslag fra Kristelig Folkeparti, Høyre og Arbeiderpartiet, til formannskapet 3. desember 2026",
+   "url": "https://pub.framsikt.net/2027/halden/ps-2027-budsjett_-og_%C3%B8konomiplan_2027_fra_krf,_h_og_ap_-_t/#/polsim/politicalsimulation/",
+   "read_on": "2026-12-29"
+  },
+  "hrp": {
+   "publisher": "Halden kommune",
+   "title": "Mulighetsstudie: fremtidige sykehjemsløsninger, utarbeidet av HRP for kommunen, 23. september 2026",
+   "url": "https://www.halden.kommune.no/_f/p1/ifeaa2a50-5d7c-4af8-8b64-1f974238491c/rapport-sykehjemsstrategi-hrp.pdf",
+   "read_on": "2026-12-29"
+  },
+  "ksk": {
+   "publisher": "Halden kommune",
+   "title": "KS Konsulents tekstgjenbruk i rapport om skolestruktur, 30. november 2026",
+   "url": "https://www.halden.kommune.no/aktuelt/ks-konsulents-tekstgjenbruk-i-rapport-om-skolestruktur.65534.aspx",
+   "read_on": "2026-12-29"
+  },
+  "md": {
+   "publisher": "Miljødirektoratet",
+   "title": "Søknadssenteret: Remmendalen renseanlegg, kompaktanlegg for nitrogenfjerning",
+   "url": "https://soknadssenter.miljodirektoratet.no/Innsyn/Detaljer?id=286010",
+   "read_on": "2026-12-29"
+  }
+ }
+}

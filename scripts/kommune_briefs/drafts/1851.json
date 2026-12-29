@@ -1,0 +1,558 @@
+{
+ "state": "judged",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "kommunedirektørens forslag til budsjett for 2027 og økonomiplan",
+  "dated": "2026-11-02"
+ },
+ "written_on": "2026-12-29",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Forslaget til budsjett flytter omsorg fra sykehjem til boliger, uten å styrke rammene",
+  "facts": [
+   "omlegging",
+   "ramme"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunedirektøren la i november fram et budsjett uten styrking av rammene. Prognosen for 2026 viste store utfordringer i driften, særlig i helse og omsorg. Barnevernet er beregnet å koste over tre millioner kroner mer. Miljøtjenesten kalles sektorens største kostnadsdriver og trenger ny driftsmodell.",
+   "facts": [
+    "ramme",
+    "barnevern",
+    "miljo-kost"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Den politiske ledelsen skrev i mai at Lødingen meldes ut av ROBEK, registeret over kommuner i økonomisk ubalanse. Kommunedirektøren foreslo å øke eiendomsskatten på næring trinnvis, til lovens høyeste sats.",
+   "facts": [
+    "robek-ut",
+    "skatt"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Tre valg venter dere: hvor fort sykehjemsplasser kan bli til boliger, om møteplassene skal bestå, og hva dere svarer om små kommuners framtid.",
+   "facts": [
+    "omlegging",
+    "frivillig",
+    "klubb",
+    "nou12",
+    "nou-frist"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Færre sykehjemsplasser og færre på vakt om natta",
+   "when": "Fra 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Forslaget erstatter noen plasser på sykehjemmet med åtte omsorgsboliger med lavere grunnbemanning. Nattevaktene går fra seks, medregnet bakvakt, til fem, og én av de fem skal kjøre ut til folk hjemme.",
+    "facts": [
+     "omlegging",
+     "natt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren skrev at færre langtidsplasser gir mindre å gå på hvis behovet øker. SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030 og {pop:80+:2040} i 2040.",
+    "facts": [
+     "reserve",
+     "pop:80+:2026",
+     "pop:80+:2030",
+     "pop:80+:2040"
+    ]
+   }
+  },
+  {
+   "title": "Kommunen skal leie nye omsorgsboliger",
+   "when": "Byggestart høsten 2027",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen inngår avtale om tretti omsorgsboliger, et dag- og aktivitetssenter og lokaler for helsetjenesten. De er ventet ferdige våren 2029, og leietiden er tretti år.",
+    "facts": [
+     "allstad",
+     "leie"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Budsjettforslaget regner med like store leieinntekter som leieutgifter. Står boliger tomme, kan kommunen få en regning. Byggene får en base for miljøtjenesten. Forslaget regnet med en samlet løsning fra høsten 2028, før byggene er ventet ferdige.",
+    "facts": [
+     "leie",
+     "miljo",
+     "allstad",
+     "base"
+    ]
+   }
+  },
+  {
+   "title": "Frivilligsentralen og ungdomsklubben kan bli lagt ned",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo å legge ned begge. Forslaget kaller dem svært viktige, men de er ikke lovpålagt.",
+    "facts": [
+     "frivillig",
+     "klubb"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Forslaget sier selv at slike innsparinger monner lite, men merkes godt.",
+    "facts": [
+     "monner"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Det største kuttet i omsorgen bygger blant annet på lavere sykefravær",
+   "kind": "analyse",
+   "text": "Det største enkelttiltaket er mindre overtid, ekstravakter og vikarer. Det bygger blant annet på at sykefraværet har gått ned. Forslaget sier at kuttet er en risiko hvis ledige stillinger ikke blir fylt. Telemarksforsking venter at tallet på sysselsatte som bor i kommunen, faller fram til 2050.",
+   "facts": [
+    "vikar",
+    "vikar-grunn",
+    "vikar-risiko",
+    "tf"
+   ]
+  },
+  {
+   "title": "Forslaget vil starte et dagtilbud ved demens",
+   "kind": "analyse",
+   "text": "Uten det ser forslaget en betydelig risiko for at tilbudet til hjemmeboende med demens ikke er forsvarlig. SSBs tall for dagaktivitetstilbud fra 67 til 79 år var null i 2025.",
+   "facts": [
+    "dag",
+    "dag-risiko",
+    "dagtilbud"
+   ]
+  },
+  {
+   "title": "Gjelden er over eget mål, og bufferen er liten",
+   "kind": "analyse",
+   "text": "Forslaget holder gjelden over kommunens eget mål både i 2027 og i 2030, men andelen går ned. Det har nye lån, blant annet til oppvekstsenter i Vestbygd. Disposisjonsfondet, sparepengene til drift, var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Forslaget øker fondet, men regner med kassekreditt i hele perioden. Blir renten ett prosentpoeng høyere, øker utgiftene med om lag tre millioner kroner i året, etter kommunedirektørens beregning.",
+   "facts": [
+    "gjeld",
+    "fond",
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "kassekreditt",
+    "rente",
+    "vestbygd-lan"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvor fort kan sykehjemsplasser bli til boliger?",
+   "when": "Før plassene tas bort i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Færre plasser, nattevakter og vikarer kommer samtidig. Forslaget styrker hjemmesykepleien, og kaller det nødvendig for å lykkes.",
+    "facts": [
+     "omlegging",
+     "natt",
+     "vikar",
+     "hjemme"
+    ]
+   },
+   "options": [
+    {
+     "field": "Arbeid",
+     "title": "Fyll de ledige stillingene før vikarpengene kuttes",
+     "gives": "Kan gi tryggere drift og mindre overtid.",
+     "costs": "Innsparingen kommer senere.",
+     "facts": [
+      "vikar",
+      "vikar-risiko"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Få varsling og digitalt tilsyn på plass i boligene før nattevakten tas bort",
+     "gives": "Kan gi raskere hjelp når færre er på vakt.",
+     "costs": "Ansatte trenger opplæring, og utstyret må virke hver natt.",
+     "facts": [
+      "natt",
+      "natt-teknologi"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Skal Lødingen fortsatt ha frivilligsentral og ungdomsklubb?",
+   "when": "Tidlig i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Begge er møteplasser for unge, og frivilligsentralen også for eldre. Er de alt vedtatt lagt ned, gjelder valget hva som kommer i stedet.",
+    "facts": [
+     "frivillig",
+     "klubb"
+    ]
+   },
+   "options": [
+    {
+     "field": "Kultur",
+     "title": "Samle klubb, frivilligsentral og bibliotek under samme tak",
+     "gives": "Kan gi lavere utgifter til lokaler og personale.",
+     "costs": "Unge og eldre har ulike behov.",
+     "facts": [
+      "frivillig",
+      "klubb",
+      "monner"
+     ]
+    },
+    {
+     "field": "Frivillighet",
+     "title": "La lag og foreninger drive møteplassen med en fast avtale",
+     "gives": "Kan holde tilbudet åpent for mindre penger.",
+     "costs": "Tilbudet blir avhengig av at noen stiller opp.",
+     "facts": [
+      "frivillig",
+      "klubb"
+     ]
+    },
+    {
+     "field": "Skatt",
+     "title": "Bruk en liten del av økt eiendomsskatt fra næring på møteplassene",
+     "gives": "Kan bevare begge tilbudene.",
+     "costs": "Næringslivet betaler mer, og barnevern og omsorg får mindre av pengene.",
+     "facts": [
+      "skatt",
+      "barnevern",
+      "monner"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen, og hva svarer Lødingen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Et utvalg mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse- og omsorgstjenestene.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "options": [
+    {
+     "field": "Samarbeid",
+     "title": "Svar at faste avtaler med naboer bør prøves først",
+     "gives": "Kan gi større fagmiljø uten ny kommunegrense.",
+     "costs": "Avtaler kan sies opp, og noe av styringen flyttes ut.",
+     "facts": [
+      "nou12",
+      "tf"
+     ]
+    },
+    {
+     "field": "Organisering",
+     "title": "Be om en utredning av sammenslåing med tall for Lødingen",
+     "gives": "Kan gi et bedre grunnlag for å svare.",
+     "costs": "Tar tid fra omstillingen.",
+     "facts": [
+      "nou12",
+      "ramme"
+     ]
+    },
+    {
+     "field": "Helse",
+     "title": "Støtt at staten tar over mer av helsetjenesten",
+     "gives": "Kan lette jakten på fagfolk.",
+     "costs": "Tjenester kan flytte lenger unna, og kommunen får mindre å si.",
+     "facts": [
+      "nou12",
+      "tf"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kommunestyret skulle behandle budsjettet 10. desember 2026. Vi har ikke funnet vedtaket. Formannskapets innstilling fra 26. november ligger i en møteportal vi ikke leser.",
+  "Forslaget bygger på statens forslag fra oktober. Tilskuddet ble endret i desember.",
+  "Vi har ikke funnet hva kommunestyret vedtok om nytt oppvekstsenter i Vestbygd etter anbudsrunden i sommer."
+ ],
+ "own_facts": {
+  "ramme": {
+   "source": "l-forord",
+   "statement": "Kommunedirektørens forslag styrker ikke budsjettrammene. Prognosen for 2026 viste store utfordringer i driften, særlig innen helse og omsorg.",
+   "quotes": [
+    "Prognosen for 2026 viser at det er store utfordringer i driftsbudsjettet, særlig innen helse om omsorgssektoren. Det er ikke lagt opp til styrking av budsjettrammene, som innebærer fortsatt krav til omstilling og tøffe prioriteringer i daglig drift."
+   ]
+  },
+  "barnevern": {
+   "source": "l-forord",
+   "statement": "Nye barnevernstiltak i 2027 er beregnet å koste over tre millioner kroner mer.",
+   "quotes": [
+    "I tillegg vil nye barnevernstiltak i 2027 medføre en beregnet merkostnad på over 3 millioner kroner."
+   ]
+  },
+  "skatt": {
+   "source": "l-forord",
+   "statement": "Kommunedirektøren foreslo å øke eiendomsskatten på næringseiendom med én promille i året fra 2027, til lovens øvre grense er nådd.",
+   "quotes": [
+    "Som en del av budsjettforslaget foreslås det å øke eiendomsskatten på næringseiendom med én promille fra 2027. Det foreslås videre en gradvis økning på én promille årlig gjennom økonomiplanperioden, fram til lovens øvre grense på 7 promille er nådd."
+   ]
+  },
+  "robek-ut": {
+   "source": "l-presse",
+   "statement": "Den politiske ledelsen skrev i mai 2026 at regnskapet for 2025 dekker siste rest av tidligere års merforbruk, og at Lødingen meldes ut av ROBEK.",
+   "quotes": [
+    "Lødingen kommune har lagt frem et regnskap for 2025 hvor siste rest av tidligere års merforbruk er dekket inn, og i tillegg settes det av 6,7 mill. på disposisjonsfond.",
+    "For 4. år på rad legges det frem overskudd, og Lødingen meldes nå ut av Robek-listen."
+   ]
+  },
+  "omlegging": {
+   "source": "l-helse",
+   "statement": "Forslaget reduserer kapasiteten på institusjon og erstatter den med bofellesskap med lavere grunnbemanning, med åtte omsorgsboliger.",
+   "quotes": [
+    "Som følge av omstilling av omsorgstrappen, hvor institusjonskapasitet reduseres og erstattes av bofellesskap med lavere grunnbemanning, er det nødvendig å styrke nattjenesten med ambulante ressurser",
+    "Etablering av 8 omsorgsboliger i bofellesskap (HDO) er et sentralt tiltak i kommunens omstilling av helse- og omsorgstjenestene."
+   ]
+  },
+  "natt": {
+   "source": "l-helse",
+   "statement": "Seks nattevakter, medregnet bakvakt, blir til fem i forslaget: to på sykehjemmet, to i boliger og én som kjører ut.",
+   "quotes": [
+    "reduseres til kun 5 nattevakter. Her skal avdelingene besitte 2 nattevakter ved sykehjemmet, 2 nattevakter i boliger og 1 ambulerende nattevakt.",
+    "dagens nattevakter bestående av 6 faste nattevakter i sykehjem og boliger inkl. bakvakt for kap. 9 vedtak i Miljøtjenesten"
+   ]
+  },
+  "natt-teknologi": {
+   "source": "l-helse",
+   "statement": "Forslaget sier at det skal innføres velferdsteknologi i boligene når nattevaktene blir færre.",
+   "quotes": [
+    "Det skal innføres velferdsteknologi i boliger i tråd med lovverket, noe som i dag praktiseres i andre kommuner."
+   ]
+  },
+  "reserve": {
+   "source": "l-helse",
+   "statement": "Kommunedirektørens forslag sier at færre langtidsplasser gir mindre reservekapasitet hvis omsorgsbehovet øker.",
+   "quotes": [
+    "Reduksjon av langtidsplasser i institusjon medfører mindre reservekapasitet ved økt omsorgsbehov i befolkningen."
+   ]
+  },
+  "hjemme": {
+   "source": "l-helse",
+   "statement": "Forslaget styrker hjemmesykepleien, og kaller det en nødvendig forutsetning for å lykkes med omstillingen til bofellesskap.",
+   "quotes": [
+    "Styrking av hjemmesykepleieLenke åpnes i sprettoppvindu | 1 990 | 1 990 | 1 990 | 1 990",
+    "Styrking av hjemmesykepleien er en nødvendig forutsetning for å lykkes med omstillingen fra sykehjemsplasser til bofellesskap."
+   ]
+  },
+  "vikar": {
+   "source": "l-helse",
+   "statement": "Det største innsparingstiltaket i helse og omsorg er lavere variable personalkostnader, altså overtid, ekstravakter og vikarer.",
+   "quotes": [
+    "Reduksjon i variable personalkostnaderLenke åpnes i sprettoppvindu | -4 566 | -4 222 | -4 222 | -4 222\nSum Innsparingstiltak | -8 599 | -8 599 | -8 599 | -8 599",
+    "Overføring av lønns- og driftsmidler fra sykehjem til hjemmetjenesteLenke åpnes i sprettoppvindu | -2 156 | -2 330 | -2 330 | -2 330"
+   ]
+  },
+  "vikar-grunn": {
+   "source": "l-helse",
+   "statement": "Kommunedirektøren bygger kuttet i variable lønnskostnader blant annet på at sykefraværet har gått ned.",
+   "quotes": [
+    "På bakgrunn av bl.a. denne positive utviklingen vurderes det som mulig å redusere variable lønnskostnader knyttet til overtid, ekstravakter og ulike vikarposter gjennom en omstilling av driften.",
+    "Sykefraværet er nå redusert til om lag 5-5,5 prosent, som må anses som svært lavt for helse- og omsorgssektoren."
+   ]
+  },
+  "vikar-risiko": {
+   "source": "l-helse",
+   "statement": "Forslaget sier at det store kuttet i variable lønnskostnader er en risiko hvis vakante stillinger ikke blir fylt.",
+   "quotes": [
+    "Tiltakene medfører også en risiko i forhold til stor kutt i variable lønnskostnader. Dette om man ikke får ansatt i vakante stillinger og disse må bemannes med bruk av overtid eller innleie fra vikarbyrå."
+   ]
+  },
+  "miljo": {
+   "source": "l-helse",
+   "statement": "Forslaget regner med en samlokalisert løsning for miljøtjenesten fra høsten 2028.",
+   "quotes": [
+    "hvordan personellressurser skal disponeres på tvers av lokasjoner, både innenfor dagens struktur og i framtidig samlokalisert løsning fra høsten 2028,"
+   ]
+  },
+  "dag": {
+   "source": "l-helse",
+   "statement": "Forslaget setter av penger til å etablere et dagaktivitetstilbud for hjemmeboende med demens.",
+   "quotes": [
+    "Etablering av dagaktivitetstilbud for hjemmeboende personer med demens er et viktig forebyggende tiltak som understøtter kommunens mål om at innbyggerne skal kunne bo trygt og lengst mulig i eget hjem.",
+    "Netto driftskostnad for dagaktivitetstilbudet utgjør om lag kr 1,8 millioner per år."
+   ]
+  },
+  "dag-risiko": {
+   "source": "l-helse",
+   "statement": "Forslaget sier at uten et dagtilbud er det betydelig risiko for at det samlede tilbudet til hjemmeboende med demens ikke kan anses som forsvarlig.",
+   "quotes": [
+    "Manglende etablering av et dagaktivitetstilbud innebærer en betydelig risiko for at kommunens samlede tjenestetilbud til hjemmeboende personer med demens ikke kan anses som forsvarlig."
+   ]
+  },
+  "frivillig": {
+   "source": "l-oppvekst",
+   "statement": "Kommunedirektøren foreslo å legge ned Frivilligsentralen. Forslaget kaller den en svært viktig arena for eldre og unge, men den er ikke lovpålagt.",
+   "quotes": [
+    "Frivilligsentralen er en svært viktig arena for både eldre og unge, og bidrar også med hjelp utover å skape møteplasser. Frivilligesentralen er ikke en lovpålagt oppgave, derfor legges den inn som innsparingsforslag."
+   ]
+  },
+  "klubb": {
+   "source": "l-oppvekst",
+   "statement": "Kommunedirektøren foreslo å legge ned ungdomsklubben. Forslaget kaller den en svært viktig arena, men den er ikke lovpålagt.",
+   "quotes": [
+    "I en tid hvor færre unge møtes på fritida og utenforskap vokser, vil en slik arena være svært viktig. Ungdomsklubben er ikke en lovpålagt oppgave, derfor legges nedleggelse inn som innsparingstiltak."
+   ]
+  },
+  "monner": {
+   "source": "l-oppvekst",
+   "statement": "Forslaget sier at innsparinger på kultur, ungdomsklubb, frivilligsentral og bibliotek monner lite, men merkes godt.",
+   "quotes": [
+    "Kulturbudsjettet, Ungdomsklubben, Frivilligsentralen og biblioteket utgjør til sammen 2 millioner kroner, noe som utgjør 3% av sektorens totale ramme på kr 66,1 millioner kroner. Innsparinger her vil monne lite, men merkes godt for kommunens unge og voksne befolkning."
+   ]
+  },
+  "allstad": {
+   "source": "l-allstad",
+   "statement": "Kommunen inngår avtale om tretti omsorgsboliger, dag- og aktivitetssenter og lokaler for helsetjenesten, som den skal leie. Byggestart er høsten 2027, og byggene er ventet ferdige våren 2029.",
+   "quotes": [
+    "Lødingen kommune inngår avtale med Allstad om omsorgsboliger, dag- og aktivitetssenter og arealer for helsetjenesten. Kommunen skal leie det ferdige prosjektet av Samfond.",
+    "Omsorgsboligprosjektet som Allstad skal utvikle for kommunen, har byggestart høsten 2027 med forventet ferdigstillelse våren 2029.",
+    "Allstad bygger 30 nye omsorgsboliger i Lødingen"
+   ]
+  },
+  "leie": {
+   "source": "l-teknisk",
+   "statement": "Kommunen skal betale leie i tretti år. Forslaget regner med like store leieinntekter som leieutgifter.",
+   "quotes": [
+    "Leieutgifter kr 7.500.000\nLeieinntekter kr 7.500.000",
+    "Leien i prosjektet består av to elementer: en engangsleie som betales innledningsvis, og en løpende leie som betales gjennom hele leieperioden på 30 år."
+   ]
+  },
+  "gjeld": {
+   "source": "l-utv",
+   "statement": "Netto lånegjeld er i forslaget høyere enn kommunens eget mål både i 2027 og i 2030, som andel av inntektene. Andelen er lavere i 2030 enn i 2027.",
+   "quotes": [
+    "Indikatornavn | Målsetting | Økonomiplan 2027 | Økonomiplan 2030",
+    "Netto lånegjeld i % av brutto driftsinntekter | 75,0 % | 91,3 % | 80,7 %"
+   ]
+  },
+  "fond": {
+   "source": "l-utv",
+   "statement": "Forslaget regner med at disposisjonsfondet vokser som andel av inntektene fra 2027 til 2030.",
+   "quotes": [
+    "Indikatornavn | Målsetting | Økonomiplan 2027 | Økonomiplan 2030",
+    "Disposisjonsfond i % av brutto driftsinntekter | 5,0 % | 5,2 % | 12,8 %"
+   ]
+  },
+  "kassekreditt": {
+   "source": "l-hoved",
+   "statement": "Forslaget regner med bruk av kassekreditt, et kortsiktig lån til løpende betalinger, i hele økonomiplanperioden.",
+   "quotes": [
+    "Det er beregnet bruk av kassekreditt i økonomiplanperioden, med renteprognoser fra KBN på 5,61 prosent i 2027 og 4,9 prosent i 2030.",
+    "Kostnad er beregnet til 2,8 millioner kroner i 2027 fallende til 2,5 millioner kroner i 2030."
+   ]
+  },
+  "rente": {
+   "source": "l-ramme",
+   "statement": "Kommunedirektøren beregner at ett prosentpoeng høyere rente gir om lag tre millioner kroner mer i årlige renteutgifter.",
+   "quotes": [
+    "Med kommunens låneportefølje per oktober 2026, vil en renteøkning på 1 prosentpoeng gi om lag 3 mill. kroner i økte årlige renteutgifter."
+   ]
+  },
+  "miljo-kost": {
+   "source": "l-helse",
+   "statement": "Forslaget sier at miljøtjenesten er den største kostnadsdriveren i helse og omsorg og trenger en ny driftsmodell.",
+   "quotes": [
+    "Miljøtjenesten er sektorens største kostnadsdriver, og står overfor et behov for en helhetlig omstilling hvor det først må etableres en ny og tydelig driftsmodell for tjenesten."
+   ]
+  },
+  "base": {
+   "source": "l-utbygger",
+   "statement": "Prosjektet med de tretti omsorgsboligene får også en ny base for hjemmetjenesten og miljøtjenesten.",
+   "quotes": [
+    "I tillegg kommer en ny base for hjemme- og miljøtjenesten og et dag- og aktivitetssenter."
+   ]
+  },
+  "vestbygd-lan": {
+   "source": "l-ramme",
+   "statement": "Forslaget har nye lån i økonomiplanen, til selvkostinvesteringer, Vestbygd oppvekstsenter og mindre andre investeringer.",
+   "quotes": [
+    "Det er foreslått investeringer og nye låneopptak på kr 58 millioner i økonomiplanen. Dette gjelder selvkostinvesteringer, Vestbygd oppvekstsenter og mindre andre investeringer."
+   ]
+  }
+ },
+ "own_sources": {
+  "l-forord": {
+   "publisher": "Lødingen kommune",
+   "title": "Økonomiplan 2027–2030, kommunedirektørens forslag: forord",
+   "url": "https://pub.framsikt.net/2027/lodingen/bm-2027-budsjett_og_plan_2029-2030#/generic/summary/50ed49b0-a95b-45fa-bcd2-97386f0bcd87-cn",
+   "read_on": "2026-12-29"
+  },
+  "l-ramme": {
+   "publisher": "Lødingen kommune",
+   "title": "Økonomiplan 2027–2030, kommunedirektørens forslag: økonomiske rammebetingelser",
+   "url": "https://pub.framsikt.net/2027/lodingen/bm-2027-budsjett_og_plan_2029-2030#/generic/summary/fc11169b-d452-46f2-afea-c43301d34491-cn",
+   "read_on": "2026-12-29"
+  },
+  "l-hoved": {
+   "publisher": "Lødingen kommune",
+   "title": "Økonomiplan 2027–2030, kommunedirektørens forslag: hovedtallene",
+   "url": "https://pub.framsikt.net/2027/lodingen/bm-2027-budsjett_og_plan_2029-2030#/generic/summary/budsum",
+   "read_on": "2026-12-29"
+  },
+  "l-utv": {
+   "publisher": "Lødingen kommune",
+   "title": "Økonomiplan 2027–2030, kommunedirektørens forslag: økonomisk utvikling",
+   "url": "https://pub.framsikt.net/2027/lodingen/bm-2027-budsjett_og_plan_2029-2030#/generic/summary/prfrev",
+   "read_on": "2026-12-29"
+  },
+  "l-oppvekst": {
+   "publisher": "Lødingen kommune",
+   "title": "Økonomiplan 2027–2030, kommunedirektørens forslag: oppvekst",
+   "url": "https://pub.framsikt.net/2027/lodingen/bm-2027-budsjett_og_plan_2029-2030#/budsa/orgstructuremain/20",
+   "read_on": "2026-12-29"
+  },
+  "l-helse": {
+   "publisher": "Lødingen kommune",
+   "title": "Økonomiplan 2027–2030, kommunedirektørens forslag: helse og omsorg",
+   "url": "https://pub.framsikt.net/2027/lodingen/bm-2027-budsjett_og_plan_2029-2030#/budsa/orgstructuremain/30",
+   "read_on": "2026-12-29"
+  },
+  "l-teknisk": {
+   "publisher": "Lødingen kommune",
+   "title": "Økonomiplan 2027–2030, kommunedirektørens forslag: teknisk",
+   "url": "https://pub.framsikt.net/2027/lodingen/bm-2027-budsjett_og_plan_2029-2030#/budsa/orgstructuremain/61",
+   "read_on": "2026-12-29"
+  },
+  "l-presse": {
+   "publisher": "Lødingen kommune",
+   "title": "Lødingen kommune i omstilling, pressemelding fra den politiske ledelsen, 29. mai 2026",
+   "url": "https://www.lodingen.kommune.no/aktuelt-fra-lodingen/lodingen-kommune-i-omstilling.9196.aspx",
+   "read_on": "2026-12-29"
+  },
+  "l-allstad": {
+   "publisher": "Lødingen kommune",
+   "title": "Allstad bygger 30 nye omsorgsboliger i Lødingen, 16. desember 2026",
+   "url": "https://www.lodingen.kommune.no/fokusnyhet/allstad-bygger-30-nye-omsorgsboliger-i-lodingen.9384.aspx",
+   "read_on": "2026-12-29"
+  },
+  "l-utbygger": {
+   "publisher": "Allstad",
+   "title": "Allstad bygger 30 nye omsorgsboliger i Lødingen, 15. desember 2026",
+   "url": "https://www.allstad.no/allstad-bygger-30-nye-omsorgsboliger-i-l%C3%B8dingen",
+   "read_on": "2026-12-29"
+  }
+ }
+}

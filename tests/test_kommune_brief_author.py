@@ -23,7 +23,7 @@ def a_draft(**changed):
              "changes": [{"title": "Ny skole", "when": "2027", "status": "vedtatt", "until": None, "fact": {**said, "kind": "fakta"}, "here": dict(said)}] * 2,
              "patterns": [{**said, "title": "Lite å gå på"}] * 2,
              "decisions": [{"title": "Hva skal bygges?", "when": "2027", "why": dict(said),
-                            "options": [{"field": f, "title": "Vent", "gives": "Kan gi tid.", "costs": "Bygget blir eldre.", "facts": ["x"]} for f in ("Bygg", "Økonomi")]}] * 2,
+                            "options": [{"field": f, "title": "Vent", "gives": "Kan gi tid.", "costs": "Bygget blir eldre.", "facts": ["x"]} for f in ("Teknologi", "Økonomi")]}] * 2,
              "unsure": ["Vi har ikke lest vedtaket."], "own_facts": {}, "own_sources": {}}
     return {**draft, **changed}
 
@@ -62,6 +62,15 @@ def test_the_reader_is_shown_words_that_often_go_further_than_the_source():
     look = said_of("Planen går opp bare hvis alle kutt virker.")[1]
     assert "«bare»" in look and "money from the state" not in look
     assert "money from the state" in said_of("Rammetilskuddet er lavere enn ventet.")[1]
+
+
+def test_a_draft_without_an_alternative_with_technology_has_a_fault():
+    """The repository's test of the published lines asks for one, so the author hears of it before the draft is added."""
+    draft = a_draft()
+    assert not any("Teknologi" in f for f in brief.author_faults(draft, robek={})[0])
+    for decision in draft["decisions"]:
+        decision["options"] = [{**o, "field": "Bygg"} for o in decision["options"]]
+    assert any("Teknologi" in f for f in brief.author_faults(draft, robek={})[0])
 
 
 READ = {"read": "formannskapets innstilling til budsjett for 2027", "dated": "2026-11-24"}
@@ -175,6 +184,21 @@ def test_a_pdf_is_kept_as_it_lies_and_column_by_column_so_that_a_quote_from_a_pa
     brief.fetch("4032", "https://example.no/plan.pdf")
     texts = brief.pages("4032")[brief.address("https://example.no/plan.pdf")]
     assert len(texts) == 2 and brief.find("Kommunen skal spare penger.", texts) and brief.find("Kommunen skal Andre ord", texts)
+
+
+def test_a_partys_own_budget_on_framsikt_is_read_in_a_browser(monkeypatch, tmp_path):
+    """It has no chapters: the leader of a council's majority often puts its proposal there, and the page is drawn by a script."""
+    monkeypatch.setattr(brief, "WORK", tmp_path)
+    monkeypatch.setattr(brief.asking, "refusal", lambda url: None)
+    monkeypatch.setattr(brief.asking, "get", lambda url: b"<html></html>")
+    monkeypatch.setattr(brief.framsikt, "dump", lambda base, out: 0)
+    monkeypatch.setattr(brief.time, "sleep", lambda seconds: None)
+    monkeypatch.setattr(brief.subprocess, "run", lambda how, **_: type("Ran", (), {"stdout": "Vi setter av mer til skolene."})())
+    party, other = "https://pub.framsikt.net/2027/x/ps-2027-forslag#/polsim/politicalsimulation/1", "https://pub.framsikt.net/2027/x/bm-2027-feil"
+    assert "--js" in brief.fetch("1106", party) and brief.pages("1106") == {}
+    assert not brief.fetch("1106", party, drawn=True).startswith("NOT READ")
+    assert brief.find("Vi setter av mer til skolene.", [t for texts in brief.pages("1106").values() for t in texts])
+    assert brief.fetch("1106", other, drawn=True).startswith("NOT READ")
 
 
 def test_what_the_kommune_answered_is_told_as_its_answer_and_a_question_without_one_is_left_out(monkeypatch):   # issue #733

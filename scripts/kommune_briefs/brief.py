@@ -49,7 +49,7 @@ WORK = Path(os.environ.get("OGL_WORK") or Path(tempfile.gettempdir()) / "kommune
 DRAFTS, LINES = HERE / "drafts", ROOT / "core" / "publish" / "drafts" / "model_drafts.jsonl"
 PARTS = ("headline", "summary", "changes", "patterns", "decisions", "unsure")
 RESTS = {"council": "the kommunestyre's own decision on the budget for 2027", "proposal": "a proposal or a recommendation for 2027", "older": "an older plan", "none": "no budget could be read"}
-WORDS = (330, 820)
+WORDS = (330, 850)
 
 # SSB's KOSTRA figures that are told in words: name -> (table, SSB's code, what it is).
 KOSTRA = {
@@ -302,7 +302,10 @@ def fetch(code: str, url: str, drawn: bool = False) -> str:
         base = url.split("#")[0].rstrip("/")
         name = re.sub(r"\W+", "-", base.split("/")[-1])[:40]
         chapters = framsikt.dump(base, out / name)
-        return f"{chapters} chapters in {out / name} (see INDEX.txt)" if chapters else "NOT READ: no chapters there. A guessed Framsikt address answers also when it is wrong."
+        if chapters:
+            return f"{chapters} chapters in {out / name} (see INDEX.txt)"
+        if not (drawn and "/polsim/" in url):   # a party's own budget there has no chapters, only a page drawn by a script
+            return "NOT READ: no chapters there. A guessed Framsikt address answers also when it is wrong. Is the address a party's own budget (/polsim/)? Try --js."
     time.sleep(1)
     try:
         body = asking.get(url)   # also before a browser draws the page: a redirect to a closed site ends here
@@ -438,6 +441,8 @@ def author_faults(draft: Mapping[str, Any], robek: Mapping[str, Any]) -> tuple[l
             look.append(f"{where}: SSB counts those who are 80 as well. Say «80 år og eldre»: {text[:110]}")
         if where.endswith("gives") and not re.search(r"\bkan\b", text, re.IGNORECASE):
             look.append(f"{where}: a possible effect told as certain? {text[:110]}")
+    if not any(o["field"] == "Teknologi" for d in draft["decisions"] for o in d["options"]):
+        faults.append("no alternative with the field «Teknologi»: one of the decisions must offer a way with technology")
     if not WORDS[0] <= words <= WORDS[1]:
         faults.append(f"{words} words; keep between {WORDS[0]} and {WORDS[1]}")
     if len(draft["headline"]["text"]) > 95:

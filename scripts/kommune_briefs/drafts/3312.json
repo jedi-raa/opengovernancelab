@@ -1,0 +1,584 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "kommunedirektørens forslag til handlingsprogram og partienes egne budsjettforslag",
+  "dated": null
+ },
+ "written_on": "2026-12-29",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Kommunedirektøren foreslo å vente med nye Tranby skole til 2034. Fire partier med flertall foreslo å bygge tidligere.",
+  "facts": [
+   "l-kd-tranby",
+   "l-4-tranby",
+   "l-flertall"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunedirektøren skrev at forslaget for 2027 ikke når noen av kommunens tre egne mål for økonomien. Målene gjelder resultat, sparepenger og gjeld. Resultatet er ventet å bli svakere fram til 2029.",
+   "facts": [
+    "l-regler",
+    "l-regelsett",
+    "l-ndr"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Høyre, Fremskrittspartiet, Venstre og Kristelig Folkeparti har flertall i kommunestyret. Legger vi sammen tallene i forslaget deres, tar planen mer ut av sparepengene enn den setter inn i 2029 og 2030.",
+   "facts": [
+    "l-flertall",
+    "l-4-fond",
+    "l-tillegg",
+    "l-kd-fond"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Tre valg er store: når Tranby skole skal bygges, hvordan skole og omsorg skal holde budsjettet, og hva dere gjør hvis et nytt renseanlegg blir forsinket.",
+   "facts": [
+    "l-kd-tranby",
+    "l-merforbruk",
+    "l-stopp"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Flere korttidsplasser på Liertun",
+   "when": "Våren 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo penger til å åpne seks korttidsplasser til på Liertun sykehjem. Rommene er pusset opp og står klare.",
+    "facts": [
+     "l-liertun"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Kommunen skriver at det er knapphet på sykepleiere, og de nye plassene trenger flere av dem.",
+    "facts": [
+     "pop:80+:2030",
+     "pop:80+:2026",
+     "l-knapp",
+     "l-liertun"
+    ]
+   }
+  },
+  {
+   "title": "Flere kutt for barn og unge kan bli strøket",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo kortere åpningstid i SFO og en ekstra uke sommerstengt i de kommunale barnehagene. De fire partiene foreslo å ikke innføre disse kuttene.",
+    "facts": [
+     "l-kutt",
+     "l-4-kutt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kuttene er små målt mot det skolene og de andre oppveksttjenestene var ventet å bruke for mye i 2026. Å stryke dem løser derfor ikke hovedproblemet.",
+    "facts": [
+     "l-kutt",
+     "l-merforbruk"
+    ]
+   }
+  },
+  {
+   "title": "Gunstige avtaler om fast rente går ut",
+   "when": "2027 til 2030",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Avtaler om fast rente for over en milliard kroner går ut i perioden. Kommunedirektøren skriver at de er svært gunstige mot dagens rentenivå.",
+    "facts": [
+     "l-rente"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Nye avtaler kan bli dyrere, samtidig som planen øker lånene. Da blir det mindre igjen til tjenestene.",
+    "facts": [
+     "l-rente",
+     "l-laan"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Penger noen regnet med til skolen, kommer ikke som planlagt",
+   "kind": "analyse",
+   "text": "Arbeiderpartiet og Senterpartiet foreslo å bruke et ekstra utbytte fra Vardar til Tranby skole. Avtalen som skulle gi pengene, blir ikke gjennomført, opplyste Å Energi 9. desember 2026. Kommunedirektøren hadde ikke lagt utbyttet inn i sitt forslag.",
+   "facts": [
+    "l-ap-vardar",
+    "l-vardar-stopp",
+    "l-vardar-kd"
+   ]
+  },
+  {
+   "title": "Omsorgen får mer, men både skole og omsorg bruker over budsjettet",
+   "kind": "analyse",
+   "text": "I kommunedirektørens forslag øker rammen til helse og omsorg hvert år, mens rammen til oppvekst går ned fra 2027 til 2030. I rapporten etter august 2026 var begge ventet å bruke mer enn budsjettet dette året. Skal pengene flyttes, må begge først holde rammene de har.",
+   "facts": [
+    "l-rammer",
+    "l-merforbruk"
+   ]
+  },
+  {
+   "title": "Boligveksten avhenger av rensingen",
+   "kind": "analyse",
+   "text": "I 2025 var en mye mindre andel av innbyggerne enn i landet knyttet til anlegg som oppfyller rensekravet. Kommunens foretak for vann og avløp ser en fare for byggestopp fra 2032 hvis nitrogenrensingen ikke er på plass. Det nye felles anlegget er blitt dyrere enn først antatt.",
+   "facts": [
+    "rens",
+    "l-stopp",
+    "l-rens"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Når skal Tranby skole bygges, og hva skal betale for den?",
+   "when": "Tidlig i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren mener det ikke er realistisk å kutte nok i tjenestene til å betale skolen fra 2030. De fire partiene ba om en egen sak med fremdriftsplan og kostnader.",
+    "facts": [
+     "l-realistisk",
+     "l-4-sak"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Vent til 2034, slik kommunedirektøren foreslo",
+     "gives": "Gir noen år til å betale på lånene til Tranby Arena først.",
+     "costs": "Elevene må vente lenger, og prisen kan stige mer.",
+     "facts": [
+      "l-kd-tranby",
+      "l-realistisk",
+      "l-pris"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Bygg tidligere, og vedta samtidig hva som skal vike",
+     "gives": "Kan gi elevene ny skole før, og alle ser hva den koster i drift.",
+     "costs": "Renter og avdrag kommer tidligere, og andre tjenester kan få mindre.",
+     "facts": [
+      "l-4-tranby",
+      "l-4-sak",
+      "l-realistisk"
+     ]
+    },
+    {
+     "field": "Skolestruktur",
+     "title": "Se på skolekretsene før dere låser størrelsen",
+     "gives": "Kan ta i bruk ledig plass og gi et mindre bygg.",
+     "costs": "Noen barn kan få lengre skolevei, og planen kan bli forsinket.",
+     "facts": [
+      "l-ledig",
+      "l-kretser"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal skole og omsorg holde budsjettet?",
+   "when": "Våren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Tjenestene var ventet å bruke om lag tretti millioner kroner for mye i 2026. Kommunedirektøren la til grunn at dette ble rettet opp før 2027.",
+    "facts": [
+     "l-merforbruk",
+     "l-retting"
+    ]
+   },
+   "options": [
+    {
+     "field": "Arbeidsmiljø",
+     "title": "Bruk langvakter flere steder, og mål fraværet",
+     "gives": "Kan gi færre vikarer. Fosshagen har gode erfaringer.",
+     "costs": "Tillegget til ansatte koster penger før virkningen er sikker.",
+     "facts": [
+      "l-torn",
+      "l-4-langvakt"
+     ]
+    },
+    {
+     "field": "Skole",
+     "title": "Gå ned i antall ansatte der skolene ligger over lærernormen",
+     "gives": "Kan fjerne en del av merforbruket.",
+     "costs": "Kan gi mindre hjelp til elever som trenger mye støtte.",
+     "facts": [
+      "l-laerere",
+      "l-norm"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Sett mål for hva det nye journalsystemet skal spare",
+     "gives": "Kan gi ansatte mer tid til pasientene.",
+     "costs": "Koster penger og opplæring først, og gevinsten er usikker.",
+     "facts": [
+      "l-journal"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva gjør dere hvis det nye renseanlegget blir forsinket?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Lier, Drammen og Asker har vedtatt å samarbeide om et anlegg i Drammen. Foretaket kaller planen for å være ferdig innen 2032 utfordrende.",
+    "facts": [
+     "l-tre",
+     "l-rens"
+    ]
+   },
+   "options": [
+    {
+     "field": "Samarbeid",
+     "title": "Avtal faste frister og en felles varsling med Drammen og Asker",
+     "gives": "Kan vise en forsinkelse tidlig nok til å gjøre noe.",
+     "costs": "Binder kommunen tettere til de to andre.",
+     "facts": [
+      "l-tre",
+      "l-rens"
+     ]
+    },
+    {
+     "field": "Arealplan",
+     "title": "Lag en rekkefølge for boligområdene etter ledig rensekapasitet",
+     "gives": "Kan hindre at boliger blir stående uten tilkobling.",
+     "costs": "Noen utbyggere må vente, og veksten kan komme senere.",
+     "facts": [
+      "l-stopp",
+      "l-boliger"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Vis hva anlegget betyr for gebyrene før endelig beslutning",
+     "gives": "Innbyggerne kan se regningen i tide.",
+     "costs": "Tar tid, og tallene vil være usikre.",
+     "facts": [
+      "l-rens",
+      "gebyr"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kommunestyret skulle vedta budsjettet 15. desember 2026. Vi har ikke funnet vedtaket. Vi vet derfor ikke hvilket forslag som ble vedtatt.",
+  "At de fire partienes forslag tar mer ut av fondet enn det setter inn i 2029 og 2030, har vi regnet ut selv fra tre tabeller. Kommunen kan ha rettet tallene senere.",
+  "Kommunedirektørens forslag ble laget før statsbudsjettet. Partiene la inn endringene fra oktober i sine forslag."
+ ],
+ "own_facts": {
+  "l-regler": {
+   "source": "kd",
+   "statement": "Kommunedirektøren skriver at kommunen i 2027 ikke når noen av sine tre handlingsregler.",
+   "quotes": [
+    "Figuren viser at kommunen for 2027 ligger under alle de tre handlingsreglene.",
+    "klarer ikke kommunedirektøren å legge frem et handlingsprogram for 2027-2030 hvor handlingsreglene oppfylles."
+   ]
+  },
+  "l-regelsett": {
+   "source": "kd",
+   "statement": "Kommunen har vedtatt handlingsregler for netto driftsresultat, disposisjonsfond og gjeldsgrad.",
+   "quotes": [
+    "Lier kommune har i økonomireglementet vedtatt å ha handlingsregler for netto driftsresultat, disposisjonsfond og gjeldsgrad."
+   ]
+  },
+  "l-ndr": {
+   "source": "kd",
+   "statement": "I kommunedirektørens forslag går netto driftsresultat ned fra 2027 til 2029, før det øker noe i 2030.",
+   "quotes": [
+    "Netto driftsresultat reduseres fra 1,35 % i 2027 til 0,18 % i 2029, før det øker til 0,68 % i 2030"
+   ]
+  },
+  "l-kd-tranby": {
+   "source": "kd",
+   "statement": "Kommunedirektøren foreslo at ny Tranby skole skal være ferdig i 2034 i stedet for 2030.",
+   "quotes": [
+    "Kommunedirektøren foreslår i årets handlingsprogram at ferdigstillelse av ny Tranby skole flyttes fra 2030 til 2034."
+   ]
+  },
+  "l-pris": {
+   "source": "kd",
+   "statement": "Investeringssummen for Tranby skole er økt fordi prisene har steget.",
+   "quotes": [
+    "Investeringssummen er økt med 44 millioner kroner som følge av prisvekst siden de opprinnelige kalkylene ble utarbeidet."
+   ]
+  },
+  "l-4-tranby": {
+   "source": "h4",
+   "statement": "Høyre, Fremskrittspartiet, Venstre og Kristelig Folkeparti foreslo å framskynde nye Tranby skole, med penger i 2027 til 2030.",
+   "quotes": [
+    "Nye Tranby skole fremskyndes, og det etableres midlertidige paviljonger for å ivareta elevkapasiteten i byggeperioden.",
+    "Tranby skole, verbalpunkt 3.21 2 000 130 000 290 000 130 000"
+   ]
+  },
+  "l-4-sak": {
+   "source": "h4",
+   "statement": "De fire partiene ba kommunedirektøren legge fram en sak med fremdriftsplan, paviljonger og kostnadsoverslag for Tranby skole.",
+   "quotes": [
+    "Kommunedirektøren bes legge frem en sak for kommunestyret med konkret fremdriftsplan, plassering av paviljonger og kostnadsoverslag innenfor vedtatte budsjettrammer"
+   ]
+  },
+  "l-flertall": {
+   "source": "kd",
+   "statement": "Høyre, Fremskrittspartiet, Venstre og Kristelig Folkeparti har til sammen 26 av 41 plasser i kommunestyret.",
+   "quotes": [
+    "Høyre 18 Arbeiderpartiet 8 Fremskrittspartiet 5 Senterpartiet 2 Miljøpartiet De Grønne 2 Sosialistisk Venstreparti 2 Venstre 2 Kristelig folkeparti 1 Rødt 1 Totalt antall representanter 41"
+   ]
+  },
+  "l-4-fond": {
+   "source": "h4",
+   "statement": "De fire partienes egne endringer setter av mindre til disposisjonsfondet, eller bruker mer av det, i 2027, 2029 og 2030.",
+   "quotes": [
+    "Disposisjonsfond endret avsetning/bruk -808 1 661 -9 500 -25 152"
+   ]
+  },
+  "l-tillegg": {
+   "source": "h4",
+   "statement": "De fire partiene la også inn endringene fra tilleggsinnstillingen, som senker avsetningen til fondet hvert år.",
+   "quotes": [
+    "22 Endring avsetning til disposisjonsfond -9 265 -9 756 -10 997 -9 926"
+   ]
+  },
+  "l-kd-fond": {
+   "source": "kd",
+   "statement": "Kommunedirektøren foreslo å sette av penger til disposisjonsfondet hvert år, med nesten ingenting i 2029.",
+   "quotes": [
+    "Avsetninger til disposisjonsfond 34 329 15 622 38 15 144"
+   ]
+  },
+  "l-merforbruk": {
+   "source": "t2",
+   "statement": "Etter august 2026 var utvalgsområdene ventet å bruke om lag 30 millioner kroner mer enn budsjettert i 2026. Oppvekst og helse sto for det meste.",
+   "quotes": [
+    "Prognosen for Oppvekst, kultur og idrett er forverret med 2,6 millioner kroner til et merforbruk på 13,7 millioner kroner.",
+    "Sum disponering 1 609 760 1 620 263 -10 503 2 295 799 -27 950 -29 500",
+    "velferd 660 992 672 388 -11 396 904 938 -17 500 -16 700"
+   ]
+  },
+  "l-retting": {
+   "source": "kd",
+   "statement": "Kommunedirektøren forutsetter at driften blir tilpasset rammene høsten 2026.",
+   "quotes": [
+    "Kommunedirektøren forutsetter at nødvendige omstillinger for å tilpasse driften til de økonomiske rammene finner sted høsten 2026."
+   ]
+  },
+  "l-stopp": {
+   "source": "kd",
+   "statement": "Lier vei, vann og avløp KF ser byggestopp fra 2032 som en trussel hvis nitrogenrensing ikke er etablert i tide.",
+   "quotes": [
+    "Byggestopp i Lier, Drammen og Asker kommuner fra 2032 dersom nitrogenrensing ikke etableres innen tidsfristen."
+   ]
+  },
+  "l-rens": {
+   "source": "kd",
+   "statement": "Foretaket skriver at fremdriften for et nytt regionalt renseanlegg innen 2032 er utfordrende, og at prosjektet blir dyrere enn først antatt.",
+   "quotes": [
+    "Vi har en utfordrende fremdriftsplan for å sikre at et nytt regionalt renseanlegg står klar til drift innen 2032. Det registreres en kostnadsutvikling som gjør prosjektet mer kostbart enn først antatt."
+   ]
+  },
+  "l-tre": {
+   "source": "kd",
+   "statement": "Lier, Drammen og Asker har vedtatt å samarbeide om et felles renseanlegg, planlagt i Nordbykollen i Drammen.",
+   "quotes": [
+    "Kommunene Lier, Drammen og Asker har vedtatt å samarbeide om en regional avløpsløsning. Nytt regionalt anlegg er planlagt etablert i Nordbykollen i Drammen"
+   ]
+  },
+  "l-boliger": {
+   "source": "kd",
+   "statement": "Kommunen venter at de første boligene i Fjordbyen kan stå ferdige i 2032.",
+   "quotes": [
+    "Ferdigstillelse av de første boligene i Fjordbyen antas nå å kunne realiseres i 2032."
+   ]
+  },
+  "l-liertun": {
+   "source": "kd",
+   "statement": "Kommunedirektøren foreslo å åpne seks oppussede korttidsplasser på Liertun i 2027. Avdelingen trenger flere sykepleiere og helsefagarbeidere.",
+   "quotes": [
+    "Seks oppussede rom på Liertun står klare til bruk, og krever kun mindre utstyrsanskaffelser for å åpnes.",
+    "det er behov for å åpne seks plasser til i løpet at våren 2027.",
+    "avdelingen trenger flere sykepleiere og helsefagarbeidere."
+   ]
+  },
+  "l-knapp": {
+   "source": "kd",
+   "statement": "Kommunen skriver at det er knapphet på helsepersonell i Lier, spesielt sykepleiere og vernepleiere.",
+   "quotes": [
+    "Det er i Lier, som ellers i landet, en knapphet på helsepersonell, spesielt sykepleiere og vernepleiere."
+   ]
+  },
+  "l-kutt": {
+   "source": "kd",
+   "statement": "Kommunedirektøren foreslo kortere åpningstid i SFO og en uke lenger sommerstengt i de kommunale barnehagene. Hvert av tiltakene sparer under en million kroner i året.",
+   "quotes": [
+    "20 HP 27 OKI 25.22 Stenge barnehager en ekstra uke -33 -33 -365 -365",
+    "21 HP 27 OKI 25.23 Redusere åpningstid SFO -300 -600 -600 -600"
+   ]
+  },
+  "l-4-kutt": {
+   "source": "h4",
+   "statement": "De fire partiene foreslo å ikke korte ned åpningstiden i SFO og å ikke stenge barnehagene en ekstra uke.",
+   "quotes": [
+    "3.01 Følgende omstillingstiltak innenfor Oppvekst Kultur Idrett innføres ikke:",
+    "OKI 25.22 Stenge barnehagene en ekstra uke sommer",
+    "OKI 25.23 Redusere åpningstid SFO"
+   ]
+  },
+  "l-rente": {
+   "source": "kd",
+   "statement": "Fastrenteavtaler for over en milliard kroner utløper i perioden. Kommunen kaller dem svært gunstige mot dagens rentenivå.",
+   "quotes": [
+    "1 134 millioner kroner av dagens fastrenteavtaler utløper imidlertid i handlingsprogramperioden, og må reforhandles. Disse avtalene er i dag svært gunstige i forhold til nåværende rentenivå."
+   ]
+  },
+  "l-laan": {
+   "source": "kd",
+   "statement": "Kommunedirektørens forslag øker lånegjelden hvert år fra 2027 til 2030.",
+   "quotes": [
+    "Ny lånegjeld 3 245 378 3 460 972 3 477 191 3 631 663"
+   ]
+  },
+  "l-ap-vardar": {
+   "source": "ap",
+   "statement": "Arbeiderpartiet og Senterpartiet foreslo å framskynde Tranby skole og la inn 260 millioner kroner i utbytte fra Vardar i investeringsbudsjettet.",
+   "quotes": [
+    "Tranby skole fremskyndes 50000 450000 72000",
+    "Utbytte Vardar -260000"
+   ]
+  },
+  "l-vardar-stopp": {
+   "source": "ae",
+   "statement": "Å Energi opplyste 9. desember 2026 at kjøpet av Vardars virksomhet ikke gjennomføres.",
+   "quotes": [
+    "Å Energi og Vardar er enige om at den planlagte transaksjonen mellom selskapene ikke gjennomføres. Bakgrunnen er et varsel om økt skatt på kraftavtaler mottatt 2. desember."
+   ]
+  },
+  "l-vardar-kd": {
+   "source": "kd",
+   "statement": "Salget kunne gitt Lier et ekstraordinært utbytte på 260 millioner kroner. Kommunedirektøren la det ikke inn i forslaget.",
+   "quotes": [
+    "Dette tilsvarer et utbytte på 260 millioner kroner for Lier kommune.",
+    "Det anbefales derfor at dette mulige salget ikke innarbeides i handlingsprogrammet på annen måte enn at utbyttebudsjettet videreføres på dagens nivå."
+   ]
+  },
+  "l-rammer": {
+   "source": "kd",
+   "statement": "I kommunedirektørens forslag øker rammen til helse, omsorg og velferd hvert år til 2030, mens rammen til oppvekst, kultur og idrett går ned fra 2027 til 2030.",
+   "quotes": [
+    "Utvalg for oppvekst, kultur og idrett 1 125 097 1 116 301 1 140 995 1 128 914 1 119 199 1 117 883",
+    "Utvalg for helse, omsorg og velferd 919 587 868 337 903 519 926 808 952 809 978 977"
+   ]
+  },
+  "l-realistisk": {
+   "source": "kd",
+   "statement": "Kommunedirektøren mener det verken er ønskelig eller realistisk å kutte nok i tjenestene til å betale skolen fra 2030. Utsettelsen gir noen år til å betale på Tranby Arena.",
+   "quotes": [
+    "Kommunedirektøren anser det ikke som ønskelig eller realistisk å foreslå omstillingstiltak i driften av tjenestene i den størrelsesorden som må til for å finansiere skolen fra 2030.",
+    "Ved å utsette investeringen i Tranby skole i fire år, vil kommunen få noen flere år til å betale renter og avdrag på Tranby arena før en ny stor investering belaster kommuneøkonomien."
+   ]
+  },
+  "l-ledig": {
+   "source": "kd",
+   "statement": "Flere skoler har mye ledig areal, mens andre har sprengt kapasitet.",
+   "quotes": [
+    "Flere av skolene har mye ledig areal, mens andre skoler har sprengt kapasitet."
+   ]
+  },
+  "l-kretser": {
+   "source": "kd",
+   "statement": "Kommunedirektøren nevner nye kretsgrenser som et mulig tiltak.",
+   "quotes": [
+    "Å se på kretsgrensene på nytt for en mer effektiv skolestruktur vil kunne være et mulig tiltak."
+   ]
+  },
+  "l-torn": {
+   "source": "kd",
+   "statement": "Fosshagen har hatt et treårig prosjekt med gode resultater. Flere avdelinger har lavere sykefravær og færre vikarer.",
+   "quotes": [
+    "Fosshagen har nå gjennomført et prosjekt som har vart i tre år, der resultatene er gode. Flere avdelinger har en tydelig nedgang i sykefraværet, og det er færre vikarer inne i tjenestene."
+   ]
+  },
+  "l-4-langvakt": {
+   "source": "h4",
+   "statement": "De fire partiene foreslo penger til et tillegg for langvakter hvert år.",
+   "quotes": [
+    "Stimuleringstillegg for langvakter, verbalpunkt 3.10 1900 3152 3152 3152"
+   ]
+  },
+  "l-laerere": {
+   "source": "kd",
+   "statement": "Kommunedirektøren skriver at skolene må ha færre ansatte for å holde budsjettet.",
+   "quotes": [
+    "Størstedelen av skolenes budsjett går til lønninger, og skolene må ned på antall ansatte for å holde budsjettet."
+   ]
+  },
+  "l-norm": {
+   "source": "kd",
+   "statement": "Skolenes merforbruk er blant annet knyttet til bemanning over lærernormen.",
+   "quotes": [
+    "Merforbruk til undervisningspersonale i det ordinære opplæringstilbudet knyttet til bemanning over lærernorm"
+   ]
+  },
+  "l-journal": {
+   "source": "kd",
+   "statement": "Et nytt elektronisk journalsystem skal innføres i 2027. Kommunen venter at det frigjør tid for helsepersonell.",
+   "quotes": [
+    "Det vil i 2027 bli innført et nytt elektronisk pasientjournalsystem i Lier kommune.",
+    "Ved innføring av systemet vil det bli frigjøring av tid for helsepersonell."
+   ]
+  }
+ },
+ "own_sources": {
+  "kd": {
+   "publisher": "Lier kommune",
+   "title": "Handlingsprogram 2027–2030, kommunedirektørens beslutningsgrunnlag",
+   "url": "https://www.lier.kommune.no/contentassets/6e352a576698442dba5fcc16ebbd36e3/hp-2027-2030-kommunedirektorens-beslutningsgrunnlag-ferdig.pdf",
+   "read_on": "2026-12-29"
+  },
+  "h4": {
+   "publisher": "Lier kommune",
+   "title": "Handlingsprogram 2027–2030, forslag fra Høyre, Fremskrittspartiet, Venstre og Kristelig Folkeparti",
+   "url": "https://www.lier.kommune.no/contentassets/6e352a576698442dba5fcc16ebbd36e3/hp-2027-2030--h-frp-v-krf.pdf",
+   "read_on": "2026-12-29"
+  },
+  "ap": {
+   "publisher": "Lier kommune",
+   "title": "Handlingsprogram 2027–2030, forslag fra Arbeiderpartiet og Senterpartiet",
+   "url": "https://www.lier.kommune.no/contentassets/6e352a576698442dba5fcc16ebbd36e3/hp-2027-2030--ap-og-sp.pdf",
+   "read_on": "2026-12-29"
+  },
+  "t2": {
+   "publisher": "Lier kommune",
+   "title": "2. tertialrapport 2026",
+   "url": "https://www.lier.kommune.no/contentassets/929b05753fda44a5a65b9de095791d56/2.-tertialrapport-2026---lier-kommune-vedtatt.pdf",
+   "read_on": "2026-12-29"
+  },
+  "ae": {
+   "publisher": "Å Energi",
+   "title": "Avtalt transaksjon mellom Å Energi og Vardar gjennomføres ikke, pressemelding 9. desember 2026",
+   "url": "https://kommunikasjon.ntb.no/pressemelding/19170115/avtalt-transaksjon-mellom-a-energi-og-vardar-gjennomfores-ikke?lang=no",
+   "read_on": "2026-12-29"
+  }
+ }
+}
