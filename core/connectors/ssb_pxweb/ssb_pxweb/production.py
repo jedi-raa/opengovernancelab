@@ -3,7 +3,8 @@
 Two things are read for the latest year, and written as **one compact record per kommune** beside the accounts:
 
 * ``amounts``: from the accounts per function (SSB table 12367, the kommune with its enterprises), the kommune's own production,
-  what it buys in place of it, what it pays out as transfers, and wages, for the functions in ``FUNCTIONS``;
+  what it buys in place of it, what it pays out as transfers, wages, the gross running expenditure (AGD10) and the refunds it gets
+  from other public bodies (AG9), for the functions in ``FUNCTIONS``;
 * ``counts``: from KOSTRA's tables of the services, how many cases, applications, children or users there were, and what was paid
   out in the schemes where the accounts do not show it: booked as wages, or as a service bought from another kommune.
 
@@ -26,7 +27,9 @@ REGION = "KOKkommuneregion0000"
 ACCOUNTS_TABLE = "12367"
 FUNCTIONS = ("120", "201", "202", "211", "213", "215", "221", "222", "223", "232", "234", "242", "244", "251", "252", "253", "257", "258", "261",
              "275", "276", "281", "283", "301", "302", "303", "329", "370", "383")
-ARTS = {"AGD4": "own", "AGD51": "bought", "AG34": "transfers", "AG16": "wages"}
+# SSB's art groups (Klass 840): AGD4 corrected gross running expenditure (own production), AGD51 services bought in place of own
+# production, AG34 transfers, AG16 wages less sick pay refunds, AGD10 gross running expenditure, AG9 refunds from other public bodies
+ARTS = {"AGD4": "own", "AGD51": "bought", "AG34": "transfers", "AG16": "wages", "AGD10": "gross", "AG9": "refunds"}
 # table -> the cells: contents codes, and one value code for every other variable
 COUNTS: dict[str, dict[str, Any]] = {
     "13995": {"contents": ["KOSsosantkliente0000", "KOSBidrag0000"], "select": {}},

@@ -72,6 +72,43 @@ def test_a_kommune_that_lets_another_pay_out_does_not_get_the_payout_as_running_
     assert (lines_of(host)[SOS]["operations"], lines_of(host)[SOS]["payouts"]) == (2000, 3000)
 
 
+def test_own_and_bought_are_never_more_than_ssbs_gross_less_transfers():
+    # Tynset, function 120, SSB table 12367, 2025, the kommune with its enterprises (issue #1009): AGD4 36 940 and AGD51 12 970 count
+    # the enterprises' sales to the kommune twice; AGD10 39 191 less AG34 225 does not
+    tynset = record({"120": {"own": 36940, "bought": 12970, "transfers": 225, "wages": 30017, "gross": 39191, "refunds": 900}}, {})
+    admin = lines_of(tynset, 5800)[ADMIN]
+    assert (admin["operations"], admin["spent"], admin["produced"], admin["ceiling"]) == (38966, 38966, 38966, 38966)
+    # where the parts are under the gross, they stand; and without SSB's gross nothing is put in its place
+    assert lines_of(record({"120": own(9000, gross=9500)}, {}))[ADMIN]["operations"] == 9000
+    assert lines_of(record({"120": own(9000)}, {}))[ADMIN]["operations"] == 9000 and lines_of(record({"120": own(9000)}, {}))[ADMIN]["ceiling"] is None
+    # SSB books a transfer below nought as a correction: own production may then be above AGD10 itself, as in SSB's own sum (Gjesdal, function 370, 2025)
+    assert lines_of(record({"370": own(3954, transfers=-144, gross=3810)}, {}))["production:bibliotek"]["operations"] == 3954
+
+
+def test_refunds_from_other_public_bodies_are_given_beside_the_running_cost_and_not_taken_off():
+    # Tynset, function 244, SSB table 12367, 2025: 8 927 of the gross 14 170 is AG9, refunds from the state and other kommuner
+    host = record({"244": {"own": 13134, "bought": 1035, "transfers": 1, "wages": 11554, "gross": 14170, "refunds": 8927}}, {"12870:KOSbvbarnust0000:KOKalder0000=F000-024": 59})
+    line = next(l for l in rules.lines(host, (), 6000) if "244" in next(s for s in rules.load_services() if s["id"] == l["id"])["functions"])
+    assert (line["operations"], line["refunds"]) == (14169, 8927)
+    assert lines_of(record({"120": own(9000)}, {}))[ADMIN]["refunds"] is None   # no figure from SSB is no figure, not nought
+    assert lines_of(record({}, {}))[ADMIN]["refunds"] is None
+
+
+def test_a_refund_larger_than_the_running_cost_is_kept_beside_it_and_never_taken_off():
+    # AG9 also holds refunds of what was paid out: here the refund is larger than what it cost to run the scheme
+    line = lines_of(record({"275": own(1000, refunds=9500, gross=1000)}, {INTRO_CASES: 10, INTRO_PAID: 500_000}))[INTRO]
+    assert (line["operations"], line["refunds"]) == (500, 9500)
+
+
+def test_the_connector_asks_ssb_for_the_gross_and_the_refunds():
+    # without AGD10 and AG9 the ceiling and the refunds would be empty everywhere, and every other test would still pass (issue #1009)
+    assert (production.ARTS["AGD10"], production.ARTS["AG9"]) == ("gross", "refunds")
+    table, selection = production.questions()[0]
+    assert table == "12367" and {"AGD4", "AGD51", "AG34", "AG16", "AGD10", "AG9"} <= set(selection["KOKart0000"])
+    records, _ = production.build(KOMMUNER, get=FakeSsb(), retrieved_at="2026-12-19T12:00:00Z")
+    assert {"gross", "refunds"} <= set(records[0]["amounts"]["120"])
+
+
 def test_what_is_missing_is_said_and_never_filled_in():
     none = lines_of(record({}, {}))
     assert none[SOS]["problem"] == rules.NO_ACCOUNTS and none[SOS]["operations"] is None
@@ -258,3 +295,26 @@ def test_the_page_ranks_nothing_and_calls_no_lower_figure_a_saving():
     for word in ("innspar", "besparelse", "billigst", "dyrest", "rangert", "best", "verst", "sløs"):
         assert word not in words, word
     assert set(rules.PROBLEMS) == {p for p in rules.PROBLEMS if f"{p}:" in PAGE.read_text("utf-8")}
+
+
+@needs_node
+def test_the_page_gives_the_refund_beside_the_running_cost_and_says_it_is_not_taken_off():
+    # Tynset, function 244: 8 927 (1000 kr) of the running cost came back as refunds (issue #1009)
+    assert render("productionRefunds", {"operations": 14169, "refunds": 8927}) == \
+        "Kommunen fikk også 8,9 mill. kr i refusjon fra staten, fylkeskommuner og andre kommuner på tjenesten. Det er ikke trukket fra driften."
+    # a refund of payouts can be larger than the running cost (Rødøy, 2025): it is never said to be a part of it
+    larger = render("productionRefunds", {"operations": 680, "refunds": 1900})
+    assert "Kommunen fikk også 1,9 mill. kr i refusjon" in larger and "Av dette" not in larger and "herav" not in PAGE.read_text("utf-8")
+    for line in ({"refunds": None}, {"refunds": 0}, {}):
+        assert render("productionRefunds", line) == ""   # no figure from SSB says nothing, and is not nought
+    page = PAGE.read_text("utf-8")
+    assert '" i alt." + (productionRefunds(l)' in page and '" i refusjon, ikke trukket fra") : null' in page   # in the line that stands apart, and in the table
+    assert "Refusjoner fra staten, fylkeskommuner og andre kommuner er ikke trukket fra." in page
+
+
+def test_the_build_stops_when_own_production_and_purchases_are_more_than_ssbs_gross_less_transfers(tmp_path):
+    records = kommuner(12)
+    records[0]["production"] = [dict(line, ceiling=line["produced"] - 10) if line["id"] == ADMIN else line for line in records[0]["production"]]
+    build = with_production(tmp_path, records)
+    failed = [c["check"] for c in build.checks if not c["passed"]]
+    assert any("AGD10 - AG34" in name for name in failed), failed

@@ -163,18 +163,15 @@ function drawTree() {
   }
   const lx = W > 760 ? W - 366 - $("views").offsetWidth : -1;
   if (lx > 380 && money)
-    [
-      ["Mer", C.accent],
-      ["Mindre", C.svc],
-      ["Under 2 %", C.mute],
-      ...(L.some((o) => o.t && !o.t[0]) ? [["Nytt", C.guide]] : []),
-    ].forEach(([w, c], i) => {
-      g.fillStyle = c;
-      g.globalAlpha = 0.5;
-      g.fillRect(lx + i * 88, 22, 12, 12);
-      g.globalAlpha = 1;
-      write(w, lx + 17 + i * 88, 33, { z: 12.5, soft: 1, halo: C.stage });
-    });
+    [["Mer", C.accent], ["Mindre", C.svc], ["Under 2 %", C.mute], ...(L.some((o) => o.t && !o.t[0]) ? [["Nytt", C.guide]] : [])].forEach(
+      ([w, c], i) => {
+        g.fillStyle = c;
+        g.globalAlpha = 0.5;
+        g.fillRect(lx + i * 88, 22, 12, 12);
+        g.globalAlpha = 1;
+        write(w, lx + 17 + i * 88, 33, { z: 12.5, soft: 1, halo: C.stage });
+      },
+    );
 }
 function drawLines() {
   const { path, base } = simRun(),
@@ -357,7 +354,7 @@ function drawLab() {
   const on = A.views[S.view][1] === "draft";
   $("lab").hidden = !on;
   if (!on) return;
-  const r = sel && sel.q ? sel : vis.find((x) => x.kind === 0) || vis[0],
+  const r = sel && sel.q ? sel : vis[0], // the one that stands first in the table
     B2 = $("lab");
   if (!r) {
     B2.replaceChildren(el("p", { class: "soft" }, "Ingen regler i utvalget."));

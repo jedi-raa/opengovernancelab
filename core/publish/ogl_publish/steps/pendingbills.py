@@ -23,7 +23,7 @@ from typing import Any
 
 from ..build import Build
 from ..tables import Column, Table
-from .hearings import READING, Reader, kommune_duty_sections
+from .hearings import READING, Reader, kommune_duty_sections, ssb_functions
 
 STATES = ("in_storting", "not_announced")
 PENDING_BILL = Table(
@@ -40,7 +40,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     acts: dict[str, list[str | None]] = defaultdict(list)
     for row in build.rows("storting_case_decision"):
         acts[row["case_id"]].append(row["act_id"])
-    reader = Reader(build.rows("document"), build.rows("service_type") if "service_type" in build.tables else (), kommune_duty_sections(build))
+    reader = Reader(build.rows("document"), build.rows("service_type") if "service_type" in build.tables else (), kommune_duty_sections(build), ssb_functions(build))
     newest = max(c["session"] for c in cases)
 
     def state(case: Mapping[str, Any]) -> str | None:

@@ -215,7 +215,7 @@ def test_one_can_complain_about_a_place_in_barnehage():
     assert "no_appeal" not in rule and [(rule[k]["passages"][0]["document"], rule[k]["passages"][0]["section"]) for k in appealrules.PARTS] == [("FOR-2005-12-16-1477", n) for n in ("8", "9", "7")]
     # § 17 takes forvaltningsloven's chapters IV to VI out, so its § 27 on the letter is not named: the regulation says what one is told (§ 3) and who may complain (§ 6)
     assert [p["section"] for p in rule["instead"]["passages"]] == ["6", "3"] and "enkeltvedtak" not in rule["instead"]["answer_nb"]
-    assert rule["body"]["answer_nb"] == "Kommunens klageorgan." and rule["deadline"]["answer_nb"].startswith("3 uker")
+    assert rule["body"]["answer_nb"].startswith("Kommunens klageorgan.") and rule["deadline"]["answer_nb"].startswith("3 uker")
 
 
 LONG = {f"service_type:{x}" for x in ("brukerstyrt-personlig-assistanse", "helse-og-omsorgstjenester-i-hjemmet", "korttidsopphold-i-institusjon", "stoette-til-paaroerende", "stoettekontakt", "plass-i-sykehjem", "omsorgsbolig")}
@@ -300,17 +300,43 @@ def test_a_complaint_about_barnehage_has_a_path_for_the_place_for_support_and_fo
     place, support, supervision = appealrules.rules_for(line, "kommune", "service_type:klage-paa-barnehagetilbudet", ["53", "10"])
     (own,) = appealrules.rules_for(line, "kommune", "service_type:barnehageplass", ["16", "10"])
     assert "barnehageplass" in place["about_nb"] and {k: place[k] for k in (*appealrules.PARTS, "instead")} == {k: own[k] for k in (*appealrules.PARTS, "instead")}   # as on the page for the place itself
-    assert place["body"]["answer_nb"] == "Kommunens klageorgan." and {p["document"] for k in appealrules.PARTS for p in place[k]["passages"]} == {"FOR-2005-12-16-1477"}
+    assert place["body"]["answer_nb"].startswith("Kommunens klageorgan.") and {p["document"] for k in appealrules.PARTS for p in place[k]["passages"]} == {"FOR-2005-12-16-1477"}
     for rule, sections in ((support, "§§ 35 til 38"), (supervision, "§ 53")):
         assert f"({sections})" in rule["about_nb"] and rule["body"]["answer_nb"] == "Statsforvalteren."
         assert [p["section"] for p in rule["body"]["passages"]] == ["12"] and sections in rule["body"]["passages"][0]["quote"]
     assert [r["about_nb"] for r in appealrules.rules_for(line, "kommune", "service_type:tilsyn-med-barnehager", ["10", "53"])] == [supervision["about_nb"]]
 
 
+def test_asking_for_the_reasons_for_a_refused_place_stops_the_deadline_and_the_regulation_names_no_body_in_the_kommune():
+    """Forskrift 2005-12-16-1477 § 9: a demand for reasons under § 4 interrupts the deadline. § 8 says only «kommunens klageorgan» (issue #1216)."""
+    line = committed()["appeal-lov-2005-06-17-64"]
+    (place, *_) = appealrules.rules_for(line, "kommune", "service_type:klage-paa-barnehagetilbudet", ["53", "10"])
+    (own,) = appealrules.rules_for(line, "kommune", "service_type:barnehageplass", ["16", "10"])
+    for rule in (place, own):
+        deadline, body = rule["deadline"], rule["body"]
+        assert "stopper fristen" in deadline["answer_nb"] and "ny frist" in deadline["answer_nb"].lower()
+        assert {(p["section"], p["quote"]) for p in deadline["passages"]} >= {("9", "Krav om begrunnelse etter § 4 avbryter fristen."), ("9", "Ny frist løper fra det tidspunkt søkeren har mottatt begrunnelsen.")}
+        assert [p["section"] for p in deadline["passages"]][-1] == "4" and {p["document"] for p in deadline["passages"]} == {"FOR-2005-12-16-1477"}
+        # no act in the packs says which body that is for admission (barnehageloven § 17 takes forvaltningsloven § 28 out), so the page says so and names none
+        assert body["answer_nb"] == "Kommunens klageorgan. Forskriften sier ikke hvilket organ i kommunen det er." and [p["section"] for p in body["passages"]] == ["8"]
+        assert rule["written_on"] == "2026-12-29" and rule["generated_by"] == {"model": "Claude Opus", "version": "5.5"}
+
+
+def test_the_kommune_decides_on_the_extra_month_after_a_change_of_owner():
+    """Alkoholloven § 1-10 first paragraph: three months on the old licence, and the kommune may give one more (issue #1216)."""
+    line = committed()["appeal-lov-1989-06-02-27"]
+    _, owner, _ = appealrules.rules_for(line, "kommune", "service_type:endring-av-bevilling", ["1-7c", "1-10"])
+    assert "eierskifte" in owner["about_nb"] and owner["body"]["answer_nb"].startswith("Statsforvalteren")   # the complaint still goes as before
+    assert "er det kommunen som kan gi deg lov" in owner["also"]["answer_nb"] and "én måned til" in owner["also"]["answer_nb"]
+    assert [p["section"] for p in owner["also"]["passages"]] == ["1-10", "1-10"] and "kan kommunen gi tillatelse" in owner["also"]["passages"][1]["quote"]
+    assert "1-10" in line["read_sections"] and appealrules.line_faults([line]) == [(k, "the general rule is not there") for k in appealrules.LEVELS]
+
+
 def test_a_rule_written_later_has_its_own_day_and_the_rest_of_the_line_keeps_the_lines(tmp_path: Path):
     lines = committed()
     for name in ("appeal-lov-1989-06-02-27", "appeal-for-2005-06-08-538", "appeal-lov-2005-06-17-64"):
-        assert lines[name]["written_on"] == "2026-12-27" and {r["written_on"] for r in lines[name]["rules"] if "written_on" in r} == {"2026-12-28"}
+        assert lines[name]["written_on"] == "2026-12-27" and {r["written_on"] for r in lines[name]["rules"] if "written_on" in r} <= {"2026-12-28", "2026-12-29"}
+        assert all(r.get("generated_by", lines[name]["generated_by"])["version"] == ("5.5" if r.get("written_on") == "2026-12-29" else "5.6") for r in lines[name]["rules"])
     later = "2026-12-30"
     of = lambda day: (*LINES[:2], {**LINE, "rules": [{"levels": ["kommune"], "body": BODY}, {"levels": ["kommune"], "body": BODY, "about_nb": "Gebyr", "written_on": day}]})  # noqa: E731
     rows = [r for r in built(tmp_path, of(later)).rows("service_type_appeal") if r["service_type_id"] == TYPE]
@@ -357,6 +383,21 @@ def test_the_block_tells_the_acts_own_rule_the_general_one_and_what_is_not_known
     assert own == "Statsforvalteren.Står i Prøveloven § 3." and usual == "3 uker.Den vanlige regelen. KI fant ingen egen regel i Prøveloven. Se Forvaltningsloven § 29."
     assert unknown == "Vet ikke. Det er kommet en paragraf om klage som KI ikke har lest ennå. Se Prøveloven § 3." and "Loven bak tjenesten kan ha egne regler." in text(block)
     assert "«Vedtaket kan påklages til statsforvalteren.»" in text(find(block, "details")[0]) and "Den gjelder ikke ennå" in text(block) and "#section/section%3Ax%3A3" in {a["attrs"]["href"] for a in find(block, "a")}
+
+
+@needs_node
+def test_the_mark_names_every_model_and_day_that_wrote_a_rule_in_the_block():
+    """A rule written later, or by another model, is not marked with the first rule's model and day (issue #1216)."""
+    later = {**RULE, "about": "Gebyr", "generated_by": {"model": "testmodell", "version": "2"}, "written_on": "2026-12-29"}
+    assert text(render("appealNode", {**DATA, "rules": [RULE, later, RULE]})).startswith("Oppsummert av KI testmodell 1, 22.12.2026; testmodell 2, 29.12.2026 Ikke validert")
+    assert text(render("appealNode", DATA)).startswith("Oppsummert av KI testmodell 1, 22.12.2026 Ikke validert")
+
+
+def test_the_ordinary_page_names_every_model_and_day_too(tmp_path: Path):
+    lines = (*LINES[:2], {**LINE, "rules": [{"levels": ["kommune"], "body": BODY}, {"levels": ["kommune"], "body": BODY, "about_nb": "Gebyr", "written_on": "2026-12-29", "generated_by": {"model": "testmodell", "version": "2"}}]})
+    export(load(built(tmp_path, lines).write(tmp_path / "builds"), tmp_path / "served"), tmp_path / "dist")
+    page = (tmp_path / "dist" / "les" / "tjeneste" / "proving.html").read_text("utf-8")
+    assert "Oppsummert av KI (testmodell 1, 22.12.2026; testmodell 2, 29.12.2026)." in page
 
 
 @needs_node

@@ -710,6 +710,7 @@ function layout(jump) {
     }
     anim = jump || calm ? 1 : 0;
     if (A.sim) $("say").replaceChildren(el("b", {}, simName() + ", " + A.yr(S.t)), words);
+    else if (!isX()) $("say").replaceChildren(); // the words of the picture one came from belong to that picture
     wake();
     return;
   }

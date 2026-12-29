@@ -235,3 +235,10 @@ def test_no_page_changes_the_first_letter_of_words_a_service_may_lack():
         for line in path.read_text("utf-8").splitlines():
             for at in re.finditer(r"lowerFirst\((\w+)\.recipients\)", line):
                 assert f"{at[1]}.recipients ?" in line[: at.start()], f"{path.name}: a service without recipients stops this page"
+
+
+def test_the_workbench_says_that_asking_for_reasons_stops_the_deadline_for_a_place_in_barnehage():
+    """Forskrift 2005-12-16-1477 § 9: «Krav om begrunnelse etter § 4 avbryter fristen.» (issue #1216)."""
+    rules = run("CITIZEN_OWN_RULES['service_type:barnehageplass'].rules")
+    (stop,) = [r for r in rules if "avbryter fristen" in r[1]]
+    assert stop[0] == "section:2005-12-16-1477:paragraf-10" and stop[1].endswith("Ny frist løper fra det tidspunkt søkeren har mottatt begrunnelsen.") and stop[2].startswith("Ber du om begrunnelse, stopper fristen.")

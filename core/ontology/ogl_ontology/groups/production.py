@@ -4,13 +4,23 @@
 list is this project's own and no person who knows the field has gone through it.
 
 * ``operations`` (1000 kroner): the cost of running the service. SSB's own production plus what is bought in place of it (AGD4 and
-  AGD51 in table 12367). Transfers are not in it: they are money passed on. Where SSB counts what was paid out, that count is taken
+  AGD51 in table 12367). Transfers are not in it: they are money passed on. For each function the two are never taken to be more than
+  SSB's gross running expenditure less transfers (AGD10 less AG34). By SSB's definitions (Klass 840), in the kommune with its
+  enterprises AGD10 leaves out what the enterprises and intermunicipal units sell to their owner (arts 775, 780, 880, 895) and AGD4
+  and AGD51 do not, so that their sum can count such a sale twice. For the kommune alone the two sides are the same. Where SSB counts what was paid out, that count is taken
   off instead: the introduksjonsprogram and the kvalifiseringsprogram book the payout as wages, and about 80 kommuner let another
   kommune pay their sosialhjelp and book it all as a service they buy, so that the payout cannot be seen in their accounts.
   Where that count is larger than all the kommune spent, the two do not fit together: ``operations`` is then empty.
 * ``spent`` (1000 kroner): the same before that count is taken off, so that a sum of many kommuner can be made without leaving out
   those whose figures do not fit, which would make the rest look dearer than they are.
 * ``payouts`` (1000 kroner): what the kommune paid to people in the scheme.
+* ``refunds`` (1000 kroner): what the kommune got back from the state, fylkeskommuner and other kommuner on the service's functions
+  (AG9, refunds from other public bodies, not sick pay). It is shown beside the running cost and is **not** taken off it: a kommune
+  that runs a service for its neighbours and is paid back for it has the whole service in its running cost. It is not a part of the
+  running cost either: AG9 also holds refunds of what was paid out, and can then be larger than the running cost.
+* ``produced`` and ``ceiling`` (1000 kroner): own production and purchases as counted, and SSB's gross less transfers (AGD10 - AG34)
+  on the service's functions, so that a check can hold the one under the other. ``ceiling`` is empty when SSB gives no gross. Where SSB
+  books transfers below nought (a correction), own production and purchases may be above AGD10 itself, as in SSB's own sum.
 * ``count`` and ``kroner_per_unit``: how many cases, applications, children or users SSB counts, and operations divided by that.
 * ``problem`` says why a figure is not there, and nothing is guessed in its place.
 
@@ -68,6 +78,14 @@ def counts_of(record: Mapping[str, Any], users: Sequence[Mapping[str, Any]]) -> 
     return found
 
 
+def _produced(amounts: Mapping[str, Any]) -> int:
+    """Own production and what is bought in place of it on one function, never more than SSB's gross less transfers (AGD10 - AG34) where SSB gives the gross."""
+    produced = (amounts.get("own") or 0) + (amounts.get("bought") or 0)
+    if amounts.get("gross") is None:
+        return produced
+    return min(produced, amounts["gross"] - (amounts.get("transfers") or 0))
+
+
 def lines(record: Mapping[str, Any], users: Sequence[Mapping[str, Any]] = (), residents: int | None = None, services: Sequence[Mapping[str, Any]] | None = None) -> list[dict[str, Any]]:
     """One line per service for one kommune."""
     counts, out = counts_of(record, users), []
@@ -78,10 +96,12 @@ def lines(record: Mapping[str, Any], users: Sequence[Mapping[str, Any]] = (), re
         def total(part: str, functions: Sequence[str] = service["functions"]) -> int:
             return sum((record["amounts"].get(f) or {}).get(part) or 0 for f in functions)
 
-        spent = operations = total("own") + total("bought")
+        spent = operations = produced = sum(_produced(a) for a in amounts)
         payouts, wages, problem = None, total("wages"), None
+        refunds = total("refunds") if any(a.get("refunds") is not None for a in amounts) else None
+        ceiling = total("gross") - total("transfers") if all(a.get("gross") is not None for a in amounts) else None
         if not known:
-            spent = operations = wages = None
+            spent = operations = wages = refunds = produced = ceiling = None
             problem = NO_ACCOUNTS
         elif service["payout_cell"]:
             spent += total("transfers", service["payout_functions"])
@@ -108,6 +128,6 @@ def lines(record: Mapping[str, Any], users: Sequence[Mapping[str, Any]] = (), re
                     problem = problem or OTHER_YEAR
         if problem is None and service["count_cells"]:
             problem = NOTHING_SPENT if operations is not None and operations <= 0 else NO_COUNT if not count else None
-        out.append({"id": service["id"], "spent": spent, "operations": operations, "payouts": payouts, "wages": wages, "count": count,
+        out.append({"id": service["id"], "spent": spent, "operations": operations, "payouts": payouts, "wages": wages, "refunds": refunds, "produced": produced, "ceiling": ceiling, "count": count,
                     "kroner_per_unit": round(operations * 1000 / count) if problem is None and count else None, "problem": problem})
     return out

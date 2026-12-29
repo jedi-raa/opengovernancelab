@@ -91,7 +91,7 @@ OTHER_KINDS = {decisionsheet.KIND: decisionsheet.KIND, kommunebrief.KIND: kommun
                "service_type_description": "service_type_description", "service_type_source": "service_type_source", "service_type_field": "service_type", "kommune_service": "service_type_kommune", "state_service": "service_type_state", "state_service_more": "state_service_more", "state_service_basis": "state_service_more", "appeal_rule": "service_type_appeal", "service_type_catalogue_service": "service_type_catalogue_service",
                "section_service_tie": "section_service_tie", "service_count_tie": "service_count",
                "budget_tie": "budget_tie", "lab_case": "lab_case", "lab_case_section": "lab_case_section", "scenario_law": "scenario_law",
-               circularrequirements.KIND: "circular_requirement", "change_brief": "change_text", "change_pattern": "change_text", READING: READING, DOUBT: DOUBT, "service_prototype": "service_prototype", "rule_fault": "rule_fault", "simulator_assumption": "simulator_assumption", "simulator_plan": "simulator_plan", "simulator_event": "simulator_event", "simulator_floor": "simulator_floor"}
+               circularrequirements.KIND: "circular_requirement", "change_brief": "change_text", "change_pattern": "change_text", READING: READING, DOUBT: DOUBT, "service_prototype": "service_prototype", **{kind: kind for kind in ("life_event", "life_event_service", "simplification_proposal")}, "rule_fault": "rule_fault", "simulator_assumption": "simulator_assumption", "simulator_plan": "simulator_plan", "simulator_event": "simulator_event", "simulator_floor": "simulator_floor"}
 
 MODEL_TEXT = Table(
     name="model_text", sources=(INPUT, "law_graph"),
@@ -192,6 +192,10 @@ NOT_THROUGH_THE_GATE: dict[str, str] = {
            "steps/buildingchecklists.py looks the quote up word for word and holds every line unreviewed, with both models and the day.",
     "service_prototype": "a demo of a service (issue #638): how it was built and what was missing, and nothing about what the law says. steps/prototypes.py holds every row unreviewed, "
                          "with model, version and day.",
+    "life_event": "something that happens in a life: words for it, what one needs and a question to work on. It says nothing about the law. steps/lifeevents.py holds every row unreviewed.",
+    "life_event_service": "which service one meets in a life event and what it asks of the person. The sections it reaches are the service's own. steps/lifeevents.py holds every row unreviewed.",
+    "simplification_proposal": "a proposal to make a life event simpler: a wish for how it could be, not what the law says. steps/lifeevents.py holds every row unreviewed.",
+    "life_event_count": "SSB's figure for how many a life event happens to: the model only chose which figure, and what to call those who are counted. steps/lifeevents.py holds every row unreviewed.",
     "rule_fault": "a possible fault in a rule: what the source says, what it does not fit with, and a correction. It says that a rule is wrong and names acts that are repealed, which the "
                   "gate refuses, so it has rules of its own, ogl_publish.rulefaults. steps/rulefaults.py looks the words up in the build and holds every row unreviewed, with both models and the day.",
     "simulator_assumption": "what SIM Norge takes for granted where no source has a figure: numbers with what each is and why, and nothing about what the law says. steps/simulator.py holds every row "
@@ -239,6 +243,8 @@ MARKS_HELD_BY: dict[str, str] = {
     READING: "building checklists: every reading and every doubt is unreviewed and says which model wrote it and when",
     DOUBT: "building checklists: every reading and every doubt is unreviewed and says which model wrote it and when",
     "service_prototype": "service prototypes: every row is unreviewed and says which model wrote it and when",
+    **{kind: f"life events: every row of {kind} is unreviewed and says which model wrote it and when" for kind in ("life_event", "life_event_service", "simplification_proposal")},
+    "life_event_count": "life events: every row of life_event is unreviewed and says which model wrote it and when",  # it carries the marks of its event
     "rule_fault": "rule faults: every row is unreviewed and says which models wrote and checked it, and when",
     "service_type": "services: every service type is a line of the drafts given with --model-drafts, and says which model wrote it and when",
     "service_type_source": "services: every source of a service is unreviewed and says what made the entry, and which model placed it and when",

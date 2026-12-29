@@ -97,7 +97,7 @@ def test_what_the_states_services_ask_for_is_in_the_list_too():
     for read in (entry.state_services.ages, entry.simulation.ages):   # these stop at the first missing figure, and the fake has some in every table
         def whole(url):
             answer = ssb(url)
-            return {**answer, "value": [1] * len(answer["value"]), "dimension": {**answer["dimension"], "Alder": {"category": {"index": {str(n): n for n in range(len(ELSE))}}}}}
+            return {**answer, "value": [1] * len(answer["value"]), "dimension": {**answer["dimension"], "Alder": {"category": {"index": {str(n): n for n in range(answer["size"][answer["id"].index("Alder")])}}}}}
         read(AT, whole)
     listed = {pxweb.data_url(table, selection) for table, selection in together.wanted()}
     assert len(ssb.asked) > 100 and [url for url in ssb.asked if url not in listed] == []

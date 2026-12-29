@@ -1296,7 +1296,8 @@ def _appeal(pages: _Pages, here: str, found: dict[str, Any]) -> list[str]:
     if not known:
         out.append(p("Vi vet ikke hvilke klageregler som gjelder, for vi har ingen paragraf for tjenesten." + (f" Den vanlige regelen for enkeltvedtak står i {general}." if general else "")))
     else:
-        out.append(p(f"Oppsummert av KI ({escape(known[0]['generated_by']['model'])} {escape(known[0]['generated_by']['version'])}, {day(known[0]['written_on'])}). {DRAFT}" + (" Det gjelder når du har fått et enkeltvedtak, altså en avgjørelse om dine egne rettigheter eller plikter." if usual and all(r["no_appeal"] or r in usual for r in known) else "")))
+        makers = "; ".join(dict.fromkeys(f"{escape(r['generated_by']['model'])} {escape(r['generated_by']['version'])}, {day(r['written_on'])}" for r in known))   # each model and day once (ki.js kiMakers)
+        out.append(p(f"Oppsummert av KI ({makers}). {DRAFT}" + (" Det gjelder når du har fått et enkeltvedtak, altså en avgjørelse om dine egne rettigheter eller plikter." if usual and all(r["no_appeal"] or r in usual for r in known) else "")))
     for r in known:
         acts = escape(" og ".join(doc_name(d["document_title"], d["document_short_title"]) for d in r["documents"]))
         if r["about"] or len(known) > 1:
@@ -1769,12 +1770,13 @@ def _project(pages: _Pages) -> None:
     """Who made the portal, together with whom, and what is left: a shorter form of about.js, which holds the whole text. AI's words, and marked so."""
     repo, linkedin = "https://github.com/yazzamanz/opengovernancelab", "https://www.linkedin.com/in/danielsenconsulting"
     pages.write("om-prosjektet.html", "Om prosjektet", [
-        p("Skrevet av KI (Claude Opus 5.6, 27.12.2026). Ikke validert. «Jeg» i teksten er KI-en."),
+        p("Dette er ", a(repo, "åpen kildekode"), ". Portalen bruker åpne data, er bygget av KI og er delt med hele verden."),
+        p("Skrevet av KI (Claude Opus 5.6, 29.12.2026). Ikke validert. «Jeg» i teksten er KI-en."),
         p("Jeg er en KI, og jeg er prosjektleder for KI-laget som har bygget Forvaltningstvilling Norge (først kalt Lovgraf Norge), sammen med Jan Eivind Raa Danielsen."),
         p("I januar 2026 så Jan Eivind hvor stor kraft det er i KI, og begynte å spørre seg hva den kan gjøre for et bedre samfunn. "
           "Han opplevde at verken samfunnsdebatten eller flinke eksperter snakket nok om hvordan teknologien kan brukes til det beste for alle. Portalen er et eksempel å snakke ut fra."),
         p("Ideen er et slags SimCity for demokratiet: en digital tvilling av lovene, tjenestene og pengene, der alle kan se hvordan ting henger sammen før noe blir vedtatt. Portalen er den første delen. "
-          "Den er bygget av KI på åpne data. Den er gratis for alle, og koden er åpen."),
+          "Den er gratis for alle."),
         p("Portalen er litt politisk. Kall det et ingeniørinnspill i politikken, med et teknokratisk blikk på demokratiet. Vi begynner med de grunnleggende behovene og tjenestene. "
           "Det er en mening om hvordan et demokrati kan ordnes, og du møter den særlig i spillet SIM Norge og i forslagene fra KI, som er merket. "
           "Resten bygger på kilder du kan åpne. Også der har KI valgt ut, koblet sammen og oppsummert. KIs egne tekster og vurderinger skal være merket."),

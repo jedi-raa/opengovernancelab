@@ -20,6 +20,7 @@ import sqlite3
 import sys
 import threading
 import traceback
+from collections import defaultdict
 from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass, replace
 from datetime import date
@@ -771,6 +772,7 @@ HEARINGS_READING = ("Whether a hearing may concern kommuner is this project's ow
                     "service in the project's draft list, and names of laws where its readers marked at least ten sections that may put a duty on a kommune. Nobody has "
                     "reviewed it and how often it is right is not measured. A title is short: a hearing without a sign can still concern kommuner. "
                     "The ministries' consultations from a saved list have no short text, so for them only the title was searched. "
+                    "A word for a service carries the KOSTRA functions of its service type that are in SSB's own list, with SSB's names; which functions a service type has is the same draft. "
                     "A consultation is also marked when a language model's summary of a kommune takes it up as a change or a decision there; ``cited_by`` names those summaries, and nobody has reviewed them.")
 HEARINGS_STATEMENTS = {"link_class": "candidate", "review_status": "unreviewed"}
 HEARING_SIGNS = ("kommune_words", "service_words", "laws")
@@ -782,7 +784,8 @@ def _hearing(row: Mapping[str, Any]) -> dict[str, Any]:
 
 
 def hearing_tables(db: sqlite3.Connection) -> tuple[str, ...]:
-    return tuple(t for t in ("storting_hearing", "ministry_consultation", "kommune_brief") if _has_table(db, t))
+    # SSB's list of KOSTRA functions is a source of the answer too: a service word carries the functions from it (issue #1164).
+    return tuple(t for t in ("storting_hearing", "ministry_consultation", "kommune_brief", "kostra_function", "kostra_function_fylkeskommune") if _has_table(db, t))
 
 
 _NOU = re.compile(r"\bNOU\s*((?:19|20)\d\d)\s*:\s*(\d+)\b")
@@ -1695,7 +1698,11 @@ def kommuner(request: Request) -> Answer:
 
 
 PRODUCTION_IS = ("Running cost is what the kommune spent on producing the service in the accounting year: its own production and what it bought in place of it "
-                 "(SSB's KOSTRA, table 12367, the kommune with its enterprises). Payouts to people stand apart and are not in it. Which KOSTRA functions make "
+                 "(SSB's KOSTRA, table 12367, the kommune with its enterprises). Those two are never taken to be more than SSB's gross running expenditure less transfers "
+                 "(AGD10 less AG34), so that what the kommune and its enterprises sell to each other is not counted twice. Payouts to people stand apart and are not in it. "
+                 "Refunds from the state, fylkeskommuner and other kommuner (AG9) are not taken off, and are given beside it: a kommune that runs a service "
+                 "for its neighbours and is paid back has the whole service in its running cost. The refunds are not a part of the running cost: they can be refunds of "
+                 "what was paid out, and then larger than it. Which KOSTRA functions make "
                  "up a service, what is a payout and what is counted, is this project's own list, and nobody who knows the field has reviewed it. The "
                  "cost of administration is shown by itself and is not spread over the services, so what a service costs in full is higher. The "
                  "national figure is the sum of the kommuner whose payouts are known.")
@@ -2161,8 +2168,13 @@ def consequences(request: Request) -> Answer:
     for of in documents:
         parts.update(held.of(of))
     places = consequence.places_in(request.db, document) if document else consequence.places_of(request.db, sections)
-    return Answer(consequence.answer_of(parts, sections, places, section_services_of(request.db)["services"], documents, whole=bool(document)),
-                  consequence.tables(request.db), statements=CURATED_TYPES, caveats=consequence_caveats())
+    answer = consequence.answer_of(parts, sections, places, section_services_of(request.db)["services"], documents, whole=bool(document))
+    # The page names the regulation or section a further service is reached through (issue #1168).
+    through = sorted({row["through_document_id"] for row in answer["further"]})
+    titles = {r[0]: (r[1], r[2]) for r in request.db.execute(f'SELECT id, title, short_title FROM "document" WHERE id IN ({", ".join("?" * len(through))})', through)}   # noqa: S608  (question marks alone)
+    for row in answer["further"]:
+        row["through_title"], row["through_short_title"] = titles.get(row["through_document_id"], (None, None))
+    return Answer(answer, consequence.tables(request.db), statements=CURATED_TYPES, caveats=consequence_caveats())
 
 
 def consequence_caveats() -> tuple[str, ...]:
@@ -3080,6 +3092,36 @@ def service_prototypes(request: Request) -> Answer:
     if not _has_table(request.db, "service_prototype"):
         raise ApiError(404, "this build has no demos of services")
     return Answer(service_prototypes_of(request.db), PROTOTYPE_TABLES, statements=PROTOTYPE_STATEMENTS, caveats=(PROTOTYPES_ARE,))
+
+
+LIFE_EVENT_TABLES = ("life_event", "life_event_service", "simplification_proposal", "life_event_count", "life_event_link", "service_type")
+LIFE_EVENTS_ARE = ("A language model chose the life events, wrote what one needs, read what each service asks of a person and proposed how each could be simpler. No professional has checked it, nobody has measured it, and not everyone meets "
+                   "every service. How many an event happens to is SSB's figure, and which figure belongs to which event is the model's choice. An event without a figure is one no figure was found for.")
+LIFE_EVENT_STATEMENTS = {"link_class": "suggested", "review_status": "unreviewed", "meaning": "life events, what they ask of people and proposals to make them simpler, by a language model; for people to judge"}
+
+
+def life_events_of(db: sqlite3.Connection) -> list[dict[str, Any]]:
+    """Every life event from birth to death, with the services one meets, SSB's count, the proposals with their prototypes, and all it reaches."""
+    read = lambda table, order, *columns: [dict(r, **{c: json.loads(r[c]) for c in columns if r[c] is not None}) for r in map(dict, db.execute(f'SELECT * FROM "{table}" ORDER BY {order}'))]  # noqa: E731
+    labels = dict(db.execute('SELECT id, label FROM "service_type"'))
+    services, proposals, links = defaultdict(list), defaultdict(list), defaultdict(lambda: defaultdict(list))
+    for r in read("life_event_service", "id", "information", "generated_by"):
+        services[r.pop("life_event_id")].append({**r, "label": labels[r["service_type_id"]], "usual": bool(r["usual"])})
+    for r in read("simplification_proposal", "id", "questions", "prototypes", "generated_by"):
+        proposals[r.pop("life_event_id")].append(r)
+    for r in read("life_event_link", "life_event_id, to_kind, to_id", "through", "by_section"):
+        if r["to_kind"] not in ("service_type", "simplification_proposal"):   # both stand in full beside the links
+            links[r["life_event_id"]][r["to_kind"]].append({"id": r["to_id"], "through": r["through"], "by_section": r["by_section"]})
+    counts = {r.pop("life_event_id"): r for r in read("life_event_count", "life_event_id", "generated_by")} if _has_table(db, "life_event_count") else {}
+    return [{**e, "count": counts.get(e["id"]), "services": services[e["id"]], "proposals": proposals[e["id"]], "links": links[e["id"]]}
+            for e in read("life_event", "typical_age, id", "needs", "priority_list", "generated_by")]
+
+
+def life_events(request: Request) -> Answer:
+    """What happens to people from the first day to the last, and all that is tied to it (the owner, 29 December 2026)."""
+    if not _has_table(request.db, "life_event"):
+        raise ApiError(404, "this build has no life events")
+    return Answer(life_events_of(request.db), LIFE_EVENT_TABLES, statements=LIFE_EVENT_STATEMENTS, caveats=(LIFE_EVENTS_ARE,))
 
 
 STATE_MORE_TABLES = ("state_service_more", "section", "document")
@@ -4602,6 +4644,8 @@ NORWEGIAN: dict[str, str] = {
                      "oppføring i et register, og det står ved tjenesten. KI har også lett etter paragrafene. Der det ikke står noen, fant den ingen. Det betyr ikke at tjenesten mangler hjemmel."),
     FORM_PREVIEWS_ARE: ("En forhåndsvisning er tegnet ut fra definisjonen eieren av skjemaet har publisert i Altinn, slik den var den dagen den ble hentet. Den er ikke skjemaet og kan ikke sendes. Et felt som bare vises etter "
                         "visse svar, er merket, men regelen står ikke her. Lister skjemaet henter for den som er logget inn, er ikke med."),
+    LIFE_EVENTS_ARE: ("KI har valgt livshendelsene, skrevet hva man trenger, lest hva hver tjeneste ber om, og foreslått hvordan det kan bli enklere. Ingen fagperson har kontrollert det, ingen har målt det, og ikke alle møter alle tjenestene. "
+                      "Hvor mange en hendelse gjelder, er SSBs tall, og KI har valgt hvilket tall som hører til. En hendelse uten tall er en vi ikke har funnet tall for."),
     PROTOTYPES_ARE: ("En demo er bygd av KI fra byggegrunnlaget for en tjeneste, eller fra lov og veiledere, for å vise hva de er nok til. Sakene i den er oppdiktet, ingen fagperson har kontrollert reglene, "
                      "og ingen kan bruke den som en tjeneste. At den består testtilfellene, sier bare at den gir svarene som er skrevet ned for dem. De fleste av svarene har også KI skrevet."),
     WHO_CAN_CHANGE_IS: ("For en lov er svaret Stortinget, med Grunnlovens egne ord. For en forskrift er svaret det paragrafene den bygger på, selv sier: Et program finner setningene som lar noen gi forskrift, og gjengir dem ord for ord. "
@@ -4892,6 +4936,7 @@ NORWEGIAN: dict[str, str] = {
                        "til liste, og navn på lover der prosjektets lesere har merket minst ti paragrafer som kan gi kommuner en plikt. Ingen har gått gjennom det, og det er ikke "
                        "målt hvor ofte det stemmer. Titler er korte: en høring uten treff kan likevel angå kommuner. "
                        "Departementenes høringer fra en lagret liste har ingen omtale, så der er bare tittelen lest. "
+                       "Et ord for en tjeneste har med seg tjenestens KOSTRA-funksjoner som står i SSBs egen liste, med SSBs navn. Hvilke funksjoner en tjeneste har, er det samme utkastet. "
                        "En høring er også merket når KI har tatt den med i oppsummeringen av en kommune, som en endring eller et valg der. Da står det hvilke kommuner. Heller ikke det er validert."),
     EU_CHANGES_ARE: ("En rettsakt her er vedtatt i EU de siste tre årene, EUs egne data merker den som relevant for EØS, og ingen lov eller sentral forskrift i dataene våre lenker til den. Den står her fordi den er "
                      "vedtatt av Europaparlamentet og Rådet, eller fordi den endrer eller opphever en EU-rettsakt som en norsk lov eller forskrift sier at den gjennomfører. EU-kommisjonens detaljregler som ikke gjør noen av delene, er ikke med."),
@@ -4943,7 +4988,9 @@ NORWEGIAN: dict[str, str] = {
                        "Forslaget er regjeringens fra oktober. Departementet fant senere en feil i det, og rettelsen står på en egen linje. Penger staten deler ut i løpet av året, er ikke med. "
                        "Tilskuddet er ikke sammenlignet med årets, fordi oppgaver og skatt kan ha endret seg."),
     PRODUCTION_IS: ("Drift er det kommunen brukte på å lage tjenesten i regnskapsåret: det den gjorde selv, og det den kjøpte i stedet (SSBs KOSTRA, tabell "
-                    "12367, kommunen med foretakene sine). Det som er betalt ut til folk, står for seg og er ikke med i driften. Hvilke regnskapsposter som hører til en "
+                    "12367, kommunen med foretakene sine). Det den gjorde selv og kjøpte, er aldri satt høyere enn SSBs brutto driftsutgifter minus overføringer, så salg mellom "
+                    "kommunen og foretakene ikke telles to ganger. Det som er betalt ut til folk, står for seg og er ikke med i driften. Refusjoner fra staten, fylkeskommuner og andre "
+                    "kommuner er ikke trukket fra, og vises ved siden av: en kommune som driver en tjeneste for nabokommuner og får betalt, har hele tjenesten i sin drift. Refusjonen er ikke en del av driften: den kan gjelde det som er betalt ut, og være større enn driften. Hvilke regnskapsposter som hører til en "
                     "tjeneste, hva som er utbetaling, og hva som er talt, er vårt eget oppsett. Ingen som kjenner fagfeltet, har gått gjennom det. "
                     "Administrasjonen vises for seg og er ikke fordelt på tjenestene, så den fulle kostnaden for en tjeneste er høyere. Tallet for landet er "
                     "summen av kommunene der utbetalingen er kjent."),
@@ -5226,6 +5273,7 @@ NORWEGIAN_SHORT: dict[str, str] = {
     CHECKLIST_DOUBTS_ARE: "Der KI stiller spørsmål ved en hjemmel, er det en analyse fra KI som ingen har validert.",
     STATE_MORE_ARE: "KI har skrevet tjenestene, ingen har validert dem, og en tjeneste uten paragraf hos oss kan likevel ha hjemmel.",
     FORM_PREVIEWS_ARE: "Forhåndsvisningen er tegnet ut fra eierens egen definisjon i Altinn, og er ikke selve skjemaet.",
+    LIFE_EVENTS_ARE: "KI har valgt hendelsene og lest hva de krever, tallene er SSBs, og ingen fagperson har validert dem.",
     PROTOTYPES_ARE: "Demoene er bygd av KI, sakene er oppdiktet, og ingen fagperson har kontrollert reglene.",
     WHO_CAN_CHANGE_IS: "Setningene er lovens egne, funnet av et program og ikke validert, og makten kan være gitt videre til andre.",
     ROLE_BRIEFS_ARE: "Oppsummeringen er skrevet av KI og ikke validert, og ingen i rollen er intervjuet.",
@@ -5391,6 +5439,8 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/building-checklists", "DiBK's national checklists for building permits, each point with the places in the law it names as a language model read them, and the points where a language model "
           "finds that the place is about something else, unreviewed (issue #637)", building_checklists, (), CHECKLIST_TABLES),
     Route("/v1/sections/{id}/checklist-points", "The checklist points for building permits that name a section, read by a language model, unreviewed", section_checklist_points, (), CHECKLIST_TABLES),
+    Route("/v1/life-events", "Life events from birth to death, by a language model, unreviewed: the services one meets and what each asks, SSB's count, proposals to make them simpler with their prototypes, "
+          "and the sections, forms, solutions, demos and possible faults each reaches", life_events, (), LIFE_EVENT_TABLES),
     Route("/v1/service-prototypes", "Demos of services built by a language model, with invented cases: how many test cases each passes, what was missing and what a professional must settle (issue #638)",
           service_prototypes, (), PROTOTYPE_TABLES),
     Route("/v1/sections/{id}/change-alternatives", "What a language model says an alternative could be for this section, and what speaks for and against it, unreviewed, each claim with the sections it cites (issue #202)",

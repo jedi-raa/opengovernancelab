@@ -9,7 +9,7 @@ const QS = {
       a: "Se hvor andelen over 80 år vokser mest, hvor mange som får hjelp i dag, hva det koster, og om kommunen har penger å gå på.",
       view: "Kart",
       m: "old",
-      sort: "80+ i 2040",
+      sort: "80+ i 2026",
       cols: [
         "80+ i 2026",
         "80+ i 2040",
@@ -197,8 +197,9 @@ const QS = {
       a: "Bare lovene. De med mest under seg står øverst, med forskrifter, tjenester, brukere og kommuner som må følge etter.",
       view: "Flater",
       kinds: ["Lov"],
-      sort: "Forskrifter",
+      sort: "Står under",
       cols: [
+        "Står under",
         "Forskrifter",
         "Veiledere",
         "Tjenester",
@@ -287,7 +288,7 @@ const QS = {
         return [iso(TODAY), iso(NY + 59)];
       },
       sort: "Dag",
-      cols: ["Hva skjer", "Type", "Tjenester", "Skjemaer", "Største brukergruppe", "Kommuner som bruker den", "Departement", "Dag"],
+      cols: ["Hva skjer", "Departement", "Type", "Dag", "Tjenester", "Skjemaer", "Største brukergruppe", "Kommuner som bruker den"],
       act: ["nyttar"],
     },
     {

@@ -398,6 +398,9 @@ function halfLoaded() {
 }
 // "Hopp til hovedinnhold" leads to the content of the view the reader is on. "#view" is not the address of a view, so the link is
 // not followed: the address and the view stay, and the focus and the scroll go to the content (issue #978).
+// The logo's drawing leads to the code on GitHub (the owner, 29 Dec 2026), and the name beside it to "Tvillingen". el() makes the link, as every link out.
+{ const drawn = document.querySelector(".brand .code"), says = "Åpen kildekode: se koden på GitHub";
+  if (drawn) drawn.replaceWith(el("a", { class: "code", href: REPO, title: says, "aria-label": says }, [...drawn.childNodes])); }
 document.querySelector("a.skip").addEventListener("click", event => { event.preventDefault(); view.focus({ preventScroll: true }); view.scrollIntoView(); });
 // The Twin comes when it is opened the first time (issue #1072). It lies over the page, which stays as it is while the Twin is fetched; a line
 // at the foot of the screen says that it is on its way.
@@ -493,7 +496,7 @@ function route() {
     : name === "om-prosjektet" ? projectView()
     : name === "outdated-references" ? outdatedView(args.join("/"))
     : name === "personvern" ? privacyView()
-    : name === "produksjon" ? productionView(args[0])
+    : name === "produksjon" ? later("figures", () => productionView(args[0]))
     : name === "regelide" ? regelideView()
     : name === "reporting" ? reportingView()
     : name === "screening" ? screeningView(args[0], null)
@@ -507,7 +510,7 @@ function route() {
     : name === "service-areas" ? serviceAreasView()
     : name === "service-type" ? serviceTypeView(args[0])
     : name === "service-types" ? serviceTypesView(...args)
-    : name === "simnorge" ? (args[0] === "ressurser" ? naturalResources.open() : later("sim", () => args[0] === "gulvet" ? floorPage.open(args.slice(1)) : simPage.open(args[0], args.slice(1))))
+    : name === "simnorge" ? (args[0] === "ressurser" ? later("figures", () => naturalResources.open()) : later("sim", () => args[0] === "gulvet" ? floorPage.open(args.slice(1)) : simPage.open(args[0], args.slice(1))))
     : name === "slik-er-det-bygget" ? builtView()
     : name === "supervision" ? supervisionView()
     : name === "tilgjengelighet" ? accessibilityView()

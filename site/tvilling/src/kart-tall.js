@@ -158,4 +158,4 @@ const BUD = () =>
       out("https://www.stortinget.no/no/Saker-og-publikasjoner/Vedtak/Vedtak/Sak/?did=40037577&p=200450", "Statsbudsjettet 2027"),
     ),
   FD = ["Fiskeridirektoratet", "https://portal.fiskeridir.no/portal/apps/sites/#/yggdrasil"],
-  NVE = ["NVE", "https://www.nve.no/energi/energisystem/vannkraft/vannkraftdatabase/"];
+  NVE = ["NVE", "https://www.nve.no/energi/energisystem/vannkraft/oversikt-over-vannkraft/"];

@@ -18,7 +18,7 @@ BRREG = "Kilde: Brønnøysundregistrene, Oppgaveregisteret."
 LOVTIDEND = "Kilde: Lovdata, Norsk Lovtidend avd. I (Lovdatas åpne data)."
 LOVTIDEND_II = "Kilde: Lovdata, Norsk Lovtidend avd. II (Lovdatas åpne data)."
 STORTINGET = "Kilde: Stortinget, data.stortinget.no (NLOD)."
-SSB = "Kilde: Statistisk sentralbyrå, KOSTRA (tabell 12367, 12368, 12364, 12143, 14522, 11980, 12275, 12003, 11758, 11970, 11975, 12160, 12269, 12292, 12596, 12597, 12870, 13995, 14523, 05973, 11974, 11995, 11996, 12183, 12216, 12559, 12905) og befolkning."
+SSB = "Kilde: Statistisk sentralbyrå, KOSTRA (tabell 12367, 12368, 12364, 12143, 14522, 11980, 12275, 12003, 11758, 11970, 11975, 12160, 12269, 12292, 12596, 12597, 12870, 13995, 14523, 05973, 11974, 11995, 11996, 12183, 12216, 12559, 12905), befolkning og hvor mange livshendelser gjelder (tabell 05540, 05703, 06683, 06726, 06913, 07459, 08145, 09659, 09660, 10914, 11628, 11742, 13086, 13586, 13702, 14821)."
 REGJERINGEN = "Kilde: regjeringen.no"
 SSB_STATE = "Kilde: Statistisk sentralbyrå (statens ansatte, brukere av statlige tjenester, folkemengde og framskriving, og tallene SIM Norge starter fra)."
 SSB_INDICATORS = "Kilde: Statistisk sentralbyrå, KOSTRA (tabell 13124)."
@@ -64,6 +64,7 @@ def _build(args: argparse.Namespace) -> int:
         lawcases,
         lawgraph,
         lawstack,
+        lifeevents,
         linkstatus,
         localregulations,
         markings,
@@ -470,6 +471,7 @@ def _build(args: argparse.Namespace) -> int:
         steps.append(ministryissue.run)  # after the ministries, whose figures and findings it ties each issue to
     if args.service_types:
         steps.append(buildbasis.run)  # after services, KOSTRA functions and rundskriv: it counts what each service has
+        steps.append(lifeevents.run)  # after the solutions, the demos, the faults and SSB's counts: a life event reaches them through its services
     if args.graph_accuracy:
         from .steps import accuracy
 

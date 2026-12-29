@@ -45,12 +45,16 @@ FEWEST_HEARINGS = 50   # a session has some hundred; the build reads the one bef
 # Names of a ministry and of a committee that hold "kommunal" and say nothing of what the matter is about.
 _BODIES = re.compile(r"\bkommunal- og [a-zæøå]+(?:departement|komit[eé])\w*", re.IGNORECASE)
 _KOMMUNE = re.compile(r"(?<!\w)(?:(?:fylkes)?kommun\w*|fylkesting\w*)", re.IGNORECASE)
+# Upper secondary school is the fylkeskommune's (issue #1188), so «skole» and «elever» said of it are not words for grunnskole.
+_UPPER = r"(?:videregående|vidaregåande)"
+_NOT_UPPER_PUPILS = rf"(?!(?: (?:i|på|ved))?(?: den)? {_UPPER} )"
 # A word for a service -> the service type of the project's draft list it belongs to. A word is matched from its start.
 SUBJECTS: tuple[tuple[str, str], ...] = (
     (r"(?:privat)?barnehage\w*", "service_type:barnehageplass"),
-    (r"(?:grunn)?skole(?:n|ne|r|ene|elev\w*|miljø\w*|dag\w*)?|grunnskule\w*|elev(?:er|ene|ane|ar)?|leksehjelp\w*|smågruppe\w*", "service_type:grunnskoleopplaering"),
+    (rf"(?<!videregående )(?<!vidaregåande )(?:grunn)?skole(?:n|ne|r|ene|miljø\w*|dag\w*)?|grunn- og(?= {_UPPER} )|grunnskule\w*|leksehjelp\w*|smågruppe\w*"
+     rf"|(?:skoleelev\w*|elev(?:er|ene|ane|ar)?){_NOT_UPPER_PUPILS}", "service_type:grunnskoleopplaering"),
     (r"skolefritidsordning\w*|sfo", "service_type:skolefritidsordning"),
-    (r"videregående opplæring|vidaregåande opplæring\w*", "service_type:videregaaende-opplaering"),
+    (rf"{_UPPER} (?:opplæring(?:a|en)?|skole(?:n|ne|r|ene)?|skul(?:e|en|er|ar|ane))", "service_type:videregaaende-opplaering"),
     (r"eldreomsorg\w*|hjemmetjeneste\w*|omsorgstjeneste\w*", "service_type:helse-og-omsorgstjenester-i-hjemmet"),
     (r"sykehjem\w*|sjukeheim\w*", "service_type:plass-i-sykehjem"),
     (r"pårørende\w*|pårørande\w*", "service_type:stoette-til-paaroerende"),
@@ -76,7 +80,9 @@ SIGNS = ("kommune_words", "service_words", "laws")
 
 READING = (
     Column("kommune_words", "json", nullable=False, description="the words in the title and the short text that name kommuner or fylkeskommuner, as written"),
-    Column("service_words", "json", nullable=False, description="words for a service of kommuner: word, service_type_id, label, service_area_id (the service area with figures the type belongs to; null where it has none), and the model that wrote the service type (generated_by) and the day (drafted)"),
+    Column("service_words", "json", nullable=False, description="words for a service of kommuner: word, service_type_id, label, service_area_id (the service area with figures the type belongs to; null where it has none), "
+           "kostra_functions (those of the functions the service type names that are in SSB's own list of KOSTRA functions, each with code and SSB's label; empty when none is, "
+           "null when the build has no list from SSB), and the model that wrote the service type (generated_by) and the day (drafted)"),
     Column("laws", "json", nullable=False, description="the laws of the build the words name: document_id, as_written, duty_sections (sections the duty readers marked for a kommune, alone or with the fylkeskommune; null without them)"),
     Column("may_concern_kommuner", "boolean", nullable=False, description=f"whether there is a sign: a word of either kind, or a law with at least {DUTY_SECTIONS} sections marked for a kommune"),
     Column("review_status", nullable=False, description="unreviewed on every row: the four columns before this are the project's own reading"),
@@ -118,8 +124,13 @@ def records_sha256(path: str | Path) -> str:
 class Reader:
     """The three signs, read from words against the laws and the service types of one build."""
 
-    def __init__(self, documents: Iterable[Mapping[str, Any]], service_types: Iterable[Mapping[str, Any]], duty_sections: Mapping[str, int] | None) -> None:
-        self.services = {s["id"]: {"label": s["label"], "service_area_id": s.get("service_area_id"), "generated_by": s["generated_by"], "drafted": s["drafted"]} for s in service_types}
+    def __init__(self, documents: Iterable[Mapping[str, Any]], service_types: Iterable[Mapping[str, Any]], duty_sections: Mapping[str, int] | None,
+                 functions: Mapping[str, str] | None = None) -> None:
+        # functions: SSB's own list of KOSTRA functions, code -> SSB's label (issue #1164); None when the build has none, which is not "none fits".
+        # A code the draft service type names and SSB does not list is left out: the key is SSB's list, not the draft.
+        self.services = {s["id"]: {"label": s["label"], "service_area_id": s.get("service_area_id"),
+                                   "kostra_functions": None if functions is None else [{"code": c, "label": functions[c]} for c in _codes(s) if c in functions],
+                                   "generated_by": s["generated_by"], "drafted": s["drafted"]} for s in service_types}
         self.duty_sections = duty_sections
         named: tuple[dict[str, set[str]], dict[str, set[str]]] = (defaultdict(set), defaultdict(set))
         for d in documents:
@@ -158,6 +169,25 @@ class Reader:
         }
 
 
+def _codes(service_type: Mapping[str, Any]) -> list[str]:
+    codes = service_type.get("kostra_functions") or []
+    return list(dict.fromkeys(json.loads(codes) if isinstance(codes, str) else codes))
+
+
+def ssb_functions(build: Build) -> dict[str, str] | None:
+    """SSB's own list of KOSTRA functions in this build, code -> SSB's label: the kommuner's (table 12367) and the fylkeskommuner's (12368),
+    the kommuner's label first where a code is in both. SSB's groups of functions are left out. None when the build read neither table."""
+    tables = [t for t in ("kostra_function", "kostra_function_fylkeskommune") if t in build.tables]
+    if not tables:
+        return None
+    found: dict[str, str] = {}
+    for table in tables:
+        for row in build.rows(table):
+            if row["kind"] == "function":
+                found.setdefault(row["code"], row["label"])
+    return found
+
+
 def kommune_duty_sections(build: Build) -> Counter[str] | None:
     """How many sections of each law may put a duty on a kommune: those marked for the fylkeskommune alone are left out, as in the
     table of service areas (``_laws_of_areas`` in api.py). None when the build has no such candidates, which is not none found."""
@@ -173,7 +203,7 @@ def read_on(path: str | Path) -> str | None:
 
 def run(build: Build, options: Mapping[str, Any]) -> None:
     given = {i.name for i in build.inputs}
-    reader = Reader(build.rows("document"), build.rows("service_type") if "service_type" in build.tables else (), kommune_duty_sections(build))
+    reader = Reader(build.rows("document"), build.rows("service_type") if "service_type" in build.tables else (), kommune_duty_sections(build), ssb_functions(build))
     laws = {d["id"] for d in build.rows("document")}
     tables: dict[str, list[dict[str, Any]]] = {}
 

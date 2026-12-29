@@ -99,13 +99,18 @@ SIMULATOR_MAP = Table(
 TABLES = (SIMULATOR_FIGURE, SIMULATOR_PEOPLE, SIMULATOR_EARLIER, SIMULATOR_FISH, SIMULATOR_ASSUMPTION, SIMULATOR_PLAN, SIMULATOR_EVENT, SIMULATOR_FLOOR, SIMULATOR_MAP)
 
 
-def _laws(build: Build, events: list[dict[str, Any]], every: bool = False) -> tuple[dict[str, list[dict[str, Any]]], list[str]]:
-    """The laws each event, part of the floor or part of the map touches, with the section they stand in, and those whose words have changed since it was written.
+def _unknown_acts(build: Build, rows: list[dict[str, Any]]) -> list[tuple[str, str]]:
+    """The row and the id of every act a row names that a whole build does not have: a mistyped id, or an act that is gone. A build is whole when it has the Constitution."""
+    have = {d["id"] for d in build.rows("document")} if "document" in build.tables else set()
+    if CONSTITUTION not in have:
+        return []      # a small build cannot tell
+    return [(r["id"], law["document_id"]) for r in rows for law in r["laws"] if law["document_id"] not in have]
 
-    With ``every``, an act that a whole build does not have is left out too: nobody has looked its words up, and the id may be wrong. A build is whole when it has the Constitution."""
+
+def _laws(build: Build, events: list[dict[str, Any]]) -> tuple[dict[str, list[dict[str, Any]]], list[str]]:
+    """The laws each event, part of the floor or part of the map touches, with the section they stand in, and those whose words have changed since it was written."""
     asked = {law["document_id"] for e in events for law in e["laws"]}
     documents = {d["id"] for d in build.rows("document") if d["id"] in asked} if "document" in build.tables else set()
-    whole = every and "document" in build.tables and any(d["id"] == CONSTITUTION for d in build.rows("document"))
     sections: dict[tuple[str, str], list[dict[str, Any]]] = {}
     for s in build.rows("section") if documents else ():
         if s["document_id"] in documents:
@@ -117,9 +122,9 @@ def _laws(build: Build, events: list[dict[str, Any]], every: bool = False) -> tu
         for law in e["laws"]:
             place = law["place"].removeprefix("§").replace(" ", "")
             found = next((s for s in sections.get((law["document_id"], place_key(law["place"])), []) if stands_in(law["quote"], s["text"])), None)
-            if found is None and (whole or law["document_id"] in documents):
+            if found is None and law["document_id"] in documents:
                 changed.append(law["title"])
-            else:      # an act that is not in the build, such as one not yet in force, is named with the address alone
+            else:      # in a small build, an act that is not there is named with the address alone; a whole build stops on it (_unknown_acts)
                 kept[e["id"]].append({**law, "section_id": found and found["id"], "url": f"https://lovdata.no/{law['document_id'].removesuffix('-0').replace('law:', 'lov/').replace('forskrift:', 'forskrift/')}/§{place}"})
     return kept, changed
 
@@ -139,6 +144,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.check_none("simulator: every challenge, happening and measure on the map says what is known with the source's words, what speaks for and against each way, and where every number comes from", not_traced)
     if wrong or not_whole or not_traced or any(marking_faults(a) for a in [*lines, *plans, *events, *floor, *on_map]):
         return
+    build.check_none("simulator: every act a row names is a document in the build", _unknown_acts(build, [*events, *floor, *on_map]))
     records = [r for line in Path(build.input(SSB).path).read_text("utf-8").splitlines() if '"simulation_' in line for r in (json.loads(line),)]
     try:
         budget = simulator.budget_of(statebudget.of(build.rows(statebudget.TABLE)) if statebudget.TABLE in build.tables else None)
@@ -167,7 +173,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.add(replace(SIMULATOR_FLOOR, sources=sources_of(build, SIMULATOR_FLOOR, simulator.FLOOR)),
               [{**{k: r[k] for k in ("id", "about", "key", "title", "text", "gains", "against", "proposed", "shape", "values", "known", "links", "written_on", "generated_by", "review_status")},
                 "laws": under[r["id"]], "mark": mark("proposal", r["generated_by"], r["written_on"])} for r in floor if r["about"] != "law" or under[r["id"]]])
-    touched, gone = _laws(build, on_map, every=True)
+    touched, gone = _laws(build, on_map)
     build.add(replace(SIMULATOR_MAP, sources=sources_of(build, SIMULATOR_MAP, simulator.MAP)),
               [{**{k: r[k] for k in ("id", "about", "key", "title", "text", "gains", "against", "shape", "known", "written_on", "generated_by", "review_status")},
                 "laws": touched[r["id"]], "mark": mark("proposal", r["generated_by"], r["written_on"])} for r in on_map])

@@ -21,11 +21,14 @@ const daysBetween = (from, to) => Math.round((Date.parse(to.slice(0, 10)) - Date
 const daysLeft = (when, now) => { const n = daysBetween(osloDay(now), when); return n <= 0 ? "i dag" : n === 1 ? "i morgen" : "om " + number(n) + " dager"; };
 const dayAndHour = when => { const m = /T(\d{2}):(\d{2})/.exec(when || ""); return day(when) + (m && m[1] + m[2] !== "0000" ? " kl. " + m[1] + "." + m[2] : ""); };
 const hearingCount = n => number(n) + (n === 1 ? " høring" : " høringer");
+// The KOSTRA functions of a service word, from SSB's own list (issue #1164); null in a build without the list, which says nothing either way.
+const functionsOf = s => !s.kostra_functions ? null : !s.kostra_functions.length ? " (ingen KOSTRA-funksjon i SSBs liste)"
+  : " (" + (s.kostra_functions.length === 1 ? "KOSTRA-funksjon " : "KOSTRA-funksjonene ") + s.kostra_functions.map(f => f.code + " «" + f.label + "»").join(", ") + " i SSBs liste)";
 // Why a row is marked, in the words the mark rests on. It is the project's own reading and says so beside every row.
 function kommuneSigns(h) {
   const parts = [];
   if (h.kommune_words.length) parts.push(["teksten nevner ", h.kommune_words.map(w => "«" + w + "»").join(", ")]);
-  for (const s of h.service_words) parts.push(["«" + s.word + "» kan høre til tjenesten ", link("service-type/" + enc(s.service_type_id), s.label)]);
+  for (const s of h.service_words) parts.push(["«" + s.word + "» kan høre til tjenesten ", link("service-type/" + enc(s.service_type_id), s.label), functionsOf(s)]);
   const laws = h.laws.map(l => [link("document/" + enc(l.document_id), l.as_written),
     l.duty_sections ? [" (", link("duties-doc/" + enc(l.document_id), number(l.duty_sections) + (l.duty_sections === 1 ? " mulig kommuneplikt" : " mulige kommuneplikter")), ")"] : null]);
   const list = laws.length ? [el("div", { class: "soft" }, "Lover teksten nevner: ", laws.map((l, i) => [i ? ", " : "", l]), ".", h.may_concern_kommuner ? null : [" ", notReviewed()]),

@@ -55,7 +55,7 @@ function coneLay(rows, top, sm, jump) {
   let part;
   if (cut && add(am) > 0) {
     const W2 = am.map(() => false);
-    for (let more = true; more; ) {
+    for (let more = true; more;) {
       const pool = add(am.map((a, i) => (W2[i] ? 0 : a))) || 1,
         rest = 1 - W2.filter(Boolean).length * LEAST;
       part = am.map((a, i) => (W2[i] ? LEAST : (a / pool) * rest));
@@ -891,6 +891,14 @@ function refText() {
 /* A heading or a row that is copied out says in words who filled it, for the sign does not come with it */
 const BYAI = " (laget av KI, ikke validert)",
   headW = (c) => c.h + (c.ki ? BYAI : c.pr ? " (funnet av et program, ikke validert)" : "");
+/* The address of a row that a program can read: our own page for a law or a regulation needs a script, and the one under les/ does not. */
+const openLink = (r) => {
+  const u = r.links?.find(Boolean) || "",
+    m = /#(lov|forskrift)\/([\d-]+)$/.exec(u),
+    d = DATA.docs[(r.o || r).i],
+    s = /#service-types\/([\w-]+)$/.exec(u) || (!u && d?.[1] === 3 && /^service_type:([\w-]+)$/.exec(d[4]));
+  return m ? LES + (m[1] === "lov" ? "law-" : "forskrift-") + m[2] : s ? LES.replace("dokument/", "tjeneste/") + s[1] : u;
+};
 function context() {
   const V = shownCols()
       .map((i) => A.cols[i])
@@ -934,7 +942,7 @@ function context() {
       A.src +
       "\n- Det KI har foreslått eller sortert, er laget av språkmodeller (" +
       MIXED +
-      ") og ikke validert av et menneske.\n- Tomme felt betyr at kilden ikke sier det, ikke at det er null.\n- Svar bare fra radene under, og oppgi lenken til hver rad du bruker." +
+      ") og ikke validert av et menneske.\n- Tomme felt betyr at kilden ikke sier det, ikke at det er null." +
       refText() +
       "\n\n## Rader\n| Navn | " +
       V.map(headW).concat("Lenke").join(" | ") +
@@ -944,9 +952,7 @@ function context() {
       L.map(
         (r) =>
           "| " +
-          [r.name + (r.ai && !A.mark ? BYAI : ""), ...V.map((c) => (c.f ? c.f(r) : c.v(r))), r.links.find(Boolean) || ""]
-            .map(cell)
-            .join(" | ") +
+          [r.name + (r.ai && !A.mark ? BYAI : ""), ...V.map((c) => (c.f ? c.f(r) : c.v(r))), openLink(r)].map(cell).join(" | ") +
           " |",
       ).join("\n") +
       "\n",
@@ -1378,67 +1384,6 @@ function sheet() {
       .map((l) => l.map(q).join(";"))
       .join("\r\n")
   );
-}
-async function pack() {
-  const [id, t0, n] = context(),
-    text = t0 + folkTable(),
-    st = el("p", { role: "status", class: "soft" }),
-    name = slug(surfN(A.id) + " " + autoName()).slice(0, 60),
-    big2 = text.length > 4e5,
-    b = (ic, t, s, f, c) =>
-      el(
-        "button",
-        { type: "button", class: "big2" + (c ? " " + c : ""), onclick: f },
-        ico(ic, 22),
-        el("span", {}, el("b", {}, t), el("small", {}, s)),
-      );
-  $("dlg").className = "get";
-  $("dlg").replaceChildren(
-    ...[
-      el(
-        "div",
-        { class: "mh" },
-        el("h2", {}, nf(n) + (n === 1 ? " rad" : " rader") + " fra " + surfN(A.id)),
-        el("button", { type: "button", class: "btn", onclick: () => $("dlg").close() }, "Lukk"),
-      ),
-      filterW().length ? el("p", { class: "soft" }, filterW().join(" · ")) : null,
-      el(
-        "div",
-        { class: "g3" },
-        b(
-          "load",
-          "Last ned for KI",
-          "En tekstfil med alle radene, kildene og forbeholdene",
-          () => saveFile(name + ".md", text, st),
-          "first",
-        ),
-        b("copy", "Kopier for KI", "Lim rett inn i ChatGPT, Claude, Copilot eller Gemini", async () => {
-          try {
-            await navigator.clipboard.writeText(text);
-            st.textContent = "Kopiert. Lim det inn i chatten.";
-          } catch {
-            st.textContent = "Nettleseren lot oss ikke kopiere. Last ned filen i stedet.";
-          }
-        }),
-        b("sheet", "Last ned til regneark", "CSV som åpnes i Excel", () => saveFile(name + ".csv", sheet(), st)),
-      ),
-      big2
-        ? el(
-            "p",
-            { class: "note2" },
-            "Dette er mye tekst, og kan bli for stort for en chat. Filtrer tabellen først, eller velg de radene du trenger.",
-          )
-        : null,
-      st,
-      el(
-        "details",
-        {},
-        el("summary", {}, "Se hva som er med"),
-        el("pre", { tabindex: "0" }, text.slice(0, 2600) + (text.length > 2600 ? "\n…" : "")),
-      ),
-    ].filter(Boolean),
-  );
-  $("dlg").showModal();
 }
 /* ---- The panes: drag the line between two of them, or use the arrow keys. Double-click puts it back. The sizes hold for every surface, and are kept in this browser. ---- */
 const PANE = {

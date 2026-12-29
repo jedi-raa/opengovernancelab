@@ -44,6 +44,8 @@ NAME = re.compile(r"[a-z0-9-]+\.json")
 AI = {"generated_by": [{"model": "Claude Opus", "version": "5.6"}], "written_on": "2026-12-28", "review_status": "unreviewed"}
 MARKS = {"ks": {"file": "win.json", "part": "ks, sys", "from": "KS Digital", **AI}, "cables": {"file": "lag-kabel.json", "part": "links", "from": "NVE-RME og Store norske leksikon", **AI}}
 
+FLOW = {"Fraunhofer ISE": energy.ENERGY_CHARTS, "Statnett": energy.STATNETT}  # one of them gave the flow, and only that one is named as read
+
 Made = tuple[dict[str, Any], dict[str, Any]]  # the page's files by name, and the parts of pack.json
 
 
@@ -72,7 +74,7 @@ SOURCES: dict[str, list[dict[str, Any]]] = {
     "critical": [_source("NGU", "Kritiske mineraler", "https://geo.ngu.no/kart/mineralressurser_mobil/", "NLOD")],
     "deposits": [_source("NGU", "Mineralressurser, faktaark", "https://geo.ngu.no/kart/mineralressurser_mobil/", "NLOD")],
     "oil": [_source("Sokkeldirektoratet", "Faktasider og faktakart", "https://factpages.sodir.no/", "NLOD")],
-    "cables": [_source("Fraunhofer ISE", "Energy-Charts, målt flyt over grensene", "https://www.energy-charts.info/", "CC BY 4.0"), *[_source(s[0].split(",")[0], s[0], s[1]) for s in (energy.NVE_2025, energy.NVE_2021, energy.SNL)]],
+    "cables": [_source("Fraunhofer ISE", "Energy-Charts, målt flyt over grensene", "https://www.energy-charts.info/", "CC BY 4.0"), _source("Statnett", "Fysisk flyt over grensene", energy.STATNETT[1]), *[_source(s[0].split(",")[0], s[0], s[1]) for s in (energy.NVE_2025, energy.NVE_2021, energy.SNL)]],
     "ks": [_source("KS Digital", "Tjenestene, og oversikt over avtaler og påkobling", ks.START)],
 }
 
@@ -137,13 +139,15 @@ def make(out: Path, before: Path | None, web: Web, today: date, only: list[str] 
         try:
             made = job()
         except (SourceError, ValueError, KeyError, StopIteration, OSError) as error:  # an answer with another shape is a source that could not be read
-            why = f"{type(error).__name__}: {without_question(str(error))[:300]}"
+            why = f"{type(error).__name__}: {without_question(str(error))[:500]}"
             say(f"{name} NOT READ: {why}")
             pack["not_read"].append({"job": name, "why": why})
             if (kept := _from_before(name, before, today)) is None:
                 continue
             made, day = kept
             say(f"{name}: what was read on {day} is used again")
+        pack["not_read"] += [{"job": f"{name}, first source", "why": without_question(note)[:300]} for note in web.notes]
+        web.notes.clear()
         content, parts = made
         for file in [file for file, value in content.items() if file.startswith("lag-") and names_somebody(f"tvilling/{file}", value)]:  # the pack is public too, and not only the page
             say(f"{file} LEFT OUT: it names somebody")
@@ -156,7 +160,7 @@ def make(out: Path, before: Path | None, web: Web, today: date, only: list[str] 
         files.update(packed)
         pack["parts"].update(parts)
         pack["jobs"][name] = {"read_on": day, "files": sorted(packed), "parts": sorted(parts)}
-        pack["sources"] += [{**source, "read_on": day} for source in SOURCES[name]]
+        pack["sources"] += [{**source, "read_on": day} for source in SOURCES[name] if source["publisher"] not in FLOW or FLOW[source["publisher"]] == content.get("lag-kabel.json", {}).get("by", energy.ENERGY_CHARTS)]
         pack["ai"] += [MARKS[name]] if name in MARKS else []
         say(f"{name}: {len(packed)} files, {sum(map(len, packed.values())) // 1000} kB, {time.monotonic() - began:.0f} s")
     if not pack["jobs"]:

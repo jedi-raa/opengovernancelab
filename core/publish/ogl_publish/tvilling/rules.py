@@ -138,7 +138,12 @@ def words(source: Source, texts: Documents) -> list[int]:
     return [texts.words[key(node["id"])] if KINDS[node["t"]] <= REGULATION else 0 for node in source.nodes]
 
 
+def notes(source: Source, texts: Documents) -> list[tuple[int, int]]:
+    """The laws and regulations the authorities have written about, each with about how many characters."""
+    return [(i, n) for i, node in enumerate(source.nodes) if KINDS[node["t"]] <= REGULATION and (n := texts.notes.get(key(node["id"])))]
+
+
 def parts(source: Source, texts: Documents) -> dict[str, Any]:
     assert DAY_ZERO.year == 2014  # the page's own first day
     return {"dep": short_ministries(source), "docs": documents(source, texts), "links": source.pyramid["links"], "changes": changes(source, texts), "coming": coming(source),
-            "services": services(source), "stack": stack(source), **eu_waiting(source), "euin": eu_by_year(source), "bills": bills(source), "rund": circulars(source), "wc": words(source, texts)}
+            "services": services(source), "stack": stack(source), **eu_waiting(source), "euin": eu_by_year(source), "bills": bills(source), "rund": circulars(source), "wc": words(source, texts), "nc": notes(source, texts)}

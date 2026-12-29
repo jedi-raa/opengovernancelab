@@ -837,3 +837,23 @@ def test_the_reader_answers_every_route_but_those_the_contract_keeps_for_the_loc
     # a sub-path the reader does not know is not answered as the section itself
     (answer,), _ = run_reader(folder, [(f"/sections/{S1}/no-such-thing", {})])
     assert not answer["ok"] and answer["error"].startswith(check_export.NO_ROUTE)
+
+
+def test_a_regulation_under_the_whole_law_leads_to_its_services_in_the_api_and_in_the_page_reader(tmp_path):
+    """Issue #1168: a regulation that states the whole law as its basis, and no section, leads to its services in the answer for the law, as `whole`, named."""
+    graph = small_graph()
+    graph["edges"] = [{**e, "to": LAW} if e["id"] == "edge:HJEMLER:1" else e for e in graph["edges"]]
+    ties = [{**test_publish.TIES[0], "service_types": ["service_type:legat"]}]   # the whole regulation is about a service no section of the law has
+    database = load(make_build(tmp_path, graph, drafts=ties).write(tmp_path / "builds"), tmp_path / "served")
+    export(database, tmp_path / "dist")
+    api, asked = Api(database), [{"document": LAW}, {"sections": S2}]
+    answers, _ = run_reader(tmp_path / "dist", [("/consequences", a) for a in asked])
+    theirs = [from_api(api, "/consequences", a)["data"] for a in asked]
+    assert [a["body"]["data"] for a in answers] == theirs
+    law, section = theirs
+    row = next(r for r in law["further"] if r["id"] == "service_type:legat")
+    # Its § 1 refers to the law's § 1 too, so two ways lead there; the regulation under the whole law is the nearer one, and is named.
+    assert (row["how"], row["links"], row["through_document_id"], row["through_section_id"], row["through_title"], row["review_status"]) == (
+        "whole", 2, REG, None, "Forskrift om prøving av barnehager", "unreviewed")
+    assert law["regulations"] == [REG]
+    assert section["further"] == [] and section["naming_the_whole"]["regulations"] == [REG]

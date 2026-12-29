@@ -13,6 +13,7 @@ function omBody(t) {
     cnt = (k) => D.reduce((n, d) => n + (d[1] === k ? 1 : 0), 0);
   if (t === "prosjekt")
     return [
+      p("Dette er ", out(REPO2, "åpen kildekode"), ". Portalen bruker åpne data, er bygget av KI og er delt med hele verden."),
       p(
         "Forvaltningstvilling Norge er en digital tvilling av norsk forvaltning. Den viser hvordan lover, tjenester, penger og myndigheter henger sammen, og hva som kan bli berørt når noe endres.",
       ),

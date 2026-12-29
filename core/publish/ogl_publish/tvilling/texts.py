@@ -28,6 +28,7 @@ class Documents:
     def __init__(self) -> None:
         self.texts: dict[str, dict[str, Any]] = {}
         self.words: dict[str, int] = {}
+        self.notes: dict[str, int] = {}
         self.short: dict[str, str] = {}
         self.ministries: dict[str, list[str]] = {}
         self.supervisors: dict[str, list[list[Any]]] = {}
@@ -100,11 +101,24 @@ def read_documents(source: Source) -> Documents:
         text = out.texts[k] = _text(source, name, content, coming)
         outside = source.read(f"outside_text/{name}.json") if source.has(f"outside_text/{name}.json") else None
         out.words[k] = sum(len(WORD.findall(f"{s[1] or ''} {s[2] or ''}")) for s in text["s"]) + _words_outside(outside)
+        if noted := _notes(source, name, content):
+            out.notes[k] = noted
         out.short[k] = (document["short_title"] or document["title"]).split(" – ")[0]
         out.ministries[k] = document["ministries"]
         if named := supervisors_in(content["sections"]):
             out.supervisors[k] = named
     return out
+
+
+def _notes(source: Source, name: str, content: dict[str, Any]) -> int:
+    """About how many characters the authorities have written about the sections, and the requirements AI found in circulars, as the page writes
+    them out for a reader's own AI (``nedlasting.js``). Each has its heading, its date and its address as well, and that is what is added."""
+    rows = [row for rows in (content.get("section_comments") or {}).values() for row in rows]
+    n = sum(len(row["comment"] or row["quote"] or "") + 330 for row in rows)
+    if "circular_requirements" in (content["legal_sources"] or []):
+        found = source.read(f"legal_sources/{name}.json")["circular_requirements"]["sections"]
+        n += sum(sum(len(row[part] or "") for part in ("quote", "asks", "difference", "law_quote")) + 390 for rows in found.values() for row in rows)
+    return n
 
 
 def _words_outside(content: dict[str, Any] | None) -> int:

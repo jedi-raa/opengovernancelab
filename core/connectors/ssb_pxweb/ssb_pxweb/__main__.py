@@ -47,7 +47,7 @@ from pathlib import Path
 from public_services import last_good
 from public_services.http import Refused, SourceError
 
-from . import __version__, accounts, breakdown, catalogue, counts, country_figures, indicators, klass, population, production, pxweb, reference, regions, service_use, simulation, state_services, together, topics, users
+from . import __version__, accounts, breakdown, catalogue, counts, country_figures, indicators, klass, life_events, population, production, pxweb, reference, regions, service_use, simulation, state_services, together, topics, users
 
 STAMP_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 RECORDS_FILE = "ssb_population_by_age.jsonl"
@@ -192,7 +192,8 @@ def run_function_totals(out: Path, retrieved_at: str | None = None, get=pxweb.as
     """The whole country's spending on every KOSTRA function, latest year, as SSB sums it: the kommuner's functions (table 12367,
     region EAK) and the fylkeskommuner's (table 12368, region EAFK), and how many people SSB counts in the services they pay for
     (``counts``), and what the spending on each function is made of
-    (``breakdown``). All go in one file; each record names its table, a count has ``type: service_count`` and a breakdown ``type: function_breakdown``."""
+    (``breakdown``), and how many each life event happens to in a year (``life_events``). All go in one file; each record names its table, a count has ``type: service_count``
+    or ``type: life_event_count`` and a breakdown ``type: function_breakdown``."""
     retrieved_at = retrieved_at or datetime.now(timezone.utc).strftime(STAMP_FORMAT)
     records, failures, updated = [], [], {}
     for table, country, select in ((accounts.TOTALS_TABLE, accounts.COUNTRY, accounts.TOTALS_SELECT),
@@ -209,6 +210,7 @@ def run_function_totals(out: Path, retrieved_at: str | None = None, get=pxweb.as
         records += found
     counted = counts.read(retrieved_at, get)
     records += counted
+    records += life_events.read(retrieved_at, get)
     parts = breakdown.read(retrieved_at, get)
     if len([p for p in parts if p["read"] == "use"]) < FEWEST_FUNCTIONS:
         failures.append("too_few_functions_broken_down")
