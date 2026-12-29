@@ -505,6 +505,7 @@ def map_faults(lines: Iterable[Mapping[str, Any]], floor: Container[str] | None 
     found = [f"{key} is there twice" for key, n in Counter((line.get("about"), line.get("key")) for line in lines).items() if n > 1]
     challenges = {line.get("key") for line in lines if line.get("about") == "challenge"}
     ways_of = {line.get("key"): len((line.get("shape") or {}).get("ways") or []) for line in lines if line.get("about") == "challenge"}
+    named_here = {line.get("key") for line in lines if line.get("about") in ("measure", "choice")}
     linked = lambda k: bool(k.get("text") and k.get("links") and all(_linked(x, front=bool(k.get("passages"))) for x in k["links"]))  # noqa: E731
     for line in lines:
         name, about, shape = str(line.get("id")), line.get("about"), line.get("shape") or {}
@@ -535,6 +536,9 @@ def map_faults(lines: Iterable[Mapping[str, Any]], floor: Container[str] | None 
                 found += [f"{name}: {key} is no effect of an answer" for key in way.get("effects") or {"none": 0} if key not in MAP_ANSWERS]
                 if not way.get("after"):
                     found.append(f"{name}: {way.get('title')} does not say what follows")
+        gives = [way["gives"].get("measure") for way in shape.get("ways") or [] if way.get("gives")]
+        needed = [*(key for k in ("ready", "needs", "bars", "with") for key in shape.get(k) or []), *gives, *([shape["cheaper"].get("measure")] if shape.get("cheaper") else [])]
+        found += [f"{name}: {key} is no measure or choice in the game" for key in needed if key not in named_here]
         found += [f"{name}: a law without its place, its words or why it matters" for law in line.get("laws", []) if not (all(law.get(k) for k in ("place", "quote", "title", "why")) and str(law.get("document_id")).startswith(("law:", "forskrift:")))]
         said = shape.get("numbers") or []
         found += [f"{name}: {n.get('number')} does not say what it rests on" for n in said if n.get("rests_on") not in RESTS_ON or not n.get("how")]

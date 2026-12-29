@@ -39,7 +39,7 @@ def test_the_file_and_the_route_say_the_same_and_the_other_pages_do_not_fetch_it
     api, file, other = served
     body = get(api, "/v1/simulator-map")
     assert body["data"] == file and body["caveats"][0].startswith("The challenges, what may happen and what can be done are written by a language model")
-    assert [len(file[k]) for k in ("challenges", "happenings", "measures", "choices")] == [12, 18, 78, 16]
+    assert [len(file[k]) for k in ("challenges", "happenings", "measures", "choices")] == [12, 18, 107, 16]
     assert "challenges" not in other and "happenings" not in other
 
 
@@ -123,6 +123,10 @@ def _first(rows: list[dict], about: str, has: str | None = None) -> dict:
     (lambda rows: _first(rows, "measure", "values")["shape"]["values"][0].update(value="mye"), "does not say what it is, its unit"),
     (lambda rows: _first(rows, "measure", "values")["shape"]["values"][0].update(rests_on="reckoned", links=[]), "does not link to it"),
     (lambda rows: _first(rows, "measure", "values")["shape"]["values"].append(_first(rows, "measure", "values")["shape"]["values"][0]), "is there twice"),
+    (lambda rows: _first(rows, "happening")["shape"].update(ready=["gull"]), "gull is no measure or choice"),
+    (lambda rows: _first(rows, "measure", "with")["shape"].update(**{"with": ["gull"]}), "gull is no measure or choice"),
+    (lambda rows: _first(rows, "measure", "cheaper")["shape"]["cheaper"].update(measure="gull"), "gull is no measure or choice"),
+    (lambda rows: next(w for r in rows for w in r["shape"].get("ways", []) if "gives" in w)["gives"].update(measure="gull"), "gull is no measure or choice"),
     (lambda rows: _first(rows, "choice").update(key="pension"), "is named with L:"),
     (lambda rows: _first(rows, "choice")["shape"].pop("step"), "a choice without a step"),
 ])
@@ -196,14 +200,14 @@ def test_the_constitutions_words_are_looked_up_and_an_act_a_whole_build_lacks_is
     grounded = [{"id": r["key"], "laws": [law for law in r["laws"] if law["document_id"] == CONSTITUTION]} for r in ROWS]
     grounded = [r for r in grounded if r["laws"]]
     words = {law["place"]: law["quote"] for r in grounded for law in r["laws"]}
-    assert {r["id"] for r in grounded} == {"usa", "hav", "uniai"} and not [law for r in ROWS for law in r["laws"] if law["document_id"] == "law:1814-05-17"]
+    assert {r["id"] for r in grounded} == {"usa", "hav", "uniai", "kind1", "cash1"} and not [law for r in ROWS for law in r["laws"] if law["document_id"] == "law:1814-05-17"]
 
     kept, changed = step._laws(Whole(words), grounded)
     assert changed == [] and all(law["section_id"] for laws in kept.values() for law in laws)
-    assert {law["url"] for laws in kept.values() for law in laws} == {f"https://lovdata.no/lov/1814-05-17/§{n}" for n in (26, 109, 112)}
+    assert {law["url"] for laws in kept.values() for law in laws} == {f"https://lovdata.no/lov/1814-05-17/§{n}" for n in (26, 109, 110, 112)}
 
     kept, changed = step._laws(Whole(dict.fromkeys(words, "Andre ord.")), grounded)
-    assert len(changed) == 3 and not any(kept.values())
+    assert len(changed) == 5 and not any(kept.values())
 
 
 
