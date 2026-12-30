@@ -640,8 +640,11 @@ let found = []; // the rows after the search and what is pressed at left, before
 function narrow(jump) {
   const F = S.focus.size ? new Set(focus().flatMap(actOf)) : null,
     has = finder(S.q);
-  found = base.filter((r) => (!F || F.has(r)) && has(r));
-  vis = found.filter((r) => (S.only !== "lit" || changedIn(r)) && (S.only !== "checked" || checked.has(r.id)) && (!A.only || lit(r)));
+  const near = (L) => L.filter((r) => (!F || F.has(r)) && has(r)),
+    late = (r) => (S.only !== "lit" || changedIn(r)) && (S.only !== "checked" || checked.has(r.id)) && (!A.only || lit(r));
+  found = near(base);
+  vis = found.filter(late);
+  WLEFT = whoLeft(near, late);
   sorted();
   figures();
   layout(jump);
