@@ -341,6 +341,7 @@ const QS = {
       cols: [
         "Hva skjer",
         "Paragrafer",
+        "Hvor mange",
         "Endret av",
         "Departement",
         "Type",
