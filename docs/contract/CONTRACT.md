@@ -604,6 +604,8 @@ One line per table, route or export, so that pull requests that add one touch di
     The last two are null in a build without `more_duty`, and the count is then of the first list only.
     `map.json` has their outlines from `data/kommunegrenser.json` in metres (EPSG:25833) and the country from `data/farekart.json`.
     The zones of one kommune the page reads from `data/farekart/CODE.json`.
+  - In `tvilling/data.json`, the second column of `kom.rows` keeps all names for each kommune in the order given by `data/kommune_spending.json`, separated by a hyphen with a space on each side.
+    Table search matches any of the names and the "Din kommune" picker shows them together.
   - **A life, for the citizen's journey** (issue #1153). Three files come with the pack, all from SSB, and one from the build:
     - `life.json` is a life by age in the whole country: `y` (the first year),
       `pop` (people by one-year age, 105 and older last, for 35 years, 14740 main alternative),

@@ -255,6 +255,50 @@ def test_a_limit_ai_chose_says_so():
     assert '["2040"] >= 12' in code and "?? 99) < 3" in code
 
 
+def test_the_map_keeps_the_first_kommune_name_for_position_and_label():
+    """Brekken comes before Røros in the map file. Røros still matches by name when the table also shows Rosse."""
+    if not shutil.which("node"):
+        pytest.skip("no node")
+    source = (SRC / "kart.js").read_text("utf-8")
+    anchor = source[source.index("function firstKommuneName("): source.index("function readBase(")]
+    unit = source[source.index("function unitOf("): source.index("function glyphs(")]
+    # From data/kommune_spending.json and tvilling/base.json on 29 December 2026.
+    program = anchor + unit + """
+const DATA = {kom: {}}, r = {level: "k", code: "5025", name: "Røros - Rosse"};
+const names = [["Brekken", 339068, 6950581, 1, 402, "5025"], ["Røros", 315384, 6941590, 1, 402, "5025"]];
+console.log(JSON.stringify([kommuneAnchor(r, names).slice(0, 3), unitOf(r, {}).name, firstKommuneName("Sør-Varanger")]));"""
+    done = run_node(program, timeout=30)
+    assert done.returncode == 0, done.stderr[-800:]
+    assert json.loads(done.stdout) == [["Røros", 315384, 6941590], "Røros", "Sør-Varanger"]
+
+
+def test_local_regulation_titles_use_the_first_name_in_both_languages():
+    """The title in lok-56.json stays in Norwegian when the page is translated."""
+    if not shutil.which("node"):
+        pytest.skip("no node")
+    from ogl_publish import english
+
+    translate = english.change(SRC.parent)
+    for change in (lambda _, text: text, translate):
+        names = change("kart.js", (SRC / "kart.js").read_text("utf-8"))
+        desk = change("samme-tid.js", (SRC / "samme-tid.js").read_text("utf-8"))
+        first = names[names.index("function firstKommuneName("): names.index("function kommuneAnchor(")]
+        title = desk[desk.index("function localRegulationTitle("): desk.index("async function buildMin(")]
+        # LTII/forskrift/2006-05-11-559 and the names in data/kommune_spending.json.
+        done = run_node(first + title + """
+const law = "Forskrift om hundehold, Porsanger kommune, Finnmark.";
+console.log(JSON.stringify([localRegulationTitle(law, "Porsanger - Porsángu - Porsanki"),
+                            localRegulationTitle(law, "Hammerfest - Hámmerfeasta")]));""", timeout=30)
+        assert done.returncode == 0, done.stderr[-800:]
+        assert json.loads(done.stdout) == ["Forskrift om hundehold", "Forskrift om hundehold, Porsanger kommune, Finnmark."]
+
+
+def test_saved_kommune_filters_keep_the_first_name_for_a_group_of_kommuner():
+    several = _code("kart-filter.js")
+    assert "names = C.map((c) => firstKommuneName(komName(c)));" in several
+    assert "ks: [names[k]]" in several and "ks: names," in several and "vs: (r) => r.ks," in several
+
+
 def test_a_layer_on_the_map_says_when_it_was_read():
     if not (SRC / "kart-lag.js").is_file():
         pytest.skip("comes with a later part")

@@ -8,6 +8,12 @@ const sinceOf = (w, share) => {
   if (a == null || b == null) return null;
   return share ? b - a : a > 0 ? (b / a - 1) * 100 : null;
 };
+// Local regulations use the Norwegian suffix even on the English page.
+function localRegulationTitle(title, name) {
+  const place = ", " + firstKommuneName(name),
+    at = title.lastIndexOf(place);
+  return at >= 0 && title.startsWith(" kommune", at + place.length) ? title.slice(0, at) : title;
+}
 async function buildMin(c) {
   const M = await getKm(c);
   if (!KLINK)
@@ -125,7 +131,7 @@ async function buildMin(c) {
   L.forEach((l, j) => {
     const ds = l[3].map((b) => docOf(b[0])).filter((d) => d != null),
       tm = [...new Set(ds.flatMap((d) => byD.get(d) || []))];
-    row("a-l-" + l[2], 2, l[0].replace(new RegExp(", " + nm + " kommune.*$"), ""), {
+    row("a-l-" + l[2], 2, localRegulationTitle(l[0], nm), {
       temas: tm.length ? tm : ["Annet"],
       day: num(l[1]),
       on: [...new Set(l[3].map((b) => b[2]))].join(", ") || "–",
@@ -417,9 +423,11 @@ async function buildMin(c) {
     .filter((r) => r.level === "k" && r.code !== c)
     .sort((a, b) => g.has(b.code) - g.has(a.code) || a.name.localeCompare(b.name, "nb"))
     .forEach((r) => {
+      // Saved columns, filters and sort order use the heading as a key.
       const j = komAt(r.code),
-        h = seen.has(r.name) || has(r.name) ? r.name + " (" + r.fylke + ")" : r.name;
-      seen.add(r.name);
+        name = firstKommuneName(r.name),
+        h = seen.has(name) || has(name) ? name + " (" + r.fylke + ")" : name;
+      seen.add(name);
       cols.push(
         n2(h, (q) => (q.fid ? (KOM.v[KOM.fig.findIndex((f) => f[0] === q.fid)]?.[j] ?? null) : null), fv, {
           g: "Sammenlign med",
