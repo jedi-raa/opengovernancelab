@@ -3679,6 +3679,10 @@ FORMS_NOT_IN_PACK = ("A basis that is not in the packs is not thereby repealed: 
 FORMS_REPEALS = ("repeal is the act that says in its own words that it repeals the document the form states, with those words: from the section of the act as it stands today, or else "
                  "from Norsk Lovtidend. A program found the sentence and no person has checked it. It does not say which day the repeal took effect, or that the form has no legal basis: a newer "
                  "act may give it one. Null means that no such sentence was found, and never that the document is repealed. Norsk Lovtidend is read from 2001.")
+FORMS_CAUSES = ("not_found is null for a basis that lands on a document of this build. Else its cause is the first of a fixed list that the sources show: no_rule_named, citation_not_read, "
+                "code_without_number, code_says_law_and_a_regulation_has_this_number, an_act_says_it_repeals_it, amending_act, local_regulation, announced_not_in_the_packs and unknown. "
+                "act_id and act_title name the document that shows it. Nothing is guessed: which document the register meant is not chosen, and no cause says the document is repealed. "
+                "Norsk Lovtidend is read from 2001.")
 FORMS_HOURS = ("Hours per year are worked out: the minutes the register gives for one submission times the submissions it gives for a year. Both are "
                "the owning body's own estimates, not measurements, and some are round guesses. The submissions are read as "
                "figures for the whole country; the register does not say so in words. A form that states several laws counts in full under each, so hours cannot be added across laws.")
@@ -3698,10 +3702,18 @@ def form_repeals(db: sqlite3.Connection) -> dict[str, dict[str, Any]]:
                                 'LEFT JOIN "document" AS d ON d.id = r.act_id LEFT JOIN "section" AS s ON s.id = r.section_id')}
 
 
+def form_causes(db: sqlite3.Connection) -> dict[str, dict[str, Any]]:
+    """Why each stated basis that lands on nothing is not found (issue #1273), by link id; empty for a build without the table."""
+    if not _has_table(db, "form_link_cause"):
+        return {}
+    return {r["link_id"]: {"cause": r["cause"], "act_id": r["act_id"], "act_title": r["act_title"], "changes": json.loads(r["changes"]) if r["changes"] else None}
+            for r in db.execute('SELECT * FROM "form_link_cause"')}
+
+
 def with_repeals(db: sqlite3.Connection, rows: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
-    """Rows of ``FORM_LINK_ROW`` as they are answered: each with what repeals its document, or null."""
-    found = form_repeals(db)
-    return [dict(r, repeal=found.get(r["to_document_id"]), **_title_flag(r)) for r in rows]
+    """Rows of ``FORM_LINK_ROW`` as they are answered: each with what repeals its document, or null, and why it is not found, or null."""
+    found, causes = form_repeals(db), form_causes(db)
+    return [dict(r, repeal=found.get(r["to_document_id"]), not_found=causes.get(r["id"]), **_title_flag(r)) for r in rows]
 
 
 def _title_flag(row: Mapping[str, Any]) -> dict[str, Any]:
@@ -3714,8 +3726,9 @@ def _title_flag(row: Mapping[str, Any]) -> dict[str, Any]:
 
 
 def form_basis_says(db: sqlite3.Connection) -> tuple[tuple[str, ...], tuple[str, ...]]:
-    """The table and the caveat an answer about stated bases has besides its own, when the build knows what repeals them."""
-    return (("form_basis_repeal",), (FORMS_REPEALS,)) if _has_table(db, "form_basis_repeal") else ((), ())
+    """The tables and the caveats an answer about stated bases has besides its own, when the build knows what repeals them and why they are not found."""
+    said = [(t, c) for t, c in (("form_basis_repeal", FORMS_REPEALS), ("form_link_cause", FORMS_CAUSES)) if _has_table(db, t)]
+    return tuple(t for t, _ in said), tuple(c for _, c in said)
 
 
 FORM_JSON = ("purposes", "asks_for", "attachments", "reuses", "occasions", "languages", "industries", "organisation_forms")
@@ -5209,6 +5222,10 @@ NORWEGIAN: dict[str, str] = {
     FORMS_REPEALS: ("Feltet repeal er loven eller forskriften som med egne ord sier at den opphever det skjemaet oppgir, med ordene: fra paragrafen slik den står i dag, eller fra "
                     "Norsk Lovtidend. Et program har funnet setningen, og ingen person har kontrollert den. Den sier ikke hvilken dag opphevingen begynte å gjelde, eller at skjemaet er uten "
                     "hjemmel: en nyere lov eller forskrift kan gi den. Er feltet tomt, er ingen slik setning funnet. Det betyr ikke at noe er opphevet. Norsk Lovtidend er lest fra 2001."),
+    FORMS_CAUSES: ("For en hjemmel som ikke er i dataene, står det hvorfor vi ikke fant den: den første grunnen i en fast liste som kildene viser. "
+                   "Listen er: registeret oppgir ingen lov eller forskrift, vi klarte ikke å lese henvisningen, koden mangler nummer, koden sier lov men nummeret er en forskrifts, "
+                   "en lov eller forskrift sier at den opphever dokumentet, en endringslov, en lokal forskrift, kunngjort i Norsk Lovtidend men ikke blant gjeldende regler, og vi vet ikke hvorfor. "
+                   "Ingenting er gjettet: vi velger ikke hvilket dokument registeret mente, og ingen grunn sier at dokumentet er opphevet. Norsk Lovtidend er lest fra 2001."),
     LINKS_ARE: ("Hver rad er hva én forespørsel til en adresse utenfor portalen ga, den dagen som står i raden. En lenke som ikke virket den dagen, "
                 "kan virke i dag, og omvendt. At en lenke er død, sier ikke at siden, skjemaet eller plikten er trukket tilbake: adressen er den kilden "
                 "selv oppgir. Bare svarene 404 og 410 kalles døde. «refused» betyr at nettstedet ikke slipper et program inn, ikke at lenken er død. lovdata.no blir aldri spurt."),
@@ -5231,6 +5248,21 @@ NORWEGIAN: dict[str, str] = {
                  "Kapitler listes og gis som spenn på samme måte («kapittel 17 til 20»); romertall leses med store bokstaver, og et spenn av dem gir bare de to endene. Bare en overskrift dokumentet selv kaller et kapittel, regnes som et. "
                  "Ord som lesingen stopper ved, som en lov til, står i unread. "
                  "En paragraf som står for en rekke paragrafer, finnes ikke på ett nummer i rekken."),
+    MINISTRY_ISSUES_ARE: ("KI har valgt problemene, skrevet hvorfor hvert av dem betyr noe og hvordan det kan løses, og knyttet dem til kildene. Ingen har validert det. Rekkefølgen er et programs telling av fem tegn: "
+                          "Riksrevisjonen har funnet problemet, Stortinget har bedt om noe, delene av budsjettet det er knyttet til, er minst 5 prosent av utgiftene, et tall har endret seg minst 5 prosent, eller "
+                          "departementets eget budsjettforslag tar det opp. Har to problemer like mange tegn, kommer det med det største beløpet først. Et tegn sier hvem som har pekt på et problem, ikke hvor viktig "
+                          "det er, og et kapittel i budsjettet betaler for andre ting også. Betaler kapittelet mest for andre ting, teller bare postene KI fant for problemet. Hva som er gjort siden, vet vi ikke her."),
+    MINISTRY_WORK_IS: ("KI har pekt ut arbeidet som automatisering og KI kan lette, og ingen har validert det. Hvor mye arbeid det er i dag, er et tall fra en kilde. Hvor stor del som kan frigjøres, er noe KI har "
+                       "antatt ut fra forsøk med vanlige KI-verktøy, der de fleste bygde på hva deltakerne selv sa. SSBs andel er en beregning av hva som er mulig, ikke et anslag på hva som vil skje. Ingenting av "
+                       "dette er målt i norsk forvaltning. Frigjort tid er ikke spart i et budsjett, og radene kan ikke legges sammen, for det samme arbeidet kan stå i to av dem."),
+    LAB_CASES_ARE: ("KI har skrevet sakene i Lovlab før siden ble laget: hva reglene beskytter i dag, hvilke av dem den ville endret for å nå et mål, de nye ordene og veiene å velge mellom. Sakene er ikke "
+                    "validert, og ingen jurist har lest dem. Ordene i paragrafene er hentet fra lovdataene våre. Ordene fra rapporter ble kopiert den dagen som står ved siden av. Dette er forslag og ikke "
+                    "juridiske råd. Mennesker bestemmer."),
+    SIMULATOR_MAP_IS: ("KI har skrevet utfordringene, det som kan skje, og det som kan gjøres, til et spill, og ingen har validert dem. De er ingen prognose. Det som står som kjent, har lenke til kilden og ordene "
+                       "som står der. Alle virkningene i spillet er KIs gjetning, uten kilde. En hendelse eller et tiltak uten kilder har ingenting under det som er kjent."),
+    STATE_DEMANDS_ARE: ("KI har lest lovene fra 2024, 2025 og 2026 og det forslagene til Stortinget sier om pengene, og gått gjennom alle radene en gang til. Ingen jurist og ingen offentlig etat har kontrollert det. "
+                        "Forskrifter er ikke lest, så listen er ikke alt som er endret. Få og store lover avgjør hvert år, så tre år er ingen trend. Det staten sa om pengene, gjelder ofte hele loven. Beløpene for "
+                        "endringer i rammetilskuddet er regjeringens forslag og ikke hva et krav koster."),
 }
 
 # The point of each caveat in one sentence, for the box that says "read this first" (issue #415): what is left out, or what the figure cannot be
@@ -5333,6 +5365,7 @@ NORWEGIAN_SHORT: dict[str, str] = {
     FORMS_ARE: "Bare skjemaer til næringslivet i Oppgaveregisteret er med, ikke innbyggernes eller kommunenes.",
     FORMS_NOT_IN_PACK: "En hjemmel som ikke er i filene, er ikke dermed opphevet.",
     FORMS_REPEALS: "Et program har funnet setningene som opphever en hjemmel, og ingen har kontrollert dem.",
+    FORMS_CAUSES: "Grunnen er den første i en fast liste som kildene viser, og ingenting er gjettet.",
     FORMS_HOURS: "Timene er regnet ut av etatens egne anslag og kan ikke legges sammen på tvers av lover.",
     SEARCH_WORDS: "Søket finner ord slik de er skrevet og vet ikke at to ord betyr det samme.",
     SEARCH_LANGUAGE: "Et nynorskord finner ikke bokmålsformen eller omvendt, og Grunnloven søkes bare på bokmål.",
@@ -5395,6 +5428,11 @@ NORWEGIAN_SHORT: dict[str, str] = {
     FORMS_FOUND_ARE: "At et skjema ikke står her, betyr ikke at kommunen ikke har det, og ikke alle lenkene er sjekket.",
     LOCAL_REGULATIONS_ARE: "Listen viser hva som er kunngjort siden 2001, ikke hva som gjelder i dag.",
     REGELIDE_IS: "Ifølge Regel-IDE selv et maskinelt forslag, kontrollert av KI og ikke av mennesker; ikke et offentlig register.",
+    MINISTRY_ISSUES_ARE: "KI har valgt problemene og skrevet om dem, og ingen har validert det.",
+    MINISTRY_WORK_IS: "KI har pekt ut arbeidet og antatt hvor mye tid som kan frigjøres, og ingenting er validert eller målt.",
+    LAB_CASES_ARE: "KI har skrevet sakene som forslag, og ingen jurist har lest dem.",
+    SIMULATOR_MAP_IS: "KI har skrevet dette til et spill, og det er ikke validert og ingen prognose.",
+    STATE_DEMANDS_ARE: "KI har lest lovene fra 2024 til 2026, og ingen jurist eller offentlig etat har kontrollert det.",
 }
 
 ROUTES: tuple[Route, ...] = (
@@ -5425,9 +5463,9 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/link-status", "What each outside link on the portal answered when it was last asked, and where it stands (issue #424)", link_status,
           (Param("verdict", "one of " + ", ".join(LINK_VERDICTS) + ", or noted for those the portal says something of: dead, moved_home, unclear and error"), *PAGING), ("link_status",)),
     Route("/v1/forms", "Reporting forms in Brønnøysund's Oppgaveregisteret (value case 5, the narrow form)", forms, PAGING, ("form",)),
-    Route("/v1/form-links", "Every legal basis a form states, whether or not its document is in Lovdata's packs", form_links, PAGING, ("form_link", "form", "form_basis_repeal")),
-    Route("/v1/forms-not-in-packs", "Stated legal bases whose document is not in Lovdata's packs", forms_not_in_packs, PAGING, ("form_link", "form", "form_basis_repeal")),
-    Route("/v1/forms/{id}", "One form with the legal bases it states", form, (), ("form", "form_link", "form_basis_repeal")),
+    Route("/v1/form-links", "Every legal basis a form states, whether or not its document is in Lovdata's packs", form_links, PAGING, ("form_link", "form", "form_basis_repeal", "form_link_cause")),
+    Route("/v1/forms-not-in-packs", "Stated legal bases whose document is not in Lovdata's packs", forms_not_in_packs, PAGING, ("form_link", "form", "form_basis_repeal", "form_link_cause")),
+    Route("/v1/forms/{id}", "One form with the legal bases it states", form, (), ("form", "form_link", "form_basis_repeal", "form_link_cause")),
     Route("/v1/documents/{id}/forms", "The forms that state a document, or a section of it, as legal basis", document_forms, PAGING, ("form_link", "form")),
     Route("/v1/sections/{id}/forms", "The forms that state a section as legal basis", section_forms, PAGING, ("form_link", "form")),
     Route("/v1/duties", "Laws, or central regulations, with sections that may put a duty on a kommune: unreviewed candidates (value case 9, a draft)", duties,
