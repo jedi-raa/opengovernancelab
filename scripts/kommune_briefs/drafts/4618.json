@@ -1,0 +1,596 @@
+{
+ "state": "unread",
+ "rests_on": "council",
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Planen tar gjelda over egen grense fra 2028 og sparepengene langt under målet.",
+  "facts": [
+   "k-gjeld",
+   "k-fond"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret vedtok budsjettet for 2027 den 16. desember 2026. Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, er under kommunens eget mål hvert år til 2030. Det var {key:net_operating_result:2025} prosent av inntektene i 2025.",
+   "facts": [
+    "k-vedtak",
+    "k-resultat",
+    "key:net_operating_result:2025"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Disposisjonsfondet, altså sparepengene, var {key:free_reserve:2025} prosent av inntektene i 2025. Planen tar det langt ned alt i 2027. Da har dere lite å gå på hvis inntektene fra kraft faller.",
+   "facts": [
+    "key:free_reserve:2025",
+    "k-fond",
+    "k-avhengig"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Planen har innsparinger fra 2028 som krever endringer i tjenestene. Rådmannen nevner skolene vest for Sørfjorden, men peker ikke ut steder. Det må dere velge.",
+   "facts": [
+    "k-struktur"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Gjelda passerer kommunens egen grense",
+   "when": "Fra 2028",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Netto lånegjeld er i 2027 like under grensen kommunen har satt selv. Fra 2028 er den klart over. Beredskapshuset i Odda, Bråvolltunet sykehjem og Odda barneskole er blant de største prosjektene.",
+    "facts": [
+     "k-gjeld",
+     "k-bygg"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Gjelda var {key:net_loan_debt:2025} prosent av inntektene i 2025, lavere enn i landet. Rentene og avdragene må betales av driften.",
+    "facts": [
+     "key:net_loan_debt:2025",
+     "land:net_loan_debt:2025",
+     "k-gjeld",
+     "k-renter"
+    ]
+   }
+  },
+  {
+   "title": "Færre stillinger i skoler og barnehager",
+   "when": "2027",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Sektoren tar ned faste stillinger fra 2026 til 2027. Samtidig utredes en felles skole for Hauso og Vikebygd. Kommunestyret skal etter planen behandle saken i juni 2027. Ingenting er bestemt om skolene.",
+    "facts": [
+     "k-arsverk",
+     "k-skole"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "SSB venter {diff:6-15:2026:2030} færre barn fra 6 til 15 år i 2030 enn i 2026. Kommunestyret sa at stillinger ute i tjenestene bare skal bort når tjenestene naturlig tilpasses. Da kan det ta tid å spare.",
+    "facts": [
+     "diff:6-15:2026:2030",
+     "k-naturlig"
+    ]
+   }
+  },
+  {
+   "title": "Kommunen vil innføre turistskatt",
+   "when": "I løpet av 2027",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret vedtok at turistskatt, også kalt besøksbidrag, skal innføres så snart som råd. En sak skal være klar innen utgangen av mars 2027.",
+    "facts": [
+     "k-turist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Budsjettet har en ny linje for lokale skatter alt fra 2027. Vi leser det som turistskatten. Blir den forsinket, mangler dere disse pengene.",
+    "facts": [
+     "k-turist",
+     "k-turistpenger"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Strømsalget dekker over for høye utgifter",
+   "kind": "analyse",
+   "text": "I 2026 ventet kommunen langt mer fra salg av kraft enn budsjettert. Det dekket inn for høyt forbruk, særlig i helse og omsorg og administrasjonen. Rådmannen vil gjøre kommunen mindre avhengig av kraftpenger.",
+   "facts": [
+    "k-kraft",
+    "k-q3",
+    "k-avhengig"
+   ]
+  },
+  {
+   "title": "Penger til sykehjem mens en avdeling står tom",
+   "kind": "analyse",
+   "text": "En avdeling på Eide helsetun er ikke åpnet, og få venter på plass. Samtidig har planen penger til å bygge om og på Bråvolltunet. SSB venter {pop:80+:2040} innbyggere på 80 år og eldre i 2040, mot {pop:80+:2026} i 2026. Plassene kan trengs senere, men først må dere ha nok ansatte.",
+   "facts": [
+    "k-tom",
+    "k-bravoll",
+    "k-folk",
+    "pop:80+:2026",
+    "pop:80+:2040"
+   ]
+  },
+  {
+   "title": "Mye vann lekker ut, og det ble satt av mindre penger",
+   "kind": "analyse",
+   "text": "Andelen vann som lekker ut, er høyere enn i landet, og økte i 2025. Kommunestyret satte av mindre til vann og avløp fram til 2030 enn formannskapet foreslo. Da kan det ta lengre tid å nå kommunens eget mål om lekkasjer.",
+   "facts": [
+    "lekk",
+    "k-va",
+    "k-vaforslag",
+    "k-lekkmal"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvilke tjenester skal endres fra 2028?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Innsparingene er lagt inn i planen, men ikke fordelt på steder. Skolesaken kommer i juni 2027. Se den sammen med resten av kuttene.",
+    "facts": [
+     "k-struktur",
+     "k-skole"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skole",
+     "title": "Velg mellom dagens skoler og en felles skole vest for Sørfjorden",
+     "gives": "Kan gi større fagmiljø og færre bygg å holde ved like.",
+     "costs": "Lengre reise for noen barn, og en bygd kan miste skolen sin.",
+     "facts": [
+      "k-skole",
+      "k-sma"
+     ]
+    },
+    {
+     "field": "Helse",
+     "title": "Se sykehjem, korttidsplasser og omsorgsboliger under ett",
+     "gives": "Kan gi rett plass til rett person og bedre bruk av ansatte.",
+     "costs": "Noen får lengre vei til tilbudet.",
+     "facts": [
+      "k-helsestruktur"
+     ]
+    },
+    {
+     "field": "Eiendom",
+     "title": "Selg bygg dere ikke trenger, før dere kutter i tjenester",
+     "gives": "Kan gi lavere utgifter til drift og vedlikehold.",
+     "costs": "Salg tar tid, og gamle bygg kan gi lav pris.",
+     "facts": [
+      "k-areal"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvilke byggeprosjekter skal vente eller bli billigere?",
+   "when": "Våren 2027, før nye kontrakter",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunestyret la inn et kutt i investeringene uten å si hvilke prosjekter det gjelder. Beredskapshuset i Odda skal etter planen på anbud våren 2027. Etter det blir det vanskeligere å endre.",
+    "facts": [
+     "k-nedtak",
+     "k-anbud"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Sett et tak for nye lån hvert år",
+     "gives": "Kan holde gjelda nærmere kommunens egen grense.",
+     "costs": "Noen bygg må vente, og de kan bli dyrere eller dårligere.",
+     "facts": [
+      "k-gjeld"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Få på plass leieavtaler for beredskapshuset før dere bygger",
+     "gives": "Kan la politi, ambulanse og Sivilforsvaret bære sin del.",
+     "costs": "Forhandlinger kan forsinke en brannstasjon som trengs.",
+     "facts": [
+      "k-hus",
+      "k-brann"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal dere få nok folk i omsorgen?",
+   "when": "Sak innen april 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "For hver innbygger på 80 år og eldre er det {per80:2026} innbyggere fra 19 til 66 år i 2026. SSB venter {per80:2040} i 2040. Kommunestyret har bedt om forslag til nye måter å løse oppgavene på.",
+    "facts": [
+     "per80:2026",
+     "per80:2040",
+     "k-frivillig"
+    ]
+   },
+   "options": [
+    {
+     "field": "Forebygging",
+     "title": "Start forebyggende hjemmebesøk hos eldre",
+     "gives": "Kan oppdage behov tidlig og utsette behovet for mer hjelp.",
+     "costs": "Krever fagfolk nå. Tilbudet er vedtatt, men ikke startet fordi folk mangler.",
+     "facts": [
+      "k-besok",
+      "k-besokstopp"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Bruk digitalt nattilsyn på flere sykehjem",
+     "gives": "Kan gi beboere roligere netter og ansatte færre runder.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "k-natt"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Teksten om økonomien i den vedtatte planen er ikke oppdatert etter vedtaket. Noen tall der er andre enn i tabellene. Vi har brukt tabellene.",
+  "Vi vet ikke om planen regner med overskuddet som kommunen ventet for 2026. Gjør den ikke det, kan fondet bli større.",
+  "Skoleutredningen er ikke ferdig. Vi vet ikke hva en felles skole vil koste eller spare."
+ ],
+ "own_facts": {
+  "k-vedtak": {
+   "source": "s-behandling",
+   "statement": "Kommunestyret vedtok budsjettet for 2027 den 16. desember 2026.",
+   "quotes": [
+    "16.12.2026: Kommunestyret sitt vedtak."
+   ]
+  },
+  "k-resultat": {
+   "source": "s-okonomi",
+   "statement": "Netto driftsresultat er i planen under kommunens eget mål hvert år fra 2027 til 2030.",
+   "quotes": [
+    "Tabell | KOSTRA 2022 | KOSTRA 2023 | KOSTRA 2024 | KOSTRA 2025 | Budsjett 2026 | Økplan 2027 | Økplan 2028 | Økplan 2029 | Økplan 2030\nUllensvang | 10,1 % | 7,5 % | 1,0 % | 0,1 % | -0,8 % | 0,5 % | 1,1 % | 1,3 % | 1,8 %",
+    "Indikatornavn | Målsetting | Økonomiplan 2027 | Økonomiplan 2030\nNetto driftsresultat i % av brutto driftsinntekter | 4,0 % | 0,5 % | 1,8 %"
+   ]
+  },
+  "k-gjeld": {
+   "source": "s-okonomi",
+   "statement": "Netto lånegjeld er i planen under kommunens egen grense i 2027 og over grensen fra 2028.",
+   "quotes": [
+    "Tabell | KOSTRA 2022 | KOSTRA 2023 | KOSTRA 2024 | KOSTRA 2025 | Budsjett 2026 | Økplan 2027 | Økplan 2028 | Økplan 2029 | Økplan 2030\nUllensvang | 54,6 % | 61,3 % | 67,6 % | 67,6 % | 80,8 % | 91,8 % | 109,7 % | 119,9 % | 119,6 %",
+    "Netto lånegjeld i % av brutto driftsinntekter | 94,0 % | 91,8 % | 119,6 %"
+   ]
+  },
+  "k-fond": {
+   "source": "s-okonomi",
+   "statement": "Disposisjonsfondet faller i planen til langt under kommunens eget mål i 2027 og blir der til 2030.",
+   "quotes": [
+    "Tabell | KOSTRA 2022 | KOSTRA 2023 | KOSTRA 2024 | KOSTRA 2025 | Budsjett 2026 | Økplan 2027 | Økplan 2028 | Økplan 2029 | Økplan 2030\nUllensvang | 13,2 % | 20,4 % | 18,9 % | 11,6 % | 5,2 % | 2,3 % | 2,1 % | 1,9 % | 2,2 %",
+    "Disposisjonsfond i % av brutto driftsinntekter | 10,0 % | 2,3 % | 2,2 %"
+   ]
+  },
+  "k-renter": {
+   "source": "s-vedtak",
+   "statement": "Utgiftene til renter og avdrag øker i planen fram til 2030.",
+   "quotes": [
+    "Beløp i 1000\n | Rekneskap 2025 | Opph. budsjett 2026 | Rev. budsjett 2026 | Øk.plan 2027 | Øk.plan 2028 | Øk.plan 2029 | Øk.plan 2030",
+    "Renteutgifter | 67 411 | 71 745 | 71 745 | 81 119 | 83 125 | 88 403 | 100 027\nAvdrag på lån | 74 307 | 75 480 | 75 480 | 74 731 | 81 290 | 89 512 | 93 504"
+   ]
+  },
+  "k-bygg": {
+   "source": "s-inv",
+   "statement": "Beredskapshuset i Odda, Bråvolltunet sykehjem og Odda barneskole er blant de største investeringene fram til 2030.",
+   "quotes": [
+    "Beredskapshus OddaLenke åpnes i Sprettoppvindu | 50 000 | 125 000 | 118 750 | 0 | 293 750",
+    "Bråvolltunet sjukeheim, rehab/påbyggLenke åpnes i Sprettoppvindu | 62 500 | 105 500 | 50 000 | 0 | 218 000",
+    "Odda Barneskule, rehabiliteringLenke åpnes i Sprettoppvindu | 3 125 | 37 500 | 100 000 | 0 | 140 625"
+   ]
+  },
+  "k-struktur": {
+   "source": "s-innl",
+   "statement": "Innsparinger som krever endringer, er lagt inn i de tre siste årene av planen. Rådmannen har ikke pekt på enkelte steder.",
+   "quotes": [
+    "dei 3 siste åra har rådmannen lagt inn forventa økonomisk effekt som vil krevja endringar. Det er ikkje peikt på einskilde verksemder, men utgreiingsprosessen på Vestsida er eit punkt å peike på."
+   ]
+  },
+  "k-avhengig": {
+   "source": "s-innl",
+   "statement": "Rådmannen vil gjøre kommunen mindre avhengig av kraftinntekter. Driften er sårbar for svingninger i markedet.",
+   "quotes": [
+    "Mindre avhengig av kraftinntekter.",
+    "Men då vert drifta sårbar og for svingningar i marknaden."
+   ]
+  },
+  "k-areal": {
+   "source": "s-innl",
+   "statement": "Rådmannen har som mål å redusere arealet kommunen har. Etterslepet på vedlikehold er stort.",
+   "quotes": [
+    "Vedlikehaldsetterslepet er massivt.",
+    "Målet i åra som kjem må vera å redusera tilgjengeleg areal, betre vedlikehald og investering der det gagnar målsettingane for framtida."
+   ]
+  },
+  "k-arsverk": {
+   "source": "s-oppvekst",
+   "statement": "Sektoren tar ned faste stillinger fra 2026 til 2027 og mener strukturen må vurderes for 2028 og årene etter.",
+   "quotes": [
+    "Etter nedtak av 15 årsverk frå 2026-2027 på faste stillingar i sektoren vil det vera naudsynt å sjå på endring av struktur for å halde ei forsvarleg og berekraftig drift for 2028 og ut økonomiplanperioden."
+   ]
+  },
+  "k-sma": {
+   "source": "s-oppvekst",
+   "statement": "Sektoren mener små enheter gir høyere kostnader og at riktig kompetanse er vanskelig å få.",
+   "quotes": [
+    "viser tydeleg at desentralisert struktur med små einingar driv det totale kostnadsbilete opp. Å bemanne med riktig kompetanse er den største utfordringa i dag og inn i framtida."
+   ]
+  },
+  "k-naturlig": {
+   "source": "s-verbal",
+   "statement": "Kommunestyret vedtok at årsverk utenom administrasjonen i oppvekst bare skal reduseres når tjenestene naturlig tilpasses.",
+   "quotes": [
+    "Reduksjon i ikkje-administrative årsverk i oppvekstsektoren skal berre gjennomførast som følgje av naturleg tilpassing av tenestene."
+   ]
+  },
+  "k-skole": {
+   "source": "s-skole",
+   "statement": "En felles skole for Hauso og Vikebygd utredes. Kommunestyret har ikke tatt stilling. Saken skal etter planen behandles i juni 2027.",
+   "quotes": [
+    "Utgreiinga gjeld skuletilbodet på vestsida av Sørfjorden, det vil seie skulane i Hauso og Vikebygd.",
+    "Nei. Kommunestyret har ikkje teke stilling. Utgreiinga vurderer dagens struktur og ein felles skule opp mot kvarandre.",
+    "Kommunestyret. Saka skal etter planen handsamast i juni 2027."
+   ]
+  },
+  "k-turist": {
+   "source": "s-verbal",
+   "statement": "Kommunestyret vedtok å innføre turistskatt i løpet av 2027. En sak skal legges fram innen utgangen av mars 2027.",
+   "quotes": [
+    "Ullensvang kommune skal innføra turistskatt (besøksbidrag) så snart som råd, og i løpet av 2027. Det skal leggjast fram ei politisk sak innan utgangen av mars 2027."
+   ]
+  },
+  "k-turistpenger": {
+   "source": "s-finans",
+   "statement": "Budsjettet har inntekter fra lokale skatter fra 2027, som ikke fantes i 2026.",
+   "quotes": [
+    "Beløp i 1000\n | Rekneskap 2025 | Budsjett 2026 | Rev.budsjett 2026 | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Lokale skatter | 0 | 0 | 0 | -4 000 | -7 000 | -7 000 | -7 000"
+   ]
+  },
+  "k-kraft": {
+   "source": "s-q3",
+   "statement": "Kommunen ventet i 2026 mye mer enn budsjettert fra salg av konsesjonskraft.",
+   "quotes": [
+    "Dette skuldast i hovedsak svært gode inntekter frå sal av konsesjonskraft, som pr september er venta å vere 95 million kroner over budsjett ved årsslutt."
+   ]
+  },
+  "k-q3": {
+   "source": "s-q3",
+   "statement": "Uventet høye inntekter dekket inn for høyt forbruk i driften i 2026, særlig i helse og omsorg og administrasjonen.",
+   "quotes": [
+    "Positiv prognose kjem av uventa høge inntekter, som dekkar inn meirforbruk i drifta.",
+    "Oversikta viser eit venta meirforbruk særleg i sektorane Helse og omsorg og sentraladministrasjonen."
+   ]
+  },
+  "k-tom": {
+   "source": "s-helse",
+   "statement": "En avdeling på Eide helsetun er ikke åpnet. Sykehjemmene hadde god dekning og få på venteliste i oktober 2026.",
+   "quotes": [
+    "Ved Eide helsetun står éi avdeling framleis uopna.",
+    "Sjukeheimane har per oktober 2026 god dekning av institusjonsplassar og få personar på venteliste."
+   ]
+  },
+  "k-folk": {
+   "source": "s-helse",
+   "statement": "Å få tak i kvalifiserte ansatte er en av de største utfordringene i helse og omsorg.",
+   "quotes": [
+    "Tilgangen på kvalifisert personell er ei av dei største utfordringane for sektoren."
+   ]
+  },
+  "k-helsestruktur": {
+   "source": "s-helse",
+   "statement": "Sektoren vil se plasser, boliger og hjemmetjenester i sammenheng. Avstander, ras og stengte veier krever lokal beredskap.",
+   "quotes": [
+    "Institusjonsplassar, korttidstilbod, rehabilitering, omsorgsbustader og heimebaserte tenester skal vurderast i samanheng.",
+    "Store geografiske avstandar og risiko for ekstremvêr, ras og stengde vegar stiller også krav til robuste tenester og lokal beredskap."
+   ]
+  },
+  "k-besokstopp": {
+   "source": "s-helse",
+   "statement": "Forebyggende hjemmebesøk er vedtatt, men ikke startet fordi kapasiteten mangler.",
+   "quotes": [
+    "Det er vedteke å innføre førebyggjande heimebesøk, men tilbodet er ikkje starta grunna kapasitetsutfordringar."
+   ]
+  },
+  "k-bravoll": {
+   "source": "s-inv",
+   "statement": "Planen har penger til Bråvolltunet sykehjem fra 2027 til 2029.",
+   "quotes": [
+    "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30",
+    "Bråvolltunet sjukeheim, rehab/påbyggLenke åpnes i Sprettoppvindu | 62 500 | 105 500 | 50 000 | 0 | 218 000"
+   ]
+  },
+  "k-va": {
+   "source": "s-inv",
+   "statement": "Kommunestyrets plan har en samlet sum til vann og avløp for 2027 til 2030.",
+   "quotes": [
+    "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30",
+    "Samlepost budsjett VALenke åpnes i Sprettoppvindu | 90 000 | 119 200 | 104 000 | 67 900 | 381 100"
+   ]
+  },
+  "k-vaforslag": {
+   "source": "s-invforslag",
+   "statement": "Formannskapet foreslo mer til vann og avløp for 2027 til 2030 enn det som står i kommunestyrets plan.",
+   "quotes": [
+    "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30",
+    "Samlepost budsjett VALenke åpnes i Sprettoppvindu | 100 000 | 132 200 | 115 000 | 75 900 | 423 100"
+   ]
+  },
+  "k-lekkmal": {
+   "source": "s-teknikk",
+   "statement": "Kommunen har et eget mål for hvor lite vann som skal lekke ut.",
+   "quotes": [
+    "Målet er mindre enn 20 % lekkasje på leidningsnettet"
+   ]
+  },
+  "k-brann": {
+   "source": "s-teknikk",
+   "statement": "Hovedbrannstasjonen i Odda har store utfordringer og er høyt prioritert i 2027.",
+   "quotes": [
+    "Brann og redning har i 2026 fremdeles store utfordringer med hovedstasjonen i Odda, dette vil vera høgt prioritert i 2027 i samband med prosjektet Beredskapshus"
+   ]
+  },
+  "k-nedtak": {
+   "source": "s-inv",
+   "statement": "Kommunestyrets plan har et generelt kutt i investeringene, begrunnet med billigere løsninger.",
+   "quotes": [
+    "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30",
+    "Generelt nedtak - val av billigare løysingarLenke åpnes i Sprettoppvindu | -10 000 | -10 000 | -10 000 | -3 000 | -33 000"
+   ]
+  },
+  "k-anbud": {
+   "source": "s-q3",
+   "statement": "Beredskapshuset skal etter planen lyses ut på anbud våren 2027, med byggestart høsten 2027.",
+   "quotes": [
+    "utlysing av anbodskonkurranse våren 2027 og med byggestart hausten 2027"
+   ]
+  },
+  "k-hus": {
+   "source": "s-hus",
+   "statement": "Planen er å samle brannstasjon, politi, Sivilforsvaret og ambulanse i beredskapshuset. Høringen varer til 17. februar 2027.",
+   "quotes": [
+    "Detaljreguleringsplanen legg opp til samlokalisering av hovudbrannstasjon, politistasjon, Sivilforsvaret og ny ambulansestasjon.",
+    "Høyringsfrist: 17.02.2027"
+   ]
+  },
+  "k-frivillig": {
+   "source": "s-verbal",
+   "statement": "Kommunestyret ba om alternativer for å løse mangelen på folk i helse og omsorg, i en egen sak innen april 2027.",
+   "quotes": [
+    "Ullensvang kommune skal iverksette tiltak på tvers av sektorer, som bidreg til å løyse framtida sine bemanningsutfordringar i helse og omsorg.",
+    "Kommunestyret bed adm. om å presentere ulike alternativ i eiga sak i kommunestyret innan april 2027."
+   ]
+  },
+  "k-besok": {
+   "source": "s-verbal",
+   "statement": "En plan for forebyggende hjemmebesøk hos eldre skal legges fram innen utgangen av første halvår 2027.",
+   "quotes": [
+    "Administrasjonen skal innan utgangen av første halvår 2027 leggja fram ei politisk sak med ein handlingsplan for etablering og gjennomføring av førebyggjande heimebesøk for eldre i Ullensvang kommune."
+   ]
+  },
+  "k-natt": {
+   "source": "s-q3",
+   "statement": "Digitalt nattilsyn er innført på Eide helsetun, og Bokko er neste sted.",
+   "quotes": [
+    "Aktivitetane ved Eide Helsetun er ferdig og avslutta. No er det Bokko bu- og behandling som er neste steg."
+   ]
+  }
+ },
+ "own_sources": {
+  "s-behandling": {
+   "publisher": "Ullensvang kommune",
+   "title": "Økonomiplan 2027–2030 og budsjett 2027, kommunestyrets vedtak: politisk behandling",
+   "url": "https://pub.framsikt.net/2027/ullensvang/bm-2027-kommunestyret_sitt_vedtak_27-30#/generic/summary/introduction/94982732-1c70-491f-b763-bde47e768df2-cn",
+   "read_on": "2026-12-30"
+  },
+  "s-vedtak": {
+   "publisher": "Ullensvang kommune",
+   "title": "Økonomiplan 2027–2030 og budsjett 2027, kommunestyrets vedtak: tabellene over drift",
+   "url": "https://pub.framsikt.net/2027/ullensvang/bm-2027-kommunestyret_sitt_vedtak_27-30#/generic/summary/budprp",
+   "read_on": "2026-12-30"
+  },
+  "s-okonomi": {
+   "publisher": "Ullensvang kommune",
+   "title": "Økonomiplan 2027–2030 og budsjett 2027, kommunestyrets vedtak: økonomisk utvikling",
+   "url": "https://pub.framsikt.net/2027/ullensvang/bm-2027-kommunestyret_sitt_vedtak_27-30#/generic/summary/prfrev",
+   "read_on": "2026-12-30"
+  },
+  "s-innl": {
+   "publisher": "Ullensvang kommune",
+   "title": "Økonomiplan 2027–2030 og budsjett 2027, kommunestyrets vedtak: rådmannens innledning",
+   "url": "https://pub.framsikt.net/2027/ullensvang/bm-2027-kommunestyret_sitt_vedtak_27-30#/generic/summary/introduction/18c7e432-6797-4d9e-96c0-aaef378ae2a2-cn",
+   "read_on": "2026-12-30"
+  },
+  "s-verbal": {
+   "publisher": "Ullensvang kommune",
+   "title": "Økonomiplan 2027–2030 og budsjett 2027, kommunestyrets vedtak: verbalvedtak",
+   "url": "https://pub.framsikt.net/2027/ullensvang/bm-2027-kommunestyret_sitt_vedtak_27-30#/generic/summary/finplanassignmentsummary",
+   "read_on": "2026-12-30"
+  },
+  "s-inv": {
+   "publisher": "Ullensvang kommune",
+   "title": "Økonomiplan 2027–2030 og budsjett 2027, kommunestyrets vedtak: investeringene",
+   "url": "https://pub.framsikt.net/2027/ullensvang/bm-2027-kommunestyret_sitt_vedtak_27-30#/generic/summary/investmentplan",
+   "read_on": "2026-12-30"
+  },
+  "s-finans": {
+   "publisher": "Ullensvang kommune",
+   "title": "Økonomiplan 2027–2030 og budsjett 2027, kommunestyrets vedtak: finans",
+   "url": "https://pub.framsikt.net/2027/ullensvang/bm-2027-kommunestyret_sitt_vedtak_27-30#/budsa/orgstructuremain/90",
+   "read_on": "2026-12-30"
+  },
+  "s-oppvekst": {
+   "publisher": "Ullensvang kommune",
+   "title": "Økonomiplan 2027–2030 og budsjett 2027, kommunestyrets vedtak: oppvekst og utdanning",
+   "url": "https://pub.framsikt.net/2027/ullensvang/bm-2027-kommunestyret_sitt_vedtak_27-30#/budsa/orgstructuremain/20",
+   "read_on": "2026-12-30"
+  },
+  "s-helse": {
+   "publisher": "Ullensvang kommune",
+   "title": "Økonomiplan 2027–2030 og budsjett 2027, kommunestyrets vedtak: helse og omsorg",
+   "url": "https://pub.framsikt.net/2027/ullensvang/bm-2027-kommunestyret_sitt_vedtak_27-30#/budsa/orgstructuremain/30",
+   "read_on": "2026-12-30"
+  },
+  "s-teknikk": {
+   "publisher": "Ullensvang kommune",
+   "title": "Økonomiplan 2027–2030 og budsjett 2027, kommunestyrets vedtak: teknikk og miljø",
+   "url": "https://pub.framsikt.net/2027/ullensvang/bm-2027-kommunestyret_sitt_vedtak_27-30#/budsa/orgstructuremain/40",
+   "read_on": "2026-12-30"
+  },
+  "s-invforslag": {
+   "publisher": "Ullensvang kommune",
+   "title": "Økonomiplan 2027–2030, formannskapets innstilling: investeringene",
+   "url": "https://pub.framsikt.net/2027/ullensvang/bm-2027-formannskapet_si_innstilling#/generic/summary/investmentplan",
+   "read_on": "2026-12-30"
+  },
+  "s-q3": {
+   "publisher": "Ullensvang kommune",
+   "title": "Økonomirapport for tredje kvartal 2026",
+   "url": "https://pub.framsikt.net/2026/ullensvang/mr-202609-okonomirapport_q3#/generic/summary/centralstatusandintroduction",
+   "read_on": "2026-12-30"
+  },
+  "s-skole": {
+   "publisher": "Ullensvang kommune",
+   "title": "Utredning av skolestruktur på vestsiden av Sørfjorden",
+   "url": "https://www.ullensvang.kommune.no/aktuelt/utgreiing-av-skulestruktur-pa-vestsida-av-sorfjorden.6219.aspx",
+   "read_on": "2026-12-30"
+  },
+  "s-hus": {
+   "publisher": "Ullensvang kommune",
+   "title": "Offentlig ettersyn av reguleringsplan for Beredskapshus Odda",
+   "url": "https://ullensvang.kommune.no/aktuelt/offentleg-ettersyn-av-reguleringsplan-beredskapshus-odda.8061.aspx",
+   "read_on": "2026-12-30"
+  }
+ }
+}

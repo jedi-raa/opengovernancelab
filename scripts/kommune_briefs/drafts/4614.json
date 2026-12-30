@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "kommunedirektørens forslag til budsjett og økonomiplan",
@@ -12,7 +12,7 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Reserven er nesten tom, og et nytt sykehjem kan koste over en milliard kroner.",
+  "text": "Reserven var nesten tom i 2025, og et nytt sykehjem kan koste over en milliard kroner.",
   "facts": [
    "key:free_reserve:2025",
    "k-sykehjem"
@@ -31,17 +31,17 @@
   },
   {
    "kind": "analyse",
-   "text": "Kommunedirektøren foreslo kutt i både skole og omsorg i 2027. Likevel er resultatet under kommunens eget mål hvert år til 2030, og gjelden over eget tak fra 2028.",
+   "text": "Kommunedirektøren foreslo kutt i både skole og omsorg i 2027. Likevel er resultatet i forslaget under kommunens eget mål hvert år til 2030, og gjelden over eget tak fra 2028.",
    "facts": [
     "k-skolekutt",
-    "k-omsorgkutt",
+    "k-rho",
     "k-resultat",
     "k-tak"
    ]
   },
   {
    "kind": "analyse",
-   "text": "Dere bør avklare hvordan et nytt sykehjem skal betales, hvordan skolebyggene skal brukes, og hvordan dere møter lavere aktivitet i verftene.",
+   "text": "Dere bør avklare hvordan et nytt sykehjem skal betales hvis det bygges, hvordan skolebyggene skal brukes, og hvordan dere møter lavere aktivitet i verftene.",
    "facts": [
     "k-sykehjem",
     "k-langeland",
@@ -51,21 +51,22 @@
  ],
  "changes": [
   {
-   "title": "Skole og omsorg får mindre penger",
+   "title": "Oppvekst, helse og omsorg må spare",
    "when": "2027",
    "status": "foreslått",
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kommunedirektøren foreslo å kutte nær tjue millioner kroner i skolen og rundt ti millioner i sykehjem og døgnomsorg.",
+    "text": "Kommunedirektøren foreslo å spare og justere for rundt førti millioner kroner i helse og omsorg og over tretti millioner i oppvekst og kultur. Skolen skulle få nær tjue millioner mindre.",
     "facts": [
-     "k-skolekutt",
-     "k-omsorgkutt"
+     "k-rho",
+     "k-oku",
+     "k-skolekutt"
     ]
    },
    "here": {
     "kind": "analyse",
-    "text": "Kuttet i omsorg bygger blant annet på færre plasser. Kommunedirektøren skriver at det er en risiko for at enheten ikke klarer det. Sparer dere mindre enn planlagt, er det lite reserve å ta av.",
+    "text": "Ett av tiltakene er færre institusjonsplasser. Kommunedirektøren skriver at det er en risiko for at enheten ikke klarer det. Sparer dere mindre enn planlagt, er det lite reserve å ta av.",
     "facts": [
      "k-risiko",
      "key:free_reserve:2025"
@@ -87,7 +88,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "I planen går gjelden over kommunens eget tak i 2028 og er høyest i 2029. Netto renter tok alt {key:net_interest:2025} prosent av inntektene i 2025, mot {land:net_interest:2025} i landet.",
+    "text": "Vi har ikke lest hva som ble bestemt. I planen går gjelden over kommunens eget tak i 2028 og er høyest i 2029. Netto renter tok alt {key:net_interest:2025} prosent av inntektene i 2025, mot {land:net_interest:2025} i landet.",
     "facts": [
      "k-tak",
      "key:net_interest:2025",
@@ -119,18 +120,18 @@
  ],
  "patterns": [
   {
-   "title": "Er innsparingen fra 2028 fordelt?",
+   "title": "Hva er minuset fra 2028?",
    "kind": "analyse",
-   "text": "Kommunedirektørens ledergruppe har kostnader i 2027, men et minus på flere titalls millioner kroner hvert år fra 2028. Det kan bety at planen regner med innsparinger som ikke er lagt til noen tjeneste ennå. Teksten i samme kapittel forklarer det ikke. Slår det ikke til, har dere lite å gå på: Disposisjonsfondet var {key:free_reserve:2025} prosent i 2025.",
+   "text": "Kommunedirektørens ledergruppe har kostnader i 2027, men et minus på flere titalls millioner kroner hvert år fra 2028. Vår gjetning er at planen regner med innsparinger som ikke er lagt til noen tjeneste ennå. Teksten i samme kapittel forklarer det ikke. Stemmer det, og sparingen uteblir, har dere lite å gå på: Disposisjonsfondet var {key:free_reserve:2025} prosent i 2025.",
    "facts": [
     "k-minus",
     "key:free_reserve:2025"
    ]
   },
   {
-   "title": "Færre plasser nå, mange flere eldre i 2030",
+   "title": "Færre plasser i 2026, flere eldre ventet i 2030",
    "kind": "analyse",
-   "text": "Fem plasser ved Stord sjukeheim ble tatt ut av drift i 2026. Andelen på 80 år og eldre på institusjon var lavere enn i landet i 2025. SSB venter {diff:80+:2026:2030} flere på 80 år og eldre i 2030 enn i 2026.",
+   "text": "Fem plasser ved Stord sjukeheim ble midlertidig tatt ut av drift i 2026 for å spare. Andelen på 80 år og eldre på institusjon var lavere enn i landet i 2025. SSB venter {diff:80+:2026:2030} flere på 80 år og eldre i 2030 enn i 2026.",
    "facts": [
     "k-plasser",
     "inst",
@@ -138,7 +139,7 @@
    ]
   },
   {
-   "title": "Skolen spares, men byggene blir stående",
+   "title": "Færre elever, men byggene må fortsatt betales",
    "kind": "analyse",
    "text": "SSB venter {diff:6-15:2026:2030} færre barn fra 6 til 15 år i 2030 enn i 2026. Kommunedirektøren skriver at færre elever ikke gir like stort fall i kostnader, og at bygg og ledelse fortsatt må betales. Prognosen for Langeland skole viser mange færre elever om fem år, og tidligere vedtak om å ruste opp skolen er foreslått opphevet.",
    "facts": [
@@ -155,7 +156,7 @@
    "when": "Før budsjettet for 2028",
    "why": {
     "kind": "analyse",
-    "text": "SSB venter {pop:80+:2040} innbyggere på 80 år og eldre i 2040, mot {pop:80+:2026} i 2026. For hver av dem venter SSB {per80:2040} innbyggere fra 19 til 66 år i 2040, mot {per80:2026} i 2026.",
+    "text": "SSB venter {pop:80+:2040} innbyggere på 80 år og eldre i 2040, mot {pop:80+:2026} i 2026. Etter SSBs tall blir det {per80:2040} innbyggere fra 19 til 66 år for hver av dem i 2040, mot {per80:2026} i 2026.",
     "facts": [
      "pop:80+:2026",
      "pop:80+:2040",
@@ -166,7 +167,7 @@
    "options": [
     {
      "field": "Økonomi",
-     "title": "Lag en liste over investeringer som skal vente til gjelden er under taket",
+     "title": "Lag en liste over investeringer som kan vente",
      "gives": "Kan gi lavere renter og avdrag de første årene.",
      "costs": "Vedlikehold som utsettes, kan bli dyrere.",
      "facts": [
@@ -178,7 +179,7 @@
      "field": "Omsorg",
      "title": "Bygg opp omsorgsboliger og hjemmetjeneste før sykehjemmet åpner",
      "gives": "Kan gi flere et tilbud tidligere og bruke de ansatte bedre.",
-     "costs": "Koster penger nå, når reserven er nesten tom.",
+     "costs": "Koster penger tidlig, og reserven var nesten tom i 2025.",
      "facts": [
       "key:free_reserve:2025",
       "k-plasser"
@@ -210,7 +211,7 @@
      "field": "Skole",
      "title": "Flytt grensen mellom skolene så plassen brukes jevnt",
      "gives": "Kan gi bedre plass uten nye bygg.",
-     "costs": "Noen barn må bytte skole eller får lengre vei.",
+     "costs": "Noen barn kan måtte bytte skole eller få lengre vei.",
      "facts": [
       "k-langeland",
       "k-opphev"
@@ -219,20 +220,11 @@
     {
      "field": "Bygg",
      "title": "Rust opp Langeland for færre elever enn først planlagt",
-     "gives": "Kan gi et godt bygg til lavere pris.",
+     "gives": "Kan gi et bedre bygg til lavere pris.",
      "costs": "Det tar lånerom når gjelden er på vei over taket.",
      "facts": [
       "k-langeland",
       "k-tak"
-     ]
-    },
-    {
-     "field": "Folkehelse",
-     "title": "Bruk ledige rom til helsestasjon, kultur eller frivillige lag",
-     "gives": "Kan gi flere nytte av samme bygg.",
-     "costs": "Rom må bygges om, og skolen må fortsatt ha ro.",
-     "facts": [
-      "k-langeland"
      ]
     }
    ]
@@ -242,7 +234,7 @@
    "when": "I løpet av 2027",
    "why": {
     "kind": "analyse",
-    "text": "Kommunen kan søke om status som omstillingskommune hvis utredningen viser behov. Omsorgen sliter samtidig med å skaffe og beholde folk.",
+    "text": "Kommunen kan søke om status som omstillingskommune hvis utredningen viser behov. Hjemmetjenesten sliter samtidig med å skaffe og beholde folk.",
     "facts": [
      "k-status",
      "k-folk"
@@ -252,11 +244,12 @@
     {
      "field": "Næring",
      "title": "Søk om omstillingsstatus sammen med fylket og bedriftene",
-     "gives": "Kan gi støtte til nye arbeidsplasser i flere år.",
-     "costs": "Krever arbeid, og svaret er usikkert.",
+     "gives": "Kan gi et flerårig program for å sikre og skape arbeidsplasser.",
+     "costs": "Svaret er usikkert, og forslaget har ikke egne penger til mer omstilling i 2027.",
      "facts": [
       "k-verft",
-      "k-status"
+      "k-status",
+      "k-midler"
      ]
     },
     {
@@ -274,9 +267,9 @@
  ],
  "unsure": [
   "Budsjettet skulle vedtas 26. november 2026. Vi har ikke funnet kommunestyrets vedtak på kommunens nettsider. Kutt kan være endret.",
-  "Sykehjemmet skulle behandles i desember 2026. Vi har ikke lest vedtaket. Er bygging vedtatt, gjelder spørsmålet hvordan det skal betales og drives.",
-  "To dokumenter fra kommunen oppgir ulikt lån til sykehjemmet. Vi vet ikke hvilket tall som gjelder.",
-  "Forslaget ble laget før Stortinget endret rammetilskuddet. Vi vet ikke hva kommunen gjorde med endringen."
+  "Vi har ikke funnet kommunens egen side om vedtaket om sykehjemmet. Er bygging vedtatt, gjelder spørsmålet hvordan det skal betales og drives.",
+  "To dokumenter fra kommunen oppgir ulikt lån til sykehjemmet.",
+  "Forslaget ble laget før Stortinget endret rammetilskuddet."
  ],
  "own_facts": {
   "k-resultat": {
@@ -344,7 +337,7 @@
   },
   "k-langeland": {
    "source": "s-skole",
-   "statement": "Langeland skole er ventet å få langt færre om fem år. Leirvik skole er ventet å få litt færre.",
+   "statement": "Langeland skole er ventet å få langt færre elever om fem år. Leirvik skole er ventet å få litt færre.",
    "quotes": [
     "Ved Langeland skule har elevtalet gått frå 379 elevar hausten 2024 til 367 elevar hausten 2025, og det er 345 elevar på Langeland i dag.",
     "Prognosane viser at Langeland skule er venta å få 271 elevar om fem år og Leirvik skule 332 elevar om fem år."
@@ -356,13 +349,6 @@
    "quotes": [
     "Det oppdaterte kunnskapsgrunnlaget viser behov for å vurdera dei tidlegare bestillingane samla.",
     "Kommunedirektøren føreslår derfor at vedtaka i PS 11/25, punkt 1 og 4, og PS 29/25, punkt 4, vert oppheva og erstatta med dette oppdraget:"
-   ]
-  },
-  "k-omsorgkutt": {
-   "source": "s-inst",
-   "statement": "Rammen til institusjon og heldøgnsomsorg er foreslått redusert med rundt ti millioner kroner i 2027.",
-   "quotes": [
-    "Den økonomiske ramma for eininga er føreslått redusert med omlag 10,7 mill. kr i 2027."
    ]
   },
   "k-risiko": {
@@ -408,6 +394,27 @@
    "statement": "Hjemmetjenesten har utfordringer med å skaffe og beholde folk, og det er en risiko i budsjettet.",
    "quotes": [
     "Manglande kompetanse og utfordringar med å rekruttera og behalda personell utgjer ein risiko i budsjettet."
+   ]
+  },
+  "k-rho": {
+   "source": "s-inn",
+   "statement": "Forslaget har reduksjoner og justeringer på rundt førti millioner kroner i rehabilitering, helse og omsorg.",
+   "quotes": [
+    "Rehabilitering, helse og omsorg har i 2027 ei føreslått budsjettramme på om lag 680,6 mill. kroner og inneber reduksjonar og justeringar på om lag 40 mill. kroner."
+   ]
+  },
+  "k-oku": {
+   "source": "s-inn",
+   "statement": "Forslaget har reduksjoner og justeringer på over tretti millioner kroner i oppvekst og kultur.",
+   "quotes": [
+    "Budsjettframlegget har ei samla ramme for 2027 på 757,9 mill. kroner og inneber reduksjonar og justeringar på om lag 33,5 mill. kroner."
+   ]
+  },
+  "k-midler": {
+   "source": "s-inn",
+   "statement": "Forslaget har ikke egne penger til videre omstilling av næringslivet i 2027.",
+   "quotes": [
+    "Det er ikkje sett av særskilde midlar ut over dette til vidare næringsomstilling i 2027."
    ]
   }
  },

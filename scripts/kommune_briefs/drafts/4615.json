@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "council",
  "written_on": "2026-12-30",
  "generated_by": {
@@ -41,7 +41,7 @@
   },
   {
    "kind": "analyse",
-   "text": "I 2027 skal dere velge hva slags helsebygg kommunen skal ha. Valget binder både lån og bemanning i mange år.",
+   "text": "I 2027 skal dere velge hva slags helsebygg kommunen skal ha. Valget får følger for både lån og bemanning.",
    "facts": [
     "k-konsept",
     "k-ti"
@@ -72,6 +72,27 @@
    }
   },
   {
+   "title": "Vannet blir dyrere",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo å øke vanngebyret med over en tredel i 2027.",
+    "facts": [
+     "k-vanngebyr"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Økte driftsutgifter, renter og avskrivninger er blant grunnene. Lavere investeringer senere endrer ikke gebyret i 2027, skriver kommunedirektøren.",
+    "facts": [
+     "k-vannarsak",
+     "k-vanninv"
+    ]
+   }
+  },
+  {
    "title": "Kommunestyret skal velge løsning for helsebygg",
    "when": "I løpet av 2027",
    "status": "ventet",
@@ -86,7 +107,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Kommunedirektøren regner med at renter og avdrag på helsebyggene krever rundt ti færre stillinger. SSB venter samtidig mange flere eldre.",
+    "text": "Kommunedirektøren regner med at renter og avdrag på helsebyggene krever at bemanningen tilpasses med rundt ti stillinger. SSB venter samtidig flere eldre.",
     "facts": [
      "k-ti",
      "diff:80+:2026:2030"
@@ -100,7 +121,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Stortinget vedtok penger til tolv timer gratis SFO på fjerde trinn i de minst sentrale kommunene. Flertallet i komiteen understreket at pengene skal brukes til dette.",
+    "text": "Stortinget vedtok penger til tolv timer gratis SFO på fjerde trinn i de minst sentrale kommunene.",
     "facts": [
      "sfo",
      "sfo-vedtak"
@@ -108,7 +129,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Kommunedirektøren skriver at ordningen gjelder Fitjars sone. Dere må sjekke om det er nok ansatte og rom.",
+    "text": "Kommunedirektøren skriver at ordningen gjelder Fitjars sone. Dere bør sjekke om det er nok ansatte og rom.",
     "facts": [
      "k-sfo",
      "tf"
@@ -118,9 +139,9 @@
  ],
  "patterns": [
   {
-   "title": "Hele overskuddet tilsvarer havbrukspengene",
+   "title": "Overskuddet i forslaget hvilte på havbrukspengene",
    "kind": "analyse",
-   "text": "Overskuddet i økonomiplanen er omtrent like stort som pengene kommunen venter fra Havbruksfondet. En del av pengene kommer fra salg av tillatelser og er ustabil, skriver kommunedirektøren. Netto driftsresultat var under null i 2023, 2024 og 2025. Blir det lite salg, kan mye av overskuddet forsvinne.",
+   "text": "I kommunedirektørens økonomiplan var overskuddet omtrent like stort som pengene kommunen ventet fra Havbruksfondet. En del av pengene kommer fra salg av tillatelser og er ustabil, skriver kommunedirektøren. Netto driftsresultat var under null i 2023, 2024 og 2025. Blir det lite salg, kan overskuddet bli mindre.",
    "facts": [
     "k-havbruk",
     "k-ustabil",
@@ -132,7 +153,7 @@
   {
    "title": "Mye vann lekker ut, og kommunen mangler plan for nødvann",
    "kind": "analyse",
-   "text": "Andelen vann som lekker ut, er høyere enn i landet. Et stort vannrør brast i 2026. Budsjettforslaget sier at kommunen ikke har plan for nødvann. Kommunen svarer selv at den ikke har øvd på å nå innbyggerne når strøm og nett er borte lenge. Et nytt brudd kan da ramme hardere enn det må.",
+   "text": "Andelen vann som lekker ut, er høyere enn i landet. Kommunen hadde et stort brudd på en vannledning i 2026. Budsjettforslaget sier at kommunen ikke har plan for nødvann. Kommunen svarer selv at den ikke har øvd på å nå innbyggerne når strøm og nett er borte lenge. Et nytt brudd kan da ramme hardere.",
    "facts": [
     "lekk",
     "k-brudd",
@@ -141,9 +162,9 @@
    ]
   },
   {
-   "title": "Budsjettet sier høy dekning, SSB viser lavere enn landet",
+   "title": "Høy dekning mot lignende kommuner, lav mot landet",
    "kind": "analyse",
-   "text": "Budsjettforslaget begrunner færre plasser med lavt belegg over tid og høy dekning på institusjon. SSBs tall viser at andelen på 80 år og eldre på institusjon var lavere enn i landet i 2025. Begge deler kan stemme hvis de måler ulikt. Finn ut hva som er riktig før flere plasser tas bort.",
+   "text": "Budsjettforslaget begrunner færre plasser med lavt belegg over tid og høyere dekning på institusjon enn i lignende kommuner. SSBs tall viser at andelen på 80 år og eldre på institusjon var lavere enn i landet i 2025. Bildet avhenger av hvem dere sammenligner med.",
    "facts": [
     "k-dekning",
     "inst"
@@ -156,7 +177,7 @@
    "when": "I løpet av 2027",
    "why": {
     "kind": "analyse",
-    "text": "SSB venter {pop:80+:2040} innbyggere på 80 år og eldre i 2040, mot {pop:80+:2026} i 2026. For hver av dem venter SSB {per80:2040} innbyggere fra 19 til 66 år i 2040, mot {per80:2026} i 2026.",
+    "text": "SSB venter {pop:80+:2040} innbyggere på 80 år og eldre i 2040, mot {pop:80+:2026} i 2026. Etter SSBs tall blir det {per80:2040} innbyggere fra 19 til 66 år for hver av dem i 2040, mot {per80:2026} i 2026.",
     "facts": [
      "pop:80+:2026",
      "pop:80+:2040",
@@ -197,32 +218,33 @@
    ]
   },
   {
-   "title": "Hva skal vike når gjelden går over taket?",
+   "title": "Hva skal vike hvis gjelden går over taket?",
    "when": "Før budsjettet for 2028",
    "why": {
     "kind": "analyse",
-    "text": "Kommunedirektøren venter gjeld over kommunens eget tak i 2027 og 2030. Fondet er samtidig lite.",
+    "text": "I kommunedirektørens forslag gikk gjelden over kommunens eget tak i 2027 og 2030. Kommunestyret vedtok endringer, og vi har ikke tall for gjelden etter dem. Disposisjonsfondet var under kommunens eget mål i 2025.",
     "facts": [
      "k-tak",
+     "k-vedtak",
+     "k-fondsmaal",
      "key:free_reserve:2025"
     ]
    },
    "options": [
     {
      "field": "Økonomi",
-     "title": "Spar havbrukspengene når de kommer, i stedet for å bruke dem på drift",
-     "gives": "Kan gi større reserve og mindre lån.",
-     "costs": "Driften må da kuttes mer nå.",
+     "title": "Hold fast på å sette hele overskuddet på fondet",
+     "gives": "Kan gi større reserve, og senere mindre lån.",
+     "costs": "Det blir mindre å bruke på tjenestene nå.",
      "facts": [
-      "k-havbruk",
-      "k-ustabil"
+      "k-sparing"
      ]
     },
     {
      "field": "Vedlikehold",
      "title": "Ta feil i skoler, barnehager og omsorgsbygg før nye prosjekter",
      "gives": "Kan hindre at små skader blir dyre.",
-     "costs": "Andre prosjekter må vente, og noen vil bli skuffet.",
+     "costs": "Andre prosjekter må vente.",
      "facts": [
       "k-bygg",
       "k-tak"
@@ -235,7 +257,7 @@
    "when": "Innen 2. februar 2027",
    "why": {
     "kind": "analyse",
-    "text": "Et utvalg mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg. Forslaget er på høring. Hva svarer Fitjar?",
+    "text": "Et utvalg mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg. Forslaget er på høring.",
     "facts": [
      "nou12",
      "nou-frist"
@@ -246,7 +268,7 @@
      "field": "Folkestyre",
      "title": "Svar at Fitjar vil bestå, og vis hvordan omsorgen skal bemannes",
      "gives": "Kan gi innbyggerne en tydelig plan å ta stilling til.",
-     "costs": "Dere må finne folkene selv, og SSB venter færre i arbeidsfør alder.",
+     "costs": "Dere må finne folkene selv, og SSB venter færre fra 19 til 66 år i 2040.",
      "facts": [
       "nou12",
       "pop:19-66:2026",
@@ -257,7 +279,7 @@
      "field": "Samarbeid",
      "title": "Svar at faste avtaler med nabokommuner bør prøves først",
      "gives": "Kan bygge på det dere alt gjør, som å kjøpe lønnstjenester fra Stord.",
-     "costs": "Hver avtale gir mindre lokal styring.",
+     "costs": "Avtaler kan gi mindre lokal styring.",
      "facts": [
       "nou12",
       "k-lonn"
@@ -267,9 +289,9 @@
   }
  ],
  "unsure": [
-  "Vi har ikke fått lest hvilke endringer kommunestyret gjorde i budsjettet. Listen står som bilde i protokollen. Kutt som er omtalt her, kan være endret.",
-  "Kommunens egne dokumenter oppgir ulike tall for overskuddet i 2027 og for hele perioden. Vi vet ikke hvilke som gjelder.",
-  "Vi vet ikke hvordan kommunen måler dekningen på institusjon."
+  "Listen over kommunestyrets endringer er et bilde i protokollen. Slik vi leser det, står ikke kuttene i lærere, demensplasser og helsestasjon på listen, men flere investeringer er kuttet eller skjøvet ut i tid.",
+  "Vi har ikke lest vedtaket om gebyrene, som er en egen sak.",
+  "Kommunens egne dokumenter oppgir ulike tall for overskuddet i 2027 og for hele perioden. Vi vet ikke hvilke som gjelder."
  ],
  "own_facts": {
   "k-vedtak": {
@@ -284,7 +306,7 @@
    "source": "s-bud",
    "statement": "Budsjettforslaget har store investeringer i vann og avløp og i helsebygg.",
    "quotes": [
-    "I økonomiplanperioden er det lagt opp til investeringar i storleik kr. 204 MNOK, dersom me skriv fram investeringsplanen for vidare 10 år vil det kunne vera snakk om investeringar tilsvarande omlag kr. 602 MNOK.",
+    "Investeringar innanfor VA utgjer omlag 205 MNOK medan andre investeringar er på omlag 197 MNOK.",
     "Det er likevel naudsynt å setja av midlar, då det er sikkert at me står framfor større investeringar innan helsesektoren."
    ]
   },
@@ -333,9 +355,10 @@
   },
   "k-dekning": {
    "source": "s-bud",
-   "statement": "Budsjettforslaget viser til lavt belegg ved demensavdelingen over tid og høy dekning på institusjon. Derfor skal veksten møtes med andre tjenester.",
+   "statement": "Budsjettforslaget viser til lavt belegg ved demensavdelingen over tid og høyere dekning på institusjon enn i lignende kommuner. Derfor skal mer av veksten møtes med andre tjenester.",
    "quotes": [
-    "Redusere antall plasser på skjermet avdeling med 4 plasser (- 1 735) Lågt belegg ved demensavdelinga over tid og høg institusjonsdekning tilseier at framtidig vekst i tenestebehovet i større grad må møtast gjennom tenester på lågare omsorgsnivå i tråd med omsorgstrappa."
+    "Redusere antall plasser på skjermet avdeling med 4 plasser (- 1 735) Lågt belegg ved demensavdelinga over tid og høg institusjonsdekning tilseier at framtidig vekst i tenestebehovet i større grad må møtast gjennom tenester på lågare omsorgsnivå i tråd med omsorgstrappa.",
+    "Samstundes viser KOSTRA-tal at Fitjar kommune har høgare institusjonsdekning enn samanliknbare kommunar."
    ]
   },
   "k-konsept": {
@@ -370,7 +393,7 @@
   },
   "k-havbruk": {
    "source": "s-nye",
-   "statement": "Overskuddet i økonomiplanen er omtrent like stort som inntektene kommunen venter fra Havbruksfondet i samme periode.",
+   "statement": "Overskuddet i kommunedirektørens forslag til økonomiplan var omtrent like stort som inntektene kommunen ventet fra Havbruksfondet i samme periode.",
    "quotes": [
     "I økonomiplanen er det budsjettert med 32,1 mill. i samla overskot.",
     "Samtidig er budsjetterte inntekter f rå havbruksf ondet 32,4 mill. i perioden."
@@ -423,6 +446,43 @@
    "statement": "Kommunen kjøper lønnstjenester fra Stord kommune.",
    "quotes": [
     "Økonomikontoret følgjer også opp kommunen sin lønsfunksjon der me kjøper tenester frå Stord kommune."
+   ]
+  },
+  "k-vanngebyr": {
+   "source": "s-nye",
+   "statement": "Kommunedirektøren foreslo å øke vanngebyret med over en tredel i 2027.",
+   "quotes": [
+    "I kommunedirektøren sitt f ramlegg til budsjett og økonomiplan 2027-2030 er det lagt opp til ein auke av vassgebyr tilsvarande 36 % f or 2027 og ein auke i gebyr f or avlaup tilsvarande 1,1 % f or 2027."
+   ]
+  },
+  "k-vannarsak": {
+   "source": "s-nye",
+   "statement": "Den største økningen er i utgifter utenom lønn. Renter og avskrivninger øker også mye.",
+   "quotes": [
+    "Den største auken inn mot budsjett 2027 er Utgif ter (u/løn), auken her utgjer om lag kr. 2,3 mill.",
+    "Renter og avskrivingar utgjer største del av auken, totalt er auke knytt til renter og avskrivingar kr."
+   ]
+  },
+  "k-vanninv": {
+   "source": "s-nye",
+   "statement": "Lavere investeringer senere påvirker ikke gebyret i 2027.",
+   "quotes": [
+    "Reduksjonar i f ramtidige investeringar vil ikkje ha påverknad f or avgif tsnivået i 2027."
+   ]
+  },
+  "k-fondsmaal": {
+   "source": "s-bud",
+   "statement": "Kommunestyret hevet målet for disposisjonsfondet i februar 2026. Både det gamle og det nye målet er på minst ti prosent av driftsinntektene.",
+   "quotes": [
+    "Samstundes vart målet for disposisjonsfondet heva frå 10 til 15 prosent av driftsinntektene."
+   ]
+  },
+  "k-sparing": {
+   "source": "s-bud",
+   "statement": "Kommunedirektøren foreslo å sette hele overskuddet på disposisjonsfondet, også pengene fra salg av tillatelser til havbruk.",
+   "quotes": [
+    "Som følgje av lågare overskot i planperioden og strengare krav til fondsoppbygging, vert det foreslått å setje av heile overskotet, inkludert inntekter frå sal av havbrukskonsesjonar, til disposisjonsfondet.",
+    "På sikt bør det vere eit mål å byggje opp disposisjonsfondet til eit nivå som òg gjer det mogleg å nytte delar av fondet som eigenkapital til investeringar."
    ]
   }
  },

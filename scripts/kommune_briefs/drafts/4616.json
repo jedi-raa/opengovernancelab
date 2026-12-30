@@ -1,0 +1,488 @@
+{
+ "state": "unread",
+ "rests_on": "older",
+ "council_unread": {
+  "read": "økonomiplanen som kommunestyret vedtok i desember 2025, og årsmeldingen for 2025",
+  "dated": "2025-12-18"
+ },
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Tysnes planla å bruke over halvparten av sparepengene innen 2029. Innleide vikarer koster mye.",
+  "facts": [
+   "t-fond",
+   "t-innleie"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat var {key:net_operating_result:2025} prosent i 2025, mot {land:net_operating_result:2025} i landet. Det er det som er igjen når drift, renter og avdrag er betalt. Det var minus også i 2023 og 2024.",
+   "facts": [
+    "key:net_operating_result:2025",
+    "land:net_operating_result:2025",
+    "key:net_operating_result:2024",
+    "key:net_operating_result:2023"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Disposisjonsfondet, altså sparepengene, falt fra {key:free_reserve:2023} prosent av inntektene i 2023 til {key:free_reserve:2025} i 2025. Det er under kommunens eget mål. Økonomiplanen fra desember 2025 bruker enda mer av fondet fram til 2029.",
+   "facts": [
+    "key:free_reserve:2023",
+    "key:free_reserve:2025",
+    "t-mal",
+    "t-fond"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Vi har ikke fått lest budsjettet for 2027. Kommunen skrev i desember 2025 at utgiftene må ned. Se etter hva i det nye budsjettet som gjør det.",
+   "facts": [
+    "t-horing",
+    "t-ned"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Planen hadde stort minus i 2027",
+   "when": "2027",
+   "status": "uavklart",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Økonomiplanen fra desember 2025 hadde minus i 2027 og 2029 og et lite overskudd i 2028. Minus skal dekkes av fondet.",
+    "facts": [
+     "t-minus",
+     "t-bruk"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Minuset i planen for 2027 er større enn det kommunen fikk i 2025. Sjekk om det nye budsjettet er bedre.",
+    "facts": [
+     "t-minus",
+     "t-res25"
+    ]
+   }
+  },
+  {
+   "title": "Barnehagen i Uggdal må erstattes",
+   "when": "Bygging var planlagt i 2027",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen skrev i desember 2025 at Stjernereiso barnehage har tre til fire år igjen. Kommunestyret flyttet ny barnehage fram til 2027. Kommunen skrev at det er lite sannsynlig at pengene i planen er nok.",
+    "facts": [
+     "t-bhg",
+     "t-bhgflytt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "SSB venter {pop:1-5:2030} barn fra 1 til 5 år i 2030, mot {pop:1-5:2026} i 2026. Størrelsen bør avgjøres før prisen låses.",
+    "facts": [
+     "pop:1-5:2026",
+     "pop:1-5:2030"
+    ]
+   }
+  },
+  {
+   "title": "De eldste elevene på Onarheim kan få ny skole",
+   "when": "Etter utredningen",
+   "status": "uavklart",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret ba i desember 2025 om en utredning av å flytte de tre eldste trinnene til Tysnes skule. Onarheim skulle fortsette med de fire yngste.",
+    "facts": [
+     "t-onarheim"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Skolen hadde under tretti elever høsten 2025. Flyttes tre trinn, blir den enda mindre.",
+    "facts": [
+     "t-onelev",
+     "t-onarheim"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Penger til velferdsteknologi ble ikke brukt",
+   "kind": "analyse",
+   "text": "Økonomiplanen sier at velferdsteknologi blir avgjørende i pleie og omsorg. Kommunen fikk midler til dette i 2024 og 2025, men kom ikke i gang fordi den manglet folk. Samtidig kostet innleide i helse og omsorg flere titalls millioner i 2025.",
+   "facts": [
+    "t-tekviktig",
+    "t-tekubrukt",
+    "t-innleie"
+   ]
+  },
+  {
+   "title": "Uggdal fikk kokevarsel etter at vannanlegget ble utsatt",
+   "kind": "analyse",
+   "text": "Kommunestyret skjøv nytt renseanlegg og høydebasseng i Uggdal et år, i påvente av en plan for vannet. Sommeren 2026 måtte abonnenter i Uggdal koke vannet en periode. Vi vet ikke årsaken, eller om utsettelsen hadde noe å si.",
+   "facts": [
+    "t-vannutsatt",
+    "t-koke"
+   ]
+  },
+  {
+   "title": "Pengene fra havbruk svinger fra år til år",
+   "kind": "analyse",
+   "text": "Nye tillatelser selges annethvert år, så inntektene til kommunen varierer. I 2025 var det ikke salg, og da var netto driftsresultat {key:net_operating_result:2025} prosent. Planen har minus i 2027 og 2029. Kommunedirektøren kalte det risikofylt å basere seg på havbrukspenger.",
+   "facts": [
+    "t-havbruk",
+    "t-havrisiko",
+    "t-ikkesalg",
+    "key:net_operating_result:2025",
+    "t-minus"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan skal omsorgen klare seg med færre innleide?",
+   "when": "Første halvår 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Helse og omsorg brukte langt mer enn budsjettet i 2025.",
+    "facts": [
+     "pop:80+:2026",
+     "pop:80+:2030",
+     "t-helsemer"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Sett én person til å innføre velferdsteknologi, og start med ett tiltak",
+     "gives": "Kan gi færre reiser og flere trygge hjemme.",
+     "costs": "Stillingen koster penger nå. Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "t-tekubrukt",
+      "t-tekviktig"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "Gjør en del av innleien om til faste stillinger med felles vikarer",
+     "gives": "Kan gi kjente ansatte og lavere utgifter.",
+     "costs": "Det er krevende å få folk, særlig til helg.",
+     "facts": [
+      "t-innleie",
+      "t-helg"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Del leger og legevakt med flere nabokommuner",
+     "gives": "Kan gi færre dyre vikarer.",
+     "costs": "Noen kan få lengre vei til lege om natten.",
+     "facts": [
+      "t-legevakt",
+      "t-innleie"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal bygges først?",
+   "when": "Når kostnaden for barnehagen er regnet på nytt",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen skrev i 2025 at barnehagen har få år igjen. Kommunestyret utsatte omsorgsboliger og sykehjemsplasser og vil ha en behovsanalyse først.",
+    "facts": [
+     "t-bhg",
+     "t-eldre"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Bygg barnehagen slik at rom kan brukes til annet senere",
+     "gives": "Kan passe bedre hvis barnetallet faller.",
+     "costs": "Bygget kan bli dyrere, og prisen er alt usikker.",
+     "facts": [
+      "t-bhg",
+      "pop:1-5:2030"
+     ]
+    },
+    {
+     "field": "Omsorg",
+     "title": "Lag flere «omsorg pluss»-boliger før nye sykehjemsplasser",
+     "gives": "Kan dekke et behov kommunen selv peker på, og utsette behovet for sykehjem.",
+     "costs": "De sykeste trenger fortsatt plass med ansatte hele døgnet.",
+     "facts": [
+      "t-pluss",
+      "t-eldre"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Bruk pengene fra salg av havbrukstillatelser til bygg, ikke til drift",
+     "gives": "Kan gi mindre lån og en drift som tåler år uten salg.",
+     "costs": "Driften må da kuttes mer nå.",
+     "facts": [
+      "t-havbruk",
+      "t-havrisiko"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Innen 2. februar 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Et utvalg mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg. Forslaget er på høring. Hva svarer Tysnes?",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "options": [
+    {
+     "field": "Folkestyre",
+     "title": "Svar at Tysnes vil bestå, og vis hvordan omsorgen skal bemannes",
+     "gives": "Kan gi velgerne en tydelig plan.",
+     "costs": "Planen må vise hvor folkene skal komme fra.",
+     "facts": [
+      "nou12",
+      "valg",
+      "t-innleie"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Svar at faste avtaler med nabokommuner bør prøves først",
+     "gives": "Kan bygge på avtalene dere alt har om legevakt.",
+     "costs": "Hver avtale gir mindre lokal styring.",
+     "facts": [
+      "nou12",
+      "t-legevakt"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Formannskapets innstilling til budsjett for 2027 var på høring til 8. desember 2026. Vi har ikke funnet den som åpent dokument, og heller ikke vedtaket.",
+  "Planen fra desember 2025 hadde med et nytt basseng på Onarheim. Årsmeldingen sier at prosjektet er avsluttet i 2026. Vi vet ikke hva det betyr for lån og fond.",
+  "Vi har ikke funnet hva utredningen om Onarheim skule kom til."
+ ],
+ "own_facts": {
+  "t-fond": {
+   "source": "s-plan",
+   "statement": "Økonomiplanen for 2026–2029 bruker mer enn halvparten av de frie fondene kommunen hadde ved inngangen til 2025.",
+   "quotes": [
+    "Pr. 01.01.2025 utgjer dei frie fonda 70,7 mill.kr.",
+    "Dei frie fonda vil såleis verte redusert gjennom perioden med 38,1 mill."
+   ]
+  },
+  "t-mal": {
+   "source": "s-plan",
+   "statement": "Kommunens eget mål er et disposisjonsfond på femten prosent av inntektene.",
+   "quotes": [
+    "Disposisjonsfond på 15 %",
+    "Dei økonomiske måltala skal vurderast ut frå kommunen sine driftsinntekter"
+   ]
+  },
+  "t-ned": {
+   "source": "s-plan",
+   "statement": "Kommunen skriver at driften må legges om og kostnadene ned for at økonomien skal holde over tid.",
+   "quotes": [
+    "Driftsnivået vårt viser at det er naudsynt med omlegging av drifta og reduksjon av kostnadene våre for å sikra at me opprettheld Tysnes kommune si økonomiske handleevne over tid."
+   ]
+  },
+  "t-minus": {
+   "source": "s-plan",
+   "statement": "Økonomiplanen har netto driftsresultat under null i 2027 og 2029 og over null i 2028. Minuset i 2027 er større enn i budsjettet for 2025.",
+   "quotes": [
+    "Tal i 1000 kroner 2026 2025 2024 2027 2028 2029",
+    "Netto driftsresultat i % 0,5 % -3,1 % -2,7 % -4,7 % 1,8 % -6,2 %"
+   ]
+  },
+  "t-bruk": {
+   "source": "s-plan",
+   "statement": "Økonomiplanen dekker minus i 2027 og 2029 med penger fra disposisjonsfondet.",
+   "quotes": [
+    "Disposisjonsfond : bruk (-), avsetjing (+) 1 747 -19 709 6 976 -27 076 -38 062",
+    "Tal i 1000 kroner 2026 2025 2024 2027 2028 2029",
+    "Bruk av disposisjonsfond 0 -11 344 -12 589 -19 709 0 -27 076"
+   ]
+  },
+  "t-res25": {
+   "source": "s-aar",
+   "statement": "Netto driftsresultat i 2025 var et minus på rundt fire prosent av inntektene. Det ble dekket av fondet.",
+   "quotes": [
+    "Endeleg resultat vart negativt med 16,6 mill.kr. Underskotet vert dekka inn med bruk av fondsreserven.",
+    "Netto driftsresultat i % -4,1 % -3,1 % -3,1 % -2,7 %"
+   ]
+  },
+  "t-bhg": {
+   "source": "s-plan",
+   "statement": "Kommunen skrev at Stjernereiso barnehage har tre til fire år igjen, og at det er lite sannsynlig at pengene i planen dekker en ny.",
+   "quotes": [
+    "Grunna levetid (3-4 år) til noverande Stjernereiso barnehage i Uggdal må ein starte forprosjekt i 2026 og bygging av ny barnehage i 2027.",
+    "barnehage er det lite sannsynleg at kr. 45 millionar vil dekka investeringa. Kostnaden må difor vurderast på nytt i 2027."
+   ]
+  },
+  "t-bhgflytt": {
+   "source": "s-plan",
+   "statement": "Kommunestyret flyttet ny barnehage i Uggdal fra 2028 til 2027.",
+   "quotes": [
+    "Investering ny barnehage Uggdal flyttast frå 2028 til 2027, med oppstart av prosjekt i 2026."
+   ]
+  },
+  "t-onarheim": {
+   "source": "s-plan",
+   "statement": "Kommunestyret ba om en utredning av å flytte de tre eldste trinnene fra Onarheim skule til Tysnes skule. Onarheim skal fortsette med de fire yngste.",
+   "quotes": [
+    "Kommunestyret ber kommunedirektøren greia ut sak om flytting av elevane ved 5. - 7. trinn på Onarheim skule til Tysnes skule med frist 1. kvartal 2026. Onarheim skule vert vidareført som ein 1. - 4.-skule"
+   ]
+  },
+  "t-onelev": {
+   "source": "s-plan",
+   "statement": "Onarheim skule hadde under tretti elever høsten 2025.",
+   "quotes": [
+    "Onarheim skule har hausten 2025, 26 elevar."
+   ]
+  },
+  "t-tekviktig": {
+   "source": "s-plan",
+   "statement": "Økonomiplanen sier at velferdsteknologi blir et avgjørende tillegg i tjenestene, særlig i pleie og omsorg.",
+   "quotes": [
+    "Velferdsteknologi vil vere avgjerande supplement i tenestene, særleg innan pleie og omsorg."
+   ]
+  },
+  "t-tekubrukt": {
+   "source": "s-aar",
+   "statement": "Kommunen fikk midler til velferdsteknologi i 2024 og 2025, men har ikke startet prosjektet eller brukt midlene, fordi den mangler ressurser.",
+   "quotes": [
+    "Kommunen søkte om og fekk tildelt midlar til velferdsteknologi både i 2024 og 2025, totalt kr 400 000. Grunna mangel på ressursar har me ikkje fått starta på dette prosjektet, eller nytta oss av midlane."
+   ]
+  },
+  "t-innleie": {
+   "source": "s-aar",
+   "statement": "Innleide på omsorgssenteret, i åpen omsorg og på legekontoret kostet flere titalls millioner i 2025.",
+   "quotes": [
+    "me leiger inn mykje eksternt personell på omsorgssenteret og open omsorg samt legekontoret for å fylle turnusen. Samla innleige på desse områda vart 21,5 mill.kr i 2025."
+   ]
+  },
+  "t-helsemer": {
+   "source": "s-aar",
+   "statement": "Helse og omsorg brukte nesten tjue millioner kroner mer enn budsjettet i 2025.",
+   "quotes": [
+    "Samla meirforbruk i sektoren er på om lag kr. 18,2 millionar."
+   ]
+  },
+  "t-helg": {
+   "source": "s-aar",
+   "statement": "Kommunen skriver at det er krevende å få folk til hjemmetjenesten og til helgestillinger.",
+   "quotes": [
+    "Rekruttering er krevjande, og tenesta har måtta leige inn eksterne vikarar.",
+    "rekruttering til helgestillingar er framleis utfordrande"
+   ]
+  },
+  "t-legevakt": {
+   "source": "s-aar",
+   "statement": "Tysnes har egen legevakt og gir også legevakt til deler av Kvinnherad.",
+   "quotes": [
+    "Tysnes kommune gjev i tillegg legevakttenester til deler av Kvinnherad kommune (Ølve og Hatlestrand)."
+   ]
+  },
+  "t-pluss": {
+   "source": "s-aar",
+   "statement": "Kommunen skriver at det er behov for flere «omsorg pluss»-boliger.",
+   "quotes": [
+    "Omsorg pluss er ei attraktiv buform, og det er behov for fleire slike bustader."
+   ]
+  },
+  "t-eldre": {
+   "source": "s-plan",
+   "statement": "Kommunestyret flyttet omsorgsboliger og sykehjemsplasser til 2030 og krever en behovsanalyse først.",
+   "quotes": [
+    "Investeringa i eldrebustader/sjukeheimsplassar vert flytta til 2030. Kommunestyret krev at behovsanalysen som vart bestilt i 2024 og 2025 vert gjennomført og lagt fram snarast"
+   ]
+  },
+  "t-vannutsatt": {
+   "source": "s-plan",
+   "statement": "Kommunestyret skjøv høydebasseng i Våge og Uggdal og renseanlegg i Uggdal et år, til 2027/2028, i påvente av en plan.",
+   "quotes": [
+    "Investering i høgdebasseng Våge og Uggdal, samt reinseanlegg Uggdal skyvast eit år ut i tid til 2027/2028, i påvente av ferdig Temaplan for vassforsyning og tilhøyrande handlingsplan."
+   ]
+  },
+  "t-koke": {
+   "source": "s-koke",
+   "statement": "Kommunen opphevet sommeren 2026 et kokevarsel for abonnenter i Uggdal.",
+   "quotes": [
+    "Kokevarselet for drikkevatnet for abonnentar i Uggdal er oppheva.",
+    "Sist publisert: 20.07.2026"
+   ]
+  },
+  "t-havbruk": {
+   "source": "s-plan",
+   "statement": "Nye tillatelser til havbruk selges annethvert år, slik at inntektene varierer mellom årene.",
+   "quotes": [
+    "Sal av nye konsesjonar finn stad anna kvart år, slik at mottatte midlar vil variere mellom åra."
+   ]
+  },
+  "t-havrisiko": {
+   "source": "s-plan",
+   "statement": "Kommunedirektøren kaller det risikofylt å basere seg på havbruksmidlene.",
+   "quotes": [
+    "Kommunedirektøren vil samstundes peike på at det er risikofylt å basere seg på havbruksmidlane"
+   ]
+  },
+  "t-ikkesalg": {
+   "source": "s-aar",
+   "statement": "I 2025 var det ikke salg av nye tillatelser.",
+   "quotes": [
+    "I 2025 var det ikkje sal av nye konsesjonar."
+   ]
+  },
+  "t-horing": {
+   "source": "s-hor",
+   "statement": "Formannskapets innstilling til budsjett for 2027 var på høring med frist 8. desember 2026.",
+   "quotes": [
+    "Høyringsfristen er 8. desember.",
+    "Formannskapet si innstilling til budsjett for 2027 og økonomiplan for 2027-3030 er lagt ut til offentleg ettersyn"
+   ]
+  }
+ },
+ "own_sources": {
+  "s-plan": {
+   "publisher": "Tysnes kommune",
+   "title": "Økonomiplan 2026–2029, endelig vedtak i kommunestyret 18. desember 2025",
+   "url": "https://aimblob.blob.core.windows.net/aimfiles/58f6c4fd-b32b-465c-8e9c-9bcedc73b9ae.pdf",
+   "read_on": "2026-12-30"
+  },
+  "s-aar": {
+   "publisher": "Tysnes kommune",
+   "title": "Årsmelding 2025, versjon til revisjon",
+   "url": "https://aimblob.blob.core.windows.net/aimfiles/12be6f59-966f-44df-be1c-0532de68e15e.pdf",
+   "read_on": "2026-12-30"
+  },
+  "s-koke": {
+   "publisher": "Tysnes kommune",
+   "title": "Kokevarsel for Uggdal er opphevet",
+   "url": "https://www.tysnes.kommune.no/nyhet/a08a9f7a-5854-446e-9a57-6efbfd729185",
+   "read_on": "2026-12-30"
+  },
+  "s-hor": {
+   "publisher": "Tysnes kommune",
+   "title": "Høring av formannskapets innstilling til budsjett for 2027",
+   "url": "https://www.tysnes.kommune.no/nyhet/a690aa9a-257f-4b06-a26f-29d79498709e",
+   "read_on": "2026-12-30"
+  }
+ }
+}

@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "rådmannens framlegg til budsjett og økonomiplan",
@@ -12,10 +12,10 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Driften går i minus uten havbrukspengene, og skolen får langt færre elever.",
+  "text": "Driften går i minus uten havbrukspengene, og SSB venter langt færre barn i skolealder.",
   "facts": [
    "k-havbruk",
-   "k-elever"
+   "diff:6-15:2026:2030"
   ]
  },
  "summary": [
@@ -47,7 +47,7 @@
  ],
  "changes": [
   {
-   "title": "Skolene får langt færre elever",
+   "title": "Langt færre barn i skolealder",
    "when": "2026 til 2030",
    "status": "ventet",
    "until": null,
@@ -82,14 +82,14 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Rådmannen skriver at rundt halvparten av underskuddet trolig er for gammelt til å dekkes av gebyrer. Da kan regningen havne hos resten av kommunens budsjett.",
+    "text": "Rådmannen skriver at rundt halvparten av underskuddet trolig kan være for gammelt til å dekkes av gebyrer.",
     "facts": [
      "k-gebyr"
     ]
    }
   },
   {
-   "title": "Omsorgen trenger mange flere ansatte",
+   "title": "Studie: omsorgen trenger hundre flere årsverk",
    "when": "På sikt",
    "status": "ventet",
    "until": null,
@@ -103,19 +103,18 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Nabokommunene vil også trenge folk, skriver rådmannen. SSB venter {diff:19-66:2026:2040} flere innbyggere fra 19 til 66 år i 2040 enn i 2026.",
+    "text": "Nabokommunene vil også trenge folk, skriver rådmannen.",
     "facts": [
-     "k-arsverk",
-     "diff:19-66:2026:2040"
+     "k-arsverk"
     ]
    }
   }
  ],
  "patterns": [
   {
-   "title": "Et godt år skjuler en drift som ikke går rundt",
+   "title": "Uten havbrukspengene er det minus fra 2027",
    "kind": "analyse",
-   "text": "Netto driftsresultat var {key:net_operating_result:2025} prosent i 2025, mot {land:net_operating_result:2025} i landet. For 2026 ventet rådmannen minus. Uten pengene fra Havbruksfondet ville resultatet vært minus hvert år fra 2027 til 2030. Pengene kan variere mye fra år til år, skriver rådmannen.",
+   "text": "Netto driftsresultat var {key:net_operating_result:2025} prosent i 2025, mot {land:net_operating_result:2025} i landet. For 2026 ventet rådmannen minus. I rådmannens forslag ville resultatet vært minus hvert år fra 2027 til 2030 uten pengene fra Havbruksfondet. Pengene kan variere mye fra år til år, skriver rådmannen.",
    "facts": [
     "key:net_operating_result:2025",
     "land:net_operating_result:2025",
@@ -127,22 +126,23 @@
   {
    "title": "Sparer skolen nok til å betale for omsorgen?",
    "kind": "analyse",
-   "text": "Skole og SFO ville kostet {skole:add:2030} mindre i 2030 med samme beløp per barn som nå og de barnetallene SSB venter. Omsorgen ville kostet {omsorg:add:2030} mer, regnet på samme måte etter det SSB venter. Det er en enkel utregning, ikke en prognose. Færre elever betaler da ikke for hele veksten, og skolene trenger tid, skriver rådmannen.",
+   "text": "Skole og SFO ville kostet {skole:add:2030} mindre i 2030 med samme beløp per barn som nå og de barnetallene SSB venter. Omsorgen ville kostet {omsorg:add:2030} mer, regnet på samme måte etter det SSB venter. Det er en utregning, ikke en prognose. Færre elever betaler da ikke for hele veksten. Færre skolebarn gir også lavere tilskudd til kommunen, skriver rådmannen.",
    "facts": [
     "skole:add:2030",
     "omsorg:add:2030",
-    "k-ks"
+    "k-lavere"
    ]
   },
   {
-   "title": "Lav gjeld i dag, men nye bygg mangler penger til drift",
+   "title": "Lav gjeld i 2025, men flere regninger venter",
    "kind": "analyse",
-   "text": "Netto lånegjeld var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet. Men lån til vedtatte prosjekter gjenstår. Forslaget har heller ikke med hva planlagte investeringer koster å drive. Slike kostnader vil gi mindre tjenester på andre områder, skriver rådmannen.",
+   "text": "Netto lånegjeld var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet. Men lån til vedtatte prosjekter gjenstår. Forslaget har heller ikke med hva planlagte investeringer koster å drive. Slike kostnader vil gi mindre tjenester på andre områder, skriver rådmannen. Kommunen har også forpliktet seg til å betale flere titalls millioner kroner i verdibrev som skal få unge til å flytte tilbake.",
    "facts": [
     "key:net_loan_debt:2025",
     "land:net_loan_debt:2025",
     "k-lan",
-    "k-drift"
+    "k-drift",
+    "k-verdibrev"
    ]
   }
  ],
@@ -173,7 +173,7 @@
      "field": "Struktur",
      "title": "Utred færre skoler, og vis hva hvert valg betyr for reisevei og bygd",
      "gives": "Kan gi større fagmiljø og færre bygg.",
-     "costs": "Noen barn får lengre vei, og en bygd kan miste skolen sin.",
+     "costs": "Noen barn kan få lengre vei, og en bygd kan miste skolen sin.",
      "facts": [
       "k-skoler",
       "k-elever"
@@ -183,10 +183,11 @@
      "field": "Økonomi",
      "title": "Bruk en fast sum av fondet mens skolen tilpasses",
      "gives": "Kan gi tid til å la stillinger gå ut når folk slutter.",
-     "costs": "Reserven blir mindre, og kuttene kommer likevel.",
+     "costs": "Reserven blir mindre, og rådmannen skriver at endringer ikke kan unngås.",
      "facts": [
       "k-fond",
-      "k-ks"
+      "k-ks",
+      "k-endring"
      ]
     }
    ]
@@ -196,7 +197,7 @@
    "when": "Før Sveio omsorgssenter planlegges videre",
    "why": {
     "kind": "analyse",
-    "text": "SSB venter {pop:80+:2040} innbyggere på 80 år og eldre i 2040, mot {pop:80+:2026} i 2026. For hver av dem venter SSB {per80:2040} innbyggere fra 19 til 66 år i 2040, mot {per80:2026} i 2026.",
+    "text": "SSB venter {pop:80+:2040} innbyggere på 80 år og eldre i 2040, mot {pop:80+:2026} i 2026. Etter SSBs tall blir det {per80:2040} innbyggere fra 19 til 66 år for hver av dem i 2040, mot {per80:2026} i 2026.",
     "facts": [
      "pop:80+:2026",
      "pop:80+:2040",
@@ -209,7 +210,7 @@
      "field": "Bygg",
      "title": "Samle flere tjenester rundt omsorgssenteret",
      "gives": "Kan gjøre at de ansatte rekker over flere.",
-     "costs": "Bygging gir lån og driftskostnader som ikke er i budsjettet.",
+     "costs": "Bygging kan gi lån og driftskostnader som ikke er i budsjettet.",
      "facts": [
       "k-arsverk",
       "k-drift"
@@ -227,7 +228,7 @@
     {
      "field": "Utdanning",
      "title": "Tilby flere læreplasser og betalt fagutdanning i omsorgen",
-     "gives": "Kan gi flere fagfolk som blir boende.",
+     "gives": "Kan gi flere fagfolk i omsorgen.",
      "costs": "Koster penger før det gir folk, og opplæring tar tid.",
      "facts": [
       "k-arsverk",
@@ -262,7 +263,7 @@
      "field": "Samarbeid",
      "title": "Svar at faste avtaler med nabokommuner bør prøves først",
      "gives": "Kan gi større fagmiljø uten ny kommunegrense.",
-     "costs": "Naboene trenger de samme folkene, og hver avtale gir mindre lokal styring.",
+     "costs": "Naboene trenger også folk, og avtaler kan gi mindre lokal styring.",
      "facts": [
       "nou12",
       "k-arsverk"
@@ -273,8 +274,7 @@
  ],
  "unsure": [
   "Kommunestyret skulle vedta budsjettet 14. desember 2026. Vi har ikke funnet vedtaket på kommunens nettsider. Tall kan være endret.",
-  "Framlegget ble laget før Stortinget endret rammetilskuddet. Vi vet ikke hva kommunen gjorde med endringen.",
-  "Framlegget sier ikke hvilke skoler som skal spare etter 2027."
+  "Framlegget ble laget før Stortinget endret rammetilskuddet. Vi vet ikke hva kommunen gjorde med endringen."
  ],
  "own_facts": {
   "k-resultat": {
@@ -361,7 +361,7 @@
   },
   "k-arsverk": {
    "source": "s-bud",
-   "statement": "En studie for Sveio omsorgssenter viser at kommunen på sikt trenger hundre flere årsverk i pleie og omsorg. Behovet er stort i nabokommuner også. Det er satt av penger til å planlegge videre, for å samle deler av tjenestene.",
+   "statement": "En studie for Sveio omsorgssenter viser at kommunen på sikt trenger hundre flere årsverk i pleie og omsorg. Behovet vil være stort i nabokommuner også. I forslaget er det penger til å planlegge videre, for å samle deler av tjenestene.",
    "quotes": [
     "Analysane som er utarbeid i forbindelse med moglegheitsstudien for Sveio omsorgssenter visar at ein på sikt vil trenge 100 fleire årsverk innan pleie og omsorg.",
     "Behovet for slik kompetanse vil være stort i nabokommunar og, og kan difor verte ei stor utfordring i samfunnet.",
@@ -411,6 +411,29 @@
    "quotes": [
     "Lærlingordninga er eit viktig verkemiddel i kommunen sitt langsiktige rekrutterings- og kompetansearbeid.",
     "Samstundes krev god oppfølging av lærlingar kapasitet og systematikk i tenestene."
+   ]
+  },
+  "k-lavere": {
+   "source": "s-bud",
+   "statement": "Færre skolebarn gir lavere beregnet behov til grunnskole og dermed lavere tilskudd.",
+   "quotes": [
+    "Færre skulebarn gir eit lågare berekna utgiftsbehov til grunnskule og dermed lågare tilskot gjennom utgiftsutjamninga."
+   ]
+  },
+  "k-verdibrev": {
+   "source": "s-bud",
+   "statement": "Ordningen med verdibrev skal få unge til å flytte tilbake etter utdanning. Kommunen har over tid fått forpliktelser på flere titalls millioner kroner. Administrasjonen vil vurdere ordningen i 2027.",
+   "quotes": [
+    "Verdibrevordninga er eit positivt tiltak som skal stimulere elevar som går ut av ungdomsskulen, til å flytte tilbake til kommunen etter avslutta utdanning.",
+    "Samstundes har kommunen over tid opparbeidd seg økonomiske forpliktingar knytte til ordninga på om lag 42 millionar kroner.",
+    "Administrasjonen vil i løpet av 2027 vurdere innretninga av verdibrevordninga nærare, mellom anna ei mogleg aldersavgrensing."
+   ]
+  },
+  "k-endring": {
+   "source": "s-bud",
+   "statement": "Kommunen har spart penger og kan ta større risiko i overgangen, men kan ikke unngå mange endringer.",
+   "quotes": [
+    "Ein vil likevel ikkje ha moglegheita til å unngå mange endringar."
    ]
   }
  },
