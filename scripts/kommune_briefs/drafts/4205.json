@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "budsjettforslaget fra Arbeiderpartiet, Høyre, Fremskrittspartiet og Venstre, og rådmannens forslag",
@@ -37,7 +37,7 @@
   },
   {
    "kind": "analyse",
-   "text": "Pengene er knappe fra før. Rådmannen beregnet at gjelden blir over kommunens eget mål hele perioden. Dere må avgjøre hvordan eldre får hjelp til nye plasser er klare, og hvor mye som skal bygges på skole.",
+   "text": "Rådmannen beregnet at gjelden blir over kommunens eget mål hele perioden. Dere må avgjøre hvordan eldre får hjelp til nye plasser er klare, og hvor mye som skal bygges på skole.",
    "facts": [
     "gjeld",
     "trinn",
@@ -60,7 +60,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Det andre trinnet med nye plasser krever penger som ikke er med i forslaget. Regningen kommer etter planperioden.",
+    "text": "Det andre trinnet med nye plasser krever penger som ikke er med i forslaget. De pengene trengs i 2031, etter planperioden.",
     "facts": [
      "trinn"
     ]
@@ -83,7 +83,8 @@
     "text": "Flyttingen må planlegges i 2027, samme år som kommunen regner med å mangle de første plassene.",
     "facts": [
      "helsehus",
-     "mangel"
+     "mangel",
+     "innflytt"
     ]
    }
   },
@@ -101,7 +102,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Kommunestyret har bedt om en sak om disse tjenestene. Den bør komme før høsten. Uten flere dagplasser må flere få hjelp i botjenestene, det dyreste kommunen har.",
+    "text": "Kommunestyret har bedt om en sak om disse tjenestene. Kommunen skriver at flere må få hjelp gjennom botjenestene hvis det ikke blir flere dagplasser, og at botjenestene koster mest.",
     "facts": [
      "dagsak",
      "dag",
@@ -112,7 +113,7 @@
  ],
  "patterns": [
   {
-   "title": "Gjelden går fra under landet til over eget mål",
+   "title": "Gjelden var lavere enn i landet, men planen går over eget mål",
    "kind": "analyse",
    "text": "SSB viser en netto lånegjeld på {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet. Rådmannen venter at gjelden blir over kommunens mål hvert år fram til 2030. Regnemåtene kan være ulike.",
    "facts": [
@@ -122,7 +123,7 @@
    ]
   },
   {
-   "title": "Færre elever, men mer til skolebygg",
+   "title": "SSB venter færre elever, men fire partier ville bruke mer på skolebygg",
    "kind": "analyse",
    "text": "SSB venter at tallet på barn fra 6 til 15 år går fra {pop:6-15:2026} til {pop:6-15:2030} i 2030. De fire partiene ville likevel bruke mer på skolebygg. Furulunden skole har alvorlige avvik og for mange elever. Behovet for bedre bygg er altså der, men størrelsen må tåle færre barn.",
    "facts": [
@@ -135,11 +136,12 @@
   {
    "title": "Vann og avløp har to problemer samtidig",
    "kind": "analyse",
-   "text": "Statsforvalteren har påpekt at Grønvika renseanlegg drives ulovlig. Kommunen venter at anlegget er fullt om et par år. Samtidig viser SSB at en større del av vannet lekker ut enn i landet, og at lekkasjen økte i 2025.",
+   "text": "Statsforvalteren har påpekt at Grønvika renseanlegg drives ulovlig. SSB viser likevel at en større andel av innbyggerne hørte til anlegg som oppfylte rensekravet i 2025 enn i 2024. Kommunen venter at anlegget er fullt om et par år. Samtidig viser SSB at andelen vann som lekker ut, er høyere enn i landet og økte i 2025.",
    "facts": [
     "gronvika",
     "kapasitet",
-    "lekk"
+    "lekk",
+    "rens"
    ]
   }
  ],
@@ -178,8 +180,8 @@
     {
      "field": "Bygg",
      "title": "La rommene på Vigeland omsorgssenter gå først",
-     "gives": "Kommunens egen beregning forutsetter at de blir klare.",
-     "costs": "Andre oppussinger må vente.",
+     "gives": "Kan få ledige rom i bruk før de nye plassene er bygd.",
+     "costs": "Andre oppussinger kan måtte vente.",
      "facts": [
       "mangel"
      ]
@@ -191,7 +193,7 @@
    "when": "Når skolekonseptet velges",
    "why": {
     "kind": "analyse",
-    "text": "Rådmannens kutt i Oppvekst for 2027 mangler tiltak. Rådmannen skriver at større kutt er vanskelig uten å se på skolestrukturen. Vedtaket om å legge ned Laudal skole ble opphevet etter klage i 2025.",
+    "text": "Rådmannens kutt i Oppvekst for færre barn i 2027 er ikke knyttet til bestemte tiltak. Rådmannen skriver at større kutt er vanskelig uten å se på skolestrukturen. Vedtaket om å legge ned Laudal skole ble opphevet etter klage i 2025.",
     "facts": [
      "ukonkret",
      "oppvekst",
@@ -236,7 +238,7 @@
    "when": "Budsjettet for 2028",
    "why": {
     "kind": "analyse",
-    "text": "De fire partiene ville bruke om lag dobbelt så mye av sparepengene i 2027 som rådmannen. Overskuddet ble nesten borte det året. Også i rådmannens forslag var resultatet under kommunens mål hvert år.",
+    "text": "De fire partiene ville bruke om lag dobbelt så mye av sparepengene i 2027 som rådmannen. Det meste av økningen skulle gå til bygg. I forslaget deres ble overskuddet nesten borte det året. Også i rådmannens forslag var resultatet under kommunens mål hvert år.",
     "facts": [
      "fondbruk",
      "resultat"
@@ -305,10 +307,11 @@
   },
   "fondbruk": {
    "source": "ln-parti",
-   "statement": "De fire partiene foreslo å bruke om lag dobbelt så mye av disposisjonsfondet i 2027 som rådmannen, og overskuddet ble nesten borte det året.",
+   "statement": "De fire partiene foreslo å bruke om lag dobbelt så mye av disposisjonsfondet i 2027 som rådmannen. Det meste av økningen skulle gå til investeringer. Overskuddet ble nesten borte det året.",
    "quotes": [
     "Bruk av disposisjonsfond -44 075 -47 345 -91 420 -33 327 -9 759 -43 086 -29 677 0 -29 677 -23 403 0 -23 403",
-    "Netto resultat -8 749 7 345 -1 404 -17 279 -441 -17 720 -14 744 -2 876 -17 620 -21 197 -735 -21 932"
+    "Netto resultat -8 749 7 345 -1 404 -17 279 -441 -17 720 -14 744 -2 876 -17 620 -21 197 -735 -21 932",
+    "Overføring til investeringsbud/- 50 000 40 000 90 000 50 000 10 000 60 000 50 000 0 50 000 50 000 0 50 000"
    ]
   },
   "mangel": {
@@ -344,7 +347,7 @@
   },
   "botjeneste": {
    "source": "ln-velf",
-   "statement": "Uten flere dagplasser må kommunen hjelpe flere gjennom botjenestene, som er dyrest og krever mest folk.",
+   "statement": "Kommunen skriver at flere må få hjelp gjennom botjenestene hvis det ikke blir flere dagplasser. Botjenestene krever mest ressurser og penger.",
    "quotes": [
     "Dersom kapasiteten ikke utvides, må kommunen i større grad ivareta brukerne gjennom botjenestene. Dette er kommunens mest ressurs- og kostnadskrevende tjenestenivå."
    ]
@@ -367,7 +370,8 @@
    "source": "ln-okutv",
    "statement": "Rådmannen beregnet at lånegjelden blir over kommunens eget mål hele perioden og øker til 2030.",
    "quotes": [
-    "Målet er at lån til investering skal utgjøre maksimalt 80 % av driftsinntektene våre. Lindesnes ligger over målet hele perioden, og vil utgjøre 109 % i 2030."
+    "Målet er at lån til investering skal utgjøre maksimalt 80 % av driftsinntektene våre. Lindesnes ligger over målet hele perioden, og vil utgjøre 109 % i 2030.",
+    "Sum lån til investering vil utgjøre 2,65 mrd kr ved utgangen av 2027, økende til 2,89 mrd kr i 2030."
    ]
   },
   "resultat": {
@@ -428,6 +432,13 @@
    "quotes": [
     "Utarbeide en helhetlig og bærekraftig KI-strategi for kommunen.",
     "Kartlegge muligheter for bruk av KI i kommunens tjenester og administrative oppgaver, med særlig vekt på effektivisering, kvalitetsforbedring og frigjøring av tid."
+   ]
+  },
+  "innflytt": {
+   "source": "ln-velf",
+   "statement": "Innflyttingen i helsehuset fra januar 2028 må planlegges i detalj i 2027.",
+   "quotes": [
+    "Innflytting i Lindesnes helsehus fra januar 2028 krever at vi detaljplanlegger denne prosessen i 2027."
    ]
   }
  },

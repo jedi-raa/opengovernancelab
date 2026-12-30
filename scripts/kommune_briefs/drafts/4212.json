@@ -1,0 +1,494 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "kommunedirektørens forslag til budsjett for 2027",
+  "dated": "2026-11-10"
+ },
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Budsjettforslaget for Vegårshei går i null i 2027, uten penger til lønnsoppgjøret.",
+  "facts": [
+   "null",
+   "lonn"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunedirektøren foreslo et budsjett der netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, er null i 2027. Han skriver at forslaget bryter kommunens egne økonomiske mål, og at sektorene ikke har noe å gå på hvis noe uforutsett skjer.",
+   "facts": [
+    "null",
+    "bryter",
+    "buffer"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Asylmottaket er avviklet, og flere tilskudd blir borte. Kommunen får også om lag fem millioner kroner mindre til særlig ressurskrevende tjenester.",
+   "facts": [
+    "asyl",
+    "asyltilskudd",
+    "refusjon"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "I 2027 må dere avgjøre hva dere gjør hvis budsjettet sprekker, hvem som skal betale mer eiendomsskatt fra 2028, og hvordan omsorgen skal møte flere eldre.",
+   "facts": [
+    "buffer",
+    "skatt",
+    "diff:80+:2026:2030"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Tilskuddene til asylmottaket er borte",
+   "when": "Fra 1. januar 2027",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen mister tilskudd som vertskommune, både det ordinære og dem til skole og barnehage. Oppvekst tar bort årsverkene som kom med mottaket.",
+    "facts": [
+     "asyltilskudd",
+     "asylarsverk"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "De samme ansatte har også styrket andre tjenester. Sektoren skriver at tjenestene blir mer sårbare. Finn ut hvilke barn og familier som merker det først.",
+    "facts": [
+     "sarbar"
+    ]
+   }
+  },
+  {
+   "title": "Lønnsoppgjøret må dekkes med færre årsverk",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo å ikke sette av penger til lønnsoppgjøret i 2027. Sektorene må dekke det selv. Han skriver at antall årsverk da må ned noe gjennom året.",
+    "facts": [
+     "lonn"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Forslaget sier ikke hvilke stillinger det gjelder. Uten en plan kan det bli de stillingene som tilfeldigvis er ledige.",
+    "facts": [
+     "lonn"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Frist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-03",
+   "fact": {
+    "kind": "fakta",
+    "text": "Et utvalg vil flytte ansvaret for legevakt til spesialisthelsetjenesten. Det mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha helse- og omsorgstjenestene.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Vegårshei har {pop:all:2026} innbyggere. Dere bør avklare om dere vil svare, og om dere vil svare sammen med naboene.",
+    "facts": [
+     "pop:all:2026",
+     "nou-frist"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Flere eldre, men mindre til helse fra 2028",
+   "kind": "analyse",
+   "text": "Forslaget gir helse og mestring et par millioner kroner mindre hvert år fra 2028 enn i 2027. SSB venter at innbyggerne på 80 år og eldre øker fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. SSB viser også at en større andel av dem bruker hjemmetjenester enn i landet.",
+   "facts": [
+    "helseramme",
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "hjemme"
+   ]
+  },
+  {
+   "title": "Plusset fra 2028 hviler på en ny skatt",
+   "kind": "analyse",
+   "text": "Planen venter om lag tre millioner kroner mer i eiendomsskatt fra 2028. Plusset det året er langt mindre. Uten den økte skatten ville 2028 gått i minus, hvis alt annet var likt. Kommunedirektøren venter også betydelig lavere utbytte fra Å Energi fra 2028.",
+   "facts": [
+    "skattsum",
+    "pluss28",
+    "skatt-pres",
+    "utbytte"
+   ]
+  },
+  {
+   "title": "Høye gebyrer, men et stort hull for vann og avløp",
+   "kind": "analyse",
+   "text": "SSB viser at gebyrene for både vann og avløp er høyere enn i landet, mens lite av nettet fornyes. Kommunen har likevel et samlet underskudd på over sju millioner kroner for vann og avløp. I desember 2026 måtte den lete etter lekkasjer om natten.",
+   "facts": [
+    "vanngebyr",
+    "gebyr",
+    "vannror",
+    "ror",
+    "va",
+    "lekkasje"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva gjør dere hvis budsjettet sprekker i 2027?",
+   "when": "Våren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren skriver at sektorene ikke har buffere. Brøytepengene er regnet ut fra en snill vinter. SSB viser at fondet var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet.",
+    "facts": [
+     "buffer",
+     "vinter",
+     "key:free_reserve:2025",
+     "land:free_reserve:2025"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Avtal nå hva som skal stoppes først",
+     "gives": "Kan gi raskere og roligere valg hvis pengene tar slutt.",
+     "costs": "Noen får vite tidlig at deres tilbud står på listen.",
+     "facts": [
+      "buffer"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "Vurder hver ledige stilling samlet for hele kommunen",
+     "gives": "Kan styre kuttene dit de skader minst.",
+     "costs": "Ledere får mindre frihet, og ansettelser kan ta lengre tid.",
+     "facts": [
+      "lonn"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Bruk KI i turnusplanen i flere tjenester",
+     "gives": "Kan gi mindre bruk av vikarer, slik helse og mestring håper på.",
+     "costs": "Det krever opplæring og trygg bruk av opplysninger om ansatte.",
+     "facts": [
+      "ki"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvem skal betale mer eiendomsskatt fra 2028?",
+   "when": "Budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Forslaget er å taksere hytter på nytt og å skrive ut skatt på kraftnett og næringseiendom. Valgdagen er 13. september 2027, så et nytt kommunestyre kan få saken.",
+    "facts": [
+     "skatt",
+     "valg"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skatt",
+     "title": "Følg forslaget",
+     "gives": "Kan gi penger til tjenestene uten høyere sats for boliger.",
+     "costs": "Hytteeiere og bedrifter kan få en større regning.",
+     "facts": [
+      "skatt",
+      "skattsum"
+     ]
+    },
+    {
+     "field": "Næring",
+     "title": "Skattlegg næring lavere det første året",
+     "gives": "Kan gi bedriftene tid til å tilpasse seg.",
+     "costs": "Dere får mindre inn, i et år med et svært lite pluss.",
+     "facts": [
+      "skatt",
+      "pluss28"
+     ]
+    },
+    {
+     "field": "Tjenester",
+     "title": "La være og kutt mer",
+     "gives": "Kan skjerme bedrifter og hytteeiere.",
+     "costs": "Innbyggerne får mindre tjenester.",
+     "facts": [
+      "skattsum"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal omsorgen møte flere eldre?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "SSB venter {diff:80+:2026:2030} flere på 80 år og eldre fram til 2030, mens rammen for helse og mestring går ned fra 2028.",
+    "facts": [
+     "diff:80+:2026:2030",
+     "helseramme"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Flytt penger til omsorg fra andre sektorer",
+     "gives": "Kan gi omsorgen rom til å vokse.",
+     "costs": "Skole, barnehage eller tekniske tjenester får mindre.",
+     "facts": [
+      "helseramme"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Del flere tjenester med naboene",
+     "gives": "Kan gi større fagmiljøer og færre sårbare vakter.",
+     "costs": "Dere bestemmer mindre selv, og ansatte kan få lengre reisevei.",
+     "facts": [
+      "samarbeid"
+     ]
+    },
+    {
+     "field": "Bolig",
+     "title": "Se boliger for eldre sammen med det nye boligprosjektet",
+     "gives": "Kan la flere tjenester dele ansatte og bygg.",
+     "costs": "Prosjektet for personer med funksjonsnedsettelse kan bli forsinket.",
+     "facts": [
+      "boliger"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kommunestyret skulle behandle budsjettet 15. desember 2026. Vi har ikke funnet vedtaket. Formannskapets innstilling ligger i en møteportal som ikke er lest.",
+  "Forslaget bruker anslag for skatt og rammetilskudd fra oktober 2026, før Stortinget vedtok statsbudsjettet.",
+  "Vi vet ikke hvorfor rammene til sektorene går ned fra 2028. Forslaget forklarer det ikke i teksten vi har lest."
+ ],
+ "own_facts": {
+  "null": {
+   "source": "tall",
+   "statement": "Netto driftsresultat er satt til null i 2027.",
+   "quotes": [
+    "| Øk.plan 2027 | Øk.plan 2028 | Øk.plan 2029 | Øk.plan 2030",
+    "Netto driftsresultat | 0 | -142 | -865 | -2 230"
+   ]
+  },
+  "pluss28": {
+   "source": "tall",
+   "statement": "Planen har et pluss på godt under en halv million kroner i 2028.",
+   "quotes": [
+    "| Øk.plan 2027 | Øk.plan 2028 | Øk.plan 2029 | Øk.plan 2030",
+    "Netto driftsresultat | 0 | -142 | -865 | -2 230"
+   ]
+  },
+  "skattsum": {
+   "source": "tall",
+   "statement": "Eiendomsskatten øker med om lag tre millioner kroner fra 2027 til 2028.",
+   "quotes": [
+    "| Øk.plan 2027 | Øk.plan 2028 | Øk.plan 2029 | Øk.plan 2030",
+    "Eiendomsskatt | -7 465 | -10 545 | -10 545 | -10 545"
+   ]
+  },
+  "helseramme": {
+   "source": "tall",
+   "statement": "Rammen til helse og mestring er et par millioner kroner lavere hvert år fra 2028 enn i 2027.",
+   "quotes": [
+    "| Øk.plan 2027 | Øk.plan 2028 | Øk.plan 2029 | Øk.plan 2030",
+    "Sektor helse og mestring | 105 300 | 102 880 | 102 880 | 102 880"
+   ]
+  },
+  "bryter": {
+   "source": "pres",
+   "statement": "Kommunedirektøren skriver at forslaget bryter kommunens økonomiske mål.",
+   "quotes": [
+    "Bryter finansielle måltall"
+   ]
+  },
+  "va": {
+   "source": "pres",
+   "statement": "Vann og avløp har et samlet underskudd på over sju millioner kroner ved inngangen til 2027.",
+   "quotes": [
+    "Akkumulert underskudd 01.01.2027 kr 7.328.000"
+   ]
+  },
+  "asyltilskudd": {
+   "source": "pres",
+   "statement": "Kommunen mister vertskommunetilskudd i 2027, både det ordinære og dem til skole og barnehage.",
+   "quotes": [
+    "Bortfall vertskommunetilskudd ordinært",
+    "Bortfall vertskommunetilskudd skole",
+    "Bortfall vertskommunetilskudd barnehage"
+   ]
+  },
+  "buffer": {
+   "source": "inn",
+   "statement": "Kommunedirektøren skriver at sektorene ikke har buffere til uforutsette situasjoner.",
+   "quotes": [
+    "det finnes ikke buffere i sektorene som kan håndtere uforutsette situasjoner eller nye behov for ressurskrevende tjenester."
+   ]
+  },
+  "utbytte": {
+   "source": "inn",
+   "statement": "Kommunedirektøren venter betydelig lavere utbytte fra Å Energi fra 2028.",
+   "quotes": [
+    "Prognosen for 2028 og videre tilsier derimot betydelig lavere utbytter."
+   ]
+  },
+  "skatt": {
+   "source": "inn",
+   "statement": "Fra 2028 skal hytter beskattes etter nye takster, og kraftnett og næringseiendom får eiendomsskatt. Satsen for boliger er den samme.",
+   "quotes": [
+    "denne er altså budsjettert ut fra at eiendomsskatt skrives ut med 4 ‰ for bolig og fritidsbolig i hele perioden.",
+    "Fra 2028 forutsettes skatt for fritidsbolig skrevet ut på grunnlag av nytaksering 2027.",
+    "Nevnte taksering vi også inkludere kraftnett og næringseiendom, hvor eiendomsskatt skrives ut med 7 ‰ fra og med 2028."
+   ]
+  },
+  "skatt-pres": {
+   "source": "pres",
+   "statement": "Kraftnett og næringseiendom skal få eiendomsskatt fra 2028, og hytter skal takseres på nytt.",
+   "quotes": [
+    "Eiendomsskatt kraftnett og næring fra 2028 med 7 promille",
+    "med nye takster fritidsbolig fra 2028"
+   ]
+  },
+  "samarbeid": {
+   "source": "inn",
+   "statement": "Kommunedirektøren peker på mer samarbeid med andre kommuner som en mulighet.",
+   "quotes": [
+    "Mer interkommunalt og regionalt samarbeid ved behov og der det er lønnsomt"
+   ]
+  },
+  "lonn": {
+   "source": "felles",
+   "statement": "Forslaget setter ikke av penger til lønnsoppgjøret i 2027. Sektorene må dekke det selv, og antall årsverk må ned noe gjennom året.",
+   "quotes": [
+    "I 2027 er dette kuttet grunnet den svært vanskelige budsjettsituasjonen. Dette innebærer at sektorene selv må finne inndekking for lønnsoppgjøret innenfor sine rammer, hvilket i sin tur betyr at antall årsverk må reduseres noe gjennom året."
+   ]
+  },
+  "asylarsverk": {
+   "source": "opp",
+   "statement": "Oppvekst tar bort alle årsverkene som ble satt inn da mottaket kom.",
+   "quotes": [
+    "Oppvekst skal ta bort alle årsverkene vi satt inn ved opprettelse av tjenesten knyttet til asylmottaket."
+   ]
+  },
+  "sarbar": {
+   "source": "opp",
+   "statement": "Sektoren skriver at tjenestene blir mer sårbare fordi årsverkene også kom andre tiltak til gode.",
+   "quotes": [
+    "Det medfører at tjenestene våre blir mer sårbare, da vi har fått til mange gode synergier med disse årsverkene."
+   ]
+  },
+  "asyl": {
+   "source": "helse",
+   "statement": "Asylmottaket skulle avvikles i løpet av 2026.",
+   "quotes": [
+    "Asylmottaket i Vegårshei blir avviklet i løpet av 2026."
+   ]
+  },
+  "refusjon": {
+   "source": "helse",
+   "statement": "Kommunen får om lag fem millioner kroner mindre i refusjon for særlig ressurskrevende tjenester fra 2027.",
+   "quotes": [
+    "På grunn av bortfall av refusjoner knyttet til særlig ressurskrevende tjenester vil sektoren få om lag kr 5 000 000 i reduserte inntekter fra 2027 og fremover."
+   ]
+  },
+  "ki": {
+   "source": "helse",
+   "statement": "Helse og mestring skal bruke KI i turnusplanleggingen i 2027.",
+   "quotes": [
+    "I 2027 fortsetter vi med kalenderplan og tar i tillegg KI i bruk i turnusplanleggingen. Prosjektet har allerede vist effekter på vikarbruk og ekstrainnleie."
+   ]
+  },
+  "boliger": {
+   "source": "helse",
+   "statement": "Kommunen utreder nye boliger for personer med funksjonsnedsettelse.",
+   "quotes": [
+    "Kommunestyret har vedtatt at prosjektet kan gå videre til fase to, hvor alternativene skal utredes mer detaljert."
+   ]
+  },
+  "vinter": {
+   "source": "samf",
+   "statement": "Pengene til brøyting og strøing er regnet ut fra en snill vinter.",
+   "quotes": [
+    "Vintervedlikehold er budsjettert for å kunne håndtere en “snill” vinter."
+   ]
+  },
+  "lekkasje": {
+   "source": "lekk",
+   "statement": "Kommunen lette etter lekkasjer på vannettet natten til 4. desember 2026.",
+   "quotes": [
+    "Lekkasjesøk vil pågå fra kl. 22.00 i kveld og utover natten. Vannforsyningen kan i denne perioden være ustabil."
+   ]
+  }
+ },
+ "own_sources": {
+  "tall": {
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030: tabellene",
+   "url": "https://pub.framsikt.net/2027/vegårshei/bm-2027-hp27#/generic/summary/budprp",
+   "publisher": "Vegårshei kommune",
+   "read_on": "2026-12-30"
+  },
+  "inn": {
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030: innledning og forutsetninger",
+   "url": "https://pub.framsikt.net/2027/vegårshei/bm-2027-hp27#/generic/summary/ceosum",
+   "publisher": "Vegårshei kommune",
+   "read_on": "2026-12-30"
+  },
+  "felles": {
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030: fellesutgifter",
+   "url": "https://pub.framsikt.net/2027/vegårshei/bm-2027-hp27#/budsa/orgstructuremain/16",
+   "publisher": "Vegårshei kommune",
+   "read_on": "2026-12-30"
+  },
+  "opp": {
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030: oppvekst",
+   "url": "https://pub.framsikt.net/2027/vegårshei/bm-2027-hp27#/budsa/orgstructuremain/20",
+   "publisher": "Vegårshei kommune",
+   "read_on": "2026-12-30"
+  },
+  "helse": {
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030: helse og mestring",
+   "url": "https://pub.framsikt.net/2027/vegårshei/bm-2027-hp27#/budsa/orgstructuremain/50",
+   "publisher": "Vegårshei kommune",
+   "read_on": "2026-12-30"
+  },
+  "samf": {
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030: samfunn og infrastruktur",
+   "url": "https://pub.framsikt.net/2027/vegårshei/bm-2027-hp27#/budsa/orgstructuremain/60",
+   "publisher": "Vegårshei kommune",
+   "read_on": "2026-12-30"
+  },
+  "pres": {
+   "title": "Kommunedirektørens presentasjon av budsjettforslaget, 10. november 2026",
+   "url": "https://www.vegarshei.kommune.no/_f/p1/i13a7b5fe-40a6-4106-b2e2-bbeebb4d4fc1/kommunedirektorens-presentasjon-okonomiplan-2027-2030-og-arsbudsjett-2027.pptx",
+   "publisher": "Vegårshei kommune",
+   "read_on": "2026-12-30"
+  },
+  "lekk": {
+   "title": "Vannlekkasje, melding 3. og 4. desember 2026",
+   "url": "https://www.vegarshei.kommune.no/politikk-og-organisasjon/aktuelt-kunngjoringer-og-horinger/vannlekasje.29467.aspx",
+   "publisher": "Vegårshei kommune",
+   "read_on": "2026-12-30"
+  }
+ }
+}

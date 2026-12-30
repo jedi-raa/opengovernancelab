@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "council",
  "written_on": "2026-12-30",
  "generated_by": {
@@ -36,11 +36,12 @@
   },
   {
    "kind": "analyse",
-   "text": "Den største byggesaken er nye boliger for eldre ved Listaheimen. Dere må avgjøre hvordan flere eldre får hjelp før de står klare, og hva dere gjør om tilskuddet blir mindre.",
+   "text": "Planen har nye boliger for eldre ved Listaheimen og regner med tilskudd fra Husbanken i 2029. Dere må avgjøre hvordan eldre får hjelp før de står klare, og hva dere gjør om tilskuddet blir mindre.",
    "facts": [
     "bolig",
     "boligtid",
-    "tilskudd"
+    "tilskudd",
+    "husbank"
    ]
   }
  ],
@@ -60,7 +61,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Forprosjekt, reguleringsplan og anbud gjenstår, og ikke alle tomtene er kjøpt. Planen er derfor sårbar for forsinkelser.",
+    "text": "Forprosjekt, reguleringsplan og anbud gjenstår, og ikke alle tomtene var kjøpt da planen ble skrevet. Planen er derfor sårbar for forsinkelser.",
     "facts": [
      "steg",
      "bolig"
@@ -74,7 +75,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kommunen viser til en presisering fra Helsedirektoratet: De som trenger alarmen for å få nødvendig hjelp, skal ikke betale. Kommunen må gå gjennom praksisen sin.",
+    "text": "Kommunen viser til en presisering fra Helsedirektoratet: De som trenger alarmen for å få nødvendig hjelp eller trygghet i hverdagen, skal ikke betale. Kommunen må gå gjennom praksisen sin.",
     "facts": [
      "alarmregel",
      "alarm"
@@ -104,18 +105,17 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Farsund har {pop:all:2026} innbyggere. Dere bør avklare om dere vil svare, og hva svaret betyr for planen om nytt legekontor og nye boliger.",
+    "text": "Farsund har {pop:all:2026} innbyggere. Dere bør avklare om dere vil svare.",
     "facts": [
      "pop:all:2026",
-     "nou-frist",
-     "bolig"
+     "nou-frist"
     ]
    }
   }
  ],
  "patterns": [
   {
-   "title": "Plusset fra 2028 hviler på strømprisen",
+   "title": "Plusset fra 2028 hviler på høyere utbytte",
    "kind": "analyse",
    "text": "Kommunedirektøren skrev i september 2026 at tjenestene samlet koster noe mer enn inntektene gir rom for. Planen går likevel i pluss fra 2028. Økningen i ventet utbytte er større enn plusset hvert av årene, og kommunedirektøren kaller kraftprisene usikre.",
    "facts": [
@@ -127,7 +127,7 @@
   {
    "title": "Sparer på fravær som er over målet",
    "kind": "analyse",
-   "text": "Budsjettet for helse og omsorg regner med lavere sykefravær. Fraværet gikk ned i 2026, men var over kommunens mål i august. Samtidig venter SSB {diff:80+:2026:2030} flere på 80 år og eldre fram til 2030. Hvis fraværet ikke faller nok, må pengene finnes et annet sted.",
+   "text": "Budsjettet for helse og omsorg regner med lavere sykefravær. Fraværet i kommunen samlet var lavere i august 2026 enn året før, men over målet. Samtidig venter SSB {diff:80+:2026:2030} flere på 80 år og eldre fram til 2030. Hvis fraværet ikke faller nok, må pengene finnes et annet sted.",
    "facts": [
     "fravar",
     "fravar26",
@@ -137,7 +137,7 @@
   {
    "title": "Det største bygget i 2027 er til én leietaker",
    "kind": "analyse",
-   "text": "Bygget i havna er laget for Asco. Pengene sto først i budsjettet for 2026. Avgifter fra brukerne skal dekke investeringene i Storhavn. Da betyr det mye at leietakeren blir.",
+   "text": "Det nye bygget i havna er planlagt for Asco. Pengene sto først i budsjettet for 2026. Avgifter fra brukerne skal dekke investeringene i Storhavn. Da betyr det mye at leietakeren blir.",
    "facts": [
     "asco",
     "ascostor",
@@ -147,11 +147,11 @@
  ],
  "decisions": [
   {
-   "title": "Hvordan skal flere eldre få hjelp før de nye boligene er klare?",
+   "title": "Hvordan skal eldre få hjelp før de nye boligene er klare?",
    "when": "Helse- og omsorgsplanen i 2027",
    "why": {
     "kind": "analyse",
-    "text": "SSB viser at en mindre del av de eldste bor på institusjon i Farsund enn i landet, og at en større del får hjelp hjemme. Kommunen skriver at presset på hjemmetjenestene er høyt.",
+    "text": "SSB viser at en mindre del av dem på 80 år og eldre bor på institusjon i Farsund enn i landet, og at en større del får hjelp hjemme. Kommunen skriver at presset på hjemmetjenestene er høyt.",
     "facts": [
      "inst",
      "hjemme",
@@ -172,7 +172,7 @@
      "field": "Helse",
      "title": "Styrk hjemmetjenesten før byggene kommer",
      "gives": "Kan utsette behovet for plass.",
-     "costs": "Det er vanskelig å finne folk, og andre tjenester får mindre.",
+     "costs": "Det kan bli vanskelig å finne folk, og andre tjenester får mindre.",
      "facts": [
       "helg",
       "tf"
@@ -181,11 +181,12 @@
     {
      "field": "Bygg",
      "title": "Del utbyggingen i mindre trinn",
-     "gives": "De første boligene kan komme selv om tilskuddet blir mindre.",
-     "costs": "Kan bli dyrere samlet, og naboer får byggeplass lenger.",
+     "gives": "Kan gi de første boligene selv om tilskuddet blir mindre.",
+     "costs": "Kan bli dyrere samlet, og byggetiden kan bli lengre.",
      "facts": [
       "bolig",
-      "tilskudd"
+      "tilskudd",
+      "husbank"
      ]
     }
    ]
@@ -195,7 +196,7 @@
    "when": "Før budsjettet for 2028",
    "why": {
     "kind": "analyse",
-    "text": "Kravet dobles fra 2028, og tiltakene mangler. Skolene kutter også stillinger.",
+    "text": "Ett av sparekravene i helse og omsorg dobles fra 2028, og tiltakene for økningen mangler. Skolene kutter også stillinger.",
     "facts": [
      "spar",
      "laerer"
@@ -216,7 +217,7 @@
      "field": "Arbeid",
      "title": "Sett inn tiltak der fraværet er høyest",
      "gives": "Kan gi mindre innleie og tryggere drift.",
-     "costs": "Virkningen er usikker og kommer sent.",
+     "costs": "Virkningen er usikker og kan komme sent.",
      "facts": [
       "fravar",
       "fravar26"
@@ -225,7 +226,7 @@
     {
      "field": "Helse",
      "title": "La den nye planen sette nivået på tjenestene først",
-     "gives": "Kuttene kan følge behovet.",
+     "gives": "Kan gjøre at kuttene følger behovet.",
      "costs": "Planen kan komme for sent til budsjettet.",
      "facts": [
       "plan",
@@ -249,8 +250,8 @@
     {
      "field": "Bygg",
      "title": "Hold legekontoret i utbyggingen ved Listaheimen",
-     "gives": "Én byggesak og ett sted for flere tjenester.",
-     "costs": "Legekontoret må vente på boligene.",
+     "gives": "Kan gi én byggesak og ett sted for flere tjenester.",
+     "costs": "Legekontoret kan måtte vente på boligene.",
      "facts": [
       "bolig",
       "boligtid"
@@ -260,7 +261,7 @@
      "field": "Helse",
      "title": "Løs legesenteret som egen sak",
      "gives": "Kan komme raskere og passe bedre for pasientene.",
-     "costs": "To prosjekter må styres samtidig.",
+     "costs": "To prosjekter kan måtte styres samtidig.",
      "facts": [
       "legesenter"
      ]
@@ -270,7 +271,7 @@
  ],
  "unsure": [
   "Teksten i planen er for det meste kommunedirektørens fra før vedtaket. Beløpene for resultat og fond har vi hentet fra kommunestyrets vedtak. Møteprotokollen er ikke lest.",
-  "Vi har ikke funnet om tilskuddet til boligene er søkt om eller lovet, eller om de to legekontorene er samme sak."
+  "Planen regner med tilskudd fra Husbanken til boligene. Vi har ikke funnet om det er søkt om eller lovet, eller om de to legekontorene er samme sak."
  ],
  "own_facts": {
   "minus": {
@@ -313,7 +314,7 @@
   },
   "bolig": {
    "source": "fa-inv",
-   "statement": "Kommunen planlegger om lag førti nye boenheter for eldre, større dagtilbud og nytt legekontor ved Listaheimen. Ikke alle tomtene er kjøpt.",
+   "statement": "Kommunen planlegger om lag førti nye boenheter for eldre, større dagtilbud og nytt legekontor ved Listaheimen. Ikke alle tomtene var kjøpt da planen ble skrevet.",
    "quotes": [
     "Første utbyggingstrinn omfatter bygging ca 40 boenheter, utvide dagtilbud og nytt legekontor. Kommunen har ervervet og holder på å erverve eiendommer rundt Listaheimen for å kunne gi plass til utbyggingen."
    ]
@@ -351,7 +352,7 @@
   },
   "spar": {
    "source": "fa-helse",
-   "statement": "Helse og omsorg skal spare i 2027 og dobbelt så mye i året fra 2028. Hvordan den siste delen skal spares, er ikke bestemt.",
+   "statement": "Ett av sparekravene i helse og omsorg er dobbelt så stort fra 2028 som i 2027. Hvordan økningen skal spares, er ikke bestemt.",
    "quotes": [
     "Fra 2028 skal det realiseres ytterligere 2,0 mill. kroner, slik at samlet årlig innsparing utgjør 4,0 mill. kroner.",
     "Konkrete tiltak for denne innsparingen må utredes og vurderes samlet som del av det videre omstillingsarbeidet i helse og omsorg."
@@ -366,7 +367,7 @@
   },
   "fravar26": {
    "source": "fa-tert",
-   "statement": "Sykefraværet gikk ned fram til august 2026, men lå fortsatt over kommunens mål.",
+   "statement": "Sykefraværet i kommunen samlet var lavere per august 2026 enn på samme tid i 2025, men over kommunens mål.",
    "quotes": [
     "Akkumulert sykefravær per august 2026 er 8,71 %. Dette er en nedgang fra 9,08 % på samme tidspunkt i 2025 og 10,08 % i 2024. Sykefraværet ligger likevel 1,21 prosentpoeng over kommunens måltall på 7,5 %."
    ]
@@ -394,7 +395,7 @@
   },
   "alarmregel": {
    "source": "fa-helse",
-   "statement": "Kommunen viser til at Helsedirektoratet i september 2026 presiserte at de som trenger alarmen for å få nødvendig hjelp, ikke skal betale.",
+   "statement": "Kommunen viser til at Helsedirektoratet i september 2026 presiserte at de som trenger alarmen for å få nødvendig hjelp eller trygghet i hverdagen, ikke skal betale.",
    "quotes": [
     "Dersom kommunen etter en helse- og omsorgsfaglig vurdering finner at bruker har behov for trygghetsalarm for å sikre nødvendig hjelp eller trygghet i hverdagen, kan det ikke kreves egenbetaling."
    ]
@@ -433,7 +434,8 @@
    "source": "fa-inv",
    "statement": "Kommunen skal bygge nytt lager, kontor og garderobe i havna fordi leietakeren Asco vokser.",
    "quotes": [
-    "Asco farsund er i sterk vekst, har ansatt flere nye medarbeidere lokalt og dagens lagerhaller er i ferd med å fylles helt opp."
+    "Asco farsund er i sterk vekst, har ansatt flere nye medarbeidere lokalt og dagens lagerhaller er i ferd med å fylles helt opp.",
+    "Asco er en stor leietaker i Lundevågen i Farsund."
    ]
   },
   "ascostor": {
@@ -449,6 +451,13 @@
    "statement": "Kommunedirektøren foreslo i september 2026 å ta pengene til bygget for Asco ut av budsjettet for 2026.",
    "quotes": [
     "939004 Storhavn – ASCO, lager-, kontor- og garderobebygg -51,0 mill. kr"
+   ]
+  },
+  "husbank": {
+   "source": "fa-tekn",
+   "statement": "Planen forutsetter at boligene for eldre står ferdige midt i 2029, og at tilskuddet fra Husbanken kommer samme år.",
+   "quotes": [
+    "I investeringsoversikten er forutsatt at boliger 80+ ferdigsstilles midt i 2029 (og at tilskudd fra Husbanken mottas samme år)."
    ]
   }
  },
@@ -487,6 +496,12 @@
    "publisher": "Farsund kommune",
    "title": "Tertialrapport per august 2026",
    "url": "https://www.farsund.kommune.no/_f/p1/ic19a5a69-6280-41a1-8a32-18f5ce1be515/tertialrapport-pr-august-2026.pdf",
+   "read_on": "2026-12-30"
+  },
+  "fa-tekn": {
+   "publisher": "Farsund kommune",
+   "title": "Økonomiplan 2027–2030 og budsjett 2027, vedtak i kommunestyret 10. desember 2026: Teknisk",
+   "url": "https://pub.framsikt.net/2027/farsund/bm-2027-okonomiplan_2027-2030-k-styret#/budsa/orgstructuremain/4",
    "read_on": "2026-12-30"
   }
  }
