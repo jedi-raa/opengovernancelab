@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "written_on": "2026-12-30",
  "generated_by": {
   "model": "Claude Opus",
@@ -8,7 +8,7 @@
  "rests_on": "council",
  "headline": {
   "kind": "analyse",
-  "text": "Malvik bygger for flere eldre, men setter av mindre i 2027 enn kommunedirektøren foreslo.",
+  "text": "Malvik vil utvide helsetunet, men setter av mindre til fond enn kommunedirektøren foreslo.",
   "facts": [
    "tun",
    "avsatt",
@@ -39,13 +39,12 @@
   },
   {
    "kind": "analyse",
-   "text": "Dere må avgjøre hvordan helsebyggene skal betales og bemannes, hvordan gebyrene for vann og avløp skal fordeles over tid, og hva oppvekst skal bruke pengene på når barnetallet faller.",
+   "text": "Dere må avgjøre hvordan helsebyggene skal betales og bemannes, hvordan gebyrene for vann og avløp skal fordeles over tid, og hvordan oppvekst skal møte færre barn.",
    "facts": [
     "gjeld",
     "folk",
     "gebyr6",
     "fordel",
-    "oppvekst",
     "demo"
    ]
   }
@@ -58,7 +57,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kommunedirektøren foreslo å øke gebyrene for vann og avløp med rundt seks tusen kroner fra 2026 til 2027. Fondene som kunne dempet økningen, var ventet tomme i løpet av 2026.",
+    "text": "Kommunedirektøren foreslo å øke gebyrene for vann og avløp med rundt seks tusen kroner fra 2026 til 2027. Fondene for vann og avløp var ventet tomme i løpet av 2026.",
     "facts": [
      "gebyr6",
      "vafond"
@@ -73,7 +72,7 @@
    }
   },
   {
-   "title": "Eiendomsskatten går ned i ett år",
+   "title": "Planen regner med mindre eiendomsskatt i ett år",
    "when": "2027",
    "status": "vedtatt",
    "until": null,
@@ -107,7 +106,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Saken er en tidlig prøve på hvor mye dere vil låne. Be om å få se driftsutgiftene og gjeldstaket i den samme saken.",
+    "text": "Be om å få se driftsutgiftene og gjeldstaket i den samme saken.",
     "facts": [
      "sveberg",
      "gjeld"
@@ -117,9 +116,9 @@
  ],
  "patterns": [
   {
-   "title": "Mindre settes av, mens gjelden skal opp",
+   "title": "Mindre settes av i 2027, mens gjeldsgraden skal opp mot 2028",
    "kind": "analyse",
-   "text": "Avsetningen til frie fond i 2027 er under en tredel av det kommunedirektøren foreslo. Samtidig venter kommunen at gjeldsgraden øker mot 2028, og at det korrigerte resultatet er under eget mål i starten. Disposisjonsfondet, kommunens frie reserve, var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet.",
+   "text": "Avsetningen til frie fond i 2027 er under en tredel av det kommunedirektøren foreslo. Samtidig venter kommunen at gjeldsgraden øker mot 2028 og går ned etter det, og at det korrigerte resultatet er under eget mål i starten. Disposisjonsfondet, kommunens frie reserve, var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet.",
    "facts": [
     "avsatt",
     "avsatt-for",
@@ -130,7 +129,7 @@
    ]
   },
   {
-   "title": "Kommunestyret ga oppvekst penger, men barna blir færre",
+   "title": "Kommunestyret ga oppvekst nesten like mye som færre barn trekker fra",
    "kind": "analyse",
    "text": "Det nye beløpet i 2027 er nesten like stort som trekket for færre barn. SSB venter {diff:6-15:2026:2030} færre barn fra 6 til 15 år i 2030 enn i 2026. Samtidig er det krevende for PPT, som vurderer behov for ekstra hjelp, å gjøre alt loven krever.",
    "facts": [
@@ -143,7 +142,7 @@
   {
    "title": "Byggene løser ikke mangelen på ansatte",
    "kind": "analyse",
-   "text": "SSB venter {diff:80+:2026:2030} flere innbyggere på 80 år og eldre i 2030 enn i 2026. Helsetunet i Hommelvik skal få flere plasser, men kommunen venter at mangel på fagfolk gir økt press. Andelen eldre på institusjon er lavere enn i landet, så hjemmetjenesten betyr mye.",
+   "text": "SSB venter {diff:80+:2026:2030} flere innbyggere på 80 år og eldre i 2030 enn i 2026. Helsetunet i Hommelvik skal få flere plasser, men kommunen venter at mangel på fagfolk gir økt press. Andelen på 80 år og eldre på institusjon var lavere enn i landet i 2025.",
    "facts": [
     "diff:80+:2026:2030",
     "tun",
@@ -169,7 +168,7 @@
      "field": "Bygg",
      "title": "Bygg helsetunet i trinn, og avklar bemanningen før hvert trinn",
      "gives": "Kan hindre at nye rom blir stående uten ansatte.",
-     "costs": "Flere trinn kan bli dyrere, og noen må vente lenger på plass.",
+     "costs": "Flere trinn kan bli dyrere, og noen kan måtte vente lenger på plass.",
      "facts": [
       "tun",
       "folk"
@@ -177,7 +176,7 @@
     },
     {
      "field": "Teknologi",
-     "title": "Innfør elektroniske dørlåser, og bruk tiden på besøk",
+     "title": "Hold planen om elektroniske dørlåser, og bruk tiden på besøk",
      "gives": "Kan gi hjemmetjenesten mer tid til dem som bor hjemme.",
      "costs": "Det koster å innføre, og låsene må virke når strøm eller nett svikter.",
      "facts": [
@@ -188,7 +187,7 @@
      "field": "Samarbeid",
      "title": "Kjøp eller del noen plasser med andre",
      "gives": "Kan gi plasser uten at kommunen må låne til like mange bygg.",
-     "costs": "Kommunen får mindre styring og binder seg til avtaler.",
+     "costs": "Kommunen kan få mindre styring og bli bundet av avtaler.",
      "facts": [
       "privat"
      ]
@@ -218,9 +217,9 @@
     },
     {
      "field": "Miljø",
-     "title": "Ta påleggene først, og utsett det som ikke har frist",
-     "gives": "Kan dempe nye lån uten å bryte frister.",
-     "costs": "Utsatt arbeid kan bli dyrere og gi flere brudd på nettet.",
+     "title": "Ta pålegget om Grønberg først, og utsett det som kan vente",
+     "gives": "Kan dempe nye lån mens pålegget blir fulgt.",
+     "costs": "Utsatt arbeid kan bli dyrere og øke risikoen for brudd på myndighetskrav.",
      "facts": [
       "utsett",
       "palegg"
@@ -229,13 +228,14 @@
    ]
   },
   {
-   "title": "Hva skal oppvekst bruke de nye pengene på?",
+   "title": "Hvordan skal oppvekst møte færre barn og liten kapasitet i PPT?",
    "when": "Våren 2027",
    "why": {
     "kind": "analyse",
-    "text": "Pengene kan holde på dagens tilbud eller bygge opp hjelp tidligere. Kommunen skriver at skolegrenser kan bli et tema i planperioden.",
+    "text": "Rammen til oppvekst og kultur blir trukket for færre barn, mens PPT har for liten kapasitet. Kommunen skriver at det kan bli nødvendig å vurdere skolegrenser i planperioden.",
     "facts": [
-     "oppvekst",
+     "demo",
+     "ppt",
      "grenser"
     ]
    },
@@ -244,10 +244,10 @@
      "field": "Tidlig hjelp",
      "title": "Styrk PPT og arbeidet ute i skoler og barnehager",
      "gives": "Kan gi hjelp før vanskene blir store.",
-     "costs": "Klassene får da mindre av pengene.",
+     "costs": "Pengene må tas fra noe annet i oppvekst.",
      "facts": [
       "ppt",
-      "oppvekst"
+      "demo"
      ]
     },
     {
@@ -386,7 +386,7 @@
   },
   "gjeld": {
    "source": "ma-rom",
-   "statement": "Kommunestyret har satt et tak for gjelden som må dekkes av frie inntekter. Gjeldsgraden ventes å øke mot 2028 og komme nær taket mot slutten av perioden.",
+   "statement": "Kommunestyret har satt et tak for gjelden som må dekkes av frie inntekter. Gjeldsgraden ventes å øke mot 2028 og så gå ned til nær taket mot slutten av perioden.",
    "quotes": [
     "Dersom gjeldsandelen overstiger dette målet, skal låneandelen ned til 75 prosent igjen, innenfor en økonomiplanperiode.",
     "På bakgrunn av hvordan investeringsprosjektene er sammensatt vil gjeldsgraden øke mot 2028, men reduseres til nær 75 prosent i slutten av planperioden."
@@ -440,7 +440,7 @@
   },
   "privat": {
    "source": "ma-svar",
-   "statement": "Kommunedirektøren skriver at det er relevant å drøfte felles løsninger med blant andre sykehuset, andre kommuner og private eller ideelle.",
+   "statement": "Kommunedirektøren skriver at kommunen bør drøfte felles løsninger med spesialisthelsetjenesten, andre kommuner og private eller ideelle, der det er relevant.",
    "quotes": [
     "Vi bør også drøfte mulige felles løsninger med spesialisthelsetjenesten/andre kommuner/private/ideelle, der det er relevant."
    ]

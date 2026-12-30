@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "written_on": "2026-12-30",
  "generated_by": {
   "model": "Claude Opus",
@@ -12,7 +12,7 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Skaun skal fylle opp reserven med innsparinger som ennå ikke er valgt.",
+  "text": "Forslaget fyller opp reserven i Skaun, mest med innsparinger som ikke er valgt.",
   "facts": [
    "avsetning",
    "gjennomgang"
@@ -103,7 +103,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Saken må opp tidlig i 2027. Utgiften kan komme i tillegg til det budsjettet dekker.",
+    "text": "Kommunedirektøren vil legge fram en sak tidlig i 2027. Utgiften kan komme i tillegg til det budsjettet dekker.",
     "facts": [
      "lokale"
     ]
@@ -112,7 +112,7 @@
   {
    "title": "Lekeplassene må utbedres",
    "when": "2027 og 2028",
-   "status": "pågår",
+   "status": "foreslått",
    "until": null,
    "fact": {
     "kind": "fakta",
@@ -123,7 +123,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Det er satt av penger, men kostnaden er usikker. Be om en plan for hva som sikres først.",
+    "text": "Innstillingen setter av penger, men kostnaden er usikker. Be om en plan for hva som sikres først.",
     "facts": [
      "lek"
     ]
@@ -132,9 +132,9 @@
  ],
  "patterns": [
   {
-   "title": "Påfyllet i reserven hviler på kutt som ikke er valgt",
+   "title": "Påfyllet i reserven hviler mest på kutt som ikke er valgt",
    "kind": "analyse",
-   "text": "Innstillingen setter av penger til fondet i 2027. Over tre firedeler svarer til innsparinger som ikke er valgt. Driftsresultatet var under null i 2023, 2024 og 2025, og kommunen regner med minus også i 2026.",
+   "text": "Over tre firedeler av det innstillingen setter av til fondet i 2027, svarer til innsparinger som ikke er valgt. Driftsresultatet var under null i 2023, 2024 og 2025, og kommunen regner med minus også i 2026.",
    "facts": [
     "avsetning",
     "gjennomgang",
@@ -147,7 +147,7 @@
   {
    "title": "Alderen endrer seg, men rammene står nesten stille",
    "kind": "analyse",
-   "text": "SSB venter {diff:6-15:2026:2030} færre barn fra 6 til 15 år i 2030 enn i 2026, og {diff:80+:2026:2030} flere innbyggere på 80 år og eldre. Rammene til oppvekst og helse er likevel nesten de samme i 2027 og 2030. Utgifter til endringene er ikke lagt inn. Kommunen skriver selv at penger må flyttes mellom tjenestene.",
+   "text": "SSB venter {diff:6-15:2026:2030} færre barn fra 6 til 15 år i 2030 enn i 2026, og {diff:80+:2026:2030} flere innbyggere på 80 år og eldre. Rammene til oppvekst og helse er likevel nesten de samme i 2027 og 2030. Verken økte utgifter til endringene eller vekst i inntektene er lagt inn. Kommunen skriver at helse og mestring må få penger både fra andre tjenester og fra vekst i de frie inntektene.",
    "facts": [
     "diff:6-15:2026:2030",
     "diff:80+:2026:2030",
@@ -160,11 +160,12 @@
   {
    "title": "Vannet er en kritisk sårbarhet, og løsningen er blitt dyrere",
    "kind": "analyse",
-   "text": "Kommunen har hatt ett vannverk uten reservekilde. Anslaget for reservevann er to femdeler høyere enn det som var vedtatt. Årsgebyret for vann var alt høyere enn i landet i 2025.",
+   "text": "Kommunen har hatt ett vannverk uten reservekilde. Anslaget for reservevann er to femdeler høyere enn det som var vedtatt. Årsgebyret for vann var alt høyere enn i landet i 2025. I innstillingen går over ni tideler av investeringene i 2027 til vann, avløp og feiing.",
    "facts": [
     "vannsarbar",
     "vann",
-    "vanngebyr"
+    "vanngebyr",
+    "vaandel"
    ]
   }
  ],
@@ -196,7 +197,7 @@
      "field": "Organisering",
      "title": "La plan, byggesak og landbruk bli felles med naboene",
      "gives": "Kan gi større fagmiljø og færre dobbelte oppgaver.",
-     "costs": "Omstillingen koster først, og innbyggerne kan få lengre avstand til saksbehandler.",
+     "costs": "Omstillingen kan koste, og innbyggerne kan få lengre avstand til saksbehandler.",
      "facts": [
       "samstart"
      ]
@@ -248,11 +249,10 @@
     },
     {
      "field": "Forebygging",
-     "title": "Betal først for tiltak som hjelper folk hjemme",
-     "gives": "Et fast ambulant team og prosjektet for å bo hjemme kan utsette noe av behovet.",
+     "title": "Betal først for prosjektet som skal hjelpe folk å bo lenger hjemme",
+     "gives": "Kan utsette noe av behovet for huset.",
      "costs": "Det gir nye utgifter, og virkningen er usikker.",
      "facts": [
-      "team",
       "pilot"
      ]
     }
@@ -277,7 +277,8 @@
      "costs": "Pengene må tas fra andre tiltak eller fondet.",
      "facts": [
       "beredskap",
-      "stromrisiko"
+      "stromrisiko",
+      "drivstoff"
      ]
     },
     {
@@ -296,7 +297,6 @@
  "unsure": [
   "Vi har ikke funnet hva kommunestyret vedtok om budsjettet i desember 2026.",
   "Innstillingen bygger på forslaget til statsbudsjett fra oktober 2026, ikke på det Stortinget vedtok.",
-  "Vi har ikke lest konsulentrapporten bak anslaget for mestringshuset.",
   "Kommunen måler gjelden på to måter. Regnes startlån og lån til vann og avløp med, er den over kommunens egen grense. Regnes de ikke med, er den under."
  ],
  "own_facts": {
@@ -325,10 +325,11 @@
   },
   "resultat": {
    "source": "sk-reg",
-   "statement": "Netto driftsresultat er lavere enn kommunens eget mål i 2027 og høyere enn målet senere i perioden. Tallene forutsetter at innsparingene blir gjennomført. Økte utgifter til endringer i befolkningen er ikke lagt inn.",
+   "statement": "Netto driftsresultat er lavere enn kommunens eget mål i 2027 og høyere enn målet senere i perioden. Tallene forutsetter at innsparingene blir gjennomført. Verken økte utgifter til endringer i befolkningen eller realvekst i skatt og rammetilskudd er lagt inn.",
    "quotes": [
     "Som grafen viser er netto driftsresultat lavere i 2027 enn målet på 1,75 prosent. Utover i perioden er netto driftsresultat høyere enn målet.",
-    "Resultatene forutsetter blant annet at vi når innsparingskravet på 10,0 millioner kroner i 2027 (med helårseffekt 15,0 millioner kroner fra 2028). Videre er det ikke lagt inn økte utgifter knyttet til befolkningsendringer og andre uforutsette utgifter."
+    "Resultatene forutsetter blant annet at vi når innsparingskravet på 10,0 millioner kroner i 2027 (med helårseffekt 15,0 millioner kroner fra 2028). Videre er det ikke lagt inn økte utgifter knyttet til befolkningsendringer og andre uforutsette utgifter.",
+    "På den andre siden er det ikke tatt hensyn til eventuelle økte inntekter fra skatt og rammetilskudd (realvekst i frie inntekter)."
    ]
   },
   "finans": {
@@ -381,18 +382,18 @@
   },
   "stromrisiko": {
    "source": "sk-ros",
-   "statement": "Analysen vurderer sju av femten hendelser til høy samlet risiko, blant dem langvarig strømbrudd og ekstremvær med vindfall.",
+   "statement": "Analysen vurderer sju hendelser til høy samlet risiko, blant dem langvarig strømbrudd og ekstremvær med vindfall.",
    "quotes": [
     "Gjennomgangen av scenarioene viser at syv av dem — langvarig strømbrudd, alvorlig pandemi, ekstremvær med vindfall, storulykke i tunnel, PLIVO, løsepengevirusangrep og svikt i elektronisk kommunikasjon — er vurdert til høy samlet risiko for kommunen."
    ]
   },
   "beredskap": {
    "source": "sk-org",
-   "statement": "En halv stilling til beredskap og et lager for drivstoff er meldt inn, men ikke prioritert i forslaget. I dag har kommunen om lag en femdels stilling til beredskap.",
+   "statement": "En halv stilling til beredskap og et lager for drivstoff er meldt inn, men ikke prioritert i forslaget.",
    "quotes": [
     "Følgende tiltak er meldt inn i løpet av budsjettprosessen. Disse er imidlertid ikke prioritert inn i kommunedirektørens forslag til budsjett 2027 og økonomiplan 2028-2030.",
-    "Kommunen har i dag beredskapskontaktfunksjonen organisert som en del av enhetsleder Kultur, fritid og frivillighet, med om lag 20 % ressurs.",
-    "Under diskusjonsøvelsen «Hele Norge øver» ble tilgang på drivstoff identifisert som en sårbarhet ved langvarige kriser og sikkerhetspolitiske hendelser."
+    "For å sikre tilstrekkelig kapasitet og kontinuitet foreslås det å opprette en dedikert beredskapsressurs på 50 % stilling.",
+    "For å sikre opprettholdelse av kritiske kommunale tjenester foreslås etablering av kommunal dieselberedskap med lagringskapasitet for 7–14 døgns drift av nødaggregater, helse- og omsorgstjenester, vann- og avløpsanlegg samt øvrige prioriterte beredskapsfunksjoner."
    ]
   },
   "flat-opp": {
@@ -413,7 +414,7 @@
   },
   "omfordel": {
    "source": "sk-bef",
-   "statement": "Kommunen skriver at større behov i helse og mestring må betales både med omfordeling mellom tjenestene og med vekst i inntektene fra staten.",
+   "statement": "Kommunen skriver at større behov i helse og mestring må betales både med omfordeling mellom tjenestene og med årlig realvekst i de frie inntektene.",
    "quotes": [
     "Økt utgiftsbehov innenfor Helse og mestring, må finansieres gjennom en kombinasjon av omfordeling av ressurser mellom tjenesteområdene, og en årlig realvekst i de frie inntektene i statsbudsjettet."
    ]
@@ -462,6 +463,7 @@
    "source": "sk-opp",
    "statement": "Utleieren har sagt opp leieavtalen for voksenopplæringen og flyktningtjenesten i Børsa. Den løper ut i juli 2027. Ny løsning og kostnad er ikke klar.",
    "quotes": [
+    "Coop Nordvest AS har sagt opp avtalen med Skaun kommune om leie av bygg der Skaun voksenopplæring og flyktningetjeneste holder til i Børsa sentrum.",
     "Kontrakten løper ut juli 2027. Endelig valg av ny løsning, omfang, kostnader og plassering er ikke helt klar.",
     "Kommunedirektøren vil komme tilbake med egen sak om dette tidlig i 2027."
    ]
@@ -474,20 +476,26 @@
     "Det er satt av 1,0 millioner kroner i 2027 og 0,5 millioner kroner i 2028."
    ]
   },
-  "team": {
-   "source": "sk-hel",
-   "statement": "Et fast ambulant team for psykisk helse og rus er meldt inn, men ikke prioritert. Kommunen skriver at dagens prosjektstilling viser et betydelig behov.",
-   "quotes": [
-    "Følgende tiltak er meldt inn i løpet av budsjettprosessen. Disse er imidlertid ikke prioritert inn i kommunedirektørens forslag til budsjett 2027 og økonomiplan 2028-2030.",
-    "Erfaringer fra dagens prosjektstilling viser at det er et betydelig behov for ambulante tjenester innen psykisk helse og rus, også utenfor ordinær arbeidstid."
-   ]
-  },
   "pilot": {
    "source": "sk-sam",
    "statement": "Kommunestyret har vedtatt et ettårig prosjekt som skal hjelpe innbyggere å bo lengst mulig hjemme. Pengene til det er ikke prioritert i forslaget.",
    "quotes": [
     "Kommunestyret har vedtatt å utvikle et ettårig pilotprosjekt for å bidra til at innbyggere kan bo lengst mulig i egen bolig.",
     "Disse er imidlertid ikke prioritert inn i kommunedirektørens forslag til budsjett 2027 og økonomiplan 2028-2030."
+   ]
+  },
+  "drivstoff": {
+   "source": "sk-org",
+   "statement": "Lageret for drivstoff er delt i trinn. Det første er en risikoanalyse og strakstiltak med innkjøp av tanker.",
+   "quotes": [
+    "Fase 1: ROS-analyse, strakstiltak med innkjøp av frittstående tanker, prosjektering av større anlegg: 400 000"
+   ]
+  },
+  "vaandel": {
+   "source": "sk-inv",
+   "statement": "Over ni tideler av investeringene i anleggsmidler i 2027 gjelder vann, avløp og feiing, etter innstillingen.",
+   "quotes": [
+    "Totalt investeringsbudsjett i anleggsmidler i 2027 er på 107,7 millioner kroner. Av dette er 100,9 millioner kroner investeringer innen selvkostområdene vann, avløp og feiing."
    ]
   }
  },

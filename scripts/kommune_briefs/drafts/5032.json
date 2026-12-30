@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "written_on": "2026-12-30",
  "generated_by": {
   "model": "Claude Opus",
@@ -8,7 +8,7 @@
  "rests_on": "council",
  "headline": {
   "kind": "analyse",
-  "text": "Høye kraftinntekter gir Selbu tid, men kommunen venter å mangle folk mer enn penger.",
+  "text": "Kraftinntektene er høye, men kommunen venter at mangel på folk blir verre enn mangel på penger.",
   "facts": [
    "sarbar",
    "videre",
@@ -80,14 +80,14 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Flertallet av innbyggerne har eget avløpsanlegg. Anleggene skal rense godt nok innen 2032.",
+    "text": "Flertallet av innbyggerne har privat avløpsanlegg. Anleggene skal rense godt nok innen 2032.",
     "facts": [
      "privat"
     ]
    },
    "here": {
     "kind": "analyse",
-    "text": "Mange husstander kan få en stor regning. De bør få vite tidlig om de kan koble seg til kommunalt avløp eller gå sammen om et anlegg.",
+    "text": "Mange husstander kan få utgifter. Kommunen skriver at den vil informere om tilknytning, fellesanlegg og kostnader før tilsynet starter.",
     "facts": [
      "privat"
     ]
@@ -120,7 +120,7 @@
   {
    "title": "Kravet til overskudd er senket, og planen når det likevel ikke hvert år",
    "kind": "analyse",
-   "text": "Kommunestyret halverte målet for netto driftsresultat i november 2026. Etter planen blir resultatet likevel under målet i 2028 og 2029. Disposisjonsfondet, kommunens frie reserve, er over målet. Det er gjeldsgraden også, og dere har vedtatt å låne inntil litt over hundre millioner kroner i 2027.",
+   "text": "Kommunestyret halverte målet for netto driftsresultat i november 2026. Etter planen blir resultatet likevel under målet i 2028 og 2029. Disposisjonsfondet, kommunens frie reserve, er over målet. Gjeldsgraden er høyere enn målet i hele planen, og dere har vedtatt å låne inntil litt over hundre millioner kroner i 2027.",
    "facts": [
     "regel-ny",
     "regel-for",
@@ -129,19 +129,20 @@
    ]
   },
   {
-   "title": "Budsjettet tåler dårlig at strømprisen faller",
+   "title": "Inntektene hviler på høy folkevekst og god kraftpris",
    "kind": "analyse",
-   "text": "Kommunen regner med en høyere kraftpris i 2027 enn den avtalte prisen i 2026, og en lavere pris fra 2028. Faller prisen mer mens renten er høy, svekkes økonomien fra to sider.",
+   "text": "Kommunen regner med en høyere kraftpris i 2027 enn den avtalte prisen i 2026, og en lavere pris fra 2028. Prisene er satt noe lavere enn prognosen. Skatt og rammetilskudd er regnet ut fra SSBs anslag for høy befolkningsvekst. Faller kraftprisen mens renten er høy, svekkes økonomien fra to sider.",
    "facts": [
     "pris26",
     "pris27",
-    "sarbar"
+    "sarbar",
+    "vekst"
    ]
   },
   {
-   "title": "Renseanlegget er forsinket, og rensekravet er ikke nådd for de fleste",
+   "title": "Renseanlegget i Mebond er forsinket, og rensekravet er ikke nådd for alle",
    "kind": "analyse",
-   "text": "Det nye anlegget i Mebond var ventet i 2027, men er nå planlagt ferdig i 2028. I 2025 hørte langt de fleste av innbyggerne som er med i rensestatistikken, til anlegg som ikke oppfylte kravet. Avløpsgebyret var også høyere enn i landet.",
+   "text": "Det nye anlegget i Mebond var ventet i 2027, men er nå planlagt ferdig i 2028. I 2025 var andelen innbyggere på anlegg som ikke oppfylte rensekravet, høyere enn i landet. Avløpsgebyret var også høyere enn i landet.",
    "facts": [
     "mebond",
     "mebond26",
@@ -169,7 +170,7 @@
      "field": "Bolig",
      "title": "Bygg omsorgsboliger med tjenester, gjerne sammen med private",
      "gives": "Kan la flere klare seg lenger selv og gi de ansatte mindre kjøring.",
-     "costs": "Krever penger og ansatte, og gjelden er alt over målet.",
+     "costs": "Krever penger og ansatte, og gjeldsgraden er over målet i hele planen.",
      "facts": [
       "bolig",
       "mal"
@@ -186,7 +187,7 @@
     },
     {
      "field": "Arbeidsliv",
-     "title": "Prøv nye vakter og ny fordeling av oppgaver",
+     "title": "Bruk programmet Tørn til nye vakter og ny fordeling av oppgaver",
      "gives": "Kan gi flere hele stillinger og lavere sykefravær.",
      "costs": "Det tar tid og krever at de ansatte er med.",
      "facts": [
@@ -244,9 +245,9 @@
    "options": [
     {
      "field": "Samarbeid",
-     "title": "Lag en fast avtale med Trondheim om tjenester til barna",
+     "title": "Lag en fast avtale med Trondheim om helsestasjon for barna",
      "gives": "Kan gi familiene kortere veg til helsestasjon.",
-     "costs": "Selbu må betale og styrer mindre selv.",
+     "costs": "Selbu kan måtte betale og får styre mindre selv.",
      "facts": [
       "helsest"
      ]
@@ -264,8 +265,8 @@
   }
  ],
  "unsure": [
-  "Flere tabeller i budsjettdokumentet er bilder, så vi har ikke lest tallene for gjeld, investeringer og fond år for år. Kommunestyret ga også mer til veger, og resultatet i 2027 ble litt lavere enn i forslaget.",
-  "Vi har ikke funnet en egen rapport fra kommunen om hvordan 2026 ligger an.",
+  "Flere tabeller i budsjettdokumentet er bilder. Vi har sett på dem, men gjengir ikke tallene for gjeld, investeringer og fond år for år.",
+  "Budsjettet bygger på forslaget til statsbudsjett fra oktober 2026, ikke på det Stortinget vedtok.",
   "Kommunen skriver at renseanleggene i stor grad oppfyller de nye kravene. Statistikken teller innbyggere, ikke anlegg, og viser et annet bilde for 2025.",
   "Kommunens mål for gjeldsgrad regnes på en annen måte enn netto lånegjeld i statistikken."
  ],
@@ -297,8 +298,9 @@
   },
   "pris27": {
    "source": "se-27",
-   "statement": "Handlingsplanen regner med en pris på konsesjonskraft som er høyere i 2027 enn i årene 2028 til 2030.",
+   "statement": "Handlingsplanen regner med en pris på konsesjonskraft som er høyere i 2027 enn i årene 2028 til 2030. Prisene er satt noe lavere enn prognosen for strømprisen.",
    "quotes": [
+    "er det lagt til grunn priser som er noe lavere enn forventet strømprisprognose:",
     "2027: 65 øre/kWh årene 2028-2030: 60 øre/kWh"
    ]
   },
@@ -451,11 +453,18 @@
   },
   "privat": {
    "source": "se-27",
-   "statement": "Flertallet av innbyggerne har private avløpsanlegg, som skal rense godt nok innen 2032. Kommunen starter tilsyn i 2027.",
+   "statement": "Flertallet av innbyggerne har private avløpsanlegg, som skal rense godt nok innen 2032. Kommunen starter tilsyn i 2027 og vil først informere om tilknytning, fellesanlegg og kostnader.",
    "quotes": [
-    "Om lag 65 % av innbyggerne i Selbu har private avløpsanlegg.",
-    "Alt spredt avløp skal ha tilfredsstillende renseløsninger innen 2032 for å redusere forurensning av kommunens vannmiljø.",
-    "Kommunen vil starte tilsyn med private avløpsanlegg i 2027."
+    "Om lag 65 % av innbyggerne i Selbu har private avløpsanlegg. Alt spredt avløp skal ha tilfredsstillende renseløsninger innen 2032 for å redusere forurensning av kommunens vannmiljø. Kommunen vil starte tilsyn med private avløpsanlegg i 2027.",
+    "I forkant vil det bli gitt informasjon om muligheter for",
+    "tilknytning til kommunalt avløp, krav til private renseanlegg, fordeler ved fellesanlegg og kostnader ved de ulike alternativene."
+   ]
+  },
+  "vekst": {
+   "source": "se-27",
+   "statement": "Kommunen har regnet skatt og rammetilskudd ut fra SSBs framskriving med høy befolkningsvekst.",
+   "quotes": [
+    "Estimat for skatt og rammetilskudd er basert på SSB prognose for høy befolkningsvekst."
    ]
   }
  },
