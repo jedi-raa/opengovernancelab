@@ -501,6 +501,11 @@ One line per table, route or export, so that pull requests that add one touch di
     and everyday words for a service named something else (`hjemmehjelp`).
     The lists are a draft by AI, `review_status: unreviewed`; when a line of them found a row, the line under the table says so, and that it is not validated.
     When no row is found, the page links the portal's own search for the same words.
+    This page also splits `-hjelp` as an ending (`overgrepshjelp`), with `hjelp` in the row; the portal's `ENDING` does not have it.
+    A search puts the best match first, before the order the reader chose: the row whose name, what its name has in brackets, number, abbreviation, whole title or id is the search;
+    then the rows whose name holds it; then the rest.
+    The front page's rows come from `data/pyramid.json`, which leaves the state's services out. When the search there also fits services of Tjenester that the table has not,
+    a line says how many and opens Tjenester with the same search and no filters.
   - **The file for a reader's own AI** (issue #1262, `site/tvilling/src/nedlasting.js`) is made in the browser from the rows shown, or the ones ticked.
     When the window opens the page fetches `data/doc/<id>.json` for each law and regulation behind the rows and for the regulations made under them (`HJEMLER` in `links`), with `data/outside_text/<id>.json` and `data/legal_sources/<id>.json` where the document says it has them.
     Section text stands word for word; a comment is whole, an excerpt or only a link, and says which;

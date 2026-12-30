@@ -172,6 +172,31 @@ function clearAll() {
   apply();
   syncMany();
 }
+/* Services the search fits that stand under Tjenester and not in this table, such as the state's (issue #1302). The button opens Tjenester with the same
+   search and no filters, so that the default choice of kommune there does not hide them. */
+const elsewhereLine = () =>
+  ELSEWHERE
+    ? [
+        el(
+          "span",
+          { class: "wleft" },
+          nf(ELSEWHERE) +
+            (ELSEWHERE === 1 ? " tjeneste som passer med søket, står" : " tjenester som passer med søket, står") +
+            " under Tjenester, ikke i denne tabellen. ",
+          el("button", { type: "button", class: "lnk2", onclick: () => toServices(S.q) }, ELSEWHERE === 1 ? "Vis den" : "Vis dem"),
+        ),
+      ]
+    : [];
+async function toServices(q) {
+  await new Promise((r) => {
+    addEventListener("hashchange", () => setTimeout(r, 0), { once: true });
+    location.hash = "tjenester";
+  });
+  clearAll();
+  S.q = q;
+  bar();
+  narrow();
+}
 /* ---- above the table: search, what is filtered, columns and the file ---- */
 function bar() {
   roles();
@@ -293,6 +318,7 @@ function pills() {
     ...fltPills(),
     ...whoPills(),
     ...whoLeftLine(),
+    ...elsewhereLine(),
     ...(pkNow()?.ids
       ? [
           el(
