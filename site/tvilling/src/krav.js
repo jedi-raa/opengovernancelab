@@ -540,7 +540,7 @@ function kravDraw(B) {
         "section",
         { class: "dkc" },
         el("h3", {}, "Handlingsrommet"),
-        el("p", { class: "soft" }, "Rundskriv og veiledere er statens råd om loven. Dette er " + nf(circ.length) + " krav i " + nf(KRAV.cs.length) + " av dem, holdt opp mot loven."),
+        el("p", { class: "soft" }, "Rundskriv og veiledere er statens råd om loven. Dette er " + unbroken(nf(circ.length)) + " krav i " + nf(KRAV.cs.length) + " av dem, holdt opp mot loven."),
         el("div", { class: "krl" }, KRS.map((w, i) => krBar(w, cu.get(w) || 0, Math.max(...cu.values()), i === 0 ? "law" : i === 3 ? "mute" : "guide", "rom", { "Hvor fast er kravet?": [w] }))),
         mark("cs", "KI har lest rundskrivene og holdt kravene opp mot loven. Et krav kan følge av en annen lov enn den KI så på."),
         el("h3", {}, "Rapportene som tar lengst tid"),
