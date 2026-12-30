@@ -584,6 +584,17 @@ def test_the_power_across_the_border_has_the_years_and_the_day_of_the_file():
     assert 'l.now == null ? "Ikke målt"' in code and "if (kNow() && l.now == null) return null;" in code, "a figure that did not come is not a cable that stands still"
 
 
+def test_the_figures_for_power_say_when_they_are_from_and_what_they_leave_out():
+    """The map had flows without an hour, and said that a cable was not in operation when the file had no figure for it."""
+    if not (SRC / "om.js").is_file():
+        pytest.skip("comes with a later part")
+    code, layers = _code("om.js"), _code("kart-lag.js")
+    assert "if (z && kNow()) write(kAt()," in code and 'z ? z.w : "Ingen tall"' in code and "Ikke i drift" not in code
+    assert "M[(m + 1200) % 12]" in code, "a month before the first in the file has a name too"
+    assert "(raw.area || raw).map(" in layers and '"Tap i nettet"' in layers
+    assert "names.forEach((f) => f());" in layers, "the figures lie over the dots"
+
+
 def test_ai_text_in_lovlab_and_the_prototypes_says_where_it_stands_that_no_one_has_checked_it():
     code = {name: _code(name) for name in ("strommer.js", "losninger.js", "tabell.js", "folk.js")}
     assert '{ h: "Hva saken er", ki: 2, v:' in code["strommer.js"] and '" Ikke validert."' in code["strommer.js"]

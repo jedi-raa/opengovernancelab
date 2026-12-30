@@ -1155,8 +1155,10 @@ function drawMap(now) {
       if (W < 700) items.length = 0;
       items.push(...kLeg());
     } else if (k === "dep") items.push([C.met, "Metaller"], [C.imi, "Industrimineraler"], [C.nat, "Naturstein"]);
-    else if (k === "zone") items.push([C.accent, "Strøm til overs"], [C.svc, "Mangler strøm"]);
-    else items.push([C[k], ov(k)[1] + (S.mon !== "" && (k === "gear" || k === "spawn") ? ", " + M[S.mon] : "")]);
+    else if (k === "zone") {
+      if (zTo()) items.push([null, "12 måneder til " + new Date(LAG.zone.to + "-15").toLocaleDateString(LOC, { month: "short", year: "numeric" })]);
+      items.push([C.accent, "Laget mer enn brukt"], [C.svc, "Brukt mer enn laget"]);
+    } else items.push([C[k], ov(k)[1] + (S.mon !== "" && (k === "gear" || k === "spawn") ? ", " + M[S.mon] : "")]);
   const lh = items.length * 18 + (cam && !panels.length ? 28 : 8),
     // on a phone the box lies over Sweden and Finland, where it hides nothing of Norway, when there is room above the zoom buttons
     east = small && H * 0.35 + lh < H - 150,
@@ -1165,7 +1167,7 @@ function drawMap(now) {
   g.globalAlpha = 0.92;
   g.fillStyle = C.panel;
   g.beginPath();
-  g.roundRect(lx, ly - 6, small ? 150 : 196, lh + 8, 8);
+  g.roundRect(lx, ly - 6, small ? 150 : 206, lh + 8, 8);
   g.fill();
   g.globalAlpha = 1;
   items.forEach(([c, w], i) => {
@@ -1173,7 +1175,7 @@ function drawMap(now) {
       g.fillStyle = c;
       g.fillRect(lx + 10, ly + 2 + i * 18, 20, 13);
     }
-    write(w, lx + (c ? 38 : 10), ly + 13 + i * 18, { b: !c, z: 13, w: (small ? 108 : 152) + (c ? 0 : 28), halo: C.panel });
+    write(w, lx + (c ? 38 : 10), ly + 13 + i * 18, { b: !c, z: 13, w: (small ? 108 : 162) + (c ? 0 : 28), halo: C.panel });
   });
   if (cam && !panels.length) {
     const km = [1, 2, 5, 10, 20, 50, 100, 200, 500].filter((n) => n * 1000 * cam.k < (small ? 80 : 130)).pop() || 1,
@@ -1272,7 +1274,7 @@ function onMap(x, y) {
             ? nf(MON() == null ? o.n : o.mon[MON()]) + " meldinger om redskap" + (MON() == null ? "" : " i " + M[MON()])
             : o.name +
               (o.net != null
-                ? ", " + (o.net > 0 ? "til overs " : "mangler ") + nf(Math.abs(o.net), 1) + " TWh"
+                ? ", " + (o.net > 0 ? "laget mer enn brukt: " : "brukt mer enn laget: ") + nf(Math.abs(o.net), 1) + " TWh i året"
                 : o.v && VSAY[o.k]
                   ? ", " + vSay(o)
                   : ""),
