@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "written_on": "2026-12-30",
  "generated_by": {
   "model": "Claude Opus",
@@ -12,7 +12,7 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Forslaget gir større gjeld enn ett års inntekter, og skyver målet om balanse til 2030.",
+  "text": "Forslaget skyver målet om balanse til 2030, og gjelden er større enn ett års inntekter.",
   "facts": [
    "gjeld",
    "balanse"
@@ -21,10 +21,11 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "Formannskapet la fram sitt forslag til budsjett 19. november 2026. Kommunedirektørens tall viser et underskudd på godt over en halv million kroner i 2027. Et positivt resultat er ikke ventet før i 2030.",
+   "text": "Formannskapet la fram sitt forslag til budsjett 19. november 2026. Kommunedirektørens tall viser et underskudd på godt over en halv million kroner i 2027. Et positivt resultat er ikke ventet før i 2030. Fra 2028 er det foreslått å øke eiendomsskatten for boliger og hytter litt hvert år.",
    "facts": [
     "fsk",
-    "minus"
+    "minus",
+    "skattopp"
    ]
   },
   {
@@ -39,7 +40,7 @@
   },
   {
    "kind": "analyse",
-   "text": "Tre valg står foran dere: om barnehagen i Slidre skal bygges som planlagt, hvordan dere skal rense avløpet, og hva dere svarer staten om små kommuner.",
+   "text": "Tre valg står foran dere: om barnehagen i Slidre skal bygges som planlagt, hvordan dere skal rense avløpet, og hva dere svarer i høringen om små kommuner.",
    "facts": [
     "bhg",
     "ron",
@@ -72,13 +73,13 @@
    }
   },
   {
-   "title": "Færre plasser og ansatte på helsetunet",
+   "title": "Bemanningen på helsetunet tilpasses færre plasser",
    "when": "2027",
    "status": "foreslått",
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Seksten av tjue institusjonsplasser har vært i bruk siden januar 2026. Forslaget tilpasser bemanningen til det, og sparer rundt tre millioner kroner.",
+    "text": "Seksten av tjue institusjonsplasser har vært i bruk siden januar 2026, fordi behovet ikke har vært større. Forslaget tilpasser bemanningen til det, og sparer rundt tre millioner kroner.",
     "facts": [
      "plasser",
      "treemill"
@@ -86,7 +87,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Bestem på forhånd når de fire andre plassene skal åpnes.",
+    "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Da kan det bli bruk for de fire andre plassene.",
     "facts": [
      "pop:80+:2030",
      "pop:80+:2026",
@@ -130,7 +131,7 @@
    ]
   },
   {
-   "title": "Flere barn og eldre, mens driften skal ned",
+   "title": "SSB venter flere barn og eldre, mens utgiftene skal ned",
    "kind": "analyse",
    "text": "SSB venter flere barn i både barnehage- og skolealder i 2030 enn i 2026, og flere på 80 år og eldre. Samtidig må kommunen spare rundt fire millioner kroner til for å nå målet for 2028, mest i oppvekst.",
    "facts": [
@@ -192,7 +193,7 @@
      "field": "Kultur",
      "title": "Vent med scenen ved kulturhuset til barnehagen er bygd",
      "gives": "Kan gi lavere lån i 2028.",
-     "costs": "Kulturlivet må vente. Scenen koster langt mindre enn barnehagen.",
+     "costs": "Kulturlivet kan måtte vente. Scenen koster langt mindre enn barnehagen.",
      "facts": [
       "scene",
       "scenesum",
@@ -206,7 +207,7 @@
    "when": "I 2027",
    "why": {
     "kind": "analyse",
-    "text": "Vannverket på Vaset bruker hele kapasiteten på travle dager. Hvor avløpet fra Røn skal renses, er ikke avgjort.",
+    "text": "Vannverket på Vaset bruker hele kapasiteten på travle dager. Kommunedirektøren mener en utvidelse kan starte våren 2027. Hvor avløpet fra Røn skal renses, er ikke avgjort.",
     "facts": [
      "vaset",
      "ron"
@@ -250,7 +251,7 @@
    "when": "Før 2. februar 2027",
    "why": {
     "kind": "analyse",
-    "text": "Kommunene i Valdres behandler også en sak om hvordan de skal samarbeide framover.",
+    "text": "I november 2026 hadde kommunene i Valdres også en sak til behandling om hvordan de skal samarbeide.",
     "facts": [
      "vnk",
      "nou12",
@@ -262,7 +263,7 @@
      "field": "Samarbeid",
      "title": "Svar at Valdres kan løse mer sammen",
      "gives": "Kan bygge videre på samarbeid som finnes.",
-     "costs": "Hver kommune får mindre å si alene.",
+     "costs": "Hver kommune kan få mindre å si alene.",
      "facts": [
       "vnk",
       "legevakt"
@@ -283,7 +284,7 @@
  ],
  "unsure": [
   "Kommunestyret skulle behandle planen 17. desember 2026. Vi har ikke funnet hva det vedtok.",
-  "Tallene er fra kommunedirektørens forslag. Formannskapet la til kjøp av en leilighet, og satte av mindre til å rive den eldste delen av det gamle sykehjemmet. Tabellene er ikke regnet om.",
+  "Tallene er fra kommunedirektørens forslag. Formannskapet la til kjøp av en leilighet og flyttet en ledning for vann og avløp mot Knippeset fram fra 2030 til 2028, med lån. Tabellene er ikke regnet om.",
   "Vi har ikke funnet hva som ble bestemt om Valdres natur- og kulturpark."
  ],
  "own_facts": {
@@ -340,9 +341,10 @@
   },
   "vaset": {
    "source": "kd",
-   "statement": "Vannverket på Vaset har ikke plass til flere tilknytninger. På travle dager brukes hele kapasiteten.",
+   "statement": "Vannverket på Vaset har ikke plass til flere tilknytninger. På travle dager brukes hele kapasiteten. Kommunedirektøren mener det er realistisk å starte utvidelsen våren 2027.",
    "quotes": [
-    "Noverande anlegg på Vaset har ikkje kapasitet til ei auke i tilknytingar. På dagar med stor aktivitet i Vasetområdet er vassproduksjonen no brukt fullt ut."
+    "Noverande anlegg på Vaset har ikkje kapasitet til ei auke i tilknytingar. På dagar med stor aktivitet i Vasetområdet er vassproduksjonen no brukt fullt ut.",
+    "Prosjektet er ferdig prosjektert, og avventar avklaringar no, derfor er det realistisk med ein oppstart våren 2027."
    ]
   },
   "ron": {
@@ -405,7 +407,7 @@
   },
   "plasser": {
    "source": "kd",
-   "statement": "Helsetunet har tjue institusjonsplasser, men bare seksten har vært i bruk siden januar 2026. Bemanningen tilpasses dette i 2027.",
+   "statement": "Helsetunet har tjue institusjonsplasser, men bare seksten har vært i bruk siden januar 2026, fordi behovet ikke har vært større. Bemanningen tilpasses dette i 2027.",
    "quotes": [
     "Helsetun institusjon inneheld 20 plassar, redusert til 16 plassar i bruk frå januar 2026. Redusert drift held fram då det ikkje har vore større behov.",
     "Vi tilpassar bemanningsplan i 2027, i samsvar med færre plassar i bruk (16 av 20)"
@@ -437,6 +439,13 @@
    "statement": "Planen anslår scenen til rundt fem millioner kroner.",
    "quotes": [
     "Kulturhus Scene 427 - 100 000 5 000 000"
+   ]
+  },
+  "skattopp": {
+   "source": "kd",
+   "statement": "Forslaget øker eiendomsskatten for boliger og fritidsboliger litt hvert år fra 2028.",
+   "quotes": [
+    "For 2028 og utover er det foreslått å auke differensiert skattesats for bustader og fritidsbustader frå 2,0 promille"
    ]
   }
  },

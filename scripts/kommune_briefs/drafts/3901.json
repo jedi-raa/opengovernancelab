@@ -1,0 +1,503 @@
+{
+ "state": "unread",
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "rests_on": "council",
+ "headline": {
+  "kind": "analyse",
+  "text": "Budsjettet går i pluss i 2027, men i 2029 og 2030 skal fondet dekke store hull.",
+  "facts": [
+   "pluss",
+   "fond"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret vedtok budsjettet 16. desember 2026. Rundt elleve millioner kroner settes av til disposisjonsfondet, som er kommunens sparepenger. Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Det blir lavere enn kommunens egen regel i 2027.",
+   "facts": [
+    "vedtak",
+    "pluss"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Eldreomsorgen får en kvart milliard kroner mer over fire år. Planen bruker over femti millioner av fondet i 2029 og over sytti millioner i 2030.",
+   "facts": [
+    "eldre",
+    "fond"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Tre valg står foran dere: hvordan hullet i 2029 skal lukkes, hvem som skal arbeide i eldreomsorgen, og hvor mange skoler og barnehager dere skal ha.",
+   "facts": [
+    "fond",
+    "varig",
+    "folk",
+    "struktur",
+    "bhg"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Bedrifter får eiendomsskatt",
+   "when": "Fra 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen innfører eiendomsskatt på næring med tre promille. Kommunen regnet med nesten sytten millioner kroner i året. Satsen ellers er fortsatt to promille.",
+    "facts": [
+     "skatt",
+     "skattsum"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Skatten er mye mindre enn det planen tar av fondet i 2029. Den lukker altså ikke hullet alene.",
+    "facts": [
+     "skattsum",
+     "fond"
+    ]
+   }
+  },
+  {
+   "title": "Nytt renseanlegg til over sju hundre millioner",
+   "when": "2027 til 2030",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Planen har over sju hundre millioner kroner til renseanlegget. Det meste kommer i 2029 og 2030. Kommunen venter at kapitalkostnadene for vann og avløp øker betydelig, og de dekkes gjennom gebyrene.",
+    "facts": [
+     "rense",
+     "rensegebyr"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Avløpsgebyret var høyere enn i landet i 2025. Fortell innbyggerne tidlig hva anlegget kan bety for regningen.",
+    "facts": [
+     "gebyr",
+     "rensegebyr"
+    ]
+   }
+  },
+  {
+   "title": "Tre private aktører skal bygge omsorgsboliger",
+   "when": "Gradvis fram mot 2030",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen har gitt tilslag for tre tomter i sentrum. Andre aktører kan klage til slutten av januar 2027.",
+    "facts": [
+     "boliger",
+     "klage"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Blir boligene forsinket, kommer de etter at behovet har økt.",
+    "facts": [
+     "pop:80+:2026",
+     "pop:80+:2030",
+     "boliger"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Kommunens egen gjeld går ned, men den samlede øker",
+   "kind": "analyse",
+   "text": "I kommunedirektørens forslag går gjelden for egne investeringer ned. Renseanlegget trekker den samlede gjelden opp, og den er over kommunens egen grense hvert år. SSB viser at gjelden var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet.",
+   "facts": [
+    "gjeld",
+    "gjeldgrunn",
+    "key:net_loan_debt:2025",
+    "land:net_loan_debt:2025"
+   ]
+  },
+  {
+   "title": "Kuttet i skolen er strøket, men rammen går ned",
+   "kind": "analyse",
+   "text": "Kommunestyret strøk nye kutt i bemanningen i skoler og barnehager. Likevel går rammen for kultur, oppvekst og familie ned fram til 2030. SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. Kommunedirektøren skrev at skolestrukturen er kostbar.",
+   "facts": [
+    "skolekutt",
+    "skoleramme",
+    "struktur",
+    "pop:6-15:2026",
+    "pop:6-15:2030"
+   ]
+  },
+  {
+   "title": "Pengene til eldre kommer, men det kan bli vanskelig å finne folk",
+   "kind": "analyse",
+   "text": "Budsjettet gir mer til eldreomsorgen. Samtidig er andelen årsverk med helsefaglig utdanning lavere enn i landet, og den gikk ned i 2025. For hver innbygger på 80 år og eldre er det {per80:2026} innbyggere fra 19 til 66 år i 2026. SSB venter {per80:2030} i 2030.",
+   "facts": [
+    "eldre",
+    "fag",
+    "per80:2026",
+    "per80:2030"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan skal hullet i 2029 lukkes?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren skrev at varige tiltak er nødvendige. Bruken av fondet i forslaget ble kalt et varsel. Kommunestyret vedtok å bruke litt mer i 2029 og 2030 enn forslaget gjorde.",
+    "facts": [
+     "varig",
+     "kritisk",
+     "fond"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Bestem i 2027 hvilke tiltak som skal virke fra 2029",
+     "gives": "Kan gi tid til å planlegge og snakke med ansatte.",
+     "costs": "Noen tjenester får mindre, og valget kommer i et valgår.",
+     "facts": [
+      "varig",
+      "fond",
+      "valg"
+     ]
+    },
+    {
+     "field": "Eiendom",
+     "title": "Lag en plan for hva som utsettes hvis salg svikter",
+     "gives": "Kan hindre at tapte salg blir til nye lån.",
+     "costs": "Noen bygg og veier må vente.",
+     "facts": [
+      "salg",
+      "salgsrisiko"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "Ansett flere som i dag får hjelp fra Nav",
+     "gives": "Kan gi lavere sosialhjelp og flere hender. Kommunen har alt ansatt mer enn seksti.",
+     "costs": "Krever opplæring og tett oppfølging.",
+     "facts": [
+      "jobb"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvem skal arbeide i eldreomsorgen?",
+   "when": "2027, før de nye boligene åpner",
+   "why": {
+    "kind": "analyse",
+    "text": "Nye boliger og flere eldre krever ansatte. Kommunen vil dele oppgavene på nye måter.",
+    "facts": [
+     "boliger",
+     "folk",
+     "pop:80+:2030"
+    ]
+   },
+   "options": [
+    {
+     "field": "Organisering",
+     "title": "Start serviceteam på ett sykehjem først",
+     "gives": "Kan gi helsepersonell mer tid til pleie.",
+     "costs": "Beboerne møter flere ansatte, og teamet koster før det sparer.",
+     "facts": [
+      "folk"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Avtal varsling og digitalt tilsyn før boligene bygges",
+     "gives": "Kan gi færre unødige besøk og tryggere netter.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "velferd",
+      "boliger"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvor mange skoler og barnehager skal dere ha?",
+   "when": "Våren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Saken om barnehagene kommer våren 2027. SSB venter færre barn i skolealder i 2030, men flere fra 1 til 5 år: {pop:1-5:2030} mot {pop:1-5:2026} i 2026.",
+    "facts": [
+     "bhg",
+     "pop:1-5:2026",
+     "pop:1-5:2030",
+     "pop:6-15:2026",
+     "pop:6-15:2030"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skole",
+     "title": "Se skoler og barnehager i samme sak",
+     "gives": "Kan vise om ledige rom i skoler kan brukes av barnehager.",
+     "costs": "Saken blir større og kan ta lengre tid.",
+     "facts": [
+      "struktur",
+      "bhg"
+     ]
+    },
+    {
+     "field": "Nærmiljø",
+     "title": "Behold enhetene, og la dem dele ansatte og ledelse",
+     "gives": "Barna kan slippe å bytte sted.",
+     "costs": "Bygningene koster like mye som før.",
+     "facts": [
+      "struktur"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har lest den vedtatte planen slik kommunen viser til den, men ikke møteprotokollen.",
+  "Gjelden er regnet ut for kommunedirektørens forslag. Kommunestyret la til noe lån i 2029. Vi har ikke funnet nye tall for gjeld og fond etter vedtaket.",
+  "Vi vet ikke hva renseanlegget vil bety for gebyret til en vanlig bolig."
+ ],
+ "own_facts": {
+  "vedtak": {
+   "source": "hn",
+   "statement": "Kommunestyret vedtok 16. desember 2026 det felles forslaget fra Arbeiderpartiet, MDG, SV og Rødt til budsjett og plan.",
+   "quotes": [
+    "Onsdag 16.desember ble et nytt budsjett vedtatt av kommunestyret i Horten kommune. Forslaget til det rødgrønne flertallet fikk flest stemmer, og er dermed budsjettet kommunen skal styre etter i det kommende året."
+   ]
+  },
+  "pluss": {
+   "source": "hv",
+   "statement": "Budsjettet gir et netto driftsresultat på under en halv prosent i 2027, som er lavere enn kommunens egen regel. Rundt elleve millioner kroner settes av til fondet.",
+   "quotes": [
+    "I 2027 som er det eneste året som er bindende vil vi ikke nå handlingsregelen med netto driftsresultat på 1,75%, men vil ende på 0,3%. Dette gjør at vi kan budsjettere med en avsetting på disposisjonsfondet på ca.11 millioner kroner."
+   ]
+  },
+  "fond": {
+   "source": "hv",
+   "statement": "Planen bruker over femti millioner kroner av disposisjonsfondet i 2029 og over sytti millioner i 2030.",
+   "quotes": [
+    "Bruk av disposisjonsfond\t0\t0\t0\t-7 238\t3 780\t-3 458\t-55 248\t-845\t-56 093\t-64 083\t-7 675\t-71 758"
+   ]
+  },
+  "kritisk": {
+   "source": "hø",
+   "statement": "Kommunedirektøren skrev at bruken av fondet i forslaget var et varsel om at kommunen nærmer seg et kritisk nivå for økonomisk handlingsrom.",
+   "quotes": [
+    "er det også et varsel om at kommunen nærmer seg et kritisk nivå for økonomisk handlingsrom."
+   ]
+  },
+  "varig": {
+   "source": "hø",
+   "statement": "Kommunedirektøren skrev at varige tiltak er nødvendige. Høyere eiendomsskatt, effektivisering og mindre tjenester ble nevnt som mulige veier.",
+   "quotes": [
+    "For å forbedre netto driftsresultat og samtidig opprettholde disposisjonsfondet innenfor handlingsregelen, er det nødvendig å iverksette varige tiltak for restrukturering av kommunens virksomhet. Et alternativ er å øke satsene for eiendomsskatt. Andre alternativ vil være betydelig effektivisering og/eller reduksjon i tjenesteproduksjonen."
+   ]
+  },
+  "gjeld": {
+   "source": "hø",
+   "statement": "I kommunedirektørens forslag er netto lånegjeld over kommunens egen øvre grense hvert år, og den øker til 2030.",
+   "quotes": [
+    "Netto lånegjeld skal være i tråd med de nasjonale anbefalingene og over tid maksimalt utgjøre 85 % av brutto driftsinntekter.",
+    "Netto lånegjeld i % av brutto driftsinntekter | 85,0 % | 100,2 % | 117,4 %"
+   ]
+  },
+  "gjeldgrunn": {
+   "source": "hi",
+   "statement": "Gjelden for egne investeringer går ned i forslaget. Nytt renseanlegg og annet som gebyrene betaler, trekker den samlede gjelden opp.",
+   "quotes": [
+    "For økonomiplanperioden 2027 - 2030 vil netto lånegjeld for egne investeringer reduseres, men på grunn av økende investeringer på selvkost, som i stor grad er knyttet til nytt renseanlegg, så er lånegjelden på et høyt nivå gjennom hele perioden."
+   ]
+  },
+  "rense": {
+   "source": "hv",
+   "statement": "Den vedtatte planen har over sju hundre millioner kroner til nytt renseanlegg fra 2027 til 2030. Det meste kommer i 2029 og 2030.",
+   "quotes": [
+    "Renseanlegg fase 1\t60 000\t0\t60 000\t50 000\t0\t50 000\t0\t0\t0\t0\t0\t0",
+    "Renseanlegg fase 2\t0\t0\t0\t100 000\t0\t100 000\t250 000\t0\t250 000\t250 000\t0\t250 000"
+   ]
+  },
+  "rensegebyr": {
+   "source": "hi",
+   "statement": "Kommunen venter at kapitalkostnadene for vann og avløp øker betydelig. De dekkes gjennom gebyrene.",
+   "quotes": [
+    "Investeringene finansieres i hovedsak med lån, og kapitalkostnadene dekkes gjennom kommunale gebyrer. De samlede kapitalkostnadene for vann og avløp forventes å øke betydelig gjennom planperioden, særlig som følge av investeringene i nytt renseanlegg."
+   ]
+  },
+  "skatt": {
+   "source": "hv",
+   "statement": "Kommunen innfører eiendomsskatt på næring med tre promille fra 2027. Satsen på to promille ellers videreføres.",
+   "quotes": [
+    "Vi viderefører eiendomsskatten på 2 promille i hele perioden og innfører eiendomsskatt på næring med 3 promille fra 2027 i tråd med kommunedirektørens forslag."
+   ]
+  },
+  "skattsum": {
+   "source": "hd",
+   "statement": "Kommunen regnet med nesten sytten millioner kroner i året i eiendomsskatt fra næring.",
+   "quotes": [
+    "Eiendomsskatt næring | -16 800 | -16 800 | -16 800 | -16 800"
+   ]
+  },
+  "eldre": {
+   "source": "hv",
+   "statement": "Budsjettet styrker eldreomsorgen med en kvart milliard kroner over fire år.",
+   "quotes": [
+    "Det ligger inne en styrking på en kvart milliard i 4 årsperioden."
+   ]
+  },
+  "boliger": {
+   "source": "hb",
+   "statement": "Kommunen har gitt tre private aktører tilslag på å bygge omsorgsboliger på tre tomter. Målet er at boligene er ferdige gradvis fram mot 2030.",
+   "quotes": [
+    "Horten kommune har gitt tilslag til tre private aktører som skal bygge nye og sentrumsnære omsorgsboliger i Bekkegata, Skippergata og i Indre havn.",
+    "Hvis alt går som man håper, vil boligene stå ferdige gradvis frem mot 2030."
+   ]
+  },
+  "klage": {
+   "source": "hb",
+   "statement": "Andre aktører kan klage på tilslaget til slutten av januar 2027.",
+   "quotes": [
+    "er det fortsatt en karensperiode frem til slutten av januar, der andre aktører har mulighet til å klage på avgjørelsen."
+   ]
+  },
+  "folk": {
+   "source": "hh",
+   "statement": "Kommunen vil dele oppgaver på nye måter og lage serviceteam for arbeid som ikke krever helsefaglig utdanning.",
+   "quotes": [
+    "Det skal arbeides videre med oppgavedeling og etablering av serviceteam for oppgaver som ikke krever helsefaglig utdanning."
+   ]
+  },
+  "velferd": {
+   "source": "hh",
+   "statement": "Kommunen fører videre satsingen på velferdsteknologi. Budsjettet er redusert med den ventede gevinsten, så andre tiltak kan bli nødvendige hvis den ikke kommer.",
+   "quotes": [
+    "Velferdsteknologi: Kameraløsninger, medisindispensere og annen teknologi kan gi tjenestemottakerne mer trygghet og selvstendighet.",
+    "Budsjettet reduseres med forventet innsparing, og dersom gevinstene ikke oppnås som forutsatt, kan det bli behov for omprioriteringer eller andre tiltak."
+   ]
+  },
+  "skolekutt": {
+   "source": "hv",
+   "statement": "Kommunestyret strøk kommunedirektørens nye kutt i bemanningen i skole og SFO og i barnehagene.",
+   "quotes": [
+    "Bemanning i skole/SFO\nLenke åpnes i sprettoppvindu\n\t-750\t750\t0\t-2 800\t2 800\t0\t-4 100\t4 100\t0\t-6 600\t6 600\t0",
+    "Bemanning i barnehagene\nLenke åpnes i sprettoppvindu\n\t-500\t500\t0\t-3 000\t3 000\t0\t-3 000\t3 000\t0\t-5 000\t5 000\t0"
+   ]
+  },
+  "skoleramme": {
+   "source": "hv",
+   "statement": "Rammen for kultur, oppvekst og familie går ned med over tretti millioner kroner fra 2027 til 2030 i planen.",
+   "quotes": [
+    "Kultur, oppvekst og familie\t928 385\t2 267\t930 652\t901 299\t6 077\t907 376\t891 394\t10 387\t901 781\t881 714\t16 587\t898 301"
+   ]
+  },
+  "struktur": {
+   "source": "hk",
+   "statement": "Kommunedirektøren skrev at skolestrukturen er kostbar, og at innsparinger derfor må tas gjennom færre voksne per barn.",
+   "quotes": [
+    "En kostbar skolestruktur gjør at innsparingene må tas gjennom færre voksne per barn."
+   ]
+  },
+  "bhg": {
+   "source": "hi",
+   "statement": "En sak om framtidig barnehagestruktur skal behandles våren 2027. Et oppvekstsenter på Åsgården skole venter på den.",
+   "quotes": [
+    "utsettes i påvente av behandlingen av saken om framtidig barnehagestruktur våren 2027."
+   ]
+  },
+  "salg": {
+   "source": "hv",
+   "statement": "Planen regner med over hundre og sytti millioner kroner fra salg i 2027 og nesten hundre og femti millioner i 2030.",
+   "quotes": [
+    "Salg av varige driftsmidler\t-176 632\t0\t-176 632\t-63 106\t0\t-63 106\t-37 350\t0\t-37 350\t-145 000\t0\t-145 000"
+   ]
+  },
+  "salgsrisiko": {
+   "source": "hp",
+   "statement": "Blir salgsinntektene lavere eller senere enn planlagt, kan kommunen måtte låne mer eller investere mindre.",
+   "quotes": [
+    "Dersom salgsinntektene blir lavere eller kommer senere enn planlagt, kan kommunen måtte låne mer eller redusere investeringene."
+   ]
+  },
+  "jobb": {
+   "source": "ha",
+   "statement": "Mer enn seksti personer fra Nav Horten er ansatt i kommunale stillinger siden mars 2025.",
+   "quotes": [
+    "Om lag 64 personer fra Nav Horten er ansatt i kommunale stillinger siden mars 2025."
+   ]
+  }
+ },
+ "own_sources": {
+  "hv": {
+   "publisher": "Horten kommune",
+   "title": "Økonomi- og handlingsplan 2027–2030 med budsjett for 2027, kommunestyrets vedtak 16. desember 2026",
+   "url": "https://pub.framsikt.net/2027/horten/ps-2027-%C3%B8hp_2027-2030_fra_arbeiderpartiet,_r%C3%B8dt,_sv_og_mdg/#/polsim/politicalsimulation/?scrollTo=t-55",
+   "read_on": "2026-12-30"
+  },
+  "hn": {
+   "publisher": "Horten kommune",
+   "title": "Nyhet om budsjettvedtaket, 16. desember 2026",
+   "url": "https://www.horten.kommune.no/siste-nytt-fra-horten-kommune/arets-okonomi-og-handlingsplan-2027-2030.62939.aspx",
+   "read_on": "2026-12-30"
+  },
+  "hb": {
+   "publisher": "Horten kommune",
+   "title": "Nyhet om 120 nye omsorgsboliger, 16. desember 2026",
+   "url": "https://www.horten.kommune.no/siste-nytt-fra-horten-kommune/120-nye-omsorgsboliger-i-sentrum.62937.aspx",
+   "read_on": "2026-12-30"
+  },
+  "hø": {
+   "publisher": "Horten kommune",
+   "title": "Kommunedirektørens forslag til økonomiplan 2027–2030: økonomisk utvikling",
+   "url": "https://pub.framsikt.net/2027/horten/bm-2027-okonomiplan_2027-2030#/generic/summary/prfrev",
+   "read_on": "2026-12-30"
+  },
+  "hi": {
+   "publisher": "Horten kommune",
+   "title": "Kommunedirektørens forslag til økonomiplan 2027–2030: investeringer",
+   "url": "https://pub.framsikt.net/2027/horten/bm-2027-okonomiplan_2027-2030#/generic/summary/investmentplan",
+   "read_on": "2026-12-30"
+  },
+  "hd": {
+   "publisher": "Horten kommune",
+   "title": "Kommunedirektørens forslag til økonomiplan 2027–2030: drift",
+   "url": "https://pub.framsikt.net/2027/horten/bm-2027-okonomiplan_2027-2030#/generic/summary/budsum",
+   "read_on": "2026-12-30"
+  },
+  "hh": {
+   "publisher": "Horten kommune",
+   "title": "Kommunedirektørens forslag til økonomiplan 2027–2030: mestring og helse",
+   "url": "https://pub.framsikt.net/2027/horten/bm-2027-okonomiplan_2027-2030#/budsa/orgstructuremain/2",
+   "read_on": "2026-12-30"
+  },
+  "hk": {
+   "publisher": "Horten kommune",
+   "title": "Kommunedirektørens forslag til økonomiplan 2027–2030: kultur, oppvekst og familie",
+   "url": "https://pub.framsikt.net/2027/horten/bm-2027-okonomiplan_2027-2030#/budsa/orgstructuremain/3",
+   "read_on": "2026-12-30"
+  },
+  "ha": {
+   "publisher": "Horten kommune",
+   "title": "Kommunedirektørens forslag til økonomiplan 2027–2030: arbeid og inkludering",
+   "url": "https://pub.framsikt.net/2027/horten/bm-2027-okonomiplan_2027-2030#/budsa/orgstructuremain/4",
+   "read_on": "2026-12-30"
+  },
+  "hp": {
+   "publisher": "Horten kommune",
+   "title": "Kommunedirektørens forslag til økonomiplan 2027–2030: premisser",
+   "url": "https://pub.framsikt.net/2027/horten/bm-2027-okonomiplan_2027-2030#/generic/summary/9e4bbca7-ba40-4bb5-9972-071b941780e6-cn",
+   "read_on": "2026-12-30"
+  }
+ }
+}

@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "written_on": "2026-12-30",
  "generated_by": {
   "model": "Claude Opus",
@@ -53,7 +53,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Forslaget gir åtte nye årsverk til to nye barnehageavdelinger, i Fagernes og Skrautvål. Barneskolen mister en avdelingsleder, og ungdomsskolen halvannet årsverk.",
+    "text": "Forslaget gir åtte nye årsverk til to nye barnehageavdelinger, i Fagernes og Skrautvål. Det kutter en avdelingsleder på barneskolen og halvannet årsverk på ungdomsskolen.",
     "facts": [
      "nybhg",
      "barnesk",
@@ -62,7 +62,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "SSB venter {pop:1-5:2030} barn fra 1 til 5 år i 2030, nesten som i 2026. Tallet på barn fra 6 til 15 år ventes å gå ned fra {pop:6-15:2026} til {pop:6-15:2030}.",
+    "text": "SSB venter {pop:1-5:2030} barn fra 1 til 5 år i 2030, nesten som i 2026. SSB venter at tallet på barn fra 6 til 15 år går ned fra {pop:6-15:2026} til {pop:6-15:2030}.",
     "facts": [
      "pop:1-5:2030",
      "pop:1-5:2026",
@@ -78,7 +78,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Forslaget regner med rundt to og en halv million kroner mindre i vertskommunetilskudd. Tilrettelagte tjenester skal også spare tre millioner på fire årsverk.",
+    "text": "Forslaget regner med rundt to og en halv million kroner mindre i vertskommunetilskudd. Tilrettelagte tjenester skal også spare tre millioner på fire årsverk. Rammen øker likevel med nær sju millioner.",
     "facts": [
      "tilrett2"
     ]
@@ -107,7 +107,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Dere er vertskommune for legevakten i Valdres. Et svar kan si hva en flytting vil bety for ansatte og naboer.",
+    "text": "Dere er vertskommune for legevakten i Valdres.",
     "facts": [
      "vert",
      "nou12",
@@ -129,7 +129,7 @@
    ]
   },
   {
-   "title": "Flere eldre, men samme ramme hvert år",
+   "title": "SSB venter flere eldre, men rammen er den samme hvert år",
    "kind": "analyse",
    "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Forslaget gir hjemmetjenester og institusjoner samme ramme hvert år fra 2027 til 2030. Trenger flere hjelp, må de samme pengene rekke til flere.",
    "facts": [
@@ -139,9 +139,9 @@
    ]
   },
   {
-   "title": "Vann og avløp koster mer enn i landet, og prisen skal opp",
+   "title": "Vann og avløp koster mer enn i landet, og forslaget øker prisen",
    "kind": "analyse",
-   "text": "Gebyrene for vann og avløp var høyere enn i landet i 2025. Forslaget øker dem i 2027 for å dekke gamle underskudd på rundt tjuefem millioner kroner. Samtidig lekker det mer vann enn i landet, og rørene fornyes saktere.",
+   "text": "Gebyrene for vann og avløp var høyere enn i landet i 2025. Forslaget øker dem i 2027 for å dekke gamle underskudd på rundt tjuefem millioner kroner. I 2025 lakk det mer vann enn i landet, og rørene ble fornyet saktere.",
    "facts": [
     "gebyr",
     "vanngebyr",
@@ -177,16 +177,16 @@
      "field": "Samferdsel",
      "title": "Vurder å gjøre noen kommunale veier private",
      "gives": "Kan senke utgiftene til vedlikehold og brøyting.",
-     "costs": "De som bor langs veien, må betale og ordne mer selv.",
+     "costs": "De som bor langs veien, kan måtte betale og ordne mer selv.",
      "facts": [
       "vei"
      ]
     },
     {
      "field": "Økonomi",
-     "title": "Legg ekstra kraftinntekter fra 2026 i fondet",
+     "title": "Legg et mulig overskudd fra kraft i 2026 i fondet",
      "gives": "Fondet kan komme nærmere grensen.",
-     "costs": "Mindre til tjenester i 2027. Utgiftene til drift blir ikke lavere av det.",
+     "costs": "Pengene kan da ikke brukes på tjenester. Utgiftene til drift blir ikke lavere av det.",
      "facts": [
       "kraft",
       "regel"
@@ -221,12 +221,12 @@
      "gives": "Kan bruke de ansattes tid bedre.",
      "costs": "Krever lån, og bygg tar flere år.",
      "facts": [
-      "tekbolig"
+      "rom"
      ]
     },
     {
      "field": "Fordeling",
-     "title": "Flytt penger fra skole til omsorg når elevtallet synker",
+     "title": "Flytt penger fra skole til omsorg hvis elevtallet synker",
      "gives": "Kan gi omsorgen mer uten å øke budsjettet.",
      "costs": "Skolen får mindre. Færre elever gir ikke nødvendigvis færre klasser.",
      "facts": [
@@ -253,7 +253,7 @@
      "field": "Oppvekst",
      "title": "Tell ledige plasser i barnehagene først",
      "gives": "Kan vise om dere trenger flere plasser, og hvor.",
-     "costs": "Barn og ansatte må vente lenger i dagens bygg.",
+     "costs": "Barn og ansatte kan måtte vente lenger i dagens bygg.",
      "facts": [
       "plasser",
       "pop:1-5:2030",
@@ -285,7 +285,7 @@
  "unsure": [
   "Vi har ikke funnet hva kommunestyret vedtok i møtet 10. desember 2026. Planen kommunen lenker til, er skrevet som kommunedirektørens forslag.",
   "Ett sted i planen står det at resultatet ventes positivt fra 2027. Tabellen og oppsummeringen viser minus i 2027. Vi følger tabellen.",
-  "Vi vet ikke hvorfor SSBs tall for fondet i 2025 er høyere enn kommunens eget.",
+  "Vi vet ikke hvorfor SSB viser et bedre resultat og et større fond for 2025 enn kommunens egen tabell.",
   "Vedlegget om de store byggetiltakene er ikke lest."
  ],
  "own_facts": {
@@ -384,8 +384,9 @@
   },
   "tilrett2": {
    "source": "opp",
-   "statement": "Tilrettelagte tjenester får rundt to og en halv million kroner mindre i vertskommunetilskudd, og skal spare tre millioner på fire årsverk.",
+   "statement": "Tilrettelagte tjenester får rundt to og en halv million kroner mindre i vertskommunetilskudd, og skal spare tre millioner på fire årsverk. Rammen øker likevel med nær sju millioner kroner, blant annet på grunn av lønn og priser.",
    "quotes": [
+    "Tilrettelagte tjenester økt ramme fra 64,6 mill. til kr 71,5 mill. Dette er i hovedsak:Pris- og lønnsvekst har økt rammen",
     "kr 2,6 mill. reduksjon inntekt vertskommunetilskudd",
     "kr 3 mill. innsparing, reduksjon lønnsutgifter 4 årsverk"
    ]
@@ -432,14 +433,6 @@
    "statement": "Kommunedirektøren skriver at kommunestyret bør vurdere å gjøre kommunale veier om til private hvis vedlikeholdet skal koste mindre.",
    "quotes": [
     "skal en oppnå ytterligere reduksjon på vedlikeholdskostnader så bør kommunestyret vurdere å ta opp igjen saken om nedklassifisering av kommunale veier til private veier."
-   ]
-  },
-  "tekbolig": {
-   "source": "opp",
-   "statement": "Kommunedirektøren skriver at det bør utredes nye boliger i tilrettelagte tjenester. Egnede boliger med velferdsteknologi kan gi mer effektiv bruk av de ansatte.",
-   "quotes": [
-    "Det er behov for å utrede etablering av nye boliger for brukere i Tilrettelagte tjenester.",
-    "Nye boliger med hensiktsmessig utforming og bruk av velferdsteknologi gir normalt bedre bo- og livskvalitet for brukerne, bedre arbeidsforhold for medarbeiderne og legger til rette for mer effektiv bruk av kommunens personellressurser."
    ]
   },
   "kraft": {

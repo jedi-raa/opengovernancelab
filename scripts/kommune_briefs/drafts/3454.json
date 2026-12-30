@@ -1,0 +1,535 @@
+{
+ "state": "unread",
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "rests_on": "older",
+ "council_unread": {
+  "read": "kommunestyrets vedtak om den forrige økonomiplanen",
+  "dated": "2025-12-11"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Fondet krymper, og i 2028 venter store lån til brannstasjoner og renseanlegg.",
+  "facts": [
+   "fondplan",
+   "brann",
+   "rens55",
+   "gjeldplan"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Vang gikk i minus både i 2024 og 2025, og det tærer på fondene. Disposisjonsfondet er kommunens sparepenger. Det sank fra {key:free_reserve:2023} prosent av inntektene i 2023 til {key:free_reserve:2025} prosent i 2025, etter SSBs tall.",
+   "facts": [
+    "minus",
+    "key:free_reserve:2023",
+    "key:free_reserve:2025"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Kommunestyrets plan fra desember 2025 lar fondet synke videre til 2029, godt under kommunens eget mål. Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Planen når heller ikke målet for det i 2029.",
+   "facts": [
+    "fondplan",
+    "resplan"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Tre valg står foran dere: kutt eller høyere inntekter, hva som skal bygges i 2028, og hva dere svarer om små kommuner.",
+   "facts": [
+    "valget",
+    "inv28",
+    "nou12",
+    "nou-frist"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Investeringene mer enn tredobles",
+   "when": "2028",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "I planen fra desember 2025 går investeringene fra rundt førti millioner kroner i 2027 til over hundre og femti millioner i 2028. Det meste er brannstasjoner og renseanleggene Grindaheim og Åsvang.",
+    "facts": [
+     "inv28",
+     "brann",
+     "rens55"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Planen regner med en gjeld i 2029 som er nesten dobbelt så høy som målet i samme tabell. 2027 er året dere kan endre på det.",
+    "facts": [
+     "gjeldplan",
+     "inv28"
+    ]
+   }
+  },
+  {
+   "title": "Staten vil betale for mer gratis SFO",
+   "when": "Fra 1. august 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Stortinget har vedtatt innbyggertilskuddet til kommunene. Flertallet i komiteen ville gi tolv timer gratis SFO på fjerde trinn i de minst sentrale kommunene.",
+    "facts": [
+     "sfo",
+     "sfo-vedtak"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Vang viderefører i 2026 gratis SFO i skoleåret fra første til fjerde klasse. Regn ut om tilskuddet dekker noe dere betaler selv i dag.",
+    "facts": [
+     "sfogratis",
+     "sfo",
+     "tf"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Et utvalg mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg. Det anbefaler også å flytte legevakten til spesialisthelsetjenesten.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Vang har {pop:all:2026} innbyggere i 2026 og har som mål å fortsette som egen kommune. SSB venter {pop:all:2030} innbyggere i 2030.",
+    "facts": [
+     "pop:all:2026",
+     "pop:all:2030",
+     "eigen"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Gjelden er under målet eller over det, alt etter hva som telles",
+   "kind": "analyse",
+   "text": "Uten vann og avløp var gjelden under målet ved utgangen av 2025. Med vann og avløp var den over. Gebyrene var beregnet å dekke bare en del av kostnadene. Resten kan ende hos de andre tjenestene.",
+   "facts": [
+    "gjeldva",
+    "dekning"
+   ]
+  },
+  {
+   "title": "Kraften gir mindre, og planen har lite å gå på",
+   "kind": "analyse",
+   "text": "Kraften ga over nitten millioner kroner mindre i 2025 enn i 2024. Kommunen skriver at den må regne med lavere inntekter framover. Samtidig er resultatet i planen nær null i 2029. Et nytt fall i kraftinntektene kan derfor gi større bruk av fondet.",
+   "facts": [
+    "kraft",
+    "resplan"
+   ]
+  },
+  {
+   "title": "SSB venter flere eldre, og forarbeidet til boligene ble utsatt",
+   "kind": "analyse",
+   "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Planen setter av penger til omsorgsboliger i 2026 og 2027. Forarbeidet ble utsatt til 2026 fordi kommunen manglet kapasitet.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "omsbolig",
+    "omsutsatt"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Skal dere kutte, øke inntektene eller gjøre begge deler?",
+   "when": "I 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren vil legge fram saken for kommunestyret og tror begge deler trengs. Målene skal nås innen 2028, men planen viser at de ikke er nådd i 2029.",
+    "facts": [
+     "valget",
+     "innen28",
+     "resplan",
+     "fondplan"
+    ]
+   },
+   "options": [
+    {
+     "field": "Eiendommer",
+     "title": "Selg eller lei ut bygg dere ikke trenger",
+     "gives": "Kan gi lavere utgifter til drift og penger til å låne mindre.",
+     "costs": "Noen lag og bygder kan miste lokaler. Prisen er usikker.",
+     "facts": [
+      "bygg"
+     ]
+    },
+    {
+     "field": "Skatt",
+     "title": "Utred eiendomsskatt på flere eiendommer",
+     "gives": "Kan gi en inntekt som svinger mindre enn kraften.",
+     "costs": "Innbyggere og hytteeiere kan få en ny regning.",
+     "facts": [
+      "eskatt",
+      "kraft"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "La digitaliseringsstrategien begynne med saksbehandling og svartid",
+     "gives": "Kan spare arbeidstid på det innbyggerne helst vil ha bedre.",
+     "costs": "Koster penger og opplæring først. Mål tidsbruken, så dere ser om det sparer noe.",
+     "facts": [
+      "digital",
+      "ki",
+      "svar"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal bygges i 2028, og hva kan vente?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Brannstasjoner er den største enkeltposten i 2028. Samme plan sier at behovet for investeringer i dem skal avklares.",
+    "facts": [
+     "brann",
+     "brannbehov",
+     "inv28"
+    ]
+   },
+   "options": [
+    {
+     "field": "Beredskap",
+     "title": "Avklar behovet for brannstasjoner før dere låner",
+     "gives": "Kan vise om utbedring er nok.",
+     "costs": "Utredningen tar tid, og svaret kan bli at alt trengs.",
+     "facts": [
+      "brannbehov",
+      "brann"
+     ]
+    },
+    {
+     "field": "Arealbruk",
+     "title": "Velg trygg tomt for Grindaheim renseanlegg først",
+     "gives": "Kan hindre at et nytt anlegg blir ødelagt av en flodbølge.",
+     "costs": "En ny tomt kan gi lengre rør og høyere pris.",
+     "facts": [
+      "flod",
+      "rens55"
+     ]
+    },
+    {
+     "field": "Omsorg",
+     "title": "La omsorgsboligene gå foran, og bygg dem i trinn",
+     "gives": "Kan gi flere eldre en egnet bolig nær tjenestene.",
+     "costs": "Andre bygg må vente, og flere trinn kan bli dyrere samlet.",
+     "facts": [
+      "omsbolig",
+      "omsutsatt",
+      "pop:80+:2030"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal dere svare om små kommuner?",
+   "when": "Før 2. februar 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Dere vil fortsette som egen kommune, men deler alt mange tjenester med andre i Valdres.",
+    "facts": [
+     "eigen",
+     "samarbeid",
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "options": [
+    {
+     "field": "Samarbeid",
+     "title": "Vis hva Valdres løser sammen, og hva mer dere kan dele",
+     "gives": "Kan gi større fagmiljøer uten å slå sammen kommuner.",
+     "costs": "Hver kommune bestemmer mindre alene.",
+     "facts": [
+      "samarbeid"
+     ]
+    },
+    {
+     "field": "Kommunestruktur",
+     "title": "Be om en utredning av sammenslåing",
+     "gives": "Kan gi innbyggerne tall å ta stilling til.",
+     "costs": "Tar tid og penger, og går mot målet dere har nå.",
+     "facts": [
+      "eigen",
+      "nou12"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke funnet kommunestyrets vedtak om budsjettet for 2027 eller forslaget til det. Det vi skriver om planen, kan være endret.",
+  "Tertialrapporten for 2026 lot seg ikke lese av programmet vårt. Vi vet ikke hvordan økonomien gikk i 2026.",
+  "Årsmeldingen har to ulike tall for disposisjonsfondet ved utgangen av 2025. Vi har brukt SSBs tall."
+ ],
+ "own_facts": {
+  "minus": {
+   "source": "va",
+   "statement": "Driften gikk i minus både i 2024 og 2025, og det tærer på fondene. Kommunen oppgir vann og avløp som hovedårsaken.",
+   "quotes": [
+    "Driftsrekneskapen til Vang kommune for åra 2024 og 2025 viser til negative netto driftsresultat\nsom tærer på fondsmidlane i kommunen. Hovudårsaken til negative netto driftsresultat for 2024\nog 2025 er relatert til negative resultat er innan sjølvkostområda og særskilt innan Vatn og\nAvløp."
+   ]
+  },
+  "kraft": {
+   "source": "va",
+   "statement": "Kraften ga over nitten millioner kroner mindre i 2025 enn i 2024. Hovedårsaken var høyere utgifter for å kjøpe ut kraften, og staten sin grunnrenteskatt er en stor del av dem. Kommunen skriver at den må regne med å senke inntektsbudsjettet framover.",
+   "quotes": [
+    "Dette er 13,5 mill. kr mindre enn budsjettet og 19,3\nmill. mindre enn 2024. Hovudårsaken er auke i utgiftene ved utkjøp av krafta / andelskrafta.\nInnført statleg grunnrenteskatt har hatt vesentleg auke dei siste åra.",
+    "Netto kraftinntekter svinga veldig\nog ein må rekne med at ein i framtida må nedjustere inntektsbudsjettet i kommunen."
+   ]
+  },
+  "fondplan": {
+   "source": "vi",
+   "statement": "Planen fra desember 2025 lar disposisjonsfondet synke fra 2026 til 2029, målt mot inntektene. I 2029 er det litt over halvparten av kommunens eget mål.",
+   "quotes": [
+    "Indikatornavn | Målsetting | Økonomiplan 2026 | Økonomiplan 2029",
+    "Disposisjonsfond i % av brutto driftsinntekter | 15,0 % | 12,3 % | 8,3 %"
+   ]
+  },
+  "resplan": {
+   "source": "vi",
+   "statement": "Planen regner med et netto driftsresultat i 2029 som er litt over null og langt under kommunens eget mål.",
+   "quotes": [
+    "Indikatornavn | Målsetting | Økonomiplan 2026 | Økonomiplan 2029",
+    "Netto driftsresultat i % av brutto driftsinntekter | 4,5 % | -0,3 % | 0,3 %"
+   ]
+  },
+  "gjeldplan": {
+   "source": "vi",
+   "statement": "Planen regner med at netto lånegjeld målt mot inntektene øker fra 2026 til 2029. I 2029 er den nesten dobbelt så høy som målet i tabellen.",
+   "quotes": [
+    "Indikatornavn | Målsetting | Økonomiplan 2026 | Økonomiplan 2029",
+    "Netto lånegjeld i % av brutto driftsinntekter | 70,0 % | 86,9 % | 129,2 %"
+   ]
+  },
+  "gjeldva": {
+   "source": "va",
+   "statement": "Uten vann og avløp var lånegjelden i 2025 under kommunens mål. Med vann og avløp var den høyere enn det tallet målet er satt til.",
+   "quotes": [
+    "Lånegjeld eksl VA                                    200                     59                      70",
+    "Lånegjeld totalt                                   290,7                       86"
+   ]
+  },
+  "brann": {
+   "source": "vp",
+   "statement": "Planen setter av syttifem millioner kroner til brannstasjoner i 2028.",
+   "quotes": [
+    " | Rekneskap 2024 | Rev. budsjett 2025 | Øk.plan 2026 | Øk.plan 2027 | Øk.plan 2028 | Øk.plan 2029",
+    "Brannstasjoner | 932 | 0 | 500 | 500 | 75 000 | 0"
+   ]
+  },
+  "brannbehov": {
+   "source": "vb",
+   "statement": "Et annet kapittel i samme plan sier at kommunen skal avklare om brannstasjonene trenger investeringer.",
+   "quotes": [
+    "Etablere vedlikehaldsplan for brannstasjonane, og avklar om det er investeringsbehov."
+   ]
+  },
+  "rens55": {
+   "source": "vp",
+   "statement": "Planen setter av femtifem millioner kroner til renseanleggene Grindaheim og Åsvang i 2028.",
+   "quotes": [
+    "Grindaheim og Åsvang ra forprosjekt | 0 | 1 250 | 750 | 750 | 55 000 | 0"
+   ]
+  },
+  "inv28": {
+   "source": "vp",
+   "statement": "Investeringene i planen går fra rundt førti millioner kroner i 2027 til over hundre og femti millioner i 2028.",
+   "quotes": [
+    "Investeringar i varige driftsmidlar | 101 883 | 50 200 | 47 800 | 41 300 | 153 800 | 6 000"
+   ]
+  },
+  "flod": {
+   "source": "vv",
+   "statement": "Kommunen vil vurdere plasseringen av Grindaheim renseanlegg opp mot faren for flodbølge.",
+   "quotes": [
+    "Rehabilitering/oppgradering av Grindaheim RA, vurdere plassering opp mot fare for flodbølgje."
+   ]
+  },
+  "dekning": {
+   "source": "vv",
+   "statement": "Gebyrene var beregnet å dekke bare en del av kostnadene for vann og avløp i de neste fire årene.",
+   "quotes": [
+    "Med ein sjølvkostgrad på 60-70% innanfor vatn og 70 -78% innanfor avløp slik kalkylen viser dei neste fire åra må me auke gebyra også til 2026 for å følgje sjølvkostprinsippet."
+   ]
+  },
+  "omsbolig": {
+   "source": "vp",
+   "statement": "Planen setter av penger til omsorgsboliger i 2026 og 2027, i alt over tretti millioner kroner.",
+   "quotes": [
+    "Omsorgsbustader prosjektering og utbygging | 0 | 1 000 | 13 000 | 20 000 | 0 | 0"
+   ]
+  },
+  "omsutsatt": {
+   "source": "vh",
+   "statement": "Mulighetsstudien og reguleringen for omsorgsboligene ble utsatt til 2026 fordi kommunen manglet kapasitet.",
+   "quotes": [
+    "Prosjektering og bygging av omsorgsbustader: Moglegheitsstudie, detaljregulering er utsett til 2026 grunna kapasitetsmangel i 2024 og 2025."
+   ]
+  },
+  "valget": {
+   "source": "va",
+   "statement": "Kommunedirektøren vil legge fram en sak der kommunestyret velger mellom kutt og høyere gebyr og skatt. Trolig trengs begge deler.",
+   "quotes": [
+    "Kommunedirektøren vil i løpet av økonomiplanperioden leggje fram ei politisk sak der kommunestyret\nmå ta stilling til om ein skal omstrukturere og førebu kutt for å få ned driftskostnadane, eller om ein skal\nsetje igang tiltak for å auke dei frie inntektene gjennom gebyr og skatt. Truleg er det behov for å gjere\nbegge deler."
+   ]
+  },
+  "innen28": {
+   "source": "va",
+   "statement": "Målet er å nå de vedtatte økonomiske målene innen 2028.",
+   "quotes": [
+    "nå dei vedtekne økonomiske og finansielle måla innan 2028."
+   ]
+  },
+  "eskatt": {
+   "source": "va",
+   "statement": "Kommunen krever ikke inn eiendomsskatt på annet enn vannkraftanlegg, og ser en mulig inntekt der.",
+   "quotes": [
+    "krev heller ikkje inn\neigedomsskatt på anna enn vasskraftanlegga. Her ligg det eit inntektspotensial for kommunen."
+   ]
+  },
+  "bygg": {
+   "source": "vo",
+   "statement": "Det skal komme diskusjoner om blant annet tilskudd, skatt, gebyr og kommunens samlede eiendommer.",
+   "quotes": [
+    "Det vil kome diskusjonar om kommunale tilskotsordningar, strukturelle endringar i kommuneorganisasjonen og i politiske utval, kommunale skattar og gebyrnivå, og kommunen sin totale eigedomsmasse."
+   ]
+  },
+  "digital": {
+   "source": "vs",
+   "statement": "Forslaget til planstrategi har med en ny digitaliseringsstrategi og en ny helse- og omsorgsplan, begge med ventet vedtak i 2027.",
+   "quotes": [
+    "Helse- og omsorgsplan                                              Ny             2027",
+    "Digitaliseringsstrategi                                            Ny             2027"
+   ]
+  },
+  "ki": {
+   "source": "vo",
+   "statement": "Administrasjonen skal arbeide med å bruke digitalisering og kunstig intelligens til å senke kostnader.",
+   "quotes": [
+    "Her vil administrasjonen mellom anna jobbe med å utnytte dei positive og kostnadsreduserande effektane av digitalisering og kunstig intelligens."
+   ]
+  },
+  "sfogratis": {
+   "source": "vg",
+   "statement": "Planen viderefører gratis SFO i skoleåret for barn i første til fjerde klasse.",
+   "quotes": [
+    "I budsjettforslag 2026 er det lagt til grunn vidareføring av fulltids gratis SFO i skuleåret for barn i 1.-4. klasse (gjeld ikkje i feriestilbodet)."
+   ]
+  },
+  "eigen": {
+   "source": "vf",
+   "statement": "Vang har som mål å fortsette som egen kommune.",
+   "quotes": [
+    "Det er også eit stadfesta mål at Vang skal halde fram som eigen kommune."
+   ]
+  },
+  "svar": {
+   "source": "vu",
+   "statement": "I innbyggerundersøkelsen i 2026 gjaldt det sterkeste ønsket om forbedring hvordan kommunen møter innbyggerne, blant annet svartid og saksbehandling.",
+   "quotes": [
+    "Det sterkaste forbetringssignalet gjeld ikkje først og fremst fleire kommunale tenester, men\nmåten kommunen møter innbyggjarane på: tilgjenge, svartid, saksbehandling, kompetanse,\nlikebehandling, informasjon og medverknad."
+   ]
+  },
+  "samarbeid": {
+   "source": "vs",
+   "statement": "Vang samarbeider med andre kommuner om blant annet legevakt, barnevern, NAV, brann og IKT.",
+   "quotes": [
+    "Per. juni 2026\ner Vang del av følgande interkommunale samarbeid:",
+    "Valdres Brann- og Redningstjeneste IKS",
+    "Interkommunal barnevernteneste Vang og Vestre-Slidre"
+   ]
+  }
+ },
+ "own_sources": {
+  "vp": {
+   "publisher": "Vang kommune",
+   "title": "Økonomiplan 2026–2029, vedtatt i desember 2025: budsjettvedtak",
+   "url": "https://pub.framsikt.net/2026/vang/bm-2026-okonomiplan_2026-2029#/generic/summary/budprp",
+   "read_on": "2026-12-30"
+  },
+  "vi": {
+   "publisher": "Vang kommune",
+   "title": "Økonomiplan 2026–2029, vedtatt i desember 2025: økonomisk utvikling",
+   "url": "https://pub.framsikt.net/2026/vang/bm-2026-okonomiplan_2026-2029#/generic/summary/prfrev",
+   "read_on": "2026-12-30"
+  },
+  "vb": {
+   "publisher": "Vang kommune",
+   "title": "Økonomiplan 2026–2029, vedtatt i desember 2025: drift av kommunale anlegg",
+   "url": "https://pub.framsikt.net/2026/vang/bm-2026-okonomiplan_2026-2029#/generic/orgstructuremain/4/43",
+   "read_on": "2026-12-30"
+  },
+  "vv": {
+   "publisher": "Vang kommune",
+   "title": "Økonomiplan 2026–2029, vedtatt i desember 2025: vann og avløp",
+   "url": "https://pub.framsikt.net/2026/vang/bm-2026-okonomiplan_2026-2029#/generic/orgstructuremain/4/45",
+   "read_on": "2026-12-30"
+  },
+  "vh": {
+   "publisher": "Vang kommune",
+   "title": "Økonomiplan 2026–2029, vedtatt i desember 2025: Vangsheimen og hjemmetjenesten",
+   "url": "https://pub.framsikt.net/2026/vang/bm-2026-okonomiplan_2026-2029#/generic/orgstructuremain/3/36",
+   "read_on": "2026-12-30"
+  },
+  "vo": {
+   "publisher": "Vang kommune",
+   "title": "Økonomiplan 2026–2029, vedtatt i desember 2025: omstilling",
+   "url": "https://pub.framsikt.net/2026/vang/bm-2026-okonomiplan_2026-2029#/generic/summary/focusarea/2456",
+   "read_on": "2026-12-30"
+  },
+  "vg": {
+   "publisher": "Vang kommune",
+   "title": "Økonomiplan 2026–2029, vedtatt i desember 2025: grunnskolen",
+   "url": "https://pub.framsikt.net/2026/vang/bm-2026-okonomiplan_2026-2029#/generic/orgstructuremain/2/22",
+   "read_on": "2026-12-30"
+  },
+  "vf": {
+   "publisher": "Vang kommune",
+   "title": "Økonomiplan 2026–2029, vedtatt i desember 2025: forord",
+   "url": "https://pub.framsikt.net/2026/vang/bm-2026-okonomiplan_2026-2029#/generic/summary/658ecb0f-a8c7-42ca-ab5f-8b322002db17-cn",
+   "read_on": "2026-12-30"
+  },
+  "va": {
+   "publisher": "Vang kommune",
+   "title": "Årsmelding 2025",
+   "url": "https://www.vang.kommune.no/_f/p1/ia2d582dd-fc95-4c13-892c-490eaf436e8f/arsmelding-2025.pdf",
+   "read_on": "2026-12-30"
+  },
+  "vs": {
+   "publisher": "Vang kommune",
+   "title": "Planstrategi 2027–2031, høringsutkast fra oktober 2026",
+   "url": "https://www.vang.kommune.no/_f/p1/ibd0f5222-37a4-475d-926c-a9e98308fc1a/planstrategi-2026-2028.pdf",
+   "read_on": "2026-12-30"
+  },
+  "vu": {
+   "publisher": "Vang kommune",
+   "title": "Innbyggerundersøkelsen 2026, oppsummering av kommentarene",
+   "url": "https://www.vang.kommune.no/_f/p1/i60dc8ebf-c559-4b7f-904c-c99e041e7c9f/oppsummering-av-kommentarrapportane.pdf",
+   "read_on": "2026-12-30"
+  }
+ }
+}

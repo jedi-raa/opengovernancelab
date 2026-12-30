@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "written_on": "2026-12-30",
  "generated_by": {
   "model": "Claude Opus",
@@ -35,7 +35,7 @@
   },
   {
    "kind": "analyse",
-   "text": "Tre valg står foran dere: hvordan fondet skal bygges opp, hvor avløpet skal renses, og hva dere svarer staten om små kommuner.",
+   "text": "Tre valg står foran dere: hvordan fondet skal bygges opp, hvor avløpet skal renses, og hva dere svarer i høringen om små kommuner.",
    "facts": [
     "mangler",
     "felles",
@@ -60,7 +60,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Bedringen i økonomien fra 2028 forutsetter at skatten øker. Hvor mye den øker, avhenger av de nye takstene.",
+    "text": "Bedringen i økonomien fra 2028 forutsetter at skatten øker. Hvor mye den øker, avhenger blant annet av de nye takstene.",
     "facts": [
      "forutsatt",
      "skatt"
@@ -81,7 +81,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. I 2040 venter SSB {pop:6-15:2040}. Nedgangen kan altså være midlertidig.",
+    "text": "SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. I 2040 venter SSB {pop:6-15:2040}. Nedgangen kan være midlertidig.",
     "facts": [
      "pop:6-15:2030",
      "pop:6-15:2026",
@@ -116,7 +116,7 @@
   {
    "title": "Fondet er over landet hos SSB, men under kommunens egen regel",
    "kind": "analyse",
-   "text": "SSB viser et disposisjonsfond på {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Kommunen holder kraftfondet utenfor når den måler mot egen regel. Da mangler det rundt femtini millioner kroner i 2027, og fortsatt over førti millioner i 2030.",
+   "text": "SSB viser et disposisjonsfond på {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Kommunen holder kraftfondet utenfor når den måler mot egen regel. Da mangler det rundt femtini millioner kroner i 2027, over sytti i 2028 og over førti i 2030.",
    "facts": [
     "key:free_reserve:2025",
     "land:free_reserve:2025",
@@ -126,7 +126,7 @@
   {
    "title": "Tilskuddet for flyktninger faller før utgiftene",
    "kind": "analyse",
-   "text": "Kommunen er bedt om å bosette ni færre flyktninger i 2027 enn i 2026. Tilskuddet faller med over tre millioner kroner, og det tar lengre tid å få ned utgiftene. Planen regner med lavere sosialhjelp. Våren 2026 brukte kommunen rundt to millioner mer på den enn budsjettert.",
+   "text": "Kommunen er bedt om å bosette ni færre flyktninger i 2027 enn i 2026. Tilskuddet faller med over tre millioner kroner, og det tar lengre tid å få ned utgiftene. Planen regner med lavere sosialhjelp. De fire første månedene i 2026 brukte kommunen rundt to millioner mer på den enn budsjettert.",
    "facts": [
     "flykt",
     "tregt",
@@ -144,14 +144,13 @@
    ]
   },
   {
-   "title": "Rom stenges før det blir flere eldre",
+   "title": "Rom stenges, mens SSB venter flere eldre",
    "kind": "analyse",
-   "text": "Kommunen stenger tre rom på korttidsavdelingen og skriver at det har vært ledig plass. SSB venter {pop:80+:2030} innbyggere som er 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. I 2040 venter SSB {pop:80+:2040}. Rommene kan bli nødvendige senere.",
+   "text": "Kommunen stenger tre rom på korttidsavdelingen og skriver at det har vært ledig plass. SSB venter {pop:80+:2030} innbyggere som er 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Rommene kan bli nødvendige senere.",
    "facts": [
     "rom",
     "pop:80+:2026",
-    "pop:80+:2030",
-    "pop:80+:2040"
+    "pop:80+:2030"
    ]
   }
  ],
@@ -171,7 +170,7 @@
     {
      "field": "Næring",
      "title": "Bruk mindre av eiendomsskatten på næring i noen år",
-     "gives": "Kan gi mer til drift og fond. Regelen tillater det.",
+     "gives": "Kan gi mer til drift og fond.",
      "costs": "Løyper, landbruk og reiseliv kan få mindre.",
      "facts": [
       "naring"
@@ -204,11 +203,12 @@
    "when": "I 2027, når utredningen er ferdig",
    "why": {
     "kind": "analyse",
-    "text": "Beito renseanlegg bygges ut for femti millioner kroner. Planen setter foreløpig av over hundre og tretti millioner til mer rensing. Arealplanen åpner for mange nye enheter ved Øyangen, hvis vannet og anlegget tåler det.",
+    "text": "Beito renseanlegg bygges ut for femti millioner kroner. Planen setter foreløpig av over hundre og tretti millioner til mer rensing i tillegg. Arealplanen åpner for mange nye enheter ved Øyangen, hvis vannet og anlegget tåler det. Ved Heggefjorden må vannet som hovedregel tåle mer før det kan bygges flere hytter. Gebyrene for vann og avløp øker i 2027, og planen regner med økning hvert år til 2030.",
     "facts": [
      "beito",
      "rens132",
-     "hytter"
+     "hytter",
+     "gebyrvekst"
     ]
    },
    "options": [
@@ -223,9 +223,9 @@
     },
     {
      "field": "Arealbruk",
-     "title": "Vent med nye hyttefelt til rensingen er på plass",
-     "gives": "Kan skåne vannet og gi bedre tid til å velge anlegg.",
-     "costs": "Kan gi færre oppdrag for byggebransjen og mindre i gebyrer.",
+     "title": "Bestem hvilke hyttefelt som skal få ledig kapasitet først",
+     "gives": "Kan gi utbyggerne klarere svar og skåne vannet.",
+     "costs": "Noen felt må vente.",
      "facts": [
       "hytter",
       "overholdt"
@@ -233,7 +233,7 @@
     },
     {
      "field": "Vannforsyning",
-     "title": "Tett lekkasjer før dere henter mer vann",
+     "title": "Tett flere lekkasjer før dere henter mer vann",
      "gives": "Kan senke uttaket fra Olevatnet, som er større enn konsesjonen tillater.",
      "costs": "Å grave opp rør koster, og det kan trengs mer vann likevel.",
      "facts": [
@@ -261,7 +261,7 @@
      "field": "Samarbeid",
      "title": "Svar at Valdres kan løse mer sammen",
      "gives": "Kan bygge videre på samarbeid som finnes.",
-     "costs": "Hver kommune får mindre å si alene.",
+     "costs": "Hver kommune kan få mindre å si alene.",
      "facts": [
       "vlms",
       "valdres"
@@ -331,7 +331,7 @@
   },
   "mangler": {
    "source": "os",
-   "statement": "Kommunens regel er at fondene uten kraftfondet skal ha en viss størrelse i forhold til inntektene. I 2027 mangler det nesten seksti millioner kroner, og i 2030 over førti millioner.",
+   "statement": "Kommunens regel er at fondene uten kraftfondet skal ha en viss størrelse i forhold til inntektene. I 2027 mangler det nesten seksti millioner kroner, i 2028 over sytti og i 2030 over førti millioner.",
    "quotes": [
     "Kommunen har som handlingsregel at disposisjonsfonda utanom kraftfond skal utgjera minst 15% av sum driftsinntekter.",
     "Kommunen manglar ca. 59 mill. på fond i 2027, 72 mill. i 2028, 59 mill. i 2029 og 44 mill. i 2030 i forhold til handlingsregelen."
@@ -457,9 +457,10 @@
   },
   "hytter": {
    "source": "os",
-   "statement": "Arealplanen åpner for mange nye enheter i området som drenerer til Øyangen, hvis vannet og avløpsanlegget tåler det.",
+   "statement": "Arealplanen åpner for mange nye enheter i området som drenerer til Øyangen, hvis vannet og avløpsanlegget tåler det. Rundt Heggefjorden og Sæbufjorden kan det som hovedregel ikke bygges flere fritidsboliger før vannet tåler mer.",
    "quotes": [
-    "kommunen, dersom resipienten og det kommunale avløpsanlegget har kapasitet til det, etablere inntil 4855 PE som utgjer 971 nye einingar."
+    "kommunen, dersom resipienten og det kommunale avløpsanlegget har kapasitet til det, etablere inntil 4855 PE som utgjer 971 nye einingar.",
+    "«Det kan ikkje regulerast eller byggjast ut ﬂeire fritidsbustadeiningar innanfor vassdraget sitt nedslagsfelt før det er sikra at resipienten sin kapasitet er forbetra og taklar ytterlegere påslepp, i samsvar med krava i vassforskrifta."
    ]
   },
   "rom": {
@@ -478,7 +479,7 @@
   },
   "valdres": {
    "source": "os",
-   "statement": "Øystre Slidre har vedtatt å legge ned Valdres natur- og kulturpark og flytte oppgaver til Regionrådet i Valdres.",
+   "statement": "Øystre Slidre har vedtatt å legge ned Valdres natur- og kulturpark og overføre ett årsverk til Regionrådet i Valdres.",
    "quotes": [
     "Kommunestyre har i sak 75/26 gjort vedtak om at VNK vert lagt ned og at det vert verksemdsoverført eit årsverk til Regionrådet i Valdres IPR."
    ]
@@ -488,6 +489,14 @@
    "statement": "Kommunen skriver at den har gode erfaringer med Valdres lokalmedisinske senter.",
    "quotes": [
     "Vi har gode erfaringar med bruk av Valdres lokalmedisinske senter, og vi har god kompetanse og tenestetilbod lokalt."
+   ]
+  },
+  "gebyrvekst": {
+   "source": "os",
+   "statement": "Gebyrene for vann og avløp øker i 2027. Planen regner med at de øker hvert år fra 2028 til 2030 også.",
+   "quotes": [
+    "Kalkylane viser behov for å auke gebyra for vatn med ca. 12%, og avløp ca. 6%, og dette er lagt til grunn i gebyrheftet for 2027.",
+    "I økonomiplanen for 2028-2030 har vi lagt til grunn årleg auke på 6-8% for vatn og på 10% for avløp."
    ]
   }
  },
