@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "formannskapets tilråding til budsjett for 2027",
@@ -12,7 +12,7 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Formannskapet vil kutte seks årsverk, mens fondet skal vokse med ekstra kraftinntekter.",
+  "text": "Formannskapet ville kutte seks årsverk. Fondet skal vokse med ekstra kraftinntekter.",
   "facts": [
    "seks",
    "optimist"
@@ -21,14 +21,15 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "Kommunedirektøren venter et netto driftsresultat på over tre prosent i 2027. Det er det som er igjen når drift, renter og avdrag er betalt. Uten ekstraordinære inntekter er resultatet litt over én prosent.",
+   "text": "Kommunedirektøren ventet et netto driftsresultat på over tre prosent i 2027. Det er det som er igjen når drift, renter og avdrag er betalt. Uten ekstraordinære inntekter er resultatet litt over én prosent. Formannskapets endringer trekker resultatet litt ned.",
    "facts": [
-    "resultat"
+    "resultat",
+    "fsk-effekt"
    ]
   },
   {
    "kind": "fakta",
-   "text": "Disposisjonsfondet var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Kommunedirektøren foreslår et mål på minst ti prosent.",
+   "text": "Disposisjonsfondet var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Kommunedirektøren foreslo et mål på minst ti prosent.",
    "facts": [
     "key:free_reserve:2025",
     "land:free_reserve:2025",
@@ -49,13 +50,13 @@
  ],
  "changes": [
   {
-   "title": "Seks årsverk skal bort",
+   "title": "Seks årsverk kan bli kuttet",
    "when": "2027 til 2030",
    "status": "foreslått",
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Formannskapet rår til å kutte seks årsverk. Innsparingen skal vokse fra 2027 til 2030. Formannskapet ba kommunedirektøren vise hvor og hvordan før kommunestyrets møte 17. desember 2026.",
+    "text": "Formannskapet rådde til å kutte seks årsverk. Innsparingen skal vokse fra 2027 til 2030. Formannskapet ba kommunedirektøren vise hvor og hvordan før kommunestyrets møte 17. desember 2026.",
     "facts": [
      "seks",
      "hvor"
@@ -77,7 +78,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Seljord og Kviteseid får døgnåpen legevakt sammen. Seljord skriver at utgifter var utelatt eller satt for lavt i saken kommunestyret der fikk i 2025.",
+    "text": "Seljord og Kviteseid får døgnåpen legevakt sammen. Seljord skriver at utgifter var utelatt eller satt for lavt i saken til kommunestyret i 2025.",
     "facts": [
      "vakt",
      "vaktdyr"
@@ -85,7 +86,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Seljord regner med å dekke snaut to tredeler av kostnaden i 2027. Resten må da falle på Kviteseid. Blir Hjartdal med fra 2028, venter Seljord at Kviteseid får lavere utgifter.",
+    "text": "Seljord regner med å dekke snaut to tredeler av kostnaden i 2027. Blir Hjartdal med fra 2028, venter Seljord at Kviteseid får lavere utgifter.",
     "facts": [
      "vaktdyr",
      "hjartdal"
@@ -99,7 +100,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Boligene er den største enkeltsummen i investeringsplanen. Over halvparten er ventet dekket av tilskudd fra Husbanken.",
+    "text": "Boligene er den største enkeltsummen i investeringsplanen. Planen regner med et tilskudd fra Husbanken som svarer til over halvparten av summen.",
     "facts": [
      "bolig",
      "husbank"
@@ -142,7 +143,7 @@
  ],
  "patterns": [
   {
-   "title": "Fondet vokser med penger som kan svikte",
+   "title": "Fondet skal vokse med penger som kan svikte",
    "kind": "analyse",
    "text": "Kommunedirektøren kaller utviklingen i fondet optimistisk. Den krever at budsjettene holder, og at ekstra kraftinntekter kommer. I 2025 var netto driftsresultat {key:net_operating_result:2025} prosent, og året før {key:net_operating_result:2024}. Nye svake år kan gjøre at fondet vokser saktere enn planen sier.",
    "facts": [
@@ -152,7 +153,7 @@
    ]
   },
   {
-   "title": "Flere eldre, færre i arbeidsfør alder",
+   "title": "SSB venter flere eldre og færre i arbeidsfør alder",
    "kind": "analyse",
    "text": "SSB venter {diff:19-66:2026:2040} færre innbyggere fra 19 til 66 år fra 2026 til 2040, og {diff:80+:2026:2040} flere på 80 år og eldre. Hjemmetjenesten melder om stadig flere brukere. Kutt i stillinger og vekst i behov kan da møtes i samme tjeneste.",
    "facts": [
@@ -163,7 +164,7 @@
    ]
   },
   {
-   "title": "Slitte barnehager, men få kroner i planen",
+   "title": "To barnehager trenger mer enn vi finner i planen",
    "kind": "analyse",
    "text": "Kommunen skriver at barnehagen i Kviteseid er svært slitt, og at det er mus og dårlig inneklima i Vrådal. I investeringstabellen finner vi kjøkken og vinduer i Vrådal og tak på skolen i Kviteseid. Vi finner ingen egen linje for barnehagen i Kviteseid.",
    "facts": [
@@ -179,7 +180,7 @@
    "when": "Tidlig i 2027",
    "why": {
     "kind": "analyse",
-    "text": "Innsparingen skal bli fire ganger så stor i 2030 som i 2027. Uten en plan kan kuttet treffe der noen tilfeldigvis slutter.",
+    "text": "Innsparingen skal bli fire ganger så stor i 2030 som i 2027. Formannskapet ba om en foreløpig fordeling på tjenestene for 2028 til 2030.",
     "facts": [
      "seks",
      "hvor"
@@ -206,12 +207,13 @@
     },
     {
      "field": "Økonomi",
-     "title": "Vurder eiendomsskatt på boliger i stedet for noen av kuttene",
-     "gives": "Kan skjerme tjenester og gjøre dere mindre avhengige av kraftinntekter. Eiendomsskatt sto i lista over tiltak som ikke er tatt inn.",
+     "title": "Vurder eiendomsskatt også på boliger i stedet for noen av kuttene",
+     "gives": "Kan skjerme tjenester og gjøre dere mindre avhengige av kraftinntekter. I forslaget for 2027 gjelder skatten kraftverk, vindkraft og kraftnett.",
      "costs": "Husholdningene må betale mer. Folk med lav inntekt kan merke det godt.",
      "facts": [
       "skatt",
-      "kraft"
+      "kraft",
+      "skattgrunn"
      ]
     }
    ]
@@ -221,7 +223,7 @@
    "when": "Våren 2027",
    "why": {
     "kind": "analyse",
-    "text": "Formannskapet vil ha utredet både et kraftfond og et nytt fond for næringsutvikling våren 2027. Begge skal ha regler for hvordan penger settes av. De samme kronene kan ikke gå til alt.",
+    "text": "Formannskapet ville ha utredet både et kraftfond og et nytt fond for næringsutvikling våren 2027. Begge skal ha regler for hvordan penger settes av. De samme kronene kan ikke gå til alt.",
     "facts": [
      "fondsak",
      "kraft"
@@ -271,7 +273,7 @@
  "own_facts": {
   "resultat": {
    "source": "kv-b27",
-   "statement": "Kommunedirektøren venter et netto driftsresultat på over tre prosent i 2027. Justert for ekstraordinære inntekter er det litt over én prosent.",
+   "statement": "Kommunedirektøren ventet et netto driftsresultat på over tre prosent i 2027. Justert for ekstraordinære inntekter er det litt over én prosent.",
    "quotes": [
     "Forventa netto driftsresultat for 2027 er på kr 14,1 mill. I prosent av brutto driftsinntekter blir det 3,4%.",
     "Dette er isolert sett eit sterkt netto driftsresultat, men den underliggjande drifta når resultatet vert justert for ekstraordinære inntekter er i overkant av 1,0%"
@@ -426,6 +428,20 @@
    "statement": "Kommunen skriver at flere pendler ut av kommunen enn inn.",
    "quotes": [
     "Det er større utpendling frå kommunen ift innpendling."
+   ]
+  },
+  "fsk-effekt": {
+   "source": "kv-vedlegg",
+   "statement": "Formannskapets endringer trekker netto driftsresultat i 2027 litt ned.",
+   "quotes": [
+    "nettokostnad som dreg ned netto driftsresultat med om lag kr. 921.500 samanlikna med"
+   ]
+  },
+  "skattgrunn": {
+   "source": "kv-fsk",
+   "statement": "I forslaget for 2027 skrives eiendomsskatt ut på kraftverk, vindkraftverk og kraftnettet.",
+   "quotes": [
+    "For eigedomsskatteåret 2027 skal det skrivast eigedomsskatt på kraftverk, vindkraftverk, kraftnettet og anlegg omfatta av særskattereglane for petroleum"
    ]
   }
  },

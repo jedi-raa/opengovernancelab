@@ -1,0 +1,484 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "budsjettforslaget fra Arbeiderpartiet, Høyre, Fremskrittspartiet og Venstre, og rådmannens forslag",
+  "dated": null
+ },
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Fire partier ville flytte byggepenger fra sykehjem til skole. Kommunen venter plassmangel.",
+  "facts": [
+   "flytt",
+   "mangel"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret vedtok budsjettet 17. desember 2026. Et forslag fra fem partier fikk flertall. Vi har lest en versjon fra fire av dem.",
+   "facts": [
+    "vedtak",
+    "flytt"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "De fire foreslo mindre til plasser i pleie og omsorg i 2028 til 2030 enn rådmannen, og mer til skolebygg. Nye plasser skulle komme i to trinn, i 2031 og 2032.",
+   "facts": [
+    "flytt",
+    "trinn"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Pengene er knappe fra før. Rådmannen beregnet at gjelden blir over kommunens eget mål hele perioden. Dere må avgjøre hvordan eldre får hjelp til nye plasser er klare, og hvor mye som skal bygges på skole.",
+   "facts": [
+    "gjeld",
+    "trinn",
+    "skolebygg"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Byggepenger fra sykehjem til skole",
+   "when": "2028 til 2030",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "De fire partiene foreslo å kutte mer enn halvparten av rådmannens byggepenger til nye plasser og gi skolebygg langt mer i 2029 og 2030.",
+    "facts": [
+     "flytt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Det andre trinnet med nye plasser krever penger som ikke er med i forslaget. Regningen kommer etter planperioden.",
+    "facts": [
+     "trinn"
+    ]
+   }
+  },
+  {
+   "title": "Helsehuset tas i bruk",
+   "when": "Januar 2028",
+   "status": "ventet",
+   "until": "2028-02-01",
+   "fact": {
+    "kind": "fakta",
+    "text": "Byggetrinn to på helsehuset skal være ferdig i desember 2027 og tas i bruk fra januar 2028.",
+    "facts": [
+     "helsehus"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Flyttingen må planlegges i 2027, samme år som kommunen regner med å mangle de første plassene.",
+    "facts": [
+     "helsehus",
+     "mangel"
+    ]
+   }
+  },
+  {
+   "title": "Flere trenger dagtilbud",
+   "when": "Fra høsten 2027",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen ser behov for flere dagsenterplasser når unge er ferdige på videregående. Lokalene er fulle, og rådmannen satte ikke av penger til ombygging av Tre og tekstil.",
+    "facts": [
+     "dag"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunestyret har bedt om en sak om disse tjenestene. Den bør komme før høsten. Uten flere dagplasser må flere få hjelp i botjenestene, det dyreste kommunen har.",
+    "facts": [
+     "dagsak",
+     "dag",
+     "botjeneste"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Gjelden går fra under landet til over eget mål",
+   "kind": "analyse",
+   "text": "SSB viser en netto lånegjeld på {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet. Rådmannen venter at gjelden blir over kommunens mål hvert år fram til 2030. Regnemåtene kan være ulike.",
+   "facts": [
+    "key:net_loan_debt:2025",
+    "land:net_loan_debt:2025",
+    "gjeld"
+   ]
+  },
+  {
+   "title": "Færre elever, men mer til skolebygg",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på barn fra 6 til 15 år går fra {pop:6-15:2026} til {pop:6-15:2030} i 2030. De fire partiene ville likevel bruke mer på skolebygg. Furulunden skole har alvorlige avvik og for mange elever. Behovet for bedre bygg er altså der, men størrelsen må tåle færre barn.",
+   "facts": [
+    "pop:6-15:2026",
+    "pop:6-15:2030",
+    "flytt",
+    "skolebygg"
+   ]
+  },
+  {
+   "title": "Vann og avløp har to problemer samtidig",
+   "kind": "analyse",
+   "text": "Statsforvalteren har påpekt at Grønvika renseanlegg drives ulovlig. Kommunen venter at anlegget er fullt om et par år. Samtidig viser SSB at en større del av vannet lekker ut enn i landet, og at lekkasjen økte i 2025.",
+   "facts": [
+    "gronvika",
+    "kapasitet",
+    "lekk"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan skal eldre få hjelp fram til de nye plassene er klare?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "I 2026 klarte kommunen over tid ikke å ta imot pasienter som var klare til å reise fra sykehuset. SSB venter {diff:80+:2026:2030} flere på 80 år og eldre fram til 2030.",
+    "facts": [
+     "sykehus",
+     "diff:80+:2026:2030"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Tilby digitalt tilsyn og varsling hjemme",
+     "gives": "Kan gi trygghet hjemme og færre faste besøk.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "mangel",
+      "ki"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "Bruk husverter flere steder",
+     "gives": "Kan frigjøre tid for helsepersonell og gi flere en jobb.",
+     "costs": "Husvertene må lønnes og følges opp.",
+     "facts": [
+      "husvert"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "La rommene på Vigeland omsorgssenter gå først",
+     "gives": "Kommunens egen beregning forutsetter at de blir klare.",
+     "costs": "Andre oppussinger må vente.",
+     "facts": [
+      "mangel"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvor mye skal bygges på skole, og hvor?",
+   "when": "Når skolekonseptet velges",
+   "why": {
+    "kind": "analyse",
+    "text": "Rådmannens kutt i Oppvekst for 2027 mangler tiltak. Rådmannen skriver at større kutt er vanskelig uten å se på skolestrukturen. Vedtaket om å legge ned Laudal skole ble opphevet etter klage i 2025.",
+    "facts": [
+     "ukonkret",
+     "oppvekst",
+     "laudal"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skole",
+     "title": "Bygg én felles sentrumsskole",
+     "gives": "Kan samle fagfolk og gi ett nytt bygg.",
+     "costs": "Stor regning, og noen barn kan få lengre skolevei.",
+     "facts": [
+      "skolebygg"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Puss opp Furulunden og Frøysland",
+     "gives": "Kan gjøres i trinn og stanses om elevtallet faller mer.",
+     "costs": "To bygg må drives videre.",
+     "facts": [
+      "skolebygg",
+      "pop:6-15:2030"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Avklar skolestrukturen før byggesummen låses",
+     "gives": "Kan hindre at dere bygger for elever som ikke kommer.",
+     "costs": "Furulunden må vente lenger, og striden om små skoler kan komme tilbake.",
+     "facts": [
+      "oppvekst",
+      "skolebygg",
+      "laudal"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal dere bremse gjelden?",
+   "when": "Budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "De fire partiene ville bruke om lag dobbelt så mye av sparepengene i 2027 som rådmannen. Overskuddet ble nesten borte det året. Også i rådmannens forslag var resultatet under kommunens mål hvert år.",
+    "facts": [
+     "fondbruk",
+     "resultat"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Flytt mer av fondet over til bygg",
+     "gives": "Kan gi mindre lån og lavere renter.",
+     "costs": "Mindre å ta av når noe uventet skjer.",
+     "facts": [
+      "fondbruk",
+      "gjeld"
+     ]
+    },
+    {
+     "field": "Skatt",
+     "title": "Øk eiendomsskatten",
+     "gives": "Kan gi flere titalls millioner mer i året.",
+     "costs": "Folk og bedrifter betaler mer.",
+     "facts": [
+      "skatt"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Det vedtatte budsjettet og protokollen ligger i en møteportal vi ikke leser. Forslaget vi har lest, er uten Kristelig Folkeparti. Tallene kan være endret.",
+  "Rådmannens forslag bygger på statsbudsjettet fra oktober. Vi vet ikke om vedtaket tar med det Stortinget endret i desember."
+ ],
+ "own_facts": {
+  "vedtak": {
+   "source": "ln-nytt",
+   "statement": "Kommunestyret vedtok budsjettet 17. desember 2026. Et forslag fra Arbeiderpartiet, Høyre, Fremskrittspartiet, Kristelig Folkeparti og Venstre fikk flertall.",
+   "quotes": [
+    "Torsdag 17. desember 2026 vedtok kommunestyret i Lindesnes handlingsplanen for perioden 2027–2030 og budsjettet for 2027.",
+    "Det var budsjettforslaget til Arbeiderpartiet (AP), Høyre (H), Fremskrittspartiet (FRP), Kristelig Folkeparti (KRF) og Venstre (V) som fikk flertall."
+   ]
+  },
+  "flytt": {
+   "source": "ln-parti",
+   "statement": "I forslaget fra Arbeiderpartiet, Høyre, Fremskrittspartiet og Venstre går byggepengene til plasser i pleie og omsorg kraftig ned i 2028–2030, og pengene til skolebygg kraftig opp i 2029 og 2030, sammenlignet med rådmannens forslag.",
+   "quotes": [
+    "Vi har valgt å prioritere investeringer i sentrumsskolene.",
+    "Økt antall plasser pleie og omsorg 2 000 0 2 000 50 000 -50 000 0 200 000 -150 000 50 000 300 000 -155 000 145 000",
+    "Investering skolebygg - inkl 3 000 0 3 000 50 000 0 50 000 100 000 150 000 250 000 0 250 000 250 000"
+   ]
+  },
+  "trinn": {
+   "source": "ln-parti",
+   "statement": "De fire partiene foreslo å bygge nye plasser i to trinn, ferdig i 2031 og 2032. Det andre trinnet krever penger som ikke er med i planen.",
+   "quotes": [
+    "24 plasser + hovedfunksjoner skal stå ferdig i 2031",
+    "24 plasser i neste byggetrinn skal stå ferdig i 2032. Dette forutsetter en ytterligere bevilgning i 2031 på 165 MNOK inkl mva, men dette er ikke synlig i denne økonomiplanen."
+   ]
+  },
+  "skolebygg": {
+   "source": "ln-parti",
+   "statement": "Furulunden skole har alvorlige avvik i arbeidsmiljøet og flere elever enn den er bygd for. Kommunen vurderer én felles sentrumsskole eller å pusse opp Furulunden og Frøysland.",
+   "quotes": [
+    "Furulunden skole har over år hatt alvorlige avvik knyttet til elevers- og ansattes fysiske arbeidsmiljø, og skolen har flere elever og ansatte enn den er dimensjonert for.",
+    "1. Én felles sentrumsskole for 1.–7. trinn, eller 2. Rehabilitere Furulunden og Frøysland skole og vurdere kapasitetsøkning Furulunden skole."
+   ]
+  },
+  "fondbruk": {
+   "source": "ln-parti",
+   "statement": "De fire partiene foreslo å bruke om lag dobbelt så mye av disposisjonsfondet i 2027 som rådmannen, og overskuddet ble nesten borte det året.",
+   "quotes": [
+    "Bruk av disposisjonsfond -44 075 -47 345 -91 420 -33 327 -9 759 -43 086 -29 677 0 -29 677 -23 403 0 -23 403",
+    "Netto resultat -8 749 7 345 -1 404 -17 279 -441 -17 720 -14 744 -2 876 -17 620 -21 197 -735 -21 932"
+   ]
+  },
+  "mangel": {
+   "source": "ln-velf",
+   "statement": "Kommunen beregner at den mangler noen få plasser fra 2027, og at mangelen vokser mye fra 2031 til 2036, målt mot modellen den planlegger etter. Det forutsetter at Vigeland omsorgssenter blir oppgradert.",
+   "quotes": [
+    "Beregninger viser at vi allerede fra 2027 vil være under nordisk nivå med 2 plasser og at fra 2031 til 2036 øker mangelen på antall plasser fra 13 til 52.",
+    "Disse tallene forutsetter at vi gjør nødvendige oppgraderinger på Vigeland omsorgssenter i 2027 og tar i bruk ledige rom fra seneste 2028."
+   ]
+  },
+  "sykehus": {
+   "source": "ln-velf",
+   "statement": "Kommunen klarte over tid i 2026 ikke å ta imot pasienter som var klare til å reise fra sykehuset, og kjøpte plasser i andre kommuner.",
+   "quotes": [
+    "I 2026 har vi over tid ikke klart å ta imot utskrivningsklare pasienter fra spesialisthelsetjenesten og vi har i tillegg måtte kjøpe plasser i andre kommuner."
+   ]
+  },
+  "dag": {
+   "source": "ln-velf",
+   "statement": "Kommunen trenger flere dagsenterplasser fra høsten 2027. Dagens lokaler er fulle, og rådmannen satte ikke av penger til ombygging av Tre og tekstil.",
+   "quotes": [
+    "Kartlegging viser at det vil være behov for flere dagsenterplasser knyttet til brukere som avslutter videregående skole fra høsten 2027 og videre i planperioden.",
+    "Dagens lokasjoner er fullt utnyttet, og det er ikke ledig kapasitet til å håndtere den forventede brukerveksten.",
+    "Rådmannen har ikke innarbeidet investeringsmidler til ombygging av Tre og tekstil."
+   ]
+  },
+  "dagsak": {
+   "source": "ln-verbal",
+   "statement": "Kommunestyret har bedt om en sak som vurderer om de miljøterapeutiske tjenestene er store nok og godt nok organisert.",
+   "quotes": [
+    "Kommunestyret ber rådmannen legge frem en sak som vurderer om kommunens miljøterapeutiske tjenester er tilstrekkelig dimensjonert og organisert for å møte forventet vekst i antall brukere."
+   ]
+  },
+  "botjeneste": {
+   "source": "ln-velf",
+   "statement": "Uten flere dagplasser må kommunen hjelpe flere gjennom botjenestene, som er dyrest og krever mest folk.",
+   "quotes": [
+    "Dersom kapasiteten ikke utvides, må kommunen i større grad ivareta brukerne gjennom botjenestene. Dette er kommunens mest ressurs- og kostnadskrevende tjenestenivå."
+   ]
+  },
+  "husvert": {
+   "source": "ln-velf",
+   "statement": "Kommunen skriver at husverter på Orelunden frigir tid for helsepersonell og tar flere inn i arbeid.",
+   "quotes": [
+    "Vi opplever at dette har gitt effekt og at det både frigir tid for helsepersonell og inkluderer flere i yrkeslivet."
+   ]
+  },
+  "helsehus": {
+   "source": "ln-hoved",
+   "statement": "Byggetrinn to på helsehuset skal være ferdig i desember 2027 og tas i bruk fra januar 2028.",
+   "quotes": [
+    "Byggetrinn 2 på Helsehuset skal være ferdig desember 2027, og tas i bruk fra januar 2028."
+   ]
+  },
+  "gjeld": {
+   "source": "ln-okutv",
+   "statement": "Rådmannen beregnet at lånegjelden blir over kommunens eget mål hele perioden og øker til 2030.",
+   "quotes": [
+    "Målet er at lån til investering skal utgjøre maksimalt 80 % av driftsinntektene våre. Lindesnes ligger over målet hele perioden, og vil utgjøre 109 % i 2030."
+   ]
+  },
+  "resultat": {
+   "source": "ln-hoved",
+   "statement": "I rådmannens forslag er resultatet i pluss hvert år, men under kommunens eget mål.",
+   "quotes": [
+    "Selv om resultatene er positive, er de svake og lavere enn vedtatt måltall på 1,75 %."
+   ]
+  },
+  "skatt": {
+   "source": "ln-hoved",
+   "statement": "Rådmannen skrev at høyeste sats for eiendomsskatt ville gitt flere titalls millioner mer i året. Satsen er ikke økt i forslaget.",
+   "quotes": [
+    "Eiendomsskatten er ikke økt i fremlagte budsjett eller handlingsplan, satsen er 5,5 promille på næring, og 3,0 promille på bolig og fritidseiendommer.",
+    "Eventuell innføring av maks sats ville gitt rundt 35 mill. kr ekstra i årlig inntekt."
+   ]
+  },
+  "oppvekst": {
+   "source": "ln-okutv",
+   "statement": "Rådmannens forslag kutter mindre i Oppvekst enn KS beregner at behovet går ned. Rådmannen skriver at mer er vanskelig uten å se på skolestrukturen.",
+   "quotes": [
+    "I 2030 er behovet redusert med 79 mill kr, rammen er redusert med 26 mill kr.",
+    "Det lar seg vanskelig gjennomføre uten å se på skolestruktur."
+   ]
+  },
+  "ukonkret": {
+   "source": "ln-siu",
+   "statement": "Kuttet i Oppvekst for færre barn i 2027 er ikke knyttet til bestemte tiltak.",
+   "quotes": [
+    "Reduksjon i Oppvekst som følge av demografi utgjør tilsammen 20 mill kr i 2027 budsjettet, og er ikke konkretisert med tiltak."
+   ]
+  },
+  "laudal": {
+   "source": "ln-siu",
+   "statement": "Kommunestyret vedtok i juni 2025 å legge ned Laudal skole og barnehage. Vedtaket ble opphevet etter klage, og i oktober 2025 bestemte kommunestyret at de ikke skal legges ned.",
+   "quotes": [
+    "Dette vedtaket ble klaget på, og i sak 61/25 - behandling av klage på vedtak om nedleggelse av Laudal skole og barnehage, ble klagen tatt til følge og vedtaket fra juni ble opphevet.",
+    "Kommunestyret opprettholdt vedtaket om å ikke legge ned skolen og barnehagen på Laudal i sak 69/25 i møte 30.10.25."
+   ]
+  },
+  "gronvika": {
+   "source": "ln-samf",
+   "statement": "Grønvika renseanlegg klarer ikke alltid kravet til rensing av fosfor, og Statsforvalteren har påpekt at kommunen driver ulovlig.",
+   "quotes": [
+    "Dagens anlegg klarer ikke til enhver tid å innfri kravet om 90% rensing av fosfor, og Statsforvalter har påpekt at kommunen driver ulovlig."
+   ]
+  },
+  "kapasitet": {
+   "source": "ln-samf",
+   "statement": "Kommunen venter at kapasiteten på Grønvika er brukt opp i løpet av et par år.",
+   "quotes": [
+    "I løpet av et par år vil den kapasiteten være oppbrukt pga store planlagte tilknytninger fra blant annet Tregde og øyene øst for Mandal."
+   ]
+  },
+  "ki": {
+   "source": "ln-verbal",
+   "statement": "Kommunestyret har bedt om en strategi for kunstig intelligens, og om en kartlegging av hvor den kan frigjøre tid.",
+   "quotes": [
+    "Utarbeide en helhetlig og bærekraftig KI-strategi for kommunen.",
+    "Kartlegge muligheter for bruk av KI i kommunens tjenester og administrative oppgaver, med særlig vekt på effektivisering, kvalitetsforbedring og frigjøring av tid."
+   ]
+  }
+ },
+ "own_sources": {
+  "ln-nytt": {
+   "publisher": "Lindesnes kommune",
+   "title": "Kommunestyret har vedtatt budsjett 2027 og handlingsplan for 2027–2030, kommunens nyhetssak 18. desember 2026",
+   "url": "https://www.lindesnes.kommune.no/aktuelt/kommunestyret-har-vedtatt-budsjett-2027-og-handlingsplan-for-2027-2030.10935.aspx",
+   "read_on": "2026-12-30"
+  },
+  "ln-parti": {
+   "publisher": "Lindesnes kommune",
+   "title": "Budsjettforslag for 2027 fra Arbeiderpartiet, Høyre, Fremskrittspartiet og Venstre",
+   "url": "https://www.lindesnes.kommune.no/_f/p1/i7f1e7898-25f5-4fcc-8103-ddd0f2e1c89b/budsjett-forslag-2027-aph-frp-og-v.pdf",
+   "read_on": "2026-12-30"
+  },
+  "ln-verbal": {
+   "publisher": "Lindesnes kommune",
+   "title": "Samlet oversikt over vedtatte verbalforslag til budsjett 2027–2030",
+   "url": "https://www.lindesnes.kommune.no/_f/p1/i61b4db84-6e8c-4635-8544-1a0d71c0539f/samlet-oversikt-verbalforslag-2027-vedtatte-verbaler.pdf",
+   "read_on": "2026-12-30"
+  },
+  "ln-hoved": {
+   "publisher": "Lindesnes kommune",
+   "title": "Rådmannens forslag til budsjett 2027 og handlingsplan 2027–2030: hovedlinjer",
+   "url": "https://pub.framsikt.net/2027/nyelindesnes/bm-2027-handlingsplan_2027_2030_budsjett_2027#/generic/summary/introduction/af2d8f76-ee1c-4b2f-b53b-4bef0a3b9d22-cn",
+   "read_on": "2026-12-30"
+  },
+  "ln-okutv": {
+   "publisher": "Lindesnes kommune",
+   "title": "Rådmannens forslag til budsjett 2027 og handlingsplan 2027–2030: økonomisk utvikling",
+   "url": "https://pub.framsikt.net/2027/nyelindesnes/bm-2027-handlingsplan_2027_2030_budsjett_2027#/generic/summary/prfrev",
+   "read_on": "2026-12-30"
+  },
+  "ln-velf": {
+   "publisher": "Lindesnes kommune",
+   "title": "Rådmannens forslag til budsjett 2027 og handlingsplan 2027–2030: Velferd",
+   "url": "https://pub.framsikt.net/2027/nyelindesnes/bm-2027-handlingsplan_2027_2030_budsjett_2027#/budsa/orgstructuremain/3",
+   "read_on": "2026-12-30"
+  },
+  "ln-samf": {
+   "publisher": "Lindesnes kommune",
+   "title": "Rådmannens forslag til budsjett 2027 og handlingsplan 2027–2030: Samfunn",
+   "url": "https://pub.framsikt.net/2027/nyelindesnes/bm-2027-handlingsplan_2027_2030_budsjett_2027#/budsa/orgstructuremain/2",
+   "read_on": "2026-12-30"
+  },
+  "ln-siu": {
+   "publisher": "Lindesnes kommune",
+   "title": "Rådmannens forslag til budsjett 2027 og handlingsplan 2027–2030: Sammen i utvikling",
+   "url": "https://pub.framsikt.net/2027/nyelindesnes/bm-2027-handlingsplan_2027_2030_budsjett_2027#/generic/summary/introduction/11c56df2-9244-4aa8-8ce3-9aa108f7c925-cn",
+   "read_on": "2026-12-30"
+  }
+ }
+}

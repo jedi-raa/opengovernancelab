@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "kommunedirektørens forslag til budsjett for 2027",
@@ -21,7 +21,7 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "Kommunedirektøren skriver at økonomien er bedre enn for ett år siden. Renter, avdrag og drift av store bygg vil likevel gi den vanskeligste situasjonen på flere tiår.",
+   "text": "Kommunedirektøren skriver at økonomien er bedre enn for ett år siden. Kommunedirektøren venter likevel at renter, avdrag og drift av store bygg gir den vanskeligste situasjonen på flere tiår.",
    "facts": [
     "vanskelig"
    ]
@@ -36,7 +36,7 @@
   },
   {
    "kind": "analyse",
-   "text": "I 2027 må dere ta stilling til tre ting: hvor stort sykehjemmet skal være, om renseanlegget skal bygges sammen med Lillesand, og hvordan omsorgen skal holde budsjettet.",
+   "text": "Dere må ta stilling til hvor stort sykehjemmet skal være, om renseanlegget skal bygges sammen med Lillesand, og hvordan omsorgen skal holde budsjettet.",
    "facts": [
     "anslag",
     "lillesand",
@@ -52,11 +52,12 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kommunen planlegger å ta første byggetrinn i bruk i 2031. Tallene er foreløpig svært overordnede, og et bedre anslag er ventet i andre kvartal 2027. Ny svømmehall er tatt ut av investeringsprogrammet.",
+    "text": "Kommunen planlegger å ta første byggetrinn i bruk i 2031. Tallene er foreløpig svært overordnede, og et bedre anslag er ventet i andre kvartal 2027. Når det åpner, skal Grom legges ned og halvparten av plassene på Frivolltun bort. Ny svømmehall er tatt ut av forslaget.",
     "facts": [
      "trinn",
      "anslag",
-     "svom"
+     "svom",
+     "grom"
     ]
    },
    "here": {
@@ -113,7 +114,7 @@
  ],
  "patterns": [
   {
-   "title": "Omsorgen bruker for mye før den største veksten",
+   "title": "Omsorgen bruker for mye mens SSB venter flere eldre",
    "kind": "analyse",
    "text": "Helse og omsorg styrer mot merforbruk i 2026. SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Sektoren må altså få ned utgiftene mens flere kan trenge hjelp.",
    "facts": [
@@ -125,7 +126,7 @@
   {
    "title": "De store innsparingene kommer sent",
    "kind": "analyse",
-   "text": "I 2027 er innsparingene små. I 2030 skal de være mange ganger større. En del av dem hviler på kunstig intelligens og et nytt journalsystem. Telemarksforsking venter samtidig at behovet i pleie og omsorg vokser hvert år til 2030. Blir teknologien forsinket, må pengene finnes et annet sted.",
+   "text": "De nye innsparingene er små i 2027. I 2030 skal de være mange ganger større. En del av dem hviler på kunstig intelligens og et nytt journalsystem. Telemarksforsking venter samtidig at behovet i pleie og omsorg vokser hvert år til 2030. Blir teknologien forsinket, kan dere måtte finne pengene et annet sted.",
    "facts": [
     "spar",
     "ki",
@@ -135,7 +136,7 @@
   {
    "title": "Samme husstand kan få to regninger",
    "kind": "analyse",
-   "text": "Sykehjemmet må betales over kommunens budsjett. Renseanlegget betales over gebyret, som var høyere i 2025 enn i 2024. Kommunedirektøren regner også med mer eiendomsskatt fra 2029, etter ny taksering. Dere bør vise innbyggerne summen, ikke én sak om gangen.",
+   "text": "Sykehjemmet må betales over kommunens budsjett. Renseanlegget betales over gebyret, som var høyere i 2025 enn i 2024. Kommunedirektøren regner også med mer eiendomsskatt fra 2029, etter ny taksering.",
    "facts": [
     "selvkost",
     "gebyr",
@@ -158,7 +159,7 @@
    "options": [
     {
      "field": "Bygg",
-     "title": "Start med færre plasser, og gjør det lett å bygge ut",
+     "title": "Gjør første byggetrinn mindre enn planen legger opp til",
      "gives": "Kan gi mindre lån og lavere driftsutgifter i starten.",
      "costs": "Det kan bli for få plasser, og flere byggetrinn kan bli dyrere samlet.",
      "facts": [
@@ -191,7 +192,7 @@
    "when": "Før investeringen etter planen skal avgjøres i juni 2028",
    "why": {
     "kind": "analyse",
-    "text": "De to kommunene lager et felles forprosjekt. Samlet kostnad er bare grovt anslått, med stor usikkerhet.",
+    "text": "De to kommunene arbeidet høsten 2026 med et felles forprosjekt. Samlet kostnad er grovt anslått, med stor usikkerhet.",
     "facts": [
      "lillesand",
      "bp3"
@@ -242,7 +243,7 @@
     {
      "field": "Arbeid",
      "title": "Sett inn mer for å få ned sykefraværet",
-     "gives": "Kan gi mindre vikarbruk og mer stabil hjelp. Fraværet har gått ned i 2026, men er over målet.",
+     "gives": "Kan gi mindre vikarbruk og mer stabil hjelp. Fraværet i helse og omsorg har gått ned i 2026, men er over målet.",
      "costs": "Krever ledere med tid, og virkningen er usikker.",
      "facts": [
       "syke"
@@ -295,7 +296,7 @@
   },
   "bygg": {
    "source": "g-inv",
-   "statement": "De største beløpene til universitetssykehjem og nytt renseanlegg ligger i 2029 og 2030.",
+   "statement": "De største beløpene til universitetssykehjemmet ligger i 2029 og 2030. Det største beløpet til nytt renseanlegg ligger i 2029.",
    "quotes": [
     "Universitetssykehjem Campus Grimstad | 3 169 | 7 500 | 20 010 | 30 015 | 450 225 | 485 250 | 985 500",
     "Avløp, nytt kloakkrenseanlegg | 5 066 | 15 000 | 25 000 | 200 000 | 825 000 | 91 790 | 1 141 790"
@@ -494,6 +495,14 @@
    "statement": "Forslaget regner med lavere driftsutgifter fra 2028 fordi bygg og eiendommer selges.",
    "quotes": [
     "Reduksjon av FDV-kostnader grunnet salg av bygg og eiendommerLenke åpnes i sprettoppvindu |  | Investering og teknisk drift | 0 | -500 | -1 000 | -1 500"
+   ]
+  },
+  "grom": {
+   "source": "g-utv",
+   "statement": "Når universitetssykehjemmet åpner, skal Grom etter planen legges ned og halvparten av plassene på Frivolltun bort. Samlet skal det bli flere sykehjemsplasser fra 2031.",
+   "quotes": [
+    "Det er lagt opp til netto økning på 26 sykehjemsplasser fra 2031.",
+    "74 nye plassert på universitetssykehjemmet samtidig som Grom legges ned og halvparten av sykehjemsplassene på Frivolltun legges ned"
    ]
   }
  },

@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "kommunedirektørens forslag til handlings- og økonomiplan for 2027–2030",
@@ -12,7 +12,7 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Skoler legges ned i januar. Fra 2028 må dere kutte mer for å drive nye omsorgsboliger.",
+  "text": "Skoler legges ned i januar 2027. Fra 2028 må dere spare mer, blant annet til omsorgsboliger.",
   "facts": [
    "skole",
    "okt2028",
@@ -22,17 +22,18 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. I forslaget når Arendal sitt eget mål for dette i 2027, men ikke fra 2028. Målene for gjeld og disposisjonsfond nås ikke noe år.",
+   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. I forslaget når Arendal sitt eget mål for dette i 2027, men ikke fra 2028. Målene for gjeld og disposisjonsfond nås ikke.",
    "facts": [
     "regler"
    ]
   },
   {
    "kind": "fakta",
-   "text": "Fra 2028 øker utgiftene til nye omsorgsboliger og bofellesskap, leie av svømmehall, havn, pensjon og renter. I 2027 vil kommunedirektøren sette av penger på fond.",
+   "text": "Rammene til tjenestene kuttes med om lag hundre millioner kroner fra 2027. Fra 2028 venter kommunedirektøren høyere utgifter til nye omsorgsboliger og bofellesskap, leie av svømmehall, havn, pensjon og renter. Kommunedirektøren foreslo å sette av penger på fond i 2027.",
    "facts": [
     "okt2028",
-    "fond"
+    "fond",
+    "nyekutt"
    ]
   },
   {
@@ -61,7 +62,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Fra 2028 sparer dere mindre på dette enn først beregnet. SSB venter {diff:6-15:2026:2030} færre barn fra 6 til 15 år i 2030 enn i 2026.",
+    "text": "I 2027 sparer dere mer på dette enn først beregnet, men fra 2028 mindre. SSB venter {diff:6-15:2026:2030} færre barn fra 6 til 15 år i 2030 enn i 2026.",
     "facts": [
      "skolespar",
      "diff:6-15:2026:2030"
@@ -75,14 +76,14 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kommunen bygger omsorgsboliger på Strømsbu, Nyli og Bjorbekk. De skal selges til folk som har vedtak om heldøgns omsorg.",
+    "text": "Private utbyggere bygger omsorgsboliger på Strømsbu, Nyli og Bjorbekk etter avtale med kommunen. De er for folk med vedtak om heldøgns omsorg.",
     "facts": [
      "boliger"
     ]
    },
    "here": {
     "kind": "analyse",
-    "text": "Boligene må også ha ansatte. Nye bofellesskap og omsorgsboliger koster alene over hundre millioner kroner mer fra 2028.",
+    "text": "Kommunedirektøren regner med at nye bofellesskap og omsorgsboliger alene øker utgiftene med over hundre millioner kroner til 2028.",
     "facts": [
      "baser"
     ]
@@ -95,7 +96,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Arendal eiendom vil ta hele kuttet sitt fra vedlikeholdet av kommunens bygg. Også vedlikeholdet av veier får mindre penger.",
+    "text": "Arendal eiendom ville ta hele kuttet sitt fra vedlikeholdet av kommunens bygg. Også vedlikeholdet av veier får mindre penger.",
     "facts": [
      "vedl",
      "vei"
@@ -103,7 +104,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Kommunen skriver selv at dette gir større etterslep og høyere kostnader på sikt. Regningen blir altså flyttet, ikke fjernet.",
+    "text": "Kommunen skriver selv at kuttet for byggene gir større etterslep og høyere kostnader på sikt. Regningen blir altså flyttet, ikke fjernet.",
     "facts": [
      "etterslep"
     ]
@@ -114,7 +115,7 @@
   {
    "title": "Nye kutt legges oppå gamle som ikke er løst",
    "kind": "analyse",
-   "text": "Helse og mestring har kutt fra forrige plan som ikke er gjennomført. Det samme gjelder oppvekst og utdanning. I november ventet begge merforbruk i 2026. Likevel får begge nye kutt i 2027.",
+   "text": "Helse og mestring har kutt fra forrige plan som ikke er gjennomført. Oppvekst og utdanning har også vedtatte kutt som ikke er løst. I november 2026 ventet begge merforbruk for året. Likevel får begge nye kutt i 2027.",
    "facts": [
     "helsegammel",
     "oppvgammel",
@@ -125,17 +126,17 @@
   {
    "title": "Kommunen vil forebygge mer, men sparer på tidlig hjelp",
    "kind": "analyse",
-   "text": "Helse og mestring skal legge mer vekt på forebygging. Samtidig skal helsestasjonen, barnevernet og tjenesten for barn, unge og familie spare. Som hovedregel settes det ikke inn vikar ved sykdom. En høyere andel av dem som får hjemmetjenester, er under 67 år i Arendal enn i landet.",
+   "text": "Helse og mestring skal legge mer vekt på forebygging. Samtidig skal helsestasjonen, barnevernet og tjenesten for barn, unge og familie spare. Som hovedregel settes det ikke inn vikar ved sykdom. Oppvekst og utdanning ventet i november 2026 merforbruk for året.",
    "facts": [
     "forebygg",
     "tidlig",
-    "under67"
+    "nov"
    ]
   },
   {
    "title": "Bufferen er tynn når utgiftene øker",
    "kind": "analyse",
-   "text": "Disposisjonsfondet var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} prosent i landet. Etter 2027 er det ikke funnet rom for å sette av mer. Et nytt år med merforbruk kan tømme mye av det dere sparer nå.",
+   "text": "Disposisjonsfondet var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} prosent i landet. Etter 2027 er det ikke funnet rom for å sette av mer. Et nytt år med merforbruk kan ta av det dere setter av i 2027.",
    "facts": [
     "key:free_reserve:2025",
     "land:free_reserve:2025",
@@ -149,7 +150,7 @@
    "when": "Våren 2027, før neste plan lages",
    "why": {
     "kind": "analyse",
-    "text": "Forslaget har med store innsparinger fra 2028. For helse og oppvekst står det ikke hvilke tiltak som skal gi dem.",
+    "text": "Forslaget har med store innsparinger fra 2028. For helse og mestring finner vi ikke hvilke tiltak som skal gi dem.",
     "facts": [
      "omst",
      "uten"
@@ -201,7 +202,7 @@
      "field": "Skole",
      "title": "Samle flere elever på færre skoler",
      "gives": "Kan gi større fagmiljøer og lavere utgifter til bygg.",
-     "costs": "Lengre skolevei for noen, og nye flyttinger kort tid etter de forrige.",
+     "costs": "Noen kan få lengre skolevei, og det kan bli nye flyttinger kort tid etter de forrige.",
      "facts": [
       "skole",
       "samle"
@@ -211,7 +212,7 @@
      "field": "Barnehage",
      "title": "Slå sammen skole og barnehage i flere oppvekstsentre",
      "gives": "Kan holde liv i et lokalt tilbud med færre ledere.",
-     "costs": "Sparer mindre, og byggene må fortsatt drives.",
+     "costs": "Kan spare mindre enn å legge ned, og byggene må fortsatt drives.",
      "facts": [
       "senter"
      ]
@@ -241,7 +242,7 @@
    "options": [
     {
      "field": "Eiendom",
-     "title": "Selg bygg som står tomme etter skoleflyttingen",
+     "title": "Selg bygg som blir ledige",
      "gives": "Kan gi inntekter og færre bygg å holde i stand.",
      "costs": "Et solgt bygg er borte hvis barnetallet øker.",
      "facts": [
@@ -261,7 +262,7 @@
     {
      "field": "Økonomi",
      "title": "Sett en nedre grense for vedlikehold hvert år",
-     "gives": "Kan hindre at etterslepet vokser år for år.",
+     "gives": "Kan bremse veksten i etterslepet.",
      "costs": "Pengene må tas fra tjenester som også er presset.",
      "facts": [
       "etterslep"
@@ -274,7 +275,7 @@
   "Bystyret skulle behandle planen 10. desember 2026. Vi har ikke funnet vedtaket. Kommunens side om planen viste bare forslaget og innstillingen 30. desember 2026.",
   "Formannskapet ga sin innstilling 23. november 2026. Den ligger i et saksarkiv vi ikke har lest, så den kan ha endret forslaget.",
   "Forslaget bygger på statsbudsjettet slik regjeringen la det fram i oktober 2026.",
-  "Kommunene i Østre Agder har ikke endelig vedtatt hvordan de skal dele utgiftene til blant annet legevakt og krisesenter."
+  "Kommunene i Østre Agder har ikke endelig vedtatt hvordan de skal dele utgiftene til blant annet legevakt."
  ],
  "own_facts": {
   "regler": {
@@ -325,14 +326,15 @@
   },
   "skolespar": {
    "source": "a-opp",
-   "statement": "Innsparingen på ny skolestruktur blir fra 2028 lavere enn tidligere beregnet.",
+   "statement": "Innsparingen på ny skolestruktur blir større enn tidligere beregnet i 2027, og lavere fra 2028.",
    "quotes": [
+    "For 2027 økes innsparingen med 4,18 mill. kroner.",
     "Fra 2028 reduseres tidligere beregnet innsparing med 17,82 mill. kroner årlig."
    ]
   },
   "boliger": {
    "source": "a-bol",
-   "statement": "Kommunen bygger omsorgsboliger på Nyli, Strømsbu og Bjorbekk. De blir etter planen ferdige fra august 2027 til desember 2028, og kan kjøpes av folk med vedtak om heldøgns omsorg.",
+   "statement": "Private utbyggere bygger omsorgsboliger på Nyli, Strømsbu og Bjorbekk etter avtale med kommunen. De er for folk med vedtak om heldøgns omsorg, og skal etter planen være ferdige fra august 2027 til desember 2028.",
    "quotes": [
     "Arendal kommune har inngått avtale med private utbyggere om tre prosjekter med omsorgsboliger for mennesker med vedtak om heldøgns omsorg.",
     "Første byggetrinn (31 boliger) vil være innflytningsklare august 2027.",
@@ -369,16 +371,18 @@
   },
   "helsegammel": {
    "source": "a-hel",
-   "statement": "Helse og mestring har ikke klart å gjennomføre nedtrekkene fra forrige plan i 2026.",
+   "statement": "Helse og mestring har ikke klart å gjennomføre nedtrekkene fra forrige plan i 2026, og får et nytt i tillegg.",
    "quotes": [
-    "Sektoren har i 2026 ikke klart å ta ned tjenestene basert på disse nedtrekkene, i tillegg til tiltak som det allerede jobbes med."
+    "Sektoren har i 2026 ikke klart å ta ned tjenestene basert på disse nedtrekkene, i tillegg til tiltak som det allerede jobbes med.",
+    "For HØP 2027-2030 anser sektoren det som svært krevende å ta ned 29,3 millioner pluss 34 millioner på topp, totalt 63,3 millioner."
    ]
   },
   "oppvgammel": {
    "source": "a-opp",
-   "statement": "Oppvekst og utdanning har kutt fra forrige plan som ikke er løst, og får nye i tillegg.",
+   "statement": "Oppvekst og utdanning har vedtatte kutt som ikke er løst, og får lavere ramme i 2027.",
    "quotes": [
-    "Sektoren har et uløst kutt som ikke er fordelt på enhetene på 3,4 mill. kroner. Dette kommer i tillegg til 17 mill. kroner uløst kutt som ble vedtatt for oppvekst og utdanning i 2027."
+    "Sektoren har et uløst kutt som ikke er fordelt på enhetene på 3,4 mill. kroner. Dette kommer i tillegg til 17 mill. kroner uløst kutt som ble vedtatt for oppvekst og utdanning i 2027.",
+    "Oppvekst og utdanning har fått et nedtrekk i budsjettrammen for 2027 på 32 mill. kroner."
    ]
   },
   "nov": {
@@ -391,7 +395,7 @@
   },
   "nyekutt": {
    "source": "a-hov",
-   "statement": "Sektorene får til sammen lavere rammer fra 2027, i tillegg til tiltak som er vedtatt før.",
+   "statement": "Sektorenes rammer er redusert med om lag hundre millioner kroner fra 2027, i tillegg til tiltak som er vedtatt før.",
    "quotes": [
     "Sektorens rammer er redusert fra 2027 med omlag 100 mill. kroner basert på det økonomiske utfordringsbildet for kommende planperiode. Dette kommer i tillegg til tidligere vedtatte tiltak."
    ]
@@ -414,7 +418,7 @@
   },
   "uten": {
    "source": "a-hel",
-   "statement": "For årene fra 2028 står det at sektorene må fortsette å omstille tjenestene. Det er ikke beskrevet hvilke tiltak det gjelder.",
+   "statement": "For årene fra 2028 står det at sektorene må fortsette å omstille tjenestene. Kapitlet om helse og mestring sier ikke hvilke tiltak som skal gi innsparingen.",
    "quotes": [
     "I årene 2028, 2029 og 2030 må sektorene fortsette å omstille tjenestene for å kunne møte de økte utgiftene utover i handlingsplanperioden."
    ]

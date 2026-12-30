@@ -1,0 +1,493 @@
+{
+ "state": "unread",
+ "rests_on": "council",
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Farsund dekker minuset i 2027 med sparepenger og regner med høyere utbytte fra 2028.",
+  "facts": [
+   "minus",
+   "fond27",
+   "utbytte"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret vedtok budsjettet 10. desember 2026. Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, blir et minus på over ti millioner kroner i 2027. Sparepengene dekker det meste. Kommunedirektøren skriver at minuset i hovedsak skyldes engangstiltak.",
+   "facts": [
+    "minus",
+    "fond27",
+    "engang"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Fra 2028 viser planen pluss. Den regner da med høyere utbytte fra Å Energi og ny sparing i helse og omsorg, der tiltakene ikke er bestemt.",
+   "facts": [
+    "minus",
+    "utbytte",
+    "spar"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Den største byggesaken er nye boliger for eldre ved Listaheimen. Dere må avgjøre hvordan flere eldre får hjelp før de står klare, og hva dere gjør om tilskuddet blir mindre.",
+   "facts": [
+    "bolig",
+    "boligtid",
+    "tilskudd"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Nye boliger for eldre ved Listaheimen",
+   "when": "2028 og 2029",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Planen har om lag førti boenheter, større dagtilbud og nytt legekontor. Kommunestyret flyttet noen av pengene fra 2027 til 2028.",
+    "facts": [
+     "bolig",
+     "boligtid"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Forprosjekt, reguleringsplan og anbud gjenstår, og ikke alle tomtene er kjøpt. Planen er derfor sårbar for forsinkelser.",
+    "facts": [
+     "steg",
+     "bolig"
+    ]
+   }
+  },
+  {
+   "title": "Trygghetsalarm kan bli gratis for flere",
+   "when": "2027",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen viser til en presisering fra Helsedirektoratet: De som trenger alarmen for å få nødvendig hjelp, skal ikke betale. Kommunen må gå gjennom praksisen sin.",
+    "facts": [
+     "alarmregel",
+     "alarm"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Dere må vurdere hver bruker, og si fra til dem som ikke lenger skal betale. Budsjettet regner med at inntekten kan falle bort.",
+    "facts": [
+     "alarmregel",
+     "alarm"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Frist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-03",
+   "fact": {
+    "kind": "fakta",
+    "text": "Et utvalg vil flytte ansvaret for legevakt til spesialisthelsetjenesten. Det mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha helse- og omsorgstjenestene.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Farsund har {pop:all:2026} innbyggere. Dere bør avklare om dere vil svare, og hva svaret betyr for planen om nytt legekontor og nye boliger.",
+    "facts": [
+     "pop:all:2026",
+     "nou-frist",
+     "bolig"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Plusset fra 2028 hviler på strømprisen",
+   "kind": "analyse",
+   "text": "Kommunedirektøren skrev i september 2026 at tjenestene samlet koster noe mer enn inntektene gir rom for. Planen går likevel i pluss fra 2028. Økningen i ventet utbytte er større enn plusset hvert av årene, og kommunedirektøren kaller kraftprisene usikre.",
+   "facts": [
+    "over",
+    "minus",
+    "utbytte"
+   ]
+  },
+  {
+   "title": "Sparer på fravær som er over målet",
+   "kind": "analyse",
+   "text": "Budsjettet for helse og omsorg regner med lavere sykefravær. Fraværet gikk ned i 2026, men var over kommunens mål i august. Samtidig venter SSB {diff:80+:2026:2030} flere på 80 år og eldre fram til 2030. Hvis fraværet ikke faller nok, må pengene finnes et annet sted.",
+   "facts": [
+    "fravar",
+    "fravar26",
+    "diff:80+:2026:2030"
+   ]
+  },
+  {
+   "title": "Det største bygget i 2027 er til én leietaker",
+   "kind": "analyse",
+   "text": "Bygget i havna er laget for Asco. Pengene sto først i budsjettet for 2026. Avgifter fra brukerne skal dekke investeringene i Storhavn. Da betyr det mye at leietakeren blir.",
+   "facts": [
+    "asco",
+    "ascostor",
+    "ascoutsatt"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan skal flere eldre få hjelp før de nye boligene er klare?",
+   "when": "Helse- og omsorgsplanen i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "SSB viser at en mindre del av de eldste bor på institusjon i Farsund enn i landet, og at en større del får hjelp hjemme. Kommunen skriver at presset på hjemmetjenestene er høyt.",
+    "facts": [
+     "inst",
+     "hjemme",
+     "helg"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Kjøp hjelp fra responssenteret i Kristiansand",
+     "gives": "Kan gi raskere svar når en alarm går, og færre avbrudd for dem som er på jobb.",
+     "costs": "Koster penger hvert år. Samtykke og personvern må avklares først, og noen må rykke ut når utstyret varsler.",
+     "facts": [
+      "respons"
+     ]
+    },
+    {
+     "field": "Helse",
+     "title": "Styrk hjemmetjenesten før byggene kommer",
+     "gives": "Kan utsette behovet for plass.",
+     "costs": "Det er vanskelig å finne folk, og andre tjenester får mindre.",
+     "facts": [
+      "helg",
+      "tf"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Del utbyggingen i mindre trinn",
+     "gives": "De første boligene kan komme selv om tilskuddet blir mindre.",
+     "costs": "Kan bli dyrere samlet, og naboer får byggeplass lenger.",
+     "facts": [
+      "bolig",
+      "tilskudd"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvor skal den neste sparingen i helse og omsorg tas?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Kravet dobles fra 2028, og tiltakene mangler. Skolene kutter også stillinger.",
+    "facts": [
+     "spar",
+     "laerer"
+    ]
+   },
+   "options": [
+    {
+     "field": "Samarbeid",
+     "title": "Del lønn og regnskap med naboer, og flytt pengene til omsorg",
+     "gives": "Kan gi færre administrative årsverk, slik kommunestyret vil.",
+     "costs": "Det tar tid, og arbeidsplasser kan flytte ut av kommunen.",
+     "facts": [
+      "deling",
+      "adm"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "Sett inn tiltak der fraværet er høyest",
+     "gives": "Kan gi mindre innleie og tryggere drift.",
+     "costs": "Virkningen er usikker og kommer sent.",
+     "facts": [
+      "fravar",
+      "fravar26"
+     ]
+    },
+    {
+     "field": "Helse",
+     "title": "La den nye planen sette nivået på tjenestene først",
+     "gives": "Kuttene kan følge behovet.",
+     "costs": "Planen kan komme for sent til budsjettet.",
+     "facts": [
+      "plan",
+      "spar"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ett eller to spor for nytt legekontor?",
+   "when": "Tidlig i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Et kommunalt legekontor er del av utbyggingen ved Listaheimen. Kommunestyret la samtidig inn et eget forprosjekt for nytt legesenter.",
+    "facts": [
+     "bolig",
+     "legesenter"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Hold legekontoret i utbyggingen ved Listaheimen",
+     "gives": "Én byggesak og ett sted for flere tjenester.",
+     "costs": "Legekontoret må vente på boligene.",
+     "facts": [
+      "bolig",
+      "boligtid"
+     ]
+    },
+    {
+     "field": "Helse",
+     "title": "Løs legesenteret som egen sak",
+     "gives": "Kan komme raskere og passe bedre for pasientene.",
+     "costs": "To prosjekter må styres samtidig.",
+     "facts": [
+      "legesenter"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Teksten i planen er for det meste kommunedirektørens fra før vedtaket. Beløpene for resultat og fond har vi hentet fra kommunestyrets vedtak. Møteprotokollen er ikke lest.",
+  "Vi har ikke funnet om tilskuddet til boligene er søkt om eller lovet, eller om de to legekontorene er samme sak."
+ ],
+ "own_facts": {
+  "minus": {
+   "source": "fa-vedtak",
+   "statement": "Det vedtatte budsjettet har et minus på over ti millioner kroner i netto driftsresultat i 2027. Fra 2028 er resultatet i pluss.",
+   "quotes": [
+    "| Regnskap 2025 | Oppr. budsjett 2026 | Øk.plan 2027 | Øk.plan 2028 | Øk.plan 2029 | Øk.plan 2030",
+    "Netto driftsresultat | -35 060 | -3 703 | 11 427 | -5 091 | -7 515 | -3 070"
+   ]
+  },
+  "fond27": {
+   "source": "fa-vedtak",
+   "statement": "Minuset i 2027 dekkes i hovedsak av disposisjonsfondet.",
+   "quotes": [
+    "| Regnskap 2025 | Oppr. budsjett 2026 | Øk.plan 2027 | Øk.plan 2028 | Øk.plan 2029 | Øk.plan 2030",
+    "Bruk av disposisjonsfond | 0 | 0 | -11 127 | 0 | 0 | 0"
+   ]
+  },
+  "engang": {
+   "source": "fa-innl",
+   "statement": "Kommunedirektøren skriver at minuset i 2027 i hovedsak skyldes engangstiltak.",
+   "quotes": [
+    "Det negative driftsresultatet i 2027 skyldes i hovedsak engangstiltak gjelder dette året."
+   ]
+  },
+  "utbytte": {
+   "source": "fa-innl",
+   "statement": "Kommunedirektøren budsjetterte med høyere utbytte fra Å Energi fra 2028, og skriver at resultatene og kraftprisene er usikre.",
+   "quotes": [
+    "Med utgangspunkt i vedtatt utbyttepolitikk anslås kommunens utbytte til ca. 16,9 mill. kroner i 2027, mens det foreslås budsjettert med 26 mill. kroner årlig i perioden 2028–2030.",
+    "Anslagene bygger på en nøktern vurdering av forventet inntjening og fortsatt relativt høye kraftpriser, men det er usikkerhet knyttet til framtidige resultater og kraftpriser."
+   ]
+  },
+  "over": {
+   "source": "fa-tert",
+   "statement": "Kommunedirektøren skrev i september 2026 at tjenestene samlet koster noe mer enn inntektene gir rom for.",
+   "quotes": [
+    "Tjenesteproduksjonen ligger samlet sett noe over det driftsinntektene gir rom for."
+   ]
+  },
+  "bolig": {
+   "source": "fa-inv",
+   "statement": "Kommunen planlegger om lag førti nye boenheter for eldre, større dagtilbud og nytt legekontor ved Listaheimen. Ikke alle tomtene er kjøpt.",
+   "quotes": [
+    "Første utbyggingstrinn omfatter bygging ca 40 boenheter, utvide dagtilbud og nytt legekontor. Kommunen har ervervet og holder på å erverve eiendommer rundt Listaheimen for å kunne gi plass til utbyggingen."
+   ]
+  },
+  "boligtid": {
+   "source": "fa-inv",
+   "statement": "Kommunestyret flyttet noen av pengene til boligene fra 2027 til 2028. Det meste av byggingen er lagt til 2028 og 2029.",
+   "quotes": [
+    "Prosjektet ble i K-sak 71/2026 - Budsjettmøtet - endret med 5 mill. kroner i redusert bevilgning 2027 og tilsvarende økning i 2028",
+    "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Utbygging av bolig 80+ - trinn 1 - inkl. legekontor (med refusjon)Lenke åpnes i Sprettoppvindu | 15 000 | 165 000 | 200 000 | 0"
+   ]
+  },
+  "tilskudd": {
+   "source": "fa-vedtak",
+   "statement": "Planen regner med to hundre millioner kroner i tilskudd fra andre i 2029.",
+   "quotes": [
+    "| Regnskap 2025 | Regulert budsjett 2026 | Øk.plan 2027 | Øk.plan 2028 | Øk.plan 2029 | Øk.plan 2030",
+    "Tilskudd fra andre | -9 754 | -12 050 | 0 | 0 | -200 000 | 0"
+   ]
+  },
+  "steg": {
+   "source": "fa-inv",
+   "statement": "Forprosjekt, reguleringsplan og anbud gjenstår før boligene kan bygges.",
+   "quotes": [
+    "Gjennomføringen av første trinn består av følgende hovedpunkter Utarbeide forprosjekt Reguleringsplan for tomten Anbudsprosess Byggefase"
+   ]
+  },
+  "legesenter": {
+   "source": "fa-helse",
+   "statement": "Kommunestyret la selv inn penger til et forprosjekt for nytt legesenter i 2027.",
+   "quotes": [
+    "Kommunestyret gjorde i K-sak 71/2026 - Økonomiplan - vedtak om å utrede “Forprosjekt nytt legesenter”. Tiltaket var ikke foreslått administrativt."
+   ]
+  },
+  "spar": {
+   "source": "fa-helse",
+   "statement": "Helse og omsorg skal spare i 2027 og dobbelt så mye i året fra 2028. Hvordan den siste delen skal spares, er ikke bestemt.",
+   "quotes": [
+    "Fra 2028 skal det realiseres ytterligere 2,0 mill. kroner, slik at samlet årlig innsparing utgjør 4,0 mill. kroner.",
+    "Konkrete tiltak for denne innsparingen må utredes og vurderes samlet som del av det videre omstillingsarbeidet i helse og omsorg."
+   ]
+  },
+  "fravar": {
+   "source": "fa-helse",
+   "statement": "Budsjettet for helse og omsorg regner med lavere sykefravær og sparer på det hvert år.",
+   "quotes": [
+    "Kommunedirektøren ber om at det blir lagt inn en årlig reduksjon i budjettert sykefravær på 2,4 mill. kroner."
+   ]
+  },
+  "fravar26": {
+   "source": "fa-tert",
+   "statement": "Sykefraværet gikk ned fram til august 2026, men lå fortsatt over kommunens mål.",
+   "quotes": [
+    "Akkumulert sykefravær per august 2026 er 8,71 %. Dette er en nedgang fra 9,08 % på samme tidspunkt i 2025 og 10,08 % i 2024. Sykefraværet ligger likevel 1,21 prosentpoeng over kommunens måltall på 7,5 %."
+   ]
+  },
+  "helg": {
+   "source": "fa-helse",
+   "statement": "Kommunen har gått bort fra et kutt i helgebemanningen i hjemmesykepleien i Farsund fordi presset er høyt.",
+   "quotes": [
+    "Erfaringene gjennom 2026 viser at presset på hjemmetjenestene er høyt, og at det med dagens tjenestebehov ikke er realistisk å redusere bemanningen som forutsatt."
+   ]
+  },
+  "plan": {
+   "source": "fa-helse",
+   "statement": "En ny helse- og omsorgsplan skal lages i 2027. Den skal gi grunnlag for å velge tjenestenivå, boliger og bemanning.",
+   "quotes": [
+    "I 2027 vil arbeidet med ny helse- og omsorgsplan være sentralt. Planen skal etablere et oppdatert kunnskapsgrunnlag for framtidig tjenestebehov, kapasitet, organisering, kompetanse, boformer og ressursbruk."
+   ]
+  },
+  "alarm": {
+   "source": "fa-helse",
+   "statement": "Kommunen må gå gjennom hvem som betaler for trygghetsalarm, og venter å miste hele eller deler av inntekten.",
+   "quotes": [
+    "Farsund kommune må derfor gjennomgå dagens tildelings- og betalingspraksis. Det må forventes at hele eller deler av dagens inntekter fra egenbetaling faller bort."
+   ]
+  },
+  "alarmregel": {
+   "source": "fa-helse",
+   "statement": "Kommunen viser til at Helsedirektoratet i september 2026 presiserte at de som trenger alarmen for å få nødvendig hjelp, ikke skal betale.",
+   "quotes": [
+    "Dersom kommunen etter en helse- og omsorgsfaglig vurdering finner at bruker har behov for trygghetsalarm for å sikre nødvendig hjelp eller trygghet i hverdagen, kan det ikke kreves egenbetaling."
+   ]
+  },
+  "respons": {
+   "source": "fa-helse",
+   "statement": "En tjeneste fra responssenteret i Kristiansand står på listen over tiltak som ikke kom med i kommunedirektørens forslag.",
+   "quotes": [
+    "Tiltak som ikke er innarbeidet i kommunedirektørens forslag",
+    "Responssenter tjeneste i KristiansandLenke åpnes i Sprettoppvindu | 400 | 400 | 400 | 400"
+   ]
+  },
+  "adm": {
+   "source": "fa-vedtak",
+   "statement": "Kommunestyret vil ha færre administrative årsverk, og vil at kunstig intelligens og samarbeid skal vurderes ved nye ansettelser.",
+   "quotes": [
+    "Kommunestyret har som mål å redusere antall administrative årsverk. Ved nyansettelser i administrative stillinger skal mulighetene for effektivisering gjennom kunstig intelligens, automatisering og interkommunalt samarbeid vurderes sterkt."
+   ]
+  },
+  "deling": {
+   "source": "fa-innl",
+   "statement": "Kommunedirektøren vil vurdere samarbeid med andre kommuner om lønn, regnskap og dokumentsenter.",
+   "quotes": [
+    "Kommunen må også vurdere samarbeid med andre kommuner om oppgaver som lønn, regnskap og dokumentsenter, for å oppnå stordriftsfordeler og gjøre driften mer solid."
+   ]
+  },
+  "laerer": {
+   "source": "fa-oppv",
+   "statement": "Skolene skal ha færre stillinger for lærere og assistenter, og kuttet blir større i 2028.",
+   "quotes": [
+    "Beskrivelse tiltak | Tiltakstype | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Redusere stillinger i grunnskolen (lærer/assistent)Lenke åpnes i sprettoppvindu | Andre innsparinger | -1 100 | -2 100 | -2 100 | -2 100"
+   ]
+  },
+  "asco": {
+   "source": "fa-inv",
+   "statement": "Kommunen skal bygge nytt lager, kontor og garderobe i havna fordi leietakeren Asco vokser.",
+   "quotes": [
+    "Asco farsund er i sterk vekst, har ansatt flere nye medarbeidere lokalt og dagens lagerhaller er i ferd med å fylles helt opp."
+   ]
+  },
+  "ascostor": {
+   "source": "fa-innl",
+   "statement": "Bygget for Asco er den største enkeltinvesteringen i 2027. Investeringene i Storhavn skal dekkes av avgifter fra brukerne.",
+   "quotes": [
+    "Storhavn - ASCO - nytt lagerbygg, kontor og garderobedel - budsjettert med 51,0 mill. kroner",
+    "Storhavn - 56,1 mill. kroner - dekkes av avgifter fra brukerne"
+   ]
+  },
+  "ascoutsatt": {
+   "source": "fa-tert",
+   "statement": "Kommunedirektøren foreslo i september 2026 å ta pengene til bygget for Asco ut av budsjettet for 2026.",
+   "quotes": [
+    "939004 Storhavn – ASCO, lager-, kontor- og garderobebygg -51,0 mill. kr"
+   ]
+  }
+ },
+ "own_sources": {
+  "fa-vedtak": {
+   "publisher": "Farsund kommune",
+   "title": "Økonomiplan 2027–2030 og budsjett 2027, vedtak i kommunestyret 10. desember 2026: budsjettvedtak",
+   "url": "https://pub.framsikt.net/2027/farsund/bm-2027-okonomiplan_2027-2030-k-styret#/generic/summary/budprp",
+   "read_on": "2026-12-30"
+  },
+  "fa-inv": {
+   "publisher": "Farsund kommune",
+   "title": "Økonomiplan 2027–2030 og budsjett 2027, vedtak i kommunestyret 10. desember 2026: investeringer",
+   "url": "https://pub.framsikt.net/2027/farsund/bm-2027-okonomiplan_2027-2030-k-styret#/generic/summary/investmentplan",
+   "read_on": "2026-12-30"
+  },
+  "fa-helse": {
+   "publisher": "Farsund kommune",
+   "title": "Økonomiplan 2027–2030 og budsjett 2027, vedtak i kommunestyret 10. desember 2026: Helse og omsorg",
+   "url": "https://pub.framsikt.net/2027/farsund/bm-2027-okonomiplan_2027-2030-k-styret#/budsa/orgstructuremain/3",
+   "read_on": "2026-12-30"
+  },
+  "fa-oppv": {
+   "publisher": "Farsund kommune",
+   "title": "Økonomiplan 2027–2030 og budsjett 2027, vedtak i kommunestyret 10. desember 2026: Oppvekst og kultur",
+   "url": "https://pub.framsikt.net/2027/farsund/bm-2027-okonomiplan_2027-2030-k-styret#/budsa/orgstructuremain/2",
+   "read_on": "2026-12-30"
+  },
+  "fa-innl": {
+   "publisher": "Farsund kommune",
+   "title": "Kommunedirektørens innledning til forslaget til økonomiplan 2027–2030, 31. oktober 2026",
+   "url": "https://pub.framsikt.net/2027/farsund/bm-2027-okonomiplan_2027-2030-k-styret#/generic/summary/introduction/a01ab78f-cc28-4d71-92d0-2eea31bcea39-cn",
+   "read_on": "2026-12-30"
+  },
+  "fa-tert": {
+   "publisher": "Farsund kommune",
+   "title": "Tertialrapport per august 2026",
+   "url": "https://www.farsund.kommune.no/_f/p1/ic19a5a69-6280-41a1-8a32-18f5ce1be515/tertialrapport-pr-august-2026.pdf",
+   "read_on": "2026-12-30"
+  }
+ }
+}
