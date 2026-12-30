@@ -437,7 +437,7 @@ function headCell(c, i) {
             onclick: () => sortBy(i, on ? !S.desc : !!n),
           },
           c?.ki ? kim() : null,
-          el("span", {}, c?.hw ? c.hw() : name),
+          el("span", {}, c?.hw ? c.hw() : unbroken(name)),
           on ? ico(S.desc ? "down" : "up", 15) : el("i", {}, ico("sort", 15)),
         ),
         c
