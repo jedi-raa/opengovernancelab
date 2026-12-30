@@ -324,6 +324,8 @@ function open(id, clean) {
   }
   if (A?.clk) setClock(null);
   A = U.find((u) => u.id === id) || U.find((u) => u.id === "tvillingen");
+  // One the menu knows but that was never made: it is Tvillingen that is shown, and the reader is told why
+  if (sayLost.was && A.id !== id && NAV.some((n) => n[1].includes(id))) sayLost();
   impHome();
   const nav = NAV.find((n) => n[1].includes(partOf(A.id)));
   if (nav && nav[1].length > 1 && !IMPS.includes(partOf(A.id))) (store.last ||= {})[nav[0]] = A.id;

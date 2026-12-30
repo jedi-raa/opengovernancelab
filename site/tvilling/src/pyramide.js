@@ -1135,7 +1135,17 @@ function toast(...n) {
   t.replaceChildren(...n);
   t.className = "on";
   clearTimeout(toast.t);
-  toast.t = setTimeout(() => (t.className = ""), 9000);
+  toast.t = setTimeout(() => (toast.stay ? t.replaceChildren(...toast.stay) : (t.className = "")), 9000);
+}
+/* A file that did not come leaves surfaces out, so the message stays until the reader closes it (issue #1328). Other messages give way to it again. */
+function sayLost() {
+  const close = () => {
+    toast.stay = null;
+    $("toast").className = "";
+  };
+  sayLost.was = true;
+  toast.stay = ["Noe av innholdet kom ikke fram. Last siden på nytt.", el("button", { type: "button", onclick: close }, "Lukk")];
+  toast(...toast.stay);
 }
 async function copy(text, done) {
   try {

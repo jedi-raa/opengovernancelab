@@ -57,3 +57,25 @@ console.log(JSON.stringify([say("swarm", "kommune"), say("swarm", "min"), say("b
     assert got == ["Andel over 80 år, 20402 i utvalget. Hver prikk er en kommune.", "2 i utvalgetHver prikk er en kommune.", "2 i utvalgetHver prikk er en kommune."]
 
 
+def test_the_message_of_a_file_that_did_not_come_stays_and_is_said_again():
+    pyramid = _file("tvilling/src/pyramide.js")
+    toast = _cut(pyramid, "function toast(...n) {", "\n}\n") + _cut(pyramid, "function sayLost() {", "\n}\n")
+    again = _cut(_file("tvilling/src/tilstand.js"), "  if (sayLost.was && A.id", "sayLost();\n")
+    got = _run("""
+let box, timer; const document = { body: { append() {} } }, $ = () => box, setTimeout = (f) => (timer = f), clearTimeout = () => {};
+const el = (tag, at, text) => ({ tag, at, text, replaceChildren(...n) { this.kids = n; } });
+box = el("div");
+""" + toast + """
+const words = () => (box.className ? box.kids.map((k) => k.text || k).join(" ") : "");
+const NAV = [["Lovverk", ["lover"]]], U = [{ id: "tvillingen" }], open = (id) => { const A = U.find((u) => u.id === id) || U[0];
+""" + again + """};
+const out = [];
+open("lover"); out.push(box.className || "");            // nothing was lost: nothing is said
+sayLost(); timer(); out.push(words());
+toast("Lenken er kopiert."); out.push(words()); timer(); out.push(words());
+box.kids[1].at.onclick(); out.push(words());
+open("tvillingen"); out.push(words()); open("lover"); out.push(words());
+console.log(JSON.stringify(out));""")
+    lost = "Noe av innholdet kom ikke fram. Last siden på nytt. Lukk"
+    assert got == ["", lost, "Lenken er kopiert.", lost, "", "", lost]
+    assert "  if (lost) sayLost();\n" in _file("tvilling/src/om.js")
