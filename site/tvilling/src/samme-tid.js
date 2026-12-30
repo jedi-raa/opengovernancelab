@@ -1215,6 +1215,7 @@ Object.assign(WT2, {
                 self_reported: "Kommunen har svart selv.",
                 registered: "Fra et register.",
                 survey: "Fra en spørreundersøkelse.",
+                warnings: "Varsler som er sendt ut. De sier ikke at noe skjedde.",
               }[d[1]] || "",
             ),
             d[7]
