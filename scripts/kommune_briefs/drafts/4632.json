@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "forslaget til budsjett for 2027 og økonomiplan 2027–2030 som formannskapet la ut på høring",
@@ -12,7 +12,7 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Dere går videre med tjue omsorgsboliger, men rammen til helse vokser ikke etter 2027.",
+  "text": "Dere går videre med tjue omsorgsboliger, men i forslaget står rammen til helse stille.",
   "facts": [
    "a-coop",
    "a-ramme"
@@ -49,8 +49,8 @@
  "changes": [
   {
    "title": "Austrheim vil leie tjue omsorgsboliger av Coop",
-   "when": "Før en bindende avtale",
-   "status": "vedtatt",
+   "when": "Leieavtalen er ikke bindende ennå",
+   "status": "pågår",
    "until": null,
    "fact": {
     "kind": "fakta",
@@ -86,7 +86,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Den nye inntekten er nesten like stor som hele overskuddet i forslaget for 2027. Hvis taksten blir lavere, forsvinner mye av overskuddet.",
+    "text": "Den nye inntekten er nesten like stor som hele overskuddet i forslaget for 2027.",
     "facts": [
      "a-eskatt",
      "a-res"
@@ -94,7 +94,7 @@
    }
   },
   {
-   "title": "Tilskuddet for flyktninger faller",
+   "title": "Kommunen venter lavere tilskudd for flyktninger",
    "when": "2027 til 2029",
    "status": "foreslått",
    "until": null,
@@ -108,7 +108,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Noen utgifter fortsetter når tilskuddet går ned. Arbeid til flere flyktninger blir viktig for økonomien, også fordi kommunen melder om høyere sosialhjelp til flyktninger fra Ukraina.",
+    "text": "Noen utgifter fortsetter når tilskuddet går ned. Arbeid til flere flyktninger blir viktig for økonomien. Kommunen melder om høyere sosialhjelp til flyktninger fra Ukraina.",
     "facts": [
      "a-tilskudd",
      "a-sosial"
@@ -120,7 +120,7 @@
   {
    "title": "Overskuddet hviler på inntekter som kan svikte",
    "kind": "analyse",
-   "text": "Forslaget regner med høyere vekst i skatt og rammetilskudd enn Statsforvalteren har beregnet. Det regner også med mye mer utbytte enn i 2026. Reserven var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Det er lite å ta av.",
+   "text": "Forslaget regner med høyere vekst i skatt og rammetilskudd enn Statsforvalteren har beregnet, men lavere enn KS. Det regner også med mye mer utbytte enn i 2026. Reserven var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet.",
    "facts": [
     "a-skattevekst",
     "a-utbytte",
@@ -142,7 +142,7 @@
   {
    "title": "Høye gebyrer, og vannet lekker likevel",
    "kind": "analyse",
-   "text": "I 2025 lakk en større andel av vannet ut enn i landet, og gebyrene for vann og avløp var høyere. Vannledningene fornyes saktere enn i landet. Forslaget låner til vann og avløp hvert år fram til 2030, og gebyrene skal dekke det.",
+   "text": "I 2025 lakk en større andel av vannet ut enn i landet, og gebyrene for vann og avløp var høyere. Vannledningene fornyes saktere enn i landet. Forslaget investerer i vann og avløp hvert år fram til 2030, og kommunen skriver at gebyrene må dekke kostnadene.",
    "facts": [
     "lekk",
     "vanngebyr",
@@ -159,10 +159,11 @@
    "when": "Når avtalen legges fram",
    "why": {
     "kind": "analyse",
-    "text": "Kommunen skal ha tjueseks sykehjemsplasser og tjue omsorgsboliger med døgnbemanning. Rammen til helse og velferd øker ikke etter 2027 i forslaget.",
+    "text": "Kommunen skal ha tjueseks sykehjemsplasser og tjue omsorgsboliger med døgnbemanning. Rammen til helse og velferd øker ikke etter 2027 i forslaget, og det er ikke satt av egne midler til å planlegge nytt sykehjem.",
     "facts": [
      "a-plasser",
-     "a-ramme"
+     "a-ramme",
+     "a-sjukeheim"
     ]
    },
    "options": [
@@ -189,7 +190,7 @@
     {
      "field": "Teknologi",
      "title": "Ta med trygghetsalarmer og sensorer i avtalen",
-     "gives": "Kan gi beboerne trygghet og spare unødige turer.",
+     "gives": "Kan gi beboerne trygghet og spare turer.",
      "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
      "facts": [
       "a-alarm",
@@ -203,11 +204,11 @@
    "when": "Etter første tertial 2027",
    "why": {
     "kind": "analyse",
-    "text": "Reserven er liten, og overskuddet i forslaget blir mindre etter 2027. Helse og velferd skriver at det er lite igjen å spare uten at tjenestene merker det.",
+    "text": "Reserven er liten. Gjelden går i forslaget over nivået i kommunens egen handlingsregel i 2029 og 2030. Helse og velferd skriver at det er lite igjen å spare uten at tjenestene merker det.",
     "facts": [
      "key:free_reserve:2025",
-     "a-res",
-     "a-lite"
+     "a-lite",
+     "a-gjeld"
     ]
    },
    "options": [
@@ -222,7 +223,7 @@
     },
     {
      "field": "Arbeid",
-     "title": "Bruk mer av innsatsen på å få flyktninger i arbeid",
+     "title": "Rett innsatsen mot å få flere flyktninger i arbeid",
      "gives": "Kan gi flere skattebetalere og mindre sosialhjelp.",
      "costs": "Det tar tid, og kommunen trenger arbeidsgivere som vil være med.",
      "facts": [
@@ -283,7 +284,7 @@
   "Vi har ikke funnet hva kommunestyret endret 10. desember 2026. Tallene fra forslaget kan være endret, også etter Stortingets budsjettvedtak.",
   "Vi har ikke sett hva omsorgsboligene vil koste i leie og drift, eller når de kan stå ferdige.",
   "Forslaget sier ett tall for overskuddet i teksten og et lavere i tabellen. Vi har brukt tabellen.",
-  "Vi vet ikke hva den nye takseringen gir i skatt. Forslaget sier at arbeidet fortsatt pågår."
+  "Vi vet ikke hva den nye takseringen gir i skatt."
  ],
  "own_facts": {
   "a-vedtak": {
@@ -361,10 +362,11 @@
   },
   "a-skattevekst": {
    "source": "for",
-   "statement": "Administrasjonen har lagt til grunn høyere vekst i skatt og rammetilskudd enn Statsforvalteren beregnet, fordi skatten til og med september 2026 var høyere enn året før.",
+   "statement": "Administrasjonen har lagt til grunn høyere vekst i skatt og rammetilskudd enn Statsforvalteren beregnet, fordi skatten til og med september 2026 var høyere enn året før. KS anslo enda høyere vekst.",
    "quotes": [
     "Statsforvaltaren har berekna ein vekst i frie inntekter for Austrheim kommune på 2,2 prosent",
-    "har administrasjonen valt å leggje til grunn ein vekst i dei frie inntektene på 3,9 prosent."
+    "har administrasjonen valt å leggje til grunn ein vekst i dei frie inntektene på 3,9 prosent.",
+    "KS har gjort tilsvarande berekningar basert på utviklinga dei tre siste åra og anslår ein vekst i dei frie inntektene på 4,8 prosent."
    ]
   },
   "a-etterslep": {
@@ -480,6 +482,21 @@
    "quotes": [
     "Vurdere sal/avhending av bygg med låg bruk/nytte",
     "Kan innebere redusert tilgang til enkelte lokale dersom alternativa ikkje er på plass"
+   ]
+  },
+  "a-sjukeheim": {
+   "source": "hel",
+   "statement": "Kommunestyret har vedtatt å arbeide videre med en plan for nytt sykehjem. Det er ikke satt av egne ressurser til planleggingen.",
+   "quotes": [
+    "Kommunestyret har også vedteke vidare arbeid med plan for ny sjukeheim. Tidlegare prosjekt for nytt helse- og omsorgstun er sett på vent; det er ikkje sett av eigne ressursar til planlegging av ny sjukeheim."
+   ]
+  },
+  "a-gjeld": {
+   "source": "inv",
+   "statement": "Netto lånegjeld som andel av inntektene går i forslaget over nivået i kommunens handlingsregel i 2029 og 2030.",
+   "quotes": [
+    "Tabell\tKOSTRA 2022\tKOSTRA 2023\tKOSTRA 2024\tKOSTRA 2025\tBudsjett 2026\tØkplan 2027\tØkplan 2028\tØkplan 2029\tØkplan 2030\nAustrheim\t73,8 %\t77,0 %\t78,0 %\t81,7 %\t81,1 %\t81,0 %\t83,2 %\t85,5 %\t87,2 %\nHandlingsregel\t85,0 %\t85,0 %\t85,0 %\t85,0 %\t85,0 %\t85,0 %\t85,0 %\t85,0 %\t85,0 %",
+    "Netto lånegjeld i % av brutto driftsinntekter\nGrafen er i %"
    ]
   }
  },

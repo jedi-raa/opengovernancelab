@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "council",
  "written_on": "2026-12-30",
  "generated_by": {
@@ -26,7 +26,7 @@
   },
   {
    "kind": "fakta",
-   "text": "Kommunestyret vedtok også at Eikanger skule skal legges ned fra 1. august 2027. Budsjettet utsetter kuttene i lærerårsverk utover normen til 2029.",
+   "text": "Høsten 2026 vedtok kommunestyret å legge ned Eikanger skule fra 1. august 2027. Budsjettet utsetter kuttene i lærerårsverk utover normen til 2029.",
    "facts": [
     "a-eik",
     "a-larar"
@@ -34,7 +34,7 @@
   },
   {
    "kind": "analyse",
-   "text": "I 2027 må dere avgjøre hva Lindås bu- og servicesenter skal brukes til. Dere må også vite hva dere gjør hvis innsparingene svikter.",
+   "text": "Når mulighetsstudien er klar, må dere avgjøre hva Lindås bu- og servicesenter skal brukes til. Dere må også vite hva dere gjør hvis innsparingene svikter.",
    "facts": [
     "a-stilling",
     "a-studie",
@@ -58,11 +58,12 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Kommunestyret krever nok ressurser på begge mottaksskolene. SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. Spørsmålet om skolebygg kan komme tilbake.",
+    "text": "Kommunestyret krever nok ressurser på begge mottaksskolene. SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. Kommunestyret vil også følge folkeveksten med tanke på en ny skole på Fyllingsnes.",
     "facts": [
      "a-mottak",
      "pop:6-15:2030",
-     "pop:6-15:2026"
+     "pop:6-15:2026",
+     "a-fyll"
     ]
    }
   },
@@ -73,14 +74,15 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kommunedirektøren foreslo å kutte årsverk utover normen fra 2027. Kommunestyret bruker blant annet det skolesammenslåingen sparer, til å vente til 2029.",
+    "text": "Kommunedirektøren foreslo å redusere med seksti lærerårsverk i økonomiplanen. Kommunestyret bruker blant annet det skolesammenslåingen sparer, til å vente til 2029.",
     "facts": [
-     "a-larar"
+     "a-larar",
+     "a-seksti"
     ]
    },
    "here": {
     "kind": "analyse",
-    "text": "Kommunedirektøren mente at sparingen fra skolestrukturen burde styrke driftsresultatet og ikke brukes til noe annet. Dere valgte å bruke den på lærere.",
+    "text": "Kommunedirektøren mente at sparingen fra skolestrukturen burde styrke driftsresultatet og ikke brukes til noe annet.",
     "facts": [
      "a-advarsel",
      "a-larar"
@@ -88,21 +90,21 @@
    }
   },
   {
-   "title": "Forslag om store lån til vann og avløp",
+   "title": "Store investeringer i vann og avløp",
    "when": "2027 til 2030",
-   "status": "foreslått",
+   "status": "vedtatt",
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "I kommunedirektørens plan går over en milliard kroner til vann og avløp fra 2027 til 2030. Kommunedirektøren venter at lånene som betales med gebyrer, vokser med over to tredeler fra slutten av 2026 til slutten av 2030.",
+    "text": "Vedtaket fører opp over en milliard kroner til vann og avløp fra 2027 til 2030. Kommunedirektøren venter at lånene som betales med gebyrer, vokser med over to tredeler fra slutten av 2026 til slutten av 2030.",
     "facts": [
-     "a-va",
+     "a-va2",
      "a-valan"
     ]
    },
    "here": {
     "kind": "analyse",
-    "text": "Årsgebyrene for vann og avløp var høyere enn i landet i 2025. Innbyggerne bør få vite hva de nye lånene betyr for regningen.",
+    "text": "Årsgebyrene for vann og avløp var høyere enn i landet i 2025. De nye lånene skal betales med gebyrer.",
     "facts": [
      "vanngebyr",
      "gebyr",
@@ -122,7 +124,7 @@
    ]
   },
   {
-   "title": "Kunstig intelligens har så langt ikke gitt sparingen planen regner med",
+   "title": "Kunstig intelligens har ikke gitt ventet sparing i oppvekst og helse",
    "kind": "analyse",
    "text": "I oppvekst har det ikke vært mulig å hente ut en økonomisk effekt. I helse og omsorg ble et krav for 2026 ikke nådd. Kommunestyret har likevel lagt sparekravet i helse og omsorg inn igjen fra 2028.",
    "facts": [
@@ -133,12 +135,13 @@
   {
    "title": "Små reserver møter høye renter",
    "kind": "analyse",
-   "text": "Fondet er i kommunedirektørens forslag rundt en tredel av nivået i kommunens egen regel.. Budsjettet for 2027 har mye høyere renteutgifter enn regnskapet for 2025. SSB viser en reserve på {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet.",
+   "text": "Fondet er i kommunedirektørens forslag rundt en tredel av nivået i kommunens egen regel. Vedtaket setter av mer, særlig i 2029 og 2030. Budsjettet for 2027 har mye høyere renteutgifter enn regnskapet for 2025. Reserven var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet.",
    "facts": [
     "a-fond",
     "a-rente",
     "key:free_reserve:2025",
-    "land:free_reserve:2025"
+    "land:free_reserve:2025",
+    "a-avset"
    ]
   }
  ],
@@ -180,7 +183,7 @@
      "field": "Personell",
      "title": "Behold sykehjemmet og prøv å få flere fast ansatte dit",
      "gives": "Kan gi trygghet for beboerne og mindre bruk av vikarbyrå.",
-     "costs": "Det har lenge vært vanskelig å få folk dit, og sparingen i planen må dekkes på annen måte.",
+     "costs": "Bemanningsbyrå dekker i perioder mye av behovet der, og sparingen i planen må dekkes på annen måte.",
      "facts": [
       "a-vikar",
       "a-lindas"
@@ -193,18 +196,19 @@
    "when": "Etter første tertial 2027",
    "why": {
     "kind": "analyse",
-    "text": "Kommunedirektøren skriver at flere tiltak er usikre, både i tid og virkning. Kommunestyret skriver selv at fondet kan bli tomt innen kort tid hvis driften fortsetter som før.",
+    "text": "Kommunedirektøren skriver at flere tiltak er usikre, både i tid og virkning. Kommunestyret skriver selv at fondet blir tomt innen kort tid hvis driften fortsetter som før. Kommunedirektøren skrev at overskuddet i 2030 skyldes prognoser for Havbruksfondet.",
     "facts": [
      "a-usikker",
-     "a-tomt"
+     "a-tomt",
+     "a-hav"
     ]
    },
    "options": [
     {
      "field": "Økonomi",
      "title": "Lag takst for boliger i 2027, men ta stilling til skatten senere",
-     "gives": "Kan gi en ny inntekt fra 2028 hvis dere trenger den.",
-     "costs": "Taksering koster penger. Flertallet har sagt nei til skatt på hus og hytter, og den rammer også dem med lav inntekt.",
+     "gives": "Kan gi en ny inntekt senere hvis dere trenger den.",
+     "costs": "Taksering koster penger. Flertallet har sagt nei til skatt på hus og hytter, og den kan ramme dem med lav inntekt.",
      "facts": [
       "a-skatt",
       "a-neiskatt"
@@ -222,7 +226,7 @@
     {
      "field": "Teknologi",
      "title": "Mål gevinsten av kunstig intelligens før den føres i budsjettet",
-     "gives": "Kan vise hvilke verktøy som faktisk sparer tid.",
+     "gives": "Kan vise hvilke verktøy som sparer tid.",
      "costs": "Sparekravet må dekkes av noe annet så lenge.",
      "facts": [
       "a-ki",
@@ -236,10 +240,11 @@
    "when": "Innen mars 2027",
    "why": {
     "kind": "analyse",
-    "text": "Kommunestyret har bedt om en nøktern ramme for begge byggene. Planer om flere nye skolebygg er stoppet.",
+    "text": "Kommunestyret har bedt om en nøktern ramme for begge byggene. Budsjettvedtaket tok bort pengene til Sæbø i 2028. Planer om flere nye skolebygg er stoppet.",
     "facts": [
      "a-saebo",
-     "a-stoppet"
+     "a-stoppet",
+     "a-saebo28"
     ]
    },
    "options": [
@@ -266,9 +271,9 @@
   }
  ],
  "unsure": [
-  "Vi har lest fellesframlegget kommunen viser til som vedtatt, men ikke møteprotokollen. Den ligger i en saksportal vi ikke leser.",
+  "Vi har lest fellesframlegget kommunen viser til som vedtatt, men ikke møteprotokollen.",
   "Vi har ikke funnet at vedtaket endrer sparingen kommunedirektøren førte opp for Lindås fra 2029.",
-  "Fondet, vann og avløp er fortalt fra kommunedirektørens forslag. Vi har ikke sett tallene regnet på nytt etter vedtaket.",
+  "Nivået på fondet og lånene til vann og avløp er fortalt fra kommunedirektørens forslag. Vi har ikke sett tallene regnet på nytt etter vedtaket.",
   "Vi har ikke funnet hva lånene til vann og avløp betyr for gebyrene etter 2027."
  ],
  "own_facts": {
@@ -451,18 +456,56 @@
     "Lån til VA-investeringar finansiert med gebyrinntekter | -1 297 \n | -1 780 \n | -1 966 \n | -2 097 \n | -2 190"
    ]
   },
-  "a-va": {
-   "source": "inv",
-   "statement": "Investeringene i vann og avløp er i kommunedirektørens forslag over en milliard kroner fra 2027 til 2030.",
-   "quotes": [
-    "Av dette er investeringar innan vatn og avløp på 1 018,2 millionar kroner."
-   ]
-  },
   "a-ki": {
    "source": "op",
    "statement": "Kommunen skriver at det ikke har vært mulig å hente ut en økonomisk effekt av kunstig intelligens i oppvekst, og at det er lite sannsynlig i 2027.",
    "quotes": [
     "Det har ikkje vore mogleg å hente ut ein økonomisk effekt av innføring av KI i sektoren, og det er lite sannsynleg at dette lar seg gjere i 2027 heller."
+   ]
+  },
+  "a-va2": {
+   "source": "ks",
+   "statement": "Vedtaket fører opp investeringer i vann og avløp på til sammen over en milliard kroner fra 2027 til 2030.",
+   "quotes": [
+    "Sum Sjølvkost Vatn\t92 439\t0\t92 439\t112 749\t0\t112 749\t114 520\t0\t114 520\t100 430\t0\t100 430",
+    "Sum Sjølvkost Avlaup\t393 620\t0\t393 620\t116 248\t0\t116 248\t54 250\t0\t54 250\t34 000\t0\t34 000",
+    "Bevillingsoversikt investering etter § 5-5 andre ledd\n\t2027\t2028\t2029\t2030"
+   ]
+  },
+  "a-avset": {
+   "source": "ks",
+   "statement": "Vedtaket setter av rundt tjue millioner kroner til fondet i 2029 og over førti millioner i 2030, mer enn i kommunedirektørens forslag.",
+   "quotes": [
+    "Avsetningar til disposisjonsfond\t0\t0\t0\t1 524\t849\t2 373\t0\t20 185\t20 185\t34 888\t9 023\t43 911\nBruk av disposisjonsfond\t-7 375\t5 906\t-1 469\t0\t0\t0\t-11 943\t11 943\t0\t0\t0\t0",
+    "Bevillingsoversikt drift etter § 5-4 første ledd\n\t2027\t2028\t2029\t2030"
+   ]
+  },
+  "a-saebo28": {
+   "source": "ks",
+   "statement": "Vedtaket tar bort investeringen i Sæbø barnehage i 2028.",
+   "quotes": [
+    "Investeringar på Sæbø barnehage blir tatt bort i 2028."
+   ]
+  },
+  "a-fyll": {
+   "source": "sk",
+   "statement": "Kommunestyret vedtok at folkeveksten rundt Fyllingsnes og Eikanger skal vurderes fortløpende med tanke på en ny skole på Fyllingsnes.",
+   "quotes": [
+    "I tillegg vedtok kommunestyret at kommunedirektøren fortløpande må vurdere folkeveksten i området Fyllingsnes/Eikanger med tanke på å følge opp planane om ein ny skule på Fyllingsnes."
+   ]
+  },
+  "a-seksti": {
+   "source": "kd",
+   "statement": "Kommunedirektøren foreslo å redusere med ytterligere seksti lærerårsverk i budsjettet og økonomiplanen.",
+   "quotes": [
+    "I denne budsjett- og økonomiplanen har kommunedirektøren framlegg om å redusere tal lærarårsverk med ytterlegare 60."
+   ]
+  },
+  "a-hav": {
+   "source": "kd",
+   "statement": "Kommunedirektøren skrev at de positive tallene i 2030 skyldes prognoser for Havbruksfondet.",
+   "quotes": [
+    "Først i 2030 ser vi positive tal, men dette skuldast prognosar for havbruksfond."
    ]
   }
  },

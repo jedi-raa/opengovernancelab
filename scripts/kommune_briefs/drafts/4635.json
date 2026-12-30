@@ -1,0 +1,560 @@
+{
+ "state": "unread",
+ "rests_on": "council",
+ "headline": {
+  "kind": "analyse",
+  "text": "Gulen bruker mye av reserven i 2027 og skal kutte i helse uten at tiltakene er valgt.",
+  "facts": [
+   "fond",
+   "helsekutt"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret vedtok budsjettet 10. desember 2026. Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Det er budsjettert med et stort underskudd i 2027, som i hovedsak dekkes av reserven.",
+   "facts": [
+    "res",
+    "fond"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Reserven er ventet å falle til så vidt over kommunens eget mål i 2027. I snitt for planperioden når ikke resultatet målet på en prosent.",
+   "facts": [
+    "fondmal",
+    "snitt"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "I 2027 må dere avgjøre om Hovden barnehage skal legges ned, hva kuttet i helse skal være, og hvor nye omsorgsboliger skal bygges.",
+   "facts": [
+    "hovden",
+    "helsekutt",
+    "omsorgvalg"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Hovden barnehage kan bli lagt ned",
+   "when": "Høringsfrist 12. januar 2027",
+   "status": "på høring",
+   "until": "2027-01-12",
+   "fact": {
+    "kind": "fakta",
+    "text": "Forslaget er å samle barna i Dalsøyra barnehage. Innsparingen ligger alt i budsjettet, men kommunestyret skal ta endelig stilling etter høringen.",
+    "facts": [
+     "hovden",
+     "hovden-bud"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Gir ikke endringen nok, må pengene spares et annet sted i oppvekst og kultur. Et nei til nedlegging gir derfor en ny regning.",
+    "facts": [
+     "spar-likevel"
+    ]
+   }
+  },
+  {
+   "title": "Nye kutt i helse, skole og administrasjon",
+   "when": "Fra 2028",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret la til et generelt kutt i helse og et i administrasjon og økonomi. For helse nevner vedtaket samarbeid med Masfjorden om blant annet legetjenester. Skolene skal spare gjennom en ny modell for å fordele penger.",
+    "facts": [
+     "helsekutt",
+     "admkutt",
+     "skolekutt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kuttet i helse er det største av de tre. Avtaler med en nabo tar tid.",
+    "facts": [
+     "helsekutt",
+     "admkutt",
+     "skolekutt"
+    ]
+   }
+  },
+  {
+   "title": "Ny taksering skal gi mer eiendomsskatt",
+   "when": "Fra 2028",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Budsjettet har penger til ny taksering i 2027. Kommunen venter mer eiendomsskatt fra blant annet boliger, fritidsboliger, strømnett og næring.",
+    "facts": [
+     "skatt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Ny takst treffer også innbyggere som merker kutt i tjenester. Forklar begge deler samlet.",
+    "facts": [
+     "skatt",
+     "hovden-bud"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Utvalget bak NOU 2026: 12 mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Gulen har {pop:all:2026} innbyggere. Svaret henger sammen med hvor mye dere vil dele med Masfjorden.",
+    "facts": [
+     "pop:all:2026",
+     "helsekutt"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Færre barnehager, men kanskje flere barn",
+   "kind": "analyse",
+   "text": "SSB venter {pop:1-5:2030} barn fra 1 til 5 år i 2030, mot {pop:1-5:2026} i 2026. For 2040 venter SSB {pop:1-5:2040}. Forslaget om Hovden bør prøves mot begge tallene, og mot plassen i Dalsøyra.",
+   "facts": [
+    "pop:1-5:2030",
+    "pop:1-5:2026",
+    "pop:1-5:2040",
+    "hovden"
+   ]
+  },
+  {
+   "title": "Flere eldre møter ledige stillinger og kutt",
+   "kind": "analyse",
+   "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Pleie og omsorg hadde tolv ledige stillinger i oktober 2026. Så kommer kuttet i helse.",
+   "facts": [
+    "pop:80+:2030",
+    "pop:80+:2026",
+    "ledige",
+    "helsekutt"
+   ]
+  },
+  {
+   "title": "Oppdrettspengene svinger, og resultatet svinger med",
+   "kind": "analyse",
+   "text": "Kommunen forklarer svingningene i resultatet med at havbrukspengene varierer fra år til år. Kommunedirektøren advarer om at sparepengene tar slutt hvis dere bruker mer enn dere får inn hvert år.",
+   "facts": [
+    "havbruk",
+    "sparing"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Skal Hovden barnehage legges ned?",
+   "when": "Etter høringen, i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Valget står mellom nærhet og penger til andre tjenester for barn. Samme sum må spares uansett.",
+    "facts": [
+     "hovden",
+     "spar-likevel"
+    ]
+   },
+   "options": [
+    {
+     "field": "Barnehage",
+     "title": "Samle barna i Dalsøyra",
+     "gives": "Kan gi større barnegrupper å fordele ansatte på og mindre bruk av vikarer.",
+     "costs": "Noen familier kan få lengre vei. Dere må vite at det er plass nok hvis barnetallet øker.",
+     "facts": [
+      "bhg-gevinst",
+      "pop:1-5:2030"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Behold Hovden, og finn pengene et annet sted i oppvekst",
+     "gives": "Bygda beholder barnehagen, og dere får se om barnetallet øker.",
+     "costs": "Skoler, kultur eller andre barnehager får mindre.",
+     "facts": [
+      "spar-likevel",
+      "pop:1-5:2030"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal helse spare fra 2028?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunestyret har satt summen, men ikke tiltakene.",
+    "facts": [
+     "helsekutt"
+    ]
+   },
+   "options": [
+    {
+     "field": "Samarbeid",
+     "title": "Lag en felles legetjeneste med Masfjorden",
+     "gives": "Kan gi større fagmiljø og færre vakter på hver lege.",
+     "costs": "Reisen til legen kan bli lengre, og det er usikkert hvor mye dere sparer.",
+     "facts": [
+      "helsekutt"
+     ]
+    },
+    {
+     "field": "Organisering",
+     "title": "Samle hjemmesykepleien på én base",
+     "gives": "Kan gjøre dere mindre sårbare når noen er syke, og gi mindre bruk av vikarer.",
+     "costs": "Noen ansatte får lengre vei til første bruker, og brukere kan møte flere ulike folk.",
+     "facts": [
+      "base",
+      "base-ulempe"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Bruk digitalt tilsyn og alarmer der det kan spare reiser",
+     "gives": "Kan gi ansatte mer tid til dem som trenger pleie.",
+     "costs": "Helse har ikke folk å avse til innføringen. Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "tekno"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvor skal de nye omsorgsboligene ligge?",
+   "when": "Før byggingen som er planlagt i 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Planen har store summer til bygg i pleie og omsorg og et eget helsebygg i 2030. Fagmiljøet anbefaler Dalsøyra, men kostnadene var ikke regnet ut i oktober 2026. Kommunen venter at gjelden vokser mye, men holder seg under kommunens eget tak.",
+    "facts": [
+     "bygg",
+     "omsorgvalg",
+     "ukjent",
+     "gjeld"
+    ]
+   },
+   "options": [
+    {
+     "field": "Omsorg",
+     "title": "Bygg på Dalsøyra, og utvid sykehjemmet i Eivindvik",
+     "gives": "Kan gi flere deler av kommunen kortere vei.",
+     "costs": "Kan bli mer sårbart om natta enn å samle alt ved sykehjemmet.",
+     "facts": [
+      "omsorgvalg",
+      "natt"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Bygg alt ved sykehjemmet i Eivindvik",
+     "gives": "Kan gi ett sterkt fagmiljø og størst innsparing i driften over tid.",
+     "costs": "Flere får lang vei, og det kan bli vanskelig å finne nok ansatte der.",
+     "facts": [
+      "alt1"
+     ]
+    },
+    {
+     "field": "Prioritering",
+     "title": "La visningsbygget på Gulatinget vente til omsorgen er avklart",
+     "gives": "Kan gi mindre lån mens de store helsebyggene planlegges.",
+     "costs": "Kommunestyret har nettopp flyttet bygget fram til 2028, og fylkeskommunen er byggherre.",
+     "facts": [
+      "gulating",
+      "gulating-fylke"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har lest kommunens egen gjengivelse av budsjettvedtaket, ikke møteprotokollen.",
+  "Vi har ikke lest saken om Hovden fra desember 2026. Den ligger i en portal vi ikke leser. Vi vet ikke hvor mange ledige plasser Dalsøyra har.",
+  "Vi har ikke funnet hva kommunestyret bestemte om omsorgsboligene høsten 2026."
+ ],
+ "own_facts": {
+  "res": {
+   "source": "sam",
+   "statement": "Etter kommunestyrets vedtak 10. desember 2026 er netto driftsresultat budsjettert til et underskudd på flere titalls millioner kroner i 2027.",
+   "quotes": [
+    "Kommunestyret sitt vedtak i budsjettsaka PS 115/2026 den 10.12.2026:",
+    "Etter handsaming i kommunestyret er netto driftsresultat blitt som følgjande:",
+    "2027: Netto negativt driftsresultat på om lag kr 27,145 mill."
+   ]
+  },
+  "fond": {
+   "source": "ved",
+   "statement": "I 2027 er bruken av disposisjonsfond nesten like stor som underskuddet i netto driftsresultat.",
+   "quotes": [
+    "| Rekneskap 2025 | Opph. budsjett 2026 | Rev. budsjett 2026 | Øk.plan 2027 | Øk.plan 2028 | Øk.plan 2029 | Øk.plan 2030",
+    "Netto driftsresultat | 24 428 | 10 210 | 9 775 | 27 145 | -12 718 | 3 747 | -23 300",
+    "Bruk av disposisjonsfond | -38 926 | -53 710 | -11 739 | -26 485 | 0 | -3 287 | 0"
+   ]
+  },
+  "fondmal": {
+   "source": "utv",
+   "statement": "Kommunen venter at disposisjonsfondet i 2027 er mindre enn ett prosentpoeng over målet på tjue prosent av inntektene.",
+   "quotes": [
+    "Etter kommunestyret sitt vedtak blir utviklinga av frie disposisjonsfond i % av brutto driftsinntekter:",
+    "Indikatornavn | Målsetting | Økonomiplan 2027 | Økonomiplan 2030",
+    "Disposisjonsfond i % av brutto driftsinntekter | 20,0 % | 20,7 % | 26,7 %"
+   ]
+  },
+  "snitt": {
+   "source": "utv",
+   "statement": "Snittet for netto driftsresultat i årene 2027 til 2030 er lavere enn kommunens mål på en prosent.",
+   "quotes": [
+    "Gjennomsnitt for åra 2027-2030 er etter kommunestyret sitt vedtak er 0,16%, dette er lågare enn det måltalet kommunen har sett på 1%."
+   ]
+  },
+  "helsekutt": {
+   "source": "hel",
+   "statement": "Kommunestyret vedtok i desember 2026 et generelt kutt på fem millioner kroner i helse fra 2028, i tillegg til kuttene som lå der. Vedtaket nevner samarbeid med Masfjorden om legetjenester.",
+   "quotes": [
+    "KS vedtak: Generelt kutt i Helse i tillegg til det som ligg inne i tabellen. 5 mill. frå 2028 (sambarbeid på legetenester etc. med Masfjorden)"
+   ]
+  },
+  "admkutt": {
+   "source": "sam",
+   "statement": "Kommunestyret vedtok et generelt kutt på to millioner kroner i administrasjon og økonomi fra 2028.",
+   "quotes": [
+    "Generelt kutt i adm. og økonomi, 2 mill frå 2028."
+   ]
+  },
+  "hovden": {
+   "source": "hor",
+   "statement": "Kommunen foreslår å avvikle Hovden barnehage og samle tilbudet i Dalsøyra barnehage. Høringsfristen er 12. januar 2027, og avgjørelsen er ikke tatt.",
+   "quotes": [
+    "Gulen kommune sender framlegget om å avvikle Hovden barnehage og samle barnehagetilbodet i Dalsøyrakrinsen i Dalsøyra barnehage på offentleg høyring. Fristen for å kome med innspel er 12.01.2027.",
+    "Kommunestyret skal ta endeleg stilling til ei eventuell avvikling av Hovden barnehage etter høyringa."
+   ]
+  },
+  "hovden-bud": {
+   "source": "hor",
+   "statement": "Tiltaket ligger som innsparing i det vedtatte budsjettet og økonomiplanen.",
+   "quotes": [
+    "Tiltaket er lagt inn som ei innsparing i kommunestyret sitt vedtekne budsjett og handlings- og økonomiplan."
+   ]
+  },
+  "spar-likevel": {
+   "source": "opp",
+   "statement": "Hvis endringen i barnehagene ikke gir ventet effekt, skal innsparingen likevel tas i andre tiltak i oppvekst og kultur.",
+   "quotes": [
+    "Dersom strukturendringa ikkje gir den føresette økonomiske effekten, skal det budsjetterte innsparingsbeløpet likevel realiserast. Innsparinga skal då fordelast på andre tiltak innanfor rammeområdet oppvekst og kultur."
+   ]
+  },
+  "bhg-gevinst": {
+   "source": "opp",
+   "statement": "Kommunen mener færre og større barnehager kan gi mer fleksibel organisering og mindre behov for vikarer.",
+   "quotes": [
+    "Ei samling av drifta i færre og større einingar kan gi større fleksibilitet i organiseringa av barnegrupper og personalressursar. Dette kan redusere behovet for vikarbruk"
+   ]
+  },
+  "skatt": {
+   "source": "adm",
+   "statement": "Budsjettet har penger til ny taksering. Kommunen venter økt eiendomsskatt fra 2028, blant annet fra strømnett, næring, boliger og fritidsboliger.",
+   "quotes": [
+    "Dette vil føre til auka inntekter på eigedomsskatt i åra 2028-2030",
+    "18760- kraftnett og næringseigedom m.m. | 3 085 000",
+    "18780- Bustader | 1 387 000"
+   ]
+  },
+  "havbruk": {
+   "source": "sam",
+   "statement": "Kommunen skriver at svingningene i resultatet skyldes at utbetalingene fra havbruk varierer mye fra år til år.",
+   "quotes": [
+    "Variasjonane i resultat skuldast store variasjonar frå år til år knytt til utbetaling av havbruksinntekter."
+   ]
+  },
+  "sparing": {
+   "source": "dir",
+   "statement": "Kommunedirektøren skriver at sparepengene tar slutt hvis kommunen hvert år bruker mer på drift enn den får inn.",
+   "quotes": [
+    "Men dersom vi kvart år bruker meir på drift enn vi får inn, vil sparepengane etter kvart ta slutt."
+   ]
+  },
+  "ledige": {
+   "source": "dir",
+   "statement": "Pleie og omsorg hadde tolv ledige stillinger i oktober 2026.",
+   "quotes": [
+    "Status i oktober var at pleie og omsorgstenesta hadde tolv ledige stillingar."
+   ]
+  },
+  "omsorgvalg": {
+   "source": "dir",
+   "statement": "Administrasjonen anbefaler å utvide sykehjemmet i Eivindvik og lage omsorgsboliger med hjelp hele døgnet på Dalsøyra. Kommunestyret avgjør.",
+   "quotes": [
+    "Administrasjonen har tilrådd å ruste opp sjukeheimen i Eivindvik og auke frå 24 til 30 plassar, og å utvikle 18 Omsorg+-bustader på Dalsøyra.",
+    "Det er kommunestyret som avgjer kva løysingar kommunen skal gå vidare med."
+   ]
+  },
+  "gjeld": {
+   "source": "utv",
+   "statement": "Kommunen venter at netto lånegjeld vokser fra om lag halvparten av inntektene i 2025 til over åtti prosent i 2030. Taket er nitti prosent.",
+   "quotes": [
+    "Jamfør kommunestyret sitt vedtak vert utviklinga av netto lånegjeld i % av brutto driftsinntekter slik:",
+    "Gulen | 44,6 % | 49,8 % | 46,2 % | 50,1 % | 61,4 % | 65,8 % | 72,1 % | 76,6 % | 81,4 %",
+    "Måltal for Gulen kommune er under 90%."
+   ]
+  },
+  "skolekutt": {
+   "source": "opp",
+   "statement": "Rammen til skolene blir mindre når kommunen innfører en tildelingsmodell. Innsparingen er størst fra 2028, og økt statlig tilskudd er trukket fra.",
+   "quotes": [
+    "Beskriving tiltak | Avdeling | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Innføring av tildelingsmodellen Lenke åpnes i sprettoppvindu | Oppvekst og kultur | -62 | -2 512 | -2 512 | -2 512",
+    "Denne auken vert trekt frå totalsummen i tildelingsmodellen"
+   ]
+  },
+  "bygg": {
+   "source": "inv",
+   "statement": "Planen har store summer til nybygg i pleie og omsorg fram til 2029 og penger til et helsebygg i 2030.",
+   "quotes": [
+    "Det er sett av kr 115 mill. til nybygg innan pleie og omsorg i 2026–2029 og kr 74 mill. til Helsebygg 2030."
+   ]
+  },
+  "ukjent": {
+   "source": "utg",
+   "statement": "Kostnadene for alternativet på Dalsøyra var ikke regnet ut i utredningen fra oktober 2026.",
+   "quotes": [
+    "kostnadene er ikkje rekna ut"
+   ]
+  },
+  "natt": {
+   "source": "utg",
+   "statement": "Utredningen mener Dalsøyra er mer sårbart om natta enn alternativet i Eivindvik, men kan gi kortere vei for større deler av kommunen.",
+   "quotes": [
+    "meir sårbar løysing på natt enn alternativ 1",
+    "kan gje betre geografisk nærleik for større delar av kommunen"
+   ]
+  },
+  "alt1": {
+   "source": "utg",
+   "statement": "Utredningen mener bygging ved sykehjemmet kan gi størst gevinst i driften, men lengre avstand for noen og vansker med å finne ansatte.",
+   "quotes": [
+    "kan gje størst driftsgevinst over tid",
+    "større avstand for enkelte brukarar, pårørande og tilsette",
+    "Kan bli utfordrande å rekruttere til denne potensielt store arbeidsstaden"
+   ]
+  },
+  "base": {
+   "source": "utg",
+   "statement": "Utredningen mener større grupper i hjemmesykepleien gjør tjenesten mindre sårbar ved sykdom og mindre avhengig av vikarer.",
+   "quotes": [
+    "redusert sårbarhet ved sjukedom og fråvær.",
+    "mindre avhengig av dyre vikarar og overtidsvakter"
+   ]
+  },
+  "base-ulempe": {
+   "source": "utg",
+   "statement": "Ulempene med én base er lengre reise til første bruker i noen tilfeller, og at ansatte må kjenne flere brukere.",
+   "quotes": [
+    "det nokre tilfelle vil det verte lengre reisetid frå basen til første pasient i heimesjukepleien.",
+    "personellet må bil kjent med fleire tenestemottakarar"
+   ]
+  },
+  "tekno": {
+   "source": "hel",
+   "statement": "Kommunen skriver at det er vanskelig å frigjøre helsepersonell til å innføre velferdsteknologi, fordi den ikke får tak i vikarer.",
+   "quotes": [
+    "Det er vanskeleg å frigjere helsepersonellet vi må stille med i slike prosjekt, sidan vi ikkje klarer å skaffe vikarar for driftsoppgåvene."
+   ]
+  },
+  "gulating": {
+   "source": "sam",
+   "statement": "Kommunestyret tok visningsbygget på Gulatinget inn igjen i investeringene i 2028.",
+   "quotes": [
+    "Gulatinget skal takast inn igjen på investeringsbudsjettet og førast inn i økonomiperioden i 2028. Ved eventuelle låneopptak til visningsbygg må kommunen ta høgde for renter og avdrag."
+   ]
+  },
+  "gulating-fylke": {
+   "source": "inv",
+   "statement": "Vestland fylkeskommune skal være byggherre. Prosjektet har foreløpig ikke fått penger fra staten.",
+   "quotes": [
+    "Prosjektet har førebels ikkje oppnådd statleg finansiering",
+    "Vestland fylkeskommune vert byggherre for prosjektet"
+   ]
+  }
+ },
+ "own_sources": {
+  "sam": {
+   "publisher": "Gulen kommune",
+   "title": "Handlings- og økonomiplan 2027–2030 med budsjett 2027, samandrag med kommunestyrets vedtak 10. desember 2026",
+   "url": "https://pub.framsikt.net/2027/gulen/bm-2027-ks_vedtak#/generic/summary/ceosum",
+   "read_on": "2026-12-30"
+  },
+  "ved": {
+   "publisher": "Gulen kommune",
+   "title": "Budsjettvedtak, handlings- og økonomiplan 2027–2030 etter kommunestyrets vedtak 10. desember 2026",
+   "url": "https://pub.framsikt.net/2027/gulen/bm-2027-ks_vedtak#/generic/summary/budprp",
+   "read_on": "2026-12-30"
+  },
+  "utv": {
+   "publisher": "Gulen kommune",
+   "title": "Økonomisk utvikling i planperioden, handlings- og økonomiplan 2027–2030",
+   "url": "https://pub.framsikt.net/2027/gulen/bm-2027-ks_vedtak#/generic/summary/prfrev",
+   "read_on": "2026-12-30"
+  },
+  "adm": {
+   "publisher": "Gulen kommune",
+   "title": "Politisk og administrativ styring, handlings- og økonomiplan 2027–2030",
+   "url": "https://pub.framsikt.net/2027/gulen/bm-2027-ks_vedtak#/budsa/orgstructuremain/1",
+   "read_on": "2026-12-30"
+  },
+  "opp": {
+   "publisher": "Gulen kommune",
+   "title": "Oppvekst og kultur, handlings- og økonomiplan 2027–2030",
+   "url": "https://pub.framsikt.net/2027/gulen/bm-2027-ks_vedtak#/budsa/orgstructuremain/2",
+   "read_on": "2026-12-30"
+  },
+  "hel": {
+   "publisher": "Gulen kommune",
+   "title": "Helse og omsorg, handlings- og økonomiplan 2027–2030",
+   "url": "https://pub.framsikt.net/2027/gulen/bm-2027-ks_vedtak#/budsa/orgstructuremain/3",
+   "read_on": "2026-12-30"
+  },
+  "inv": {
+   "publisher": "Gulen kommune",
+   "title": "Investeringer, handlings- og økonomiplan 2027–2030",
+   "url": "https://pub.framsikt.net/2027/gulen/bm-2027-ks_vedtak#/generic/summary/investmentplan",
+   "read_on": "2026-12-30"
+  },
+  "hor": {
+   "publisher": "Gulen kommune",
+   "title": "Høring: forslag om avvikling av Hovden barnehage",
+   "url": "https://www.gulen.kommune.no/artikkel/hoeyring---framlegg-om-avvikling-av-hovden-barnehage",
+   "read_on": "2026-12-30"
+  },
+  "dir": {
+   "publisher": "Gulen kommune",
+   "title": "Kommunedirektøren orienterer, november 2026",
+   "url": "https://www.gulen.kommune.no/artikkel/kommunedirektoeren-orienterer---november-2026",
+   "read_on": "2026-12-30"
+  },
+  "utg": {
+   "publisher": "Gulen kommune",
+   "title": "Utredning av framtidig struktur i helse og omsorg, oktober 2026",
+   "url": "https://aimblob.blob.core.windows.net/aimfiles/af211605-cb43-4aa3-aa5b-a5d9e03a4cd7.pdf",
+   "read_on": "2026-12-30"
+  }
+ },
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ }
+}

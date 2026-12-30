@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "kommunedirektørens forslag til budsjett for 2027 og økonomiplan 2027–2030",
@@ -21,7 +21,7 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "Kommunedirektøren foreslo innsparinger fordi inntektene vokser mindre enn lønn og priser. To ledige stillinger i administrasjonen er ikke lyst ut, og det kuttes litt i årsverk i flere sektorer.",
+   "text": "Kommunedirektøren foreslo innsparinger fordi inntektene vokser mindre enn lønn og priser. To ledige stillinger i administrasjonen er ikke lyst ut. Sammen med mindre kutt i flere sektorer blir det flere årsverk.",
    "facts": [
     "f-realfall",
     "f-stillinger"
@@ -107,7 +107,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Fedje har {pop:all:2026} innbyggere og egne leger på legevakt hele døgnet. Ferja er eneste vei til fastlandet. Begge deler bør med i et svar.",
+    "text": "Fedje har {pop:all:2026} innbyggere og egne leger på legevakt hele døgnet. Ferja er eneste vei til fastlandet.",
     "facts": [
      "pop:all:2026",
      "f-legevakt",
@@ -128,7 +128,7 @@
    ]
   },
   {
-   "title": "Kommunen trenger vekst, men veksten er usikker",
+   "title": "SSB venter flere innbyggere, men veksten er usikker",
    "kind": "analyse",
    "text": "SSB venter {pop:all:2030} innbyggere i 2030, mot {pop:all:2026} ved starten av 2026. Forslaget viser at folketallet gikk ned i første halvår 2026. Kommunedirektøren vil ikke regne med at nye flyktninger gir samme vekst som før.",
    "facts": [
@@ -139,9 +139,9 @@
    ]
   },
   {
-   "title": "Skolen sparer på fravær som den kan få mer av",
+   "title": "Sparingen på skolen kan gi mer fravær",
    "kind": "analyse",
-   "text": "Forslaget lar stillinger på skolen stå ledige ved fravær i 2027. Kommunen skriver selv at det kan gi mer fravær og at skolens budsjett kan sprekke. Sykefraværet var allerede over kommunens mål i 2025.",
+   "text": "Forslaget lar stillinger på skolen stå ledige ved fravær i 2027. Kommunen skriver selv at det i ytterste fall kan gi mer fravær, og at skolens budsjett kan sprekke. Sykefraværet i hele kommunen var over målet i 2025.",
    "facts": [
     "f-skole",
     "f-sprekk",
@@ -155,11 +155,13 @@
    "when": "Når svarene på søknadene er klare",
    "why": {
     "kind": "analyse",
-    "text": "Reserven var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Dere har noe å gå på, men pengene kan brukes én gang.",
+    "text": "Reserven var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Men budsjettet for 2026 bruker rundt fem av de nær tretten millionene i fondet.",
     "facts": [
      "key:free_reserve:2025",
      "land:free_reserve:2025",
-     "f-sok"
+     "f-sok",
+     "f-fond26",
+     "f-fond25"
     ]
    },
    "options": [
@@ -247,7 +249,7 @@
      "field": "Samarbeid",
      "title": "Foreslå flere faste avtaler med nabokommunene",
      "gives": "Kan gi større fagmiljøer og la Fedje fortsette som egen kommune.",
-     "costs": "Dere styrer mindre selv, og avtaler kan sies opp.",
+     "costs": "Dere styrer mindre selv.",
      "facts": [
       "f-ppt",
       "nou12"
@@ -268,7 +270,7 @@
  ],
  "unsure": [
   "Kommunestyret skulle behandle budsjettet 10. desember 2026. Vi har ikke funnet vedtaket og vet ikke hva som ble endret.",
-  "SSB viser overskudd i 2025. Kommunedirektøren skriver at kommunen leverte feil tall, og at året gikk litt i minus. Vi bruker ikke SSBs tall her.",
+  "SSBs tall på siden viser overskudd i 2025. Det stemmer ikke, skriver kommunen i budsjettforslaget for 2027: Den leverte feil regnskapstall, og året gikk i realiteten litt i minus.",
   "Vi har ikke funnet om Helsedirektoratet har svart på søknaden, eller en forklaring på hva Fedje-modellen er.",
   "Forslaget ble laget før Stortinget vedtok statsbudsjettet. Vi har ikke sett tallene regnet på nytt etterpå."
  ],
@@ -282,9 +284,10 @@
   },
   "f-stillinger": {
    "source": "bud",
-   "statement": "To ledige administrative stillinger er ikke lyst ut. Det er også mindre kutt i årsverk i flere sektorer.",
+   "statement": "To ledige administrative stillinger er ikke lyst ut. Det er også mindre kutt i årsverk i flere sektorer. Til sammen blir det flere årsverk.",
    "quotes": [
-    "To heile vakante administrative stillingar er ikkje lyste ut. I tillegg er det gjort mindre reduksjonar i årsverk innan fleire sektorar."
+    "To heile vakante administrative stillingar er ikkje lyste ut. I tillegg er det gjort mindre reduksjonar i årsverk innan fleire sektorar.",
+    "Kvar for seg kan desse reduksjonane sjå avgrensa ut, men samla utgjer dei fleire årsverk."
    ]
   },
   "f-folge": {
@@ -304,7 +307,7 @@
   },
   "f-fond26": {
    "source": "bud",
-   "statement": "Underskuddet i budsjettet for 2026 dekkes i hovedsak av disposisjonsfondet.",
+   "statement": "Underskuddet i budsjettet for 2026 dekkes i hovedsak av disposisjonsfondet. Budsjettet bruker litt over fem millioner kroner av det.",
    "quotes": [
     "Bruk av disposisjonsfond                              5 195        70"
    ]
@@ -454,6 +457,14 @@
    "statement": "Ferja er den eneste veien til fastlandet for innbyggerne på Fedje, skriver kommunen.",
    "quotes": [
     "Ho er den einaste vegen vår til fastlandet, me har ikkje eit alternativ."
+   ]
+  },
+  "f-fond25": {
+   "source": "am",
+   "statement": "Disposisjonsfondet var nær tretten millioner kroner ved utgangen av 2025.",
+   "quotes": [
+    "Disposisjonsfond Fedje Kommune R 2025 R 2024 R 2023 R 2022",
+    "Disposisjonsfond 12 922 11 134 8 033 8 444"
    ]
   }
  },

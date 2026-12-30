@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "kommunedirektørens forslag til budsjett for 2027 og økonomiplan 2027–2030",
@@ -12,11 +12,11 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "I forslaget vokser gjelden langt over deres eget mål. Fondet er tomt, og en skole står i fare.",
+  "text": "I forslaget vokser gjelden langt over deres eget mål, og en skole kan bli lagt ned.",
   "facts": [
    "g-gjeld",
+   "g-lan",
    "g-mal",
-   "g-tomt",
    "g-fot"
   ]
  },
@@ -63,16 +63,16 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Prosjektet er om lag tre firedeler av investeringene i forslaget. Byggelånsrenten er ført i driften.",
+    "text": "Prosjektet er om lag tre firedeler av investeringene i forslaget. Forslaget regner også med nær to hundre millioner kroner i tilskudd fra andre til investeringene.",
     "facts": [
      "g-omsorg",
      "g-inv",
-     "g-byggelan"
+     "g-tilskudd"
     ]
    }
   },
   {
-   "title": "Oppvekst får mindre, helse og omsorg får mer",
+   "title": "Oppvekst får mindre i 2030, helse og omsorg får mer",
    "when": "2027 til 2030",
    "status": "foreslått",
    "until": null,
@@ -85,7 +85,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Skolen skal ned med rundt tre årsverk. Kommunen skriver selv at det kan gi brudd på krav om tidlig innsats og tilpasset opplæring.",
+    "text": "Skolen skal i forslaget ned med rundt tre årsverk. Kommunen skriver selv at det kan gi brudd på krav om tidlig innsats og tilpasset opplæring.",
     "facts": [
      "g-larar"
     ]
@@ -106,18 +106,18 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Osterøy har {pop:all:2026} innbyggere. Ta spørsmålet med når dere avgjør byggesaken.",
+    "text": "Osterøy har {pop:all:2026} innbyggere. Høringsfristen faller nær tiden da byggesaken skal opp til behandling.",
     "facts": [
      "pop:all:2026",
-     "nou12",
-     "g-tun"
+     "nou-frist",
+     "g-tid"
     ]
    }
   }
  ],
  "patterns": [
   {
-   "title": "Lånene vokser raskere enn evnen til å tåle dem",
+   "title": "Lav gjeld i 2025, men små sparepenger",
    "kind": "analyse",
    "text": "Gjelden var lavere enn i landet i 2025, med {key:net_loan_debt:2025} prosent av inntektene mot {land:net_loan_debt:2025}. Men sparepengene var {key:free_reserve:2025} prosent, mot {land:free_reserve:2025}. I kommunedirektørens forslag øker netto finansutgifter med over tretti millioner kroner fra 2027 til 2030.",
    "facts": [
@@ -131,7 +131,7 @@
   {
    "title": "Færre barn gir ikke like store innsparinger",
    "kind": "analyse",
-   "text": "SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. Kommunen skriver at flere skoler og barnehager gjør det vanskelig å spare i takt med barnetallet. Oppvekst får likevel lavere ramme i forslaget.",
+   "text": "SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. Kommunen skriver at flere skoler og barnehager gjør det vanskelig å spare i takt med barnetallet. Oppvekst får likevel lavere ramme i 2030 enn i 2026 i forslaget.",
    "facts": [
     "pop:6-15:2030",
     "pop:6-15:2026",
@@ -140,7 +140,7 @@
    ]
   },
   {
-   "title": "Hjemmetjenesten vokser før bygget er klart",
+   "title": "Hjemmetjenesten vokser, men får ikke dekket hele behovet",
    "kind": "analyse",
    "text": "Hjemmetjenesten fikk sju flere stillinger i 2026. Behovet for fire årsverk til i 2027 er ikke dekket i forslaget. SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026.",
    "facts": [
@@ -187,19 +187,20 @@
     },
     {
      "field": "Teknologi",
-     "title": "Prøv velferdsteknologi i dagens sykehjem og betal for noen som følger den opp",
-     "gives": "Kan vise hva som faktisk avlaster de ansatte før dere bygger.",
+     "title": "Bruk mer velferdsteknologi i dagens sykehjem, og betal for noen som følger den opp",
+     "gives": "Kan vise hva som avlaster de ansatte før dere bygger.",
      "costs": "En halv stilling til dette er ikke dekket. Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
      "facts": [
       "g-digi",
-      "g-tek"
+      "g-tek",
+      "g-bruk"
      ]
     }
    ]
   },
   {
    "title": "Skal Fotlandsvåg skule legges ned?",
-   "when": "Når tiltakene i budsjettet behandles",
+   "when": "Hvis det ikke alt er avgjort i budsjettvedtaket",
    "why": {
     "kind": "analyse",
     "text": "Nedleggelse står på listen over tiltak som krever politisk vedtak. Sier dere nei, må dere ifølge kommunen finne andre innsparinger.",
@@ -223,7 +224,7 @@
      "field": "Bygg",
      "title": "Legg ned skolen, med skyss og bygg i regnestykket",
      "gives": "Kan gi nær to millioner kroner i lavere utgifter i 2027, ifølge kommunens liste.",
-     "costs": "Noen barn kan få lengre vei, og bygda kan miste et møtested.",
+     "costs": "Noen barn kan få lengre vei.",
      "facts": [
       "g-fot"
      ]
@@ -231,8 +232,8 @@
     {
      "field": "Organisering",
      "title": "Se skole- og barnehagebygg samlet før dere velger",
-     "gives": "Kan gi én plan for alle byggene.",
-     "costs": "Innsparingen kommer senere. Barnehagene skal først utredes i 2027.",
+     "gives": "Kan gi en samlet plan.",
+     "costs": "Innsparingen kommer senere. Barnehagestrukturen er foreslått utredet først i 2027.",
      "facts": [
       "g-bhg",
       "g-struktur"
@@ -245,7 +246,7 @@
    "when": "Våren 2027",
    "why": {
     "kind": "analyse",
-    "text": "Fondet var tomt ved utgangen av 2024. Kommunedirektøren skriver at resten av underskuddet fra det året må dekkes i 2026 for å unngå ROBEK, statens liste over kommuner i økonomisk ubalanse.",
+    "text": "Fondet var tomt ved utgangen av 2024, og underskuddet for 2025 skal hentes inn i 2027. Kommunedirektøren skriver at resten av underskuddet fra 2024 må dekkes i 2026 for å unngå ROBEK, statens liste over kommuner i økonomisk ubalanse.",
     "facts": [
      "g-tomt",
      "g-robek"
@@ -254,8 +255,8 @@
    "options": [
     {
      "field": "Økonomi",
-     "title": "Sett av penger fra Havbruksfondet når de kommer",
-     "gives": "Kan bygge opp sparepenger uten nye kutt.",
+     "title": "Sett av inntekter fra havbruk når de kommer",
+     "gives": "Kan bygge opp sparepenger.",
      "costs": "Kommunen har senket sitt anslag for disse inntektene. Driften får mindre når pengene spares.",
      "facts": [
       "g-havbruk"
@@ -284,7 +285,7 @@
   }
  ],
  "unsure": [
-  "Vi har ikke funnet heradsstyrets vedtak om budsjettet for 2027. Formannskapets protokoll fra 18. november 2026 ligger i en saksportal vi ikke leser.",
+  "Vi har ikke funnet heradsstyrets vedtak om budsjettet for 2027. Formannskapets protokoll ligger i en saksportal vi ikke leser.",
   "Vi har ikke lest skolebruksplanen, som skal beskrive følgene av å legge ned Fotlandsvåg skule.",
   "Kommunen skriver at listen med tiltak ikke er lagt inn i budsjettet, men også at tiltak som velges bort, må erstattes. Vi vet ikke om budsjettet går opp uten dem."
  ],
@@ -335,14 +336,6 @@
    "quotes": [
     "Netto finansutgifter | 59 509 | 67 650 | 70 765 | 86 215 | 87 815 | 102 415",
     "| Rekneskap 2025 | Opph. budsjett 2026 | Øk.plan 2027 | Øk.plan 2028 | Øk.plan 2029 | Øk.plan 2030"
-   ]
-  },
-  "g-byggelan": {
-   "source": "kom",
-   "statement": "Byggelånsrenten for Omsorg+ er ført i driften i økonomiplanen. Avdragene øker til 2030 blant annet på grunn av byggingen.",
-   "quotes": [
-    "Byggjelånsrenta på Omsorg + prosjektet er ført i drifta, i økonomiplanen.",
-    "I åra frå 2027 til 2030 vil avdragsutgiftene auke grunna høgare investeringsnivå mellom anna bygginga av Omsorg +."
    ]
   },
   "g-rammer": {
@@ -488,6 +481,30 @@
    "statement": "Kommunen har et betydelig etterslep på vedlikehold. Den skriver at utsettelse kan gjøre utbedringene dyrere.",
    "quotes": [
     "Det er framleis eit betydeleg vedlikehaldsetterslep, og når naudsynt vedlikehald må utsetjast over tid, aukar risikoen for at mindre tiltak utviklar seg til meir omfattande og kostbare utbetringar."
+   ]
+  },
+  "g-lan": {
+   "source": "kom",
+   "statement": "Lånegjelden uten formidlingslån går i forslaget fra litt over åtte hundre millioner kroner ved utgangen av 2026 til nær halvannen milliard ved utgangen av 2030.",
+   "quotes": [
+    "Lånegjeld eksl formidlingslån | 2026 | 2027 | 2028 | 2029 | 2030",
+    "Lånegjeld 31.12 | 828 234 | 985 532 | 1 371 292 | 1 452 092 | 1 475 232"
+   ]
+  },
+  "g-tilskudd": {
+   "source": "inv",
+   "statement": "Investeringsplanen i forslaget regner med nær to hundre millioner kroner i tilskudd fra andre, fordelt på 2027 og 2029.",
+   "quotes": [
+    "Tilskudd fra andre | -79 872 | 0 | -119 800 | 0",
+    "Oversikt Investering og finansiering",
+    "Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030"
+   ]
+  },
+  "g-bruk": {
+   "source": "hos",
+   "statement": "Osterøytunet bruker alt velferdsteknologi og satser videre på den.",
+   "quotes": [
+    "Osterøytunet nyttar velferdsteknologi som ein del av tenestetilbodet, og satsar vidare på teknologi som kan bidra til auka tryggleik, meistring og kvalitet i tenestene."
    ]
   }
  },
