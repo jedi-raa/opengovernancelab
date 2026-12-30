@@ -63,7 +63,14 @@ def test_an_arrow_in_the_list_of_kommuner_opens_it_and_does_not_choose():
 const press = (key, more) => { let opened = 0, stopped = 0; askFirst({ key, ...more, target: { showPicker: () => opened++ }, preventDefault: () => stopped++ }); return [opened, stopped]; };
 console.log(JSON.stringify([press("ArrowDown"), press("ø"), press("Tab"), press("Enter"), press("a", { ctrlKey: true })]));""")
     assert got == [[1, 1], [1, 1], [0, 0], [0, 0], [0, 0]]
-    assert _file("kommune.js").count("onkeydown: askFirst") == 1 and _file("tilstand.js").count("onkeydown: askFirst") == 1
+    assert _file("kommune.js").count("onkeydown: askFirst") == 1
+
+
+def test_the_kommune_is_chosen_in_the_menu_and_not_once_more_beside_the_map():
+    """The owner on 30 December 2026: the main menu already has "Velg kommune"."""
+    assert 'lockSel("lock3")' in _file("kart-filter.js"), "the menu has the list"
+    rail = _file("tilstand.js")
+    assert "Din kommune" not in rail and "lockTo(" not in rail
 
 
 def test_the_names_stay_when_a_table_is_moved_on_a_phone():

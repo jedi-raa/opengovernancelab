@@ -903,21 +903,6 @@ td .kib {
   line-height: 1.18;
   overflow-wrap: anywhere;
 }
-@media (min-width: 761px) {
-  #asp:has(#mea):has(#home) {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-top: 9px;
-  }
-  #asp:has(#mea):has(#home) > .chips {
-    grid-column: 1/-1;
-  }
-  #asp:has(#mea):has(#home) > div {
-    margin: 0;
-    min-width: 0;
-  }
-}
 #abt b {
   font-weight: 600;
   color: var(--ink);
