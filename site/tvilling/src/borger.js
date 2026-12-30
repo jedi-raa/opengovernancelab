@@ -56,7 +56,7 @@ function lifeSurface() {
         still: 1,
         size: e.s.length,
         ai: 1,
-        links: [null, LIFE?.neg?.[e.id] ? NEGU : null],
+        links: [null, null], // SSB's article on how many is a source, and stands with the figure: it is not where the reader should go
       };
     }),
     kinds: SEG.map((s, i) => [s[0], PHC[i]]),
@@ -217,16 +217,20 @@ function lifeSurface() {
     ],
     facts: (r) =>
       [
+        [REALH, realNow(r.liv)],
         ["Det jeg trenger", r.e.b.join(". ")],
         ["Hvor mange", cntSay(r.e)],
         negOf(r.e)
           ? [
               "Skjedde siste år",
-              NEGA.map((a, i) => (negOf(r.e)[i + 1] == null ? null : a + ": " + nf(negOf(r.e)[i + 1]) + " %"))
-                .filter(Boolean)
-                .join(", ") +
-                ". SSB, " +
-                LIFE.negy,
+              el(
+                "span",
+                {},
+                NEGA.map((a, i) => (negOf(r.e)[i + 1] == null ? null : a + ": " + nf(negOf(r.e)[i + 1]) + " %"))
+                  .filter(Boolean)
+                  .join(", ") + ". ",
+                out(NEGU, "SSB om hvor mange, " + LIFE.negy),
+              ),
             ]
           : [],
         ["Forslaget", fixAt(r.liv)[0] + ". " + fixAt(r.liv)[1]],
