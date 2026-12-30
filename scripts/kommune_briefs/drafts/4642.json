@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "formannskapets tilråding til budsjett for 2027 og økonomiplan 2027–2030",
@@ -8,7 +8,7 @@
  "written_on": "2026-12-30",
  "headline": {
   "kind": "analyse",
-  "text": "Lærdal mangler tomter, og staten vil utrede flomsikringen på nytt.",
+  "text": "Lærdal har få eller ingen nye boligtomter, og flomsikringen må gjennom en ny statlig utredning.",
   "facts": [
    "tomter",
    "kvu"
@@ -24,7 +24,7 @@
   },
   {
    "kind": "fakta",
-   "text": "NVE vil utrede flomsikringen av Lærdalsøyri på nytt. Det er ikke avgjort om prosjektet skal gjennomføres. Kommunen har samtidig lite eller ingen tilgang på nye boligtomter.",
+   "text": "NVE skal utrede flomsikringen av Lærdalsøyri grundigere. Det er ikke avgjort om prosjektet skal gjennomføres. Kommunen har samtidig lite eller ingen tilgang på nye boligtomter.",
    "facts": [
     "kvu",
     "tomter"
@@ -32,22 +32,23 @@
   },
   {
    "kind": "analyse",
-   "text": "I 2027 bør dere avgjøre hva som skal bygges først når gjelden er over kommunens egen grense. Dere bør også avgjøre hvordan omsorgen skal klare seg med færre hender.",
+   "text": "I 2027 bør dere avgjøre hva som skal bygges først når tilrådingen har en gjeld over kommunens egen grense. Dere bør også avgjøre hvordan omsorgen skal legges om når det er vanskelig å få fagfolk.",
    "facts": [
     "gjeld",
-    "omstill"
+    "omstill",
+    "rekrutt"
    ]
   }
  ],
  "changes": [
   {
-   "title": "Flomsikringen får en ny utredning",
+   "title": "Flomsikringen må utredes grundigere",
    "when": "Informasjonsmøte er planlagt tidlig i 2027",
    "status": "pågår",
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "NVE har bedt kommunen sette reguleringsplanen for flomsikringen på pause. Staten skal først vurdere behov, kostnader og ulike løsninger.",
+    "text": "NVE har foreløpig bedt kommunen sette arbeidet med reguleringsplanen for flomsikringen på pause. Staten skal først vurdere behov, kostnader og ulike løsninger.",
     "facts": [
      "pause",
      "kvu"
@@ -63,13 +64,34 @@
    }
   },
   {
-   "title": "Lærdalsøyri skole bygges om",
-   "when": "Ferdig i oktober 2027",
+   "title": "Lærdalstunnelen er stengt om natten",
+   "when": "Fra 16. november 2026, i to år",
    "status": "pågår",
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Arbeidet startet i oktober 2026. Skolen er den største investeringen i tilrådingen for 2027.",
+    "text": "Tunnelen er stengt tolv timer hver kveld og natt, men er åpen natt til søndag.",
+    "facts": [
+     "tunnel"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunen fører opp følgene av stengingen som en særskilt utfordring for legesenteret som har legevakten.",
+    "facts": [
+     "lms",
+     "tunnel"
+    ]
+   }
+  },
+  {
+   "title": "Lærdalsøyri skole bygges om",
+   "when": "Skal være ferdig i oktober 2027",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Skolen er den største investeringen i tilrådingen for 2027.",
     "facts": [
      "skole",
      "skolepenger"
@@ -77,10 +99,11 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. Skolen får altså trolig flere elever, ikke færre.",
+    "text": "SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. Ombyggingen gjelder lokaler for kulturskolen og arbeidsplasser for lærerne. Sjekk om skolene også har nok klasserom.",
     "facts": [
      "pop:6-15:2030",
-     "pop:6-15:2026"
+     "pop:6-15:2026",
+     "skole"
     ]
    }
   },
@@ -100,7 +123,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Fagmiljøene kan bli større. Avtal hvem innbyggerne fortsatt skal kunne møte i Lærdal.",
+    "text": "Avtal hvem innbyggerne fortsatt skal kunne møte i Lærdal.",
     "facts": [
      "barnevern",
      "geodata",
@@ -134,9 +157,9 @@
  ],
  "patterns": [
   {
-   "title": "Boligene venter på både flomsikring og rør",
+   "title": "Flomfare, vann og avløp bremser nye boliger",
    "kind": "analyse",
-   "text": "På Lærdalsøyri gjør et nytt flomsonekart det vanskelig å bygge de fleste steder. I Saltkjelen har kommunen et regulert felt, men der må avløp og vannverk bygges ut først. Pengene til det ligger i hovedsak i 2028. Nå er også arbeidet med flomplanen satt på pause.",
+   "text": "På Lærdalsøyri gjør et nytt flomsonekart det vanskelig å bygge de fleste steder. I Saltkjelen har kommunen et regulert felt, men der må avløp og vannverk bygges ut først. Pengene til det ligger i hovedsak i 2028. NVE har også bedt om pause i arbeidet med flomplanen.",
    "facts": [
     "tomter",
     "salt",
@@ -145,29 +168,28 @@
    ]
   },
   {
-   "title": "Gjelden skal opp mens kraftinntektene svinger",
+   "title": "Gjelden skal opp, og kraftinntektene kan svinge",
    "kind": "analyse",
-   "text": "Tilrådingen har lån over kommunens egen grense i 2027, og enda mer i 2030. Driften skal samtidig bruke inntekter fra konsesjonskraft hvert år. Kommunen advarer selv mot å bygge varige utgifter på slike inntekter. Netto lånegjeld var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet.",
+   "text": "Tilrådingen har en gjeld over kommunens egen grense i 2027, og enda høyere i 2030. Kommunen skriver at den blir lavere enn tabellene viser hvis det ikke tas opp lån i 2026. I 2030 er også overskuddet under kommunens eget mål. SSB viser en netto lånegjeld på {key:net_loan_debt:2025} prosent av inntektene i 2025. Driften skal samtidig bruke inntekter fra konsesjonskraft hvert år. Kommunen skriver at den bør være varsom med å bygge varige utgifter på slike inntekter.",
    "facts": [
     "gjeld",
     "kraft",
     "varsom",
-    "key:net_loan_debt:2025",
-    "land:net_loan_debt:2025"
+    "hoykraft",
+    "resmaal",
+    "key:net_loan_debt:2025"
    ]
   },
   {
-   "title": "Flere barn og flere eldre trenger de samme hendene",
+   "title": "Både barnehagene og omsorgen trenger folk",
    "kind": "analyse",
-   "text": "Barnehagene har fått mange flere barn siden 2020 og søker etter ansatte. Omsorgen er avhengig av vikarbyrå. SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. SSB venter da {per80:2030} innbyggere fra 19 til 66 år for hver av dem, mot {per80:2026} i 2026.",
+   "text": "Kommunen regner med mange flere barn i barnehagene i 2027 enn i 2020, og søkte etter ansatte høsten 2026. Kommunen skriver at omsorgen er avhengig av vikarbyrå. SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026.",
    "facts": [
     "barn",
     "soker",
     "vikar",
     "pop:80+:2030",
-    "pop:80+:2026",
-    "per80:2030",
-    "per80:2026"
+    "pop:80+:2026"
    ]
   }
  ],
@@ -177,9 +199,8 @@
    "when": "Når regnskapet for 2026 er klart",
    "why": {
     "kind": "analyse",
-    "text": "Høye kraftinntekter i 2026 kan gi mindre lån enn tabellene viser. Tilrådingen setter av penger til flomsikring hvert år fra 2028, men prosjektet utredes nå på nytt.",
+    "text": "Tilrådingen har et større årlig beløp til flomsikring fra 2028, men det er ikke avgjort om prosjektet skal gjennomføres.",
     "facts": [
-     "hoykraft",
      "flompenger",
      "kvu"
     ]
@@ -189,7 +210,7 @@
      "field": "Bolig",
      "title": "Bygg ut vann og avløp i Saltkjelen først",
      "gives": "Kan gi nye tomter og sikrere vann når strømmen er borte.",
-     "costs": "Gir utgifter før tomtene er solgt. Noe annet må vente.",
+     "costs": "Gir utgifter før tomtene er solgt.",
      "facts": [
       "salt",
       "saltpenger",
@@ -205,41 +226,22 @@
       "raadhus",
       "gjeld"
      ]
-    },
-    {
-     "field": "Flom",
-     "title": "Bruk noe av flompengene på mindre tiltak mens staten utreder",
-     "gives": "Kan gi litt tryggere forhold før den store løsningen er valgt.",
-     "costs": "Tiltakene må avklares med NVE og kan bli overflødige senere.",
-     "facts": [
-      "flompenger",
-      "kvu"
-     ]
     }
    ]
   },
   {
-   "title": "Hvordan skal omsorgen klare seg med færre hender?",
+   "title": "Hvordan skal omsorgen legges om når det er vanskelig å få fagfolk?",
    "when": "Når omstillingsprosjektet starter i 2027",
    "why": {
     "kind": "analyse",
-    "text": "Kommunen sier at rekruttering er den største utfordringen i helse og omsorg. Tilrådingen setter av penger til et omstillingsprosjekt.",
+    "text": "Kommunen sier at rekruttering er den største utfordringen i helse og omsorg. Tilrådingen har penger til flere stillinger i pleie og omsorg og til et omstillingsprosjekt. Kommunen skriver at det er grunn til å vurdere om veksten i årsverk kan holde på sikt.",
     "facts": [
      "rekrutt",
-     "omstill"
+     "omstill",
+     "stillinger"
     ]
    },
    "options": [
-    {
-     "field": "Arbeid",
-     "title": "Bruk den nye turnusen til å tilby flere hele stillinger",
-     "gives": "Kan gjøre jobbene lettere å søke på og gi mindre bruk av vikarbyrå.",
-     "costs": "Noen ansatte får andre arbeidstider, og planlegging tar tid.",
-     "facts": [
-      "turnus",
-      "vikar"
-     ]
-    },
     {
      "field": "Teknologi",
      "title": "La prosjektet for velferdsteknologi velge to oppgaver og måle virkningen",
@@ -251,7 +253,7 @@
     },
     {
      "field": "Samarbeid",
-     "title": "Lag et felles tilbud i Sogn for dem med særlig store behov",
+     "title": "Gå videre med arbeidet for et felles tilbud i Sogn for dem med særlig store behov",
      "gives": "Kan gi et større fagmiljø og mindre kjøp fra private.",
      "costs": "Noen kan få lengre vei til tilbudet, og kommunene må enes om utgiftene.",
      "facts": [
@@ -261,11 +263,11 @@
    ]
   },
   {
-   "title": "Hvem skal lede beredskapen?",
+   "title": "Hvem skal samordne beredskapen?",
    "when": "Tidlig i 2027",
    "why": {
     "kind": "analyse",
-    "text": "Fra 2027 har kommunen ikke satt av egne folk til å samordne beredskapen. Kommunen svarte i 2026 at den ikke har øvd på å nå innbyggerne på andre måter når strøm og nett er borte lenge.",
+    "text": "Fra 2027 har kommunen ikke satt av egne folk til å samordne beredskapen. Oppgavene ligger foreløpig hos kommunedirektøren. Kommunen svarte i 2026 at den ikke har øvd på å nå innbyggerne på andre måter når strøm og nett er borte lenge.",
     "facts": [
      "bered",
      "dsb"
@@ -295,9 +297,7 @@
   }
  ],
  "unsure": [
-  "Kommunestyret kan ha endret tilrådingen 17. desember 2026. Vi har ikke funnet vedtaket på kommunens åpne sider.",
-  "Kommunen skriver at gjelden blir lavere enn tabellene viser hvis den ikke tar opp lån i 2026. Vi har ikke sett nye tall.",
-  "Det er ikke kjent hvor lang tid statens utredning av flomsikringen tar."
+  "Kommunestyret kan ha endret tilrådingen 17. desember 2026. Vi har ikke funnet vedtaket på kommunens åpne sider."
  ],
  "own_facts": {
   "mote": {
@@ -309,10 +309,11 @@
   },
   "kvu": {
    "source": "flo",
-   "statement": "NVE skal lage en konseptvalgutredning om flomsikringen. Det er ikke tatt stilling til hvilken løsning det skal arbeides videre med, eller om prosjektet skal gjennomføres.",
+   "statement": "NVE skal lage en konseptvalgutredning om flomsikringen. Det er ikke tatt stilling til hvilken løsning det skal arbeides videre med, eller om prosjektet skal gjennomføres. Utredningen skal se på behov, løsninger og kostnader.",
    "quotes": [
     "NVE vurderer at alternativa for flaumsikring må greiast ut etter staten sine krav til store investeringsprosjekt.",
-    "Det er førebels ikkje teke stilling til kva løysing det skal arbeidast vidare med, eller om prosjektet skal gjennomførast."
+    "Det er førebels ikkje teke stilling til kva løysing det skal arbeidast vidare med, eller om prosjektet skal gjennomførast.",
+    "• kva verknader for kostnader og andre verknader dei ulike løysingane kan få"
    ]
   },
   "pause": {
@@ -376,8 +377,9 @@
   },
   "skole": {
    "source": "inv",
-   "statement": "Ombyggingen av Lærdalsøyri skole startet i oktober 2026 og skal være ferdig i oktober 2027.",
+   "statement": "Ombyggingen gjelder en del av Lærdalsøyri skole med lokaler for kulturskolen og arbeidsplasser for lærerne. Den startet i oktober 2026 og skal være ferdig i oktober 2027.",
    "quotes": [
+    "Investeringa omfattar renovering av byggsteg 4, der det i dag er lokale for kulturskulen og arbeidsplassar for lærarane.",
     "Arbeidet starta opp i oktober 2026, og skal vere ferdig i oktober 2027.",
     "Lærdalsøyri skule Byggetrinn 4"
    ]
@@ -447,13 +449,6 @@
     "Slik situasjonen er no er me avhengige av innleige frå vikarbyrå for å ha ei forsvarleg drift."
    ]
   },
-  "turnus": {
-   "source": "hel",
-   "statement": "Pleie og omsorg har lagt om bruken av folk og kompetanse. Det får virkning fra mars 2027 med ny årsturnus.",
-   "quotes": [
-    "Denne omlegginga vil få effekt frå mars 2027, ved ny årsturnus."
-   ]
-  },
   "tekno": {
    "source": "hel",
    "statement": "Kommunen startet et prosjekt for velferdsteknologi i 2026, med en prosjektleder i full stilling i ett år.",
@@ -471,7 +466,7 @@
   },
   "barn": {
    "source": "opp",
-   "statement": "Tallet på barn i barnehage har økt mye siden 2020. For vinteren 2026 og våren 2027 er tallet kommunens prognose.",
+   "statement": "Tallet på barn i barnehage har økt mye siden 2020. For barnehageåret 2026–2027 er tallet kommunens prognose.",
    "quotes": [
     "Barnetalet i barnehage har auka frå 87 barn i 2020/21 til ein prognose på 125 barn i 2026/27"
    ]
@@ -502,6 +497,39 @@
    "statement": "NAV går inn i et samarbeid med Årdal som vertskommune fra 1. juli 2027.",
    "quotes": [
     "Nav skal over i vertskommunesamarbeid der Årdal blir vertskommune - frå 1. juli 2027."
+   ]
+  },
+  "tunnel": {
+   "source": "tun",
+   "statement": "Lærdalstunnelen er stengt tolv timer hver kveld og natt fra 16. november 2026 og i to år, men er åpen natt til søndag.",
+   "quotes": [
+    "Måndag den 16. november kl. 18.00 startar den første 12-timars stenginga, og slik vil det halde fram dei neste to åra.",
+    "Natt til søndag er tunnelen open for trafikk"
+   ]
+  },
+  "lms": {
+   "source": "hel",
+   "statement": "Sogn lokalmedisinske senter i Lærdal har ansvar for legevakt. Kommunen fører opp følgene av at Lærdalstunnelen stenges, som en særskilt utfordring for senteret.",
+   "quotes": [
+    "har i dag ansvar for legevakt i ÅLA, legevaktsentral (for heile Sogn).",
+    "Særskilte utfordringar for Sogn lokalmedisinske senter (LMS):",
+    "Konsekvensar og eventuelle løysingar av at Lærdalstunnelen vert stengt 12 timar i døgnet frå november 2026."
+   ]
+  },
+  "resmaal": {
+   "source": "utv",
+   "statement": "Kommunens mål er et netto driftsresultat på minst tre prosent av driftsinntektene. Tilrådingen er over målet i 2027 og under i 2030.",
+   "quotes": [
+    "Indikatornavn | Målsetting | Økonomiplan 2027 | Økonomiplan 2030",
+    "Netto driftsresultat i % av brutto driftsinntekter | 3,0 % | 3,3 % | 2,4 %"
+   ]
+  },
+  "stillinger": {
+   "source": "inn",
+   "statement": "Kommunen skriver at pleie og omsorg får seks flere årsverk i 2027 enn i 2025, og at det er grunn til å vurdere om en slik utvikling kan holde på sikt.",
+   "quotes": [
+    "Den største auken er knytt til barnehagedrift og pleie- og omsorg. Kvar av desse sektorane ligg inne med ein auke på 6 årsverk",
+    "Samstundes er det grunn til å vurdera om ei slik utvikling vil vera berekraftig på sikt."
    ]
   }
  },
@@ -576,6 +604,12 @@
    "publisher": "Lærdal kommune",
    "title": "Teknisk, plan og eiendom, formannskapets tilråding til plan 2027–2030",
    "url": "https://pub.framsikt.net/2027/l%C3%A6rdal/bm-2027-okonomiplan_2027_2030_formannskapets_forslag#/budsa/orgstructuremain/60",
+   "read_on": "2026-12-30"
+  },
+  "tun": {
+   "publisher": "Lærdal kommune",
+   "title": "16. november starter oppgraderingen og nattestengingen av Lærdalstunnelen",
+   "url": "https://laerdal.kommune.no/aktuelt/16-november-startar-oppgraderinga-og-nattestenginga.6041.aspx",
    "read_on": "2026-12-30"
   }
  }

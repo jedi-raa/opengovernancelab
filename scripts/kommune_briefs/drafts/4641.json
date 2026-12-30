@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "formannskapets framlegg til budsjett for 2027 og økonomiplan, slik det lå på høring",
@@ -44,7 +44,7 @@
  ],
  "changes": [
   {
-   "title": "Kraftinntekten er ventet å falle",
+   "title": "Kommunen venter at kraftinntekten faller",
    "when": "2027 til 2030",
    "status": "ventet",
    "until": null,
@@ -79,7 +79,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Reiser til hjelp på kveld og natt går nå en annen vei. Følg med på hvor lenge folk venter.",
+    "text": "Følg med på hvor lenge folk venter.",
     "facts": [
      "tunnel",
      "legevakt"
@@ -123,7 +123,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Aurland har {pop:all:2026} innbyggere. Dere har fersk erfaring med hva en stengt tunnel gjør med legevakten. Ta den med i svaret.",
+    "text": "Aurland har {pop:all:2026} innbyggere. Ta med i svaret hva en stengt tunnel gjør med legevakten.",
     "facts": [
      "pop:all:2026",
      "legevakt"
@@ -135,7 +135,7 @@
   {
    "title": "Fondet vokser mens lånene koster mer enn regelen tillater",
    "kind": "analyse",
-   "text": "Framlegget venter at disposisjonsfondet går fra om lag halvparten av inntektene i 2027 til åtti prosent i 2030. Samtidig tar renter og avdrag mer enn kommunens egen grense hvert år i planen. Netto lånegjeld var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet. Deler av fondet er bundet.",
+   "text": "Framlegget venter at disposisjonsfondet går fra om lag halvparten av inntektene i 2027 til åtti prosent i 2030. Samtidig tar renter og avdrag mer enn kommunens egen grense hvert år i planen, også når andelen er ventet å falle i 2030. Netto lånegjeld var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet. Deler av fondet er øremerket.",
    "facts": [
     "fond",
     "renter",
@@ -147,7 +147,7 @@
   {
    "title": "Kommunen og SSB venter ulikt tall på små barn",
    "kind": "analyse",
-   "text": "Kommunens framskriving viser færre barn fra 1 til 5 år i 2030. Kommunen skriver at penger må flyttes fra oppvekst til omsorg. SSB venter {pop:1-5:2030} barn i den alderen i 2030, mot {pop:1-5:2026} i 2026, og {pop:1-5:2040} i 2040. Sammenlign dem før dere endrer barnehagene.",
+   "text": "Kommunens framskriving viser færre barn fra 1 til 5 år i 2030. Kommunen skriver at penger må flyttes fra oppvekst til omsorg, men at tallene ikke gir grunnlag for å bygge ned oppvekst generelt. SSB venter {pop:1-5:2030} barn i den alderen i 2030, mot {pop:1-5:2026} i 2026, og {pop:1-5:2040} i 2040. Sammenlign dem før dere endrer barnehagene.",
    "facts": [
     "fram",
     "vri",
@@ -157,9 +157,9 @@
    ]
   },
   {
-   "title": "Penger alene løser ikke omsorgen",
+   "title": "Omsorgen har slitt med å få fagfolk, og SSB venter flere eldre",
    "kind": "analyse",
-   "text": "Helse og omsorg har hatt store utfordringer med ledige stillinger og har brukt vikarbyrå. SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Ifølge NAV er det stramt om helsefolk i Sogn.",
+   "text": "Helse og omsorg har hatt store utfordringer med ledige stillinger og har brukt vikarbyrå. SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Kommunen viser til at NAV peker på et særlig stramt arbeidsmarked for helse, pleie og omsorg i Sogn.",
    "facts": [
     "vakante",
     "pop:80+:2030",
@@ -174,10 +174,11 @@
    "when": "Når regnskapet for 2026 er klart",
    "why": {
     "kind": "analyse",
-    "text": "Kommunen skriver at lånene i dag tar for mye av pengene den rår fritt over. Framlegget setter likevel det meste av overskuddet i 2027 på fondet.",
+    "text": "Kommunen skriver at utgiftene til lån i dag tar for mye av pengene den rår fritt over. Framlegget setter det meste av overskuddet i 2027 på fondet.",
     "facts": [
      "forstor",
-     "avsett"
+     "avsett",
+     "res"
     ]
    },
    "options": [
@@ -206,7 +207,7 @@
      "field": "Bolig",
      "title": "Bruk mer av pengene på boliger til fagfolk",
      "gives": "Kan gjøre det lettere å få søkere til ledige stillinger.",
-     "costs": "Boliger koster å drive også i år med lav kraftpris.",
+     "costs": "Boliger koster å drive også når kraftprisen er lav.",
      "facts": [
       "boligfond",
       "vakante"
@@ -230,7 +231,7 @@
      "field": "Bygg",
      "title": "Ta boligene for personer med nedsatt funksjonsevne tidligere",
      "gives": "Kan samle tjenester som i dag er spredt, og gi mindre overtid.",
-     "costs": "Prosjektet er dyrt og ligger i hovedsak etter 2030. Annet må vente.",
+     "costs": "Prosjektet er dyrt og ligger i hovedsak etter 2030. Annet kan måtte vente.",
      "facts": [
       "spredt",
       "boliger"
@@ -260,9 +261,9 @@
  ],
  "unsure": [
   "Vedtaket fra 17. desember 2026 ligger i en møteportal som vi ikke leser med program. Kommunestyret kan ha endret framlegget.",
-  "Kraftprisen og grunnlaget for eiendomsskatt var ikke endelig kjent da framlegget ble laget.",
+  "Prisen kommunen selv betaler for konsesjonskraften, og grunnlaget for eiendomsskatt var ikke endelig kjent da framlegget ble laget.",
   "SSB viser et større fond i 2025 enn kommunens egen tabell. Vi vet ikke hvorfor, og bruker kommunens tall for planen.",
-  "Forskernes rapport om hva innbyggerne mener om reiselivet er stengt for programmer. Reiselivet er lite omtalt her."
+  "Forskernes rapport om hva innbyggerne mener om reiselivet er stengt for programmer."
  ],
  "own_facts": {
   "hoering": {
@@ -427,9 +428,10 @@
   },
   "vri": {
    "source": "bef",
-   "statement": "Kommunen skriver at den må arbeide for å flytte penger fra oppvekst til helse og omsorg.",
+   "statement": "Kommunen skriver at den må arbeide for å flytte penger fra oppvekst til helse og omsorg, men at framskrivingene ikke gir grunnlag for å bygge ned oppvekst generelt.",
    "quotes": [
-    "Det betyr at kommunen må jobbe for å vri midlar frå kommunalområdet oppvekst til kommunalområdet helse og omsorg."
+    "Det betyr at kommunen må jobbe for å vri midlar frå kommunalområdet oppvekst til kommunalområdet helse og omsorg.",
+    "Framskrivingane gir difor ikkje grunnlag for ei generell nedbygging av oppvekstområdet, sjølv om talet på barn i barnehagealder går ned."
    ]
   }
  },
