@@ -77,13 +77,14 @@ const WT2 = {
     };
     draw();
     const what = {
-        amended: "Endres",
         change: "Endres",
-        new: "Ny",
-        added: "Ny",
-        repealed: "Oppheves",
-        ends: "Slutter å gjelde",
+        add: "Ny",
+        repeal: "Oppheves",
+        heading: "Overskriften endres",
+        ends: "Siste dag den gjelder",
         starts: "Begynner å gjelde",
+        starts_in_part: "Flere deler begynner å gjelde",
+        amending_act: "Begynner å gjelde",
       },
       com = L.k.map((c) =>
         el(
