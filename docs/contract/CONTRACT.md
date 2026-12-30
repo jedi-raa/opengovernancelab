@@ -496,6 +496,8 @@ One line per table, route or export, so that pull requests that add one touch di
     Section text stands word for word; a comment is whole, an excerpt or only a link, and says which;
     a requirement AI found carries both models, the day and "Ikke validert", and the model and day of a later reading.
     `check_export` asks for these files like any other file of the page.
+    The reader can add rules the chosen ones are linked to, one by one, each with its size; ten at most are offered: the act a chosen regulation is made under first (`HJEMLER` in `refers_to`),
+    then by how many times one refers to the other (`refers_to`, and `HENVISER_TIL` from an act in `referred_by`). Acts that only change others are left out.
     What the reader took out, what could not be fetched and what the text refers to outside the file are named in it with an address that needs no script (`les/dokument/`).
     The colour is an estimate (three characters to a token): green to 50,000 tokens, yellow to 150,000, red above.
     The limits are the project's own. A red file can be downloaded too.

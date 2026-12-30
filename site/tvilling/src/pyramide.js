@@ -1001,7 +1001,8 @@ function chosen(L) {
     ["Lastet ned", say(num(new Date().toISOString().slice(0, 10)))],
     // A surface without a timeline has no period: its rows are as they stand now, and the day of the download is said on its own line.
     // A surface that goes by the year says the years.
-    ...(A.notime && !A.clk ? [] : [["Periode", A.yearly && A.yr ? A.yr(S.from) + " til " + A.yr(S.t) : say(S.from) + " til " + say(S.t)]]),
+    // Where the picture runs through years to come, the rows still go by the surface's own days.
+    ...(A.notime && !A.clk ? [] : [["Periode", A.yearly && A.yr && ownP() === S ? A.yr(S.from) + " til " + A.yr(S.t) : say(ownP().from) + " til " + say(ownP().t)]]),
     ...(hand
       ? []
       : [
