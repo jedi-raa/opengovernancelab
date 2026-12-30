@@ -74,6 +74,7 @@ def test_a_column_copied_to_another_surface_keeps_what_it_says_of_itself():
     assert copy[: copy.index("}); for (const s of U)")] == (
         "via = (s, R) => share.forEach((c) => { if (!has(s, c.h)) s.cols.push({ ...c, role: undefined, t: undefined, mo: undefined, off: 1, "
         "v: (r) => { const d = R(r); return d ? c.v(d) : null; }, "
+        "...(c.uw ? { uw: [ c.uw[0], (r) => { const d = R(r); return d ? c.uw[1](d) : null; }, ], } : {}), "   # the word beside a number, for the spreadsheet (issue #1321)
         'f: (r) => { const d = R(r); return d ? (c.f ? c.f(d) : c.v(d) == null ? "–" : nf(c.v(d))) : "–"; }, }); ')
     if (SRC / "rader.js").is_file():
         assert _code("rader.js").count("ki: c.ki, pr: c.pr,") == 2
@@ -386,8 +387,11 @@ def test_what_is_copied_out_of_the_table_says_what_ai_and_programs_made():
     code = _code("pyramide.js")
     assert 'BYAI = " (laget av KI, ikke validert)", prOn = (c, rows) => c.pr && (!c.prIf || rows.some(c.prIf)), headW = (c, rows) => c.h + (c.ki ? BYAI : prOn(c, rows) ? " (funnet av et program, ikke validert)" : "");' in code
     text, sheet = code[code.index("function context()"): code.index("const HOMEURL")], code[code.index("function sheet()"): code.index("const PANE = ")]
-    for part in (text, sheet):
-        assert part.count("V.map((c) => headW(c, L))") == 1 and 'r.name + (r.ai && !A.mark ? BYAI : "")' in part and ".map((c) => c.h)" not in part
+    # The spreadsheet adds the unit to the heading and then gives it to headW, and so does a word beside a number (issue #1321)
+    assert 'headU = (c, rows) => { const u = colUnit(c); return headW(u && !c.h.toLowerCase().includes(u.toLowerCase()) ? { ...c, h: c.h + ", " + u } : c, rows); };' in code
+    assert sheet.count("V.flatMap((c) => [headU(c, L), ...(c.uw ? [headW({ ...c, h: c.uw[0] }, L)] : [])])") == 1
+    for part, heads in ((text, "V.map((c) => headW(c, L))"), (sheet, "V.flatMap((c) => [headU(c, L)")):
+        assert part.count(heads) == 1 and 'r.name + (r.ai && !A.mark ? BYAI : "")' in part and ".map((c) => c.h)" not in part
         assert 'A.mark[1] + " " + kiWords(A.mark[2] || undefined, A.mark[3])' in part, "a surface AI filled whole"
     assert '["Det som er merket KI: " + kiWords(WHEN, MIXED)]' in sheet and '" + MIXED + ") og ikke validert av et menneske.' in text
     folk = code[code.index("function folkTable()"): code.index("function sheet()")]
@@ -809,6 +813,22 @@ def test_a_bill_that_is_voted_on_is_not_one_the_reader_can_still_influence():
     assert "E.rows = E.rows.filter((r) => !(r.wait && r.kind === 3 && by.get(nz(r.name))?.[0].done));" in _code("rader.js")
 
 
+def test_a_bill_shows_its_committee_in_a_column_in_its_details_and_in_search():
+    """Issue #1364: a journalist looked for the committee that handles a bill and found it nowhere."""
+    said_ = _upto("strommer.js", "const komiteSaid =", "  const step =")
+    made = "const " + _upto("strommer.js", "bills = SIX.bills.map(", "  const stortinget = {")
+    rows = [["Lov", "", [], False, "", "in_storting", "Finanskomiteen"], ["Lov", "", [], False, "", "in_storting", ""], ["Lov", "", [], False, "", "in_storting", None], ["Lov", "", [], False, ""]]
+    said = _run(f"const TODAY = 30, num = (x) => x, SIX = {{ bills: {json.dumps(rows)} }};\n{said_}{made}"
+                "console.log(JSON.stringify(bills.map((b) => [b.komite, komiteSaid(b.komite)])))")
+    assert said == [["Finanskomiteen", "Finanskomiteen"], ["", "Ingen komité oppgitt"], [None, "Ikke lest inn"], [None, "Ikke lest inn"]]
+    side = _code("strommer.js")
+    assert '{ h: "Komité", v: (r) => komiteSaid(r.komite) }' in side and '["Komité", komiteSaid(r.komite)]' in side
+    assert ".slice(0, 3)" in _piece("vindu-innhold.js", "async bill(x)", "go:")   # Fra, Nummer and Komité in the window
+    rows_side = _code("rader.js")
+    assert 'h: "Komité", g: G' in rows_side and "r.komite = o.komite;" in rows_side and '"Kan angå kommuner", "Komité", "Fremmet av"' in rows_side
+    assert "r.area, r.who, r.komite," in _code("tilstand.js")   # a search for the committee finds the bill
+
+
 def test_an_old_rule_without_a_day_of_change_is_counted_and_one_that_waits_is_not_in_force():
     docs = [["", 1, 0, None, "1982-04-23-777"], ["", 1, 0, None, "2020-01-01-1"], ["", 0, 0, None, "2025-06-20-81"]]
     begins = _upto("roller.js", "const bornOf =", "  longW =").rstrip().rstrip(",")
@@ -826,15 +846,37 @@ def test_an_old_rule_without_a_day_of_change_is_counted_and_one_that_waits_is_no
 def test_the_choices_in_sim_norge_say_when_they_change_and_can_be_put_back():
     model = (SRC.parents[1] / "portal" / "src" / "sim_model.js").read_text("utf-8")
     terms = re.search(r"const TERMS = (\[.*?\]);", model)[1]
-    words = _upto("strommer.js", "const gapWord =", "const simSt =") + _upto("strommer.js", "const planWord =", "function simSurface()")
+    words = _upto("strommer.js", "const gapSign =", "const simSt =") + _upto("strommer.js", "const planWord =", "function simSurface()")
     said = _run(f"const simModel = {{ TERMS: {terms} }}, LEV2 = {{ power: ['', 1, ' TWh'] }}, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), nf = String;\n"
-                 "const levWord = (k, v) => nf(v) + LEV2[k][2], base = () => simModel.TERMS.map((y) => ({ power: y >= 2038 ? 1.2 : 2.4 }));\n"
+                 "const MRD = ' mrd. kr i året', mrdYear = String, levWord = (k, v) => nf(v) + LEV2[k][2], base = () => simModel.TERMS.map((y) => ({ power: y >= 2038 ? 1.2 : 2.4 }));\n"
                  "const SM = { base, reach: () => [0, 9], codeOf: (p) => JSON.stringify(p) }, st = { plan: 'base', mine: null }, simSt = () => st, simNew = () => {};\n"
                  "const simRun = () => ({ plan: st.mine ? JSON.parse(st.mine) : base() });\n"
                  + words + _upto("strommer.js", "function simSet(", "function simNew(") +
                  "const out = [planWord('power')]; simSet('power', 1.3); out.push(st.plan, planWord('power')); simSet('power', 1.2); out.push(st.plan, planWord('power'));\n"
                  "console.log(JSON.stringify([...out, gapWord(0.5), gapWord(-4.3)]))")
-    assert said == ["2.4 TWh, 1.2 fra 2038", "mine", "1.3 TWh", "base", "2.4 TWh, 1.2 fra 2038", "over det handlingsregelen tillater", "under det handlingsregelen tillater"]
+    assert said == ["2.4 TWh, 1.2 fra 2038", "mine", "1.3 TWh", "base", "2.4 TWh, 1.2 fra 2038", "mangler i statsbudsjettet", "er til overs i statsbudsjettet"]
+
+
+def test_sim_norge_says_a_surplus_as_a_surplus_of_the_mainland_economy_after_the_rule():
+    """Issue #1319: a figure below zero stood as "−4,3 % av økonomien mangler". Below zero is money left over, of the mainland economy,
+    once the rule's share of the oil fund is spent, as the old #simnorge says beside the same figure (sim_view.js)."""
+    words = _upto("strommer.js", "const gapSign =", "const simSt =")
+    kpi = _upto("strommer.js", "        [v, b] = [path[i].gap, base[i].gap],", "        one(\"fundpp\"")
+    def said(gap, base, rule=3):
+        return _run(f"const nf = (v, d = 0) => v.toFixed(d).replace('.', ','), SIX = {{ sim: {{ assumptions: [{{ values: [{{ key: 'fund_return', value: {rule} }}] }}] }} }};\n"
+                    + words + f"const START = 2026, i = 0, path = [{{ gap: {gap} }}], base = [{{ gap: {base} }}], one = () => null;\nlet" + kpi.replace("      return [", "const _ = [") +
+                    "];\nconsole.log(JSON.stringify(_[1].slice(0, 2)))")
+    below, nought, above = said(-4.3, -4.3), said(0, 0), said(2, -4.3)
+    assert below == ["4,3 %", "av fastlandsøkonomien er til overs i statsbudsjettet i 2026, når 3 prosent av oljefondet er brukt"]
+    assert nought == ["0,0 %", "av fastlandsøkonomien: statsbudsjettet går opp i 2026, når 3 prosent av oljefondet er brukt"]
+    assert above == ["2,0 %", "av fastlandsøkonomien mangler i statsbudsjettet i 2026, når 3 prosent av oljefondet er brukt. Dagens kurs: 4,3 % er til overs i statsbudsjettet"]
+    assert said(-0.04, -0.04)[1].startswith("av fastlandsøkonomien: statsbudsjettet går opp"), "0,0 is never called money left over"
+    assert "når 3,5 prosent" in said(1, 1, 3.5)[1], "the share of the fund follows the rule in the model"
+    for text in below + nought + above:
+        assert "−" not in text and "-" not in text
+    assert '["gap", "Mangler i statsbudsjettet (under null er penger til overs)", ' in _code("strommer.js")
+    tile = _code("flere-valg.js")
+    assert '" % av fastlandsøkonomien " + gapWord(x)' in tile and '"% av fastlandsøkonomien ") + gapWord(v)' in tile and '"over" : "under"' not in tile
 
 
 def test_a_problem_is_marked_as_here_only_in_a_year_that_has_it():
