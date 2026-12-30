@@ -498,3 +498,13 @@ def test_the_answers_of_the_links_are_read_from_all_their_parts(tmp_path: Path):
     assert bodies._form_links(Source(tmp_path), forms) == {"https://a.example/skjema": "d", "https://b.example/skjema": "h"}
     (tmp_path / outsidelinks.STATUS_FILE).unlink()
     assert bodies._form_links(Source(tmp_path), forms) == {}
+
+
+def test_the_first_list_of_duties_has_its_place(tmp_path: Path):
+    """QA's gate on 3133e98: krav.json p began to read data/duties.json (#1359), whose rows a program found and nobody has reviewed."""
+    put(tmp_path / "data", "duties.json", [{"id": "d1", "method": "rules", "review_status": "unreviewed"}])
+    source = Source(tmp_path)
+    source.read("duties.json")
+    said = {"ai": marks.of(source), "read": sorted(source.seen)}
+    assert marks.faults(tmp_path / "data", said) == []
+    assert [(r["file"], r["part"], r["generated_by"]) for r in said["ai"] if r["from"] == "data/duties.json[]"] == [("krav.json", "p", [marks.PROGRAM])]

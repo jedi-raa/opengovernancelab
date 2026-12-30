@@ -127,3 +127,11 @@ def test_the_picture_says_what_it_does_not_know():
     for words in ("Forskrifter er ikke talt.", "Tre år er for lite til å si om det går opp eller ned.", "Tabellene for 2025 og 2026 er ikke med", "Regjeringens forslag:", "Ikke validert.", "Forslag fra KI"):
         assert words in code, words
     assert "spare" not in code.lower(), "a lower figure is never called a saving"
+
+
+def test_a_duty_a_program_found_says_so_where_it_stands():
+    """Rule 4: rows of data/duties.json in krav.json p have no generated_by, and the page says a program found them and nobody has reviewed them."""
+    code = _krav()
+    assert "prog: !ai," in code[code.index("...KRAV.p.map("): code.index("...KRAV.c.map(")]
+    assert '["Funnet av", r.prog ? "et program. Ikke validert" : null]' in code
+    assert "Paragrafer der et program eller KI har funnet en mulig plikt for kommunen. Ikke validert." in code
