@@ -98,7 +98,12 @@ const chainB = (i, at) =>
           type: "button",
           class: "c-" + k,
           "aria-current": k === at ? "true" : null,
-          onclick: () => (k === "w" ? protoOpen(i) : ride(k + i)),
+          // In a prototype the stone one stands on does nothing, so that no answer is lost, and the two others lead out of it (issue #1398)
+          onclick: () => {
+            if (k === "w") return PRO.i === i ? null : protoOpen(i);
+            if (PRO.i != null) protoShut();
+            ride(k + i);
+          },
         },
         el("small", {}, w),
         el("b", {}, t),

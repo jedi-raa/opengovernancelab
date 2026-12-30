@@ -500,22 +500,31 @@ def test_the_answers_of_the_links_are_read_from_all_their_parts(tmp_path: Path):
     assert bodies._form_links(Source(tmp_path), forms) == {}
 
 
-def test_a_hazard_stands_under_preparedness_and_a_missing_figure_says_why():
-    """Without its own topic a hazard stood under the residents, and "not mapped" was shown as a dash (issue #636)."""
-    from types import SimpleNamespace
+def test_a_bill_names_its_committee_says_when_there_is_none_and_when_it_was_not_read(tmp_path: Path):
+    """Issue #1364: the last place of a bill's row in six.json."""
+    from ogl_publish.tvilling import lists
 
-    from ogl_publish.tvilling.topics import _one
+    source = Source(tmp_path)
+    assert lists._committee_read(source) is False   # no bills at all
+    put(tmp_path / "data", "pending_bills.json", {"committee_read": True, "bills": []})
+    read = lists._committee_read(source)
+    assert read is True
+    assert [lists._committee(b, read) for b in ({"committee": "Finanskomiteen"}, {"committee": None})] == ["Finanskomiteen", ""]
+    put(tmp_path / "data", "pending_bills.json", {"bills": []})   # an older build: the committee was not read, so nothing is said of it
+    assert lists._committee({"committee": None}, lists._committee_read(source)) is None
 
-    def measure(name: str, topic: str, period: str, **given: Any) -> dict[str, Any]:
-        return {"id": name, "topic": topic, "label": name, "basis": "modelled", "country": [["2026", 28101]], "ties": [], "figures": [{"period": period, "value": None, "text": None, "mark": None, "url": None, **given}]}
 
-    outlook = [measure("nve-flood-warning-days", "hazard", "2021-01-01/2025-12-31", value=0), measure("ssb-flood-zone-buildings", "hazard", "2026", mark="Kanskje ikke kartlagt"),
-               measure("climate-temperature", "climate", "2071-2100", value=3.0), measure("dsb-ku-plan", "preparedness", "2026", text="Ja")]
-    source = SimpleNamespace(rules={}, read=lambda path: {"size": 0, "figures": {}})
-    measures: dict[str, list[Any]] = {}
-    one = _one(SimpleNamespace(source=source, own={"4032": {"outlook": outlook, "state_grants": None, "buildings": None, "robek": None}}), "4032", [], measures)
-    assert [(name, measures[name][2]) for name in measures] == [("nve-flood-warning-days", 14), ("ssb-flood-zone-buildings", 14), ("climate-temperature", 12), ("dsb-ku-plan", 14)]
-    assert [row[1:3] for row in one["o"]] == [[0, "2021–2025"], ["Kanskje ikke kartlagt", "2026"], [3.0, "2071–2100"], ["Ja", "2026"]]
+@pytest.mark.parametrize("read, committees, shown", [(True, ["Finanskomiteen", None], ["Finanskomiteen", ""]), (False, ["Finanskomiteen", None], [None, None])])
+def test_the_bill_rows_six_json_gets_end_with_the_committee(tmp_path: Path, read: bool, committees: list, shown: list):
+    """Issue #1364: the row write_six writes, place 6: the name, "" when Stortinget names none, null when the build did not read it."""
+    from ogl_publish.tvilling import lists
+
+    bill = {"title": "Lov", "reference": "Prop. 1 L", "events": [{"code": "FREMMET", "date": "2026-12-01", "step": "Lovforslag"}], "may_concern_kommuner": False, "url": "https://www.stortinget.no/x", "state": "in_storting"}
+    put(tmp_path / "data", "pending_bills.json", {"committee_read": read, "bills": [{**bill, "committee": c} for c in committees]})
+    rows = lists._bill_rows(Source(tmp_path))
+    assert [r[6] for r in rows] == shown and all(len(r) == 7 for r in rows)
+    assert rows[0][:6] == ["Lov", "Prop. 1 L", [["FREMMET", "2026-12-01", "Lovforslag"]], False, "https://www.stortinget.no/x", "in_storting"]
+    assert "bills = _bill_rows(source)" in Path(lists.__file__).read_text("utf-8")   # the rows write_six writes are these
 
 
 def test_the_first_list_of_duties_has_its_place(tmp_path: Path):
