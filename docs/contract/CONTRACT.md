@@ -536,6 +536,14 @@ One line per table, route or export, so that pull requests that add one touch di
     The colour is an estimate (three characters to a token): green to 50,000 tokens, yellow to 150,000, red above.
     The limits are the project's own. A red file can be downloaded too.
     The text is fetched by itself for up to 40 documents, after a press for up to 1,000, and not above that.
+  - **Analyser** (Kommune, `site/tvilling/src/analyse-regne.js`, `analyse.js` and `analyse-figur.js`) is the first picture of the surface `kommune`.
+    The reader chooses a figure for the y-axis and a figure or a way to divide (`tid`, `fylke`, `str`, `rad`, `sted`) for the x-axis, and `figsFor()` gives the charts that suit them, the best first.
+    The page fetches `km.json` and every `km-COUNTY.json` for the years of the figures, and `data/kommune/CODE.json` (`population`, `LLML` and `HHMH`) for Statistics Norway's low and high alternative of the highlighted kommune.
+    A projection of the page's own (a straight line over at least four measured years, with a span for eight of ten outcomes) is always called ours, and is not made for a figure Statistics Norway has projected.
+    The spread between kommuner is never called uncertainty.
+    A view keeps `x`, `fig` (empty: the page chooses), `xy` (a year of its own for the x-axis) and `hl` (the highlighted kommuner), and a link has `th` (the theme) as well.
+    Its CSV (`;`, decimal comma, UTF-8 with a mark) begins with the headings and the rows; the axes, the year, the link, the sources with addresses, what the figures show and what to be careful with stand under them.
+    An empty cell means the source has no figure.
   - **The two files from a table** (issue #1322, `context()` and `sheet()` in `site/tvilling/src/pyramide.js`):
     the file for AI and the spreadsheet (CSV, `;`). Both say the surface, the day of the download, the period (only where the surface has a timeline; Min kommune has none), the ministry, the kinds, the search, each filter, the figure on the map with its year and source, and the number of rows.
     Both have one line for each column with a tip: the column's own words, with the year and the table where it has them;

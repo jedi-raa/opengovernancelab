@@ -530,7 +530,7 @@ async function buildMin(c) {
   };
 }
 /* The surface comes and goes with the lock, beside the one with all kommuner */
-Object.assign(PARTI, { min: ["Min kommune", "home"], kommune: ["Sammenlign", "place"] });
+Object.assign(PARTI, { min: ["Min kommune", "home"], kommune: ["Analyser", "chart"] });
 let minAt = "";
 async function putMin(c) {
   const n = NAV.find((n) => n[0] === "Kommune")[1];
@@ -1315,7 +1315,7 @@ QI.min = {
   beredskap: ["Vær", "cloud"],
 };
 PART.min = "Min kommune";
-PART.kommune = "Alle kommuner";
+PART.kommune = "Analyser";
 ASP.unshift("Kommunen", "Sammenlign med");
 Object.assign(ASPI, { Kommunen: "accent", "Sammenlign med": "in" });
 /* ---- The filter on a whole part of the site. A second press on the open part in the top bar shows what it can be narrowed to. It counts for every page in that part, is kept in this browser, and goes with a saved view. ---- */
