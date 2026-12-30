@@ -152,7 +152,7 @@ const valW = (c, v) => (c.t === "day" ? say(v).replace(/^(\d+\. \S{3})\S*/, "$1"
               ? "fra " + valW(c, f.min)
               : "til " + valW(c, f.max);
 function clearAll() {
-  PK = null;
+  PK = PKW = null;
   S.cf = {};
   S.kinds = new Set(A.kinds.map((_, i) => i));
   S.dep = S.area = S.q = S.only = "";
@@ -579,6 +579,11 @@ function table() {
   }
   table.id = A.id;
   roles();
+  // A choice in the picture that came with a shared or saved view is made when its table is there (issue #1323)
+  if (PKW) {
+    if (PKW.a !== A.id) PKW = null;
+    else if (pkPut(PKW.p)) return;
+  }
   if (PK && !pkNow()) {
     PK = null;
     pills();
