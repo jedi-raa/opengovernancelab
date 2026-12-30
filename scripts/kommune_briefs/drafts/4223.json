@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "kommunedirektørens forslag til budsjett for 2027 og økonomiplan",
@@ -21,7 +21,7 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "Budsjettet skulle vedtas 17. desember 2026. Forslaget har et underskudd på nær fire millioner kroner i 2027. Kommunens eget mål for resultatet nås først i 2030.",
+   "text": "Budsjettet skulle vedtas 17. desember 2026. Forslaget har et underskudd på nær fire millioner kroner i 2027. Etter forslaget nås kommunens eget mål for resultatet først i 2030.",
    "facts": [
     "v-mote",
     "v-resultat"
@@ -29,7 +29,7 @@
   },
   {
    "kind": "analyse",
-   "text": "De foreslåtte innsparingene er store og øker hvert år fram til 2030. Skolene skal ta en stor del av dem.",
+   "text": "De foreslåtte innsparingene er store og øker hvert år fram til 2030. En stor del er foreslått tatt i skolene.",
    "facts": [
     "v-kutt",
     "v-skolekutt"
@@ -37,7 +37,7 @@
   },
   {
    "kind": "analyse",
-   "text": "Tre valg haster: hvordan flere kan få hjelp hjemme, hvordan skolene skal spare, og hva dere gjør når idrettshallen ser ut til å bli rimeligere.",
+   "text": "Tre valg peker seg ut: hvordan flere kan få hjelp hjemme, hvordan skolene skal spare, og hva dere gjør når idrettshallen ser ut til å bli rimeligere.",
    "facts": [
     "v-hjemme",
     "v-skolekutt",
@@ -55,12 +55,13 @@
     "kind": "fakta",
     "text": "Kommunedirektøren foreslo å utsette byggingen på Holtet til 2028 og 2029. Første trinn er seksten plasser for personer med demens.",
     "facts": [
-     "v-bygg"
+     "v-bygg",
+     "v-utsatt"
     ]
    },
    "here": {
     "kind": "analyse",
-    "text": "Når de er klare, skal tretten andre plasser legges ned. Det gir tre flere langtidsplasser enn i dag. Fram til da må flere med store behov bo hjemme.",
+    "text": "Når de er klare, skal tretten andre plasser legges ned. Det gir tre flere langtidsplasser enn i dag. Kommunen skriver at flere med omfattende behov må kunne bo hjemme lenger.",
     "facts": [
      "v-netto",
      "v-hjemme"
@@ -68,7 +69,7 @@
    }
   },
   {
-   "title": "Skolene får mindre penger",
+   "title": "Skolene kan få mindre penger",
    "when": "Fra 2027",
    "status": "foreslått",
    "until": null,
@@ -81,7 +82,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Kommunen viser til at elevtallet faller. Den skriver også at utgiftene ikke faller like mye, fordi skolene har store faste kostnader.",
+    "text": "Kommunen viser til at elevtallet faller, men også til at skolene har store faste kostnader.",
     "facts": [
      "v-elever",
      "v-faste"
@@ -103,7 +104,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "SSB venter flere barn fra 1 til 5 år: {pop:1-5:2026} i 2026 og {pop:1-5:2030} i 2030. Tell plassene på nytt før høsten 2027.",
+    "text": "SSB venter flere barn fra 1 til 5 år: {pop:1-5:2026} i 2026 og {pop:1-5:2030} i 2030. Kommunen skriver at tilbudet var ment å være midlertidig.",
     "facts": [
      "pop:1-5:2026",
      "pop:1-5:2030",
@@ -126,7 +127,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Hallen er kommunens største investering noensinne. Blir den rimeligere, kan dere låne mindre enn planlagt.",
+    "text": "Hallen er kommunens største investering noensinne. Blir den rimeligere, kan dere låne mindre.",
     "facts": [
      "v-hall",
      "v-storst"
@@ -150,7 +151,7 @@
   {
    "title": "Resultatet i 2028 hviler på et høyt utbytte",
    "kind": "analyse",
-   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. SSB viser {key:net_operating_result:2025} prosent i 2025. For 2028 regner forslaget med et utbytte fra Å Energi på vel førti millioner kroner. Selskapets eget «gulv» er under halvparten. Kommunen mener gulvet er lite egnet som prognose. Overskuddet i 2028 er ventet å bli under seks millioner, så et mye lavere utbytte kan gi underskudd.",
+   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. SSB viser {key:net_operating_result:2025} prosent i 2025. For 2028 regner forslaget med et utbytte fra Å Energi på vel førti millioner kroner. Selskapets eget «gulv» er under halvparten. Kommunedirektøren mener gulvet er lite egnet som prognose. Forslaget regner med et overskudd på under seks millioner i 2028, så et mye lavere utbytte kan gi underskudd.",
    "facts": [
     "key:net_operating_result:2025",
     "v-utbytte",
@@ -186,17 +187,17 @@
     {
      "field": "Teknologi",
      "title": "Gjør digitale hjemmebesøk til en fast del av tjenesten",
-     "gives": "Kommunens prøveprosjekt viste kortere tidsbruk og mindre kjøring. Det kan gi mer tid til dem som trenger besøk.",
-     "costs": "Lisenser koster hvert år. Det passer ikke for alle, og samtykke og personvern må avklares først.",
+     "gives": "Kommunens prøveprosjekt viste kortere tidsbruk og mindre kjøring. Det kan gi mer tid til dem som trenger besøk. Penger til lisenser er alt foreslått.",
+     "costs": "Lisenser koster hvert år. Samtykke og personvern må avklares først.",
      "facts": [
       "v-digital"
      ]
     },
     {
      "field": "Bygg",
-     "title": "Finn ut om eldre rom på Venneslaheimen kan brukes til flere plasser",
+     "title": "Finn ut om deler av Venneslaheimen kan brukes til flere plasser",
      "gives": "Kan gi plasser uten et helt nytt bygg.",
-     "costs": "Kommunen skriver at kapasitet, teknikk og kostnader må avklares.",
+     "costs": "Kommunen utreder dette alt. Kapasitet, teknikk og kostnader må avklares.",
      "facts": [
       "v-mulig"
      ]
@@ -204,7 +205,7 @@
     {
      "field": "Arbeid",
      "title": "La apotekteknikere ta mer av medisinarbeidet",
-     "gives": "Kan frigjøre tid for sykepleierne til dem som er sykest.",
+     "gives": "Kan frigjøre tid for sykepleierne. Kommunedirektøren har foreslått en deltidsstilling.",
      "costs": "Stillingen koster penger.",
      "facts": [
       "v-apotek"
@@ -217,7 +218,7 @@
    "when": "Før skoleåret 2027/2028",
    "why": {
     "kind": "analyse",
-    "text": "Hvor mye en skole kan spare, avhenger av hvor elevene blir færre.",
+    "text": "Hvor mye en skole kan spare, avhenger blant annet av hvordan nedgangen fordeler seg.",
     "facts": [
      "v-faste"
     ]
@@ -250,7 +251,7 @@
    "when": "Når kontrakten er inngått i 2027",
    "why": {
     "kind": "analyse",
-    "text": "Forslaget gir lån noe over kommunens egen grense i hele perioden. Samtidig venter andre byggesaker.",
+    "text": "Forslaget gir lån utenom vann og avløp på noe over kommunens egen grense i hele perioden. Samtidig venter andre byggesaker.",
     "facts": [
      "v-gjeld",
      "v-bygg"
@@ -280,9 +281,9 @@
     },
     {
      "field": "Beredskap",
-     "title": "Sikre strøm og varme i omsorgsbyggene",
-     "gives": "Kommunens øvelse i juni 2026 fant at dette mangler for sårbare brukere. Tiltak kan gi tryggere drift når strømmen går.",
-     "costs": "Utstyret må vedlikeholdes, og gjelden går mindre ned.",
+     "title": "Sikre strøm og varme i omsorgsboliger",
+     "gives": "Kan gi tryggere drift når strømmen går. Kommunens øvelse i juni 2026 pekte på manglende nødstrøm og varme for sårbare.",
+     "costs": "Gjelden går mindre ned. Forslaget har alt penger til kartlegging og prioriterte tiltak.",
      "facts": [
       "v-nodstrom",
       "v-hall"
@@ -292,7 +293,7 @@
   }
  ],
  "unsure": [
-  "Kommunestyrets vedtak fra 17. desember 2026 er ikke lest. Møtepapirene ligger i en portal vi ikke leser.",
+  "Kommunestyrets vedtak fra 17. desember 2026 er ikke lest.",
   "I formannskapet la et flertall fram endringer. De ville bruke mer av fondet og ikke stenge barnehagene fire uker om sommeren. Vi vet ikke om det ble vedtatt.",
   "Budsjettet bygger på regjeringens forslag til statsbudsjett. Stortinget endret rammetilskuddet i desember, og vi vet ikke hvordan kommunen har tatt det inn."
  ],
@@ -380,9 +381,10 @@
   },
   "v-mulig": {
    "source": "b-inv",
-   "statement": "En studie viser at deler av Venneslaheimen kan ha potensial for sykehjemsdrift, men kapasitet, teknikk og kostnader må avklares.",
+   "statement": "En studie viser at deler av Venneslaheimen kan ha potensial for sykehjemsdrift, men kapasitet, teknikk og kostnader må avklares. Kommunen utreder det videre.",
    "quotes": [
-    "En gjennomført mulighetsstudie viser at deler av Venneslaheimen kan ha potensial for tilpasning til sykehjemsdrift, men at det er behov for videre avklaringer knyttet til blant annet kapasitet, tekniske løsninger, ombyggingskostnader og driftsmessig nytte."
+    "En gjennomført mulighetsstudie viser at deler av Venneslaheimen kan ha potensial for tilpasning til sykehjemsdrift, men at det er behov for videre avklaringer knyttet til blant annet kapasitet, tekniske løsninger, ombyggingskostnader og driftsmessig nytte.",
+    "Det gjennomføres derfor en videre mulighetsvurdering med kostnadsestimat før kommunen tar stilling til videre løsning."
    ]
   },
   "v-hjemme": {
@@ -401,10 +403,11 @@
   },
   "v-digital": {
    "source": "b-hjemme",
-   "statement": "Et prøveprosjekt med digitale hjemmebesøk i 2026 brukte mindre tid per tjeneste og sparte kjøring. Fast drift krever penger til lisenser.",
+   "statement": "Et prøveprosjekt med digitale hjemmebesøk i 2026 brukte mindre tid per tjeneste og sparte kjøring. Fast drift krever penger til lisenser. Kommunedirektøren foreslo penger til det.",
    "quotes": [
     "I snitt klarte enheten å levere tjenesten digital 45% mer tidseffektiv (i tillegg faller kjøring bort).",
-    "En fast finansiering av driftslisens fra 2027 er nødvendig for å realisere gevinstene og etablere digitale hjemmebesøk som en integrert del av ordinær tjenestedrift."
+    "En fast finansiering av driftslisens fra 2027 er nødvendig for å realisere gevinstene og etablere digitale hjemmebesøk som en integrert del av ordinær tjenestedrift.",
+    "Teknisk driftskostnad digital sone (lisenser/nettbrett)Lenke åpnes i sprettoppvindu | 200 | 200 | 200 | 200"
    ]
   },
   "v-apotek": {
@@ -417,10 +420,11 @@
   },
   "v-sondag": {
    "source": "b-klokker",
-   "statement": "Klokkerstua Søndagsbakken er foreslått avviklet fra 1. august 2027, når leieavtalen går ut. Barna sikres plass ved Klokkerstua kulturbarnehage.",
+   "statement": "Klokkerstua Søndagsbakken er foreslått avviklet fra 1. august 2027, når leieavtalen går ut. Barna sikres plass ved Klokkerstua kulturbarnehage. Tilbudet var forutsatt å være midlertidig.",
    "quotes": [
     "Klokkerstua Søndagsbakken barnehage avvikles fra 1. august 2027, i tråd med utløpet av gjeldende leieavtale med Norkirken.",
-    "Barna som skal fortsette i barnehage sikres plass ved Klokkerstua kulturbarnehage"
+    "Barna som skal fortsette i barnehage sikres plass ved Klokkerstua kulturbarnehage",
+    "Avviklingen er en oppfølging av tidligere vedtak og forutsetningen om at tilbudet ved Søndagsbakken skulle være midlertidig."
    ]
   },
   "v-hall": {
@@ -468,9 +472,11 @@
   },
   "v-nodstrom": {
    "source": "b-inv",
-   "statement": "Kommunens øvelse i juni 2026 viste at manglende nødstrøm og oppvarming for sårbare brukere er en vesentlig utfordring.",
+   "statement": "Kommunens øvelse i juni 2026 viste at manglende nødstrøm og oppvarming for sårbare brukere er en vesentlig utfordring. Sykehjemmene har aggregater, men de fleste omsorgsboliger har ikke tilsvarende. Det er foreslått penger til kartlegging og prioriterte tiltak i 2027.",
    "quotes": [
-    "Behovet er tydeliggjort gjennom enhetenes ROS-analyser og kommunens beredskapsøvelse i juni 2026, hvor manglende tilgang til nødstrøm og oppvarming for sårbare brukere ble identifisert som en vesentlig utfordring."
+    "Behovet er tydeliggjort gjennom enhetenes ROS-analyser og kommunens beredskapsøvelse i juni 2026, hvor manglende tilgang til nødstrøm og oppvarming for sårbare brukere ble identifisert som en vesentlig utfordring.",
+    "Sykehjemmene har automatiske aggregater som gjør det mulig å opprettholde deler av kritiske funksjoner ved strømbrudd. De fleste omsorgsboliger og bofellesskap har imidlertid ikke tilsvarende nødstrømsløsninger.",
+    "Det er lagt inn 900 000 kroner til kartlegging og prioriterte tiltak for å styrke aggregat- og nødstrømsberedskapen."
    ]
   }
  },

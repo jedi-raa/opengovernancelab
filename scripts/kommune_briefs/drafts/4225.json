@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "council",
  "written_on": "2026-12-30",
  "generated_by": {
@@ -8,7 +8,7 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Lyngdal har vedtatt fire år med underskudd, og regner likevel med høyt utbytte fra Å Energi.",
+  "text": "Lyngdal har vedtatt fire år med underskudd, selv med høyt utbytte fra Å Energi i planen.",
   "facts": [
    "a-minus",
    "a-utbytte"
@@ -58,11 +58,12 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "SSB venter flere innbyggere på 80 år og eldre: {pop:80+:2030} i 2030, mot {pop:80+:2026} i 2026. Saken bør komme før budsjettet for 2028.",
+    "text": "SSB venter flere innbyggere på 80 år og eldre: {pop:80+:2030} i 2030, mot {pop:80+:2026} i 2026. Samtidig skriver kommunestyret at utgiftene til helse og omsorg ligger vesentlig over sammenlignbare kommuner.",
     "facts": [
      "pop:80+:2026",
      "pop:80+:2030",
-     "a-laas"
+     "a-laas",
+     "a-gjennomgang"
     ]
    }
   },
@@ -73,7 +74,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Det ordinære mottaket på Solsiden avvikles. Kvås bofellesskap for unge flyktninger skal legges ned, og bemanningen der trappes ned.",
+    "text": "Det ordinære mottaket på Solsiden avvikles, mens plassene for enslige mindreårige fortsetter. Kvås bofellesskap for unge flyktninger skal legges ned.",
     "facts": [
      "a-solsiden",
      "a-kvas"
@@ -81,7 +82,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Færre innbyggere gir lavere tilskudd fra staten. Kommunen skriver at det slår sterkere ut fra 2028.",
+    "text": "Færre innbyggere gir lavere inntekter. Kommunen skriver at det slår sterkere ut fra 2028.",
     "facts": [
      "a-folketall"
     ]
@@ -102,10 +103,11 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Andelen innbyggere på anlegg som oppfyller rensekravet, var null i 2025, etter SSBs tall. Det gjør utbyggingen vanskelig å utsette.",
+    "text": "Andelen innbyggere på anlegg som oppfyller rensekravet, var null i 2025, etter SSBs tall. Kommunen begrunner store investeringer med strengere krav til rensing.",
     "facts": [
      "rens",
-     "a-rens"
+     "a-rens",
+     "a-gebyr"
     ]
    }
   }
@@ -114,9 +116,8 @@
   {
    "title": "Utbyttet i planen er mer enn dobbelt så høyt som selskapets anslag",
    "kind": "analyse",
-   "text": "Planen regner med femtifire millioner kroner i året fra Å Energi fra 2028. Selskapet har selv anslått rundt tjuefire. Kommunedirektøren begrunner det høye tallet med gode resultater i 2026. Blir det som selskapet anslo, mangler dere rundt tretti millioner kroner i året. Fondet var {key:free_reserve:2025} prosent av inntektene i 2025. Det meste er delt opp etter formål, så fondet er ikke fritt å bruke til alt.",
+   "text": "Planen regner med femtifire millioner kroner i året fra Å Energi fra 2028. Selskapet har selv anslått rundt tjuefire, i tall kommunen fikk i mai 2026. Kommunen skriver at det er et estimat, ikke en forventning. Kommunedirektøren begrunner det høye tallet med gode resultater i 2026. Vår utregning: Blir det som selskapet anslo, mangler dere rundt tretti millioner kroner i året. Fondet var {key:free_reserve:2025} prosent av inntektene i 2025.",
    "facts": [
-    "a-fond",
     "a-utbytte",
     "a-utbytte-hvorfor",
     "key:free_reserve:2025"
@@ -125,7 +126,7 @@
   {
    "title": "Færre elever, men like mange skoler",
    "kind": "analyse",
-   "text": "SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. Kommunen har åtte egne skoler, og tidligere vedtak sier at det ikke skal endres. Planen kutter ikke tilsvarende i skolen når elevtallet faller. Kommunen kaller dette en vesentlig årsak til at pengene ikke strekker til.",
+   "text": "SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. Kommunen har åtte egne skoler, og tidligere vedtak sier at det ikke skal endres. Planen kutter ikke tilsvarende i skolen når elevtallet faller. Kommunen kaller dette en vesentlig årsak til at pengene ikke strekker til mot slutten av planen.",
    "facts": [
     "pop:6-15:2026",
     "pop:6-15:2030",
@@ -137,7 +138,7 @@
   {
    "title": "Dyre sykehjemsplasser står tomme mens hjemmetjenesten vokser",
    "kind": "analyse",
-   "text": "Hvert døgn på institusjon koster mer enn i landet, etter SSBs tall for 2025. Kommunen skriver at belegget er svært lavt, og holder en fløy på helsehuset stengt. Samtidig får hjemmetjenestene femten millioner kroner mer. Da må det være klart hva de tomme plassene skal brukes til.",
+   "text": "Hvert døgn på institusjon koster mer enn i landet, etter SSBs tall for 2025. Kommunen skriver at belegget er svært lavt, og holder en fløy på helsehuset stengt. Samtidig får hjemmetjenestene femten millioner kroner mer.",
    "facts": [
     "dogn",
     "a-belegg",
@@ -152,7 +153,7 @@
    "when": "Før økonomiplanen for 2028",
    "why": {
     "kind": "analyse",
-    "text": "Kommunedirektøren skriver at små innsparinger ikke er nok. Tidligere vedtak holder både skolestrukturen og eiendomsskatt på boliger utenfor.",
+    "text": "Kommunedirektøren skriver at små innsparinger alene vanskelig gir balanse. Tidligere vedtak holder både skolestrukturen og eiendomsskatt på boliger utenfor.",
     "facts": [
      "a-smaa",
      "a-struktur"
@@ -163,7 +164,7 @@
      "field": "Skole",
      "title": "Få utredet flere måter å organisere skolene på, også å beholde alle",
      "gives": "Kan vise hva hver løsning koster og betyr for elevene.",
-     "costs": "Kan gi uro i bygdene. Færre skoler gir lengre skolevei.",
+     "costs": "Færre skoler kan gi lengre skolevei.",
      "facts": [
       "a-skoler",
       "a-skolekutt"
@@ -173,7 +174,7 @@
      "field": "Skatt",
      "title": "Vurder en lav eiendomsskatt på boliger og hytter",
      "gives": "Kan gi rundt femten millioner kroner i året ved én promille, etter kommunens anslag.",
-     "costs": "Også de med lav inntekt må betale mer. Hytter må takseres.",
+     "costs": "Også de med lav inntekt kan måtte betale mer. Hytter må normalt takseres.",
      "facts": [
       "a-eskatt",
       "a-takst"
@@ -183,7 +184,7 @@
      "field": "Finans",
      "title": "Selg noen av plasseringene i finansmarkedet og betal ned gjeld",
      "gives": "Kan gi lavere renter og gjeld nærmere eget tak.",
-     "costs": "Kommunen mister framtidig avkastning, og gevinsten er usikker.",
+     "costs": "Kommunen anslår gevinsten til vel fem millioner kroner i året selv om alt selges. Den mister framtidig avkastning.",
      "facts": [
       "a-finans",
       "a-gjeld"
@@ -196,7 +197,7 @@
    "when": "Når oppdraget skrives, tidlig i 2027",
    "why": {
     "kind": "analyse",
-    "text": "For hver innbygger på 80 år og eldre er det {per80:2026} fra 19 til 66 år i 2026. SSB venter {per80:2040} i 2040. Hvem skal gjøre jobben?",
+    "text": "For hver innbygger på 80 år og eldre er det {per80:2026} fra 19 til 66 år i 2026. SSB venter {per80:2040} i 2040.",
     "facts": [
      "per80:2026",
      "per80:2040",
@@ -217,7 +218,7 @@
      "field": "Bolig",
      "title": "Lag avtaler med utbyggere om boliger der eldre kan bo lenge",
      "gives": "Kan utsette behovet for mer hjelp.",
-     "costs": "Tar flere år, og boligene kan bli for dyre for noen.",
+     "costs": "Boligene kan bli for dyre for noen.",
      "facts": [
       "a-boliger"
      ]
@@ -226,7 +227,7 @@
      "field": "Omsorg",
      "title": "Vurder om de stengte plassene kan brukes til korte opphold",
      "gives": "Kan avlaste pårørende og gjøre det lettere å komme hjem fra sykehus.",
-     "costs": "Trenger flere på vakt, og det koster mer enn å holde stengt.",
+     "costs": "Belegget er svært lavt i dag, så behovet må vises først. Det koster mer enn å holde stengt.",
      "facts": [
       "a-floy",
       "a-belegg"
@@ -249,7 +250,7 @@
     {
      "field": "Arbeid",
      "title": "Bosett noen få, og knytt norskopplæringen til jobber kommunen trenger folk til",
-     "gives": "Kan gi flere ansatte når behovet vokser mer enn tallet på sysselsatte.",
+     "gives": "Kan gi flere ansatte.",
      "costs": "Krever bolig, lærere og oppfølging, også etter at tilskuddet er slutt.",
      "facts": [
       "tf",
@@ -271,7 +272,8 @@
  ],
  "unsure": [
   "Vi har ikke lest møteboken. Vedtakspunktene står i utgaven kommunen kaller kommunestyrets vedtak, men i et kapittel som heter formannskapets innstilling.",
-  "Budsjettet bygger på regjeringens forslag til statsbudsjett. Stortinget endret rammetilskuddet i desember."
+  "Budsjettet bygger på regjeringens forslag til statsbudsjett. Stortinget endret rammetilskuddet i desember.",
+  "Kommunen skriver at SSBs tall er noe for høye, fordi beboerne på asylmottaket er med."
  ],
  "own_facts": {
   "a-mote": {
@@ -299,21 +301,13 @@
     "Lyngdal | 78% | 80% | 79% | 76% |"
    ]
   },
-  "a-fond": {
-   "source": "p-maltall",
-   "statement": "Det meste av fondet er delt opp etter formål, blant annet pensjon og verdiregulering. Øvrige fond er en mindre del.",
-   "quotes": [
-    "Verdiregulering kraftfond | 49,9 | 49,9 | |",
-    "Premieavvik pensjon | 30,5 | 27,8 | EK innskudd KLP |",
-    "Øvrige disposisjonsfond | 48,1 | 36,5 | Finansiert avsetning til Hogganstien |"
-   ]
-  },
   "a-gjennomgang": {
    "source": "p-vedtak",
-   "statement": "Administrasjonen skal gjennomgå helse- og omsorgstjenestene og legge fram forslag til tiltak i løpet av 2027.",
+   "statement": "Administrasjonen skal gjennomgå helse- og omsorgstjenestene og legge fram forslag til tiltak i løpet av 2027. Kommunestyret viser til netto utgifter vesentlig over sammenlignbare kommuner.",
    "quotes": [
     "Kommunestyret ber administrasjonen gjennomføre en helhetlig gjennomgang av helse- og omsorgstjenestene med sikte på å tilpasse tjenestetilbudet best mulig til faktisk tjenestebehov og tilgjengelige økonomiske rammer.",
-    "Eventuelle forslag til tiltak og økonomiske gevinster legges frem for kommunestyret i løpet av 2027."
+    "Eventuelle forslag til tiltak og økonomiske gevinster legges frem for kommunestyret i løpet av 2027.",
+    "Kommunestyret viser til at Lyngdal kommune har netto driftsutgifter innen helse- og omsorgstjenestene som ligger vesentlig over sammenlignbare kommuner, og at det i økonomiplanperioden er lagt inn betydelige kostnadsøkninger på området."
    ]
   },
   "a-laas": {
@@ -356,18 +350,19 @@
   },
   "a-gebyr": {
    "source": "p-tek",
-   "statement": "Kommunen skriver at nytt renseanlegg og andre store investeringer vil gi høyere gebyrer.",
+   "statement": "Kommunen skriver at nytt renseanlegg og andre store investeringer vil gi høyere gebyrer. Den viser til strengere krav til avløpsrensing.",
    "quotes": [
-    "Blant annet nytt renseanlegg i Holmsundet. Det vil medføre økning i gebyrene."
+    "Blant annet nytt renseanlegg i Holmsundet. Det vil medføre økning i gebyrene.",
+    "For å møte strengere krav til avløpsrensing og sikre stabil vannforsyning planlegges det store investeringer framover."
    ]
   },
   "a-utbytte": {
    "source": "p-drift",
-   "statement": "Planen har femtifire millioner kroner i utbytte fra Å Energi hvert år fra 2028. Anslagene kommunen fikk i mai 2026, var på rundt tjuefire.",
+   "statement": "Planen har femtifire millioner kroner i utbytte fra Å Energi hvert år fra 2028. Selskapets anslag, som kommunen fikk i mai, er på rundt tjuefire. Kommunen kaller det et estimat og ikke en forventning.",
    "quotes": [
-    "År | Prognoser mottatt i mai | Budsjettforslag |",
-    "2028 | 23,2 mill | 54 mill |",
-    "Når det gjelder økonomiplanperioden (2028–2030), har Å Energi oppgitt et estimat for utbytteutbetalingen."
+    "År | Prognoser mottatt i mai | Budsjettforslag | 2028 | 23,2 mill | 54 mill | 2029 | 24,4 mill | 54 mill | 2030 | 25,4 mill | 54 mill |",
+    "Når det gjelder økonomiplanperioden (2028–2030), har Å Energi oppgitt et estimat for utbytteutbetalingen.",
+    "Dette må likevel oppfattes som et estimat og ikke som en forventning om det faktiske utbyttetnivået i disse årene."
    ]
   },
   "a-utbytte-hvorfor": {
@@ -445,9 +440,10 @@
   },
   "a-finans": {
    "source": "p-tiltak",
-   "statement": "Kommunen har plasseringer i finansmarkedet og har utredet å selge dem for å betale ned gjeld.",
+   "statement": "Kommunen har plasseringer i finansmarkedet og har utredet å selge dem for å betale ned gjeld. Selges alt, kan det gi om lag fem og en halv million kroner i året i driften, etter kommunens anslag.",
    "quotes": [
-    "Lyngdal kommune har finansplasseringer med en verdi på om lag 178 mill. kroner ved utgangen av 2025. Det er utredet ulike alternativer for salg og bruk av midlene til nedbetaling av gjeld."
+    "Lyngdal kommune har finansplasseringer med en verdi på om lag 178 mill. kroner ved utgangen av 2025. Det er utredet ulike alternativer for salg og bruk av midlene til nedbetaling av gjeld.",
+    "Et fullstendig salg kan gi en beregnet netto regnskapsmessig effekt i driften på om lag 5,5 mill. kroner per år"
    ]
   },
   "a-teknologi": {

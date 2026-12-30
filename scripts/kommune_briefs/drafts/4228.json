@@ -1,0 +1,572 @@
+{
+ "state": "unread",
+ "rests_on": "council",
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Gjelden er over kommunens eget tak før størrelsen på det store omsorgsprosjektet er avklart.",
+  "facts": [
+   "k-gjeld",
+   "k-omsorg"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret vedtok budsjettet 3. desember 2026. Planen har pluss på netto driftsresultat alle fire år. Det er det som er igjen når drift, renter og avdrag er betalt. Uten øremerkede penger er plusset under kommunens eget mål.",
+   "facts": [
+    "k-lan",
+    "k-pluss"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Gjelden er over kommunens eget tak fra 2027 til 2030, og høyest i 2030. Disposisjonsfondet er under kommunens eget mål fram til 2030.",
+   "facts": [
+    "k-gjeld",
+    "k-fond"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Tre valg venter: hvor stort omsorgsprosjektet skal bli, hvordan skolen skal spare, og hvordan hjemmetjenesten skal holde budsjettet.",
+   "facts": [
+    "k-omsorg",
+    "k-skolekutt",
+    "k-over"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Kommunestyret vedtok større lån enn foreslått",
+   "when": "2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret vedtok nye lån på inntil førtisju millioner kroner i 2027. Forslaget fra formannskapet var på tjueåtte millioner. Planen har en ramme på tjueto millioner til porteføljeutvalget.",
+    "facts": [
+     "k-lan",
+     "k-lanform",
+     "k-ramme"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Rammen kan gå til alt fra løpebane til brannstasjon. Be om en rekkefølge før pengene brukes, for gjelden er alt over taket.",
+    "facts": [
+     "k-bruk",
+     "k-gjeld"
+    ]
+   }
+  },
+  {
+   "title": "Skolen skal spare fra 2028",
+   "when": "2028",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Skolen skal spare tre og en halv million kroner i 2028. Kommunestyret har satt kravet til ni og en halv million i 2030. Kommunen svarer at det ikke er regnet på hva kuttene blir.",
+    "facts": [
+     "k-skolekutt",
+     "k-ikkeregnet"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunestyret tok bort forslaget om å vurdere å samle ungdomstrinnet, men sparekravet står. Dere trenger å se hva som skal gi innsparingen.",
+    "facts": [
+     "k-skolevedtak",
+     "k-skolekutt"
+    ]
+   }
+  },
+  {
+   "title": "Ny plan for Tonstad er på høring",
+   "when": "Høringsfrist 18. januar 2027",
+   "status": "på høring",
+   "until": "2027-01-18",
+   "fact": {
+    "kind": "fakta",
+    "text": "Stein fra utbyggingen av kraftverket skal etter forslaget brukes til å lage næringsareal. Kraftselskapet sier at det haster fordi transformatorer kan havarere.",
+    "facts": [
+     "k-tonstad",
+     "k-havari"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Se særlig etter hva utredningen sier om skredfare. Kommunen svarte i 2026 at beredskapskontakten ikke er med på risikoanalyser til reguleringsplaner i det hele tatt.",
+    "facts": [
+     "k-skred",
+     "dsb-ku-zoning-ros"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Et utvalg anbefaler at spesialisthelsetjenesten overtar legevakten. Det mener også at små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Sirdal har {pop:all:2026} innbyggere. Hva vil dere svare?",
+    "facts": [
+     "pop:all:2026",
+     "nou12",
+     "nou-frist"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Skolen sparer mest når elevtallet er på bunnen",
+   "kind": "analyse",
+   "text": "SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. I 2040 venter SSB {pop:6-15:2040}. Sparekravet er størst i 2030, mens kommunen selv regner med flere elever utover 2030-tallet. Et varig kutt kan da bli vanskelig å holde.",
+   "facts": [
+    "pop:6-15:2026",
+    "pop:6-15:2030",
+    "pop:6-15:2040",
+    "k-skolekutt",
+    "k-bunn"
+   ]
+  },
+  {
+   "title": "Det er penger til bygg, men ikke til drift for flere eldre",
+   "kind": "analyse",
+   "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. I 2040 venter SSB {pop:80+:2040}. Planen har nær hundre og åtti millioner kroner til omsorgsprosjektet, men kommunen svarer at det ikke er lagt inn driftspenger for at det blir flere eldre.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "pop:80+:2040",
+    "k-omsorg",
+    "k-drift"
+   ]
+  },
+  {
+   "title": "Kraftpengene er store, men fondet har krympet",
+   "kind": "analyse",
+   "text": "Kommunen skriver at kraften mer enn dobler inntektene. Fondet gikk likevel fra {key:free_reserve:2024} prosent av inntektene i 2024 til {key:free_reserve:2025} prosent i 2025, etter SSBs tall. Kommunen forklarer fallet under målet med kjøp av aksjer i Lyse Energi. Planen regner også med ekstra kraftinntekter bare fram til 2030, samme år som gjelden er høyest.",
+   "facts": [
+    "k-kiks",
+    "k-kraft",
+    "key:free_reserve:2024",
+    "key:free_reserve:2025",
+    "k-aksjer",
+    "k-gjeld"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvor stort skal prosjektet for Sirdalsheimen bli?",
+   "when": "I egen sak om organiseringen, før valg av løsning",
+   "why": {
+    "kind": "analyse",
+    "text": "Prosjektet er under utredning, og kommunen skriver at det kan presse gjelden høyere. Sirdalsheimen er over femti år, og mindre utbedringer venter.",
+    "facts": [
+     "k-egensak",
+     "k-omsorg",
+     "k-press",
+     "k-gammel"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Sett et tak for kostnaden før løsningen velges",
+     "gives": "Kan vise tidlig hva som må vente for at gjelden skal ned.",
+     "costs": "Taket kan bli for lavt til det behovet utredningen viser.",
+     "facts": [
+      "k-gjeld",
+      "k-omsorg"
+     ]
+    },
+    {
+     "field": "Bolig",
+     "title": "Utred tilpassede boliger i Tonstad sammen med Sirdalsheimen",
+     "gives": "Flere kan bo hjemme lenger, og behovet for nye plasser kan bli mindre.",
+     "costs": "Boligene koster også, og hjemmetjenesten må ha folk nok.",
+     "facts": [
+      "k-egensak",
+      "k-ansatt"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal skolen spare uten å stå uten plass når elevtallet øker?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen skriver at det er viktigere å tåle svingninger enn å planlegge for ett bestemt tall.",
+    "facts": [
+     "k-robust",
+     "k-skolekutt"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skole",
+     "title": "La skolene på Tonstad og Sinnes dele lærere og ledelse",
+     "gives": "Kan spare penger og gi større fagmiljø uten å flytte elever.",
+     "costs": "Reisetid for ansatte, og gevinsten er ikke regnet ut.",
+     "facts": [
+      "k-skolevedtak",
+      "k-ikkeregnet"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Gjør kuttet midlertidig, og prøv det på nytt hvert år",
+     "gives": "Skolen kan beholde fagfolk den trenger når elevtallet øker.",
+     "costs": "Andre tjenester må dekke det skolen ikke sparer.",
+     "facts": [
+      "k-bunn",
+      "k-skolekutt"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal hjemmetjenesten holde budsjettet?",
+   "when": "Første kvartal 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Hjemmetjenesten bruker mye mer enn budsjettet i 2026 og får ikke ansatt helsepersonell. Mobil helsehjelp avsluttes, og et forslag om helsebilen skal komme i første kvartal.",
+    "facts": [
+     "k-over",
+     "k-ansatt",
+     "k-mobil",
+     "k-bil"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Bruk mer velferdsteknologi hjemme",
+     "gives": "Kan gi trygghet og spare noen tilsyn og lange kjøreturer.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "k-tekno"
+     ]
+    },
+    {
+     "field": "Arbeidsliv",
+     "title": "Bruk pengene til innleie på faste stillinger med bedre vilkår",
+     "gives": "Kan gi færre vikarer og kjente ansikter for brukerne.",
+     "costs": "Lønn og vilkår binder penger, og det er ikke sikkert at noen søker.",
+     "facts": [
+      "k-over",
+      "k-ansatt"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke sett hva eierne av konsesjonskraften bestemte 18. desember 2026. Det kan endre inntektene i planen.",
+  "Kommunestyret tok bort punktet om å vurdere å samle barnehage og skole på Sinnes, men et eget oppdrag om det samme står fortsatt i dokumentet. Vi vet ikke hva som gjelder."
+ ],
+ "own_facts": {
+  "k-lan": {
+   "source": "s-verb",
+   "statement": "Kommunestyret vedtok 3. desember 2026 nye lån på inntil førtisju millioner kroner i 2027.",
+   "quotes": [
+    "Kommunestyret 03.12.2026 - vedtak i sak 26/92",
+    "på inntil 47.083.000 kroner for budsjett 2027."
+   ]
+  },
+  "k-lanform": {
+   "source": "s-form",
+   "statement": "Forslaget fra formannskapet hadde nye lån på inntil tjueåtte millioner kroner i 2027.",
+   "quotes": [
+    "på inntil 28.283.000 kroner for budsjett 2027."
+   ]
+  },
+  "k-ramme": {
+   "source": "s-inv",
+   "statement": "Kommunestyrets plan har en ramme på tjueto millioner kroner til porteføljeutvalget i 2027.",
+   "quotes": [
+    "Investeringsprosjekter | Samlede prosjektbeløp Styringsramme (P50) | Samlede prosjektbeløp Tidligere bevilget | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30 | Investeringsfase | Driftskonsekvens",
+    "Ramme investeringer PorteføljeutvalgetLenke åpnes i Sprettoppvindu | 0 | 0 | 22 000 | 0 | 0 | 0 | 22 000"
+   ]
+  },
+  "k-bruk": {
+   "source": "s-verb",
+   "statement": "Rammen til porteføljeutvalget kan blant annet brukes til ny løpebane, brannstasjon, boligfelt og vei.",
+   "quotes": [
+    "Rammen til Porteføljeutvalget kan benyttes til følgende prosjekter - Ny løpebanen ved Kulturhuset. - Oppgradering av uteområdet ved Kulturhuset. - Ombygging av brannstasjon Tonstad. - Neseveien - Utvidelse av Knausane boligfelt."
+   ]
+  },
+  "k-gjeld": {
+   "source": "s-okon",
+   "statement": "Kommunens eget tak for netto lånegjeld er åtti prosent. Planen ligger over taket alle fire år og høyest i 2030.",
+   "quotes": [
+    "Tabell | KOSTRA 2022 | KOSTRA 2023 | KOSTRA 2024 | KOSTRA 2025 | Budsjett 2026 | Økplan 2027 | Økplan 2028 | Økplan 2029 | Økplan 2030\nSirdal kommune | 93,3 % | 84,2 % | 84,4 % | 79,0 % | 99,9 % | 101,0 % | 99,4 % | 106,8 % | 116,7 %",
+    "Handlingsregel | 80,0 % | 80,0 % | 80,0 % | 80,0 % | 80,0 % | 80,0 % | 80,0 % | 80,0 % | 80,0 %"
+   ]
+  },
+  "k-fond": {
+   "source": "s-okon",
+   "statement": "Disposisjonsfondet er under kommunens eget mål fra 2027 til 2029, og over målet i 2030.",
+   "quotes": [
+    "Tabell | KOSTRA 2022 | KOSTRA 2023 | KOSTRA 2024 | KOSTRA 2025 | Budsjett 2026 | Økplan 2027 | Økplan 2028 | Økplan 2029 | Økplan 2030\nSirdal kommune | 29,1 % | 20,4 % | 20,2 % | 10,8 % | 6,8 % | 7,9 % | 11,2 % | 12,7 % | 16,0 %",
+    "Handlingsregel | 15,0 % | 15,0 % | 15,0 % | 15,0 % | 15,0 % | 15,0 % | 15,0 % | 15,0 % | 15,0 %"
+   ]
+  },
+  "k-pluss": {
+   "source": "s-sam",
+   "statement": "Netto driftsresultat er over kommunens eget mål i hele perioden. Uten øremerkede penger er det under målet.",
+   "quotes": [
+    "Netto driftsresultat er over målsettingen på 3 prosent i hele perioden, men er svakere enn målsettingen dersom øremerkede inntekter og bruk av de holdes utenfor."
+   ]
+  },
+  "k-aksjer": {
+   "source": "s-sam",
+   "statement": "Fondet falt under målet fordi kommunen kjøpte aksjer i Lyse Energi.",
+   "quotes": [
+    "Disposjonsfondet falt under målsettingen som følge av kjøp av aksjene i Lyse Energi As"
+   ]
+  },
+  "k-kraft": {
+   "source": "s-sam",
+   "statement": "Kraftinntektene gjør inntektene mer enn dobbelt så store som med bare vanlige kommunale inntekter, skriver kommunen.",
+   "quotes": [
+    "Kraftinntektene til kommunen gjør at Sirdal har et inntektsnivå som er mer enn det dobbelte enn dersom bare ordinære kommunale inntekter som skatt og rammetilskudd hadde vært lagt til grunn."
+   ]
+  },
+  "k-kiks": {
+   "source": "s-tal",
+   "statement": "Ekstra inntekter fra salg av konsesjonskraft er i planen fordelt jevnt på 2027 til 2030. Fordelingen skulle avklares 18. desember 2026.",
+   "quotes": [
+    "Det innebærer at det betales ut 200 millioner ekstra i 2026 og resterense ekstrainntekter i 2026 utbetales jevnt fordelt fra 2027 til 2030.",
+    "Endelig fordeling av dette avklares i representanskapet 18. desember."
+   ]
+  },
+  "k-omsorg": {
+   "source": "s-inv",
+   "statement": "Planen har nær hundre og åtti millioner kroner til framtidig kapasitet i omsorgen fra 2027 til 2030. Det meste kommer i 2029 og 2030. Prosjektet er under utredning, og feltet for styringsramme står på null.",
+   "quotes": [
+    "Investeringsprosjekter | Samlede prosjektbeløp Styringsramme (P50) | Samlede prosjektbeløp Tidligere bevilget | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30 | Investeringsfase | Driftskonsekvens",
+    "Fremtidig kapasitet omsorgstjenesteneLenke åpnes i Sprettoppvindu | 0 | 500 | 2 600 | 5 000 | 70 000 | 100 000 | 177 600 | F1 Prosjektutredning | Ja"
+   ]
+  },
+  "k-press": {
+   "source": "s-sam",
+   "statement": "Kommunen skriver at ny løsning for Sirdalsheimen kan presse gjelden enda høyere.",
+   "quotes": [
+    "Fremtidig konsept for Sirdalsheimen vil kunne presse gjelda ytterligere opp."
+   ]
+  },
+  "k-gammel": {
+   "source": "s-inst",
+   "statement": "Sirdalsheimen er over femti år. Mindre innkjøp og utbedringer er satt på vent til en samlet plan er klar.",
+   "quotes": [
+    "Sirdalsheimen er over 50 år.",
+    "innkjøp og utbedring av mindre karakter også er satt på vent, da en ikke ønsker å gjøre investeringer før en helhetlig vurdering/plan for videre utvikling er gjort."
+   ]
+  },
+  "k-egensak": {
+   "source": "s-verb",
+   "statement": "Kommunestyret vil ha en egen sak om hvordan prosjektet for Sirdalsheimen skal organiseres.",
+   "quotes": [
+    "Egen sak om organisering prosjekt Sirdalsheimen"
+   ]
+  },
+  "k-drift": {
+   "source": "s-svar",
+   "statement": "Kommunen svarer at det ikke er lagt inn penger til drift for at det blir flere eldre.",
+   "quotes": [
+    "Når det gjelder antall økte eldre er det ikke innarbeidet driftsmidler til det (ut over at det vil øke renter og avdrag)"
+   ]
+  },
+  "k-skolekutt": {
+   "source": "s-skole",
+   "statement": "Skolen skal spare tre og en halv million kroner i 2028. Sparekravet vokser til ni og en halv million i 2030.",
+   "quotes": [
+    "Beskrivelse tiltak | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Demografijustering skuleLenke åpnes i sprettoppvindu | 0 | -3 500 | -7 100 | -9 500"
+   ]
+  },
+  "k-ikkeregnet": {
+   "source": "s-svar",
+   "statement": "På spørsmål om hva kuttene i skolen vil bli, svarer kommunen at det ikke er regnet på.",
+   "quotes": [
+    "Er det allerede regnet på hva kuttene vil bli?",
+    "Det er ikke gjort beregninger på dette. Som det står så er det ulike forhold en ønsker vurdert."
+   ]
+  },
+  "k-skolevedtak": {
+   "source": "s-verb",
+   "statement": "Kommunestyret byttet ut forslaget om blant annet å vurdere å samle ungdomstrinnet. Vedtaket ber om en samordnet Sirdalsskole tilpasset hvor mange barn det blir.",
+   "quotes": [
+    "- Samle ungdomstrinnet",
+    "Endres til: \nAdminstrasjonen skal sørge for en samordnet Sirdalsskole som er fremtidsrettet og tilpasset demografien"
+   ]
+  },
+  "k-bunn": {
+   "source": "s-folk",
+   "statement": "Kommunen regner med at begge skolene har færrest elever rundt 2028 til 2031, og at elevtallet så øker igjen.",
+   "quotes": [
+    "Begge skolene når sine minste elevkull rundt 2028–2031.",
+    "toppen i barnehagetallene rundt 2031 varsler at elevtallene i grunnskolen vil øke igjen utover 2030-tallet."
+   ]
+  },
+  "k-robust": {
+   "source": "s-folk",
+   "statement": "Kommunen skriver at det er viktigere å tåle svingninger enn å planlegge for ett bestemt tall.",
+   "quotes": [
+    "Robusthet, å tåle svingninger, blir derfor viktigere enn å dimensjonere mot ett bestemt framskrevet tall."
+   ]
+  },
+  "k-over": {
+   "source": "s-hjem",
+   "statement": "Hjemmetjenesten bruker mye mer enn budsjettet i 2026. Kommunen vil bruke mindre innleie og færre vikarer.",
+   "quotes": [
+    "Hjemmebaserte tjenester har et betydelig overforbruk i 2026.",
+    "I arbeidet vil det ses på tiltak for å redusere innleie og bruk av vikarer."
+   ]
+  },
+  "k-ansatt": {
+   "source": "s-hjem",
+   "statement": "Hjemmetjenesten har lyst ut stillinger flere ganger uten å få ansatt helsepersonell.",
+   "quotes": [
+    "har ikke fått ansatt helsepersonell til ledige stillinger til tross for flere utlysinger."
+   ]
+  },
+  "k-mobil": {
+   "source": "s-inst",
+   "statement": "Prosjektet Mobil helsehjelp avsluttes.",
+   "quotes": [
+    "Prosjekt Mobil helsehjelp avsluttes."
+   ]
+  },
+  "k-bil": {
+   "source": "s-verb",
+   "statement": "Virksomhetslederne skal legge fram et forslag om bruk av helsebilen innen første kvartal.",
+   "quotes": [
+    "Virkomhetslederene skal innen 1. kvartal legge fram et forslag til kommunedirektøren om bruk av helsebil."
+   ]
+  },
+  "k-tekno": {
+   "source": "s-hjem",
+   "statement": "Kommunen skriver at ny teknologi kan endre hvor mange tilsyn som trengs hjemme.",
+   "quotes": [
+    "Ny teknologi har også potensial til å endre behovet for antall tilsyn og bistand i hjemmet"
+   ]
+  },
+  "k-tonstad": {
+   "source": "s-kraft",
+   "statement": "En endring av områdeplanen for Tonstad er på høring til 18. januar 2027. Stein fra utbyggingen av kraftverket skal etter forslaget brukes til å lage næringsareal.",
+   "quotes": [
+    "Eventuelle merknader til planprogrammet eller endringsforslaget må vera sendt til Sirdal kommune, Tonstadveien 28, 4440 Tonstad eller post@sirdal.kommune.no innan 18.01.2027.",
+    "vesentlege delar av overskotsmassen vert brukt til å opparbeide regulerte næringsareal"
+   ]
+  },
+  "k-havari": {
+   "source": "s-kraft",
+   "statement": "Kraftselskapet sier at saken haster fordi transformatorer kan havarere. Planprogrammet og selve planen er derfor på høring samtidig.",
+   "quotes": [
+    "svært tidskritisk på grunn av fare for havari på transformatorer.",
+    "Kommunen har med bakgrunn i dette valt å sende endringsforslaget på høyring og legge det ut til offentleg ettersyn parallelt med planprogrammet."
+   ]
+  },
+  "k-skred": {
+   "source": "s-kraft",
+   "statement": "Forslaget følger opp krav om å utrede skredfare i næringsområdene.",
+   "quotes": [
+    "samt krav om utgreiing av skredfare og avklaring av avbøtande tiltak for områda N1-3P og F/K/I4."
+   ]
+  }
+ },
+ "own_sources": {
+  "s-verb": {
+   "publisher": "Sirdal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunestyrets vedtak: verbalvedtak",
+   "url": "https://pub.framsikt.net/2027/sirdal/bm-2027-hop27-30k-st#/generic/summary/finplanassignmentsummary",
+   "read_on": "2026-12-30"
+  },
+  "s-sam": {
+   "publisher": "Sirdal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunestyrets vedtak: sammendrag",
+   "url": "https://pub.framsikt.net/2027/sirdal/bm-2027-hop27-30k-st#/generic/summary/ceosum",
+   "read_on": "2026-12-30"
+  },
+  "s-okon": {
+   "publisher": "Sirdal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunestyrets vedtak: økonomisk utvikling",
+   "url": "https://pub.framsikt.net/2027/sirdal/bm-2027-hop27-30k-st#/generic/summary/prfrev",
+   "read_on": "2026-12-30"
+  },
+  "s-inv": {
+   "publisher": "Sirdal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunestyrets vedtak: investeringer",
+   "url": "https://pub.framsikt.net/2027/sirdal/bm-2027-hop27-30k-st#/generic/summary/investmentplan",
+   "read_on": "2026-12-30"
+  },
+  "s-tal": {
+   "publisher": "Sirdal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunestyrets vedtak: hovedtallene",
+   "url": "https://pub.framsikt.net/2027/sirdal/bm-2027-hop27-30k-st#/generic/summary/budsum",
+   "read_on": "2026-12-30"
+  },
+  "s-folk": {
+   "publisher": "Sirdal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunestyrets vedtak: befolkningsutvikling",
+   "url": "https://pub.framsikt.net/2027/sirdal/bm-2027-hop27-30k-st#/generic/summary/popstat",
+   "read_on": "2026-12-30"
+  },
+  "s-skole": {
+   "publisher": "Sirdal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunestyrets vedtak: skole og opplæring",
+   "url": "https://pub.framsikt.net/2027/sirdal/bm-2027-hop27-30k-st#/budsa/orgstructuremain/14",
+   "read_on": "2026-12-30"
+  },
+  "s-inst": {
+   "publisher": "Sirdal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunestyrets vedtak: helse og institusjon",
+   "url": "https://pub.framsikt.net/2027/sirdal/bm-2027-hop27-30k-st#/budsa/orgstructuremain/15",
+   "read_on": "2026-12-30"
+  },
+  "s-hjem": {
+   "publisher": "Sirdal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunestyrets vedtak: hjemmebasert omsorg",
+   "url": "https://pub.framsikt.net/2027/sirdal/bm-2027-hop27-30k-st#/budsa/orgstructuremain/16",
+   "read_on": "2026-12-30"
+  },
+  "s-svar": {
+   "publisher": "Sirdal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunestyrets vedtak: spørsmål og svar",
+   "url": "https://pub.framsikt.net/2027/sirdal/bm-2027-hop27-30k-st#/generic/summary/0a6cd57a-2fce-4968-971a-a704452ea93f-cn",
+   "read_on": "2026-12-30"
+  },
+  "s-form": {
+   "publisher": "Sirdal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, formannskapets forslag: verbalvedtak",
+   "url": "https://pub.framsikt.net/2027/sirdal/bm-2027-hop_2027-30-formannskap#/generic/summary/finplanassignmentsummary",
+   "read_on": "2026-12-30"
+  },
+  "s-kraft": {
+   "publisher": "Sirdal kommune",
+   "title": "Offentleg ettersyn: planprogram og endring av områdereguleringsplan Tonstad",
+   "url": "https://www.sirdal.kommune.no/kunngjoringer/arkiv-for-kunngjoringer/2026-11-30-offentleg-ettersyn---planprogram-og-forslag-til-endring-av-omradereguleringsplan-tonstad-i-samband-med-oppgradering-av-tonstad-kraftstasjon",
+   "read_on": "2026-12-30"
+  }
+ }
+}

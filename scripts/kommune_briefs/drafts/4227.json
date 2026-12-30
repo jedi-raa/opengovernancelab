@@ -1,0 +1,537 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "kommunedirektørens forslag til budsjett for 2027 og økonomiplan",
+  "dated": null
+ },
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Etter forslaget går gjelden over kommunens eget tak i 2027, før de nye omsorgsplassene bygges.",
+  "facts": [
+   "k-tak",
+   "k-regel",
+   "k-omsorg"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunedirektøren foreslo minus på netto driftsresultat alle fire år. Det er det som er igjen når drift, renter og avdrag er betalt. Det er under kommunens eget mål i hele perioden.",
+   "facts": [
+    "k-minus",
+    "k-maal"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Fondet er stort: {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet, etter SSBs tall. Forslaget bruker av det hvert år, mest i 2027.",
+   "facts": [
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "k-fond"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Tre valg venter: hvilke byggeprosjekter som må vente, hvilke skoler dere skal ha, og hvordan omsorgen skal klare seg fram til nye plasser står klare.",
+   "facts": [
+    "k-lan",
+    "k-struktur",
+    "k-omsorg"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Gjelden går over taket",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret har et eget tak for gjeld per innbygger. Kommunedirektøren regner med at det brytes fra 2027, og at gjelden fortsetter å stige til 2030.",
+    "facts": [
+     "k-regel",
+     "k-tak"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Forslaget har nye lån på nær hundre og seksti millioner kroner i 2027. Kommunen skriver selv at mer av inntektene da bindes til renter og avdrag.",
+    "facts": [
+     "k-lan",
+     "k-bind"
+    ]
+   }
+  },
+  {
+   "title": "To statlige tilskudd blir mindre",
+   "when": "2027",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen skriver at distriktstilskuddet faller bort fra 2027. Det var på rundt fire millioner kroner i 2026. Den regner også med drøyt sju millioner mindre i integreringstilskudd enn i budsjettet for 2026.",
+    "facts": [
+     "k-distrikt",
+     "k-flykt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Inntektene faller i et år der forslaget alt har minus. Se etter utgifter som kan ned når færre flyktninger trenger oppfølging.",
+    "facts": [
+     "k-distrikt",
+     "k-flykt",
+     "k-minus"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Et utvalg anbefaler at spesialisthelsetjenesten overtar legevakten. Det mener også at små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kvinesdal har {pop:all:2026} innbyggere. Hva vil dere svare?",
+    "facts": [
+     "pop:all:2026",
+     "nou12",
+     "nou-frist"
+    ]
+   }
+  },
+  {
+   "title": "Dataangrep hos en underleverandør",
+   "when": "Desember 2026",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Et angrep 19. desember rammet SMS-leverandøren til kommunens inkassoselskap. Det er ikke bekreftet om opplysninger om innbyggere er på avveie.",
+    "facts": [
+     "k-data"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Be om skriftlig svar på hva som er tatt, og hvem som skal varsle innbyggerne.",
+    "facts": [
+     "k-data"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Planen lener seg på et utbytte som ikke er lovet",
+   "kind": "analyse",
+   "text": "Kommunen regner med mer utbytte fra Å Energi fra 2028 enn selskapets egen prognose. Med samme utbytte som i 2027 ville minuset blitt rundt tjue millioner kroner hvert år fra 2028, etter vår utregning. Fondet på {key:free_reserve:2025} prosent av inntektene i 2025, etter SSBs tall, gir tid, men ikke en varig løsning.",
+   "facts": [
+    "k-utbytte",
+    "k-utbtab",
+    "k-minus",
+    "key:free_reserve:2025"
+   ]
+  },
+  {
+   "title": "Skolebygg planlegges mens det blir færre barn",
+   "kind": "analyse",
+   "text": "SSB venter {pop:6-15:2040} barn fra 6 til 15 år i 2040, mot {pop:6-15:2026} i 2026. Femten millioner kroner er satt av til neste byggetrinn ved Liknes skole, men kommunen skriver at den ikke har råd til resten nå. Kommunedirektøren spør om dagens skoler passer til elevtallet framover.",
+   "facts": [
+    "pop:6-15:2026",
+    "pop:6-15:2040",
+    "k-liknes",
+    "k-struktur"
+   ]
+  },
+  {
+   "title": "SSB venter flere eldre før omsorgsrommene er klare",
+   "kind": "analyse",
+   "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. I 2040 venter SSB {pop:80+:2040}. Pengene til nye omsorgsrom er fordelt på 2029 til 2031. Langtidsavdelingen er fra rundt 1970, og kommunen skriver at rom og bad ikke holder dagens standard for arbeidsmiljø.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "pop:80+:2040",
+    "k-omsorg",
+    "k-1970"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvilke byggeprosjekter kan vente?",
+   "when": "Før nye lån tas opp i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Forslaget har penger til både stadion og sentrum i 2027. Omsorgsplassene kommer etterpå, når gjelden alt er over taket.",
+    "facts": [
+     "k-stadion",
+     "k-sentrum",
+     "k-omsorg",
+     "k-tak"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Utsett deler av stadion og Sentrumsløftet",
+     "gives": "Kan gi lavere gjeld og mer plass til omsorgsbygget.",
+     "costs": "Idrett, handel og byliv må vente. Arbeid som er i gang, kan bli dyrere å stanse.",
+     "facts": [
+      "k-stadion",
+      "k-sentrum"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Del omsorgsbygget i trinn, med rommene først",
+     "gives": "Kan gi nye rom med mindre lån i starten.",
+     "costs": "To byggetrinn kan bli dyrere samlet, og kjøkkenet må vente.",
+     "facts": [
+      "k-omsorg",
+      "k-utred"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvilke skoler skal kommunen ha når elevtallet synker?",
+   "when": "Før neste byggetrinn ved Liknes skole",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen har seks grunnskoler. Kommunedirektøren mener elevtallet bør vurderes før store investeringer i skolebygg.",
+    "facts": [
+     "k-seks",
+     "k-struktur"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skole",
+     "title": "Behold skolene, og la dem dele lærere og ledelse",
+     "gives": "Barna kan fortsatt gå på skole nær hjemmet.",
+     "costs": "Alle byggene må holdes i stand, og lærere må reise mellom skoler.",
+     "facts": [
+      "k-seks",
+      "k-billig"
+     ]
+    },
+    {
+     "field": "Organisering",
+     "title": "Utred færre skoler før dere bygger mer",
+     "gives": "Kan gi færre bygg å drive og større fagmiljø.",
+     "costs": "Lengre skolevei for noen, og bygder kan miste skolen sin. Kommunen bruker alt lite per elev mot naboene, så gevinsten er usikker.",
+     "facts": [
+      "k-struktur",
+      "k-billig"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal omsorgen klare seg fram til nye plasser?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen skriver at det er stort behov for mer dagtilbud ved demens, og at det er svært vanskelig å få tak i fagfolk.",
+    "facts": [
+     "k-dag",
+     "k-folk2"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Bruk mer helseteknologi hjemme",
+     "gives": "Kan gi trygghet og spare noen besøk.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "k-tekno"
+     ]
+    },
+    {
+     "field": "Omsorg",
+     "title": "Flytt penger fra et byggeprosjekt som kan vente, og åpne dagsenteret mer",
+     "gives": "Lavere renter og avdrag kan gi rom for drift. Pårørende kan få avlastning.",
+     "costs": "Lånepenger til bygg gir ikke drift direkte, så gevinsten kommer over tid. De som venter på bygget, får mindre.",
+     "facts": [
+      "k-dagonske",
+      "k-lan"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke funnet kommunestyrets vedtak om budsjettet for 2027. Møtepapirene ligger i en portal vi ikke leser. Tallene kan være endret.",
+  "Forslaget bygger på statsbudsjettet slik regjeringen la det fram. Stortinget endret rammetilskuddet i desember 2026."
+ ],
+ "own_facts": {
+  "k-tak": {
+   "source": "s-inv",
+   "statement": "Kommunedirektørens beregning viser at gjelden per innbygger går over kommunestyrets eget tak fra 2027 og stiger til 2030.",
+   "quotes": [
+    "Netto lånegjeld per innbygger forventes å øke fra om lag 124 000 kroner i 2026 til 165 000 kroner i 2030. Handlingsregelen overskrides fra 2027."
+   ]
+  },
+  "k-regel": {
+   "source": "s-123",
+   "statement": "Kommunestyret har vedtatt et tak for gjelden per innbygger. Det økes i takt med prisene.",
+   "quotes": [
+    "Kommunestyrets handlingsregel for gjeld sier at netto lånegjeld per innbygger ikke skal overstige 110 000 kroner, indeksregulert."
+   ]
+  },
+  "k-minus": {
+   "source": "s-tab",
+   "statement": "Netto driftsresultat er minus alle fire år i forslaget, og størst i 2027.",
+   "quotes": [
+    "Regnskap 2025 | Oppr. budsjett 2026 | Rev. budsjett 2026 | Øk.plan 2027 | Øk.plan 2028 | Øk.plan 2029 | Øk.plan 2030",
+    "Netto driftsresultat | -29 566 | 1 847 | -1 956 | 18 735 | 3 122 | 2 995 | 2 586"
+   ]
+  },
+  "k-maal": {
+   "source": "s-okon",
+   "statement": "Netto driftsresultat er under kommunens eget mål i hele perioden, etter forslaget.",
+   "quotes": [
+    "mens netto driftsresultat ligger under målsettingen gjennom hele økonomiplanperioden"
+   ]
+  },
+  "k-bind": {
+   "source": "s-okon",
+   "statement": "En økende del av inntektene framover vil gå til renter og avdrag, skriver kommunen.",
+   "quotes": [
+    "en økende del av framtidige driftsinntekter vil bindes til renter og avdrag."
+   ]
+  },
+  "k-fond": {
+   "source": "s-tal",
+   "statement": "Kommunedirektøren foreslo å bruke av fondet hvert år, mest i 2027. Det er ikke lagt opp til å bygge opp de frie fondene igjen.",
+   "quotes": [
+    "Fondsbruken er dermed klart størst i 2027 og reduseres betydelig utover i planperioden.",
+    "Utviklingen viser samtidig at de frie disposisjonsfondene reduseres hvert år, og at det ikke er lagt opp til oppbygging av disse fondene i perioden."
+   ]
+  },
+  "k-lan": {
+   "source": "s-123",
+   "statement": "Forslaget har investeringer på om lag to hundre millioner kroner i 2027, og nye lån på nær hundre og seksti millioner.",
+   "quotes": [
+    "Samlet investeringsnivå er på om lag 203 mill. kr, og det er lagt opp til betydelig lånefinansiering.",
+    "Investeringsprogrammet medfører nye låneopptak på 157,604 mill. kr i 2027."
+   ]
+  },
+  "k-utbytte": {
+   "source": "s-tal",
+   "statement": "Kommunen regner med høyere utbytte fra Å Energi i 2028 til 2030 enn selskapets egen prognose. Ny prognose kommer etter planen i mai 2027.",
+   "quotes": [
+    "For 2028–2030 legges det til grunn en høyere forventning til utbytte enn i selskapets gjeldende prognose.",
+    "Å Energi vil etter planen presentere ny prognose for utbyttegulvet på eiermøtet i mai 2027."
+   ]
+  },
+  "k-utbtab": {
+   "source": "s-tab",
+   "statement": "Utbyttet er satt til nær tjueni millioner kroner i 2027 og nær førtisju millioner i året fra 2028.",
+   "quotes": [
+    "Regnskap 2025 | Oppr. budsjett 2026 | Rev. budsjett 2026 | Øk.plan 2027 | Øk.plan 2028 | Øk.plan 2029 | Øk.plan 2030",
+    "Utbytter | -37 730 | -17 578 | -24 947 | -28 900 | -46 800 | -46 800 | -46 800"
+   ]
+  },
+  "k-distrikt": {
+   "source": "s-123",
+   "statement": "Kommunen fikk rundt fire millioner kroner i distriktstilskudd i 2026. Kommunen skriver at tilskuddet faller bort fra 2027.",
+   "quotes": [
+    "Kvinesdal mottok 5,831 mill. kr i distriktstilskudd i 2025 og 4,010 mill. kr i 2026. Fra 2027 faller tilskuddet bort, blant annet som følge av endringen i kommunens distriktsindeks."
+   ]
+  },
+  "k-flykt": {
+   "source": "s-123",
+   "statement": "Integreringstilskuddet er satt ned med drøyt sju millioner kroner fra budsjettet for 2026.",
+   "quotes": [
+    "Integreringstilskuddet er budsjettert med 19,0 mill. kr i 2027, mot 26,458 mill. kr i opprinnelig budsjett 2026."
+   ]
+  },
+  "k-omsorg": {
+   "source": "s-inv",
+   "statement": "Kommunen planlegger tjuefire nye omsorgsrom med blant annet storkjøkken. Foreløpig ramme er om lag tre hundre millioner kroner, fordelt på 2029 til 2031.",
+   "quotes": [
+    "Prosjektet omfatter 24 nye omsorgsrom, langtidsavdeling, storkjøkken og kantine",
+    "Foreløpig kostnadsramme er om lag 300 mill. kr inkludert 15 % usikkerhet, med planlagt finansiering fordelt med 100 mill. kr i 2029, 110 mill. kr i 2030 og 90 mill. kr i 2031."
+   ]
+  },
+  "k-utred": {
+   "source": "s-123",
+   "statement": "Behov, løsning og kostnad for de nye omsorgsplassene er fortsatt under utredning.",
+   "quotes": [
+    "framtidige omsorgsplasser ved Kvinesdal omsorgssenter, hvor behov, løsning og kostnadsramme fortsatt er under utredning."
+   ]
+  },
+  "k-1970": {
+   "source": "s-bo",
+   "statement": "Langtidsavdelingen i hovedbygget er fra rundt 1970. Rom og bad holder ikke dagens standard for arbeidsmiljø, skriver kommunen.",
+   "quotes": [
+    "Langtidsavdelingen i hovedbygget er fra ca. 1970, og bærer stort preg av dette.",
+    "rom og bad ikke tilfredsstiller dagens standard for forsvarlig fysiske arbeidsmiljø"
+   ]
+  },
+  "k-dag": {
+   "source": "s-bo",
+   "statement": "Kommunen skriver at det er stort behov for mer dagtilbud og avlastning for personer med demens.",
+   "quotes": [
+    "Det er et stort behov for å styrke dagaktivitetstilbudet og dag avlastningstilbud for personer med demens."
+   ]
+  },
+  "k-dagonske": {
+   "source": "s-bo",
+   "statement": "Et større dagsentertilbud for personer med demens står i tabellen over tiltak virksomhetslederne ønsker.",
+   "quotes": [
+    "Ønskede driftstiltak fra virksomhetslederne\nBeløp i 1000\n | Prioritet | Endringskode | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Utvidelse av dagsentertilbud for personer med demens.Lenke åpnes i Sprettoppvindu | 1 | Ønskede tiltak | 570 | 570 | 570 | 570"
+   ]
+  },
+  "k-folk2": {
+   "source": "s-bo",
+   "statement": "Det er svært vanskelig å få tak i kvalifiserte folk til omsorgen, skriver kommunen.",
+   "quotes": [
+    "Rekruttering - det er svært utfordrende å rekruttere kvalifisert personell, helsefagarbeidere og spesielt sykepleiere"
+   ]
+  },
+  "k-tekno": {
+   "source": "s-apen",
+   "statement": "Hjemmetjenesten satser på helseteknologi, og skriver at det trengs investeringer i digitale løsninger.",
+   "quotes": [
+    "Det satses også aktivt på helseteknologi som et viktig virkemiddel for å styrke kvalitet, effektivitet og bærekraft i tjenestene.",
+    "Behov for investeringer i helseteknologi og digitale løsninger i drift uten at dette reduserer budsjettrammer tilsvarende."
+   ]
+  },
+  "k-liknes": {
+   "source": "s-inv",
+   "statement": "Femten millioner kroner er satt av til byggetrinn to ved Liknes skole. Kommunen skriver at den ikke har råd til resten i denne perioden.",
+   "quotes": [
+    "Det er samtidig avsatt 15 mill. kr til et framtidig byggetrinn 2. Det er på nåværende tidspunkt ikke økonomisk handlingsrom til ytterligere finansiering av byggetrinn 2 i økonomiplanperioden."
+   ]
+  },
+  "k-struktur": {
+   "source": "s-folk",
+   "statement": "Kommunedirektøren reiser spørsmålet om dagens skoler passer til hvor mange elever det blir, og mener det bør vurderes før store investeringer i skolebygg.",
+   "quotes": [
+    "Er dagens skolestruktur tilpasset det framtidige elevgrunnlaget?",
+    "Utviklingen i elevtallet bør derfor inngå som en sentral del av beslutningsgrunnlaget før større investeringer i skolebygg gjennomføres."
+   ]
+  },
+  "k-seks": {
+   "source": "s-skole",
+   "statement": "Kommunen har seks grunnskoler.",
+   "quotes": [
+    "Foruten voksenopplæringen har kommunen seks grunnskoler."
+   ]
+  },
+  "k-billig": {
+   "source": "s-skole",
+   "statement": "Kommunen skriver at den er blant dem i området som bruker minst per elev på undervisning, selv med spredte skoler.",
+   "quotes": [
+    "Sammenliknet med våre nabokommuner er Kvinesdal kommune fremdeles blant de kommunene som bruker minst kr / elev til undervisning."
+   ]
+  },
+  "k-stadion": {
+   "source": "s-inv",
+   "statement": "Forslaget har femti millioner kroner til Kvinesdal stadion i 2027. Rammen skal behandles i egen sak.",
+   "quotes": [
+    "K65/25 Utbygging i kvinesdal stadionLenke åpnes i Sprettoppvindu | 50 500 | 0 | 0 | 0 | 50 500",
+    "Revidert investeringsramme behandles i egen sak i kommunestyret."
+   ]
+  },
+  "k-sentrum": {
+   "source": "s-inv",
+   "statement": "Forslaget har drøyt seksti millioner kroner til Sentrumsløftet i 2027 og 2028.",
+   "quotes": [
+    "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30",
+    "SentrumsløftetLenke åpnes i Sprettoppvindu | 50 000 | 12 000 | 0 | 0 | 62 000"
+   ]
+  },
+  "k-data": {
+   "source": "s-data",
+   "statement": "Et dataangrep 19. desember 2026 rammet SMS-leverandøren til kommunens inkassoselskap. Det er ikke bekreftet om opplysninger om innbyggere er på avveie.",
+   "quotes": [
+    "Inkassoleverandøren Kapitalkontroll har varslet kommunen om et dataangrep mot deres SMS-leverandør Sveve AS. Angrepet skjedde 19. desember.",
+    "De har enda ikke god nok oversikt til å stadfeste om personopplysninger til noen av våre innbyggere har kommet på avveie."
+   ]
+  }
+ },
+ "own_sources": {
+  "s-123": {
+   "publisher": "Kvinesdal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: budsjett 2027 på 1–2–3",
+   "url": "https://pub.framsikt.net/2027/kvinesdal/bm-2027-2027-2030#/generic/summary/introduction/7c167e63-e1f4-423d-8f37-8b37cd6c2dbb-cn",
+   "read_on": "2026-12-30"
+  },
+  "s-inv": {
+   "publisher": "Kvinesdal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: investeringer",
+   "url": "https://pub.framsikt.net/2027/kvinesdal/bm-2027-2027-2030#/generic/summary/investmentplan",
+   "read_on": "2026-12-30"
+  },
+  "s-okon": {
+   "publisher": "Kvinesdal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: økonomisk utvikling",
+   "url": "https://pub.framsikt.net/2027/kvinesdal/bm-2027-2027-2030#/generic/summary/prfrev",
+   "read_on": "2026-12-30"
+  },
+  "s-tal": {
+   "publisher": "Kvinesdal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: hovedtallene",
+   "url": "https://pub.framsikt.net/2027/kvinesdal/bm-2027-2027-2030#/generic/summary/budsum",
+   "read_on": "2026-12-30"
+  },
+  "s-tab": {
+   "publisher": "Kvinesdal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: bevilgningsoversikter",
+   "url": "https://pub.framsikt.net/2027/kvinesdal/bm-2027-2027-2030#/generic/summary/budprp",
+   "read_on": "2026-12-30"
+  },
+  "s-folk": {
+   "publisher": "Kvinesdal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: befolkningsutvikling",
+   "url": "https://pub.framsikt.net/2027/kvinesdal/bm-2027-2027-2030#/generic/summary/popstat",
+   "read_on": "2026-12-30"
+  },
+  "s-skole": {
+   "publisher": "Kvinesdal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: grunnskole og voksenopplæring",
+   "url": "https://pub.framsikt.net/2027/kvinesdal/bm-2027-2027-2030#/budsa/orgstructuremain/300",
+   "read_on": "2026-12-30"
+  },
+  "s-bo": {
+   "publisher": "Kvinesdal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: Kvinesdal bo- og dagsenter",
+   "url": "https://pub.framsikt.net/2027/kvinesdal/bm-2027-2027-2030#/budsa/orgstructuremain/420",
+   "read_on": "2026-12-30"
+  },
+  "s-apen": {
+   "publisher": "Kvinesdal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: åpen omsorg og rehabilitering",
+   "url": "https://pub.framsikt.net/2027/kvinesdal/bm-2027-2027-2030#/budsa/orgstructuremain/410",
+   "read_on": "2026-12-30"
+  },
+  "s-data": {
+   "publisher": "Kvinesdal kommune",
+   "title": "Datainnbrudd: vær oppmerksom på betalingsoppfordringer på SMS og e-post",
+   "url": "https://www.kvinesdal.kommune.no/aktuelt/datainnbrudd-var-oppmerksom-pa-betalingsoppfordringer-pa-sms-og-e-post.5351.aspx",
+   "read_on": "2026-12-30"
+  }
+ }
+}

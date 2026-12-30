@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "kommunedirektørens forslag til budsjett for 2027 og formannskapets endringer",
@@ -12,7 +12,7 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Planen viser gjeld over kommunens eget tak i 2028 og 2029, etter to store byggeprosjekter.",
+  "text": "Forslaget viser gjeld over kommunens eget tak i 2028 og 2029, etter to store byggeprosjekter.",
   "facts": [
    "a-gjeld",
    "a-tak",
@@ -22,7 +22,7 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "Budsjettet skulle behandles i kommunestyret 10. desember 2026. Forslaget har overskudd alle år. Samtidig skal kommunen låne nitti millioner kroner i 2027 og 2028 og bruke mye av fondet i 2027.",
+   "text": "Budsjettet skulle behandles i kommunestyret 10. desember 2026. Forslaget har overskudd alle år. Samtidig er det foreslått å låne nitti millioner kroner i 2027 og 2028 og å bruke nær femti millioner av fondene i 2027.",
    "facts": [
     "a-mote",
     "a-resultat",
@@ -64,7 +64,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Kalkylen er på syttifem millioner kroner. Den tar ikke med blant annet grunn, sterkere strømnett og tiltak på dagens anlegg. Prisen kan bli høyere.",
+    "text": "Kalkylen er på syttifem millioner kroner. Den tar ikke med blant annet grunn, sterkere strømnett og tiltak på dagens anlegg.",
     "facts": [
      "a-kalkyle"
     ]
@@ -72,7 +72,7 @@
   },
   {
    "title": "Kommunen vant i Høyesterett",
-   "when": "Desember 2026",
+   "when": "Omtalt av kommunen i desember 2026",
    "status": "vedtatt",
    "until": null,
    "fact": {
@@ -85,9 +85,8 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Budsjettforslaget er fra før dommen ble omtalt. Finn ut om den gir penger tilbake eller høyere skatt framover.",
+    "text": "Budsjettforslaget regner med om lag samme eiendomsskatt som før.",
     "facts": [
-     "a-dom",
      "a-eigedom"
     ]
    }
@@ -99,14 +98,14 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kommunen regner med at integreringstilskuddet faller bort i 2028. Den planlegger ikke å bosette flere i 2027.",
+    "text": "Kommunen regner med at integreringstilskuddet faller bort i 2028 for dem som er bosatt. Den planlegger ikke å bosette flere i 2027.",
     "facts": [
      "a-integrering"
     ]
    },
    "here": {
     "kind": "analyse",
-    "text": "Står noen fortsatt uten arbeid da, må kommunen selv betale for sosialhjelp og oppfølging.",
+    "text": "Står noen fortsatt uten arbeid da, får ikke kommunen egen dekning for sosialhjelp og oppfølging.",
     "facts": [
      "a-integrering2"
     ]
@@ -140,16 +139,17 @@
   {
    "title": "Planen sier både ja og nei til at gjelden holder seg under taket",
    "kind": "analyse",
-   "text": "Kommunen har satt et eget tak for hvor stor gjelden kan være, målt mot inntektene. Teksten i planen sier at kommunen holder seg innenfor. Tabellen viser gjeld over taket i 2028 og 2029, og under igjen i 2030. Våren 2026 skrev kommunen at renseanlegget kunne bli en god del dyrere. Da kan gjelden bli høyere enn tabellen viser.",
+   "text": "Kommunen har satt et eget tak for hvor stor gjelden kan være, målt mot inntektene. Teksten i planen sier at kommunen holder seg innenfor. Tabellen viser gjeld over taket i 2028 og 2029, og under igjen i 2030. Formannskapet skriver at det er stor usikkerhet knyttet til renseanlegget, og kalkylen mangler flere kostnader. Blir det dyrere, kan gjelden bli høyere enn tabellen viser.",
    "facts": [
     "a-tak",
     "a-gjeld",
     "a-innanfor",
-    "a-dyrere"
+    "a-verbal",
+    "a-kalkyle"
    ]
   },
   {
-   "title": "Få innbyggere skal bære anlegg for mange gjester",
+   "title": "Mange gjester stiller krav til beredskap og renseanlegg",
    "kind": "analyse",
    "text": "Kommunen regner med at tallet på mennesker kan gå fra rundt ni hundre til om lag femten tusen i høytider og ferier. Det setter krav til beredskap. Formannskapet vil også ha vurdert om utbyggere kan betale for den delen av renseanlegget som gjelder nye hyttetomter.",
    "facts": [
@@ -188,7 +188,7 @@
      "field": "Teknologi",
      "title": "Sammenlign flere rensemetoder og et anlegg som kan bygges ut i trinn",
      "gives": "Kan gi en størrelse som passer bedre til bruken.",
-     "costs": "Tar tid, og senere trinn kan bli dyrere. Løsningen må holde kravene til rensing.",
+     "costs": "Senere trinn kan bli dyrere. Løsningen må holde kravene til rensing.",
      "facts": [
       "a-verbal2",
       "a-kalkyle"
@@ -198,7 +198,7 @@
      "field": "Økonomi",
      "title": "Avtal at utbyggere betaler for den delen som gjelder nye tomter",
      "gives": "Kan gi lavere lån og mindre press på gebyrene.",
-     "costs": "Utbyggere kan utsette eller droppe prosjekter. Avtaler tar tid.",
+     "costs": "Utbyggere kan utsette eller droppe prosjekter.",
      "facts": [
       "a-verbal2",
       "a-hyttebygg"
@@ -211,7 +211,7 @@
    "when": "Før store kontrakter inngås",
    "why": {
     "kind": "analyse",
-    "text": "Bygget er beregnet til om lag nitti millioner kroner. Det skal ha næringslokaler og boliger. SSB venter færre innbyggere i arbeidsfør alder: {pop:19-66:2026} fra 19 til 66 år i 2026 og {pop:19-66:2030} i 2030.",
+    "text": "Bygget er beregnet til om lag nitti millioner kroner, der kommunens egen del er vel sekstifem. Det skal ha næringslokaler og boliger. SSB venter færre innbyggere i arbeidsfør alder: {pop:19-66:2026} fra 19 til 66 år i 2026 og {pop:19-66:2030} i 2030.",
     "facts": [
      "a-sentrum",
      "a-innhold",
@@ -233,7 +233,7 @@
     {
      "field": "Omsorg",
      "title": "Lag flere av boligene slik at eldre kan bo der lenge",
-     "gives": "Kan gjøre det lettere å bo hjemme nær butikk og helsehjelp.",
+     "gives": "Kan gjøre det lettere å bo hjemme lenge.",
      "costs": "Tilpassede boliger kan koste mer å bygge, og ikke alle vil flytte.",
      "facts": [
       "a-innhold",
@@ -243,7 +243,7 @@
     {
      "field": "Eiendom",
      "title": "Selg kommunale boliger som ikke trengs, og bruk pengene her",
-     "gives": "Kan gi mindre lån.",
+     "gives": "Kan gi mindre lån. Formannskapet har alt bedt om en sak om salg.",
      "costs": "Færre boliger til dem som trenger hjelp til bolig. Prisen er usikker.",
      "facts": [
       "a-salg",
@@ -257,7 +257,7 @@
    "when": "Før økonomiplanen for 2028",
    "why": {
     "kind": "analyse",
-    "text": "Kommunen venter flere eldre og færre til å hjelpe. Tallet på sysselsatte som bor i kommunen, er ventet å falle fram til 2050, ifølge framskrivingen for bemanning.",
+    "text": "Kommunen venter flere eldre og færre til å hjelpe. Telemarksforsking venter at tallet på sysselsatte som bor i kommunen, faller fram til 2050.",
     "facts": [
      "a-eldre",
      "tf"
@@ -268,7 +268,7 @@
      "field": "Samarbeid",
      "title": "Del fagfolk og vakter med nabokommunene",
      "gives": "Kan gjøre det lettere å dekke vakter og holde på fagfolk.",
-     "costs": "Lang vei mellom stedene, og mindre lokal styring.",
+     "costs": "Kan bli lang vei mellom stedene, og mindre lokal styring.",
      "facts": [
       "tf"
      ]
@@ -287,7 +287,7 @@
   }
  ],
  "unsure": [
-  "Vi har ikke funnet kommunestyrets vedtak fra 10. desember 2026. Møtepapirene ligger i en portal vi ikke leser.",
+  "Vi har ikke funnet kommunestyrets vedtak fra 10. desember 2026.",
   "Selve dommen er ikke lest. Landssamanslutninga av Vasskraftkommunar har omtalt den, men nettsiden deres er stengt for programmer. Vi vet ikke hva den betyr i kroner.",
   "Budsjettet bygger på regjeringens forslag til statsbudsjett. Stortinget endret rammetilskuddet i desember."
  ],
@@ -354,9 +354,10 @@
   },
   "a-sentrum": {
    "source": "p-123",
-   "statement": "Sentrumsbygget er foreløpig beregnet til om lag nitti millioner kroner.",
+   "statement": "Sentrumsbygget er foreløpig beregnet til om lag nitti millioner kroner. Etter tilskudd og momskompensasjon er kommunens egen del beregnet til vel sekstifem millioner.",
    "quotes": [
-    "Den samla prosjektkostnaden er førebels estimert til om lag 90 mill. kroner."
+    "Den samla prosjektkostnaden er førebels estimert til om lag 90 mill. kroner.",
+    "Etter frådrag for desse finansieringskjeldene er kommunen sin eigenfinansierte del av prosjektet førebels berekna til 65,76 mill. kroner."
    ]
   },
   "a-innhold": {
@@ -400,13 +401,6 @@
    "statement": "Aktiviteten i hyttebyggingen har gått mye ned de siste årene.",
    "quotes": [
     "Det er òg knytt uvisse til talet på nye tilkoplingsavgifter, då aktiviteten innan hyttebygging har vore monaleg redusert dei siste åra."
-   ]
-  },
-  "a-dyrere": {
-   "source": "t-inv",
-   "statement": "I tertialrapporten for våren 2026 skrev kommunen at renseanlegget kan bli en god del dyrere enn det som er satt av.",
-   "quotes": [
-    "Ser ut til å kunne bli ein god del dyrare enn det som er satt av i budsjett."
    ]
   },
   "a-dom": {
@@ -527,12 +521,6 @@
    "publisher": "Åseral kommune",
    "title": "Felles budsjettforslag fra formannskapet, 26. november 2026",
    "url": "https://pub.framsikt.net/2027/aseral/ps-2027-fellesforslag_formannskap_26112026/#/polsim/politicalsimulation/",
-   "read_on": "2026-12-30"
-  },
-  "t-inv": {
-   "publisher": "Åseral kommune",
-   "title": "Første tertialrapport 2026: investeringer",
-   "url": "https://pub.framsikt.net/2026/aseral/mr-202604-forste_tertial_2026#/generic/summary/invstmainchap",
    "read_on": "2026-12-30"
   },
   "n-dom": {
