@@ -2,7 +2,16 @@
    of the burden is gone. It is made from the same list for every event (FIX), sends nothing and asks for nothing about anyone. ---- */
 /* On every screen of every prototype, in sight: nobody may take it for a case of somebody's, or for a service one can use */
 const MADEUP = "Saken er tenkt, og tallene i den også. Lovene det lenkes til, er ekte.",
-  notReal = () => el("p", { class: "notreal" }, "Et tenkt eksempel, ikke en ekte sak eller tjeneste. Ingenting blir sendt.");
+  notReal = () => el("p", { class: "notreal" }, "Et tenkt eksempel, ikke en ekte sak eller tjeneste. Ingenting blir sendt."),
+  /* The name, and the way out. On a small window this row stays at the top while the page rolls, and then has the words in short (issue #1395) */
+  protoTop = (name) =>
+    el(
+      "div",
+      { class: "pst" },
+      el("div", {}, el("small", {}, "Prototype"), el("h2", { tabindex: "-1" }, name)),
+      el("b", { class: "nrs", "aria-hidden": "true" }, "Tenkt eksempel"),
+      el("button", { type: "button", class: "shut", onclick: protoShut }, "Lukk"),
+    );
 const PRO = { i: null, step: 0, ans: [], back: null, room: false };
 function protoOpen(i) {
   PRO.back = document.activeElement;
@@ -12,6 +21,7 @@ function protoOpen(i) {
   roomy();
   PRO.room = !was && $("app").matches(".full");
   protoDraw();
+  $("rpro").scrollTop = 0;
   $("rpro").querySelector("h2")?.focus();
 }
 function protoShut() {
@@ -146,13 +156,7 @@ function protoDraw() {
     ],
     f = evFlow(i);
   B.replaceChildren(
-    el(
-      "header",
-      {},
-      el("div", {}, el("small", {}, "Prototype"), el("h2", { tabindex: "-1" }, name)),
-      notReal(),
-      el("button", { type: "button", onclick: protoShut }, "Lukk"),
-    ),
+    el("header", {}, protoTop(name), notReal()),
     el(
       "div",
       { class: "ppb" },
@@ -202,7 +206,7 @@ function protoDraw() {
               el(
                 "span",
                 {},
-                L.map((s) => el("button", { type: "button", onclick: () => (protoShut(), ride("s" + RG.slug.get(s))) }, name2(s))),
+                L.map((s) => el("button", { type: "button", onclick: () => bigWin({ t: "svc", k: RG.slug.get(s) }) }, name2(s))),
               ),
             ),
           ),

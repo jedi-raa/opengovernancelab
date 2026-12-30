@@ -688,7 +688,7 @@ async function pack() {
         "div",
         { class: "g3" },
         ...dl,
-        b("sheet", "Last ned til regneark", "Bare tabellen. CSV som åpnes i Excel", () => saveFile(name + ".csv", sheet(), st)),
+        b("sheet", "Last ned til regneark", "Kolonnene du ser, i samme rekkefølge. CSV som åpnes i Excel", () => saveFile(name + ".csv", sheet(), st)),
       ),
       st,
       el("details", {}, el("summary", {}, "Se begynnelsen av filen"), pre),

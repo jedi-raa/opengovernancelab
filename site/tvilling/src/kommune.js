@@ -129,7 +129,7 @@ function nextOf(L, day, own, act) {
     which = secs.slice(0, 2).join(", ") + (secs.length > 2 ? " og " + nf(secs.length - 2) + " til" : ""),
     // The change is in force already, and counts for what happens from that day
     effect = mine.every((c) => c[7]?.length && c[7].every((t) => t === "effect")),
-    does = effect ? "får virkning" : only("repeal") ? "oppheves" : only("add") ? "kommer til" : "endres",
+    does = effect ? "får virkning" : only("repeal") ? (which ? "oppheves" : "noe oppheves") : only("add") ? "kommer til" : "endres",
     what = K.includes("ends")
       ? "siste dag den gjelder"
       : K.includes("starts") || only("amending_act")
