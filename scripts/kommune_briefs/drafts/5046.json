@@ -1,0 +1,497 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "formannskapets innstilling og kommunedirektørens forslag til budsjett for 2027",
+  "dated": "2026-11-24"
+ },
+ "written_on": "2026-12-30",
+ "headline": {
+  "kind": "analyse",
+  "text": "Reserven er i praksis tom. Overskuddet i 2027 kan gå med til å dekke merforbruk fra 2026.",
+  "facts": [
+   "h-tomt"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Formannskapet gikk enstemmig inn for kommunedirektørens budsjett. Det viser et netto driftsresultat i pluss hvert år fra 2027 til 2030. Det er det som er igjen når drift, renter og avdrag er betalt. I 2025 var det minus.",
+   "facts": [
+    "h-innst",
+    "h-res"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Kommunedirektøren skrev i november at fondet i praksis er tømt. Kommunen måtte ta opp et kortsiktig lån for å ha penger til å betale regninger.",
+   "facts": [
+    "h-tomt",
+    "h-likvid"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Skal overskuddet komme, må kuttene i skole, omsorg og drift virke fra 2027. Dere må avgjøre hva som skjer hvis de ikke gjør det.",
+   "facts": [
+    "h-effekt",
+    "h-skolekutt",
+    "h-omsramme"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Skolen får færre ansatte og blir fådelt",
+   "when": "Fra høsten 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Planen fra før tar bort fem årsverk fram til høsten 2027. Kommunedirektøren foreslo to til. Kommunedirektøren venter at skolen da ligger på lærernormen, som er det minste tallet på lærere, og slår sammen trinn.",
+    "facts": [
+     "h-skolekutt",
+     "h-fadelt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren peker på fare for svakere læring og et vanskeligere læringsmiljø, men mener kuttet er nødvendig. Følg med på begge deler fra første høst.",
+    "facts": [
+     "h-skolerisk"
+    ]
+   }
+  },
+  {
+   "title": "Helse og omsorg skal klare seg med mindre",
+   "when": "Fra 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Rammen til helse og omsorg er satt om lag fire millioner kroner lavere i 2027 enn i budsjettet for 2026. Å avvikle eller redusere hjemmehjelpen er ett av tiltakene.",
+    "facts": [
+     "h-omsramme",
+     "h-hjemmehjelp"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Hjemmehjelpen er en liten del av kuttet. Det meste gjelder stillinger.",
+    "facts": [
+     "h-hjemmehjelp",
+     "h-omsstilling"
+    ]
+   }
+  },
+  {
+   "title": "Tilskuddet for flyktninger faller",
+   "when": "2027 til 2029",
+   "status": "ventet",
+   "until": "2029-12-31",
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen legger ikke opp til å bosette flere flyktninger. Kommunedirektøren venter over seks millioner kroner mindre i tilskudd fra staten i 2027 enn i 2026.",
+    "facts": [
+     "h-flykt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Om lag hundre flyktninger kom fra 2022 til 2024. Kommunedirektøren vil bruke kreftene på språk, kvalifisering og arbeid for dem, mens tilskuddet går ned.",
+    "facts": [
+     "h-flykt",
+     "h-hundre",
+     "h-integ"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Reserven er svakere enn SSBs tall viser",
+   "kind": "analyse",
+   "text": "SSB viser et disposisjonsfond, altså sparepenger, på {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Kommunens årsberetning trekker fra pensjonsutgifter som er betalt, men ikke ført ennå. Da var fondet under null. Siden er resten i praksis brukt.",
+   "facts": [
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "h-minusfond",
+    "h-tomt"
+   ]
+  },
+  {
+   "title": "Omsorgen skal ned mens SSB venter flere eldre",
+   "kind": "analyse",
+   "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. I samme tid venter SSB {diff:19-66:2026:2030} færre fra 19 til 66 år. Rammen til helse og omsorg er likevel lavere i 2030 enn i budsjettet for 2026.",
+   "facts": [
+    "pop:80+:2030",
+    "pop:80+:2026",
+    "diff:19-66:2026:2030",
+    "h-omsramme"
+   ]
+  },
+  {
+   "title": "SSB venter færre skolebarn først og flere senere",
+   "kind": "analyse",
+   "text": "SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. I 2040 venter SSB {pop:6-15:2040}. Kommunedirektøren skriver at skolebygget er laget for flere elever enn det ventes. Rom kan brukes til annet uten å gi dem bort for godt.",
+   "facts": [
+    "pop:6-15:2026",
+    "pop:6-15:2030",
+    "pop:6-15:2040",
+    "h-skolebygg"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva gjør dere hvis 2026 ender med merforbruk?",
+   "when": "Når regnskapet for 2026 er klart",
+   "why": {
+    "kind": "analyse",
+    "text": "Da må overskuddet i 2027 dekke gammelt merforbruk, og fondet blir ikke bygd opp som planlagt.",
+    "facts": [
+     "h-tomt",
+     "h-avsett"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Få en kort rapport om kuttene hver måned",
+     "gives": "Kan vise tidlig om et tiltak ikke virker.",
+     "costs": "Tar tid fra en liten administrasjon.",
+     "facts": [
+      "h-effekt"
+     ]
+    },
+    {
+     "field": "Eiendom",
+     "title": "Selg kommunale boliger raskere",
+     "gives": "Kan frigjøre penger og gi mindre vedlikehold.",
+     "costs": "Færre boliger til dem som trenger hjelp til å bo. Et salg gir penger én gang.",
+     "facts": [
+      "h-bolig"
+     ]
+    },
+    {
+     "field": "Vei",
+     "title": "Avklar i 2027 hvilke veier kommunen skal eie",
+     "gives": "Kan spare halvannen million kroner i året fra 2028, etter forslaget.",
+     "costs": "De som bor langs veiene, får ansvar og utgifter.",
+     "facts": [
+      "h-vei"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal eldre få hjelp hjemme?",
+   "when": "I helse- og omsorgsplanen som skal bli ferdig i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren vil at flere skal bo hjemme lengst mulig, men foreslo også å kutte i hjemmehjelpen.",
+    "facts": [
+     "h-hjemme",
+     "h-hjemmehjelp"
+    ]
+   },
+   "options": [
+    {
+     "field": "Omsorg",
+     "title": "Behold hjemmehjelp for dem som trenger den mest",
+     "gives": "Kan oppdage tidlig at noen klarer seg dårligere.",
+     "costs": "En liten sparing blir enda mindre.",
+     "facts": [
+      "h-hjemmehjelp"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Bruk digitalt tilsyn og varsling i flere hjem",
+     "gives": "Kan gi trygghet mellom besøkene og mindre kjøring.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "h-vtek"
+     ]
+    },
+    {
+     "field": "Frivillighet",
+     "title": "Avtal faste besøk med frivillige",
+     "gives": "Kan gi kontakt og aktivitet.",
+     "costs": "Skal ikke erstatte kommunens tjenester, og hviler på få personer.",
+     "facts": [
+      "h-friv"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Svarfrist 2. februar 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Utvalget bak NOU 2026: 12 mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg. Det vil også flytte legevakten til spesialisthelsetjenesten. Formannskapet ønsket at administrasjonen svarer på høringen.",
+    "facts": [
+     "nou12",
+     "nou-frist",
+     "h-horing"
+    ]
+   },
+   "options": [
+    {
+     "field": "Samarbeid",
+     "title": "Svar at samarbeidet i Namdalen bør prøves først",
+     "gives": "Kan bygge på midler som alt er gitt til dette.",
+     "costs": "Må gi resultater mens økonomien er svak.",
+     "facts": [
+      "nou12",
+      "h-namdal"
+     ]
+    },
+    {
+     "field": "Styring",
+     "title": "Svar at en sammenslåing bør utredes",
+     "gives": "Kan gi større fagmiljøer.",
+     "costs": "Avgjørelser kan bli tatt lenger unna innbyggerne.",
+     "facts": [
+      "nou12"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke lest kommunestyrets budsjettvedtak. Saken skulle behandles 10. desember 2026, og forslaget kan være endret.",
+  "Forslaget sier ikke hvor stort merforbruket i 2026 er ventet å bli.",
+  "Kommunestyret skulle i juni 2026 ta stilling til om en vindkraftsak kan utredes. Vi har ikke funnet hva det vedtok."
+ ],
+ "own_facts": {
+  "h-innst": {
+   "source": "h-prot",
+   "statement": "Formannskapet vedtok enstemmig innstillingen til budsjett for 2027.",
+   "quotes": [
+    "Formannskaps behandling av sak 64/2026 i møte den 24.11.2026: Behandling: Innstillingen enstemmig vedtatt",
+    "Kommunestyret vedtar kommunedirektørens forslag til handlings- og økonomiplan for perioden 2027-2030."
+   ]
+  },
+  "h-res": {
+   "source": "h-vedtak",
+   "statement": "Netto driftsresultat er i minus i 2025 og i pluss hvert år fra 2027 til 2030 (inntekter har minus foran i tabellen).",
+   "quotes": [
+    "Regnskap 2025\tOppr. budsjett 2026\tØk.plan 2027\tØk.plan 2028\tØk.plan 2029\tØk.plan 2030",
+    "Netto driftsresultat\t6 199\t6 234\t-3 782\t-6 241\t-5 194\t-5 294"
+   ]
+  },
+  "h-tomt": {
+   "source": "h-prem",
+   "statement": "Fondet er i praksis tømt, og overskuddet i 2027 går til merforbruk fra 2026 hvis prognosen slår til.",
+   "quotes": [
+    "Og nå er i praksis disposisjonsfondet tømt og fondsreserven er budsjettert til kr 250 000 pr. 31.12.2026. Dersom den varslede prognosen på merforbruk for regnskapsåret 2026 treffer, så kommer det budsjetterte mindreforbruket i 2027 til å gå med til å dekke opp for udekket merforbruk i 2026."
+   ]
+  },
+  "h-likvid": {
+   "source": "h-prem",
+   "statement": "Kommunen må ta opp et kortsiktig lån for å kunne betale kortsiktig gjeld.",
+   "quotes": [
+    "Fondsreservene er tømt og vi må derfor ta opp et kortsiktig likviditetslån for å sikre oss arbeidskapital til å betjene kortsiktig gjeld."
+   ]
+  },
+  "h-effekt": {
+   "source": "h-prem",
+   "statement": "Virkningen av omstillingen kommer først i 2027, og driften må fortsatt ned.",
+   "quotes": [
+    "Den økonomiske situasjonen er likevel anstrengt fordi effekten av omstillingsarbeidet først vil komme i 2027.",
+    "det gjenstår fortsatt behov for omstilling i organisasjonen for å ta ned driften til foreslått rammenivå"
+   ]
+  },
+  "h-skolekutt": {
+   "source": "h-oppv",
+   "statement": "Skolen skal ned fem årsverk etter gjeldende plan, og kommunedirektøren foreslo to til.",
+   "quotes": [
+    "I tråd med vedtatt budsjettplan 2026–2029 reduseres bemanningen ved skolen med fem årsverk fra skoleåret 2025/26 til 2027/28. I denne budsjettplanen er det lagt inn ytterligere reduksjon på to årsverk."
+   ]
+  },
+  "h-fadelt": {
+   "source": "h-oppv",
+   "statement": "Skolen er ventet å ligge på lærernormen og være fådelt fra høsten 2027.",
+   "quotes": [
+    "Fra skoleåret 2027/28 forventes skolen å ligge på lærernormen og være fådelt.",
+    "Lærernormen angir minimum lærertetthet"
+   ]
+  },
+  "h-skolerisk": {
+   "source": "h-oppv",
+   "statement": "Kommunedirektøren ser fare for svakere læring, men mener kuttet er nødvendig.",
+   "quotes": [
+    "Redusert bemanning kan øke risikoen for svakere læringsresultater, større behov for individuell tilrettelegging og utfordringer i læringsmiljøet. Tiltaket vurderes likevel som nødvendig for å bidra til en bærekraftig kommuneøkonomi."
+   ]
+  },
+  "h-skolebygg": {
+   "source": "h-oppv",
+   "statement": "Skolebygget er laget for flere elever enn det ventes.",
+   "quotes": [
+    "Skolebygget er dimensjonert for flere elever enn prognosene tilsier. Færre elever og klasser kan frigjøre arealer til blant annet praktiske fag, ADL-trening, grupperom og andre læringsarenaer."
+   ]
+  },
+  "h-omsramme": {
+   "source": "h-vedtak",
+   "statement": "Rammen til helse og omsorg er lavere hvert år fra 2027 til 2030 enn i budsjettet for 2026.",
+   "quotes": [
+    "Regnskap 2025\tOppr. budsjett 2026\tØk.plan 2027\tØk.plan 2028\tØk.plan 2029\tØk.plan 2030",
+    "Helse og Omsorg\t67 512\t57 318\t53 332\t51 689\t52 806\t52 806"
+   ]
+  },
+  "h-hjemmehjelp": {
+   "source": "h-oms",
+   "statement": "Avvikling eller mulig reduksjon av hjemmehjelpen er ført opp som et lite innsparingstiltak.",
+   "quotes": [
+    "Avvikling hjemmehjelp (mulig reduksjon)",
+    "Nye innsparingstiltak\t-250\t-250\t-250\t-250"
+   ]
+  },
+  "h-omsstilling": {
+   "source": "h-oms",
+   "statement": "Endringer i stillinger er ført opp med seks millioner kroner mindre i 2027.",
+   "quotes": [
+    "Nye tiltak\t-6 000\t-6 000\t-5 300\t-5 300"
+   ]
+  },
+  "h-hjemme": {
+   "source": "h-oms",
+   "statement": "Flere skal kunne bo hjemme lengst mulig.",
+   "quotes": [
+    "Legge til rette for at flere kan mestre hverdagen og bo hjemme lengst mulig gjennom forebygging, rehabilitering, hjemmebaserte tjenester og velferdsteknologi."
+   ]
+  },
+  "h-vtek": {
+   "source": "h-oms",
+   "statement": "Kommunedirektøren vil ta i bruk velferdsteknologi som gir trygghet og frigjør folk.",
+   "quotes": [
+    "Ta i bruk digitale løsninger og velferdsteknologi som styrker trygghet og mestring, effektiviserer arbeidsprosesser og frigjør personellressurser."
+   ]
+  },
+  "h-friv": {
+   "source": "h-oms",
+   "statement": "Frivillige skal supplere, ikke erstatte, kommunens tjenester.",
+   "quotes": [
+    "Sanitetsforeningene og frivilligsentralen er sentrale samarbeidspartnere. Frivillig innsats skal supplere, ikke erstatte, kommunale tjenester."
+   ]
+  },
+  "h-flykt": {
+   "source": "h-prem",
+   "statement": "Kommunen regner ikke med nye flyktninger i 2027, og tilskuddet faller med over seks millioner kroner.",
+   "quotes": [
+    "I budsjettet for 2027 er det lagt til grunn at vi avslår evt. anmodning om bosetting av flyktninger og vi får dermed en reduksjon av statstilskudd på kr 6,6 mill. sammenlignet med 2026."
+   ]
+  },
+  "h-hundre": {
+   "source": "h-oppv",
+   "statement": "Kommunen tok imot rundt hundre flyktninger fra 2022 til 2024.",
+   "quotes": [
+    "Kommunen har avsluttet videre bosetning, men tok i perioden 2022-2024 imot rundt 100 flyktninger."
+   ]
+  },
+  "h-integ": {
+   "source": "h-innl",
+   "statement": "Språk, kvalifisering og arbeid for dem som er bosatt, skal prioriteres.",
+   "quotes": [
+    "Framover prioriteres språkopplæring, kvalifisering og overgang til arbeid."
+   ]
+  },
+  "h-minusfond": {
+   "source": "h-ars",
+   "statement": "Uten penger bundet til pensjon var fondet under null ved utgangen av 2025.",
+   "quotes": [
+    "Det betyr at disposisjonsfondet eksl. pensjonsregulerende andel er -7,92 % ift. driftsinntektene.",
+    "Det pensjonsregulerende fondet er en andel av disposisjonsfondet og skal tilsvare sum premieavvik som kommunen har betalt til KLP og SPK, men som ennå ikke er utgiftsført i regnskapet."
+   ]
+  },
+  "h-avsett": {
+   "source": "h-vedtak",
+   "statement": "Planen setter av penger til fondet hvert år fra 2027.",
+   "quotes": [
+    "Avsetninger til disposisjonsfond\t0\t0\t3 642\t6 101\t5 054\t5 154"
+   ]
+  },
+  "h-bolig": {
+   "source": "h-tek",
+   "statement": "Kommunen planlegger å selge flere boliger i 2027.",
+   "quotes": [
+    "I 2027 planlegges salg av flere kommunale boliger for å frigjøre kapital og redusere framtidige vedlikeholdskostnader."
+   ]
+  },
+  "h-vei": {
+   "source": "h-tek",
+   "statement": "Privatisering av kommunale veier er ført opp med halvannen million kroner i året fra 2028.",
+   "quotes": [
+    "Privatisering av kommunale veier",
+    "Nye innsparingstiltak\t0\t-1 500\t-1 500\t-1 500"
+   ]
+  },
+  "h-horing": {
+   "source": "h-prot",
+   "statement": "Formannskapet ønsket at administrasjonen svarer på høringen om NOU 2026: 12.",
+   "quotes": [
+    "RS 175/26 ønskelig at administrasjonen svarer ut høringen.",
+    "Høring NOU 2026:12 - Én helsetjeneste - Helsereformutvalgets rapport"
+   ]
+  },
+  "h-namdal": {
+   "source": "h-innl",
+   "statement": "Samarbeidet i Namdalen har fått to millioner kroner i skjønnsmidler.",
+   "quotes": [
+    "Gjennom Namdalssamarbeidet er det tildelt 2 millioner kroner i skjønnsmidler fra Statsforvalteren til implementering av samarbeidstiltak."
+   ]
+  }
+ },
+ "own_sources": {
+  "h-prem": {
+   "publisher": "Høylandet kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens innstilling, budsjettpremisser",
+   "url": "https://apppublishframsikt-staging.azurewebsites.net/2027/hoylandet/de5a9909-92c5-4b69-a73a-88bfd7b15420/bm-2027-okplan_27_vedtak#/generic/summary/introduction/55eed43b-6279-46fe-8ebd-2290b69760b2-cn",
+   "read_on": "2026-12-30"
+  },
+  "h-innl": {
+   "publisher": "Høylandet kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens innstilling, innledning",
+   "url": "https://apppublishframsikt-staging.azurewebsites.net/2027/hoylandet/de5a9909-92c5-4b69-a73a-88bfd7b15420/bm-2027-okplan_27_vedtak#/generic/summary/introduction/90e40285-e436-4377-95ea-033a958bf19b-cn",
+   "read_on": "2026-12-30"
+  },
+  "h-vedtak": {
+   "publisher": "Høylandet kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens innstilling, forslag til budsjettvedtak med tabeller",
+   "url": "https://apppublishframsikt-staging.azurewebsites.net/2027/hoylandet/de5a9909-92c5-4b69-a73a-88bfd7b15420/bm-2027-okplan_27_vedtak#/generic/summary/budprp",
+   "read_on": "2026-12-30"
+  },
+  "h-oppv": {
+   "publisher": "Høylandet kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens innstilling, oppvekst og kultur",
+   "url": "https://apppublishframsikt-staging.azurewebsites.net/2027/hoylandet/de5a9909-92c5-4b69-a73a-88bfd7b15420/bm-2027-okplan_27_vedtak#/budsa/orgstructuremain/2",
+   "read_on": "2026-12-30"
+  },
+  "h-oms": {
+   "publisher": "Høylandet kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens innstilling, helse og omsorg",
+   "url": "https://apppublishframsikt-staging.azurewebsites.net/2027/hoylandet/de5a9909-92c5-4b69-a73a-88bfd7b15420/bm-2027-okplan_27_vedtak#/budsa/orgstructuremain/3",
+   "read_on": "2026-12-30"
+  },
+  "h-tek": {
+   "publisher": "Høylandet kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens innstilling, teknisk",
+   "url": "https://apppublishframsikt-staging.azurewebsites.net/2027/hoylandet/de5a9909-92c5-4b69-a73a-88bfd7b15420/bm-2027-okplan_27_vedtak#/budsa/orgstructuremain/4",
+   "read_on": "2026-12-30"
+  },
+  "h-prot": {
+   "publisher": "Høylandet kommune",
+   "title": "Møteprotokoll, formannskapet 24. november 2026",
+   "url": "https://www.hoylandet.kommune.no/_f/p3/i2cd263b3-c586-4d66-8b04-01858405dd99/moteprotokoll-formannskap-24-11-2026.pdf",
+   "read_on": "2026-12-30"
+  },
+  "h-ars": {
+   "publisher": "Høylandet kommune",
+   "title": "Årsberetning 2025 (kopi hos Konsek)",
+   "url": "https://www.konsek.no/wp-content/uploads/2026/06/0005-Vedlegg-Arsberetning-2025.pdf",
+   "read_on": "2026-12-30"
+  }
+ }
+}

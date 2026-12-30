@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "older",
  "council_unread": {
   "read": "kommunedirektørens forslag til økonomiplan fra høsten 2025",
@@ -8,7 +8,7 @@
  "written_on": "2026-12-30",
  "headline": {
   "kind": "analyse",
-  "text": "Snåsa hadde for liten reserve etter eget mål i 2025, og forslaget til plan bruker av den.",
+  "text": "Snåsas reserve var litt under eget mål i 2025, og planen fra 2025 bruker av den fra 2027.",
   "facts": [
    "s-maal",
    "s-fondbruk",
@@ -25,17 +25,18 @@
   },
   {
    "kind": "analyse",
-   "text": "Disposisjonsfondet, den frie reserven, var {key:free_reserve:2025} prosent av inntektene i 2025. Det er litt under kommunens eget minstemål. Forslaget bruker likevel av fondet, og viser det under målet også i 2029.",
+   "text": "Driften gikk i pluss i 2025. Disposisjonsfondet, den frie reserven, var likevel {key:free_reserve:2025} prosent av inntektene. Det er litt under kommunens eget minstemål. Forslaget bruker av fondet fra 2027, og viser det under målet også i 2029.",
    "facts": [
     "s-fondandel",
     "s-maal",
     "s-fondbruk",
-    "key:free_reserve:2025"
+    "key:free_reserve:2025",
+    "key:net_operating_result:2025"
    ]
   },
   {
    "kind": "analyse",
-   "text": "Dere må i 2027 finne varige innsparinger og ta stilling til det nedslitte kjøkkenet på Sykeheimen.",
+   "text": "Kommunedirektøren skrev høsten 2025 at det må gjøres flere tiltak. Spørsmålene til dere er hvor innsparingene skal komme fra, og hva dere gjør med det nedslitte kjøkkenet på Sykeheimen.",
    "facts": [
     "s-tiltak",
     "s-kjokken"
@@ -58,11 +59,10 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Beløpene er noen få millioner kroner i året. Reserven er også liten, så det er lite å gå på.",
+    "text": "Beløpene er noen få millioner kroner i året. Forslaget dekker det meste av minuset med penger fra fondet.",
     "facts": [
      "s-resultat",
-     "s-fondbruk",
-     "key:free_reserve:2025"
+     "s-fondbruk"
     ]
    }
   },
@@ -94,7 +94,7 @@
    "until": "2027-12-31",
    "fact": {
     "kind": "fakta",
-    "text": "Kommunedirektørens mål er et tilfredsstillende system for internkontroll innen utgangen av 2027. Arbeidet henger sammen med organisasjonsprosjektet Framtidsløftet, som etter planen skulle være ferdig i oktober 2026.",
+    "text": "Kommunedirektørens mål er et tilfredsstillende system for internkontroll innen utgangen av 2027. En del av arbeidet henger sammen med organisasjonsprosjektet Framtidsløftet, som etter planen skulle være ferdig i oktober 2026.",
     "facts": [
      "s-kontroll",
      "s-loft"
@@ -114,7 +114,7 @@
   {
    "title": "Sykeheimen var nesten full, og SSB venter flere eldre",
    "kind": "analyse",
-   "text": "Sykeheimen har tretti plasser, og nær alle var i bruk i 2026. SSB venter {pop:80+:2040} innbyggere på 80 år og eldre i 2040, mot {pop:80+:2026} i 2026. Med dagens beløp per innbygger betyr SSBs framskriving {omsorg:add:2040} mer til omsorg i 2040, etter vår utregning.",
+   "text": "Sykeheimen har tretti plasser, og nær alle var i bruk 1. desember 2026. SSB venter {pop:80+:2040} innbyggere på 80 år og eldre i 2040, mot {pop:80+:2026} i 2026. Med dagens beløp per innbygger betyr SSBs framskriving {omsorg:add:2040} mer til omsorg i 2040, etter vår utregning.",
    "facts": [
     "s-belegg",
     "pop:80+:2040",
@@ -125,7 +125,7 @@
   {
    "title": "Folketallet henger sammen med mottaket",
    "kind": "analyse",
-   "text": "Kommunedirektøren ventet flere innbyggere fordi Snåsa mottakssenter hadde økt kapasiteten. UDI skrev i august 2026 at de venter færre beboere i mottak i landet. SSB venter {pop:all:2030} innbyggere i Snåsa i 2030, mot {pop:all:2026} i 2026. Går det annerledes med mottaket, kan både elevtall og tilskudd endre seg.",
+   "text": "Kommunedirektøren ventet høsten 2025 flere innbyggere, gitt at Snåsa mottakssenter hadde økt kapasiteten og var fullt. Det ville også gi kommunen mer inntekter. UDI skrev i august 2026 at de venter færre beboere i mottak i landet ut i første halvdel av 2027. SSB venter {pop:all:2030} innbyggere i Snåsa i 2030, mot {pop:all:2026} i 2026. Går det annerledes med mottaket, kan både elevtall og inntekter endre seg.",
    "facts": [
     "s-mottak",
     "s-udi",
@@ -137,7 +137,7 @@
   {
    "title": "Kommunen så færre elever, mens SSB venter flere",
    "kind": "analyse",
-   "text": "Høsten 2025 skrev kommunen at elevtallet i skolene synker. SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. Tallet på elever fra mottaket varierer. Det gjør det risikabelt å kutte i skolen på ett anslag alene.",
+   "text": "Høsten 2025 skrev kommunen at elevtallet i skolene synker. SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. Tallet på elever fra mottaket varierer. Ett anslag alene er et usikkert grunnlag for å endre skolen.",
    "facts": [
     "s-elever",
     "s-skole",
@@ -152,18 +152,18 @@
    "when": "I løpet av 2027",
    "why": {
     "kind": "analyse",
-    "text": "Forslaget fra 2025 dekket minuset fra fondet. Det holder ikke over tid når fondet er under eget mål.",
+    "text": "Forslaget fra 2025 dekket det meste av minuset fra fondet. Da er fondet under eget mål i 2029.",
     "facts": [
      "s-fondbruk",
-     "s-maal",
-     "key:free_reserve:2025"
+     "s-resultat",
+     "s-fondandel"
     ]
    },
    "options": [
     {
      "field": "Arbeidsmiljø",
      "title": "Få ned sykefraværet",
-     "gives": "Kan frigjøre penger, for sykefraværet kostet kommunen om lag ni millioner kroner i 2024.",
+     "gives": "Kan frigjøre penger, for sykefraværet kostet kommunen om lag ni millioner kroner i 2024 etter refusjoner.",
      "costs": "Tiltakene koster før de virker, og virkningen er usikker.",
      "facts": [
       "s-syk"
@@ -180,11 +180,12 @@
     },
     {
      "field": "Investeringer",
-     "title": "Lag en tiårsplan for investeringer",
+     "title": "Bruk tiårsplanen kommunen lager, til å velge bort",
      "gives": "Kan gi mindre gjeld og en tydelig rekkefølge.",
      "costs": "Noen ønskede prosjekter må vente lenge eller falle bort.",
      "facts": [
-      "s-ti"
+      "s-ti",
+      "s-ti-gang"
      ]
     }
    ]
@@ -194,7 +195,7 @@
    "when": "I løpet av 2027",
    "why": {
     "kind": "analyse",
-    "text": "Kommunedirektøren skrev at kjøkkenet er nedslitt og drives på dispensasjon. Anslaget fra 2022 var ti millioner kroner, og prisen er ventet å bli høyere. Vi finner det ikke som egen linje i tabellen over investeringer.",
+    "text": "Kommunedirektøren skrev høsten 2025 at kjøkkenet er nedslitt og drives på dispensasjon, og at prosjekteringen var i gang. Anslaget fra 2022 var ti millioner kroner, og kommunedirektøren ventet en høyere pris. Kjøkkenet har ingen egen linje i tabellen over investeringer for helse og omsorg.",
     "facts": [
      "s-kjokken",
      "s-invest"
@@ -205,7 +206,7 @@
      "field": "Bygg",
      "title": "Bygg ett sentralkjøkken",
      "gives": "Kan gi mat til både omsorg og oppvekst fra ett sted.",
-     "costs": "Lån, renter og avdrag kommer på toppen av et budsjett i minus.",
+     "costs": "Kan kreve lån, og renter og avdrag kommer da på toppen av en plan i minus.",
      "facts": [
       "s-kjokken",
       "s-resultat"
@@ -314,7 +315,8 @@
    "statement": "Kjøkkenet på Sykeheimen er nedslitt og drives på dispensasjon, og et sentralkjøkken er planlagt.",
    "quotes": [
     "Av kommende investeringer, er sentralkjøkken på Sykeheimen det største for 2026. Kjøkkenet på Sykeheimen er nedslitt, og drives på dispensasjon fra tilsynsmyndighetene.",
-    "Et sentralkjøkken vil ivareta matproduksjon til enheter innen både helse og omsorg og oppvekst, og vil gi en bedre og mer effektiv tjeneste for kommunen på mattilbydersiden. Opprinnelig kostnadsoverslag fra 2022 er på 10 MNOK. Her må det påregnes en høyere totalkostnad, gitt generell prisvekst de siste årene."
+    "Et sentralkjøkken vil ivareta matproduksjon til enheter innen både helse og omsorg og oppvekst, og vil gi en bedre og mer effektiv tjeneste for kommunen på mattilbydersiden. Opprinnelig kostnadsoverslag fra 2022 er på 10 MNOK. Her må det påregnes en høyere totalkostnad, gitt generell prisvekst de siste årene.",
+    "Prosjektering av kjøkkenet er igangsatt høsten 2025."
    ]
   },
   "s-syk": {
@@ -335,9 +337,10 @@
   },
   "s-mottak": {
    "source": "s-hoved",
-   "statement": "Kommunedirektøren ventet flere innbyggere fordi mottaket hadde økt kapasiteten.",
+   "statement": "Kommunedirektøren ventet flere innbyggere og mer inntekter, gitt at mottaket hadde økt kapasiteten og var fullt.",
    "quotes": [
-    "Her er det grunn til å forvente en befolkningsoppgang som ligger i overkant av 2100 innbyggere pr. 1. januar 2026, gitt at mottaket har økt sin kapasitet og har fullt belegg."
+    "Her er det grunn til å forvente en befolkningsoppgang som ligger i overkant av 2100 innbyggere pr. 1. januar 2026, gitt at mottaket har økt sin kapasitet og har fullt belegg.",
+    "Utvidelse av kapasiteten på Snåsa mottakssenter er ikke i kommunal regi, men vil ha positiv innvirkning på kommunens inntekter, ut fra en forventet økning i folketall."
    ]
   },
   "s-invest": {
@@ -370,7 +373,7 @@
   },
   "s-belegg": {
    "source": "s-hel",
-   "statement": "Sykeheimen har tretti plasser, og nesten alle var i bruk i 2026.",
+   "statement": "Sykeheimen har tretti plasser, og nesten alle var i bruk 1. desember 2026.",
    "quotes": [
     "Snåsa sykeheim har 30 plasser • Beleggsgrad i 2024 – 103,5 % • Beleggsgrad i 2025 - 92,3 % • Beleggsgrad per 01.12.26 – 94,6 %"
    ]
@@ -414,9 +417,16 @@
   },
   "s-udi": {
    "source": "s-udi-s",
-   "statement": "UDI venter færre beboere i mottak.",
+   "statement": "UDI venter færre beboere i mottak ut i første halvdel av 2027.",
    "quotes": [
     "Det er en fortsatt nedadgående trend når det gjelder antall beboere i mottak, og dette ventes å fortsette ut i første halvdel av 2027."
+   ]
+  },
+  "s-ti-gang": {
+   "source": "s-kd",
+   "statement": "Kommunen utvikler et investeringsbudsjett for ti år.",
+   "quotes": [
+    "Innføring av et langsiktig investeringsperspektiv gjennom utvikling av et 10-årig investeringsbudsjett."
    ]
   }
  },

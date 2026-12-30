@@ -1,0 +1,459 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "kommunedirektørens forslag til budsjett for 2027 og økonomiplan, som formannskapet la ut til ettersyn",
+  "dated": "2026-11-10"
+ },
+ "written_on": "2026-12-30",
+ "headline": {
+  "kind": "analyse",
+  "text": "Forslaget krever over ti millioner kroner spart i året fra 2028. Flere krav mangler tiltak.",
+  "facts": [
+   "g-spar",
+   "g-ukonkret"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunedirektøren foreslo et budsjett med negativt netto driftsresultat hvert år fra 2027 til 2030. Det er det som er igjen når drift, renter og avdrag er betalt. I 2027 mangler om lag seks millioner kroner.",
+   "facts": [
+    "g-res"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "For å nå kommunens eget mål måtte utgiftene ned med ytterligere tretten og en halv million kroner i 2027, skriver kommunedirektøren.",
+   "facts": [
+    "g-maal"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere må ta stilling til om skolestrukturen skal utredes i 2027, og finne ut hvor resten av sparingen skal tas.",
+   "facts": [
+    "g-utred",
+    "g-spar",
+    "g-ukonkret"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Oppvekst fikk det største sparekravet",
+   "when": "2027 og 2028",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Oppvekst og familie skulle etter forslaget spare over to og en halv million kroner i 2027 og over fem og en halv million i året fra 2028. Kravet for 2027 tilsvarer om lag tre årsverk.",
+    "facts": [
+     "g-spar",
+     "g-arsverk"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kravet kommer i tillegg til tre årsverk som alt er tatt ut for 2027. Kommunedirektøren skriver at færre årsverk alene ikke er nok.",
+    "facts": [
+     "g-arsverk"
+    ]
+   }
+  },
+  {
+   "title": "Ny barnehage i sentrum er ikke med i planen",
+   "when": "Etter at saken er behandlet",
+   "status": "uavklart",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret har vedtatt å samle barnehagene i sentrum og beholde Harran barnehage. En ny barnehage vil kreve et lån på rundt syttifem millioner kroner. Det lå ikke inne i forslaget til økonomiplan.",
+    "facts": [
+     "g-bhgvedtak",
+     "g-bhglan"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren venter at gjelden da blir om lag like stor som inntektene i 2030. Det er under kommunens eget tak, men kan gi mindre til drift.",
+    "facts": [
+     "g-bhggjeld",
+     "g-tak",
+     "g-bhgdrift"
+    ]
+   }
+  },
+  {
+   "title": "Oppgavene i omsorgen skal deles på nytt",
+   "when": "I løpet av 2027",
+   "status": "pågår",
+   "until": "2027-12-31",
+   "fact": {
+    "kind": "fakta",
+    "text": "Sykeheimen og hjemmesykepleien skal få nye turnuser og ny oppgavedeling. Kommunedirektøren foreslo å kutte over en million kroner i rammen på grunn av ventede gevinster.",
+    "facts": [
+     "g-omsorg"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren peker selv på faren for større belastning på de ansatte.",
+    "facts": [
+     "g-omsorg",
+     "g-omsrisiko"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Fondet er mindre fritt enn det ser ut",
+   "kind": "analyse",
+   "text": "SSB viser et disposisjonsfond, altså sparepenger, på {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Kommunedirektøren trekker fra pensjonsutgifter som er betalt, men ikke ført i driften ennå. Da venter kommunedirektøren rundt elleve millioner kroner ved utgangen av 2026 og under fire i 2028.",
+   "facts": [
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "g-fond",
+    "g-premie"
+   ]
+  },
+  {
+   "title": "Færre elever og flere eldre trekker hver sin vei",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på barn fra 6 til 15 år går fra {pop:6-15:2026} i 2026 til {pop:6-15:2030} i 2030. SSB venter også at de på 80 år og eldre blir {pop:80+:2040} i 2040, mot {pop:80+:2026} i 2026. Kommunedirektøren vil flytte ressurser mellom tjenestene over tid, men også omsorgen har fått sparekrav.",
+   "facts": [
+    "pop:6-15:2026",
+    "pop:6-15:2030",
+    "pop:80+:2026",
+    "pop:80+:2040",
+    "g-flytte",
+    "g-spar"
+   ]
+  },
+  {
+   "title": "Hjemmesykepleien er ikke bemannet om natten",
+   "kind": "analyse",
+   "text": "Kommunedirektøren regner med at en del brukere derfor må få døgnopphold ved sykeheimen når de trenger hjelp hele døgnet. SSB viser at en større andel på 80 år og eldre bor på institusjon i Grong enn i landet.",
+   "facts": [
+    "g-natt",
+    "inst"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Skal skolestrukturen utredes i 2027?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Administrasjonen anbefalte å starte i 2027. Arbeiderpartiet i formannskapet ville ikke ha en slik utredning det året. Foreløpige beregninger viser rundt fem millioner kroner lavere utgifter i året med én skole, men tallet er ikke bekreftet.",
+    "facts": [
+     "g-utred",
+     "g-ap",
+     "g-enskole"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skole",
+     "title": "Utred én og to skoler side om side",
+     "gives": "Kan vise både penger, kvalitet og reisevei før noe avgjøres.",
+     "costs": "Kan skape uro i Harran, også om svaret blir to skoler.",
+     "facts": [
+      "g-enskole",
+      "g-utred"
+     ]
+    },
+    {
+     "field": "Organisering",
+     "title": "Behold begge og slå sammen flere trinn i Harran",
+     "gives": "Kan gi noe lavere utgifter uten lengre skolevei.",
+     "costs": "Lærerne får større aldersspenn, og sparingen er ikke regnet ut.",
+     "facts": [
+      "g-ap"
+     ]
+    },
+    {
+     "field": "Vei",
+     "title": "Se på hvilke veier kommunen skal ha ansvar for",
+     "gives": "Kan spare rundt tre millioner kroner i året ved en moderat endring, etter et foreløpig anslag.",
+     "costs": "De som bor langs veiene, kan få utgiftene og arbeidet.",
+     "facts": [
+      "g-vei"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan kan flere bo trygt hjemme om natten?",
+   "when": "I løpet av 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "SSB venter {per80:2040} innbyggere fra 19 til 66 år for hver innbygger på 80 år og eldre i 2040, mot {per80:2026} i 2026. Hjemmesykepleien har vansker med å fylle ledige stillinger.",
+    "facts": [
+     "per80:2026",
+     "per80:2040",
+     "g-rekrutt"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Prøv digitalt tilsyn i egne hjem",
+     "gives": "Kan varsle uten faste besøk, og bygger på utstyr demensavdelingen bruker.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "g-tilsyn",
+      "g-natt"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Undersøk en felles nattpatrulje med naboene",
+     "gives": "Kan utsette flytting til sykeheimen for noen.",
+     "costs": "Lange avstander og få folk kan gjøre det dyrt.",
+     "facts": [
+      "g-natt",
+      "g-rekrutt"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Svarfrist 2. februar 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Utvalget bak NOU 2026: 12 mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg. Det vil også flytte legevakten til spesialisthelsetjenesten.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "options": [
+    {
+     "field": "Samarbeid",
+     "title": "Svar at felles tjenester bør få vise hva de kan",
+     "gives": "Kan bygge på den felles legetjenesten fra 2026.",
+     "costs": "Kommunedirektøren skriver at slikt samarbeid er krevende.",
+     "facts": [
+      "nou12",
+      "g-lege",
+      "g-krevende"
+     ]
+    },
+    {
+     "field": "Styring",
+     "title": "Svar at en sammenslåing bør utredes",
+     "gives": "Kan gi større fagmiljøer.",
+     "costs": "Avgjørelser kan bli tatt lenger unna innbyggerne.",
+     "facts": [
+      "nou12"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke lest kommunestyrets budsjettvedtak fra 10. desember 2026. Forslaget kan være endret.",
+  "Arbeiderpartiet foreslo også gratis halleie for barn og unge. Kommunen melder at det gjelder fra 1. januar 2027. Vi vet ikke hvilke av partiets andre punkter som ble vedtatt.",
+  "Forslaget regner med en gevinst på konsesjonskraft fra 2027. Den er usikker, skriver kommunedirektøren."
+ ],
+ "own_facts": {
+  "g-spar": {
+   "source": "g-bud",
+   "statement": "Forslaget har sparekrav på over ti millioner kroner i året fra 2028, mest på oppvekst.",
+   "quotes": [
+    "Sum innsparing ramme 2                              -2 632 121     -5 668 414       -5 668 414    -5 668 414",
+    "Sum total innsparing pr år                          -3 920 644    -10 743 166      -10 743 166   -10 743 166",
+    "Fra 2028 til 2030 vil omstillingen utgjøre nær kr 5,67 mill. årlig for ramme 2, nær kr 800’ årlig for ramme 3, 4,04 mill. for ramme 4 og 245’ for ramme 1."
+   ]
+  },
+  "g-ukonkret": {
+   "source": "g-bud",
+   "statement": "Flere av sparekravene er ikke knyttet til konkrete tiltak med full virkning.",
+   "quotes": [
+    "Flere av disse kravene er foreløpig ikke knyttet til konkrete tiltak med full økonomisk effekt, noe som representerer en risiko i budsjettet."
+   ]
+  },
+  "g-res": {
+   "source": "g-bud",
+   "statement": "Netto driftsresultat er negativt i alle årene fra 2027 til 2030.",
+   "quotes": [
+    "Ihht. budsjettallene her, er netto driftsresultat negativt i hele økonomiplanperioden 2027-2030",
+    "Netto driftsresultat                                              5 973 408       732 515       447 592    1 957 074"
+   ]
+  },
+  "g-maal": {
+   "source": "g-bud",
+   "statement": "For å nå målet for netto driftsresultat må utgiftene ned med over tretten millioner kroner til i 2027.",
+   "quotes": [
+    "Dersom en skal nå målet om et netto driftsresultat på 1,75% av brutto driftsinntekter, må utgiftene reduseres med ytterligere 13,5 millioner i 2027."
+   ]
+  },
+  "g-utred": {
+   "source": "g-bud",
+   "statement": "Administrasjonen anbefaler å starte en utredning av skolestrukturen i 2027.",
+   "quotes": [
+    "Administrasjonen anbefaler derfor at det i 2027 startes en prosess for å utrede framtidens oppvekst- og skolestruktur i Grong."
+   ]
+  },
+  "g-arsverk": {
+   "source": "g-bud",
+   "statement": "Kravet til oppvekst i 2027 tilsvarer om lag tre årsverk, og tre er tatt ut fra før.",
+   "quotes": [
+    "Det uspesifiserte innsparing/omstillingsmålet for 2027 tilsvarer ca 3 årsverk, i tillegg er det på Ramme 2 allerede redusert 3 årsverk for 2027. Omstillingsbehovet kan ikke løses gjennom reduksjon i årsverk alene."
+   ]
+  },
+  "g-bhgvedtak": {
+   "source": "g-bhg",
+   "statement": "Kommunestyret har vedtatt å samle barnehagene i sentrum og videreføre Harran barnehage.",
+   "quotes": [
+    "Dette skjer etter et kommunestyre vedtak om å samle barnehagene i sentrum, og videreføre Harran barnehage."
+   ]
+  },
+  "g-bhglan": {
+   "source": "g-bud",
+   "statement": "En ny barnehage vil kreve et lån på rundt syttifem millioner kroner, som ikke ligger i planen.",
+   "quotes": [
+    "Det er imidlertid en pågående sak om ny sentrumsbarnehage, som ikke ligger i økonomiplanen da denne saken skal opp i 2026. Dersom dette blir vedtatt, vil det gi et behov for låneopptak på rundt 75 mill."
+   ]
+  },
+  "g-bhggjeld": {
+   "source": "g-bud",
+   "statement": "Med ny barnehage venter kommunedirektøren en gjeld på om lag hundre prosent av inntektene ved utgangen av planen.",
+   "quotes": [
+    "Med denne utbyggingen, vil vi mest sannsynlig nå en ny gjeldstopp i 2028 og lånegjelda vil ligge på ca 100% ved utgangen av planperioden."
+   ]
+  },
+  "g-tak": {
+   "source": "g-bud",
+   "statement": "Kommunen har et eget tak for gjelden, som er høyere enn inntektene.",
+   "quotes": [
+    "- Netto lånegjeld i prosent av driftsinntektene, bør ikke overstige 120%."
+   ]
+  },
+  "g-bhgdrift": {
+   "source": "g-bud",
+   "statement": "En slik investering kan påvirke driftsrammene.",
+   "quotes": [
+    "kommunedirektøren kan ikke legge skjul på at en slik investering kan påvirke driftsrammene en del."
+   ]
+  },
+  "g-omsorg": {
+   "source": "g-bud",
+   "statement": "Nye turnuser og ny oppgavedeling skal gi lavere utgifter i sykeheimen og hjemmesykepleien.",
+   "quotes": [
+    "Tiltak som er identifisert gjennom prosjektet for oppgavefordeling vil bli fortløpende implementert i løpet av 2027.",
+    "På denne bakgrunn foreslås det en samlet reduksjon i budsjettrammen for sykeheim og hjemmesykepleie på 1,2 millioner kroner."
+   ]
+  },
+  "g-omsrisiko": {
+   "source": "g-bud",
+   "statement": "Tiltakene kan gi større belastning på ansatte hvis gevinsten uteblir.",
+   "quotes": [
+    "De foreslåtte effektiviseringstiltakene innebærer derfor en risiko for økt belastning på ansatte dersom gevinstene ikke realiseres som forutsatt eller dersom tjenestebehovet øker raskere enn forventet."
+   ]
+  },
+  "g-fond": {
+   "source": "g-bud",
+   "statement": "Uten premieavviket er fondet ventet å være rundt elleve millioner kroner ved utgangen av 2026 og under fire ved utgangen av 2028.",
+   "quotes": [
+    "Tabell 3 Disposisjonsfond",
+    "-10 897 037     -6 415 995     -3 559 662    -5 559 201     -4 765 803"
+   ]
+  },
+  "g-premie": {
+   "source": "g-bud",
+   "statement": "Premieavviket er brukte penger som ennå ikke er ført i driften.",
+   "quotes": [
+    "Premieavviket på pensjon er brukte penger, som ennå ikke er belastet i drift (belaster drift i de 7 neste årene)."
+   ]
+  },
+  "g-flytte": {
+   "source": "g-bud",
+   "statement": "Budsjettet viser et behov for å flytte ressurser mellom tjenester over tid.",
+   "quotes": [
+    "Budsjettet gjenspeiler derfor et behov for å flytte ressurser og kapasitet mellom tjenesteområder over tid, samtidig som den samlede ressursbruken må reduseres."
+   ]
+  },
+  "g-natt": {
+   "source": "g-bud",
+   "statement": "Hjemmesykepleien er ikke bemannet om natten.",
+   "quotes": [
+    "Som følge av at hjemmesykepleien ikke er bemannet på natt vil man måtte regne med at en del brukere må få døgnopphold ved sykeheimen når behovet for døgnkontinuerlig hjelp oppstår."
+   ]
+  },
+  "g-ap": {
+   "source": "g-prot",
+   "statement": "Arbeiderpartiet i formannskapet ville ikke utrede skolestrukturen i 2027, men samle trinn i Harran.",
+   "quotes": [
+    "Skolestruktur skal ikke utredes i 2027. Grunnet mindre rammeoverføring til skole, og innsparingskrav på ramme 2 - ber vi om at det legges til grunn en organisering med to aldersblandede basisgrupper, 1.-4. trinn og 5. - 7. trinn på Harran oppvekstsenter.",
+    "Punktene er ikke politisk behandlet som innstilling fra formannskapet."
+   ]
+  },
+  "g-enskole": {
+   "source": "g-bud",
+   "statement": "Foreløpige beregninger viser rundt fem millioner kroner lavere utgifter i året med én skole, men tallet er ikke bekreftet.",
+   "quotes": [
+    "Foreløpige beregninger indikerer et potensial i størrelsesorden 5 mill. kroner i årlige reduserte driftsutgifter på ramme 2 dersom kommunen på sikt organiserer grunnskoletilbudet ved én skole. Dette er ikke et bekreftet netto innsparingsbeløp og må derfor ikke legges direkte til grunn som økonomisk gevinst."
+   ]
+  },
+  "g-vei": {
+   "source": "g-bud",
+   "statement": "En moderat endring av veiansvaret er anslått til rundt tre millioner kroner i året, men må kvalitetssikres.",
+   "quotes": [
+    "Basert på de foreløpige vurderingene kan et slikt alternativ ha et innsparingspotensial i størrelsesorden 3 mill. kroner årlig, men også dette må kvalitetssikres gjennom å videreføre utredningen som er gjort frem til nå."
+   ]
+  },
+  "g-rekrutt": {
+   "source": "g-bud",
+   "statement": "Hjemmesykepleien har vansker med å rekruttere til ledige stillinger.",
+   "quotes": [
+    "Vi opplever utfordringer med å rekruttere personell i ledige stillinger og det er vanskelig å få tak i vikarer ved fravær."
+   ]
+  },
+  "g-tilsyn": {
+   "source": "g-bud",
+   "statement": "Digitalt tilsyn er tatt i bruk på demensavdelingen.",
+   "quotes": [
+    "Det er investert i digitalt tilsyn, som er tatt i bruk på demensavdelingen."
+   ]
+  },
+  "g-lege": {
+   "source": "g-bud",
+   "statement": "Indre Namdal Legetjeneste ble etablert i 2026 for fire kommuner.",
+   "quotes": [
+    "Indre Namdal Legetjeneste Ko ble etablert i 2026. 2027 vil bli det første hele driftsåret. Det vil fortsatt være fokus på å utvikle og stabilisere legetjenestene for de 4 samarbeidskommunene."
+   ]
+  },
+  "g-krevende": {
+   "source": "g-bud",
+   "statement": "Erfaringen med felles legetjeneste er at samarbeidet er krevende.",
+   "quotes": [
+    "Erfaringene fra prosjektet felles legetjeneste viser at slikt samarbeid er krevende av flere årsaker."
+   ]
+  }
+ },
+ "own_sources": {
+  "g-bud": {
+   "publisher": "Grong kommune",
+   "title": "Årsbudsjett 2027 og økonomiplan 2027–2030 med handlingsplan, kommunedirektørens forslag 10. november 2026",
+   "url": "https://www.grong.kommune.no/_f/p4/i07cf63bd-a05f-4408-87a9-bfc6942ecfea/arsbudsjett-2027-og-okonomiplan-2027-2030-med-handlingsplan.PDF",
+   "read_on": "2026-12-30"
+  },
+  "g-prot": {
+   "publisher": "Grong kommune",
+   "title": "Saksprotokoll, formannskapet 17. november 2026, årsbudsjett 2027 og økonomiplan 2027–2030",
+   "url": "https://www.grong.kommune.no/_f/p4/ic907cbcc-6fa7-4a63-8b96-005558020811/saksprotokoll-formannskapet-17112026-arsbudsjett-2027-og-okonomiplan-2027-2030.pdf",
+   "read_on": "2026-12-30"
+  },
+  "g-bhg": {
+   "publisher": "Grong kommune",
+   "title": "Ny sentrumsbarnehage i Grong",
+   "url": "https://www.grong.kommune.no/aktuelt/ny-sentrumsbarnehage-i-grong.16131.aspx",
+   "read_on": "2026-12-30"
+  }
+ }
+}

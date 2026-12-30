@@ -1,5 +1,5 @@
 {
- "state": "judged",
+ "state": "read",
  "written_on": "2026-12-30",
  "generated_by": {
   "model": "Claude Opus",
@@ -49,7 +49,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kommunestyret ba om at tiltakene i rapporten fra KS Konsulent utredes og settes i gang. De trappes opp til åtti millioner kroner i året i 2030 og er i stor grad tatt inn i økonomiplanen. Tidligere politiske vedtak som begrenser mulighetene til å spare, oppheves for planperioden.",
+    "text": "Kommunestyret ba om at tiltakene i rapporten fra KS Konsulent utredes og settes i gang. Rapporten regner med åtti millioner kroner i året i 2030. Tiltakene er i stor grad i økonomiplanen. Tidligere politiske vedtak som begrenser mulighetene til å spare, oppheves for planperioden.",
     "facts": [
      "ksvedtak",
      "opphev",
@@ -476,7 +476,7 @@
   },
   "areal": {
    "source": "inn",
-   "statement": "Kommunedirektøren vil legge fram forslag i 2027 om å samle tjenester i færre bygg. Rapporten viser at det kan spare over tjue millioner kroner i året. Det krever engangsinvesteringer, men gir også salgsinntekter.",
+   "statement": "Kommunedirektøren vil legge fram forslag i 2027 om å samle tjenester i færre bygg. Rapporten anslår at det kan spare over tjue millioner kroner i året. Det krever engangsinvesteringer, men gir også salgsinntekter.",
    "quotes": [
     "KS-utredningen peker videre på at det er store innsparingsmuligheter på arealoptimalisering og skisserer et potensial på over 20 millioner kroner årlig.",
     "En slik arealoptimalisering vil kreve noen engangsinvesteringer, men vil samtidig gi salgsinntekter ved frigjøring av eiendommer til andre eiendomsutviklere.",

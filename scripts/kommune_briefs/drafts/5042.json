@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "council",
  "written_on": "2026-12-30",
  "headline": {
@@ -28,7 +28,7 @@
   },
   {
    "kind": "analyse",
-   "text": "Dere må i 2027 avgjøre hvordan omsorgen skal holde følge med flere eldre, og hvordan driften skal tilpasses når flyktningpengene blir mindre.",
+   "text": "Dere må i 2027 avgjøre hvordan omsorgen skal møte at SSB venter flere eldre, og hvordan driften skal tilpasses når flyktningpengene blir mindre.",
    "facts": [
     "l-pleie",
     "l-integ",
@@ -45,10 +45,11 @@
    "until": "2027-12-31",
    "fact": {
     "kind": "fakta",
-    "text": "Budsjettet setter av over trettiåtte millioner kroner til hallen i 2027, etter nær tjue millioner i 2026. Hallen er stengt for all aktivitet fra 1. november 2026.",
+    "text": "Budsjettet setter av over trettiåtte millioner kroner til hallen i 2027, etter nær tjue millioner i 2026. Spillemidler er ført opp med nær ti millioner i 2027. Hallen er stengt for all aktivitet fra 1. november 2026.",
     "facts": [
      "l-bygg",
-     "l-stengt"
+     "l-stengt",
+     "l-tilskudd"
     ]
    },
    "here": {
@@ -75,18 +76,16 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Boligene skal ligge nær Helsetunet. Med begge byggene øker lånegjelden med om lag tretti millioner kroner i 2027. Den er likevel under kommunens eget tak, etter vår utregning.",
+    "text": "Boligene skal ligge nær Helsetunet. Lånegjelden øker med om lag tretti millioner kroner i 2027, og det meste er lån til investeringer. Etter 2027 går gjelden ned hvert år i planen.",
     "facts": [
      "l-boligplan",
      "l-gjeld",
-     "l-bygg",
-     "l-maal",
-     "l-inntekt"
+     "l-laan"
     ]
    }
   },
   {
-   "title": "Mindre penger til flyktningarbeidet",
+   "title": "Mindre penger til introduksjon og voksenopplæring",
    "when": "Fra 2027",
    "status": "vedtatt",
    "until": null,
@@ -109,7 +108,7 @@
  ],
  "patterns": [
   {
-   "title": "Flere eldre, men nesten samme beløp til pleie",
+   "title": "SSB venter flere eldre, men pleien får nesten samme beløp",
    "kind": "analyse",
    "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Pleien ved Helsetunet og hjemmetjenesten får nesten samme beløp i 2030 som i 2027. Med dagens beløp per innbygger betyr SSBs framskriving {omsorg:add:2030} mer til omsorg i 2030, etter vår utregning.",
    "facts": [
@@ -122,7 +121,7 @@
   {
    "title": "Bosetting av flyktninger har holdt folketallet oppe",
    "kind": "analyse",
-   "text": "Boligplanen sier at folketallet har vært stabilt de siste årene, hovedsakelig fordi mange ukrainske flyktninger er bosatt. Budsjettet venter mindre integreringstilskudd for hvert år. SSB venter {pop:all:2040} innbyggere i 2040, mot {pop:all:2026} i 2026.",
+   "text": "Boligplanen sier at folketallet har vært stabilt de siste årene, hovedsakelig fordi mange ukrainske flyktninger er bosatt. Budsjettet fører opp mindre integreringstilskudd for hvert år. SSB venter {pop:all:2040} innbyggere i 2040, mot {pop:all:2026} i 2026.",
    "facts": [
     "l-folketall",
     "l-integ",
@@ -168,7 +167,7 @@
      "field": "Omsorg",
      "title": "Gi hjemmetjenesten mer",
      "gives": "Kan la flere bo hjemme lenger, også i de nye boligene.",
-     "costs": "Noe annet må få mindre, for rammen til oppvekst og velferd er lavere i 2030 enn i 2027.",
+     "costs": "Noe annet kan måtte få mindre, for rammen til oppvekst og velferd er lavere i 2030 enn i 2027.",
      "facts": [
       "l-pleie",
       "l-ramme"
@@ -178,7 +177,7 @@
      "field": "Arbeidsliv",
      "title": "Lær opp flere flyktninger til arbeid i omsorgen",
      "gives": "Kan gi flere ansatte der kommunen strever med å finne vikarer.",
-     "costs": "Opplæringen må komme før pengene til introduksjon og voksenopplæring er borte.",
+     "costs": "Opplæringen bør komme før 2029, for da står det ingen penger til introduksjon og voksenopplæring.",
      "facts": [
       "l-vikar",
       "l-intro"
@@ -191,10 +190,11 @@
    "when": "Før budsjettet for 2028",
    "why": {
     "kind": "analyse",
-    "text": "Tilskuddet minker mer enn utgiftene til introduksjon og voksenopplæring.",
+    "text": "Tilskuddet minker mer enn utgiftene til introduksjon og voksenopplæring. Samtidig er lønnsutgiftene i hele kommunen ført opp med nær ti millioner kroner mindre i 2029 enn i 2027.",
     "facts": [
      "l-integ",
-     "l-intro"
+     "l-intro",
+     "l-lonn"
     ]
    },
    "options": [
@@ -224,7 +224,7 @@
    "when": "Svarfrist 2. februar 2027",
    "why": {
     "kind": "analyse",
-    "text": "Utvalget bak NOU 2026: 12 mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg. Det vil også flytte legevakten til spesialisthelsetjenesten. Lierne er med i Indre Namdal legetjeneste, og på onsdager er daglegevakten i Grong.",
+    "text": "Utvalget bak NOU 2026: 12 mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg. Det anbefaler også å flytte legevakten til spesialisthelsetjenesten. Lierne er med i Indre Namdal legetjeneste, og fra 5. januar 2027 er daglegevakten i Grong på onsdager.",
     "facts": [
      "nou12",
      "nou-frist",
@@ -339,11 +339,10 @@
   },
   "l-maal": {
    "source": "l-regl",
-   "statement": "Kommunen har egne mål for netto driftsresultat, disposisjonsfond og lånegjeld.",
+   "statement": "Kommunen har egne mål for netto driftsresultat og disposisjonsfond.",
    "quotes": [
     "Lierne kommune skal ha netto driftsresultat på minst 1,75%.",
-    "Lierne kommune skal ha et disposisjonsfond som utgjør minst 7,5%.",
-    "Lierne kommune har vedtatt å bruke netto lånegjeld mindre enn 80% av netto driftsinntekter."
+    "Lierne kommune skal ha et disposisjonsfond som utgjør minst 7,5%."
    ]
   },
   "l-gammel": {
@@ -401,6 +400,20 @@
    "statement": "Kommunen går gjennom alle aktive trygghetsalarmer og vurderer behovet for hver enkelt.",
    "quotes": [
     "Fakturering ble stanset i forbindelse med behov for gjennomgang av aktive trygghetsalarmer og en individuell vurdering av tjenesten."
+   ]
+  },
+  "l-laan": {
+   "source": "l-bud",
+   "statement": "Kommunen låner mest til investeringer i 2027.",
+   "quotes": [
+    "Bruk av investeringslån* 1 419 000 8 112 000 33 515 000 635 000 2 500 000 7 055 000"
+   ]
+  },
+  "l-lonn": {
+   "source": "l-bud",
+   "statement": "Lønnsutgiftene er lavere i 2028, 2029 og 2030 enn i 2027.",
+   "quotes": [
+    "Lønnsutgifter 129 366 168 119 181 000 123 040 000 116 574 000 113 366 000 112 966 000"
    ]
   }
  },

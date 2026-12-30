@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "kommunedirektørens forslag til budsjett for 2027 og økonomiplan",
@@ -22,17 +22,17 @@
    ]
   },
   {
-   "kind": "fakta",
-   "text": "Disposisjonsfondet, den frie reserven, skal dekke minuset. Etter egen tabell venter kommunedirektøren at fondet faller fra om lag femti millioner kroner ved utgangen av 2026 til under to millioner ved utgangen av 2030.",
+   "kind": "analyse",
+   "text": "Disposisjonsfondet, den frie reserven, skal dekke minuset. Forslaget bruker over førti millioner kroner av fondet i 2028, 2029 og 2030 til sammen. Hvor mye som da er igjen, er uklart, for fondstabellen og budsjettet for 2026 stemmer ikke overens.",
    "facts": [
     "n-fondbruk",
-    "n-fond",
-    "n-resultat"
+    "n-resultat",
+    "n-ulik"
    ]
   },
   {
    "kind": "analyse",
-   "text": "Dere må i 2027 finne ut hva som skal dekke minuset fra 2028. Dere må også avklare hva som må være på plass om sykehjemmet får færre plasser.",
+   "text": "Spørsmålet til dere i 2027 er om fondet skal dekke minuset fra 2028, eller om driften må ned. Får sykehjemmet færre plasser, må dere også avklare hva som skal være på plass først.",
    "facts": [
     "n-resultat",
     "n-fondbruk",
@@ -57,9 +57,10 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Belegget var høyt gjennom store deler av sommeren 2026. Med to plasser mindre blir det mindre å gå på når behovet øker.",
+    "text": "Belegget var høyt gjennom store deler av sommeren 2026, og gikk ned igjen til oktober. Med to plasser mindre blir det mindre å gå på når behovet øker.",
     "facts": [
      "n-sommer",
+     "n-belegg",
      "n-plasser"
     ]
    }
@@ -79,7 +80,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Nær en av ti innbyggere var flyktninger ved inngangen til 2026. Blir de ikke boende, mister kommunen både innbyggere og arbeidskraft.",
+    "text": "Nær en av ti innbyggere var bosatte flyktninger ved inngangen til 2026. Kommunedirektøren skriver at bosettingen har holdt folketallet stabilt.",
     "facts": [
      "n-folk"
     ]
@@ -92,9 +93,10 @@
    "until": "2032-12-31",
    "fact": {
     "kind": "fakta",
-    "text": "Kommunedirektøren venter at nettoinntekten faller med over sju hundre tusen kroner for hvert av årene fra 2028. Strøm til datasenter skal ikke lenger regnes som alminnelig forsyning.",
+    "text": "Kommunedirektøren venter at nettoinntekten faller med over to millioner kroner i 2028, og så med over sju hundre tusen i året til 2032. En av grunnene er at strøm til datasentre ikke lenger skal regnes som alminnelig forsyning.",
     "facts": [
-     "n-kraft"
+     "n-kraft",
+     "n-krafttab"
     ]
    },
    "here": {
@@ -112,7 +114,7 @@
   {
    "title": "Færre plasser, men SSB venter flere eldre i 2030",
    "kind": "analyse",
-   "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Kommunedirektøren foreslår likevel færre sykehjemsplasser. Forslaget sier selv at de som trenger mest pleie, ofte får hjelpen ved sykehjemmet, fordi nattbemanningen er begrenset.",
+   "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Kommunedirektøren foreslo færre sykehjemsplasser. Forslaget sier at de som trenger mest pleie, ofte får hjelpen ved sykehjemmet, fordi nattbemanningen er begrenset.",
    "facts": [
     "n-plasser",
     "n-natt",
@@ -121,9 +123,9 @@
    ]
   },
   {
-   "title": "Fra stor reserve til brudd med egne mål",
+   "title": "Reserven er stor, men gjelden går over eget tak",
    "kind": "analyse",
-   "text": "I 2025 var fondet {key:free_reserve:2025} prosent av inntektene, mot {land:free_reserve:2025} i landet. Kommunen vil ha minst en tidel i fond. Etter tabellen i forslaget er fondet under dette fra 2029. Lånegjelden skal ikke være over åtti prosent av inntektene, men er rundt nitti i 2027 og over hundre fra 2028.",
+   "text": "I 2025 var fondet {key:free_reserve:2025} prosent av inntektene, mot {land:free_reserve:2025} i landet. Kommunen vil ha minst en tidel i fond. Etter fondstabellen er det under dette fra 2029, men tabellen regner med langt større bruk i 2026 enn budsjettet for 2026 gjør. Lånegjelden skal ikke være over åtti prosent av inntektene, men er rundt nitti i 2027 og over hundre fra 2028 i forslaget.",
    "facts": [
     "n-fond",
     "n-fondmaal",
@@ -131,13 +133,14 @@
     "n-gjeld",
     "n-gjeldmaal",
     "key:free_reserve:2025",
-    "land:free_reserve:2025"
+    "land:free_reserve:2025",
+    "n-ulik"
    ]
   },
   {
    "title": "SSB venter færre skolebarn i 2030 og flere i 2040",
    "kind": "analyse",
-   "text": "Kommunedirektøren vil vurdere følgene av færre barn i skole og barnehage. SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. I 2040 venter SSB {pop:6-15:2040}. Kutt som er vanskelige å gjøre om, kan bli dyre senere.",
+   "text": "Forslaget sier at følgene av færre barn i skole og barnehage må utredes. SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. I 2040 venter SSB {pop:6-15:2040}.",
    "facts": [
     "n-barn",
     "pop:6-15:2026",
@@ -152,7 +155,7 @@
    "when": "Før budsjettet for 2028",
    "why": {
     "kind": "analyse",
-    "text": "Fondet kan dekke minus en stund, men det betaler ikke for varig drift.",
+    "text": "Forslaget bruker langt mer av fondet hvert år fra 2028 enn i 2027.",
     "facts": [
      "n-fondbruk",
      "n-resultat"
@@ -163,7 +166,7 @@
      "field": "Organisering",
      "title": "Bruk gjennomgangen av helse og omsorg",
      "gives": "Kan gi varige grep i en stor tjeneste.",
-     "costs": "Ansatte og brukere må leve med usikkerhet mens arbeidet pågår.",
+     "costs": "Ansatte og brukere kan bli usikre mens arbeidet pågår.",
      "facts": [
       "n-gjennomgang"
      ]
@@ -180,12 +183,12 @@
     },
     {
      "field": "Økonomi",
-     "title": "Sett en nedre grense for fondet",
-     "gives": "Kan sikre penger til det uventede og tvinge fram valg tidligere.",
-     "costs": "Kutt eller nye inntekter må komme raskere.",
+     "title": "Hold fondet over kommunens eget minstemål",
+     "gives": "Kan sikre penger til det uventede.",
+     "costs": "Kutt eller nye inntekter kan måtte komme raskere.",
      "facts": [
-      "n-fond",
-      "n-fondmaal"
+      "n-fondmaal",
+      "n-fondbruk"
      ]
     }
    ]
@@ -195,7 +198,7 @@
    "when": "I løpet av 2027",
    "why": {
     "kind": "analyse",
-    "text": "Belegget svinger, og kommunen melder om flere som spør etter omsorgsbolig.",
+    "text": "Belegget svinger, og kommunen melder om økt etterspørsel etter omsorgsboliger.",
     "facts": [
      "n-sommer",
      "n-belegg",
@@ -242,7 +245,7 @@
    "when": "Svarfrist 2. februar 2027",
    "why": {
     "kind": "analyse",
-    "text": "Utvalget bak NOU 2026: 12 mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg. Det vil også flytte legevakten til spesialisthelsetjenesten. Innbyggerne i Namsskogan bruker i dag legevakten i Grong.",
+    "text": "Utvalget bak NOU 2026: 12 mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg. Det anbefaler også å flytte legevakten til spesialisthelsetjenesten. Legen som har vakt for Namsskogan, er i Grong.",
     "facts": [
      "nou12",
      "nou-frist",
@@ -273,7 +276,7 @@
   }
  ],
  "unsure": [
-  "Vi har ikke lest kommunestyrets budsjettvedtak fra desember 2026. Forslaget kan være endret.",
+  "Vi har ikke funnet kommunestyrets budsjettvedtak for 2027. Forslaget kan være endret.",
   "Tabellen over fondet og budsjettet for 2026 viser ulik bruk av fond i 2026. Er budsjettet riktig, blir det langt mer igjen i fondet enn tabellen sier.",
   "Forslaget bygger på statsbudsjettet slik regjeringen la det fram i oktober 2026. Stortinget ga noe mer.",
   "Forslaget sier ikke hvor mange som venter på sykehjemsplass eller omsorgsbolig."
@@ -296,7 +299,7 @@
   },
   "n-fond": {
    "source": "n-bud",
-   "statement": "Etter fondstabellen er disposisjonsfondet nesten tomt ved utgangen av 2030.",
+   "statement": "Etter fondstabellen i forslaget er disposisjonsfondet nesten tomt ved utgangen av 2030.",
    "quotes": [
     "Disposisjonsfond - kap. 256 2024 2025 2026 2027 2028 2029 2030",
     "Beholdning pr. 31.12 59 323 354 70 278 919 50 067 345 47 557 384 33 977 563 14 244 742 1 619 922"
@@ -389,9 +392,10 @@
   },
   "n-folk": {
    "source": "n-bud",
-   "statement": "Nær en av ti innbyggere var bosatte flyktninger ved inngangen til 2026.",
+   "statement": "Nær en av ti innbyggere var bosatte flyktninger ved inngangen til 2026, og bosettingen har holdt folketallet stabilt.",
    "quotes": [
-    "Folketallet var 803 per 1.1.2026, 77 flyktninger er bosatt i kommunen."
+    "Folketallet var 803 per 1.1.2026, 77 flyktninger er bosatt i kommunen.",
+    "Bosetting av flykninger har holdt folketallet stabilt i Namsskogan de siste år på omkring 810 personer."
    ]
   },
   "n-kraft": {
@@ -470,6 +474,21 @@
    "statement": "Vakthavende lege er ved legevakten i Grong.",
    "quotes": [
     "Dersom legevakten vurderer at det er behov for en konsultasjon med lege blir man henvist vakthavende lege som er lokalisert ved legevakten i Grong."
+   ]
+  },
+  "n-ulik": {
+   "source": "n-bud",
+   "statement": "Fondstabellen og budsjettoversikten viser ulik bruk av disposisjonsfondet i 2026.",
+   "quotes": [
+    "Bruk av disposisjonsfond i driftsregnskapet 10 749 910 – 22 523 000 2 071 732 13 141 592 19 294 592 12 186 592",
+    "22 Bruk av disposisjonsfond -4 677 534 -3 230 191 -2 071 732 -13 141 592 -19 294 592 -12 186 592"
+   ]
+  },
+  "n-krafttab": {
+   "source": "n-bud",
+   "statement": "Nettoinntekten fra konsesjonskraft faller mest i 2028 og videre hvert år til 2032.",
+   "quotes": [
+    "Nedgang 20% årlig 2 331 727 727 727 727"
    ]
   }
  },
