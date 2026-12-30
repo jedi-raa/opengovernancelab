@@ -25,17 +25,27 @@ def flows(source: Source) -> dict[str, Any]:
 
 def ministries(source: Source) -> dict[str, Any]:
     """``depadm``: for each ministry, in millions of kroner, what it has to run itself (its own chapter, post 1) before and now, what it and its agencies have to run
-    themselves before and now, and all it has. ``grant``: all it has, in billions."""
+    themselves before and now, and all it has; then Stortinget's decision for its own chapter, post 1 (null when the build has none), and the three largest posts
+    for running costs in the rest of its budget, ``[chapter, chapter title, post, post title, now]`` (issue #1310: they are not all agencies' wages, premises and IT).
+    ``grant``: all it has, in billions."""
     amounts = dict(zip(source.pyramid["ministries"], source.pyramid["budget"]["amounts"]))
     sums: dict[str, list[int]] = defaultdict(lambda: [0, 0, 0, 0])
+    decided: dict[str, str | None] = {}
+    rest: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for line in source.state_budget["spending_lines"]:
         if line["post_group"] == "operations":
-            of = sums[line["ministry"]]
+            of, own = sums[line["ministry"]], line["chapter_title"] == line["ministry"] and line["post"] == 1
             for i, year in enumerate(("before", "now")):
                 of[2 + i] += line[year] or 0
-                if line["chapter_title"] == line["ministry"] and line["post"] == 1:
+                if own:
                     of[i] += line[year] or 0
-    return {"depadm": {name: [round(n / 1e6) for n in (*four, amounts.get(name) or 0)] for name, four in sums.items() if name.endswith("departementet")},
+            if own:
+                decided.setdefault(line["ministry"], line["source_url"] if line.get("source") == "stortinget" and line.get("source_url") else None)
+            elif line["now"]:
+                rest[line["ministry"]].append(line)
+    largest = lambda name: [[line["chapter"], line["chapter_title"], line["post"], line["post_title"], round(line["now"] / 1e6, 1)]  # noqa: E731
+                            for line in sorted(rest[name], key=lambda line: -line["now"])[:3]]
+    return {"depadm": {name: [*(round(n / 1e6) for n in (*four, amounts.get(name) or 0)), decided.get(name), largest(name)] for name, four in sums.items() if name.endswith("departementet")},
             "grant": [round((amount or 0) / 1e9, 3) for amount in source.pyramid["budget"]["amounts"]], "grantm": source.pyramid["ministries"]}
 
 

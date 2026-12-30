@@ -30,8 +30,9 @@ const kim = () => {
   // Who wrote it, in words where it stands (AGENTS.md, rule 4): the sign, and beside it the model, the date and that no one has checked it.
   OPUS = "Claude Opus 5.6",
   kiWords = (when = "28. desember 2026", model = OPUS) => "Laget av KI (" + model + ", " + when + "). Ikke validert",
-  kib = (what, when, model) => el("span", { class: "kig" }, kiSign(what, when, model), el("small", { class: "kiw" }, kiWords(when, model))),
-  kiSign = (what, when = "28. desember 2026", model = OPUS) =>
+  kib = (what, when, model, from) =>
+    el("span", { class: "kig" }, kiSign(what, when, model, from), el("small", { class: "kiw" }, kiWords(when, model))),
+  kiSign = (what, when = "28. desember 2026", model = OPUS, from = "Tall, datoer og lenker kommer fra kildene.") =>
     el(
       "button",
       {
@@ -47,13 +48,14 @@ const kim = () => {
             el("b", {}, "Laget av KI"),
             el("p", {}, what || "KI har lest dataene på siden. En hypotese er noe som kan være verdt å undersøke, ikke et svar."),
             el("p", {}, "Ingen har kontrollert det ennå. Du bestemmer."),
-            el("p", { class: "soft" }, model + ", " + when + ". Tall, datoer og lenker kommer fra kildene."),
+            el("p", { class: "soft" }, model + ", " + when + ". " + from),
           );
           p.showPopover();
           const h = p.offsetHeight,
             w = p.offsetWidth;
           p.style.left = clamp(b.left, 8, Math.max(8, innerWidth - w - 8)) + "px";
           p.style.top = (b.bottom + h + 12 < innerHeight ? b.bottom + 6 : Math.max(8, b.top - h - 6)) + "px";
+          p.onkeydown = (e) => e.key === "Tab" && p.hidePopover(); // the note is last in the page: the focus goes back to the sign, and on from there
           p.focus();
         },
       },
@@ -74,12 +76,31 @@ const kim = () => {
       f = qOf()?.act;
     return f ? [...L].sort((a, b) => (f.includes(b.id) ? 1 : 0) - (f.includes(a.id) ? 1 : 0)) : L;
   },
-  focus = () => acts().filter((a) => S.focus.has(a.id));
+  focus = () => acts().filter((a) => S.focus.has(a.id)),
+  // An action is KI's own finding when it says so, or when every row of its surface is something KI believes it has found (``findings``).
+  isKI = (a) => !!a.ki || !!A.findings;
 const F0 = (w, go) => {
   $("foc").hidden = false;
   $("foc").replaceChildren(el("span", {}, w), el("button", { type: "button", class: "btn", onclick: go }, "Vis alt igjen"));
 };
 const arrived = () => !playing && (S.t >= S.to || (A.id !== "tvillingen" && S.t === nowT())) && (!A.notime || !!A.clk);
+/* What a sentence by KI rests on: each fact in words, with its figure and its source, one press away. L: [[statement, publisher, title, address]] */
+function restsOn(L) {
+  return L?.length
+    ? el(
+        "details",
+        { class: "rests" },
+        el("summary", {}, "Bygger på " + nf(L.length) + (L.length === 1 ? " opplysning" : " opplysninger")),
+        el(
+          "ul",
+          {},
+          L.map(([said, who, title, at]) =>
+            el("li", {}, el("span", { lang: langOf(said) }, said), " ", out(at, title.startsWith(who) ? title : who + ": " + title)),
+          ),
+        ),
+      )
+    : null;
+}
 function next() {
   const on = arrived();
   if ($("app").classList.contains("arr") === on) return;
@@ -90,10 +111,11 @@ function act() {
   const me = A.id === "kommune" ? lockR() : null,
     L = acts().filter((a) => !me || actOf(a).includes(me)),
     on = $("app").classList.contains("arr");
+  $("act").hidden = !!A.sak;
   $("hva").hidden = !on || !L.length;
   $("hvan").textContent = innerWidth < 761 ? "Hva nå?" : "Hva nå? " + L.length + " forslag fra KI";
   $("act").replaceChildren(
-    el("div", { class: "aih" }, kib(), el("h2", {}, on ? "Hva nå? KI foreslår" : "KI-hypoteser")),
+    el("div", { class: "aih" }, kib(null, L[0]?.when), el("h2", {}, on ? "Hva nå? KI foreslår" : "KI-hypoteser")),
     ...(on ? [el("p", { class: "soft" }, "Dette tror KI er verdt å undersøke. Du bestemmer.")] : []),
     ...(me
       ? [
@@ -118,8 +140,13 @@ function act() {
         ),
       ),
     ),
-    el("button", { type: "button", class: "pri", onclick: () => suggest() }, S.focus.size ? "Endre utvalget" : "Velg hva du vil følge opp"),
+    el(
+      "button",
+      { type: "button", class: "pri", onclick: () => suggest() },
+      S.focus.size ? "Endre utvalget" : acts().some((a) => !a.idea) ? "Velg hva du vil følge opp" : "Se forslagene",
+    ),
   );
+  if (A.id === "feil" && S.dep !== "") $("act").append(el("p", { class: "soft" }, "Tallene her gjelder alle departementene."));
   const N = $("ain");
   N.hidden = !A.mark;
   if (A.mark) N.replaceChildren(kib(...A.mark.slice(1)), el("span", {}, A.mark[0]));
@@ -168,11 +195,19 @@ function suggest(one) {
     follow(chosen());
   };
   say2();
+  const tick = acts().some((a) => !a.idea);
   $("dlg").replaceChildren(
-    el("div", { class: "aih" }, kib(), el("h2", {}, "KI-hypoteser")),
-    el("p", { class: "soft" }, "Dette tror KI kan være verdt å undersøke. Kryss av for det du vil følge opp."),
+    el("div", { class: "aih" }, kib(null, picks[0]?.[0].when), el("h2", {}, "KI-hypoteser")),
+    el(
+      "p",
+      { class: "soft" },
+      "Dette tror KI kan være verdt å undersøke. " + (tick ? "Kryss av for det du vil følge opp." : "Prøv forslagene i modellen."),
+    ),
     ...picks.map(([a, c]) => {
-      const L = actOf(a);
+      const L = actOf(a),
+        // What KI says it has found is KI's, never a fact (AGENTS.md, rule 4; issue #1314): it stands in the KI block, with model and date, and not under "Fakta".
+        mine = isKI(a),
+        by = a.ki?.length ? a.ki : mine && A.mark ? A.mark.slice(2) : [a.when || undefined];
       return el(
         "div",
         { class: "sug", id: "sug-" + a.id },
@@ -181,12 +216,18 @@ function suggest(one) {
           "div",
           {},
           a.idea ? el("h3", { style: "margin-top:0" }, a.name(L)) : el("label", { for: "s-" + a.id }, a.name(L)),
-          a.fact(L)
+          a.fact(L) && !mine
             ? el(
                 "dl",
                 {},
-                el("dt", {}, "Fakta"),
-                el("dd", {}, a.fact(L), " ", a.src ? out(a.src[1], a.src[0]) : el("span", { class: "soft" }, "Talt i dataene på siden.")),
+                el("dt", {}, a.model ? "Modellens framskriving" : "Fakta"),
+                el(
+                  "dd",
+                  {},
+                  a.fact(L),
+                  " ",
+                  a.src ? (typeof a.src === "function" ? a.src() : out(a.src[1], a.src[0])) : a.model ? null : el("span", { class: "soft" }, "Talt i dataene på siden."),
+                ),
               )
             : null,
           el(
@@ -195,10 +236,21 @@ function suggest(one) {
             el(
               "div",
               { class: "aih" },
-              kib(a.alts ? "KI har lest kildene og skrevet spørsmålet og alternativene." : null, a.when || undefined),
-              el("h3", {}, "Hvorfor det betyr noe"),
+              kib(
+                a.alts
+                  ? "KI har lest kildene og skrevet spørsmålet og alternativene."
+                  : mine
+                    ? "KI har lest reglene og pekt på det som kan være feil. Ordene fra regelen er hentet fra kilden."
+                    : null,
+                ...by,
+              ),
+              el("h3", {}, mine ? "Hva KI har funnet" : "Hvorfor det betyr noe"),
             ),
+            mine
+              ? [el("p", {}, a.fact(L), " ", el("span", { class: "soft" }, "Ikke validert.")), el("h3", {}, "Hvorfor det betyr noe")]
+              : null,
             el("p", {}, a.read),
+            restsOn(a.on),
             a.alts
               ? [
                   el("h3", {}, "Alternativer"),
@@ -249,11 +301,15 @@ function suggest(one) {
 // The choices at left that would hide the rows are let go, and the period is made wide enough to hold them.
 function follow(list) {
   S.focus = new Set(list.map((a) => a.id));
+  const own = qOf()?.kinds;
+  // Without a suggestion the question's own kinds hold again
+  if (!list.length && own) S.kinds = new Set(own.map((n) => A.kinds.findIndex((k) => k[0] === n)).filter((i) => i >= 0));
   if (list.length) {
     S.kinds = new Set(A.kinds.map((_, i) => i));
     S.cf = {};
     S.dep = S.area = S.q = S.only = "";
     CTX = ctx0();
+    playOut();
     carry();
     const sp = list.map((a) => a.span).filter(Boolean);
     if (list[0].m) {
@@ -274,4 +330,6 @@ function follow(list) {
   bar();
   shown = 60;
   apply();
+  // On a phone the table stands below the screen
+  if (list.length && innerWidth < 761) $("foc").scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
 }

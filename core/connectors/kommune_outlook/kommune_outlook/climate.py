@@ -45,8 +45,8 @@ COAST = "Bare kommuner med kyst. Klimaprofilen har ikke tall for havnivå for de
 AROUND = "Gjelder vanligvis høydelaget rundt kommunesentrum og kan være annerledes høyere opp."
 SURGE = "Høyde i centimeter over dagens nullnivå i kart (NN2000), med klimapåslag. Bølger er ikke med. Spennet viser at nivået varierer langs kysten i kommunen."
 
-RAIN, FLOOD, SURGE_200, SURGE_UPPER, SEA, HEAVY, WETTER, WARMER, SLIDES, DROUGHT, SNOW = (f"climate-{i}" for i in (
-    "rain-allowance", "flood-allowance", "storm-surge-200", "storm-surge-upper", "sea-level", "heavy-rain-days", "precipitation", "temperature",
+RAIN, FLOOD, SURGE_200, SURGE_UPPER, SEA, SEA_SPAN, HEAVY, WETTER, WARMER, SLIDES, DROUGHT, SNOW = (f"climate-{i}" for i in (
+    "rain-allowance", "flood-allowance", "storm-surge-200", "storm-surge-upper", "sea-level", "sea-level-span", "heavy-rain-days", "precipitation", "temperature",
     "landslide", "drought", "snow-season"))
 
 
@@ -72,7 +72,10 @@ SHOWN = {
                        "Øvre estimat for stormflo, med klimapåslag (byggverk som er avgjørende for nasjonal eller regional beredskap og krisehåndtering)", SURGE, covers=COAST),
     SEA: Shown("seaLevel", "havniva", "Havet stiger fram mot 2100",
                "Endringen i relativt havnivå er beregnet for et høyt utslippsscenario og gjelder for slutten av århundret (2100) sammenlignet med dagens havnivå (1996–2014).",
-               f"{HIGH} Landhevingen er trukket fra. Usikkerheten er stor; spennet står på siden til Norsk klimaservicesenter.", "centimeter", COAST),
+               f"{HIGH} Landhevingen er trukket fra. Usikkerheten er stor; se spennet i beregningene.", "centimeter", COAST),
+    SEA_SPAN: Shown("seaLevel", "havniva", "Spennet i beregningene av havet fram mot 2100",
+                    "Tallene i parentes indikerer modellusikkerhet, uttrykt ved spennet mellom lav og høy modellsimulering (17- og 83-persentiler).",
+                    f"{HIGH} To av tre beregninger ligger innenfor spennet, så havet kan også stige mer eller mindre enn dette.", covers=COAST),
     HEAVY: Shown("precipitation", "nedbor", "Døgn med kraftig nedbør", "Døgn med kraftig nedbør: antall døgn per år med 20 mm nedbør eller mer, gitt et høyt utslippsscenario",
                  f"1991–2020 og beregnet for 2071–2100. {AROUND}", "dager per år"),
     WETTER: Shown("precipitation", "nedbor", "Økning i nedbør over året",
@@ -189,9 +192,12 @@ def _rows(profile: dict[str, Any], address: str) -> tuple[list[Row], str | None]
     if "seaLevel" not in sections:
         return out, None
     rise = change("seaLevel", "Forventet økning i havnivå", "(2100) sammenlignet med dagens havnivå (1996–2014)", "cm")
-    told = expect(re.search(r"forventes å stige med (-?\d+) cm \((-?\d+) cm – (-?\d+) cm\) fram mot 2100", body("seaLevel", "Forventet havnivåstigning")), "the rise of the sea")
+    words = body("seaLevel", "Forventet havnivåstigning")
+    expect(SHOWN[SEA_SPAN].asked in words, "what the span for the sea is")
+    told = expect(re.search(r"forventes å stige med (-?\d+) cm \((-?\d+) cm – (-?\d+) cm\) fram mot 2100", words), "the rise of the sea")
     expect(int(told[1]) == rise, "the rise of the sea, given twice,")
     add(SEA, SEA_END, value=rise)
+    add(SEA_SPAN, SEA_END, text=f"mellom {told[2]} og {told[3]} cm")
     levels = body("seaLevel", "anbefalte nivåene som følger")
     for measure, name in LEVELS.items():
         low, high = expect(re.search(rf"{name}: (\d+)–(\d+) cm", levels), "the levels for storm surge").groups()

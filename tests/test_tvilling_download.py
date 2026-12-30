@@ -147,7 +147,7 @@ def test_the_file_says_what_it_is_and_what_is_not_in_it():
 
 @needs_node
 def test_the_colour_has_a_word_and_red_can_be_downloaded():
-    assert written("[150e3, 151e3, 450e3, 451e3].map((n) => fitOf(n).slice(1, 3))") == [["g", "Liten"], ["y", "Middels"], ["y", "Middels"], ["r", "Stor"]]
+    assert written("[150e3, 151e3, 450e3, 451e3].map((n) => fitOf(n).slice(1, 3))") == [["g", "Liten fil"], ["y", "Middels fil"], ["y", "Middels fil"], ["r", "Stor fil"]]
     assert written("fitOf(1e9)[4]").startswith("Du kan laste den ned likevel.")
 
 

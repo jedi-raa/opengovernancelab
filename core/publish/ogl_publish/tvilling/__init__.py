@@ -12,8 +12,9 @@ import shutil
 from pathlib import Path
 from typing import Any
 
-from ..portal import served
-from . import bodies, kommuner, lifeevents, lists, maps, marks, money, rules, texts, topics
+from .. import english
+from ..portal import served, split
+from . import bodies, demands, kommuner, lifeevents, lists, maps, marks, money, occupations, rules, simpler, texts, topics
 from .common import Files, Source, TvillingError
 from .pack import Pack
 
@@ -60,8 +61,9 @@ def lead_front_here(page: str) -> str:
     return page.replace(HEAD, HEAD + TO_FRONT)
 
 
-def write(out: Path, site: Path, portal_site: Path, pack_folder: Path | None = None) -> dict[str, Any]:
-    """``out`` is the exported folder, ``site`` is ``site/tvilling`` and ``portal_site`` is ``site/portal``, for the demos. Returns what the export reports.
+def write(out: Path, site: Path, portal_site: Path, pack_folder: Path | None = None, laws_in_english: dict[str, Any] | None = None) -> dict[str, Any]:
+    """``out`` is the exported folder, ``site`` is ``site/tvilling`` and ``portal_site`` is ``site/portal``, for the demos. ``laws_in_english`` is what a build has of drafts of the laws (``english.write_laws``);
+    without it the laws stand in Norwegian. Returns what the export reports.
 
     A build without one of ``NEEDED`` gets no page, and the report says which file it lacks; ``check_export`` stops a real build that has none."""
     if (out / FOLDER).exists():
@@ -72,6 +74,7 @@ def write(out: Path, site: Path, portal_site: Path, pack_folder: Path | None = N
     files, pack = Files(out / FOLDER), Pack(pack_folder)
     documents = texts.read_documents(source)
     shard = texts.write_texts(files, documents)
+    in_english = english.write_laws(files.write, documents.texts, shard, laws_in_english) if english.has_words(site) else None
     drawn, drawn_of = texts.write_form_pictures(files, source)
     texts.write_demos(files, portal_site, source.read("service_prototypes.json"))
     laws = {s["id"]: list(dict.fromkeys(texts.key(b["document_id"]) for b in s["legal_basis"] if b.get("document_id"))) for s in source.service_types}
@@ -82,8 +85,9 @@ def write(out: Path, site: Path, portal_site: Path, pack_folder: Path | None = N
 
     every = kommuner.Kommuner(source)
     bydeler = pack.parts.get("bydeler") or {}
+    occ, groups = occupations.rows(pack.parts.get("occupations") or [])
     files.write("data.json", {**rules.parts(source, documents), "money": money.flows(source), **money.ministries(source), "pay": money.paid_by_law(source),
-                              "kom": kommuner.kom(every, pack.parts), "geo": kommuner.geo(every, documents, pack.parts), "occ": [], "spend": {}, "groups": {}})
+                              "kom": kommuner.kom(every, pack.parts), "geo": kommuner.geo(every, documents, pack.parts), "occ": occ, "spend": {}, "groups": groups})
     money.write_lines(files, source)
     kommuner.write_regulations(files, every)
     folk = kommuner.folk(source, pack.parts)
@@ -92,16 +96,26 @@ def write(out: Path, site: Path, portal_site: Path, pack_folder: Path | None = N
     topics.write_table(files, every, folk)
     topics.write_work_surface(files, every)
     lifeevents.write(files, source)
+    demands.write(files, source)
     missing = pack.missing()
+    if not simpler.write(files, source):
+        missing.append({"file": simpler.FILE, "what": "Forenkling: hvor reglene kan bli enklere", "source": "Forvaltningstvilling Norge", "why": None})
     if not maps.write_map(files, source, bydeler.get("shapes", {})):
         missing.append({"file": "map.json", "what": "Kartet: grensene til kommunene", "source": "Kartverket", "why": None})
     if not source.has("farekart.json"):
         missing.append({"file": "../data/farekart/*.json", "what": "Farekartet: flom, skred, kvikkleire og stormflo", "source": "NVE og Kartverket", "why": None})
     pack.copy(files, source, folk and folk["cuts"])
-    files.write("om.json", {"law_read_to": source.last_day.isoformat(), "outside_read_on": pack.read_on, "outside_files": pack.file_days, "read_on": read_on(source), "missing": missing, "sources": pack.sources, "ai": marks.of(source) + pack.ai, "read": sorted(source.seen)})
+    files.write("om.json", {"law_read_to": source.last_day.isoformat(), "outside_read_on": pack.read_on, "outside_files": pack.file_days, "outside_editions": pack.editions, "read_on": read_on(source), "missing": missing, "sources": pack.sources, "ai": marks.of(source) + pack.ai + ([occupations.MARK] if occ else []), "read": sorted(source.seen)})
+
+    from .. import plainpages  # here, since privacy.py reads a part of tvilling/, and plainpages reads what reads privacy.py
 
     page, later = served(site)
-    files.put("index.html", page.encode("utf-8"))
-    if later:
-        raise TvillingError("site/tvilling names parts that come later, and /tvilling/ has no place for them yet")
-    return {"files": len(files.written), "bytes": sum(files.written.values()), "largest": max(files.written.items(), key=lambda item: item[1]), "missing": len(missing)}
+    files.put("index.html", plainpages.front_of_twin(page).encode("utf-8"))  # with the plain intro first (issue #1330)
+    if english.has_words(site):  # the same page in English (issue #1285)
+        page, more = split(site / "src", english.change(site))
+        made = english.read(site)
+        files.put("en.html", plainpages.front_of_twin(page, "en", (made["generated_by"], made.get("generated_on"))).encode("utf-8"))
+        later = {**later, **more}
+    for name, text in later.items():  # what the page fetches when it is opened (issue #1072)
+        files.put(name, text.encode("utf-8"))
+    return {"files": len(files.written), "bytes": sum(files.written.values()), "largest": max(files.written.items(), key=lambda item: item[1]), "missing": len(missing), **({"sections_in_english": in_english} if in_english else {})}

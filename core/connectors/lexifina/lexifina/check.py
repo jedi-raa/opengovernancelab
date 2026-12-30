@@ -72,22 +72,28 @@ def file_name(act: str) -> str:
     return f"nl-{year}{month}{day}-{int(number):03d}.xml"
 
 
-def announcements(packs: Iterable[Path], acts: set[str]) -> dict[str, list[str]]:
-    """The lines of each act, from Lovdata's packs of Norsk Lovtidend avd. I."""
-    wanted, found = {file_name(act): act for act in acts}, {}
-    for pack in packs:
-        with tarfile.open(pack, "r|*") as archive:
-            for member in archive:
-                act = wanted.get(member.name.rsplit("/", 1)[-1])
-                if act and member.isfile():
-                    found[act] = _lines(archive.extractfile(member).read())  # type: ignore[union-attr]
+# --- Lovdata's note under each section -----------------------------------------------------------------------------------------
+
+def notes_of(root: Any) -> dict[str, list[tuple[str, str | None, str]]]:
+    """For each section of one law: the acts the note names as changing it, with the day it took effect (None when the note gives none) and the words in brackets."""
+    found: dict[str, list[tuple[str, str | None, str]]] = {}
+    for article in root.iter("article"):
+        if "legalArticle" not in (article.get("class") or "").split():
+            continue
+        note = " ".join(" ".join(c.text_content().split()) for c in article if "changesToParent" in (c.get("class") or ""))
+        acts = []
+        for m in _ACT_IN_NOTE.finditer(note):
+            if note[:m.start()].count("(") > note[:m.start()].count(")"):
+                continue  # the decree that set the act in force
+            said = m[3] or ""
+            day = re.search(rf"(?:i kraft|ikr\.) ({_DATE})", said)
+            acts.append((f"{day_of(m[1])}-{m[2]}", day_of(day[1]) if day else None, said))
+        found.setdefault(number_key(article.get("data-name") or ""), []).extend(acts)
     return found
 
 
-# --- Lovdata's note under each section -----------------------------------------------------------------------------------------
-
 def notes(pack: Path, laws: Iterable[str]) -> dict[str, dict[str, list[tuple[str, str | None, str]]]]:
-    """For each law and section: the acts the note names as changing it, with the day it took effect (None when the note gives none) and the words in brackets."""
+    """``notes_of`` for each of these laws."""
     wanted, found = {file_name(law.split(":")[1]): law for law in laws}, {}
     with tarfile.open(pack, "r|*") as archive:
         for member in archive:
@@ -95,19 +101,7 @@ def notes(pack: Path, laws: Iterable[str]) -> dict[str, dict[str, list[tuple[str
             if not law or not member.isfile():
                 continue
             root = html.document_fromstring(archive.extractfile(member).read(), parser=html.HTMLParser(encoding="utf-8"))  # type: ignore[union-attr]
-            found[law] = {}
-            for article in root.iter("article"):
-                if "legalArticle" not in (article.get("class") or "").split():
-                    continue
-                note = " ".join(" ".join(c.text_content().split()) for c in article if "changesToParent" in (c.get("class") or ""))
-                acts = []
-                for m in _ACT_IN_NOTE.finditer(note):
-                    if note[:m.start()].count("(") > note[:m.start()].count(")"):
-                        continue  # the decree that set the act in force
-                    said = m[3] or ""
-                    day = re.search(rf"(?:i kraft|ikr\.) ({_DATE})", said)
-                    acts.append((f"{day_of(m[1])}-{m[2]}", day_of(day[1]) if day else None, said))
-                found[law].setdefault(number_key(article.get("data-name") or ""), []).extend(acts)
+            found[law] = notes_of(root)
     missing = set(laws) - set(found)
     if missing:
         raise ValueError(f"the pack of laws in force does not have {sorted(missing)}")

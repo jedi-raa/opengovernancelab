@@ -132,18 +132,18 @@ const QS = {
       t: "Hva må kommunen levere, og hva styrer det?",
       who: "Kommunalledelse",
       a: "Tabellen viser bare tjenester kommunen gir. De med flest regler bak seg står øverst, med loven, kostnaden og hvem som tar imot en klage.",
-      view: "Område",
+      view: "Tusen mennesker",
       kinds: ["Kommune", "Kommune og fylke"],
       sort: "Regler",
       cols: [
         "Område",
         "Regler",
         "Viktigste lov",
+        "Klage til",
         "Regler sist endret",
         "Området koster",
         "Kommuner med skjema",
         "Hvem er den for",
-        "Klage til",
         "Tilsyn",
       ],
       act: ["nyttar", "uro"],
@@ -157,7 +157,7 @@ const QS = {
       view: "Hvem gjør hva",
       sort: "Område",
       asc: 1,
-      cols: ["Område", "Hvem er den for", "Hva den gir", "Hvem gir den", "Utfører", "Klage til", "Tilsyn", "Viktigste lov"],
+      cols: ["Område", "Klage til", "Hvem er den for", "Hvem gir den", "Utfører", "Tilsyn", "Viktigste lov", "Hva den gir"],
       act: ["egenklage", "videre"],
     },
     {
@@ -174,7 +174,7 @@ const QS = {
         return [iso(YA), iso(NY + 30)];
       },
       sort: "Regler",
-      cols: ["Område", "Hvem gir den", "Regler", "Regler sist endret", "Viktigste lov", "Kommuner med skjema", "Utfører", "Departement"],
+      cols: ["Område", "Endres 1. januar", "Hvem gir den", "Regler", "Viktigste lov", "Kommuner med skjema", "Utfører", "Departement"],
     },
     {
       id: "kost",
@@ -195,7 +195,7 @@ const QS = {
       t: "Hva og hvem blir berørt hvis en lov endres?",
       who: "Regelutvikling",
       a: "Bare lovene. De med mest under seg står øverst, med forskrifter, tjenester, brukere og kommuner som må følge etter.",
-      view: "Flater",
+      view: "Rommene",
       kinds: ["Lov"],
       sort: "Står under",
       cols: [
@@ -219,7 +219,8 @@ const QS = {
       n: "Kommunens plikter",
       t: "Hva må kommunen gjøre etter loven?",
       who: "Juss og internkontroll",
-      a: "Lover og forskrifter der et program har funnet mulige plikter for kommuner. Listen er ikke komplett, og ingen har kontrollert den. Åpne regelen og les ordene.",
+      a: "Lover og forskrifter der et program eller KI har funnet mulige plikter for kommuner. Listen er ikke komplett, og ingen har kontrollert den. Åpne regelen og les ordene.",
+      lists: 1,
       view: "Departement",
       cf: { "Mulige plikter for kommuner": { min: 1 } },
       sort: "Mulige plikter for kommuner",
@@ -256,22 +257,6 @@ const QS = {
         "Departement",
       ],
     },
-    {
-      id: "gamle",
-      n: "Kan forenkles",
-      t: "Hvilke regler er gamle og kan ryddes bort?",
-      who: "Statlig styring",
-      a: "Forskrifter som ikke er endret på 30 år. De eldste står øverst. Spør departementet om de fortsatt trengs.",
-      view: "Departement",
-      focus: ["gamle"],
-      get span() {
-        return [iso(Y10), iso(TODAY)];
-      },
-      sort: "Sist endret",
-      asc: 1,
-      cols: ["Sist endret", "Ord", "Tjenester", "Skjemaer", "Kommuner som bruker den", "Veiledere", "Departement"],
-      act: ["gamle"],
-    },
   ],
   lovendringer: [
     {
@@ -283,12 +268,24 @@ const QS = {
         return "Vedtatte endringer som begynner å gjelde " + NYW() + ". Finn dem som angår dere, og si fra i tide.";
       },
       view: "Departement",
+      kinds: ["Lov", "Forskrift"],
       focus: ["nyttar"],
       get span() {
         return [iso(TODAY), iso(NY + 59)];
       },
       sort: "Dag",
-      cols: ["Hva skjer", "Departement", "Type", "Dag", "Tjenester", "Skjemaer", "Største brukergruppe", "Kommuner som bruker den"],
+      cols: [
+        "Hva skjer",
+        "Paragrafer",
+        "Endret av",
+        "Departement",
+        "Type",
+        "Dag",
+        "Tjenester",
+        "Skjemaer",
+        "Største brukergruppe",
+        "Kommuner som bruker den",
+      ],
       act: ["nyttar"],
     },
     {
@@ -301,15 +298,16 @@ const QS = {
       who: "Stortingspolitikk",
       a: "Alle kjente endringer de siste ti årene, og om de kom fra Stortinget, et departement eller EU.",
       view: "Kalender",
+      kinds: ["Lov", "Forskrift"],
       sort: "Dag",
       cols: ["Hva skjer", "Type", "Endringen kom fra", "Departement", "Tjenester", "Forskrifter", "Dag"],
     },
     {
       id: "eu",
-      n: "EU som venter",
-      t: "Hvilke EU-regler venter på Norge?",
+      n: "Nye EU-regler",
+      t: "Hvilke nye EU-regler er ikke nevnt i norske regler?",
       who: "Regelutvikling",
-      a: "EU-regler fra {EU} til nå som ingen norsk regel viser til ennå. Noen kan være uten betydning for Norge.",
+      a: "EU-regler fra {EU} til nå som ingen norsk regel viser til ennå. Noen kan være uten betydning for Norge. Titlene er EUs egne, på engelsk. Noen har også en norsk arbeidstittel som KI har oversatt, og som ikke er validert. Søk med norske eller engelske ord, eller nummeret.",
       view: "Departement",
       kinds: ["Nye EU-regler"],
       sort: "Vedtatt i EU",
@@ -324,7 +322,7 @@ const QS = {
       n: "Mest tid",
       t: "Hvilke skjemaer tar mest tid for bedriftene?",
       who: "Bedriftsledelse",
-      a: "Skjemaene som samlet tar flest timer i året, står øverst. Se hvem som krever dem, og hvor ofte de sendes.",
+      a: "Skjemaene som samlet tar flest timer i året, står øverst. Se hvem som krever dem, og hvor ofte de sendes. Her er bare skjemaer fra Oppgaveregisteret. Skjemaer fra kommuner står under Løsninger.",
       view: "Tid",
       sort: "Timer i året",
     },
@@ -333,7 +331,7 @@ const QS = {
       n: "På papir",
       t: "Hvilke skjemaer kan bare sendes på papir?",
       who: "Skjemaforvaltning",
-      a: "Bare skjemaene som ikke kan sendes på nett. Vurder om de kan forenkles, slås sammen eller tas bort.",
+      a: "Bare skjemaene som ikke kan sendes på nett. Vurder om de kan forenkles, slås sammen eller tas bort. Her er bare skjemaer fra Oppgaveregisteret. Skjemaer fra kommuner står under Løsninger.",
       view: "Fordeling",
       kinds: ["Bare på papir"],
       sort: "Timer i året",
@@ -384,12 +382,13 @@ const QS = {
       n: "Krav til kommunene",
       t: "Hva krever staten av kommunene, og hva følger det penger med?",
       who: "Statlig styring",
-      a: "Mulige plikter et program har funnet i lovene hvert departement eier, ved siden av pengene det sender til kommunene. Ikke kontrollert.",
+      a: "Mulige plikter et program eller KI har funnet i lovene hvert departement eier, ved siden av pengene det sender til kommunene. Ikke kontrollert.",
+      lists: 1,
       view: "Fordeling",
       w: [
         "Mulige plikter for kommuner",
         " mulige plikter",
-        "Paragrafer der et program har funnet at en kommune skal gjøre noe. Ikke kontrollert.",
+        "Paragrafer der et program eller KI har funnet at en kommune skal gjøre noe. Ikke kontrollert.",
       ],
       sort: "Mulige plikter for kommuner",
       cols: ["Mulige plikter for kommuner", "Til kommunene", "Lover", "Forskrifter", "Veiledere", "Tjenester", "Største brukergruppe"],
@@ -433,6 +432,14 @@ function useQ(q) {
   $("rail").scrollTop = 0;
   keep();
 }
+/* What stands above a question's table. Which lists a count of duties holds is the build's fact, not AI's advice, so it stands after the mark (issue #1264).
+   replaceChildren writes null as the word "null", so a part that is not there is left out of the list. */
+const abtParts = (now) => [
+  el("b", {}, now.who + ". "),
+  now.a,
+  el("small", { class: "kiw" }, kiWords("28. desember 2026")),
+  ...(now.lists && dutyLists() ? [el("span", { class: "lists" }, dutyLists())] : []),
+];
 function qRail() {
   const L = QS[A.id],
     b = $("qs");
@@ -442,7 +449,7 @@ function qRail() {
   $("ttl").textContent = now.t;
   $("abt").hidden = false;
   // The questions and the advice in them are written by AI, so they say so like everything else it wrote.
-  $("abt").replaceChildren(el("b", {}, now.who + ". "), now.a, el("small", { class: "kiw" }, kiWords("28. desember 2026")));
+  $("abt").replaceChildren(...abtParts(now));
   b.className = "qn" + (L.length % 3 ? "" : " odd") + (L.length % 2 ? " odd" : "");
   b.replaceChildren(
     ...L.map((q) => {

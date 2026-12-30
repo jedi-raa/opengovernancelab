@@ -174,11 +174,12 @@ function oilSurface() {
         ];
       },
       cols: [
-        { h: "Tallet på kartet", n: 1, v: (r) => val(r), f: (r) => fmt(val(r)) },
+        { h: "Tallet på kartet", n: 1, u: () => m().unit, v: (r) => val(r), f: (r) => fmt(val(r)) },
         { h: "Igjen " + left + ", mill. Sm³", n: 1, v: (r) => r.left, f: (r) => nf(r.left, 1) },
         {
           h: "Andel igjen",
           n: 1,
+          u: "%",
           v: (r) => (r.res[left]?.[0] ? (r.res[left][1] / r.res[left][0]) * 100 : null),
           f: (r) => (r.res[left]?.[0] ? nf((r.res[left][1] / r.res[left][0]) * 100) + " %" : "–"),
         },
@@ -298,7 +299,13 @@ function kommuneSurface() {
     const v = Object.values(K.m[m.id]);
     m.years = [...new Set(v.flatMap(Object.keys))].sort();
     const all = v.flatMap(Object.values).sort((a, b) => a - b);
-    m.breaks = [1, 2, 3, 4].map((i) => all[Math.floor((all.length * i) / 5)]);
+    if (m.unit === "år") {
+      // each year is a class of its own; if there are more than five, the first class holds all the oldest
+      const u = [...new Set(all)],
+        late = u.slice(1).slice(-4);
+      m.breaks = [0, 1, 2, 3].map((i) => late[i] ?? Infinity);
+      m.first = u.length > 5 ? late[0] - 1 + " eller før" : String(u[0]);
+    } else m.breaks = [1, 2, 3, 4].map((i) => all[Math.floor((all.length * i) / 5)]);
   }
   const m = () => (A0.m === "own" ? OWN : MEAS.find((x) => x.id === A0.m) || MEAS[0]),
     yd = (y) => num(y + "-12-31"),
@@ -309,10 +316,19 @@ function kommuneSurface() {
     },
     val = (r, id = A0.m, y) => (id === "own" ? (OWN.v[r.code] ?? null) : ((K.m[id][r.code] || {})[y || yr(S.t)] ?? null)),
     fmt = (v, x = m()) =>
-      v == null ? (x === OWN ? "Ingen funnet" : "Ikke tall") : x.unit === "år" ? String(v) : nf(v, x.dec) + (x.unit ? " " + x.unit : ""),
+      v == null
+        ? x === OWN
+          ? "Ingen funnet"
+          : "Ikke tall"
+        : x.unit === "år"
+          ? String(Math.round(v))
+          : nf(v, x.dec) + (x.unit ? " " + x.unit : ""),
     step = (v) => {
       const b = m().breaks;
-      return v == null ? "m0" : "m" + (1 + b.filter((x) => v >= x).length);
+      if (v == null) return "m0";
+      // the oldest year is the one to look for, so it has the strongest colour
+      if (m().unit === "år") return "m" + (5 - b.filter((x) => Math.round(v) >= x).length);
+      return "m" + (1 + b.filter((x) => v >= x).length);
     };
   const mk = (r, level) => ({
     id: level + r[0],
@@ -413,23 +429,36 @@ function kommuneSurface() {
           y = yr(s.t),
           q = x.years.indexOf(y),
           home = rows.find((r) => r.id === HOME),
-          v = L.map((r) => val(r)).filter((z) => z != null);
+          v = L.map((r) => val(r)).filter((z) => z != null),
+          whole = L.length === rows.filter((r) => r.level === x.level).length,
+          where = !whole ? "midt blant de " + nf(L.length) + " i utvalget i " : x.level === "b" ? "midt i bydelene i " : "midt i landet i ";
         return [
-          [fmt(mid(L, y)), "midt i " + (x.level === "b" ? "bydelene" : "landet") + " i " + y, x.years.map((z) => mid(L, z)), "law", q],
-          [nf(v.length) + " av " + nf(L.length), (x.level === "b" ? "bydeler" : "kommuner") + " har tall", null, "law"],
+          // one alone is its own middle, and that says nothing
+          L.length === 1 ? null : [fmt(mid(L, y)), where + y, x.years.map((z) => mid(L, z)), "law", q],
+          [nf(v.length) + " av " + nf(L.length), x.level === "b" ? "bydeler har tall" : "kommuner har tall", null, "law"],
           home && home.level === x.level
             ? [fmt(val(home)), home.name + " i " + y, x.years.map((z) => val(home, x.id, z) ?? mid(L, z)), "svc", q]
             : [nf(L.reduce((n, r) => n + r.people, 0)), "innbyggere i " + now, null, "law"],
-        ];
+        ].filter(Boolean);
       },
       cols: [
         { h: "Fylke eller by", v: (r) => r.fylke },
         { h: "Innbyggere 2026", n: 1, v: (r) => r.people },
-        { h: "Tallet på kartet", n: 1, v: (r) => val(r), f: (r) => fmt(val(r)) },
-        { h: "Første året", n: 1, off: 1, v: (r) => val(r, A0.m, m().years[0]), f: (r) => fmt(val(r, A0.m, m().years[0])) },
+        // In a file the column says which figure it is, and for which year (issue #1322)
+        { h: "Tallet på kartet", n: 1, u: () => m().unit, v: (r) => val(r), f: (r) => fmt(val(r)), ft: () => m().name + ", " + yr(S.t) + ". Kilde: " + m().src[0] },
+        {
+          h: "Første året",
+          n: 1,
+          off: 1,
+          u: () => m().unit,
+          v: (r) => val(r, A0.m, m().years[0]),
+          f: (r) => fmt(val(r, A0.m, m().years[0])),
+          ft: () => m().name + ", " + m().years[0] + ". Kilde: " + m().src[0],
+        },
         {
           h: "80 år og eldre i 2040",
           n: 1,
+          u: "%",
           off: 1,
           v: (r) => (r.level === "k" ? K.m.old[r.code]["2040"] : null),
           f: (r) => (r.level === "k" ? nf(K.m.old[r.code]["2040"], 1) + " %" : "–"),
@@ -437,6 +466,7 @@ function kommuneSurface() {
         {
           h: "Disposisjonsfond " + fund,
           n: 1,
+          u: "%",
           off: 1,
           v: (r) => K.m.free_reserve[r.code]?.[fund] ?? null,
           f: (r) => {
@@ -445,7 +475,7 @@ function kommuneSurface() {
           },
         },
         { h: bY("{ROBEK}"), off: 1, v: (r) => (r.level === "b" || r.robek == null ? "–" : r.robek ? "Ja" : "Nei") },
-        { h: "Kilde", off: 1, v: () => m().src[0], l: () => m().src[1] },
+        { h: "Kilde for tallet på kartet", off: 1, v: () => m().src[0], l: () => m().src[1] },
       ],
       sort: 2,
       views: [
@@ -454,6 +484,7 @@ function kommuneSurface() {
         ["Folketall", "bubbles", "Størrelsen er innbyggere i " + now + ", samlet etter fylke. Fargen er tallet du har valgt."],
         ["Tusen mennesker", "rooms", ""],
         ["Landskapet", "land", ""],
+        ["Fordeling", "bars", "Lengden er innbyggere i hvert fylke. Fargen er tallet du har valgt."],
       ],
       group: (r) => r.fylke,
       weight: (r) => r.people,

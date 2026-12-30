@@ -14,7 +14,7 @@ const KEPT = [   // [the names in the browser's storage, without "lovgraf." in f
   [["lab.", "labfelt."], "forsøkene dine i Lovlab: teksten du prøver, vurderingene dine og svar fra KI du har limt inn"],
   [["sim.ways", "sim.assumptions", "sim.events", "sim.floor"], "veiene dine i SIM Norge, planen for gulvet, antakelsene du har endret, og hendelsene du har lagt inn"],
   [["beslutning."], "beslutninger du har lagret under en sammenligning, med det du skrev om dem"],
-  [["tvilling-valg"], "valgene dine på de nye flatene (/tvilling/): flaten du sist så på, kommunen du har låst til, filtre, søk og kolonner, veien din i SIM Norge, og utkast du skriver i Lovlab der"],
+  [["tvilling-valg", "tvilling-valg-en"], "valgene dine på de nye flatene (/tvilling/): flaten du sist så på, kommunen du har låst til, filtre, søk og kolonner, veien din i SIM Norge, og utkast du skriver i Lovlab der"],
   [["tvilling-ruter"], "hvor store du har gjort rutene på de nye flatene"],
   [["ikke-tell"], "at du har bedt om at sidene du åpner, ikke telles"],
 ];

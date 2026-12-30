@@ -6,7 +6,7 @@ const climateValue = (m, f) => f.value === null ? f.text || f.mark : number(f.va
 const climatePeriod = f => f.period.replace(/^(\d{4})-(\d{4})$/, "$1–$2");
 function climateOf(outlook, name, provenance) {
   const all = (outlook || []).filter(m => m.topic === "climate"), last = id => { const m = all.find(x => x.id === id); return m ? givenOf(m) : null; };
-  const warmer = last("climate-temperature"), wetter = last("climate-precipitation"), sea = last("climate-sea-level");
+  const warmer = last("climate-temperature"), wetter = last("climate-precipitation"), sea = last("climate-sea-level"), span = last("climate-sea-level-span");
   if (!warmer || !wetter) return null;
   const read = (provenance || []).find(p => p.source === "klimaservicesenter" && p.retrieved_at);
   const first = CLIMATE_FIRST.map(id => all.find(m => m.id === id)).filter(Boolean), ties = all.flatMap(m => m.ties), page = m => outside(givenOf(m).url || m.page, "Se klimaprofilen");
@@ -14,7 +14,7 @@ function climateOf(outlook, name, provenance) {
     el("td", { "data-head": "Tallet" }, m.figures.map(f => el("div", {}, el("strong", {}, climateValue(m, f)), " ", el("span", { class: "soft" }, climatePeriod(f))))), el("td", { "data-head": "Kilde" }, page(m)));
   return el("section", { class: "o-sec", id: "k-klima", tabindex: "-1" }, el("h2", {}, "Hvilket klima skal dere planlegge for?"),
     el("p", { class: "lead" }, el("strong", {}, "Mot slutten av århundret kan det bli " + number(warmer.value) + " grader varmere i " + name + ", og falle " + number(wetter.value) + " prosent mer nedbør i året."),
-      sea ? " Havet kan stige " + number(sea.value) + " centimeter fram mot 2100, men det er svært usikkert hvor mye." : null, " Tallene er beregnet for høye utslipp i verden."),
+      sea ? " Havet kan stige " + number(sea.value) + " centimeter fram mot 2100" + (span ? ". To av tre beregninger ligger " + span.text.replace(/ cm$/, " centimeter") + "." : ", men det er svært usikkert hvor mye.") : null, " Tallene er beregnet for høye utslipp i verden, scenarioet SSP3-7.0."),
     ties.length ? [el("p", {}, "Dette skal kommunen gjøre med det. KI har valgt ut setningene. ", notReviewed()), el("ul", { class: "ready" }, ties.map(t => el("li", {}, el("p", {}, sentenceOf(t)))))] : null,
     el("h3", {}, "Tallene dere trenger når dere planlegger"),
     el("ul", { class: "ready" }, first.map(m => el("li", {}, el("h3", {}, m.label), el("p", {}, el("strong", {}, climateValue(m, givenOf(m))), ". ", m.note, " ", page(m))))),

@@ -1,3 +1,9 @@
+/* A line in the font that is set, cut with dots where it is too wide or where more should have come */
+const cutTo = (s, w, more) => {
+  if (!more && g.measureText(s).width <= w) return s;
+  while (s.length > 1 && g.measureText(s + "…").width > w) s = s.slice(0, -1);
+  return s.trimEnd() + "…";
+};
 function drawTree() {
   const one = new Set(vis.filter((r) => moneyOnly() || !r.side).map((r) => r.kind)).size === 1,
     mo = moneyOnly(),
@@ -60,7 +66,9 @@ function drawTree() {
           ? ALTW()
           : vis[0].level
             ? "Flaten er innbyggere."
-            : "Flaten er hvor mye som henger på den."
+            : !A.notime && !A.yearly && vis.some((r) => !r.still)
+              ? "Flaten er hvor mye som henger på den. De sterke er endret i perioden."
+              : "Flaten er hvor mye som henger på den."
         : A.notime
           ? "Flaten er antall. Trykk på en for å gå inn i den."
           : "Flaten er antall. Den lyse delen er endret så langt i perioden. Trykk for å gå inn.",
@@ -95,15 +103,15 @@ function drawTree() {
       y = toward(k + "y", b.y),
       w = toward(k + "w", b.w),
       h = toward(k + "h", b.h),
-      c = !t ? C[b.o.c] : !t[0] ? C.guide : Math.abs(p) < 2 ? C.mute : p > 0 ? C.accent : C.svc;
+      c = !t ? C[b.o.c] || C.mute : !t[0] ? C.guide : Math.abs(p) < 2 ? C.mute : p > 0 ? C.accent : C.svc;
     g.fillStyle = c;
     g.globalAlpha =
       hot === r || hot?.id === r.id || sel === r
         ? 0.6
         : !t && !b.o.s && !r.still && r.tile == null && !A.notime && !A.yearly
           ? lit(r)
-            ? 0.7
-            : 0.2
+            ? 0.3
+            : 0.1
           : t
             ? 0.2 + Math.min(0.3, Math.abs(p) / 60)
             : 0.32;
@@ -143,21 +151,22 @@ function drawTree() {
     g.clip();
     const big = w > 170 && h > 90,
       z = big ? 15 : 12.5,
-      N = lines2(w < 230 ? r.name.replace(/departementet$/, "") : r.name, w - 14, "600 " + z + "px system-ui,sans-serif").slice(
-        0,
-        Math.max(1, Math.floor((h - 24) / (z + 3))),
-      );
+      all = lines2(w < 230 ? r.name.replace(/departementet$/, "") : r.name, w - 14, "600 " + z + "px system-ui,sans-serif"),
+      N = all.slice(0, Math.max(1, Math.floor((h - 24) / (z + 3))));
     N.forEach((q, i) => {
       g.fillStyle = C.ink;
       g.font = "600 " + z + "px system-ui,sans-serif";
       g.textAlign = "left";
-      g.fillText(q, x + 8, y + z + 6 + i * (z + 3));
+      g.fillText(cutTo(q, w - 14, i === N.length - 1 && all.length > N.length), x + 8, y + z + 6 + i * (z + 3));
     });
     const yy = y + z + 6 + N.length * (z + 3);
     if (yy < y + h - 3) {
-      g.font = (big ? 14 : 12) + "px system-ui,sans-serif";
+      g.font = (big ? 13 : 12) + "px system-ui,sans-serif";
       g.fillStyle = C.ink;
-      g.fillText(t ? bn2(t[1]) + (w > 130 ? (t[0] ? "  " + sg(p, Math.abs(p) < 10 ? 1 : 0) + " %" : "  nytt") : "") : b.o.w, x + 8, yy);
+      const said = t ? bn2(t[1]) + (w > 130 ? (t[0] ? "  " + sg(p, Math.abs(p) < 10 ? 1 : 0) + " %" : "  nytt") : "") : b.o.w || "";
+      // Without room for what is counted, the number stands alone. A number is never cut
+      const short = [said, t ? "" : said.replace(/ \p{L}.*$/u, "")].find((q) => g.measureText(q).width <= w - 14);
+      if (short) g.fillText(short, x + 8, yy);
     }
     g.restore();
   }
@@ -169,7 +178,7 @@ function drawTree() {
         g.globalAlpha = 0.5;
         g.fillRect(lx + i * 88, 22, 12, 12);
         g.globalAlpha = 1;
-        write(w, lx + 17 + i * 88, 33, { z: 12.5, soft: 1, halo: C.stage });
+        write(w, lx + 17 + i * 88, 33, { z: 12, soft: 1, halo: C.stage });
       },
     );
 }
@@ -192,20 +201,24 @@ function drawLines() {
       lo = k === "gap" || k === "bal" ? Math.min(0, lo0) : Math.max(0, lo0 - (hi - lo0) * 0.4),
       X = (j) => x + (j / simModel.YEARS) * (w - 8) + 2,
       y1 = y + 56,
-      y2 = y + ch - 16,
+      y2 = y + ch - 26,
       Y = (v) => y2 - ((v - lo) / (hi - lo || 1)) * (y2 - y1),
-      v = toward("l" + k, f(path[yi]));
+      v = toward("l" + k, f(path[yi])),
+      gap = k === "gap",
+      say2 = (x) => (gap ? nf(Math.abs(x), d) + " % av fastlandsøkonomien " + gapWord(x) : nf(x, d)),
+      big = nf(gap ? Math.abs(v) : v, d),
+      unit = gap ? (sm ? "% " : "% av fastlandsøkonomien ") + gapWord(v) : u; // "mangler" or "er til overs" must be read whole
     g.fillStyle = C.panel;
     g.globalAlpha = 0.75;
     g.beginPath();
     g.roundRect(x - 4, y, cw - 8, ch - 6, 8);
     g.fill();
     g.globalAlpha = 1;
-    write(n, x + 4, y + 18, { b: 1, z: sm ? 12.5 : 13.5, halo: C.panel, w: w - 6 });
+    write(n, x + 4, y + 18, { b: 1, z: sm ? 12 : 13, halo: C.panel, w: w - 6 });
     g.save();
-    write(nf(v, d), x + 4, y + 40, { b: 1, z: 18, halo: C.panel });
-    const wv = g.measureText(nf(v, d)).width;
-    if (w - wv > 60) write(u, x + wv + 11, y + 40, { z: 12, soft: 1, halo: C.panel, w: w - wv - 14 });
+    write(big, x + 4, y + 40, { b: 1, z: 18, halo: C.panel });
+    const wv = g.measureText(big).width;
+    if (w - wv > 60) write(unit, x + wv + 11, y + 40, { z: 12, soft: 1, halo: C.panel, w: w - wv - 14 });
     g.restore();
     if (lo < 0) {
       g.fillStyle = C.line;
@@ -220,11 +233,15 @@ function drawLines() {
       g.stroke();
       g.setLineDash([]);
     };
+    // The path the reader chose is the clear one all the way, and the course of today the quiet one
+    g.globalAlpha = 0.6;
     ln2(base, simModel.YEARS, C.soft, 1);
-    g.globalAlpha = 0.25;
+    g.globalAlpha = 0.75;
     ln2(path, simModel.YEARS, C.accent);
     g.globalAlpha = 1;
     ln2(path, yi, C.accent);
+    write(String(simModel.START), X(0), y2 + 14, { z: 12, soft: 1 });
+    write(String(simModel.START + simModel.YEARS), X(simModel.YEARS), y2 + 14, { al: "right", z: 12, soft: 1 });
     g.fillStyle = C.accent;
     g.beginPath();
     g.arc(X(yi), Y(v), 4, 0, 7);
@@ -239,7 +256,7 @@ function drawLines() {
       {
         id: "x" + k,
         ghost: 1,
-        name: n + " i " + (simModel.START + yi) + ": " + nf(f(path[yi]), d) + (Math.abs(dd) > 1e-9 ? ". Dagens kurs: " + nf(b, d) : ""),
+        name: n + " i " + (simModel.START + yi) + ": " + say2(f(path[yi])) + (Math.abs(dd) > 1e-9 ? ". Dagens kurs: " + say2(b) : ""),
       },
     ]);
   });
@@ -272,7 +289,7 @@ function drawMoney() {
       lw = sm ? 130 : 190,
       L = K.map((k) => [k, b[k] || 0]).filter((o) => o[1] > 0 || (b0[o[0]] || 0) > 0),
       sum = K.reduce((n, k) => n + (b[k] || 0), 0);
-    write(t + ": " + nf(sum) + " milliarder", x + 4, y0 + 8, { b: 1, z: 15 });
+    write(t + ": " + nf(sum) + " milliarder", x + 4, y0 + 8, { b: 1, z: 14 });
     L.forEach(([k, v], i) => {
       const y = y0 + 18 + i * rh,
         h = Math.min(26, rh * 0.66),
@@ -321,7 +338,7 @@ function drawGoals() {
     const y = top + i * rh,
       v = toward("g" + k, goals[k]),
       h = Math.min(26, rh * 0.42);
-    write(n, lw - 12, y + rh * 0.4 + 4, { al: "right", b: 1, z: 14, w: lw - 18 });
+    write(n, lw - 12, y + rh * 0.4 + 4, { al: "right", b: 1, z: 13, w: lw - 18 });
     g.fillStyle = C.accent;
     g.globalAlpha = 0.65;
     g.fillRect(lw, y + rh * 0.4 - h / 2, (v / 100) * w, h);
@@ -334,7 +351,7 @@ function drawGoals() {
       g.arc(X(q[k]), y + rh * 0.4 + h / 2 + 9, 4, 0, 7);
       g.fill();
     }
-    write(nf(goals[k]), X(Math.max(v, bg[k])) + 10, y + rh * 0.4 + 5, { b: 1, z: 15 });
+    write(nf(goals[k]), X(Math.max(v, bg[k])) + 10, y + rh * 0.4 + 5, { b: 1, z: 14 });
     hitsX.push([
       0,
       y,
@@ -343,11 +360,17 @@ function drawGoals() {
       {
         id: "z" + k,
         ghost: 1,
-        name: n + ": " + nf(goals[k]) + ". Dagens kurs: " + nf(bg[k]) + ". KI-planene: " + pl.map((p) => nf(p[1][k])).join(", "),
+        name:
+          n + ": " + nf(goals[k]) + ". Dagens kurs: " + nf(bg[k]) + ". KI-planene: " + pl.map((p) => p[0] + ": " + nf(p[1][k])).join("; "),
       },
     ]);
   });
-  write("Strek: dagens kurs.   Prikker: planer laget av KI.", sm ? 12 : lw, top + rh * 5 + 12, { z: 12.5, soft: 1 });
+  write(
+    "Strek: dagens kurs.   Prikker: planer laget av KI." + (sm ? "" : " Pek på en rad for å se hvilke."),
+    sm ? 12 : lw,
+    top + rh * 5 + 12,
+    { z: 12, soft: 1 },
+  );
 }
 /* ---- Lovlab: the words of today beside a draft the reader can change ---- */
 function drawLab() {
@@ -415,7 +438,12 @@ function drawLab() {
     el(
       "div",
       { class: "two2" },
-      el("section", {}, el("h3", {}, "Slik står det i dag"), el("blockquote", {}, r.full && r.was ? mk(r.full, r.was) : r.q)),
+      el(
+        "section",
+        {},
+        el("h3", {}, "Slik står det i dag"),
+        el("blockquote", { lang: langOf(r.full && r.was ? r.full : r.q) }, r.full && r.was ? mk(r.full, r.was) : r.q),
+      ),
       el(
         "section",
         { class: "aib in" },
@@ -458,9 +486,11 @@ function drawLab() {
                   {},
                   nf(c) +
                     " " +
-                    { Lov: "lover", Forskrift: "forskrifter", Veiledning: "veiledninger", Tjeneste: "tjenester", Skjema: "skjemaer" }[n] +
+                    asShown(
+                      { Lov: "lover", Forskrift: "forskrifter", Veiledning: "veiledninger", Tjeneste: "tjenester", Skjema: "skjemaer" }[n],
+                    ) +
                     " bygger på " +
-                    r.doc.name,
+                    asShown(r.doc.name),
                 ),
               ),
             )
@@ -477,31 +507,45 @@ const mk = (t, w) => {
 // At the top of the left side: which part of the surface, or which department.
 function subRail() {
   const n = NAV.find((x) => x[1].includes(partOf(A.id))),
-    B2 = $("sub");
+    B2 = $("sub"),
+    has = hasJourney(),
+    imp = has && IMPS.includes(partOf(A.id)),
+    btn = (id, on, go, [w, sign]) =>
+      el(
+        "button",
+        { type: "button", "aria-pressed": on, "aria-label": PART[id], title: PART[id], onclick: go },
+        ico(sign, 20),
+        el("span", {}, w),
+      ),
+    to = (id) => () => {
+      location.hash = id;
+    },
+    L = (n?.[1] || []).filter((x) => (!IMPS.includes(x) || (!has && !!surf(x))) && (!x.startsWith("alt-") || x === A.id)),
+    can2 = has && IMPHOMES.includes(n?.[0]);
   B2.replaceChildren(
-    ...(n && (!n[1].some((x) => x.startsWith("alt-")) || n[1].length > 2 || A.alt) && n[1].length > 1
+    ...(n && (L.length > 1 || can2)
       ? [
           el(
             "div",
             { class: "seg", role: "group", "aria-label": n[0] },
-            n[1]
-              .filter((x) => !x.startsWith("alt-") || x === A.id)
-              .map((id) =>
-                el(
-                  "button",
-                  {
-                    type: "button",
-                    "aria-pressed": A.id === id,
-                    "aria-label": PART[id],
-                    title: PART[id],
-                    onclick: () => {
-                      location.hash = id;
-                    },
-                  },
-                  ico(PARTI[id][1], 20),
-                  el("span", {}, PARTI[id][0]),
-                ),
+            L.map((id) =>
+              btn(
+                id,
+                !imp && (A.id === id || partOf(A.id) === id),
+                to(imp && impGo.from && partOf(impGo.from) === id ? impGo.from : id),
+                PARTI[id],
               ),
+            ),
+            can2 ? btn("forbedring", imp, () => imp || impGo(), ["Forbedre", "up"]) : null,
+          ),
+        ]
+      : []),
+    ...(imp
+      ? [
+          el(
+            "div",
+            { class: "seg in", role: "group", "aria-label": "Forbedre" },
+            IMPS.map((id) => btn(id, partOf(A.id) === id, to(id), PARTI[id])),
           ),
         ]
       : []),
@@ -509,24 +553,25 @@ function subRail() {
   B2.hidden = !B2.children.length;
 }
 function deptCard() {
-  const d = A.dept,
-    m = d.m;
+  const m = A.dept.m;
+  return [el("h2", {}, m.n), ...deptRoles(m), ...deptFacts(m)];
+}
+/* What Riksrevisjonen has pointed out, every report, and what the money goes to: in the rail of a ministry from the start, and in its card (issue #1312) */
+function deptFacts(m) {
   return [
-    el("h2", {}, m.n),
-    ...deptRoles(m),
     m.a.length ? el("h3", {}, "Dette har Riksrevisjonen pekt på") : null,
     m.a.length
       ? el(
           "ul",
           {},
-          m.a.slice(0, 5).map((a) => el("li", {}, out(a[1], a[0]))),
+          m.a.map((a) => el("li", {}, out(a[1], a[0]))),
         )
       : null,
     el("h3", {}, "Hva pengene går til"),
     el(
       "ul",
       {},
-      m.g
+      [...m.g]
         .sort((a, b) => b[2] - a[2])
         .filter((x) => x[2])
         .map((x) =>
@@ -574,8 +619,8 @@ const MK = ["Tall", "Tjeneste", "Egen forskrift", "Lov og forskrift", "Utsikt", 
     "Bydeler og grunnkretser",
   ],
   MSET = {
-    "": ["Slags", "Tema", "Hos kommunen", "Midten", "Skiller seg ut", "Endres neste gang", "KI spør"],
-    0: ["Tema", "Hos kommunen", "Midten", "Landet", "Avvik fra midten", "Skiller seg ut", "Endring over tid", "KI spør"],
+    "": ["Slags", "Tema", "Hos kommunen", "År", "Midten", "Skiller seg ut", "Endres neste gang", "KI spør"],
+    0: ["Tema", "Hos kommunen", "År", "Midten", "Landet", "Avvik fra midten", "Skiller seg ut", "Endring over tid", "KI spør"],
     1: ["Tema", "Hos kommunen", "Regler", "Viktigste lov", "Endres neste gang", "Klage til", "Tilsyn", "Hvem er den for"],
     2: ["Tema", "Kunngjort", "Bygger på"],
     3: ["Tema", "Hos kommunen", "Egne forskrifter", "Tjenester bak", "Mulige plikter", "Endres neste gang", "Sist endret", "Departement"],
@@ -602,4 +647,4 @@ const inShape = (id, x, y) => {
     g.restore();
     return q;
   },
-  grpOf = (c) => KS.rows.filter((r) => r.level === "k" && ORG.kg[r.code] === ORG.kg[c]).sort((a, b) => b.people - a.people);
+  grpOf = (c) => KS.rows.filter((r) => r.level === "k" && (r.code === c || ORG.kg[r.code] === kgOf(c))).sort((a, b) => b.people - a.people);

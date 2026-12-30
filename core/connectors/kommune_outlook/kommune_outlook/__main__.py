@@ -21,7 +21,7 @@ from pathlib import Path
 from . import common
 
 # Each is a module here with read() -> common.Found. One whose answer is of another shape has its own document() too.
-SOURCES = ("dsb", "climate", "folkehelse", "meetings")
+SOURCES = ("dsb", "climate", "hazard", "folkehelse", "meetings")
 FAULTS = (common.SourceError, OSError, KeyError, TypeError, ValueError, IndexError, AttributeError)
 
 

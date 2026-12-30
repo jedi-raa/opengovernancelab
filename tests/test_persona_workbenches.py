@@ -583,6 +583,31 @@ def test_the_message_says_what_a_missing_basis_does_not_mean_and_that_no_expert_
     assert not any(meaning in t for t in said([PLACED])) and checked in said([PLACED])
 
 
+# Form 17ZE in the register: matloven's title with personopplysningsloven's code (issue #1013).
+CLASH = {**PLACED, "title_as_written": "Lov om matproduksjon og mattrygghet mv. (matloven)", "reference_as_written": "§§ 6 og 23", "section_number": "6",
+         "to_document_title": "Lov om behandling av personopplysninger (personopplysningsloven)", "to_document_short_title": "Personopplysningsloven", "title_names_another_document": True}
+
+
+@needs_node
+def test_a_basis_whose_title_and_code_name_two_acts_is_never_said_to_be_in_the_data():
+    m = form_matter([CLASH])
+    either = "Registeret skriver «Lov om matproduksjon og mattrygghet mv. (matloven)», men koden viser til § 6 i Personopplysningsloven. Ett av dem kan være feil."
+    assert m["short"]["text"] == "Skjemaet oppgir 1 hjemmel. " + either
+    assert [(f["label"], f["text"]) for f in m["found"]] == [("Funnet av et program", either)]
+    text = " ".join(b["text"] for b in form_matter([CLASH], then=ALL_TEXT))
+    assert either in text and "finnes i dataene" not in text
+    # Beside a basis that is sound, that one is still said to be in the data; a misspelt title is told the same way, and no error is claimed.
+    both = form_matter([CLASH, {**PLACED, "to_id": "s2", "section_number": "3", "title_as_written": "Prøveloven"}])
+    assert both["short"]["text"] == "Skjemaet oppgir 2 ulike hjemler. 1 av dem finnes i dataene. " + either
+    assert [f["text"] for f in both["found"]] == [either, "Oppgitt hjemmel finnes i dataene: § 3 i Prøveloven."]
+    # Form 17ZE writes §§ 6 og 23: two links, one sentence in the summary.
+    two = form_matter([CLASH, {**CLASH, "to_id": "s23", "section_number": "23"}])
+    assert two["short"]["text"] == "Skjemaet oppgir 2 ulike hjemler. Registeret skriver «Lov om matproduksjon og mattrygghet mv. (matloven)», men koden viser til § 6 og § 23 i Personopplysningsloven. Ett av dem kan være feil."
+    assert len(two["found"]) == 2
+    assert form_matter([{**CLASH, "title_names_another_document": False}])["short"]["text"] == "Skjemaet oppgir 1 hjemmel. Den finnes i dataene."
+    assert "feil" not in form_matter([PLACED])["short"]["text"]
+
+
 SECTION_22 = {"act_id": "law:2019-06-21-32", "act_title": "Lov om offisiell statistikk og Statistisk sentralbyrå (statistikkloven)", "act_short_title": "Statistikkloven", "act_in_build": True, "section_id": "section:2019-06-21-32:kapittel-6-paragraf-2",
               "section_number": "22", "lovdata_url": "https://lovdata.no/lov/2019-06-21-32/§22", "words": "Fra samme tid oppheves lov 16. juni 1989 nr. 54 om offisiell statistikk og Statistisk Sentralbyrå.", "act_in_force_on": None, "review_status": "unreviewed"}
 STATISTICS = {"title_as_written": "Statistikkloven", "to_document_id": "law:1989-06-16-54", "repeal": SECTION_22}

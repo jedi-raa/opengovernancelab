@@ -3,7 +3,10 @@ let KMD = null,
   KMX = {},
   deskKey = "";
 const lockR = () => (store.lock ? KS.rows.find((r) => r.id === "k" + store.lock) || null : null),
-  isDesk = () => A.id === "min" && A.views[S.view][1] === "desk",
+  /* The kommune Min kommune is made for. From a shared link it is the link's, and the reader's own choice stays as it was (issue #1301). */
+  minC = () => (minAt && !minAt.includes(",") ? minAt : store.lock || ""),
+  minR = () => (minC() ? KS.rows.find((r) => r.id === "k" + minC()) || null : null),
+  isDesk = () => (A.id === "min" || A.id === "krav") && A.views[S.view][1] === "desk",
   ctx0 = () => (store.lock ? { place: store.lock } : {}),
   kmOf = (c) => KMX[c.slice(0, 2)]?.[c] || null,
   TIC = [
@@ -44,6 +47,8 @@ const lockR = () => (store.lock ? KS.rows.find((r) => r.id === "k" + store.lock)
   };
 async function getKm(c) {
   KMD ||= await getF("km.json");
+  const low = KMD.o["fh-low-income-children"];
+  if (low) low[0] = LOW3;
   const k = c.slice(0, 2);
   KMX[k] ||= await getF("km-" + k + ".json");
   return KMX[k][c];
@@ -100,6 +105,18 @@ const relv = (i) => {
   }
   return RELV.has(i);
 };
+/* A rule with a passed change that begins before the end of January */
+const soonOf = (d) => (comeBy().get(d) || []).some((x) => x <= NY + 30),
+  /* The rules of a list (the rows of Min kommune) that change before the end of January, in two: those behind the kommune's services, as the
+     desk counts them under «Endres i januar», and the rest, which rest on no kommunal service (most hold a possible duty for kommuner). One count for both (issue #1320). */
+  janSplit = (c, L = []) => {
+    const svc = [...new Set(KMD.t.flatMap((_, k) => topic(k, c).com))].filter(soonOf),
+      on = new Set(svc);
+    return [svc, [...new Set(L)].filter((d) => soonOf(d) && !on.has(d))];
+  };
+/* The state's grant (rammetilskudd) to the kommune, in 1000 kr, and its change from the proposal in October, in words. The desk and the rows of Min kommune say the same (issue #1320). */
+const grantKr = (g) => (g?.[0] != null ? nf(g[0] / 1000, g[0] < 1e5 ? 1 : 0) + " mill. kr" : null),
+  grantChange = (g) => (g?.[1] == null ? "ikke oppgitt" : g[1] ? (g[1] > 0 ? "+" : "−") + krn(Math.abs(g[1]) * 1000) : "nei");
 function placeRow(r) {
   const L = r.i != null ? [r.i] : typeof r.doc === "number" ? [r.doc] : r.doc?.i != null ? [r.doc.i] : r.base || [];
   return L.some(relv) || !!r.places?.has(komAt(S.place));
@@ -228,6 +245,9 @@ function standOut(M) {
   return L.sort((a, b) => b.d - a.d);
 }
 function deskDraw() {
+  if (isEasy()) return easyDraw();
+  $("stage").classList.remove("ez");
+  $("app").classList.remove("ez");
   const B = $("desk"),
     on = isDesk();
   B.hidden = !on;
@@ -235,8 +255,10 @@ function deskDraw() {
   $("stage").classList.toggle("dsk", on);
   $("app").classList.toggle("onde", on);
   if (!on) return;
-  const c = store.lock,
-    r = lockR();
+  if (A.id === "krav") return kravDraw(B);
+  B.setAttribute("aria-label", "Kommunen din");
+  const c = minC(),
+    r = minR();
   if (!r) {
     deskKey = "";
     B.replaceChildren(
@@ -274,11 +296,8 @@ function deskDraw() {
     svN = svcOf(i),
     own = new Map(hv),
     all = [...new Set(T2.flatMap((t) => t.com))].sort((a, b) => (own.get(b) || 0) - (own.get(a) || 0) || docRow(b).size - docRow(a).size),
-    nyt = all.filter((d) =>
-      comeBy()
-        .get(d)
-        .some((x) => x <= NY + 30),
-    ),
+    jan = janSplit(c)[0],
+    nyt = all.filter((d) => jan.includes(d)),
     near = nyt.length ? nyt : all,
     op = (k, tab) => openWin({ t: "tema", k, c, tab }),
     g = M.g;
@@ -304,6 +323,7 @@ function deskDraw() {
       { class: "soft tipl" },
       "Kryss av i tabellen under for å velge hva bildet skal vise. Trykk på noe for å se detaljene til høyre.",
     ),
+    ...[kravCard()].filter(Boolean),
     el(
       "div",
       { class: "dk3" },
@@ -382,7 +402,7 @@ function deskDraw() {
         "section",
         { class: "dkc" },
         el("h3", {}, bY("Penger fra staten i {Y}")),
-        g[0] != null ? el("p", { class: "big" }, nf(g[0] / 1000, g[0] < 1e5 ? 1 : 0) + " mill. kr") : el("p", {}, "Ikke i dataene."),
+        g[0] != null ? el("p", { class: "big" }, grantKr(g)) : el("p", {}, "Ikke i dataene."),
         g[0] != null
           ? el(
               "ul",
@@ -392,7 +412,7 @@ function deskDraw() {
                 "li",
                 {},
                 "Endret fra regjeringens forslag i oktober: ",
-                el("b", {}, g[1] == null ? "ikke oppgitt" : g[1] ? (g[1] > 0 ? "+" : "−") + krn(Math.abs(g[1]) * 1000) : "nei"),
+                el("b", {}, grantChange(g)),
               ),
               M.rb == null || !rbOn()
                 ? null // the register was not read: nothing is said
@@ -486,7 +506,7 @@ function deskDraw() {
 const lockSel = (id) =>
   el(
     "select",
-    { class: "f", id, "aria-label": "Lås til en kommune", onchange: (e) => lockTo(e.target.value) },
+    { class: "f", id, "aria-label": "Lås til en kommune", onkeydown: askFirst, onchange: (e) => lockTo(e.target.value) },
     el("option", { value: "" }, id === "lock" ? "Alle kommuner" : "Velg kommune"),
     KS.rows
       .filter((r) => r.level === "k")
@@ -528,6 +548,7 @@ const figBox = (id, M, T, code, plain) => {
                 f[7] +
                 ". ",
           m?.[3] ? "Tallet kan være feil rapportert. " : "",
+          id === "hjemmebesok" && v > 100 ? "Tallet er over 100 prosent hos SSB. Vi har ikke funnet forklaringen. " : "",
           out(KMD.f[id].u.replace("{code}", code), "SSB, tabell " + f[8]),
         ),
       ),
@@ -711,7 +732,7 @@ Object.assign(WT2, {
             el(
               "div",
               { class: "aih" },
-              kib("KI har koblet reglene til tjenestene. Et program har funnet de mulige pliktene.", WHEN, MIXED),
+              kib("KI har koblet reglene til tjenestene. De mulige pliktene er " + dutyBy(), WHEN, MIXED),
               el("h3", {}, "Lover og forskrifter bak (" + nf(q.rules.length) + ")"),
             ),
             ulist(
@@ -896,7 +917,13 @@ Object.assign(WT2, {
   },
 });
 /* The services found at a kommune. None at all means that its pages were not read, and not that it has none. */
-const svcOf = (i) => new Set([...KOM.page[i], ...KOM.form[i]]).size;
+const svcOf = (i) => {
+  // a service of the fylkeskommune or the state may have been found too, but it is not in the table of what kommuner do
+  const own = (svcOf.own ||= new Set(
+    surf("tjenester").rows.flatMap((r, j) => (r.kind === 0 || r.kind === 2 ? [KOM.stid.indexOf(DATA.services[j][4])] : [])),
+  ));
+  return new Set([...KOM.page[i], ...KOM.form[i]].filter((k) => own.has(k))).size;
+};
 /* The kommune's own regulations: null when the file did not come, and that is not the same as none. */
 const readLok = async (c) => {
   try {
@@ -908,7 +935,7 @@ const readLok = async (c) => {
 const notRead = () => el("p", {}, "Forskriftene kom ikke fram. Lukk vinduet og åpne det igjen for å prøve på nytt.");
 /* The figures in the left bar are the kommune's own when one is locked */
 function deskKpis() {
-  const r = lockR(),
+  const r = minR(),
     c = r.code,
     m = DATA.kom.m,
     i = komAt(c),

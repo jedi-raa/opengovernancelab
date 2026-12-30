@@ -6,18 +6,18 @@ const LES = "https://forvaltningstvilling.no/les/dokument/",
   tokensOf = (chars) => Math.round(chars / 3),
   // Our own limits, in tokens. A chat needs room for the questions and the answers as well as the file.
   FITS = [
-    [5e4, "g", "Liten", "Passer i en chat", "Last den opp som vedlegg i chatten, eller kopier den rett inn."],
+    [5e4, "g", "Liten fil", "Passer i en chat", "Last den opp som vedlegg i chatten, eller kopier den rett inn."],
     [
       15e4,
       "y",
-      "Middels",
+      "Middels fil",
       "Kan bli for stor",
       "Noen chatter tar imot alt, andre leser bare deler av den. Spør KI-en om den har lest hele filen, eller ta ut noe under.",
     ],
     [
       1 / 0,
       "r",
-      "Stor",
+      "Stor fil",
       "Trolig for stor for en vanlig chat",
       "Du kan laste den ned likevel. Da trenger du en KI som leser filer på din egen maskin, litt om gangen. Det er litt mer å sette opp.",
     ],
@@ -293,6 +293,9 @@ const under1 = () => {
     if (typeof o.doc === "number") L.push(o.doc);
     else if (o.doc?.i != null) L.push(o.doc.i);
     for (const k of o.base2 || []) L.push(...(surf("tjenester").rows[k]?.base || []));
+    // In Min kommune a law or a regulation keeps its document as di, and a service the row of the service as svc (issue #1322)
+    if (typeof o.di === "number") L.push(o.di);
+    L.push(...(o.svc?.base || []));
     const i = o.i ?? (o.owner ? formAt(o) : null);
     if (i != null) isRule(i) ? L.push(i) : L.push(...(under1().up.get(i) || []));
     return [...new Set(L)].filter(isRule);
@@ -315,7 +318,7 @@ const under1 = () => {
 /* The colour, with a shape and a word of its own for those who do not see it */
 const lamp = (f) => el("span", { class: "fit " + f[1] }, el("i", { "aria-hidden": "true" }), f[2]),
   // To the nearest thousand, or hundred, and never to nought.
-  about = (n) => {
+  aboutN = (n) => {
     const step = n < 1000 ? 100 : 1000,
       whole = Math.max(100, Math.round(n / step) * step);
     return nf(whole);
@@ -337,7 +340,7 @@ function fitNow() {
       "p",
       { class: "soft" },
       "Omtrent " +
-        about(tokensOf(n)) +
+        aboutN(tokensOf(n)) +
         " tokens (biter av ord, slik KI teller)" +
         (S0.size ? " med lovteksten, forskriftene under og det myndighetene har skrevet." : ".") +
         (S0.size && !DATA.nc ? " Rundskriv og kommentarer er ikke regnet med ennå, så filen kan bli større." : ""),
@@ -382,21 +385,13 @@ addEventListener("keydown", (e) => e.key === "Escape" && tipHide());
 const GOT = new Map(); // what has been fetched and written out, for as long as the page is open
 async function fetchDoc(i) {
   const id = fileId(i).replace(":", "-"),
-    r = await fetch("../data/doc/" + id + ".json");
-  if (!r.ok) throw Error(id);
-  const d = await r.json();
+    d = await askFile("../data/doc/" + id + ".json");
   let asks = null,
     loose = null;
-  if ((d.outside_texts || []).some((t) => t.characters && !t.withheld)) {
-    const o = await fetch("../data/outside_text/" + id + ".json");
-    if (!o.ok) throw Error(id);
-    loose = (await o.json()).texts;
-  }
-  if ((d.legal_sources || []).includes("circular_requirements")) {
-    const s = await fetch("../data/legal_sources/" + id + ".json");
-    if (!s.ok) throw Error(id);
-    asks = (await s.json()).circular_requirements;
-  }
+  if ((d.outside_texts || []).some((t) => t.characters && !t.withheld))
+    loose = (await askFile("../data/outside_text/" + id + ".json")).texts;
+  if ((d.legal_sources || []).includes("circular_requirements"))
+    asks = (await askFile("../data/legal_sources/" + id + ".json")).circular_requirements;
   const name = (x) => {
     const k = docOf(x.replace(/^law:/, "l").replace(/^forskrift:/, "f"));
     return k == null ? null : lawN2(DATA.docs[k][0]);
@@ -416,7 +411,8 @@ async function pack() {
       return T.length && T.join() !== lawN2(a) ? [[a, T]] : [];
     }),
     st = el("p", { role: "status", class: "soft" }),
-    name = slug(surfN(A.id) + " " + autoName()).slice(0, 60),
+    // Rows ticked by hand are named as such: the search now may not be the one they were found by (issue #1323)
+    name = checked.size ? slug(surfN(A.id)).slice(0, 48) + "-" + n + (n === 1 ? "-valgt" : "-valgte") : slug(surfN(A.id) + " " + autoName()).slice(0, 60),
     on = { text: direct.size > 0, under: under.size > 0, notes: direct.size > 0 },
     out1 = new Set(),
     bad = new Set(),
@@ -474,7 +470,7 @@ async function pack() {
         "p",
         { class: "soft" },
         "Omtrent " +
-          about(tokensOf(len)) +
+          aboutN(tokensOf(len)) +
           " tokens (biter av ord, slik KI teller), eller " +
           nf(pages) +
           (pages > 1 ? " sider" : " side") +
@@ -598,7 +594,7 @@ async function pack() {
                         nm(i),
                         el("small", {}, KIND[DATA.docs[i][1]][0] + (under.has(i) ? ", under " + nm(under.get(i)) : "")),
                       ),
-                      el("span", { class: "num" }, about(tokensOf(sizeOf(i)))),
+                      el("span", { class: "num" }, aboutN(tokensOf(sizeOf(i)))),
                     ),
                   ),
                 ),
@@ -683,7 +679,11 @@ async function pack() {
         el("h2", {}, nf(n) + (n === 1 ? " rad" : " rader") + " fra " + surfN(A.id)),
         el("button", { type: "button", class: "btn", onclick: () => $("dlg").close() }, "Lukk"),
       ),
-      filterW().length ? el("p", { class: "soft" }, filterW().join(" · ")) : null,
+      checked.size
+        ? el("p", { class: "soft" }, nf(n) + " valgt for hånd")
+        : filterW().length
+          ? el("p", { class: "soft" }, filterW().join(" · "))
+          : null,
       body,
       meter,
       list,
@@ -693,7 +693,7 @@ async function pack() {
         "div",
         { class: "g3" },
         ...dl,
-        b("sheet", "Last ned til regneark", "Bare tabellen. CSV som åpnes i Excel", () => saveFile(name + ".csv", sheet(), st)),
+        b("sheet", "Last ned til regneark", "Kolonnene du ser, i samme rekkefølge. CSV som åpnes i Excel", () => saveFile(name + ".csv", sheet(), st)),
       ),
       st,
       el("details", {}, el("summary", {}, "Se begynnelsen av filen"), pre),

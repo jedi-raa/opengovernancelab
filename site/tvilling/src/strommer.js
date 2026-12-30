@@ -1,3 +1,17 @@
+/* What the count of laws in force leaves out, in words beside it (issue #1308): those passed and not in force by Lovdata's own field, and how many of those that
+   apply only change or repeal other laws, by their names. */
+const waitApart = (rows, kind) => {
+    const nif = new Set(DATA.nif || []),
+      n = rows.filter((r) => r.kind === kind && nif.has(r.i)).length;
+    return n ? ". " + nf(n) + " til er vedtatt, men har ikke begynt å gjelde" : "";
+  },
+  lawsApart = (rows, on, l, t) => {
+    const a = on.filter((r) => amends(r) && (bornOf(r) ?? -1e9) <= t).length;
+    return (
+      waitApart(rows, 0) +
+      (a ? ". " + nf(a) + " av de " + nf(l) + " bare endrer, opphever eller setter i kraft andre lover, etter navnet å dømme" : "")
+    );
+  };
 function sixSurfaces() {
   const T = U.find((u) => u.id === "tvillingen"),
     E = U.find((u) => u.id === "lovendringer"),
@@ -29,21 +43,24 @@ function sixSurfaces() {
     kpis: (rows, s) => {
       return [
         ...(() => {
-          const c = lawSum(rows, s),
+          const on = rows.filter(begun(s.t)),
+            c = lawSum(on, s),
+            some = rows.length < rules.length ? "i utvalget " : "",
             i = Math.max(0, yearOf(s.t) - c.y0),
             d = nf(+iso(s.t).slice(8)) + ". " + say(s.t).split(" ").slice(1).join(" "),
-            at = s.t >= TODAY - 1 ? "gjelder i dag" : "av dem fantes " + d,
+            now = s.t >= TODAY - 1,
+            at = now ? "gjelder i dag" : "av dem fantes " + d,
             [l, f, w] = c.at(s.t);
           return [
-            [nf(l), "lover " + at, c.L[0], "law", i],
-            [nf(f), "forskrifter " + at, c.L[1], "reg", i],
+            [nf(l), "lover " + some + at + (now ? lawsApart(rows, on, l, s.t) : ""), c.L[0], "law", i],
+            [nf(f), "forskrifter " + some + at + (now ? waitApart(rows, 1) : ""), c.L[1], "reg", i],
             [
               nf(DATA.rund.filter((i) => S.dep === "" || DATA.docs[i][2] === +S.dep).length),
               "rundskriv om hvordan reglene skal brukes. Vi har ikke dato for dem",
               null,
             ],
             [
-              w >= 1e6 ? nf(w / 1e6, 1) + " mill. ord" : nf(w) + " ord",
+              w >= 1e6 ? nf(w / 1e6, 1) + " mill. ord" : w ? nf(w) + " ord" : "0",
               "i disse lovene og forskriftene. Det tar " +
                 (w / 200 / 60 >= 75 ? nf(w / 200 / 60 / 37.5) + " arbeidsuker" : nf(Math.max(1, w / 200 / 60)) + " timer") +
                 " å lese med 200 ord i minuttet",
@@ -53,17 +70,21 @@ function sixSurfaces() {
             ],
           ];
         })(),
-        [nf(rows.filter((r) => r.changed != null && r.changed < OLD).length), "er ikke endret på 30 år", null, "form"],
+        [nf(rows.filter((r) => r.changed != null && unchanged30(r)).length), "ble sist endret for over 30 år siden", null, "form"],
       ];
     },
     actions: T.actions.filter((a) => ["bredt", "gamle", "nyttar"].includes(a.id)).map((a) => ({ ...a, found: null })),
   };
+  // The committee's name; "" when Stortinget names none; null when the build did not read it (issue #1364)
+  const komiteSaid = (c) => (c ? c : c === "" ? "Ingen komité oppgitt" : "Ikke lest inn");
   const step = { Lovforslag: ["Lagt fram", "law"], Komitebehandling: ["I komité", "reg"], Stortinget: ["Til debatt", "svc"] },
     bills = SIX.bills.map((b, k) => {
       const E2 = b[2].map((e) => [e[0], num(e[1]), e[2]]).sort((a, c) => a[1] - c[1]),
         next = E2.find((e) => e[1] >= TODAY) || null,
         last = E2.filter((e) => e[1] < TODAY).pop() || E2[0],
-        st = last?.[2] || "Lovforslag",
+        // Voted on and no day ahead. Stortinget's own word for a case that is over is not in the data, so the page does not say how it went.
+        done = !next && E2.some((e) => e[0].startsWith("VOTLOV")),
+        st = done ? "Behandlet i salen" : last?.[0] === "AVGITT" ? "Innstilling avgitt" : last?.[2] || "Lovforslag",
         ki = /^Representantforslag/.test(b[0]) ? 1 : 0;
       return {
         id: "b" + k,
@@ -71,9 +92,11 @@ function sixSurfaces() {
         ref: b[1],
         kind: ki,
         st,
+        done,
         next,
         ev: E2,
         kom: b[3],
+        komite: b[6] ?? null,
         dep: -1,
         hits: E2.map((e) => e[1]),
         changed: next ? next[1] : null,
@@ -81,15 +104,7 @@ function sixSurfaces() {
         color: ki ? "svc" : "law",
         links: [null, b[4]],
       };
-    }),
-    EV = {
-      FREMSATT: "Lagt fram",
-      REFS: "Referert i Stortinget",
-      SENDT: "Sendt til komité",
-      HOERFRIST: "Frist for å bli hørt",
-      HOER: "Høring i komiteen",
-      AVGFRIST: "Komiteen skal være ferdig",
-    };
+    });
   const stortinget = {
     id: "stortinget",
     name: "I Stortinget",
@@ -117,6 +132,7 @@ function sixSurfaces() {
       { h: "Hvor det er", v: (r) => r.st },
       { h: "Det neste som skjer", v: (r) => (r.next ? EV[r.next[0]] || r.next[2] : "Ikke fastsatt") },
       { h: "Dag", n: 1, v: (r) => r.changed, f: (r) => (r.changed == null ? "–" : say(r.changed)) },
+      { h: "Komité", v: (r) => komiteSaid(r.komite) },
       { h: "Kan angå kommuner", pr: 1, v: (r) => (r.kom ? "Ja" : "–") },
       { h: "Nummer", off: 1, v: (r) => r.ref },
       SOURCE,
@@ -130,6 +146,7 @@ function sixSurfaces() {
     facts: (r) => [
       ["Fra", r.kind ? "Stortingsrepresentanter" : "Regjeringen"],
       ["Nummer", r.ref],
+      ["Komité", komiteSaid(r.komite)],
       ...r.ev.map((e) => [EV[e[0]] || e[2], say(e[1])]),
     ],
     lists: () => [],
@@ -196,13 +213,16 @@ function sixSurfaces() {
     id: "feil",
     name: "Feil",
     title: "Hvor er det feil i lover og regler, og hvordan kan de rettes?",
-    about: "Hver prikk er en feil KI har funnet. Trykk på en for å se ordene som er feil, og et forslag til retting.",
-    src: "Ordene er hentet fra Lovdata og utgiverne. KI har funnet feilene og skrevet forslagene. Ingen jurist har sett på dem.",
+    about:
+      "Hver prikk er et sted der KI mener det kan være en feil. Ingen har kontrollert dem. Trykk på en for å se ordene, hva KI mener er galt, og et forslag til retting.",
+    src: "Ordene er hentet fra Lovdata og utgiverne. KI har pekt på de mulige feilene og skrevet forslagene. Ingen jurist har sett på dem.",
     rows: faults,
+    // Every row is a fault KI believes it has found, so what the actions count is KI's and is never shown under "Fakta" (issue #1314).
+    findings: 1,
     kinds: TY,
     kindLabel: "Slags feil",
     kpis: (rows) => [
-      [nf(rows.length), "feil i utvalget", null, "svc"],
+      [nf(rows.length), "mulige feil i utvalget", null, "svc"],
       [nf(rows.filter((r) => r.b).length), "har et ferdig forslag til ny tekst", null, "guide"],
       [nf(new Set(rows.map((r) => r.law)).size), "lover, forskrifter og andre tekster", null, "law"],
     ],
@@ -216,47 +236,47 @@ function sixSurfaces() {
     ],
     sort: 3,
     views: [
-      ["Departement", "bars", "Hvor mange feil som er funnet i reglene til hvert departement. Fargen er slags feil."],
-      ["Slags feil", "groups", "Hver prikk er en feil."],
+      ["Departement", "bars", "Hvor mange mulige feil KI har funnet i reglene til hvert departement. Fargen er slags feil."],
+      ["Slags feil", "groups", "Hver prikk er en mulig feil."],
     ],
     group: (r) => (S && A.views[S.view][1] === "bars" ? depName(r.dep) : TY[r.kind][0]),
     facts: (r) => [
-      ["Slik står det", el("q", {}, r.q)],
+      ["Slik står det", el("q", { lang: langOf(r.q) }, r.q)],
       ["Hva er galt", r.wrong],
       ["Hvorfor det betyr noe", r.why],
       ["Forslag til retting", r.fix],
-      ...(r.b ? [["Ny tekst", el("q", {}, r.b)]] : []),
+      ...(r.b ? [["Ny tekst", el("q", { lang: langOf(r.b) }, r.b)]] : []),
       ["Ansvarlig", depName(r.dep)],
     ],
     lists: (r) => (r.doc ? [["Regelen", [r.doc]]] : []),
     mark: [
-      "KI har funnet feilene",
+      "KI har pekt på mulige feil",
       "KI har lest lovene, sammenlignet dem og skrevet forslagene. Ordene fra loven er hentet fra kilden.",
       ...madeBy("six.json feil", "27. desember 2026"),
     ],
     actions: [
       {
         id: "bredt",
-        name: (L) => nf(L.length) + " feil står i regler mye annet bygger på",
+        name: (L) => nf(L.length) + " mulige feil står i regler mye annet bygger på",
         rows: (r) => r.doc && r.doc.size >= 50,
-        fact: (L) => nf(L.length) + " av feilene står i lover og forskrifter med minst 50 dokumenter under seg.",
-        read: "En feil her kan bli kopiert videre til veiledere, skjemaer og vedtak.",
+        fact: (L) => nf(L.length) + " av de mulige feilene står i lover og forskrifter med minst 50 dokumenter under seg.",
+        read: "Er det en feil her, kan den bli kopiert videre til veiledere, skjemaer og vedtak.",
         ask: "Rett disse først. De små kan tas i neste samlelov.",
       },
       {
         id: "klar",
-        name: (L) => nf(L.length) + " feil har en ny tekst klar",
+        name: (L) => nf(L.length) + " mulige feil har en ny tekst klar",
         rows: (r) => !!r.b,
-        fact: (L) => "KI har skrevet den nye teksten, ord for ord, for " + nf(L.length) + " feil.",
+        fact: (L) => "KI har skrevet den nye teksten, ord for ord, for " + nf(L.length) + " mulige feil.",
         read: "En henvisning til en regel som har byttet navn eller nummer, krever lite utredning.",
         ask: "La en jurist gå gjennom en bunke om gangen i Lovlab, og send dem samlet.",
       },
       {
         id: "motsier",
-        name: (L) => nf(L.length) + " feil gjelder tall eller regler som ikke går opp",
+        name: (L) => nf(L.length) + " mulige feil gjelder tall eller regler som ikke går opp",
         rows: (r) => r.kind === 3 || r.kind === 5,
-        fact: (L) => nf(L.length) + " steder stemmer ikke tallene eller reglene med hverandre.",
-        read: "Her kan folk få feil svar. Det er alvorligere enn en gal henvisning.",
+        fact: (L) => "KI mener at tallene eller reglene ikke stemmer med hverandre på " + nf(L.length) + " steder.",
+        read: "Stemmer det, kan folk få feil svar. Det er alvorligere enn en gal henvisning.",
         ask: "Be det ansvarlige departementet si hva som skal gjelde, og legg det ut.",
       },
     ],
@@ -340,9 +360,9 @@ function sixSurfaces() {
     ],
     group: (r) => depName(r.dep),
     facts: (r) => [
-      ["Slik står det", el("q", {}, r.q)],
+      ["Slik står det", el("q", { lang: langOf(r.q) }, r.q)],
       ["Hva saken er", r.eff],
-      ...(r.b ? [["Forslag", el("q", {}, r.b)]] : [["Hva den verner", r.prot]]),
+      ...(r.b ? [["Forslag", el("q", { lang: langOf(r.b) }, r.b)]] : [["Hva den verner", r.prot]]),
     ],
     lists: (r) => (r.doc ? [["Regelen", [r.doc]]] : []),
     mark: [
@@ -419,7 +439,12 @@ function sixSurfaces() {
     kindLabel: "Hvordan det sendes inn",
     noDep: 1,
     kpis: (rows) => [
-      [nf(rows.reduce((n, r) => n + r.hours, 0) / 1e6, 1) + " mill. timer", "bruker næringslivet på skjemaene i året", null, "form"],
+      [
+        ((h) => (h < 1e5 ? nf(h) + " timer" : nf(h / 1e6, 1) + " mill. timer"))(rows.reduce((n, r) => n + r.hours, 0)),
+        "bruker næringslivet på skjemaene i året",
+        null,
+        "form",
+      ],
       [nf(rows.length), "skjemaer i utvalget", null, "law"],
       [nf(rows.filter((r) => r.kind).length), "kan sendes på papir", null, "svc"],
     ],
@@ -501,13 +526,21 @@ function sixSurfaces() {
         color: HUE[k % 16],
         laws: L.filter((r) => r.kind === 0).length,
         regs: L.filter((r) => r.kind === 1).length,
-        svcs: L.filter((r) => r.kind === 3).length,
+        svcs: V.rows.filter((r) => r.dep === m.d).length,
         fte: m.f[fy.at(-1)],
         faults: fOf(m.d),
         links: [null, m.c[0]?.[4] || null],
         to: "dep-" + slug(DEP[m.d]),
       };
     });
+  /* The services of a ministry are those the surface "Tjenester" gives it, so that both say the same number. One the twin has is that row; the state's own are not there. */
+  const inTwin = new Map(docs.filter((r) => r.kind === 3).map((r) => [DATA.docs[r.i][4].split(":")[1], r])),
+    servicesFor = (dep) =>
+      V.rows.flatMap((r, k) =>
+        r.dep !== dep
+          ? []
+          : inTwin.get(DATA.services[k][4]) || { ...r, kind: 3, color: "svc", hits: [], changed: null, size: 0, places: null },
+      );
   const departement = {
     ...still,
     id: "departement",
@@ -520,7 +553,12 @@ function sixSurfaces() {
     noDep: 1,
     noKind: 1,
     kpis: (rows) => [
-      [bn2(rows.reduce((n, r) => n + r.m.w, 0)), bY("går gjennom departementene i {Y}"), null, "out"],
+      [
+        rows.length ? bn2(rows.reduce((n, r) => n + r.m.w, 0)) : "0",
+        rows.length < deps.length ? bY("går gjennom departementene i utvalget i {Y}") : bY("går gjennom departementene i {Y}"),
+        null,
+        "out",
+      ],
       ...((F) =>
         F.length
           ? [
@@ -537,10 +575,11 @@ function sixSurfaces() {
       [nf(rows.reduce((n, r) => n + r.laws + r.regs, 0)), "lover og forskrifter", null, "reg"],
     ],
     cols: [
-      { h: bY("Budsjett {Y}"), n: 1, v: (r) => r.m.w, f: (r) => bn2(r.m.w) },
+      { h: bY("Budsjett {Y}"), n: 1, u: "kr", v: (r) => r.m.w, f: (r) => bn2(r.m.w) },
       {
         h: bY("Endring fra {Y-1}"),
         n: 1,
+        u: "%",
         v: (r) => (r.m.b ? growth(r.m.b, r.m.w) : null),
         f: (r) => (r.m.b ? grewBy(r.m.b, r.m.w, 1) : "Nytt"),
       },
@@ -567,7 +606,7 @@ function sixSurfaces() {
       ["Årsverk", r.fte ? nf(r.fte) : "Ikke oppgitt"],
       ["Lover og forskrifter", nf(r.laws) + " og " + nf(r.regs)],
       ["Tjenester", nf(r.svcs)],
-      ["Feil funnet av KI i reglene", nf(r.faults)],
+      ["Mulige feil KI har funnet i reglene", nf(r.faults)],
     ],
     lists: () => [],
     actions: [
@@ -611,7 +650,7 @@ function sixSurfaces() {
   };
   const single = deps.map((d) => {
     const m = d.m,
-      L = docs.filter((r) => r.dep === m.d),
+      L = [...docs.filter((r) => r.dep === m.d && r.kind !== 3), ...servicesFor(m.d)],
       ch = m.c.map((c, k) => ({
         id: "c" + m.d + "-" + k,
         name: c[1],
@@ -639,6 +678,7 @@ function sixSurfaces() {
       title: m.n,
       about: m.h ? "" : "Pengene, reglene og tjenestene departementet har ansvar for.",
       lead: m.h,
+      leadOn: m.hs, // what the sentence rests on, with the figures (issue #1367)
       when,
       src: bY("Stortingets budsjettvedtak for {Y}, SSB tabell 12623, Lovdata, regjeringen.no og Riksrevisjonen."),
       rows: [...ch, ...L],
@@ -660,15 +700,17 @@ function sixSurfaces() {
       group: (r) => (r.chap ? "Budsjettkapittel" : KIND[r.kind][0]),
       cols: [
         { h: "Type", v: (r) => (r.chap ? "Budsjettkapittel" : KIND[r.kind][0]) },
-        { h: bY("Kroner i {Y}"), n: 1, v: (r) => (r.chap ? r.w : null), f: (r) => (r.chap ? bn2(r.w) : "–") },
+        { h: bY("Kroner i {Y}"), n: 1, u: "kr", v: (r) => (r.chap ? r.w : null), f: (r) => (r.chap ? bn2(r.w) : "–") },
         {
           h: bY("Endring fra {Y-1}"),
           n: 1,
+          u: "%",
           v: (r) => (r.chap ? growth(r.b, r.w) : null),
           f: (r) => (r.chap ? (r.b ? sg(growth(r.b, r.w), 1) + " %" : "Nytt") : "–"),
         },
         { h: "Står under", n: 1, v: (r) => (r.chap ? null : r.size), f: (r) => (r.chap ? "–" : nf(r.size)) },
         { h: "Sist endret", n: 1, v: (r) => r.changed, f: (r) => (r.changed == null ? "–" : say(r.changed)) },
+        ...solTab(),
         SOURCE,
       ],
       sort: 1,
@@ -688,8 +730,8 @@ function sixSurfaces() {
               [bY("{Y-1}"), bn2(r.b)],
               ["Endring", r.b ? sg(growth(r.b, r.w), 1) + " %" : bY("Nytt i {Y}")],
             ]
-          : T.facts(r),
-      lists: (r) => (r.chap ? [] : T.lists(r)),
+          : (r.giver ? V : T).facts(r),
+      lists: (r) => (r.chap ? [] : (r.giver ? V : T).lists(r)),
       actions: [
         ...m.k.map((q, k) => ({
           id: "valg" + k,
@@ -697,24 +739,27 @@ function sixSurfaces() {
           when,
           name: () => q[0],
           fact: () => "Når det må avgjøres: " + q[1].charAt(0).toLowerCase() + q[1].slice(1) + ".",
-          src: m.a[0] ? ["Riksrevisjonens rapporter til Stortinget", m.a[0][1]] : null,
+          // The source the suggestion's own facts rest on (issue #1312), never just the ministry's newest report.
+          // Data from before #1348 has no fifth item: then there is no link, and the page does not stop.
+          src: q[4]?.[0] ? [(q[4][0][1].startsWith(q[4][0][0]) ? "" : q[4][0][0] + ": ") + q[4][0][1], q[4][0][2]] : null,
           read: q[2],
+          on: q[5],
           alts: q[3],
         })),
         {
           id: "gamle",
-          name: (L) => nf(L.length) + (L.length === 1 ? " forskrift" : " forskrifter") + " er ikke endret på 30 år",
-          rows: (r) => r.kind === 1 && r.changed != null && r.changed < OLD,
-          fact: (L) => nf(L.length) + " av " + nf(d.regs) + " forskrifter ble laget eller sist endret før " + iso(OLD).slice(0, 4) + ".",
-          read: "Noen er trolig fullført eller ute av bruk.",
-          ask: "Gå gjennom dem samlet, og opphev dem som ikke trengs.",
+          name: (L) => oldName(L.length),
+          rows: isOld,
+          fact: (L) => oldFact(L.length, d.regs),
+          read: "Alder er ingen grunn til å ta bort en regel. Mange av de viktigste har stått urørt lenge.",
+          ask: "Se under Forenkle i Lovverk. Der er det andre tegn som teller.",
         },
         {
           id: "nyttar",
-          name: (L) => nf(L.length) + " regler endres 1. januar",
+          name: (L) => nyName(L, "regler"),
           rows: (r) => r.hits.includes(NY),
           span: [YA, NY + 30],
-          fact: (L) => nf(L.length) + " av departementets lover og forskrifter har endringer som gjelder fra " + NYW() + ".",
+          fact: (L) => nyFact(L, "av departementets lover og forskrifter"),
           read: "Veiledere, skjemaer og nettsider må stemme fra første dag.",
           ask: "Sjekk det som bygger på disse reglene.",
         },
@@ -723,12 +768,16 @@ function sixSurfaces() {
               {
                 id: "feil",
                 idea: 1,
-                name: () => "KI har funnet " + nf(d.faults) + " feil i reglene",
+                // What KI found is KI's, not a fact (issue #1314): forslag.js shows it in the KI block, with model and date.
+                ki: madeBy("six.json feil", "27. desember 2026"),
+                name: () => "KI har pekt på " + nf(d.faults) + " mulige feil i reglene",
                 fact: () =>
-                  nf(d.faults) + " steder i departementets regler er det en feil, for eksempel en henvisning til en opphevet lov.",
-                read: "Noen kan gi feil svar.",
+                  "KI har pekt på " +
+                  nf(d.faults) +
+                  " steder i departementets regler som kan være feil, for eksempel en henvisning til en opphevet lov. Ingen har kontrollert dem.",
+                read: "Er noen av dem feil, kan folk få feil svar.",
                 go: [
-                  "Se feilene",
+                  "Se de mulige feilene",
                   () => {
                     store.s.feil = { dep: DEP[m.d], desc: true };
                     open.keep = 1;
@@ -781,7 +830,7 @@ const LEV2 = {
   ],
   MEA = [
     ["share", "Arbeid i helse og omsorg", "% av alt arbeid", (a) => a.share, 1],
-    ["gap", "Mangler i statsbudsjettet", "% av økonomien", (a) => a.gap, 1],
+    ["gap", "Mangler i statsbudsjettet (under null er penger til overs)", "", (a) => a.gap, 1],
     ["fundpp", "Oljefondet per innbygger", "mill. kr", (a) => a.fundpp, 1],
     ["room", "Igjen etter skatt per innbygger", "tusen kr", (a) => a.room, 0],
     ["bal", "Kraft til overs", "TWh i et vanlig år", (a) => a.bal, 0],
@@ -804,6 +853,19 @@ const LEV2 = {
     ["trade_war", "Handelskrig"],
     ["warmer", "Varmere verden"],
   ];
+/* Above nought money is missing in the state budget once the rule's share of the oil fund is spent, below it money is left over (as on #simnorge,
+   sim_view.js). The words say which, so no minus sign is needed. The sign is read as the figure is shown, so 0,0 is never "til overs". */
+const gapSign = (v) => Math.sign(Math.round(v * 10)),
+  gapWord = (v) => (gapSign(v) < 0 ? "er til overs i statsbudsjettet" : "mangler i statsbudsjettet"),
+  gapRule = () => {
+    const r = SIX.sim.assumptions.flatMap((a) => a.values || []).find((x) => x.key === "fund_return")?.value;
+    return Number.isFinite(r) ? ", når " + nf(r, r % 1 ? 1 : 0) + " prosent av oljefondet er brukt" : "";
+  },
+  /* The key figure: "4,3 %" and what it means in that year */
+  gapSay = (v, y) =>
+    gapSign(v)
+      ? "av fastlandsøkonomien " + gapWord(v) + " i " + y + gapRule()
+      : "av fastlandsøkonomien: statsbudsjettet går opp i " + y + gapRule();
 const simSt = () => (store.sim ||= { plan: "base", world: "", event: "", mine: null });
 let simHeld = {};
 function simRun() {
@@ -831,18 +893,23 @@ function simRun() {
 }
 function simName() {
   const { s, P, ev } = simRun();
-  return (s.plan === "mine" ? "Din vei" : P ? P.title : "Dagens kurs") + (ev ? ", med «" + ev.title.toLowerCase() + "»" : "");
+  return (
+    (s.plan === "mine" ? "Din vei" : P ? asShown(P.title) : "Dagens kurs") +
+    (ev ? ", med «" + (EN ? asShown(ev.title) : ev.title.toLowerCase()) + "»" : "")
+  );
 }
 function simSet(k, v) {
   const { plan } = simRun(),
     next = plan.map((t) => ({ ...t }));
+  const own = SM.base(); // today's course may change on the way, so a choice put back to where it ends gives all of it again
   next.forEach((t, i) => {
     const [lo, hi] = SM.reach(next, i, k);
-    t[k] = clamp(v, lo, hi);
+    t[k] = v === own.at(-1)[k] ? own[i][k] : clamp(v, lo, hi);
   });
-  const s = simSt();
-  s.mine = SM.codeOf(next);
-  s.plan = "mine";
+  const s = simSt(),
+    code = SM.codeOf(next);
+  s.mine = code === SM.codeOf(own) ? null : code;
+  s.plan = s.mine ? "mine" : "base";
   simNew();
 }
 function simNew(quiet) {
@@ -866,7 +933,19 @@ const AS1 = {
   " ganger SSBs hovedbane": "Som SSBs hovedbane",
   " ganger i dag": "Som i dag",
 };
-const levWord = (k, v) => (v === 1 && AS1[LEV2[k][2]]) || nf(v, LEV2[k][1]) + LEV2[k][2];
+// Milliards of kroner a year. Under half a milliard it is said in millions, so that a small amount never reads as 0 (issue #1351).
+// Nothing chosen is "ingenting", and with no amount there are no words, so the line is left out.
+const MRD = " mrd. kr i året",
+  mrdYear = (v) =>
+    !Number.isFinite(v) ? "" : v <= 0 ? "ingenting" : (v < 0.5 ? nf(v * 1000, v < 0.01 ? 1 : 0) + " mill. kr" : nf(v, 1) + " mrd. kr") + " i året";
+const levWord = (k, v) => (LEV2[k][2] === MRD ? mrdYear(v) : (v === 1 && AS1[LEV2[k][2]]) || nf(v, LEV2[k][1]) + LEV2[k][2]);
+/* What is chosen, and from which year it ends up as something else */
+const planWord = (k) => {
+  const L = simRun().plan.map((t) => t[k]),
+    z = L.at(-1),
+    i = L.findLastIndex((v) => v !== z) + 1;
+  return levWord(k, L[0]) + (L[0] === z ? "" : ", " + (LEV2[k][2] === MRD ? mrdYear(z) : nf(z, LEV2[k][1])) + " fra " + simModel.TERMS[i]);
+};
 function simSurface() {
   const { START, END, YEARS } = simModel, // the first and the last year of the model
     ys = Array.from({ length: YEARS + 1 }, (_, i) => String(START + i)),
@@ -902,7 +981,7 @@ function simSurface() {
     noDep: 1,
     yearly: ys,
     from: D31(START),
-    to: D31(START + 20),
+    to: D31(END),
     min: D31(START),
     max: D31(END),
     sim: 1,
@@ -921,17 +1000,26 @@ function simSurface() {
             c,
             i,
           ];
-        };
+        },
+        [v, b] = [path[i].gap, base[i].gap],
+        pc = (x) => nf(Math.abs(x), 1) + " %";
       return [
         one("share", "av alt arbeid går til helse og omsorg", "svc"),
-        one("gap", "av økonomien mangler i statsbudsjettet", "in"),
+        [
+          pc(v),
+          gapSay(v, START + i) +
+            (Math.abs(v - b) > 1e-9 ? ". Dagens kurs: " + pc(b) + (gapSign(b) ? " " + gapWord(b) : "") : ""),
+          path.map((a) => a.gap),
+          "in",
+          i,
+        ],
         one("fundpp", "i oljefondet per innbygger", "law"),
       ];
     },
     cols: [
       { h: "Område", v: (r) => r.g },
-      { h: "Valgt nå", n: 1, wd: 230, v: (r) => simRun().plan.at(-1)[r.k], f: (r) => levWord(r.k, simRun().plan.at(-1)[r.k]) },
-      { h: "I dag", n: 1, wd: 230, v: (r) => SM.today[r.k], f: (r) => levWord(r.k, SM.today[r.k]) },
+      { h: "Valgt nå", n: 1, wd: 230, uw: ["Valgt nå i ord", (r) => planWord(r.k)], v: (r) => simRun().plan.at(-1)[r.k], f: (r) => planWord(r.k) },
+      { h: "I dag", n: 1, wd: 230, uw: ["I dag i ord", (r) => levWord(r.k, SM.today[r.k])], v: (r) => SM.today[r.k], f: (r) => levWord(r.k, SM.today[r.k]) },
       { h: "Kan velges fra", n: 1, off: 1, v: (r) => SM.LEVERS[r.k].min, f: (r) => nf(SM.LEVERS[r.k].min, 1) },
       { h: "Kan velges til", n: 1, v: (r) => SM.LEVERS[r.k].max, f: (r) => nf(SM.LEVERS[r.k].max, 1) },
     ],
@@ -947,12 +1035,13 @@ function simSurface() {
     group: (r) => r.g,
     geo: ["old", "people", "rt"],
     over: ["oil", "hydro", "grid"],
-    facts: (r) => [
-      ["Område", r.g],
-      ["Valgt nå", levWord(r.k, simRun().plan.at(-1)[r.k])],
-      ["I dag", levWord(r.k, SM.today[r.k])],
-      ["Endre", slider(r.k, "d")],
-    ],
+    facts: (r) =>
+      [
+        ["Område", r.g],
+        ["Valgt nå", planWord(r.k)],
+        ["I dag", levWord(r.k, SM.today[r.k])],
+        ["Endre", slider(r.k, "d")],
+      ].filter(([, v]) => v !== ""),
     lists: () => [],
     mark: [
       "Bygger på antakelser fra KI",
@@ -984,9 +1073,10 @@ function simSurface() {
       {
         id: "omsorg",
         idea: 1,
+        model: 1, // worked out by the model, not counted
         name: () => {
           const { base } = simRun();
-          return "Omsorgen tar " + nf(base[YEARS].share, 1) + " % av alt arbeid i " + END;
+          return "Omsorgen kan ta " + nf(base[YEARS].share, 1) + " % av alt arbeid i " + END;
         },
         fact: () => {
           const { base } = simRun();
@@ -1010,7 +1100,7 @@ function simSurface() {
 function slider(k, p) {
   const L = SM.LEVERS[k],
     v = simRun().plan.at(-1)[k],
-    o = el("output", {}, levWord(k, v)),
+    o = el("output", {}, planWord(k)),
     q = el("input", {
       type: "range",
       id: p + "-" + k,
@@ -1080,7 +1170,7 @@ function simRail() {
       "Hva om det skjer",
       [
         opt("", "Ingenting stort", !s.event),
-        ...SIX.sim.events.map((e) => opt(e.event, e.title + " (" + e.year + ")", s.event === e.event)),
+        ...SIX.sim.events.map((e) => opt(e.event, asShown(e.title) + " (" + e.year + ")", s.event === e.event)),
       ],
       0,
       (v) => (s.event = v),
@@ -1124,6 +1214,16 @@ function drawX() {
   xMoves = false;
   hitsX = [];
   const m = A.views[S.view][1];
+  try {
+    drawOne(m);
+  } catch (e) {
+    // A picture whose figures did not come says so, and the page goes on (issue #1316)
+    if (drawX.bad !== m) console.error(e);
+    drawX.bad = m;
+    $("say").replaceChildren(el("b", {}, "Bildet kunne ikke tegnes"), "Tallene det trenger, kom ikke fram. Velg et annet bilde i menyen.");
+  }
+}
+function drawOne(m) {
   m === "tree"
     ? drawTree()
     : m === "lines"
@@ -1186,6 +1286,7 @@ function squares(L, x, y, w, h) {
   return out;
 }
 function lines2(w, max, font) {
+  w = asShown(w);
   g.font = font;
   const W2 = w.split(" "),
     L = [];

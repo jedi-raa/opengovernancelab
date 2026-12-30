@@ -41,7 +41,7 @@ def test_the_figures_are_those_on_the_kommunes_own_page():
         ("drought", climate.CENTURY): "Tørkeperiodene kan bli lengre", ("snow-season", "2071-2100"): "1–3 måneder"}
     bergen, oslo = given(found, "4601"), given(found, "0301")
     assert (bergen["sea-level", "2100"], bergen["storm-surge-200", "2100"], bergen["storm-surge-upper", "2100"]) == (60, "210–230 cm", "270–290 cm")
-    assert (oslo["sea-level", "2100"], oslo["storm-surge-200", "2100"]) == (30, "240 cm") and found.notes["sea_level_models_span"]["0301"] == "0–50 cm"
+    assert (oslo["sea-level", "2100"], oslo["sea-level-span", "2100"], oslo["storm-surge-200", "2100"]) == (30, "mellom 0 og 50 cm", "240 cm") and found.notes["sea_level_models_span"]["0301"] == "0–50 cm"
     assert given(found, "5610")["flood-allowance", climate.CENTURY] == "0, 20 eller 40 %"
     assert climate.NO_SNOW in {r.text for r in found.rows} and "Ingen endring i tørkeperioder" in {r.text for r in found.rows}
 
@@ -51,7 +51,7 @@ def test_only_the_coast_has_the_sea_and_the_checks_accept_it_all():
     assert {r.region_code for r in found.rows if r.measure == climate.SEA}.isdisjoint({"4032", "5610"})
     document = common.document(found, "2026-12-24T00:00:00Z")
     assert [f for f in document["failures"] if "no word of why" not in f] == []   # the few kommuner here are fewer than 300
-    assert all(m.covers for m in found.measures if m.id in (climate.SEA, climate.SURGE_200, climate.SURGE_UPPER))
+    assert all(m.covers for m in found.measures if m.id in (climate.SEA, climate.SEA_SPAN, climate.SURGE_200, climate.SURGE_UPPER))
     assert not found.licence_verified
 
 
@@ -65,7 +65,7 @@ def test_each_figure_links_to_its_place_on_the_kommunes_page():
 
 @pytest.mark.parametrize(("old", "new"), [
     ("klimaprofil-v1", "klimaprofil-v2"), ("20 eller 40 %", "30 eller 50 %"), ("(2071–2100)", "(2041–2070)"),
-    ("høyt utslippsscenario", "lavt utslippsscenario"), ("+50\u00a0cm", "+70\u00a0cm"), ("Minst 20 mm", "Minst 30 mm"), ("Økning i årlig nedbørmengde", "Økning i nedbør om vinteren"),
+    ("(17- og 83-persentiler)", "(5- og 95-persentiler)"), ("høyt utslippsscenario", "lavt utslippsscenario"), ("+50\u00a0cm", "+70\u00a0cm"), ("Minst 20 mm", "Minst 30 mm"), ("Økning i årlig nedbørmengde", "Økning i nedbør om vinteren"),
     ("Sikkerhetsklasse F2", "Sikkerhetsklasse F4"), ("Tørkeperiodene kan bli lengre.", "Noe annet"), ("Skisesongen forkortes med", "Skisesongen forlenges med"),
     ("3–24 timer", "3–48 timer"), ('"id": "landslide"', '"id": "slides"')])
 def test_an_answer_that_has_changed_stops_the_run(old, new):
@@ -109,7 +109,7 @@ def test_the_page_says_what_to_plan_for_and_that_it_is_computed():
     code = SHOWN + "const day = d => d;" + parts + f"\nconsole.log(JSON.stringify([{json.dumps(outlook('4601'))}, {json.dumps(outlook('4032'))}, []].map(o => {{ const n = climateOf(o, 'Kommunen', [{{source: 'klimaservicesenter', retrieved_at: '2026-12-26'}}]); return n && flat(n); }})));"
     coast, inland, nothing = json.loads(run_node(code, check=True, timeout=30).stdout)
     assert "Mot slutten av århundret kan det bli 3 grader varmere i Kommunen, og falle 11 prosent mer nedbør i året." in inland and "Havet" not in inland.split("Alle klimatallene")[0]
-    assert "Havet kan stige 60 centimeter fram mot 2100, men det er svært usikkert hvor mye." in coast and "210–230 cm" in coast
+    assert "Havet kan stige 60 centimeter fram mot 2100. To av tre beregninger ligger mellom 30 og 90 centimeter." in coast and "SSP3-7.0" in inland and "210–230 cm" in coast
     for text in (coast, inland):
         assert ", hentet 2026-12-26. De er" in text and "De er ikke målt" in text and "beregnet for høye utslipp" in text and "skal høye alternativer" in text and "[Ikke validert]" in text and "undefined" not in text
     assert nothing is None

@@ -2,6 +2,8 @@
 const SSBt = (n) => ["SSB, tabell " + n, "https://www.ssb.no/statbank/table/" + n],
   HD = (k) => ["Helsedirektoratet", "https://statistikk.fhi.no/nokkel/" + k],
   KSS = ["Norsk klimaservicesenter", "https://klimaservicesenter.no/kss/klimaprofiler/kommunevise-klimaprofiler"];
+/* Three years together, from Helsedirektoratet. SSB's figure for one year is a column of its own, so the name says which this is. */
+const LOW3 = "Barn i familier med lav inntekt, tre år samlet";
 const makeMeas = () =>
   [
     ["old", "Andel som er 80 år eller eldre", "%", 1, "SSBs framskriving, hovedalternativet. 2026 er registrert.", SSBt("14746")],
@@ -30,7 +32,7 @@ const makeMeas = () =>
     ],
     [
       "fh-low-income-children",
-      "Barn i familier med lav inntekt",
+      LOW3,
       "%",
       1,
       "Under 60 prosent av medianen i landet, tre år samlet.",
@@ -46,7 +48,7 @@ const makeMeas = () =>
     ],
     [
       "fh-living-alone-75",
-      "Eldre som bor alene",
+      "Eldre som bor alene, 75 år og over",
       "%",
       1,
       "75 år og over. Å bo alene er ikke det samme som å være ensom.",

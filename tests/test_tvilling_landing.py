@@ -31,11 +31,11 @@ def test_one_who_comes_from_another_surface_gets_the_picture_of_this_one():
     assert "lands = !clean && open.seen && open.at !== A.id && !putView.hold && !open.keep;" in opened, "a saved or shared view, and a reload, keep what was there"
     assert "let k = clean || lands ? null : was;" in opened
     narrowed = code[code.index("function narrow("): code.index("function sorted()")]
-    assert re.search(r"^  wake\(\);", narrowed, re.M), "what was drawn for the surface before goes at once"
+    assert re.search(r"^  wake\(\);", narrowed, re.M), "else the journey stays on top of the next surface"
 
 
 def test_the_first_column_the_table_is_sorted_by_is_what_the_picture_shows():
-    shown = {"kommune": ("Kart", "80+ i 2026"), "tjenester": ("Område", "Regler"), "lover": ("Flater", "Står under"), "lovendringer": ("Departement", "Dag"), "skjemaer": ("Tid", "Timer i året"),
+    shown = {"kommune": ("Kart", "80+ i 2026"), "tjenester": ("Tusen mennesker", "Regler"), "lover": ("Rommene", "Står under"), "lovendringer": ("Departement", "Dag"), "skjemaer": ("Tid", "Timer i året"),
              "departement": ("Penger", "Budsjett {Y}")}
     for surface, (view, sort) in shown.items():
         first = _landing(surface)
@@ -44,8 +44,35 @@ def test_the_first_column_the_table_is_sorted_by_is_what_the_picture_shows():
     assert "sel && sel.q ? sel : vis[0]," in _file("flere-valg.js"), "Lovlab opens the rule that stands first in the table"
 
 
+def test_the_heading_over_the_people_has_its_width_when_the_page_opens_there():
+    """Services open on "Tusen mennesker", before the picture has a size: a width reckoned from the picture was nought then, and the heading a narrow column."""
+    code = _file("tidslinje.js")
+    assert '"max(160px, 100% - "' in code and "W - $(\"views\")" not in code
+
+
 def test_every_row_in_lovlab_with_what_ai_thinks_says_that_nobody_has_checked_it():
     assert """cut(r.eff, 120) + (/KI mener/.test(r.eff) ? " Ikke validert." : "")""" in _file("strommer.js")
+
+
+def test_one_scale_of_text_sizes_in_the_style_and_in_what_is_drawn():
+    """The owner on 29 December 2026: the sizes do not match between the table, the side panels and the work surface. Six sizes, whole pixels, and the few that stand in a scaled picture."""
+    root = Path(__file__).resolve().parents[1] / "site" / "tvilling" / "src"
+    odd: dict[str, set[str]] = {}
+    for sheet in root.glob("stil-*.css"):
+        for selector, rule in re.findall(r"([^{}]*)\{([^{}]*)\}", re.sub(r"/\*.*?\*/", "", sheet.read_text("utf-8"), flags=re.S)):
+            for size in re.findall(r"font-size: ([^;]+);", rule):
+                if not re.match(r"var\(--t[1-6]\)|inherit|0\b|1em", size):
+                    odd.setdefault(size, set()).add(re.sub(r"\s+", " ", selector).strip())
+    assert odd == {"9px": {"#rlv button::after"}, "9.5px": {".kbr text"}, "11.5px": {".lnb text"}, "46px": {".ppi.ok"}}
+    drawn = {size for part in root.glob("*.js") for size in re.findall(r"[ \"](\d+(?:\.\d+)?)px system-ui", part.read_text("utf-8"))}
+    assert drawn <= {"11", "12", "13", "14", "16"}, drawn
+
+
+def test_a_drawing_has_the_points_the_screen_has():
+    root = Path(__file__).resolve().parents[1] / "site" / "tvilling" / "src"
+    code = {name: (root / name).read_text("utf-8") for name in ("pyramide.js", "folk.js", "om.js")}
+    assert 'box: "device-pixel-content-box"' in code["om.js"] and "[pic.width, pic.height] = dots(pic);" in code["pyramide.js"]
+    assert "g.drawImage(c, i / DPR, j / DPR, c.width / DPR, c.height / DPR);" in code["folk.js"], "a sign stands on whole points, or the browser smooths it"
 
 
 def test_the_groups_can_be_drawn_before_anything_in_them_has_changed():
@@ -59,7 +86,7 @@ const A = { id: "tvillingen", kinds: [["Lov", "law"], ["Forskrift", "reg"]] }, S
 const vis = [0, 0, 1].map((kind, i) => ({ id: "r" + i, kind, hits: [5], size: 1, name: "n" })), nf = String, bY = (w) => w, el = () => ({}), $ = () => ({ replaceChildren() {} }), rgba = () => "", moneyOnly = () => false,
   lit = (r) => r.hits.some((h) => h <= S.t), squares = (L) => L.map((o, i) => ({ o, x: i * 300, y: 64, w: 300, h: 300 })), toward = (k, v) => v, write = (w) => drawn.add(w), growth = () => 0, clamp = (v) => v, lines2 = (w) => [w];
 let tiles = [], labels = [], hitsX = [];
-""" + code[code.index("function drawTree() {"): code.index("\n}\n") + 3] + """
+""" + code[code.index("const cutTo = "): code.index("\n}\n") + 3] + """
 drawTree();
 console.log(JSON.stringify([...drawn]));""")
     assert done.returncode == 0, done.stderr[-700:]

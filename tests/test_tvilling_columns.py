@@ -14,17 +14,28 @@ from node_script import run_node
 SRC = Path(__file__).resolve().parents[1] / "site" / "tvilling" / "src"
 # file: the headings whose column AI filled ("ki") or a program found ("pr"), as they stand in the code, and how many times.
 AI = {
+    "krav.js": {'"Hvor fast er kravet?"': 1, '"Hva som er annerledes"': 1},
+    "borger.js": {'"Lite fornøyd med livet"': 1, '"Feil funnet av KI"': 1},
     "flater.js": {'bY("Kroner i {Y}")': 1, '"Tjenester"': 1},
-    "temaer.js": {'"Største brukergruppe"': 2, '"Brukere til 2040"': 2, '"Området koster"': 1, '"Regnskapsområde"': 1, '"Tjenester på nettsiden"': 1, "s": 1},
-    "samme-tid.js": {'"Tema"': 1, '"Tjenester bak"': 1, '"KI spør"': 1},
+    "temaer.js": {'"Mulige plikter for kommuner"': 2, '"Største brukergruppe"': 2, '"Brukere til 2040"': 2, '"Området koster"': 1, '"Regnskapsområde"': 1, '"Tjenester på nettsiden"': 1, "s": 1},
+    "samme-tid.js": {'"Tema"': 1, '"Tjenester bak"': 1, '"Mulige plikter"': 1, '"KI spør"': 1},
     "strommer.js": {'"Tjenester"': 1, '"Feil funnet av KI"': 1},
     "roller.js": {"h": 1},   # the four roles
     # PCOL is "Hos valgt kommune" and OCOL "Rollen til valgt organ" (hvem-hvor.js)
     "rader.js": {'"Tema"': 1, "PCOL": 1},
     "hvem-hvor.js": {"OCOL": 1, '"Offentlige organer"': 1, '"Tema"': 1, "PCOL": 1},
 }
-FOUND = {"strommer.js": {'"Kan angå kommuner"': 1}, "temaer.js": {'"Mulige plikter for kommuner"': 2}, "samme-tid.js": {'"Mulige plikter"': 1},
-         "rader.js": {'"Endrer"': 1, '"Kan angå kommuner"': 1}, "hvem-hvor.js": {'"Brukergrupper"': 1}}
+# AI's own words and scores on a surface that is AI's: under the table they have the model and the day of that surface, not those of the whole page.
+OWN = {
+    # Issue #1399: the counts the burden is made of, the hours and the proposal stood without a mark beside sums that had one.
+    "borger.js": {f'"{h}"': 1 for h in ("Livsfase", "Valgt av", "Byrde for én", "Forslaget", "Skjemaer", "Organer", "Oppgis på nytt", "Sjekkes dobbelt", "Byrde i året", "Timer i året", "Koordineringer",
+                                        "Skjemaer i året", "Overleveringer i året", "Dobbeltsjekk i året", "Tjenester", "Lover og forskrifter")},
+    "forbedring.js": {'"Steg i året"': 1, '"Vekt"': 1},
+    "forbedring-sak.js": {'"Hvordan den henger sammen"': 1},
+    "strommer.js": {'"Hva saken er"': 1},
+}
+FOUND = {"flater.js": {'"Departement"': 1}, "strommer.js": {'"Kan angå kommuner"': 1}, "temaer.js": {'"Mulige plikter for kommuner"': 2}, "samme-tid.js": {'"Mulige plikter"': 1},
+         "rader.js": {'"Endrer"': 1, '"Kan angå kommuner"': 1}, "hvem-hvor.js": {'"Brukergrupper"': 1}, "forenkling.js": {'"Hva er funnet"': 1, '"Tegn på samme regel"': 1}}
 
 
 def _code(name: str) -> str:
@@ -34,15 +45,15 @@ def _code(name: str) -> str:
 
 def _columns(code: str) -> list[tuple[str, str]]:
     """Each column's heading and what is said of it: from where it begins to where the next one does."""
-    starts = [(m.start(), m[1] or m[2]) for m in re.finditer(r'\b(?:num1|kc|n2|dy)\( ?("[^"]*")|[{,] h: (bY\("[^"]*"\)|"[^"]*"|\w+)', code)]
+    starts = [(m.start(), m[1] or m[2]) for m in re.finditer(r'\b(?:num1|kc|n2|dy|num|many)\( ?("[^"]*")|[{,] h: (bY\("[^"]*"\)|"[^"]*"|\w+)', code)]
     return [(name, code[at:end]) for (at, name), (end, _) in zip(starts, [*starts[1:], (len(code), "")], strict=False)]
 
 
-def _marked(mark: str) -> dict[str, dict[str, int]]:
+def _marked(mark: str, value: int = 1) -> dict[str, dict[str, int]]:
     out: dict[str, dict[str, int]] = {}
     for path in sorted(SRC.glob("*.js")):
         for name, said in _columns(_code(path.name)):
-            if re.search(rf"\b{mark}: 1\b", said):
+            if re.search(rf"\b{mark}: (?:{value}\b|dutyKi\(\))", said):   # the count of duties is AI's where AI found some of it (issue #1264)
                 out.setdefault(path.name, {}).setdefault(name, 0)
                 out[path.name][name] += 1
     return out
@@ -52,6 +63,7 @@ def test_the_columns_ai_or_a_program_filled_are_marked_each_by_name():
     """Parts come in over several pull requests: a file that is not here yet is not asked about."""
     here = {p.name for p in SRC.glob("*.js")}
     assert _marked("ki") == {f: names for f, names in AI.items() if f in here}
+    assert {f: names for f, names in _marked("ki", 2).items() if f in OWN} == {f: names for f, names in OWN.items() if f in here}
     assert _marked("pr") == {f: names for f, names in FOUND.items() if f in here}
 
 
@@ -62,6 +74,7 @@ def test_a_column_copied_to_another_surface_keeps_what_it_says_of_itself():
     assert copy[: copy.index("}); for (const s of U)")] == (
         "via = (s, R) => share.forEach((c) => { if (!has(s, c.h)) s.cols.push({ ...c, role: undefined, t: undefined, mo: undefined, off: 1, "
         "v: (r) => { const d = R(r); return d ? c.v(d) : null; }, "
+        "...(c.uw ? { uw: [ c.uw[0], (r) => { const d = R(r); return d ? c.uw[1](d) : null; }, ], } : {}), "   # the word beside a number, for the spreadsheet (issue #1321)
         'f: (r) => { const d = R(r); return d ? (c.f ? c.f(d) : c.v(d) == null ? "–" : nf(c.v(d))) : "–"; }, }); ')
     if (SRC / "rader.js").is_file():
         assert _code("rader.js").count("ki: c.ki, pr: c.pr,") == 2
@@ -76,12 +89,13 @@ YEARS = {
         # the first year the budget has the tax from companies apart from people's, said on the picture that year
         '"Skilt ut i 2019"',
         # the three years of Statistics Norway's occupations
-        '"2023"', '"2024"', '"2025"', '" siden 2023"', '"Endring siden 2023"', '" milliarder kroner i administrasjon i 2025."', '" årsverk i 2025."',
+        '"2023"', '"2024"', '"2025"', '" siden 2023"', '"Endring siden 2023"', '" milliarder kroner i administrasjon i 2025."', '" årsverk i 2025. KI har valgt hvilke yrker som hører til."',
         '" administrative yrker har økt mer enn 20 prosent siden 2023. All administrasjon økte "',
         '" årsverk i stat, fylker og kommuner i 2025. All administrasjon koster "',
-        # when AI wrote it, and the name of a source with its address
-        '"27. desember 2026"', '"Statsbudsjettet 2027"',
-        '"https://www.stortinget.no/no/Saker-og-publikasjoner/Vedtak/Vedtak/Sak/?did=40037588&p=200447"',
+        # where the occupations are from, and which years
+        '"SSB tabell 11418 og 09174, 2023–2025. Kronene per yrke er vårt regnestykke: lønnskostnaden i staten og i kommunene er delt på yrkene etter årsverk og gjennomsnittslønn. SSB holder tilbake små yrker, så årsverkene er litt for få. SSB merker de siste årene i 09174 som foreløpige. KI har sortert yrkene i grupper."',
+        # when AI wrote it (each ministry's decision in Stortinget comes from the data: issue #1310)
+        '"29. desember 2026"',
     },
     # Statistics Norway's population: registered in 2026, projected after it
     "temaer.js": {
@@ -90,6 +104,13 @@ YEARS = {
         '"Endringen i den samme gruppen fram til 2040, hvis hver alder bruker tjenesten som i dag. SSBs framskriving."',
         '"Den største gruppen som bruker en tjeneste loven regulerer, i 2026. SSBs brukertall, og bare for noen store tjenester. Samme person kan være talt flere '
         'ganger på sykehus. KI har koblet lovene til tjenestene."',
+    },
+    "krav.js": {
+        # the acts are read from this year on (docs/contract), the day AI wrote the rows, and the editions of the ministry's table that could not be fetched
+        '"30. desember 2026"',
+        '"Krav i lov, forskrift og rundskriv, rapportering til staten, og det som er endret siden 2024."',
+        '"Tabellen viser alle krav Stortinget har endret siden 2024, de nyeste først. Trykk på en stolpe i bildet for å se kravene bak den."',
+        '"Tabellene for 2025 og 2026 er ikke med, fordi vi ikke har fått hentet dem."',
     },
     "start.js": set(), "detaljer.js": set(), "bildet.js": set(), "grunn.js": set(),
     "kart-tall.js": {
@@ -104,12 +125,12 @@ YEARS = {
     # when AI tied the solutions to the services, and the month of KS Digital's own list
     "losninger.js": {
         '"28. desember 2026"',
-        '"KS Digitals nettsider og oversikt fra august 2026, GitHub, Felles datakatalog, Altinn og prototypene våre. KI har koblet løsningene til tjenestene."',
+        '"Oppgaveregisteret, Altinns ressursregister, Digdirs oversikt over fellesløsninger, KS Digitals nettsider og oversikt fra august 2026, GitHub, Felles datakatalog og prototypene våre. KI har koblet løsningene til tjenestene."',
     },
     "vindu.js": {'"forskrift/2013-10-15-1214"', '"forskrift/2020-06-22-2122"'},   # two regulations by their numbers
     # when AI wrote the questions on this page; and what is said of the data's own marks when om.json has none ("desember 2026", and in the files below)
     "forslag.js": {'"28. desember 2026"', '"desember 2026"', '"http://www.w3.org/2000/svg"'},   # when AI wrote it
-    "bilde-tabell.js": set(),
+    "bilde-tabell.js": set(), "forbedring.js": set(), "forbedring-vekter.js": {'"2026-12-29"'}, "forbedring-sak.js": {'"http://www.w3.org/2000/svg"'}, "senere.js": {'"29. desember 2026"'},
     "tabell.js": {'"1999-12-31"', '"Før 2000"'},   # a choice of period
     # the periods one can choose: of the model, the projection, the occupations and all paid work
     "tilstand.js": {
@@ -132,7 +153,15 @@ YEARS = {
     "pyramide.js": set(),
     # the days AI found the faults, wrote the drafts and made the assumptions, and the year the climate act counts cuts in emissions from
     "strommer.js": {'"Kutt i utslipp siden 1990"', '"27. desember 2026"'},
-    "flere-valg.js": set(), "roller.js": set(), "verktoy.js": set(),
+    "flere-valg.js": set(), "roller.js": set(), "reise.js": set(), "reise-rom.js": set(), "reise-hus.js": set(), "reise-folk.js": {'"http://www.w3.org/2000/svg"'},
+    "liv-data.js": set(), "liv-elv.js": set(), "liv-byrde.js": set(), "liv-proto.js": set(), "borger.js": set(), "livskvalitet.js": {'"http://www.w3.org/2000/svg"'}, 
+    # the laws by their own names in Lovdata's packs
+    "liv-full.js": set(),
+    "liv-dod.js": {f'"{law}"' for law in ("l1935-06-07-2", "l1996-06-07-32", "l2005-06-03-37", "l2019-06-14-21")},
+    "liv-hjelp.js": {f'"{law}"' for law in ("f1997-04-15-318", "f1997-04-15-320", "f1997-04-15-322", "f1997-04-18-337", "f2011-12-16-1256", "f2014-05-16-648", "f2014-06-25-865", "f2016-03-18-264")},
+    "liv-sykt.js": {f'"{law}"' for law in ("l1997-02-28-19", "l2011-06-24-30", "l1999-07-02-63", "l1999-07-02-64", "f2015-06-25-793", "f2011-12-16-1256", "f2003-03-07-290")},
+ "liv.js": {'"http://www.w3.org/2000/svg"'},
+    "verktoy.js": set(),
     # when AI tied the services to the pages and rules and found the faults, and the year of the projection the kommuner plan for
     "kommune.js": {'"http://www.w3.org/2000/svg"', '"27. desember 2026"', '"2040"', '" % til 2040"', '"er 80 år eller eldre i 2040, "'},
     "samme-tid.js": {'"http://www.w3.org/2000/svg"'},
@@ -149,6 +178,8 @@ YEARS = {
     "flere-bilder.js": {f'"{number}"' for number in (
         "2005-06-17-64", "2023-06-09-30", "2003-07-04-84", "2024-03-08-9", "2021-06-18-97", "2011-06-24-30", "1999-07-02-63", "1999-07-02-61", "1999-07-02-62")},
     "kart-filter.js": set(),
+    "forenkling.js": {'"29. desember 2026"'},   # when AI wrote the proposals
+    "sprak.js": {'" (Claude Opus 5.6, December 2026). Not validated, and some texts are still in Norwegian. The Norwegian text applies."'},   # when AI translated the page
     # the same column names, and the day AI wrote the questions
     "sporsmal.js": {
         '"18–66 år i 2040"', '"28. desember 2026"', '"80+ i 2026"', '"80+ i 2040"', '"Brukere til 2040"', '"Folketall til 2040"', '"Innbyggere 2026"', '"Under 18 år i 2026"', '"Under 18 år i 2040"',
@@ -229,7 +260,7 @@ def test_a_layer_on_the_map_says_when_it_was_read():
     assert 'el("div", {}, "Kartet: ", out(src[1], src[0]), ". ", lagRead(k))' in layers and "lagRead(o.k)" in layers
     assert "dayRead(fare[code]?.read || MAP.read)" in page and 'lagRead("flood")' in page
     # where the days come from, and what is said when a layer did not come
-    assert 'lagRead = (k) => dayRead(HAZ4.includes(k) ? MAP?.read : ABOUT?.outside_files?.["lag-" + k + ".json"] || ABOUT?.outside_read_on);' in layers and "read: m.read," in page
+    assert 'dayRead(HAZ4.includes(k) ? MAP?.read : ABOUT?.outside_files?.["lag-" + k + ".json"] || ABOUT?.outside_read_on);' in layers and 'lagEd(ABOUT?.outside_editions?.["lag-" + k + ".json"])' in layers and "read: m.read," in page
     assert 'NOLAG.has(k) ? "Dette laget kom ikke fram. Slå det av og på for å prøve igjen. " : "Henter … "' in layers and "NOLAG.add(k);" in layers
     state = _code("tilstand.js")   # what is missing is named with its source, and with a reason only when the build has one
     assert 'm.what + (m.source ? " (" + m.source + ")" : "")' in state and '(layers ? " kartlag" : " kartlag og tall")' in state and '/lag-(?!ref|folk)|krets-|farekart/.test(m.file || "")' in state   # those two are figures
@@ -244,8 +275,9 @@ WINDOWS = {
     "hvem-hvor.js": {"org": "ki"},
     "kommune.js": {"tema": "ki", "kmreg": "ki"},
     # "": what is downloaded is a source's own figures and texts. What AI wrote or tied stands in the window with its own mark.
-    "vindu-innhold.js": {"law": "", "svcid": "", "formid": "", "svc": "ki", "form": "", "feil": "ki", "bill": "", "sol": "ki", "lab": "ki", "row": "ki"},
-    "samme-tid.js": {"sted": "", "kret": "", "byd": "", "tall": "", "lok": "", "uts": ""},
+    "vindu-innhold.js": {"law": "", "svcid": "", "formid": "", "svc": "ki", "form": "", "feil": "ki", "bill": "", "sol": "ki", "lab": "ki", "qol": "lkWin", "row": "ki"},
+    "forbedring.js": {"forb": "ki"},
+    "samme-tid.js": {"sted": "", "kret": "", "byd": "", "tall": "", "ramme": "", "lok": "", "uts": ""},
 }
 
 
@@ -263,6 +295,9 @@ def test_what_is_downloaded_from_a_window_says_what_ai_made():
         assert set(windows) == set(WINDOWS.get(path.name, {})), f"{path.name}: {sorted(windows)}"
         for window, code in windows.items():
             who = WINDOWS[path.name][window]
+            if who == "lkWin":   # made in livskvalitet.js: SSB's figures, tied to events and rules by AI
+                assert "return lkWin(x);" in code and "ai: [0, HOWQ, LDAY]," in _code("livskvalitet.js")
+                continue
             by_ai = who == "ki"
             assert bool(re.search(r'\bname: [^{}]{1,60}, ai: (?:[VZ]\.mark,|r\.ai \? Z\.mark|\[ ?"", (?:r\.side === "out" \? )?"[^"]{30,})', code)) == by_ai, f"{path.name}: {window}"
             assert who != "pr" or (code.count('norske_regler_koblet_av: "Et program. Ikke validert."') == 1 and code.count("Et program har funnet hvilke norske regler de berører. Ikke validert.") == 1)
@@ -301,7 +336,7 @@ def test_the_pictures_of_people_and_services_say_that_ai_chose_the_reckoning():
     more, folk = _code("flere-bilder.js"), _code("folk.js")
     assert 'sayMark = (what, how) => el("span", { class: "saym" }, kib(what), how ? el("small", { class: "kiw how" }, how) : null),' in more
     assert 'folkMark = () => (A.sim ? "" : sayMark("KI har valgt regnemåten. Tallene er SSBs.", HOW));' in more, "in SIM Norge the surface itself says it"
-    assert 'HOW = "KI har valgt regnemåten: hver alder bruker det samme som i hele landet i dag.",' in more, "what AI chose, in the words one sees"
+    assert 'HOW = "KI har valgt regnemåten: hver alder bruker det samme som i hele landet i dag, og én koster det samme som i snitt i hele landet.",' in more, "what AI chose, in the words one sees"
     said = {name: code[code.index(f"function {name}()"):] for name, code in (("drawCalc", more), ("drawCross", more), ("drawWeave", more), ("drawWork", more), ("folkLayout", folk))}
     marks = {"drawWeave": 'sayMark( "KI har koblet tjenestene til lovene og valgt regnemåten. Tallene er SSBs, og lovene er Lovdatas.", "KI har koblet lovene til tjenestene og valgt regnemåten.", ), );',
              "drawWork": 'sayMark( "KI har valgt regnemåten for årene etter " + last + ". Tallene fram til " + last + " er SSBs.", "KI har valgt regnemåten etter " + last + ".", )'}
@@ -350,10 +385,13 @@ def test_what_is_copied_out_of_the_table_says_what_ai_and_programs_made():
     if not (SRC / "pyramide.js").is_file():
         pytest.skip("comes with a later part")
     code = _code("pyramide.js")
-    assert 'BYAI = " (laget av KI, ikke validert)", headW = (c) => c.h + (c.ki ? BYAI : c.pr ? " (funnet av et program, ikke validert)" : "");' in code
+    assert 'BYAI = " (laget av KI, ikke validert)", prOn = (c, rows) => c.pr && (!c.prIf || rows.some(c.prIf)), headW = (c, rows) => c.h + (c.ki ? BYAI : prOn(c, rows) ? " (funnet av et program, ikke validert)" : "");' in code
     text, sheet = code[code.index("function context()"): code.index("const HOMEURL")], code[code.index("function sheet()"): code.index("const PANE = ")]
-    for part in (text, sheet):
-        assert part.count("V.map(headW)") == 1 and 'r.name + (r.ai && !A.mark ? BYAI : "")' in part and ".map((c) => c.h)" not in part
+    # The spreadsheet adds the unit to the heading and then gives it to headW, and so does a word beside a number (issue #1321)
+    assert 'headU = (c, rows) => { const u = colUnit(c); return headW(u && !c.h.toLowerCase().includes(u.toLowerCase()) ? { ...c, h: c.h + ", " + u } : c, rows); };' in code
+    assert sheet.count("V.flatMap((c) => [headU(c, L), ...(c.uw ? [headW({ ...c, h: c.uw[0] }, L)] : [])])") == 1
+    for part, heads in ((text, "V.map((c) => headW(c, L))"), (sheet, "V.flatMap((c) => [headU(c, L)")):
+        assert part.count(heads) == 1 and 'r.name + (r.ai && !A.mark ? BYAI : "")' in part and ".map((c) => c.h)" not in part
         assert 'A.mark[1] + " " + kiWords(A.mark[2] || undefined, A.mark[3])' in part, "a surface AI filled whole"
     assert '["Det som er merket KI: " + kiWords(WHEN, MIXED)]' in sheet and '" + MIXED + ") og ikke validert av et menneske.' in text
     folk = code[code.index("function folkTable()"): code.index("function sheet()")]
@@ -383,7 +421,7 @@ def test_the_model_says_which_years_it_has():
     if not (SRC / "strommer.js").is_file():
         pytest.skip("comes with a later part")
     code = _code("strommer.js")
-    for said in ("KI har funnet feilene og skrevet forslagene. Ingen jurist har sett på dem.", "KI har skrevet forslagene. Ingen jurist har lest dem.", "boenheter én gang, mener KI"):
+    for said in ("KI har pekt på de mulige feilene og skrevet forslagene. Ingen jurist har sett på dem.", "KI har skrevet forslagene. Ingen jurist har lest dem.", "boenheter én gang, mener KI"):
         assert code.count(said) == 1
     assert "const { START, END, YEARS } = simModel," in code and "length: YEARS + 1 }" in code
     for name in ("strommer.js", "flere-valg.js"):
@@ -441,8 +479,9 @@ def test_what_ai_tied_together_for_a_kommune_says_so_where_it_stands():
         pytest.skip("comes with a later part")
     desk, side = _code("kommune.js"), _code("samme-tid.js")
     for what in ("KI har koblet sidene og reglene til tjenestene og temaene. Tallene er kildenes egne.", "KI har koblet sidene til tjenestene.", "KI har koblet reglene til tjenestene.",
-                 "KI har koblet reglene til tjenestene. Et program har funnet de mulige pliktene.", "KI har koblet tallene til lovene. Tallene er kildenes egne."):
+                 "KI har koblet tallene til lovene. Tallene er kildenes egne."):
         assert desk.count(f'kib("{what}", WHEN, MIXED)') == 1, what
+    assert desk.count('kib("KI har koblet reglene til tjenestene. De mulige pliktene er " + dutyBy(), WHEN, MIXED)') == 1   # who found them, and when (issue #1264)
     assert 'kib("KI har koblet tallet til loven.", WHEN, MIXED), " Kravet står i "' in side
     assert 'row("a-s-" + DATA.services[j][4], 1, r.name, { ai: 1,' in side
     assert 'kib("KI har funnet feilen. Ordene fra loven er hentet fra kilden.", ...madeBy("six.json feil", "27. desember 2026"))' in desk
@@ -499,7 +538,7 @@ def test_a_small_gap_to_the_others_is_not_nought():
     if not (SRC / "kommune.js").is_file():
         pytest.skip("comes with a later part")
     assert 'pc = (x) => sg(x) + " %",' in _code("samme-tid.js"), "sg goes through nf, which never writes nought for something"
-    assert 'g[1] == null ? "ikke oppgitt" : g[1] ? (g[1] > 0 ? "+" : "−") + krn(Math.abs(g[1]) * 1000) : "nei"' in _code("kommune.js")
+    assert 'g?.[1] == null ? "ikke oppgitt" : g[1] ? (g[1] > 0 ? "+" : "−") + krn(Math.abs(g[1]) * 1000) : "nei"' in _code("kommune.js")
 
 
 def test_the_grant_for_each_resident_is_the_grant_divided():
@@ -519,7 +558,7 @@ def test_the_marks_get_their_models_and_dates_from_the_data():
     read, years, surfaces = (start.index(what) for what in ('[WHEN, MIXED] = madeBy("data.json services", WHEN, MIXED);', "[QS, GMAP, ASET, ASRT].forEach(fillYears);", "U = surfaces()"))
     assert start.index("ABOUT = await aboutFile; if (ABOUT?.law_read_to) setToday(ABOUT.law_read_to);") < read < years < surfaces, "the day, the marks and the years are there before the first surface"
     asked = {part for path in SRC.glob("*.js") for part in re.findall(r'madeBy\( ?"([^"]+)"', _code(path.name))}
-    assert asked == {"data.json services", "six.json feil", "six.json lab.laws", "six.json sim.assumptions", "six.json sol", "win.json tj.app", "lag-kabel.json links"}
+    assert asked == {"data.json services", "six.json feil", "six.json lab.laws", "six.json sim.assumptions", "six.json sol", "win.json tj.app", "lag-kabel.json links", "kom.json duty", "data.json occupations", "krav.json ", "forenkling.json proposals", "forenkling.json signs"}
     if not shutil.which("node"):
         pytest.skip("no node")
     source = (SRC / "forslag.js").read_text("utf-8")
@@ -578,13 +617,24 @@ def test_a_file_that_did_not_come_is_said():
 
 # How many times each part says in words, where it stands, that AI made something. One that goes is a mark that is lost.
 SAID = {
-    "detaljer.js": 2,
+    "krav.js": 2,
+    "forbedring-sak.js": 1,
+    "detaljer.js": 3,
     "flere-bilder.js": 5,
     "flere-valg.js": 3,
+    "forenkling.js": 1,   # one function that makes the mark over the analysis and over the proposal
     "forslag.js": 4,
     "kommune.js": 12,
     "om.js": 3,
     "pyramide.js": 1,
+    "reise-folk.js": 5,
+    "liv.js": 7,
+    "liv-byrde.js": 2,
+    "livskvalitet.js": 1,
+    "losninger.js": 1,
+    "liv-proto.js": 1,
+    "liv-full.js": 1,
+    "reise.js": 7,
     "roller.js": 4,
     "samme-tid.js": 3,
     "tilstand.js": 1,
@@ -615,7 +665,8 @@ def test_the_mark_beside_a_picture_is_there_on_a_small_screen():
         for names, rule in re.findall(r"([^{}]*)\{([^{}]*)\}", re.sub(r"/\*.*?\*/|\s+", " ", sheet.read_text("utf-8"), flags=re.S)):
             if re.search(r"\.(?:kib|kig|kiw|saym|kim)\b|#kip\b", names) and hides.search(rule):
                 found.add(re.sub(r"\s+", " ", names).strip())
-    assert found == {".saym .how", "#say:has(.saym) > :not(.saym)", "td .kiw, .omk .kiw", "#say:has(.saym), .folk #say:has(.saym)"}
+    # And one rule that hides a button so that the mark beside the picture can stand there.
+    assert found - {"#stage:has(#say .saym) #hva:not([hidden])"} == {".saym .how", "#say:has(.saym) > :not(.saym)", "td .kiw, .omk .kiw", "#say:has(.saym), .folk #say:has(.saym)"}
     assert "#lead, .omd footer { flex-wrap: wrap;" in style, "the summary over a ministry stands beside its sign, with the words under both"
 
 
@@ -651,3 +702,192 @@ dropLags(); console.log(JSON.stringify([none, unread, ...now()]));"""
     boot = _code("om.js")
     assert boot.index("ABOUT = await aboutFile;") < boot.index("dropLags();") < boot.index("U = surfaces()"), "before the first surface asks which layers it opens with"
     assert "if (on && !ov(k)) return;" in _code("kart-filter.js") and 'k === "grid" && ov("kabel") &&' in _code("kart-filter.js") and "new Set(A.over.filter(ov))" in _code("tilstand.js")
+
+
+def _piece(name: str, start: str, end: str) -> str:
+    text = (SRC / name).read_text("utf-8")
+    at = text.index(start)
+    return text[at:text.index(end, at) + len(end)]
+
+
+def _upto(name: str, begins: str, ends: str) -> str:
+    return _piece(name, begins, ends)[: -len(ends)]
+
+
+def _run(program: str) -> object:
+    if not shutil.which("node"):
+        pytest.skip("no node")
+    done = run_node(program, timeout=30)
+    assert done.returncode == 0, done.stderr
+    return json.loads(done.stdout)
+
+
+def test_a_share_changes_by_percentage_points_and_nothing_is_reckoned_from_below_nought():
+    code = _piece("samme-tid.js", "const sinceOf =", "\n};")
+    said = _run(code + """
+      console.log(JSON.stringify([sinceOf([-1, 0.5], true), sinceOf([0, 2], true), sinceOf([-1, 0.5], false), sinceOf([0, 2], false),
+        sinceOf([100, 150], false), sinceOf([null, 2], true), sinceOf([], false)]));""")
+    assert said == [1.5, 2, None, None, 50, None, None]
+    assert '" prosentpoeng"' in _code("samme-tid.js")
+
+
+def test_a_sign_on_the_map_is_said_in_the_unit_of_its_layer():
+    code = _piece("kart.js", "const VSAY =", "VSAY[o.k];")
+    said = _run("const nf = (n, d = 0) => n.toFixed(d);" + code + """
+      console.log(JSON.stringify([["skole", 451], ["bhg", 40], ["tilf", 5600], ["farm", 780], ["hydro", 12.5], ["wind", 90]].map(([k, v]) => vSay({ k, v }))));""")
+    assert said == ["451 elever", "40 barn", "5600 plasser", "780 tonn", "12.5 MW", "90.0 MW"]
+    assert "o.v && VSAY[o.k]" in _code("kart.js"), "a fire station has no figure"
+
+
+def test_every_year_on_the_map_is_a_class_of_its_own_and_the_oldest_stands_out():
+    code = _piece("olje.js", "      const u = [...new Set(all)],", "String(u[0]);")
+    step = _piece("olje.js", "step = (v) => {\n      const b = m().breaks;\n      if (v == null)", "\n    };")
+    said = _run("""
+      const classes = (all) => { const m = {};""" + code + """
+        return m; };
+      const out = [[2022, 2022, 2023, 2024, 2025, 2025, 2026], [2024, 2025], [2018, 2019, 2022, 2023, 2024, 2025]].map((all) => {
+        const M = { ...classes(all), unit: "år" }, m = () => M; const """ + step + """
+        return [M.first, all.map(step), step(null)];
+      });
+      console.log(JSON.stringify(out));""")
+    assert said == [
+        ["2022", ["m5", "m5", "m4", "m3", "m2", "m2", "m1"], "m0"],
+        ["2024", ["m5", "m4"], "m0"],
+        ["2021 eller før", ["m5", "m5", "m4", "m3", "m2", "m1"], "m0"],
+    ]
+    assert '6 - i : i' in _code("kart.js"), "the legend turns the colours the same way"
+
+
+def test_a_kommune_alone_in_its_group_is_shown_with_others():
+    code = _piece("hvem-hvor.js", "const kgOf =", "\n};")
+    said = _run("""
+      const ORG = { kg: { "0301": 13, 4601: 12, 5001: 12, 4216: 1, 4217: 1 } },
+        DATA = { kom: { rows: [["0301", "", "", 700], ["4601", "", "", 290], ["5001", "", "", 210], ["4216", "", "", 5], ["4217", "", "", 6]] } };
+      """ + code + """
+      console.log(JSON.stringify(["0301", "4601", "4216"].map(kgOf)));""")
+    assert said == [12, 12, 1]
+    everywhere = " ".join(_code(p.name) for p in SRC.glob("*.js"))
+    assert "=== ORG.kg[S.place]) return" not in everywhere and "=== ORG.kg[c])" not in _code("flere-valg.js")
+    assert '"midt blant de " + nf(L.length) + " i utvalget i "' in _code("olje.js"), "the middle of some kommuner is not the middle of the country"
+
+
+def test_only_what_kommuner_do_is_counted_as_found_at_a_kommune():
+    code = _piece("kommune.js", "const svcOf =", "\n};")
+    said = _run("""
+      const KOM = { stid: ["a", "b", "c", "d"], page: [[0, 1], [1]], form: [[0, 2], []] },
+        DATA = { services: ["a", "b", "c", "d"].map((s) => [0, 0, 0, 0, s]) },
+        surf = () => ({ rows: [0, 1, 2, 3].map((kind) => ({ kind })) });
+      """ + code + """
+      console.log(JSON.stringify([svcOf(0), svcOf(1)]));""")
+    assert said == [2, 0]
+
+
+def test_the_economy_begins_with_savings_result_and_debt_and_has_the_cost_of_every_service():
+    side = _code("samme-tid.js")
+    assert 'ECON1 = ["sparepenger", "driftsresultat", "gjeld"]' in side and "order: (r) => (ECON1.includes(r.fid)" in side
+    assert 'id.startsWith("brukt-") && T.n !== ECON ? [T.n, ECON] : [T.n]' in side
+    assert "v: A.order ||" in _code("tilstand.js") and 'k.sort === "*" ? -2' in _code("tilstand.js")
+
+
+def test_the_buildings_in_a_zone_are_named_with_the_way_to_them():
+    code = _piece("kart.js", "const inZone =", "\n}\n")
+    said = _run("""
+      const LAYERS = [["flood", "Flom"], ["clay", "Kvikkleire"]], el = (t, o, w) => w, mapTo = () => 0,
+        MAP = { in: [[1, 2, "Skole", "1", ["flood", "clay"]], ...[1, 2, 3, 4].map(() => [1, 2, "Skole", "2", ["flood"]])] },
+        fare = { 3: { places: [{ name: "Skole: A", h: { flood: "in" } }, { name: "Skole: B", h: { flood: "open" } }] } };
+      """ + code + """
+      console.log(JSON.stringify(["1", "2", "3"].map(zoneSpots)));""")
+    assert said == [["Skole (flom og kvikkleire)"], [], ["Skole: A (flom)"]]
+
+
+def test_a_bill_that_is_voted_on_is_not_one_the_reader_can_still_influence():
+    """A tester, 29 December 2026: a bill voted on 11 December stood among those still open, and two the committee had finished stood as "I komité"."""
+    steps = [[["SENDT", 10, "Komitebehandling"], ["VOTLOV1", 20, "Første behandling"]],
+             [["VOTLOV1", 20, "Første behandling"], ["PLBEH2", 40, "Andre behandling"]],
+             [["SENDT", 10, "Komitebehandling"], ["AVGITT", 20, "Komitebehandling"], ["PLBEHS", 40, "Første behandling"]],
+             [["SENDT", 10, "Komitebehandling"]]]
+    made = "const " + _upto("strommer.js", "bills = SIX.bills.map(", "  const stortinget = {")
+    said = _run(f"const TODAY = 30, num = (x) => x, SIX = {{ bills: {json.dumps(steps)}.map((e) => ['Lov', '', e, false, '']) }};\n{made}"
+                 "console.log(JSON.stringify(bills.map((b) => [b.done, b.st])))")
+    assert said == [[True, "Behandlet i salen"], [False, "Første behandling"], [False, "Innstilling avgitt"], [False, "Komitebehandling"]]
+    assert "E.rows = E.rows.filter((r) => !(r.wait && r.kind === 3 && by.get(nz(r.name))?.[0].done));" in _code("rader.js")
+
+
+def test_a_bill_shows_its_committee_in_a_column_in_its_details_and_in_search():
+    """Issue #1364: a journalist looked for the committee that handles a bill and found it nowhere."""
+    said_ = _upto("strommer.js", "const komiteSaid =", "  const step =")
+    made = "const " + _upto("strommer.js", "bills = SIX.bills.map(", "  const stortinget = {")
+    rows = [["Lov", "", [], False, "", "in_storting", "Finanskomiteen"], ["Lov", "", [], False, "", "in_storting", ""], ["Lov", "", [], False, "", "in_storting", None], ["Lov", "", [], False, ""]]
+    said = _run(f"const TODAY = 30, num = (x) => x, SIX = {{ bills: {json.dumps(rows)} }};\n{said_}{made}"
+                "console.log(JSON.stringify(bills.map((b) => [b.komite, komiteSaid(b.komite)])))")
+    assert said == [["Finanskomiteen", "Finanskomiteen"], ["", "Ingen komité oppgitt"], [None, "Ikke lest inn"], [None, "Ikke lest inn"]]
+    side = _code("strommer.js")
+    assert '{ h: "Komité", v: (r) => komiteSaid(r.komite) }' in side and '["Komité", komiteSaid(r.komite)]' in side
+    assert ".slice(0, 3)" in _piece("vindu-innhold.js", "async bill(x)", "go:")   # Fra, Nummer and Komité in the window
+    rows_side = _code("rader.js")
+    assert 'h: "Komité", g: G' in rows_side and "r.komite = o.komite;" in rows_side and '"Kan angå kommuner", "Komité", "Fremmet av"' in rows_side
+    assert "r.area, r.who, r.komite," in _code("tilstand.js")   # a search for the committee finds the bill
+
+
+def test_an_old_rule_without_a_day_of_change_is_counted_and_one_that_waits_is_not_in_force():
+    docs = [["", 1, 0, None, "1982-04-23-777"], ["", 1, 0, None, "2020-01-01-1"], ["", 0, 0, None, "2025-06-20-81"]]
+    begins = _upto("roller.js", "const bornOf =", "  longW =").rstrip().rstrip(",")
+    said = _run(f"const DATA = {{ docs: {json.dumps(docs)}, coming: [[null, 2, '', ['starts']], [50, 1, '', ['starts']], [null, 0, '', ['change']]] }},\n"
+                 "  num = (x) => Date.parse(x) / 864e5, OLD = num('1997-01-01'), TODAY = 30;\n" + begins + ";\n"
+                 "console.log(JSON.stringify([[{ i: 0, changed: null }, { i: 0, changed: OLD + 9 }, { i: 1, changed: null }, { changed: null }].map(unchanged30),"
+                 " [0, 1, 2].map((i) => begun(40)({ i })), begun(60)({ i: 1 })]))")
+    assert said == [[True, False, False, False], [True, False, False], True]
+    # One shared rule in every place, and no own "< OLD": since #1307 the hypotheses go by isOld and oldNone in flater.js, built on unchanged30
+    assert _code("flater.js").count("unchanged30") == 2
+    for name in ("flater.js", "rader.js", "strommer.js"):
+        assert "< OLD" not in _code(name) and ("unchanged30" in _code(name) or "isOld" in _code(name)), name
+
+
+def test_the_choices_in_sim_norge_say_when_they_change_and_can_be_put_back():
+    model = (SRC.parents[1] / "portal" / "src" / "sim_model.js").read_text("utf-8")
+    terms = re.search(r"const TERMS = (\[.*?\]);", model)[1]
+    words = _upto("strommer.js", "const gapSign =", "const simSt =") + _upto("strommer.js", "const planWord =", "function simSurface()")
+    said = _run(f"const simModel = {{ TERMS: {terms} }}, LEV2 = {{ power: ['', 1, ' TWh'] }}, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), nf = String;\n"
+                 "const MRD = ' mrd. kr i året', mrdYear = String, levWord = (k, v) => nf(v) + LEV2[k][2], base = () => simModel.TERMS.map((y) => ({ power: y >= 2038 ? 1.2 : 2.4 }));\n"
+                 "const SM = { base, reach: () => [0, 9], codeOf: (p) => JSON.stringify(p) }, st = { plan: 'base', mine: null }, simSt = () => st, simNew = () => {};\n"
+                 "const simRun = () => ({ plan: st.mine ? JSON.parse(st.mine) : base() });\n"
+                 + words + _upto("strommer.js", "function simSet(", "function simNew(") +
+                 "const out = [planWord('power')]; simSet('power', 1.3); out.push(st.plan, planWord('power')); simSet('power', 1.2); out.push(st.plan, planWord('power'));\n"
+                 "console.log(JSON.stringify([...out, gapWord(0.5), gapWord(-4.3)]))")
+    assert said == ["2.4 TWh, 1.2 fra 2038", "mine", "1.3 TWh", "base", "2.4 TWh, 1.2 fra 2038", "mangler i statsbudsjettet", "er til overs i statsbudsjettet"]
+
+
+def test_sim_norge_says_a_surplus_as_a_surplus_of_the_mainland_economy_after_the_rule():
+    """Issue #1319: a figure below zero stood as "−4,3 % av økonomien mangler". Below zero is money left over, of the mainland economy,
+    once the rule's share of the oil fund is spent, as the old #simnorge says beside the same figure (sim_view.js)."""
+    words = _upto("strommer.js", "const gapSign =", "const simSt =")
+    kpi = _upto("strommer.js", "        [v, b] = [path[i].gap, base[i].gap],", "        one(\"fundpp\"")
+    def said(gap, base, rule=3):
+        return _run(f"const nf = (v, d = 0) => v.toFixed(d).replace('.', ','), SIX = {{ sim: {{ assumptions: [{{ values: [{{ key: 'fund_return', value: {rule} }}] }}] }} }};\n"
+                    + words + f"const START = 2026, i = 0, path = [{{ gap: {gap} }}], base = [{{ gap: {base} }}], one = () => null;\nlet" + kpi.replace("      return [", "const _ = [") +
+                    "];\nconsole.log(JSON.stringify(_[1].slice(0, 2)))")
+    below, nought, above = said(-4.3, -4.3), said(0, 0), said(2, -4.3)
+    assert below == ["4,3 %", "av fastlandsøkonomien er til overs i statsbudsjettet i 2026, når 3 prosent av oljefondet er brukt"]
+    assert nought == ["0,0 %", "av fastlandsøkonomien: statsbudsjettet går opp i 2026, når 3 prosent av oljefondet er brukt"]
+    assert above == ["2,0 %", "av fastlandsøkonomien mangler i statsbudsjettet i 2026, når 3 prosent av oljefondet er brukt. Dagens kurs: 4,3 % er til overs i statsbudsjettet"]
+    assert said(-0.04, -0.04)[1].startswith("av fastlandsøkonomien: statsbudsjettet går opp"), "0,0 is never called money left over"
+    assert "når 3,5 prosent" in said(1, 1, 3.5)[1], "the share of the fund follows the rule in the model"
+    for text in below + nought + above:
+        assert "−" not in text and "-" not in text
+    assert '["gap", "Mangler i statsbudsjettet (under null er penger til overs)", ' in _code("strommer.js")
+    tile = _code("flere-valg.js")
+    assert '" % av fastlandsøkonomien " + gapWord(x)' in tile and '"% av fastlandsøkonomien ") + gapWord(v)' in tile and '"over" : "under"' not in tile
+
+
+def test_a_problem_is_marked_as_here_only_in_a_year_that_has_it():
+    code = _code("flere-bilder.js")
+    assert "j >= yi && v > least" in code and 'o.from <= yi ? ["Nå"' in code
+
+
+def test_no_column_on_borgerreisen_shows_what_ai_counted_or_wrote_without_its_mark():
+    """Issue #1399: a new column made of AI's count is caught here also when nobody writes it in the lists above."""
+    made = re.compile(r"\b(?:one|all|yr|burden|handOvers|fixAt)\(|\bev\(r\)")
+    cols = _code("borger.js")
+    cols = cols[cols.index(" cols: ["): cols.index(" sort: 6")]
+    found = [(name, said) for name, said in _columns(cols) if made.search(said)]
+    assert len(found) >= 14 and [name for name, said in found if not re.search(r"\bki: [12]\b", said)] == []

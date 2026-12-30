@@ -126,6 +126,7 @@ class Files:
     def put(self, name: str, data: bytes) -> None:
         if len(data) > MAX_FILE_BYTES:
             raise TvillingError(f"tvilling/{name} would be {len(data)} bytes; the limit is {MAX_FILE_BYTES}")
+        (self.folder / name).parent.mkdir(parents=True, exist_ok=True)
         (self.folder / name).write_bytes(data)
         self.written[name] = len(data)
 

@@ -722,6 +722,7 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --model-drafts core/publish/drafts/circular_requirements.jsonl \
   --model-drafts core/publish/drafts/duty_services.jsonl \
   --model-drafts core/publish/drafts/rule_faults.jsonl \
+  --model-drafts core/publish/drafts/laws_in_english.jsonl \
   ${publishers[@]+"${publishers[@]}"} \
   ${links[@]+"${links[@]}"} \
   ${outlook[@]+"${outlook[@]}"} \

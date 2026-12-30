@@ -9,6 +9,7 @@
 sections of the laws in ``history.LAWS``. A file that is there already for that commit is kept, and nothing is asked for.
 **check** holds each version against Lovdata's packs and writes ``earlier_law_versions.json``, which ``ogl_publish export`` takes with
 ``--earlier-law-versions``. It asks no site for anything. A section that fails is held back, and the log says which.
+For the other laws it takes the earlier wordings Norsk Lovtidend prints whole (``printed.py``). The log says how many there are, and why the rest have none.
 
 Exit codes: 0 written; 1 a whole law has nothing left to show, or a check of the file failed (nothing is written); 2 the source could not be read.
 """
@@ -21,7 +22,7 @@ import sys
 import tarfile
 from pathlib import Path
 
-from . import __version__, check, history
+from . import __version__, check, history, printed
 
 VERSIONS, CHECKED = "lexifina_versions.jsonl", "earlier_law_versions.json"
 FORMAT = 1
@@ -48,8 +49,8 @@ def fetch(out: Path) -> int:
 def run_check(versions: Path, laws: Path, packs: list[Path], out: Path) -> int:
     about, *rows = (json.loads(line) for line in versions.read_text("utf-8").splitlines())
     named = check.notes(laws, {r["law"] for r in rows})
-    # Also the acts Lovdata's notes name and the history has no version for: a gap is shown only with words that stand in the act.
-    acts = check.announcements(packs, {r["act"] for r in rows} | {act for sections in named.values() for note in sections.values() for act, _, _ in note})
+    announced = printed.acts_in(packs)
+    acts = {act: a.lines for act, a in announced.items()}
     by_ai = check.read_lines()
     found = check.check(rows, acts, named, by_ai, about["as_of"])
     sections = sum(len(x["sections"]) for x in found["laws"].values())
@@ -60,6 +61,9 @@ def run_check(versions: Path, laws: Path, packs: list[Path], out: Path) -> int:
     if empty:
         print(f"error: nothing is left of {', '.join(empty)}", file=sys.stderr)
         return 1
+    others, without = printed.build(printed.laws_in(laws), announced, max(announced)[:10], leave=found["laws"])
+    print(f"[lexifina] from Norsk Lovtidend alone: {sum(len(x['sections']) for x in others.values())} sections in {len(others)} laws; none for " + ", ".join(f"{n} {why}" for why, n in without.items()))
+    found["laws"] |= others
     out.mkdir(parents=True, exist_ok=True)
     body = {"format": FORMAT, "repository": about["repository"], "commit": about["commit"], "licence": about["licence"], "as_of": about["as_of"],
             "read_by": {k: by_ai[k] for k in ("generated_by", "read_on", "review_status")}, **found}

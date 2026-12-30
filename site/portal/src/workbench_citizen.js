@@ -22,11 +22,11 @@ const citizenLetter = (() => {
     told: [["section:1967-02-10-0:kapittel-5-paragraf-5", "I underretningen skal videre gis opplysning om klageadgang, klagefrist, klageinstans og den nærmere fremgangsmåte ved klage", "Brevet du fikk, skal si hvordan du kan klage. Forvaltningsloven § 27 sier: "]],
     weeks3: [["section:1967-02-10-0:kapittel-6-paragraf-2", "Fristen for å klage er 3 uker fra det tidspunkt underretning om vedtaket er kommet frem til vedkommende part.", "Forvaltningsloven § 29 sier: "]],
     weeks4: [["section:1999-07-02-63:kapittel-8-paragraf-6", "Fristen for klage etter § 7-2 er fire uker etter at vedkommende fikk eller burde ha fått tilstrekkelig kunnskap til å fremme en klage.", "Pasient- og brukerrettighetsloven § 7-5 sier: "]],
-    weeks6: [["section:1997-02-28-19:kapittel-7-kapittel-1-paragraf-19", "Fristen for klage og anke er seks uker", "Folketrygdloven § 21-12 sier: "], ["section:2002-03-08-4:kapittel-5-paragraf-2", "Fristen for klage og anke er seks uker.", "Barnetrygdloven § 15 sier: "]],
-    spoken: [["section:1997-02-28-19:kapittel-7-kapittel-1-paragraf-19", "Klage eller anke settes fram skriftlig eller muntlig for den enheten som Arbeids- og velferdsdirektoratet bestemmer.", "Du trenger ikke å klage skriftlig. Folketrygdloven § 21-12 sier: "]],
+    weeks6: [["section:1997-02-28-19:kapittel-7-kapittel-1-paragraf-19", ["Fristen for klage og anke er seks uker", "Fristen for klage er seks uker"], "Folketrygdloven § 21-12 sier: "], ["section:2002-03-08-4:kapittel-5-paragraf-2", "Fristen for klage og anke er seks uker.", "Barnetrygdloven § 15 sier: "], ["section:2005-04-29-21:kapittel-4-paragraf-8", "Reglane i folketrygdlova § 21-12 gjeld tilsvarande så langt dei høver.", "For supplerende stønad viser loven til folketrygdloven. Lov om supplerande stønad § 22 sier: "]],   // § 21-12 has new words from 1 January 2027 (lov 20.6.2025 nr. 38)
+    spoken: [["section:1997-02-28-19:kapittel-7-kapittel-1-paragraf-19", ["Klage eller anke settes fram skriftlig eller muntlig for den enheten som Arbeids- og velferdsdirektoratet bestemmer.", "Klage settes fram skriftlig eller muntlig for den enheten som Arbeids- og velferdsdirektoratet bestemmer."], "Du trenger ikke å klage skriftlig. Folketrygdloven § 21-12 sier: "]],
     moved: [["section:1967-02-10-0:kapittel-6-paragraf-3", "Fristen regnes overensstemmende med reglene i domstollovens §§ 148 og 149", "Forvaltningsloven § 30 sier: "], ["section:1915-08-13-5:kapittel-10-paragraf-5", "Ender en frist paa en lørdag, helgedag eller dag som etter lovgivningen er likestilt med helgedag forlenges fristen til den nærmest følgende virkedag.", "Domstolloven § 149 sier: "]],
     health: [["section:1999-07-02-63:kapittel-8-paragraf-8", "Forvaltningslovens regler om behandling av klager over enkeltvedtak gjelder så langt de passer", "For helse- og omsorgstjenester gjelder de samme reglene. Pasient- og brukerrettighetsloven § 7-7 sier: "]],
-    nav: [["section:1997-02-28-19:kapittel-7-kapittel-1-paragraf-1", "Forvaltningsloven gjelder med de særlige bestemmelser som er gitt i dette kapitlet.", "For ytelser etter folketrygdloven gjelder de samme reglene. Folketrygdloven § 21-1 sier: "], ["section:2002-03-08-4:kapittel-5-paragraf-3", "Ved behandlingen av saker etter loven her gjelder reglene i forvaltningsloven", "Det samme gjelder barnetrygd. Barnetrygdloven § 16 sier: "]],
+    nav: [["section:1997-02-28-19:kapittel-7-kapittel-1-paragraf-1", "Forvaltningsloven gjelder med de særlige bestemmelser som er gitt i dette kapitlet.", "For ytelser etter folketrygdloven gjelder de samme reglene. Folketrygdloven § 21-1 sier: "], ["section:2002-03-08-4:kapittel-5-paragraf-3", "Ved behandlingen av saker etter loven her gjelder reglene i forvaltningsloven", "Det samme gjelder barnetrygd. Barnetrygdloven § 16 sier: "], ["section:2005-04-29-21:kapittel-4-paragraf-1", "Reglane i forvaltningslova gjeld for handsaminga av saker om supplerande stønad", "Det samme gjelder supplerende stønad. Lov om supplerande stønad § 15 sier: "]],
     journal: [["section:1999-07-02-63:kapittel-6-paragraf-1", "Pasienten og brukeren har rett til innsyn i journalen sin med bilag og har etter særskilt forespørsel rett til kopi", "Pasient- og brukerrettighetsloven § 5-1 sier: "]],
     aside: [["section:1999-07-02-63:kapittel-2-paragraf-19", "Forvaltningsloven kapittel IV og V gjelder for vedtak som treffes etter § 2-6 a, men ikke for andre vedtak etter kapitlet her.", "De vanlige reglene om begrunnelse og innsyn i saken gjelder ikke for alle helse- og omsorgstjenester. Pasient- og brukerrettighetsloven § 2-7 sier: "]],
     kept: [["section:1999-07-02-63:kapittel-2-paragraf-19", "For vedtak om tjenester etter helse- og omsorgstjenesteloven §§ 3-2 første ledd nr. 6 bokstavene a til c, 3-6 og 3-8, som forventes å vare lenger enn to uker, gjelder likevel reglene i forvaltningsloven kapittel IV og V", "For blant annet hjemmetjenester, støttekontakt og sykehjem gjelder reglene når tjenesten er ventet å vare lenger enn to uker. Pasient- og brukerrettighetsloven § 2-7 sier: "]],
@@ -45,11 +45,11 @@ const citizenLetter = (() => {
   // `why` is the rule that lets forvaltningsloven's way of counting hold there too. Kontantstøtte has three weeks: its act takes nothing from folketrygdloven § 21-12.
   const LIMIT = {
     health: { kind: "health", weeks: 4, rule: "weeks4", why: "health", title: "En helse- eller omsorgstjeneste, for eksempel sykehjem eller hjemmesykepleie", about: "en helse- eller omsorgstjeneste", has: "helse- og omsorgstjenester har fire uker" },
-    nav: { kind: "nav", weeks: 6, rule: "weeks6", why: "nav", title: "En ytelse etter folketrygdloven eller barnetrygdloven, for eksempel dagpenger, sykepenger, arbeidsavklaringspenger (AAP), uføretrygd eller barnetrygd", about: "en ytelse etter folketrygdloven eller barnetrygdloven", has: "ytelser etter folketrygdloven og barnetrygdloven har seks uker" },
+    nav: { kind: "nav", weeks: 6, rule: "weeks6", why: "nav", title: "En ytelse etter folketrygdloven, barnetrygdloven eller loven om supplerende stønad, for eksempel dagpenger, sykepenger, arbeidsavklaringspenger (AAP), uføretrygd eller barnetrygd", about: "en ytelse etter folketrygdloven, barnetrygdloven eller loven om supplerende stønad", has: "ytelser etter folketrygdloven, barnetrygdloven og loven om supplerende stønad har seks uker" },
     unsettled: { kind: "unsettled", weeks: 3, rule: "weeks3", why: "health" },   // pasient- og brukerrettighetsloven § 6-1: § 7-5 gives four weeks for a complaint "etter § 7-2", and § 7-2 does not name § 6-1
     other: { kind: "other", weeks: 3, rule: "weeks3", title: "Noe annet, for eksempel byggesak, økonomisk sosialhjelp eller kontantstøtte", about: "noe annet" },
   };
-  const NATIONAL = ["law:1997-02-28-19", "law:2002-03-08-4"], kindOf = b => b.document_id === HEALTH ? b.section_number === "6-1" ? "unsettled" : "health" : NATIONAL.includes(b.document_id) ? "nav" : "other";
+  const NATIONAL = ["law:1997-02-28-19", "law:2002-03-08-4", "law:2005-04-29-21"], kindOf = b => b.document_id === HEALTH ? b.section_number === "6-1" ? "unsettled" : "health" : NATIONAL.includes(b.document_id) ? "nav" : "other";
   const limitsFor = rights => Object.values(LIMIT).filter(l => rights.length ? rights.some(b => kindOf(b) === l.kind) : l.kind !== "unsettled");
   const limitsOf = (m, s) => { const own = m.limits.filter(l => l.kind === s.law); return m.limits.length > 1 && own.length ? own : m.limits; };
   // Pasient- og brukerrettighetsloven § 2-7 sets forvaltningsloven's chapters IV and V (access, reasons, the letter) aside for decisions under its chapter 2, and
@@ -63,6 +63,8 @@ const citizenLetter = (() => {
   const rulesOf = (m, s, key) => CHAPTERS.includes(key) && general(m, s) === "none" ? key === "access" ? m.rules.journal : [] : m.rules[key] || [];
   const exceptOf = (m, s) => ({ all: [], kept: m.rules.kept })[general(m, s)] || [...m.rules.aside, ...m.rules.kept];
   const UNSETTLED = "Det er uklart om klagefristen for denne tjenesten er tre eller fire uker. Vi regner med tre, for det er tryggest. Se fristen i brevet du fikk.", unsettled = m => m.limits.some(l => l.kind === "unsettled");
+  // A time limit the page counts with, where the law's own words are not in the build any more: the act may be changed, and the reader is told (issue #1297).
+  const CHANGED = "Vi fant ikke igjen alle lovens ord om klagefristen. Loven kan være endret. Se fristen i brevet du fikk.", changed = (m, s) => limitsOf(m, s).some(l => (m.rules[l.rule] || []).length < RULES[l.rule].length);
   const OTHER_DAY = "Står det en annen frist i brevet, spør den som sendte det, hvilken som gjelder.";
   // The last day to complain, worked out from the day the reader got the decision, and moved to the next working day where it ends on a day off.
   // `state` is what cannot be worked out, or whether the day has passed: "part" when one of two possible days has.
@@ -136,12 +138,13 @@ const citizenLetter = (() => {
     p("Skriv navn, adresse og saksnummer først når du sender. Send teksten i skjemaet eller postkassen den som har saken, oppgir.");
     if (["reasons", "access"].includes(way)) for (const x of exceptOf(m, s)) say(x, way);
     if (complain && unsettled(m)) p(UNSETTLED);
+    if (complain && changed(m, s)) p(CHANGED);
     if (complain) p(spoken(m, s) ? OTHER_DAY : "Står det en annen frist i brevet du fikk, følg den tidligste. Klagen skal være undertegnet."); if (complain && spoken(m, s)) for (const x of m.rules.spoken) say(x, "got");
     p("Teksten sier ikke at du har rett til tjenesten, eller at noen har gjort en feil. Det er det den som behandler saken, som må vurdere.");
     p("Opplysninger kan mangle eller være endret. Åpne kildene for å kontrollere dem.");
     return list();
   }
-  return { STANDS, WAYS, FIRST, KIND, RULES, SAME_FOR_ALL, OTHER_DAY, UNSETTLED, KEPT, general, rulesOf, exceptOf, unsettled, limitsFor, limitsOf, spoken, lastDay, limitOf, pastOf, monthOf, empty, alternativesOf, missingOf, textOf };
+  return { STANDS, WAYS, FIRST, KIND, RULES, SAME_FOR_ALL, OTHER_DAY, UNSETTLED, CHANGED, changed, KEPT, general, rulesOf, exceptOf, unsettled, limitsFor, limitsOf, spoken, lastDay, limitOf, pastOf, monthOf, empty, alternativesOf, missingOf, textOf };
 })();
 
 // Services that are themselves a step in a case, or whose complaints follow rules of their own. They are left out of the list, and the page says so.
@@ -214,7 +217,7 @@ async function citizenBench(id) {
     waitBox.replaceChildren(facts(ui, limit.rules));
     const month = ui.s.stand === "wait" ? L.monthOf(m, ui.s, today) : null;
     dayBox.replaceChildren(...(!got ? month ? [facts(ui, [m.rules.when[1], month])] : [] : [el("h3", {}, "Fristen for å klage"), facts(ui, [...limit.rules, ...limit.moved, ...limit.sums, ...limit.how, ...L.rulesOf(m, ui.s, "told"), ...(d.state === "past" && d.days.some(x => x.kind !== "health") ? m.rules.late : [])]),
-      L.unsettled(m) ? el("p", {}, L.UNSETTLED) : null, el("p", { class: "note" }, d.state === "none" ? "Fyll inn når du fikk vedtaket, så regner vi ut siste dag." : d.state === "ahead" ? "Dagen du skrev, er fram i tid. Sjekk datoen." : past ? past : L.spoken(m, ui.s) ? L.OTHER_DAY : "Står det en annen frist i brevet, følg den tidligste.")].filter(Boolean)));
+      L.unsettled(m) ? el("p", {}, L.UNSETTLED) : null, L.changed(m, ui.s) ? el("p", {}, L.CHANGED) : null, el("p", { class: "note" }, d.state === "none" ? "Fyll inn når du fikk vedtaket, så regner vi ut siste dag." : d.state === "ahead" ? "Dagen du skrev, er fram i tid. Sjekk datoen." : past ? past : L.spoken(m, ui.s) ? L.OTHER_DAY : "Står det en annen frist i brevet, følg den tidligste.")].filter(Boolean)));
   }
   function drawWays(ui) {
     const first = L.FIRST[ui.s.stand] || [], rest = L.WAYS.filter(([k]) => !first.includes(k)); ruleBox.replaceChildren(...(first.length ? [facts(ui, [...first.flatMap(k => L.rulesOf(m, ui.s, k)), ...(first.some(k => ["reasons", "access"].includes(k)) ? L.exceptOf(m, ui.s) : [])])] : [el("p", {}, "Velg hvor saken står under «Saken» først.")]));

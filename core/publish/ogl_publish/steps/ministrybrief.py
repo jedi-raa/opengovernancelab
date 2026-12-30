@@ -12,7 +12,7 @@ from typing import Any
 
 from .. import ministry
 from ..build import Build
-from ..ministrybrief import FEWEST_IDEAS, KIND, MORE, MinistryFigures
+from ..ministrybrief import FEWEST_IDEAS, KIND, MORE, MinistryFigures, link_faults
 from ..tables import Column, Table
 from .kommunebrief import BRIEF_COLUMNS, let_in
 from .modeltext import INPUT
@@ -31,3 +31,6 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     if held:
         rows = build.rows(KIND)
         build.check_none("ministry brief: it is of a ministry that is there today, and has at least two ideas", [r["ministry"] for r in rows if r["ministry"] not in ministry.MINISTRIES or len(r["ideas"]) < FEWEST_IDEAS])
+        # The page links each decision to the source of its own facts (issue #1312): one that names a report must rest on that report.
+        build.check_none("ministry brief: every decision rests on a source with an address, and on the publisher its why names",
+                         [(r["ministry"], title) for r in rows for title in link_faults(r)])

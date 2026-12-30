@@ -4,11 +4,7 @@ const WF = {},
   WK = (k, d) => (d[1] ? "f" : "l") + d[4],
   getF = async (n) =>
     WF[n] ||
-    (WF[n] = (async () => {
-      const r = await fetch(n);
-      if (!r.ok) throw Error(n);
-      return r.json();
-    })().catch((e) => {
+    (WF[n] = askFile(n).catch((e) => {
       delete WF[n];
       throw e;
     }));
@@ -27,8 +23,28 @@ const docOf = (k) => {
 const lawFile = async (k) => {
   WD ||= await getF("win.json");
   const n = WD.shard[k];
-  return n == null ? null : (await getF("t-" + n + ".json"))[k];
+  const L = n == null ? null : (await getF("t-" + n + ".json"))[k];
+  if (EN && L) await (L.en ||= inEnglish(L, k, n)); // once: the second who asks waits for the first
+  return L;
 };
+/* On the English page a law is shown in the words AI has given it, where there are any (e-*.json: {law: {s: {place: [title, text]}, c: {place: heading}}}). The law's own words are
+   kept in `no`: they are the ones that apply, they stand one press away, and what a program reads in a law is read there. */
+const noOf = (s) => s?.no || [s?.[1] || "", s?.[2] || ""];
+async function inEnglish(L, k, n) {
+  const T = (await getF("e-" + n + ".json").catch(() => null))?.[k];
+  if (!T) return;
+  for (const [j, [t, x]] of Object.entries(T.s || {}))
+    if (L.s[j]) {
+      L.s[j].no = [L.s[j][1], L.s[j][2]];
+      L.s[j][1] = t || L.s[j][1];
+      L.s[j][2] = x || L.s[j][2];
+    }
+  for (const [j, w] of Object.entries(T.c || {}))
+    if (L.c[j]) {
+      L.c[j].no = [L.c[j][1], ""];
+      L.c[j][1] = w;
+    }
+}
 const ldUrl = (L, n) => "https://lovdata.no/dokument/" + L.d + (n && /^\d/.test(n) ? "/%C2%A7" + encodeURIComponent(String(n)) : ""),
   parN = (n) =>
     n == null
@@ -63,18 +79,27 @@ function parBox(L, s, q, h = "h4") {
     el(
       h,
       {},
-      [parN(s[0]), s[1]].filter(Boolean).join(" ") || "Uten nummer",
+      parN(s[0]) || s[1] ? el("span", { lang: langIn(s) }, [parN(s[0]), s[1]].filter(Boolean).join(" ")) : "Uten nummer",
       s[5] ? el("span", { class: "tg" }, "Opphevet") : null,
       out(ldUrl(L, s[0]), "Lovdata"),
     ),
-    ...linesOf(s[2]).map((t) => el("p", {}, marked(t, q))),
+    ...linesOf(s[2]).map((t) => el("p", { lang: langIn(s) }, marked(t, q))),
+    s.no
+      ? el(
+          "details",
+          { class: "nors", lang: "nb", open: !!q && noOf(s)[1].includes(q.trim()) },
+          el("summary", { lang: "en" }, "The Norwegian text, the one that applies"),
+          s.no[0] ? el("b", {}, s.no[0]) : null,
+          ...linesOf(s.no[1]).map((t) => el("p", {}, marked(t, q))),
+        )
+      : null,
     s[7] ? el("p", { class: "soft" }, "Her er det et bilde eller en formel. Se den hos Lovdata.") : null,
     s[6].length
       ? el(
           "details",
           {},
           el("summary", {}, "Slik er den endret"),
-          s[6].map((n) => el("p", { class: "soft" }, n)),
+          s[6].map((n) => el("p", { class: "soft", lang: langOf(n) }, n)),
         )
       : null,
   );
@@ -91,14 +116,14 @@ function refBox(ref, note, start, q) {
         "summary",
         {},
         el("b", {}, [nm, parN(n)].filter(Boolean).join(" ")),
-        ti && !/^§/.test(ti) ? " " + ti : "",
+        ti && !/^§/.test(ti) ? el("span", { lang: langOf(ti) }, " " + ti) : "",
         note ? el("span", { class: "soft" }, " " + note) : null,
       ),
       b,
     );
   if (!k) {
     b.replaceChildren(
-      ...(q ? [el("blockquote", {}, q)] : []),
+      ...(q ? [el("blockquote", { lang: langOf(q) }, q)] : []),
       url ? out(url, "Åpne kilden") : el("p", { class: "soft" }, "Vi har ikke teksten."),
     );
     return d;

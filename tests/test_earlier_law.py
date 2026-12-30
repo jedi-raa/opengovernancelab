@@ -13,9 +13,9 @@ from pathlib import Path
 
 import pytest
 
-from lexifina import check, history
+from lexifina import check, history, printed
 from lexifina.__main__ import main
-from lexifina.wording import found_in, wording
+from lexifina.wording import _printed_whole, _takes_out, about, found_in, rules, wording
 from ogl_publish import earlierlaw
 from ogl_publish.export import export
 from ogl_publish.store import load
@@ -84,6 +84,39 @@ def test_a_change_is_worked_out_from_the_act(does, new, passes):
     before, other = row(FIRST, "2001-02-01", ("Formål", OLD)), row(FIRST, "2001-02-01", ("Formål", "Kongen kan gi forskrift."), "9")
     found = found_in(row(SECOND, "2010-07-01", ("Formål", new)), before, [LAW_LINE, *does, "II", "Loven trer i kraft straks."], {"9": {wording(other)}})
     assert bool(found) is passes
+
+
+@pytest.mark.parametrize("line, number, out", [
+    ("§ 5 oppheves.", "5", True), ("§§ 2-4 og 2-5 oppheves.", "2-5", True), ("§§ 2-4, 2-5 a og 2-7 oppheves.", "2-5 a", True), ("I kapittel 2 oppheves § 5.", "5", True),
+    ("§ 5 oppheves.", "6", False), ("§§ 2-4 og 2-5 oppheves.", "2-6", False), ("§ 5 annet ledd oppheves.", "5", False), ("§ 5 skal lyde:", "5", False)])
+def test_a_line_takes_out_the_sections_it_names_and_no_other(line, number, out):
+    assert _takes_out(line, number) is out
+
+
+def test_only_the_lines_about_the_law_are_read():
+    other = "I lov 2. februar 2002 nr. 2 om annet gjøres følgende endringer:"
+    lines = ["Innledning", other, "§ 1 oppheves.", LAW_LINE, "§ 1 skal lyde:", other, "§ 2 oppheves."]
+    assert about(lines, L) == [LAW_LINE, "§ 1 skal lyde:"]
+
+
+def test_a_rule_has_the_words_under_it_and_ends_at_the_next_order():
+    here = [LAW_LINE, "§ 1 annet ledd bokstav b skal lyde:", "b)", "mat.", "§ 1 a oppheves.", "§ 1 fjerde ledd oppheves.", "II", "Loven trer i kraft straks."]
+    assert [(r.line, r.gives, r.repeals, r.whole) for r in rules(here, "1")] == [("§ 1 annet ledd bokstav b skal lyde:", ["b) mat."], False, False), ("§ 1 fjerde ledd oppheves.", [], True, False)]
+    assert [r.line for r in rules(here, "1 a")] == ["§ 1 a oppheves."] and rules(["§ 1 i loven oppheves."], "1") and rules(["§ 1 skal lyde:"], "1")[0].whole
+
+
+def test_what_stands_still_stands_in_the_same_order():
+    before = row(FIRST, "2001-02-01", ("Formål", "Kommunen gir hjelp.\nStaten betaler.\nFylket fører tilsyn."))
+    lines = [LAW_LINE, "§ 1 nytt fjerde ledd skal lyde:", "Kongen gir forskrift."]
+    after = lambda said: found_in(row(SECOND, "2010-07-01", ("Formål", said)), before, lines)  # noqa: E731
+    assert after(before["text"] + "\nKongen gir forskrift.") == "parts"
+    assert after("Staten betaler.\nKommunen gir hjelp.\nFylket fører tilsyn.\nKongen gir forskrift.") is None
+
+
+@pytest.mark.parametrize("next_line, whole", [("§ 2. Tilsyn", True), ("II", True), ("§ 3 oppheves.", True), (None, True), ("Staten betaler for det.", False)])
+def test_a_section_printed_whole_ends_where_the_act_goes_on_to_something_else(next_line, whole):
+    lines = ["§ 1 skal lyde:", "§ 1. Formål", "Kommunen gir hjelp.", *([next_line] if next_line else [])]
+    assert _printed_whole(lines, row(SECOND, "2010-07-01", ("Formål", "Kommunen gir hjelp."))) is whole
 
 
 def test_a_section_an_ai_found_a_fault_in_is_held_back():
@@ -210,14 +243,104 @@ def test_a_pack_that_is_not_there_stops_the_check_and_writes_nothing(tmp_path):
     assert not (tmp_path / "out").exists()
 
 
-def test_the_run_reads_the_acts_only_the_notes_name_and_logs_a_fault_without_an_act(tmp_path, monkeypatch, capsys):
+def test_the_run_adds_the_other_laws_and_logs_a_fault_without_an_act(tmp_path, monkeypatch, capsys):
     (tmp_path / "v.jsonl").write_text(json.dumps({"repository": "r", "commit": "c", "licence": "l", "as_of": "2026-10-29"}) + "\n" + json.dumps(ROWS[0]) + "\n", "utf-8")
-    asked = []
     monkeypatch.setattr(check, "notes", lambda pack, laws: {ROWS[0]["law"]: {"1-1": [("2001-01-01-1", None, "")]}})
-    monkeypatch.setattr(check, "announcements", lambda packs, acts: asked.append(acts) or {})
-    monkeypatch.setattr(check, "check", lambda *_: {"laws": {ROWS[0]["law"]: {"sections": {"1-1": {}}}}, "changes": {}, "held_back": [{"law": "law:x", "number": "2", "why": "ai_found_a_fault"}]})
+    monkeypatch.setattr(printed, "acts_in", lambda packs: {**announced(), "2026-12-18-90": printed.Act([], "", [])})
+    monkeypatch.setattr(printed, "laws_in", lambda pack: {B: LAW_B, L: LAW_B})
+    monkeypatch.setattr(check, "check", lambda *_: {"laws": {L: {"sections": {"1-1": {}}}}, "changes": {}, "held_back": [{"law": "law:x", "number": "2", "why": "ai_found_a_fault"}]})
     assert main(["check", "--versions", str(tmp_path / "v.jsonl"), "--laws", "x", "--pack", "x", "--out", str(tmp_path / "out")]) == 0
-    assert asked == [{ROWS[0]["act"], "2001-01-01-1"}] and "law:x § 2: ai_found_a_fault\n" in capsys.readouterr().out
+    said, laws = capsys.readouterr().out, json.loads((tmp_path / "out" / "earlier_law_versions.json").read_text("utf-8"))["laws"]
+    assert "law:x § 2: ai_found_a_fault\n" in said and "from Norsk Lovtidend alone: 1 sections in 1 laws" in said
+    assert laws[L] == {"sections": {"1-1": {}}} and laws[B]["made_from"] == "lovtidend"   # a law Lexifina has is never replaced
+
+
+# --- the laws Lexifina does not have: what Norsk Lovtidend prints whole ---------------------------------------------------------
+
+B, BORN, PART, WHOLE = "law:2003-01-10-2", "2003-01-10-2", "2008-06-20-40", "2012-06-22-50"
+LAW_OF_B = "I lov 10. januar 2003 nr. 2 om noe annet gjøres følgende endringer:"
+PRINTED = {BORN: ["Kapittel 1. Innledning", "§ 1. Formål", "Kommunen skal gi hjelp.", "Staten betaler for det.", "Kapittel 2. Slutt", "§ 2. Ikrafttredelse", "Loven trer i kraft straks."],
+           PART: [LAW_OF_B, "§ 1 første ledd skal lyde:", "Kommunen skal gi god hjelp.", "II", "Loven trer i kraft straks."],
+           WHOLE: [LAW_OF_B, "§ 1 skal lyde:", "§ 1. Formål", "Kommunen og fylket gir hjelp.", "II", "Loven trer i kraft straks."]}
+TODAY_B = printed.Printed("Formål", "Kommunen og fylket gir hjelp.")
+NOTE_B = [(PART, "2008-07-01", ""), (WHOLE, "2013-01-01", "")]
+LAW_B = printed.Law("2003-02-01", {"1": NOTE_B}, {"1": ("1", TODAY_B)})
+
+
+def announced(**more: list[str]) -> dict[str, printed.Act]:
+    lines = {**PRINTED, **{k.strip("_").replace("_", "-"): v for k, v in more.items()}}
+    return {act: printed.Act(said, "2003-02-01" if act == BORN else "Kongen bestemmer", [] if act == BORN else [B]) for act, said in lines.items()}
+
+
+def built(acts=None, **law) -> tuple[dict | None, dict]:
+    out, why = printed.build({B: LAW_B._replace(**law)}, acts or announced(), "2026-12-28")
+    return (out[B]["sections"]["1"] if out else None), why
+
+
+def test_a_wording_printed_whole_is_taken_and_a_change_of_a_part_is_a_gap():
+    section, why = built()
+    assert [(v["from"], v["to"], v["text"]) for v in section["versions"]] == [("2003-02-01", "2013-01-01", "Kommunen skal gi hjelp.\nStaten betaler for det."), ("2013-01-01", None, TODAY_B.text)]
+    assert section["gaps"] == [{"day": "2008-07-01", "act": PART, "quote": "§ 1 første ledd skal lyde: Kommunen skal gi god hjelp."}] and not why
+    assert built(notes={"1": NOTE_B[:1]}, sections={"1": ("1", printed.Printed("Formål", TWO[1]))})[0]["gaps"] == []   # the change of a part gives today's text
+
+
+def test_a_section_under_the_order_without_its_number_is_read_when_it_has_a_title():
+    assert printed.printed([LAW_OF_B, "§ 1 skal lyde:", "Formål", "Kommunen gir hjelp.", "§ 4 skal lyde:", "Fylket gir hjelp.", "§ 5 annet ledd skal lyde:", "Virkeområde", "Loven gjelder i Norge."]) == {"1": ("Formål", "Kommunen gir hjelp.")}
+    assert printed.printed([LAW_OF_B, "§ 1 skal lyde:", "Kommunen gir", "a) råd,", "b) hjelp."]) == {}   # the line leads in to the list and is no title
+
+
+def test_the_same_words_printed_again_are_one_wording():
+    again = announced(_2008_06_20_40=[LAW_OF_B, "§ 1 skal lyde:", "§ 1. Formål", "Kommunen skal gi hjelp.", "Staten betaler for det."])
+    assert [(v["from"], v["acts"]) for v in built(again)[0]["versions"]] == [("2003-02-01", [BORN, PART]), ("2013-01-01", [WHOLE])]
+
+
+@pytest.mark.parametrize("law, why", [
+    ({"sections": {"1": ("1", TODAY_B._replace(text="Kommunen gir hjelp."))}}, "the_newest_is_not_today"),
+    ({"notes": {"1": NOTE_B[:1]}}, "the_change_does_not_follow"),                                                      # today's words are not what the act gives
+    ({"notes": {"1": [NOTE_B[0], (WHOLE, None, "")]}}, "day_not_known"),
+    ({"notes": {"1": [NOTE_B[0], (WHOLE, "2008-07-01", "")]}}, "two_changes_on_one_day"),
+    ({"notes": {"1": [NOTE_B[0], (WHOLE, "2013-01-01", "(tidligere § 4)")]}}, "had_another_number"),
+    ({"notes": {"1": NOTE_B[1:]}}, "another_act_may_have_changed_it"),                                                 # the note begins anew when a section is written anew
+    ({"notes": {"1": [*NOTE_B, ("2014-06-20-1", "2014-07-01", "")]}}, "act_not_in_the_packs"),
+    ({"in_force": "2003-02-01, 2014-01-01"}, "before_all_of_the_law_was_in_force"),
+])
+def test_a_wording_nobody_can_vouch_for_is_left_out(law, why):
+    assert built(**law) == (None, {why: 1})
+
+
+def test_a_section_that_is_cut_short_or_changes_other_laws_is_not_taken():
+    lines = ["§ 1. Formål", "Kommunen skal gi hjelp.", "Motorferdsel", "§ 2. Endringer i andre lover", "Frå denne lova tek til å gjelde, skal § 4 i husbanklova endrast slik.", "§ 3. Tilsyn", "Fylket fører tilsyn."]
+    assert printed.printed(lines, first=True) == {"1": None, "2": None, "3": ("Tilsyn", "Fylket fører tilsyn.")}
+
+
+def test_the_packs_are_read(tmp_path):
+    def pack(name: str, member: str, markup: str) -> Path:
+        with tarfile.open(tmp_path / name, "w:bz2") as archive:
+            info, data = tarfile.TarInfo(member), markup.encode()
+            info.size = len(data)
+            archive.addfile(info, io.BytesIO(data))
+        return tmp_path / name
+
+    acts = printed.acts_in([pack("a", "lti/nl-20080620-040.xml", '<html><body><header><dl><dd class="dateInForce">2008-07-01</dd><dd class="changesToDocuments">lov/2003-01-10-2, lov/1915-08-13</dd></dl></header><main><p>§ 1 oppheves.</p></main></body></html>')])
+    assert acts == {PART: printed.Act(["§ 1 oppheves."], "2008-07-01", [B, "law:1915-08-13-0"])}
+    section = '<article class="legalArticle" data-name="§{}"><h3 class="legalArticleHeader">§ {}. <span class="legalArticleTitle">Formål</span></h3>{}<article class="changesToParent">Endret ved lov 20 juni 2008 nr. 40 (ikr. 1 juli 2008).</article></article>'
+    law = printed.laws_in(pack("b", "nl/nl-20030110-002.xml", '<html><body><header><dl><dd class="dateInForce">2003-02-01</dd></dl></header><main>' + section.format("1", "1", '<article class="legalP">Kommunen skal gi hjelp.</article>')
+                               + section.format("2", "2", "<table><tr><td>x</td></tr></table>") + section.format("3", "3", '<article class="legalP">(Opphevet)</article>') + "</main></body></html>"))[B]
+    assert law.in_force == "2003-02-01" and law.sections == {"1": ("1", ("Formål", "Kommunen skal gi hjelp."))} and [n[:2] for n in law.notes["1"]] == [(PART, "2008-07-01")]
+
+
+@needs_node
+def test_the_page_names_only_norsk_lovtidend_for_these_and_says_what_is_missing():
+    out, _ = printed.build({B: LAW_B}, announced(), "2026-12-28")
+    db = database(TODAY_B.text)
+    db.execute("UPDATE section SET document_id = ?", (B,))
+    files, _ = earlierlaw.files(file_of({"laws": out}), db)
+    [content] = files.values()
+    assert content["repository"] is content["commit"] is content["licence"] is content["read_by"] is None
+    said = text(render("earlierLaw", {"__args": [{**{k: v for k, v in content.items() if k != "sections"}, **content["sections"]["s1"]}]}))
+    assert "Lexifina" not in said and "CC0" not in said and "Kilde: Norsk Lovtidend hos Lovdata" in said and "Teksten før 1.2.2003 har vi ikke" in said
+    assert "1.7.2008 til og med 31.12.2012: ordlyden mangler" in said and "Kunngjøringen sier:§ 1 første ledd skal lyde:" in said and "1.2.2003 til og med 30.6.2008" in said
+    assert "gjaldt det ingen §" not in said
 
 
 def test_the_list_of_what_an_ai_read_is_marked_and_holds_no_law_text():

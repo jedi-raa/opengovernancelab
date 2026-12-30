@@ -19,7 +19,7 @@ from ogl_publish.build import Build, Input, sha256_of
 from ogl_publish.export import export
 from ogl_publish.kommunebrief import Figure, check, fact_ids, marking_faults
 from ogl_publish.ministry import APART, LINES, MINISTRIES, budget_of, budget_rows, landing_of, line_rows, staff_rows
-from ogl_publish.ministrybrief import MORE, MinistryFigures, grade_faults
+from ogl_publish.ministrybrief import AUDITOR, MORE, MinistryFigures, grade_faults, link_faults, rests_on
 from ogl_publish.steps import ministries, ministrybrief, modeltext
 from ogl_publish.store import load
 from ssb_pxweb import pxweb, state_services
@@ -387,6 +387,113 @@ def test_the_summaries_in_the_repository_keep_to_the_rules_that_need_no_figures(
         assert [r for r in check(b, Every(), "ministry", MORE)[1] if not r.startswith("figures_changed")] == [], b["ministry"]
         assert set(b["facts"]) <= set(fact_ids(b)) and {f["source"] for f in b["facts"].values()} == set(b["sources"]), b["ministry"]
 
+
+
+# --- what a decision links to (issue #1312) --------------------------------------------------------------------------
+
+def shown_briefs() -> list[dict]:
+    """The briefs in the repository as the build shows them, with any figure let through: only their facts and decisions are read here."""
+    class Every:
+        def of(self, name: str, of: str) -> Figure:
+            return Figure(0, "0", "", ":".join(name.split(":")[:2]), "")
+
+    out = []
+    for b in (d for d in map(json.loads, DRAFTS.read_text("utf-8").splitlines()) if d["kind"] == "ministry_brief"):
+        same = next(r for r in check(b, Every(), "ministry", MORE)[1] if r.startswith("figures_changed")).split(": ")[1]
+        out.append(check({**b, "figures_sha256": same}, Every(), "ministry", MORE)[0])
+    return out
+
+
+def test_every_decision_in_the_repository_links_to_a_source_of_its_own_facts():
+    """Issue #1312: 24 of 28 linked to the ministry's newest report from Riksrevisjonen, whatever they rested on."""
+    briefs = shown_briefs()
+    assert len(briefs) == len(MINISTRIES) and all(link_faults(b) == [] for b in briefs)
+    for b in briefs:
+        facts = {f["id"]: f for f in b["facts"]}
+        for d in b["decisions"]:
+            own = {facts[name]["url"] for name in d["why"]["facts"]}
+            first = rests_on(d, b)[0]
+            assert first[2] in own, (b["ministry"], d["title"])
+            if AUDITOR in d["why"]["text"]:
+                assert first[0] == AUDITOR, (b["ministry"], d["title"])
+    forsvar = next(b for b in briefs if b["ministry"] == "Forsvarsdepartementet")
+    assert rests_on(forsvar["decisions"][0], forsvar)[0][1] == "Dokument 3:16 (2023–2024), gjengitt i Stortingets innstilling"   # the issue's example: not Dokument 3:18 (2025–2026)
+
+
+def test_a_decision_whose_why_names_riksrevisjonen_but_rests_on_a_figure_stops_the_build(tmp_path: Path):
+    row = brief()
+    decision = {**row["decisions"][0], "why": a("Riksrevisjonen fant at det blir {line:liggedoegn:percent:2035} prosent flere døgn.", "line:liggedoegn:percent:2035")}
+    check_name = "ministry brief: every decision rests on a source with an address, and on the publisher its why names"
+    assert check_name in failed(built(tmp_path / "a", decisions=[decision]))
+    assert check_name not in failed(built(tmp_path / "b"))
+
+
+def test_the_ministrys_row_in_the_twin_carries_the_source_of_each_decision(served):
+    from ogl_publish.tvilling.common import Source
+    from ogl_publish.tvilling.lists import _ministries
+
+    row = next(m for m in _ministries(Source(served[0])) if m["n"] == HOD)
+    assert [k[4] for k in row["k"]] == [[["Riksrevisjonen", "Prøve", "https://example.no/rapport"]]]
+
+
+def test_the_ministrys_row_in_the_twin_carries_what_its_headline_and_each_decision_rest_on(served):
+    """Issue #1367: the page shows only what the row holds, so the row is held here, word for word."""
+    from ogl_publish.tvilling.common import Source
+    from ogl_publish.tvilling.lists import _ministries
+
+    row = next(m for m in _ministries(Source(served[0])) if m["n"] == HOD)
+    assert row["hs"] == [["Døgn pasienter ligger på sykehus: 1 060 døgn i 2025 og 1 450 døgn i 2035, hvis like stor del av hver aldersgruppe bruker tjenesten som i dag. Regnet ut av prosjektet, ikke en prognose.",
+                          "Forvaltningstvilling Norge", "Regnestykke: Døgn pasienter ligger på sykehus", f"https://forvaltningstvilling.no/#departementer/{HOD}/brukere"]]
+    assert [k[5:] for k in row["k"]] == [[[["Ventetiden er for lang.", "Riksrevisjonen", "Prøve", "https://example.no/rapport"]]]]   # the decision's own reason, not the headline's
+
+
+def test_every_sentence_at_the_top_of_a_ministrys_page_has_what_it_rests_on_in_words():
+    """Issue #1367: «Det blir færre elever» stood without how many, and without whose count it is."""
+    from ogl_publish.ministrybrief import grounds
+    from ogl_publish.tvilling.lists import _grounds
+
+    for b in shown_briefs():
+        for said in (b["headline"], *(d["why"] for d in b["decisions"])):
+            assert len(grounds(said, b)) == len(said["facts"]) > 0 and all(row[3] for row in grounds(said, b)), (b["ministry"], said["text"])
+    said = {"facts": ["tall", "borte", "rr"]}
+    held = {"facts": [{"id": "rr", "statement": "Riksrevisjonen fant det.", "publisher": "Riksrevisjonen", "title": "Dokument 3:1", "url": "https://www.stortinget.no/rr"},
+                      {"id": "tall", "statement": "Elever: 621\u00a0708 i 2025.", "publisher": "Forvaltningstvilling Norge", "title": "Regnestykke", "url": f"#departementer/{HOD}/brukere"}]}
+    assert _grounds(said, held) == [["Elever: 621 708 i 2025.", "Forvaltningstvilling Norge", "Regnestykke", f"https://forvaltningstvilling.no/#departementer/{HOD}/brukere"],
+                                    ["Riksrevisjonen fant det.", "Riksrevisjonen", "Dokument 3:1", "https://www.stortinget.no/rr"]]
+    assert _grounds(None, held) == []
+
+
+def test_a_figure_of_the_build_comes_after_an_outside_source_and_its_link_is_a_whole_address():
+    """Issue #1312: the order decides the link, and the portal's own «#departementer/…» must open the portal, not /tvilling/."""
+    from ogl_publish.tvilling.lists import _on_the_web
+
+    facts = [{"id": "tall", "from": "build", "publisher": "Forvaltningstvilling Norge", "title": "Regnestykke: Elever", "statement": "", "url": f"#departementer/{HOD}/brukere"},
+             {"id": "rr", "from": "source", "publisher": "Riksrevisjonen", "title": "Dokument 3:1", "statement": "", "url": "https://www.stortinget.no/rr"}]
+    both = {"why": a("Det blir færre elever.", "tall", "rr")}
+    assert [s[0] for s in rests_on(both, {"facts": facts})] == ["Riksrevisjonen", "Forvaltningstvilling Norge"]   # neither is named: the outside source first
+    assert [s[0] for s in rests_on({"why": a("Forvaltningstvilling Norge regner med færre elever.", "rr", "tall")}, {"facts": facts})][0] == "Forvaltningstvilling Norge"   # the one the why names first
+    assert _on_the_web(rests_on({"why": a("Det blir færre elever.", "tall")}, {"facts": facts})) == [["Forvaltningstvilling Norge", "Regnestykke: Elever", f"https://forvaltningstvilling.no/#departementer/{HOD}/brukere"]]
+
+
+def test_the_page_links_a_suggestion_to_its_own_first_source_and_not_to_the_newest_report():
+    """Runs the very line of strommer.js that makes a suggestion's link, with a ministry whose newest report is another."""
+    import shutil
+    from node_script import run_node
+
+    if not shutil.which("node"):
+        pytest.skip("no node")
+    page = (ROOT / "site" / "tvilling" / "src" / "strommer.js").read_text("utf-8")
+    block = page[page.index("...m.k.map((q, k) => ({"):]
+    line = next(x.strip() for x in block.splitlines() if x.strip().startswith("src:"))
+    expression = line.removeprefix("src:").strip().rstrip(",")
+    m = {"a": [["Den nyeste rapporten", "https://www.stortinget.no/nyeste", "Funn."]]}
+    own = ["Riksrevisjonen", "Riksrevisjonen: Dokument 3:16", "https://www.stortinget.no/egen"]
+    cases = [own, ["SSB", "Tabell 07459: Innbyggere", "https://www.ssb.no/statbank/table/07459"]]
+    program = (f"const m = {json.dumps(m)};\nconsole.log(JSON.stringify([{json.dumps([[c] for c in cases] + [[]])}].flat().map((s) => ((q) => ({expression}))([0, 0, 0, 0, s]))"
+               f".concat([((q) => ({expression}))([0, 0, 0, 0])])));")   # data from before #1348: a decision with four items
+    done = run_node(program, timeout=30)
+    assert done.returncode == 0, done.stderr[-800:]
+    assert json.loads(done.stdout) == [["Riksrevisjonen: Dokument 3:16", "https://www.stortinget.no/egen"], ["SSB: Tabell 07459: Innbyggere", "https://www.ssb.no/statbank/table/07459"], None, None]
 
 # --- the view ----------------------------------------------------------------------------------------------------
 

@@ -36,11 +36,15 @@ const formMessage = (() => {
     const placeName = l => l.to_kind === "section" && l.section_number ? sectionHead(l.section_number) + " i " + docName(l.to_document_title, l.to_document_short_title) : docName(l.to_document_title, l.to_document_short_title);
     const titled = l => l.title_as_written ? "«" + l.title_as_written + "»" : written(l);
     const told = outside.filter(l => l.repeal), untold = outside.filter(l => !l.repeal);
+    // A basis whose title and code name two acts (issue #1013): the link follows the code, and the data does not say which of the two is wrong.
+    // A misspelt title is caught too, so no error is claimed. Such a basis is never said to be in the data.
+    const clashed = once(own.filter(l => l.to_id && l.title_names_another_document), l => l.to_id + "\t" + nameOf(l)), clashes = l => clashed.filter(c => c.to_id === l.to_id);
+    const clashSaid = l => "Registeret skriver " + titled(l) + ", men koden viser til " + placeName(l) + ".", EITHER = "Ett av dem kan være feil.";
     const repealed = l => { const said = repealSaid(l); return { label: FOUND, text: "Om " + actOf(l) + ": " + said.text + " Ikke validert.", refs: [{ publisher: "Lovdata", title: said.title, url: said.url, date: said.day || law.date }] }; };
     const found = [...outside.flatMap(l => [{ label: FOUND, text: "Registeret viser til " + actOf(l) + " for " + titled(l) + ". Den finnes ikke i dataene, som har gjeldende lover og sentrale forskrifter.", refs: [of, law] }, ...(l.repeal ? [repealed(l)] : [])]),
       ...bare.map(l => ({ label: FOUND, text: "Lenken i registeret viser til " + actOf(l) + " for " + titled(l) + ". Vi vet derfor ikke om hjemmelen finnes i dataene.", refs: [of] })),
       ...unread.map(l => ({ label: FOUND, text: "Vi klarte ikke å lese hvilken lov eller forskrift registeret viser til for " + titled(l) + ".", refs: [of] })),
-      ...placed.map(l => ({ label: FOUND, text: "Oppgitt hjemmel finnes i dataene: " + placeName(l) + ".", refs: [of, law] }))];
+      ...placed.flatMap(l => clashes(l).length ? clashes(l).map(c => ({ label: FOUND, text: clashSaid(c) + " " + EITHER, refs: [of, law] })) : [{ label: FOUND, text: "Oppgitt hjemmel finnes i dataene: " + placeName(l) + ".", refs: [of, law] }])];
     const news = placed.flatMap(l => changed.filter(c => c.section_id === l.to_id).map(c => ({ label: FOUND, text: "Den siste endringen av " + (c.kind === "law" ? "loven" : "forskriften") + (c.applies_from ? (notBegun(c.applies_from) ? ", som trer i kraft " : ", i kraft ") + day(c.applies_from) + "," : (c.other_days || []).length ? ", en del i kraft, dag ikke kjent," : "") + " nevner " + placeName(l) + ". Vi vet ikke om endringen betyr noe for skjemaet.", refs: [law] })));
     // The matter in one sentence, for the first step; the analysis has each basis for itself.
     const all = missing.length + placed.length, listed = (rows, name) => rows.map(name).join(", ");
@@ -50,7 +54,13 @@ const formMessage = (() => {
     const means = [!untold.length ? "" : (told.length ? "Vi fant ingen lov eller forskrift som opphever " + listed(untold, actOf) + ". " : "") + NOT_REPEALED, told.length ? STILL_A_BASIS : ""].filter(Boolean).join(" ");
     const loose = !bare.length ? "" : (all === 1 ? "Vi vet ikke om den finnes i dataene, fordi lenken i registeret mangler nummer: " : "Vi vet ikke om " + number(bare.length) + " av dem finnes i dataene, fordi lenken i registeret mangler nummer: ") + listed(bare, titled) + ".";
     const dim = !unread.length ? "" : (all === 1 ? "Vi klarte ikke å lese hva registeret viser til: " : number(unread.length) + " av dem klarte vi ikke å lese: ") + listed(unread, titled) + ".";
-    const short = { label: FOUND, text: "Skjemaet oppgir " + number(all) + (all === 1 ? " hjemmel. " : " ulike hjemler. ") + (!missing.length ? (all === 1 ? "Den finnes" : "Alle finnes") + " i dataene." : [gone, loose, dim].filter(Boolean).join(" ")), refs: [of, law] };
+    // In the summary, one sentence for each title and act: «… viser til § 6 og § 23 i Personopplysningsloven».
+    const pairs = once(clashed, l => nameOf(l) + "\t" + l.to_document_id).map(l => clashed.filter(c => nameOf(c) === nameOf(l) && c.to_document_id === l.to_document_id));
+    const pairSaid = group => group.every(c => c.to_kind === "section" && c.section_number) && group.length > 1
+      ? "Registeret skriver " + titled(group[0]) + ", men koden viser til " + group.map(c => sectionHead(c.section_number)).join(" og ") + " i " + docName(group[0].to_document_title, group[0].to_document_short_title) + "." : group.map(clashSaid).join(" ");
+    const sound = placed.filter(l => !clashes(l).length).length, odd = !pairs.length ? "" : pairs.map(pairSaid).join(" ") + " " + (pairs.length === 1 ? EITHER : "I hvert av parene kan det ene være feil.");
+    const there = missing.length ? [gone, loose, dim] : !clashed.length ? [(all === 1 ? "Den finnes" : "Alle finnes") + " i dataene."] : [sound ? number(sound) + " av dem finnes i dataene." : ""];
+    const short = { label: FOUND, text: "Skjemaet oppgir " + number(all) + (all === 1 ? " hjemmel. " : " ulike hjemler. ") + [...there, odd].filter(Boolean).join(" "), refs: [of, law] };
     // Other forms with the same basis: on the same section or document, also one the data does not have. A form that states a whole act shares it with those that state a section of it (issue #1015). One whose link has no number, or could not be read, is held by its name.
     const shared = [...outside.map(l => [l, x => x.to_document_id === l.to_document_id, actOf(l)]), ...[...bare, ...unread].filter(nameOf).map(l => [l, x => nameOf(x) === nameOf(l), titled(l)]), ...placed.map(l => l.to_kind === "section" ? [l, x => x.to_id === l.to_id, placeName(l)] : [l, x => x.to_id && x.to_document_id === l.to_document_id, placeName(l) + " eller en paragraf i " + (l.to_kind === "law" ? "loven" : "forskriften")])].map(([l, same, name]) => {
       const rows = once(links.filter(x => x.form_id !== form.id && same(x)), x => x.form_id), away = rows.filter(x => x.owner_name !== form.owner_name);
@@ -58,7 +68,7 @@ const formMessage = (() => {
       const names = away.slice(0, NAMED).map(x => "«" + x.form_title + "» (" + x.owner_name + ")").join(", ");
       return { away: away.length, label: FOUND, text: number(rows.length) + (rows.length === 1 ? " annet skjema oppgir " : " andre skjemaer oppgir ") + name + ". " + (rows.length === 1 ? (away.length ? "Det har en annen eier: " + names : "Det har samme eier") + "." : away.length ? number(away.length) + " av dem har en annen eier: " + names + (away.length > NAMED ? " og " + number(away.length - NAMED) + " til" : "") + "." : "Ingen av dem har en annen eier."), refs: [whole] };
     }).filter(Boolean);
-    return { form, title, short, facts, units, time, stated, found, news, shared, means, untold: untold.length, missing: missing.length, outside: outside.length };
+    return { form, title, short, facts, units, time, stated, found, news, shared, means, untold: untold.length, missing: missing.length, outside: outside.length, clashed: clashed.length };
   }
   const empty = () => ({ v: 1, when: "", out: [], laws: [], basis: "", ways: Object.fromEntries(WAYS.map(([id]) => [id, { gives: "", costs: "" }])), own: { title: "", gives: "", costs: "" }, choice: "", why: "" });
   const picked = s => s.laws.map(l => l.split("\t")).filter(p => p.length === 2 && /^(law|forskrift):/.test(p[0])).map(([id, title]) => ({ id, title }));   // "id, tab, name", since a draft holds only strings
@@ -121,15 +131,16 @@ async function formOwnerList(orgnr) {
   const agencies = [...new Map(rows.map(r => [r.owner_organisation_number, r.owner_name])).entries()].filter(([n]) => n).sort((a, b) => a[1].localeCompare(b[1], "nb"));
   const chosen = agencies.find(([n]) => n === (orgnr || keep.get(agencyKey))) || null, pick = el("select", { id: "wb-etat" }, el("option", { value: "" }, "Velg etat"), agencies.map(([n, name]) => el("option", { value: n, selected: chosen && chosen[0] === n ? "" : null }, name)));
   pick.addEventListener("change", () => { keep.set(agencyKey, pick.value); location.hash = "#arbeidsbenk/skjema" + (pick.value ? "/etat-" + pick.value : ""); });
-  const own = chosen ? rows.filter(r => r.owner_organisation_number === chosen[0]).sort((a, b) => a.title.localeCompare(b.title, "nb")) : [], lacks = own.filter(r => r.missing || r.unsure), rest = own.filter(r => !r.missing && !r.unsure);
-  const item = r => el("li", {}, link("arbeidsbenk/skjema/" + enc(r.id), r.title), r.number ? el("span", { class: "soft" }, " " + r.number) : null, r.missing ? el("div", { class: "soft" }, "Oppgitt hjemmel finnes ikke i dataene: " + r.missing) : null, r.unsure ? el("div", { class: "soft" }, "Vi vet ikke om oppgitt hjemmel finnes i dataene: " + r.unsure) : null);
+  const own = chosen ? rows.filter(r => r.owner_organisation_number === chosen[0]).sort((a, b) => a.title.localeCompare(b.title, "nb")) : [], lacks = own.filter(r => r.missing || r.unsure || r.clash), rest = own.filter(r => !r.missing && !r.unsure && !r.clash);
+  const item = r => el("li", {}, link("arbeidsbenk/skjema/" + enc(r.id), r.title), r.number ? el("span", { class: "soft" }, " " + r.number) : null, r.missing ? el("div", { class: "soft" }, "Oppgitt hjemmel finnes ikke i dataene: " + r.missing) : null, r.unsure ? el("div", { class: "soft" }, "Vi vet ikke om oppgitt hjemmel finnes i dataene: " + r.unsure) : null,
+    r.clash ? el("div", { class: "soft" }, r.clash + ". Ett av dem kan være feil.") : null);
   visit("Arbeidsbenk: skjemaer");
   show(el("p", {}, link("forms", "Alle skjemaer")), el("p", { class: "overline" }, "Arbeidsbenk · Skjemaforvaltning"), el("h1", { class: "small" }, "Hvilket skjema skal dere se på?"),
     el("p", { class: "lead" }, "Velg etat og skjema. Du får det registeret oppgir, det vi fant i lovdataene, og en melding du kan lime inn i saksbehandlingssystemet eller sende til Oppgaveregisteret."),
     el("p", { class: "wb-p" }, el("label", { for: "wb-etat" }, "Hvilken etat gjelder det?"), pick),
     orgnr && !chosen ? el("p", { class: "note" }, "Etaten i adressen har ingen skjemaer i dataene.") : null,
-    chosen ? [el("section", { class: "group" }, el("h2", { class: "small" }, "Skjemaer med en hjemmel vi ikke fant i dataene"),
-      el("p", {}, number(lacks.length) + " av " + number(own.length) + (own.length === 1 ? " skjema" : " skjemaer") + " fra " + chosen[1] + " oppgir minst én hjemmel vi ikke fant. Det betyr ikke at hjemmelen er opphevet, eller at skjemaet er uten hjemmel."),
+    chosen ? [el("section", { class: "group" }, el("h2", { class: "small" }, "Skjemaer å se på"),
+      el("p", {}, number(lacks.length) + " av " + number(own.length) + (own.length === 1 ? " skjema" : " skjemaer") + " fra " + chosen[1] + " oppgir minst én hjemmel vi ikke fant, eller en hjemmel der navnet og koden viser til ulike lover eller forskrifter. Det betyr ikke at hjemmelen er opphevet, eller at skjemaet er uten hjemmel."),
       lacks.length ? el("ul", { class: "list" }, lacks.map(item)) : null),
       rest.length ? el("details", { class: "more" }, el("summary", {}, "Skjemaer der alle oppgitte hjemler finnes i dataene (" + number(rest.length) + ")"), el("ul", { class: "list" }, rest.map(item))) : null] : null, caveats(links));
   foot(body, links);

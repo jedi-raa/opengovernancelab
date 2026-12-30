@@ -1,5 +1,12 @@
 :root {
   color-scheme: light dark;
+  /* The one scale of text sizes: notes, tables and panels, running text, headings, the title of the page, the large figures. What is drawn uses the same */
+  --t1: 12px;
+  --t2: 13px;
+  --t3: 14px;
+  --t4: 16px;
+  --t5: 18px;
+  --t6: 26px;
   --bg: light-dark(#fff, #0a1526);
   --stage: light-dark(#f5f8fc, #071225);
   --panel: light-dark(#fff, #101f36);
@@ -42,9 +49,9 @@
   --in: light-dark(#b45f06, #f0a35e);
   --out: light-dark(#2a6fb8, #6fa8dc);
   --mute: light-dark(#8794a6, #6c7f99);
-  --m0: light-dark(#dfe4ea, #26334a);
-  --m1: light-dark(#d9e8f8, #1d3a5f);
-  --m2: light-dark(#aacdf0, #26608f);
+  --m0: light-dark(#e6e3dc, #3a3d44);
+  --m1: light-dark(#c6ddf5, #1d3a5f);
+  --m2: light-dark(#98c2ec, #26608f);
   --m3: light-dark(#6aa6e2, #3287c4);
   --m4: light-dark(#2873c6, #67b6ee);
   --m5: light-dark(#0a4485, #c9e8ff);
@@ -79,10 +86,12 @@
 }
 body {
   margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   background: var(--bg);
   color: var(--ink);
   font:
-    15px/1.45 system-ui,
+    var(--t3)/1.45 system-ui,
     -apple-system,
     "Segoe UI",
     Roboto,
@@ -201,7 +210,7 @@ p {
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 14px;
+  font-size: var(--t2);
   color: #cfd8e6;
 }
 .role select {
@@ -212,7 +221,7 @@ p {
   background: light-dark(#1e2b3c, #0b1a30);
   color: #fff;
   padding: 0 6px;
-  font-size: 14px;
+  font-size: var(--t2);
 }
 #top button {
   min-height: 36px;
@@ -240,14 +249,14 @@ p {
   scrollbar-width: thin;
 }
 #rail h1 {
-  font-size: 20px;
+  font-size: var(--t5);
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.01em;
 }
 #rail > p {
   margin-top: 6px;
-  font-size: 14.5px;
+  font-size: var(--t3);
 }
 summary {
   cursor: pointer;
@@ -255,10 +264,10 @@ summary {
   min-height: 30px;
   display: flex;
   align-items: center;
-  font-size: 14px;
+  font-size: var(--t2);
 }
 details p {
-  font-size: 14px;
+  font-size: var(--t2);
   color: var(--soft);
 }
 #kpis {
@@ -275,14 +284,14 @@ details p {
   border-top: 1px solid var(--line);
 }
 .kpi strong {
-  font-size: 22px;
+  font-size: var(--t5);
   font-weight: 600;
   line-height: 1.15;
   display: block;
   font-variant-numeric: tabular-nums;
 }
 .kpi span {
-  font-size: 13.5px;
+  font-size: var(--t2);
   color: var(--soft);
   display: block;
 }
@@ -295,7 +304,7 @@ details p {
   padding: 11px 12px 12px;
 }
 #act h2 {
-  font-size: 15.5px;
+  font-size: var(--t3);
   font-weight: 600;
 }
 #act ol {
@@ -311,7 +320,7 @@ details p {
   text-align: left;
   padding: 7px 0;
   min-height: 36px;
-  font-size: 14.5px;
+  font-size: var(--t3);
   line-height: 1.35;
   display: flex;
   gap: 8px;
@@ -344,7 +353,7 @@ details p {
 }
 .sug label {
   font-weight: 600;
-  font-size: 16.5px;
+  font-size: var(--t4);
   cursor: pointer;
 }
 .sug dl {
@@ -354,7 +363,7 @@ details p {
   gap: 5px 10px;
 }
 .sug dt {
-  font-size: 13.5px;
+  font-size: var(--t2);
   font-weight: 600;
   padding-left: 8px;
   border-left: 3px solid var(--ink);
@@ -377,11 +386,11 @@ details p {
   padding: 7px 14px;
   background: var(--tint);
   border-top: 1px solid var(--line);
-  font-size: 14.5px;
+  font-size: var(--t3);
 }
 .lab {
   display: block;
-  font-size: 13.5px;
+  font-size: var(--t2);
   font-weight: 600;
   margin: 14px 0 5px;
 }
@@ -398,7 +407,7 @@ details p {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-size: 14px;
+  font-size: var(--t2);
   background: var(--bg);
 }
 .chip i {
@@ -430,7 +439,7 @@ details p {
   gap: 8px;
 }
 .two label {
-  font-size: 13px;
+  font-size: var(--t2);
   color: var(--soft);
 }
 #time {
@@ -463,7 +472,7 @@ details p {
   padding: 0 11px;
   background: var(--bg);
   white-space: nowrap;
-  font-size: 14px;
+  font-size: var(--t2);
 }
 .btn[aria-pressed="true"] {
   background: var(--tint);
@@ -493,7 +502,7 @@ details p {
   border-radius: 8px;
   flex: none;
   color: var(--ink);
-  font-size: 13.5px;
+  font-size: var(--t2);
   font-weight: 600;
 }
 .ic:hover {
@@ -521,7 +530,7 @@ details p {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: var(--t2);
   color: var(--soft);
   white-space: nowrap;
 }
@@ -591,7 +600,7 @@ details p {
   gap: 6px 8px;
   align-items: center;
   padding: 4px 0 8px;
-  font-size: 14px;
+  font-size: var(--t2);
   color: var(--soft);
 }
 .tp .chip {
@@ -656,7 +665,7 @@ details p {
   min-width: 44px;
   min-height: 34px;
   border-radius: 18px;
-  font-size: 14px;
+  font-size: var(--t2);
   font-weight: 500;
 }
 #spp button:hover {
@@ -669,7 +678,7 @@ details p {
 #now {
   flex: 0 1 auto;
   min-width: 90px;
-  font-size: 14px;
+  font-size: var(--t2);
   color: var(--soft);
   white-space: nowrap;
   overflow: hidden;
@@ -677,7 +686,7 @@ details p {
 }
 #now b {
   color: var(--ink);
-  font-size: 16.5px;
+  font-size: var(--t4);
   font-weight: 600;
   margin-right: 6px;
 }
@@ -714,7 +723,7 @@ details p {
 #views .btn {
   background: var(--panel);
   min-height: 38px;
-  font-size: 14px;
+  font-size: var(--t2);
   display: inline-flex;
   align-items: center;
 }
@@ -778,7 +787,7 @@ details p {
   text-align: left;
   padding: 7px 9px;
   border-radius: 8px;
-  font-size: 15px;
+  font-size: var(--t3);
 }
 #vp .th {
   width: 60px;
@@ -822,7 +831,7 @@ details p {
   min-height: 32px;
   padding: 0 12px;
   border-radius: 16px;
-  font-size: 13.5px;
+  font-size: var(--t2);
   white-space: nowrap;
 }
 #glyph [aria-pressed="true"] {
@@ -845,7 +854,7 @@ details p {
   box-shadow: 0 8px 28px #0004;
 }
 #lagp h3 {
-  font-size: 13.5px;
+  font-size: var(--t2);
   font-weight: 600;
   color: var(--soft);
   margin: 12px 0 2px;
@@ -856,7 +865,7 @@ details p {
   align-items: center;
   min-height: 34px;
   cursor: pointer;
-  font-size: 15px;
+  font-size: var(--t3);
 }
 #lagp label i {
   width: 13px;
@@ -867,7 +876,7 @@ details p {
   margin-left: auto;
 }
 #lagp .mon {
-  font-size: 14px;
+  font-size: var(--t2);
   color: var(--soft);
   justify-content: space-between;
 }
@@ -877,7 +886,7 @@ details p {
 }
 #lagp .inf {
   margin: 0 0 8px 28px;
-  font-size: 13.5px;
+  font-size: var(--t2);
   line-height: 1.4;
   color: var(--soft);
 }
@@ -901,7 +910,7 @@ details p {
 }
 #rail .chip small {
   color: var(--soft);
-  font-size: 12.5px;
+  font-size: var(--t1);
   font-weight: 400;
 }
 #asp {
@@ -921,7 +930,7 @@ details p {
 }
 #cnt {
   font-weight: 600;
-  font-size: 15px;
+  font-size: var(--t3);
   min-width: 90px;
 }
 #bar label.more {
@@ -1074,11 +1083,11 @@ thead th {
   box-shadow: inset 0 1px 3px #0b192c14;
 }
 .kpi strong {
-  font-size: 27px;
+  font-size: var(--t6);
   letter-spacing: -0.025em;
 }
 #rail h1 {
-  font-size: 22px;
+  font-size: var(--t5);
   letter-spacing: -0.018em;
 }
 .aib {
@@ -1128,7 +1137,7 @@ dialog::backdrop {
   border-radius: 16px 16px 0 0;
 }
 .big .wh h2 {
-  font-size: 27px;
+  font-size: var(--t6);
   letter-spacing: -0.02em;
 }
 .card,
@@ -1161,7 +1170,7 @@ dialog::backdrop {
 }
 #vp > b {
   display: block;
-  font-size: 13px;
+  font-size: var(--t2);
   font-weight: 600;
   color: var(--soft);
   margin: 8px 4px 6px;
@@ -1177,7 +1186,7 @@ dialog::backdrop {
   gap: 6px;
   padding: 6px 6px 8px;
   text-align: center;
-  font-size: 13.5px;
+  font-size: var(--t2);
   line-height: 1.2;
   border-radius: 12px;
   transition:
@@ -1224,7 +1233,7 @@ dialog::backdrop {
   border-radius: 19px;
   padding: 0 14px 0 36px;
   background: light-dark(#fff, #0b1a30);
-  font-size: 15px;
+  font-size: var(--t3);
 }
 #bar .btn {
   display: inline-flex;
@@ -1255,7 +1264,7 @@ dialog::backdrop {
   border: 1px solid var(--accent);
   background: var(--tint);
   border-radius: 19px;
-  font-size: 14px;
+  font-size: var(--t2);
   max-width: 340px;
 }
 .fp.pk > span {
@@ -1285,7 +1294,7 @@ dialog::backdrop {
 }
 .lnk2 {
   color: var(--accent);
-  font-size: 14px;
+  font-size: var(--t2);
   font-weight: 500;
   min-height: 30px;
   padding: 0 6px;
@@ -1295,7 +1304,7 @@ dialog::backdrop {
 }
 #tab #cnt {
   font-weight: 400;
-  font-size: 14.5px;
+  font-size: var(--t3);
   color: var(--soft);
   min-width: 0;
   white-space: nowrap;
@@ -1321,12 +1330,12 @@ dialog::backdrop {
   border-spacing: 0;
   width: 100%;
   table-layout: fixed;
-  font-size: 14.5px;
+  font-size: var(--t2);
 }
 #rows :is(th, td) {
   text-align: left;
   padding: 0 14px;
-  height: 46px;
+  height: 38px;
   border-bottom: 1px solid color-mix(in srgb, var(--line) 62%, transparent);
   font-weight: 400;
   vertical-align: middle;
@@ -1356,7 +1365,7 @@ dialog::backdrop {
   align-items: center;
   gap: 5px;
   height: 100%;
-  font-size: 13.5px;
+  font-size: var(--t2);
   font-weight: 600;
   color: inherit;
   text-align: left;
@@ -1484,7 +1493,7 @@ dialog::backdrop {
   color: var(--ink);
   font-weight: 500;
   text-decoration: none;
-  font-size: 15px;
+  font-size: var(--t3);
   line-height: 1.3;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -1495,6 +1504,25 @@ dialog::backdrop {
   display: inline-block;
   vertical-align: -3px;
   margin-right: 6px;
+}
+#rows .nm .nbt {
+  display: block;
+  margin: 3px 0 0 19px;
+  font-size: var(--t2);
+  line-height: 1.35;
+  color: var(--ink);
+}
+#rows .nm .nbt .kim {
+  display: inline-block;
+  vertical-align: -3px;
+  width: 21px;
+  height: 14px;
+  margin-right: 6px;
+}
+#rows .nm .nbt span {
+  display: block;
+  color: var(--mute);
+  font-size: var(--t1);
 }
 #rows tr:hover .nm .lnk {
   color: var(--accent);
@@ -1541,7 +1569,7 @@ dialog::backdrop {
   max-width: 100%;
   padding: 3px 11px 3px 9px;
   border-radius: 13px;
-  font-size: 13.5px;
+  font-size: var(--t2);
   font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
@@ -1580,6 +1608,24 @@ dialog::backdrop {
   right: 0;
   padding: 0 8px;
   background: var(--rw2, light-dark(#fff, #11233e));
+}
+/* What lies under it fades out, so that half a number is not read as a whole one */
+#rows.more .ac::before {
+  content: "";
+  position: absolute;
+  inset: 0 100% 0 auto;
+  width: 30px;
+  background: linear-gradient(to left, var(--rw2, light-dark(#fff, #11233e)) 35%, transparent);
+  pointer-events: none;
+}
+#rows.more thead .ac::before {
+  background: linear-gradient(to left, light-dark(#f4f7fc, #15294a) 35%, transparent);
+}
+#rows tbody .cut {
+  color: transparent;
+}
+#rows tbody .cut * {
+  visibility: hidden;
 }
 #rows thead .ac {
   z-index: 3;
@@ -1685,7 +1731,7 @@ input[type="checkbox"]:indeterminate::before {
   width: min(340px, 94vw);
 }
 #cmenu h3 {
-  font-size: 15.5px;
+  font-size: var(--t3);
   font-weight: 600;
   padding: 0 4px 8px;
 }
@@ -1707,7 +1753,7 @@ input[type="checkbox"]:indeterminate::before {
   min-height: 36px;
   padding: 0 10px;
   border-radius: 9px;
-  font-size: 14px;
+  font-size: var(--t2);
   border: 1px solid var(--line);
 }
 .mi:hover {
@@ -1735,7 +1781,7 @@ input[type="checkbox"]:indeterminate::before {
 }
 .mh b {
   font-weight: 600;
-  font-size: 14.5px;
+  font-size: var(--t3);
 }
 :is(#cmenu, #colp) .f {
   margin-bottom: 6px;
@@ -1755,7 +1801,7 @@ input[type="checkbox"]:indeterminate::before {
   padding: 3px 8px;
   border-radius: 9px;
   cursor: pointer;
-  font-size: 14.5px;
+  font-size: var(--t3);
   line-height: 1.25;
 }
 #cmenu .opts label:hover {
@@ -1766,7 +1812,7 @@ input[type="checkbox"]:indeterminate::before {
 }
 .opts small {
   color: var(--soft);
-  font-size: 13px;
+  font-size: var(--t2);
   font-variant-numeric: tabular-nums;
 }
 .opts u {
@@ -1797,7 +1843,7 @@ input[type="checkbox"]:indeterminate::before {
   border-radius: 10px;
   background: light-dark(#1e2b3c, #e8edf5);
   color: light-dark(#fff, #0b1a30);
-  font-size: 14px;
+  font-size: var(--t2);
   line-height: 1.4;
   box-shadow: 0 10px 30px #0007;
   visibility: hidden;
@@ -1835,7 +1881,7 @@ input[type="checkbox"]:indeterminate::before {
 }
 .pad {
   padding: 4px 6px;
-  font-size: 14px;
+  font-size: var(--t2);
 }
 .vw {
   display: flex;
@@ -1854,7 +1900,7 @@ input[type="checkbox"]:indeterminate::before {
 .vw .go b {
   display: block;
   font-weight: 600;
-  font-size: 15px;
+  font-size: var(--t3);
 }
 .vw small {
   display: block;
@@ -1900,11 +1946,11 @@ input[type="checkbox"]:indeterminate::before {
 .big2 b {
   display: block;
   font-weight: 600;
-  font-size: 15.5px;
+  font-size: var(--t3);
 }
 .big2 small {
   color: var(--soft);
-  font-size: 13.5px;
+  font-size: var(--t2);
   line-height: 1.3;
   display: block;
 }
@@ -1916,7 +1962,7 @@ dialog.get .mh {
   padding: 0;
 }
 dialog.get h2 {
-  font-size: 22px;
+  font-size: var(--t5);
 }
 .g3 {
   display: grid;
@@ -1949,7 +1995,7 @@ dialog.get h2 {
   color: light-dark(#fff, #0b1a30);
   border-radius: 24px;
   padding: 11px 20px;
-  font-size: 15px;
+  font-size: var(--t3);
   display: flex;
   gap: 14px;
   align-items: center;
@@ -2007,7 +2053,7 @@ dialog.get h2 {
 }
 #wm .roc h3 {
   margin: 1px 0 6px;
-  font-size: 19px;
+  font-size: var(--t5);
 }
 .unk h3 {
   color: var(--soft);
@@ -2025,7 +2071,7 @@ dialog.get h2 {
 }
 .dl span {
   display: block;
-  font-size: 13px;
+  font-size: var(--t2);
 }
 .rw {
   flex: 1;
@@ -2067,7 +2113,7 @@ dialog.get h2 {
   opacity: 0.25;
 }
 #cmenu .two label {
-  font-size: 13px;
+  font-size: var(--t2);
   color: var(--soft);
 }
 #cmenu .two .f {
@@ -2104,7 +2150,7 @@ dialog.get h2 {
   gap: 10px;
   min-height: 42px;
   cursor: pointer;
-  font-size: 14.5px;
+  font-size: var(--t3);
 }
 .co:not(.on) label span {
   color: var(--soft);
@@ -2151,7 +2197,6 @@ input[role="switch"]:checked::before {
 }
 @media (max-width: 760px) {
   #rows .cb,
-  #rows .nm,
   #rows .ac {
     left: auto !important;
     right: auto !important;
@@ -2162,8 +2207,10 @@ input[role="switch"]:checked::before {
   .srch {
     flex: 1 1 100%;
   }
+  /* the figures belong to the names, so the names stay when the table is moved */
   #rows .nm {
-    position: static;
+    position: sticky;
+    left: 0 !important;
   }
   #rows .cb {
     position: static;
@@ -2207,13 +2254,13 @@ dialog.big[open] {
   flex: 1;
 }
 .big .wh h2 {
-  font-size: 23px;
+  font-size: var(--t6);
   outline-offset: 4px;
   overflow-wrap: anywhere;
 }
 .big .wh p {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--t2);
 }
 .wa {
   display: flex;
@@ -2222,7 +2269,7 @@ dialog.big[open] {
   align-items: center;
   padding: 4px 20px 12px;
   border-bottom: 1px solid var(--line);
-  font-size: 15px;
+  font-size: var(--t3);
 }
 .wa a.pri {
   display: inline-flex;
@@ -2259,7 +2306,7 @@ dialog.big[open] {
   min-height: 38px;
   padding: 4px 12px;
   border-radius: 8px;
-  font-size: 15px;
+  font-size: var(--t3);
   font-weight: 500;
 }
 #wt button:hover {
@@ -2270,7 +2317,7 @@ dialog.big[open] {
   color: var(--on);
 }
 #wt small {
-  font-size: 13px;
+  font-size: var(--t2);
   font-weight: 400;
 }
 .wf {
@@ -2285,12 +2332,12 @@ dialog.big[open] {
   border-bottom: 1px solid var(--line);
 }
 .fx dt {
-  font-size: 13px;
+  font-size: var(--t2);
   color: var(--soft);
 }
 .fx dd {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--t3);
   overflow-wrap: anywhere;
 }
 .wg {
@@ -2305,7 +2352,7 @@ dialog.big[open] {
 #wm {
   overflow: auto;
   padding: 16px 26px 50px;
-  font-size: 16px;
+  font-size: var(--t4);
   line-height: 1.55;
   scrollbar-width: thin;
 }
@@ -2319,16 +2366,16 @@ dialog.big[open] {
   max-width: none;
 }
 #wm h3 {
-  font-size: 17px;
+  font-size: var(--t4);
   margin: 20px 0 6px;
 }
 #wm h4 {
-  font-size: 16px;
+  font-size: var(--t4);
   font-weight: 600;
   margin: 14px 0 4px;
 }
 #wm li {
-  font-size: 15.5px;
+  font-size: var(--t3);
 }
 .tools {
   position: sticky;
@@ -2364,7 +2411,7 @@ dialog.big[open] {
 }
 .par > h4 a {
   font-weight: 400;
-  font-size: 14px;
+  font-size: var(--t2);
 }
 .par.gone > p {
   color: var(--soft);
@@ -2384,7 +2431,7 @@ mark {
   padding: 0 2px;
 }
 .tg {
-  font-size: 12.5px;
+  font-size: var(--t1);
   font-weight: 400;
   border: 1px solid var(--line);
   border-radius: 10px;
@@ -2400,7 +2447,7 @@ mark {
 .ref > summary {
   padding: 8px 12px;
   color: var(--ink);
-  font-size: 15.5px;
+  font-size: var(--t3);
   display: block;
   min-height: 40px;
 }
@@ -2422,7 +2469,7 @@ mark {
 }
 .ev h3 {
   margin: 0 !important;
-  font-size: 16px !important;
+  font-size: var(--t4) !important;
 }
 .ev.now {
   border-color: var(--accent);
@@ -2432,7 +2479,7 @@ mark {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 18px;
-  font-size: 14.5px;
+  font-size: var(--t3);
 }
 .new {
   border-left: 3px solid var(--guide);
@@ -2508,7 +2555,7 @@ blockquote {
   min-height: 40px;
   padding: 8px 12px;
   color: var(--soft);
-  font-size: 14px;
+  font-size: var(--t2);
   max-width: 480px;
 }
 .bx.tall {
@@ -2569,7 +2616,7 @@ blockquote {
     margin-left: auto;
   }
   .big .wh h2 {
-    font-size: 19px;
+    font-size: var(--t5);
   }
   .wa {
     padding: 4px 14px 10px;
@@ -2647,7 +2694,7 @@ blockquote {
 #zoom button {
   width: 40px;
   height: 40px;
-  font-size: 19px;
+  font-size: var(--t5);
   padding: 0;
 }
 #note {
@@ -2659,7 +2706,7 @@ blockquote {
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 7px 11px;
-  font-size: 13.5px;
+  font-size: var(--t2);
 }
 #say .kib {
   display: inline-grid;
@@ -2675,7 +2722,7 @@ blockquote {
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 6px 10px;
-  font-size: 14px;
+  font-size: var(--t2);
   box-shadow: 0 4px 14px #0003;
 }
 #say {
@@ -2683,7 +2730,7 @@ blockquote {
   left: 14px;
   top: 10px;
   max-width: calc(100% - 400px);
-  font-size: 14px;
+  font-size: var(--t2);
   line-height: 1.35;
   color: var(--soft);
   min-height: 38px;
@@ -2694,7 +2741,7 @@ blockquote {
 #say b {
   color: var(--ink);
   font-weight: 600;
-  font-size: 15px;
+  font-size: var(--t3);
 }
 #det {
   grid-area: det;
@@ -2718,12 +2765,12 @@ blockquote {
 }
 #det h2,
 dialog h2 {
-  font-size: 18px;
+  font-size: var(--t5);
   font-weight: 600;
   line-height: 1.25;
 }
 :is(#det, dialog) h3 {
-  font-size: 15px;
+  font-size: var(--t3);
   font-weight: 600;
   margin: 16px 0 4px;
 }
@@ -2738,7 +2785,7 @@ dialog h2 {
 :is(#det, dialog) li {
   padding: 6px 0;
   border-top: 1px solid var(--line);
-  font-size: 14.5px;
+  font-size: var(--t3);
 }
 .aib {
   border: 1px solid var(--ail);
@@ -2771,6 +2818,41 @@ dialog h2 {
   gap: 8px;
   align-items: flex-start;
   margin: 8px 0 2px;
-  font-size: 14.5px;
+  font-size: var(--t3);
   line-height: 1.4;
+}
+/* What a sentence by KI rests on (issue #1367) */
+.rests {
+  flex: 1 0 100%;
+  margin: 2px 0 6px;
+  font-size: var(--t2);
+}
+.rests summary {
+  width: fit-content;
+  min-height: 24px;
+  color: var(--accent);
+  cursor: pointer;
+}
+.rests ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+.rests li {
+  margin: 0 0 6px;
+  padding: 0;
+  border: 0;
+}
+/* A ministry's reports and budget, in the rail from the start (issue #1312) */
+#rail #dfa h3 {
+  font-size: var(--t4);
+  margin: 14px 0 6px;
+}
+#rail #dfa ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: var(--t3);
+  line-height: 1.4;
+}
+#rail #dfa li {
+  margin: 0 0 6px;
 }

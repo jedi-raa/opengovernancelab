@@ -17,7 +17,9 @@ const lawStack = (() => {
   // The file's short lists as laws with sections; each law also gets its whole length and its number of sections after each change.
   function read(data) {
     const first = Date.parse(data.from), today = Math.round((Date.parse(data.to) - first) / DAY);
-    const name = (id, title) => { if (title) return title.split(" – ")[0].trim().replace(/([^.][^.])\.$/, "$1"); const [y, m, d, n] = id.split(":")[1].split("-").map(Number); return "Lov " + d + ". " + MONTH_NAMES[m - 1] + " " + y + " nr. " + n; };
+    // A law with no title is named by its date and number. The packs give some laws no number, and the id then ends in "-0" (or has none): such a
+    // law is named by its date only, never "nr. 0".
+    const name = (id, title) => { if (title) return title.split(" – ")[0].trim().replace(/([^.][^.])\.$/, "$1"); const [y, m, d, n] = id.split(":")[1].split("-").map(Number); return "Lov " + d + ". " + MONTH_NAMES[m - 1] + " " + y + (n > 0 ? " nr. " + n : ""); };
     const laws = data.laws.map(([id, title, start, end, sections, decided], i) => {
       const law = { i, id, name: name(id, title), start, end: end === null ? FAR : end, known: Boolean(sections), decided: decided ? Math.round((Date.parse(decided) - first) / DAY) : null, y: null, sections: (sections || []).map(([number, gone, ...pairs]) => ({ number, end: gone === null ? FAR : gone, days: pairs.filter((_, j) => j % 2 === 0), sizes: pairs.filter((_, j) => j % 2) })) };
       const days = new Set([start]); for (const s of law.sections) { for (const d of s.days) days.add(d); if (s.end < FAR) days.add(s.end); }

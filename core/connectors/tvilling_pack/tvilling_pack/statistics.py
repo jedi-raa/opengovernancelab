@@ -1,4 +1,4 @@
-"""Statistics Norway: residents by age, tax and pension by age, administration, the bydeler, the KOSTRA groups, earlier names of kommuner, and electricity."""
+"""Statistics Norway: residents by age, tax and pension by age, administration, public work by occupation, the bydeler, the KOSTRA groups, earlier names of kommuner, and electricity."""
 
 from __future__ import annotations
 
@@ -14,6 +14,9 @@ CITIES = {"0301": "Oslo", "1103": "Stavanger", "4601": "Bergen", "5001": "Trondh
 SINCE = 2016
 ALL = "????"  # every code of four figures: an address with all 357 kommuner in it is too long for SSB
 STATBANK = "https://www.ssb.no/statbank/table/"
+# The three years the page shows (flater.js, ``ys``), the state and the kommuner with their fylker in table 11418, and the same two in table 09174.
+OCCUPATION_YEARS = ("2023", "2024", "2025")
+SECTORS = {"6100": "nr24_", "6500": "nr25_"}
 PRICE_AREAS = {"NO1": "Sørøst-Norge", "NO2": "Sørvest-Norge", "NO3": "Midt-Norge", "NO4": "Nord-Norge", "NO5": "Vest-Norge"}
 USE = (("Husholdninger", "4"), ("Tertiærnæringer", "3"), ("Kraftintensiv industri", "2.2"), ("Bergverksdrift og utvinning av råolje og naturgass", "2.1"))
 
@@ -61,6 +64,38 @@ def administration(web: Web, kommuner: list[str]) -> dict[str, dict[str, int]]:
         if kroner is not None and code in known:
             out[code][year] = round(kroner)
     return dict(out)
+
+
+def occupations(web: Web) -> list[list[Any]]:
+    """Public work by occupation: ``[code, name, {year: [labour cost in billions of kroner, full-time equivalents, the state's part of the cost]}]``.
+
+    SSB has no labour cost by occupation. What is here is this project's reckoning: the labour cost of the state and of the kommuner (09174) is shared out on the
+    four-figure occupations of each (11418) by full-time equivalents times average monthly pay. SSB withholds small occupations, so the full-time equivalents
+    are a little too few, and their cost is carried by the others.
+    """
+    years = list(OCCUPATION_YEARS)
+    names = web.json("https://data.ssb.no/api/pxwebapi/v2/tables/11418/metadata", lang="no", outputFormat="json-stat2")["dimension"]["Yrke"]["category"]["label"]
+    cells = web.ssb("11418", MaaleMetode=["02", "11"], Yrke="*", Sektor=list(SECTORS), Kjonn=["0"], AvtaltVanlig=["0"], ContentsCode=["Manedslonn"], Tid=years)
+    costs = {(nace, year): million for (nace, _, year), million in web.ssb("09174", NACE=list(SECTORS.values()), ContentsCode=["LKostnader"], Tid=years).items()}
+    codes = sorted({key[1] for key in cells if len(key[1]) == 4 and key[1].isdigit()})
+    out: dict[str, dict[str, list[float]]] = defaultdict(dict)
+    for year in years:
+        for sector, nace in SECTORS.items():
+            weight = {}
+            for code in codes:
+                pay, fte = (cells.get((kind, code, sector, "0", "0", "Manedslonn", year)) for kind in ("02", "11"))
+                if pay and fte:
+                    weight[code] = (pay * fte, fte)
+            if not weight or not costs.get((nace, year)):
+                raise SourceError(f"SSB has no pay by occupation (11418) or no labour cost (09174) for sector {sector} in {year}")
+            total = sum(share for share, _ in weight.values())
+            for code, (share, fte) in weight.items():
+                billion = costs[nace, year] * share / total / 1000
+                row = out[code].setdefault(year, [0.0, 0, 0.0])
+                row[0] += billion
+                row[1] += fte
+                row[2] += billion if sector == "6100" else 0.0
+    return [[code, names[code], {year: [round(cost, 4), int(fte), round(state, 4)] for year, (cost, fte, state) in out[code].items()}] for code in sorted(out)]
 
 
 def bydeler(web: Web, shapes: dict[str, list[list[int]]], year: int) -> tuple[dict[str, Any], dict[str, Any]]:

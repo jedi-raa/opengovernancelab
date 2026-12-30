@@ -14,6 +14,16 @@ const WK4 = ["place", "org", "aud", "tema"],
       .replace(/^Kommuner med | per innbygger|\n[\s\S]*$/g, "")
       .replace(/^De kommunene med /, "")
       .trim();
+/* The KOSTRA group a kommune is shown with. Oslo is alone in its own, so it is shown with the group of the largest of the others. */
+const kgOf = (c) => {
+  const M = (kgOf.m ||= new Map());
+  if (!M.has(c)) {
+    const alone = !Object.keys(ORG.kg).some((k) => k !== c && ORG.kg[k] === ORG.kg[c]),
+      big = alone && DATA.kom.rows.filter((r) => r[0] !== c && ORG.kg[r[0]]).reduce((a, b) => (b[3] > a[3] ? b : a));
+    M.set(c, alone ? ORG.kg[big[0]] : ORG.kg[c]);
+  }
+  return M.get(c);
+};
 ASP.splice(4, 0, "Hvem og hvor");
 ASPI["Hvem og hvor"] = "accent";
 GMAP["Hvem og hvor"] = ["Departement", "Ansvarlig departement", "Hvem står bak", "Eier", "Fylke eller by"];
@@ -105,7 +115,7 @@ function whoOk(r, skip) {
   const c = can();
   if (S.place && c.place && skip !== "place") {
     if (A.id === "kommune") {
-      if (r.level !== "k" || ORG.kg[r.code] !== ORG.kg[S.place]) return false;
+      if (r.level !== "k" || (r.code !== S.place && ORG.kg[r.code] !== kgOf(S.place))) return false;
     } else if (A.id === "tjenester") {
       if (r.kind !== 0 && r.kind !== 2) return false;
     } else if (r.svc && A.alt) {
@@ -412,7 +422,15 @@ function whoBox(pre) {
           { class: "soft" },
           A.id === "kommune"
             ? S.place
-              ? "Viser " + komName(S.place) + " og de andre i KOSTRA-gruppe " + ORG.kg[S.place] + ": " + kgN(ORG.kg[S.place]) + "."
+              ? "Viser " +
+                komName(S.place) +
+                (kgOf(S.place) === ORG.kg[S.place]
+                  ? " og de andre i KOSTRA-gruppe "
+                  : ", som er alene i sin KOSTRA-gruppe, og de store kommunene i gruppe ") +
+                kgOf(S.place) +
+                ": " +
+                kgN(kgOf(S.place)) +
+                "."
               : "SSB grupperer kommuner som ligner i størrelse og økonomi."
             : "Valget følger med til de andre flatene." +
                 (c.org || c.aud ? " KI og et program har lest ut roller og grupper. Ikke kontrollert." : ""),

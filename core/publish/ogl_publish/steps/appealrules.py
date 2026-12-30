@@ -25,6 +25,9 @@ is named with its address and the day it was read. It never stands alone, and it
 
 **Outdated law.** A section that is not in force is not used, and neither are words that cite a provision this build has found to be gone
 (``outdated_reference``).
+
+**Words that change on a known day.** Where an act that is passed gives the section new words and the answer still holds, the passage has them as
+``coming_quote``. The build shows those of the two that stand in its law, so the answer is not lost the day the change is in force (issue #1297).
 """
 
 from __future__ import annotations
@@ -86,7 +89,7 @@ TABLES = (SERVICE_TYPE_APPEAL,)
 def _passage_holds(p: Mapping[str, Any]) -> bool:
     if set(p) == {"source", "quote"}:   # a public body's own page, for what no act in the packs says
         return set(p["source"]) == SOURCE_FIELDS and all(p["source"].values()) and p["source"]["url"].startswith("https://") and bool(p["quote"].strip())
-    return set(p) == {"document", "section", "quote"} and bool(_DOCUMENT.fullmatch(p["document"]) and p["quote"].strip())
+    return set(p) - {"coming_quote"} == {"document", "section", "quote"} and bool(_DOCUMENT.fullmatch(p["document"]) and all(p[k].strip() for k in ("quote", "coming_quote") if k in p))
 
 
 def _answer_faults(answer: Any) -> bool:
@@ -193,12 +196,12 @@ class _Law:
             ok = in_force and stands_in(p["quote"], self.whole.get(document))
             return {"document_id": document if known else None, "section_id": None, "quote": p["quote"]}, None if ok else self._fail(p)
         keys = self.at.at(document, p["section"])
-        says = lambda s: s["status"] == "in_force" and any(stands_in(p["quote"], words) for words in (s["text"], s["title"]))  # noqa: E731
-        found = next((k for k in keys if in_force and says(self.at.sections[k])), None)
-        place = {"document_id": document if known else None, "section_id": found or next(iter(keys), None), "quote": p["quote"]}
+        says = lambda s, quote: s["status"] == "in_force" and any(stands_in(quote, words) for words in (s["text"], s["title"]))  # noqa: E731
+        found, quote = next(((k, q) for q in (p["quote"], p.get("coming_quote")) if q for k in keys if in_force and says(self.at.sections[k], q)), (None, p["quote"]))
+        place = {"document_id": document if known else None, "section_id": found or next(iter(keys), None), "quote": quote}
         if found is None:
             return place, self._fail(p)
-        return place, "outdated_reference" if any(plain(c) and plain(c) in plain(p["quote"]) for c in self.gone.get(found, ())) else None
+        return place, "outdated_reference" if any(plain(c) and plain(c) in plain(quote) for c in self.gone.get(found, ())) else None
 
     def _fail(self, p: Mapping[str, Any]) -> str:
         self.failed.add((p["document"], p["section"]))

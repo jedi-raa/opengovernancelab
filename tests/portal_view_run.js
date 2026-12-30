@@ -71,6 +71,7 @@ const code = [
   "budget_river.js",
   "twin_time.js",
   "law_stack.js",
+  "explore.js",
   "consequence.js",
   "decision.js",
   "country.js",

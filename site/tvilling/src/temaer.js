@@ -1,6 +1,6 @@
 /* ---- The themes of the table: services, laws, money and people can be chosen on every surface, as far as the data has them ---- */
-const ASP = ["Tjenester", "Lover", "Økonomi", "Demografi", "Annet"],
-  ASPI = { Tjenester: "svc", Lover: "law", Økonomi: "in", Demografi: "guide", Annet: "mute" },
+const ASP = ["Tjenester", "Lover", "Økonomi", "Demografi", "Forenkling", "Annet"],
+  ASPI = { Tjenester: "svc", Lover: "law", Økonomi: "in", Demografi: "guide", Forenkling: "sol", Annet: "mute" },
   GMAP = {
     Tjenester: [
       "Tjenester",
@@ -34,6 +34,7 @@ const ASP = ["Tjenester", "Lover", "Økonomi", "Demografi", "Annet"],
       "Bygger på regelen",
       "Nummer",
       "Endret av",
+      "Paragrafer",
       "Vedtatt i EU",
       "Hva skjer",
       "Endringen kom fra",
@@ -59,6 +60,32 @@ const ASP = ["Tjenester", "Lover", "Økonomi", "Demografi", "Annet"],
   };
 let KOM = null,
   KLINK = null;
+/* Which lists of possible duties KOM.duty holds (issue #1264). The build sends the totals in kom.json as dl: [first list, second list, of the second found by AI].
+   No section is on both lists, so the build adds them; the second is null when the build did not have it.
+   AI found most of the second list, so the count is AI's too (rule 4): dutyAI gives [when, models] from om.json, and null when AI found none. */
+const dutyAI = () => (KOM?.dl?.[2] ? madeBy("kom.json duty", null, null) : null),
+  dutyKi = () => (dutyAI() ? 1 : 0),
+  dutyByAI = () => {
+    const [when, model] = dutyAI() || [];
+    return model ? "KI (" + model + ", " + when + ")" : "KI";
+  },
+  dutyBy = () => (dutyAI() ? "funnet av et program og av " + dutyByAI() + ". Ikke validert." : "funnet av et program. Ikke validert."),
+  dutyWho = () => (dutyAI() ? "et program eller KI" : "et program"),
+  dutyLists = () => {
+    const [a, b, ki] = KOM?.dl || [],
+      n = (x) => nf(x).replace(/ /g, "\u00a0"); // a number is not broken across two lines
+    if (a == null) return "";
+    return b == null
+      ? "Tallet teller bare den første listen over mulige plikter, " + n(a) + " paragrafer. Den andre listen var ikke med da tallene ble laget."
+      : "Tallet teller begge listene over mulige plikter: " +
+          n(a) +
+          " paragrafer fra den første og " +
+          n(b) +
+          " fra den andre. " +
+          (ki ? n(ki) + " av dem på den andre listen er funnet av " + dutyByAI() + ". Ikke validert. " : "") +
+          "Ingen paragraf står på begge listene. Et funn på den andre listen er tatt ut når ordene allerede står i et kapittel rundt eller inni som er på den første. " +
+          "I noen forskrifter står både et kapittel og kapitler i det på samme liste, så noen ord kan være talt mer enn én gang.";
+  };
 const aspOf = (c) => c.g || (c.g = ASP.find((a) => GMAP[a]?.includes(c.h)) || "Annet");
 function addAspects() {
   if (!KOM) return;
@@ -77,9 +104,10 @@ function addAspects() {
         const x = v(r);
         return x == null ? "–" : f ? f(x, r) : nf(x);
       },
+      ...(f?.u ? { u: f.u } : {}),
       ...o,
     }),
-    pc = (x) => sg(x, 1) + " %";
+    pc = Object.assign((x) => sg(x, 1) + " %", { u: "%" }); // a formatter carries its unit, for the spreadsheet (issue #1321)
   const users = new Map(),
     n0 = KOM.law.length;
   KOM.law.forEach((L) => L.forEach(([k]) => users.set(k, (users.get(k) || 0) + 1)));
@@ -91,6 +119,7 @@ function addAspects() {
       (r) => (r.i == null ? null : (use(r.i)?.[1] ?? null)),
       (x, r) => nf(x) + " " + use(r.i)[3],
       {
+        uw: ["Brukergruppe", (r) => use(r.i)?.[3]],
         wd: 150,
         tip: "Den største gruppen som bruker en tjeneste loven regulerer, i 2026. SSBs brukertall, og bare for noen store tjenester. Samme person kan være talt flere ganger på sykehus. KI har koblet lovene til tjenestene.",
         star: 1,
@@ -115,22 +144,24 @@ function addAspects() {
     num1("Mulige plikter for kommuner", "Lover", (r) => (r.i == null ? null : KOM.duty[r.i] || null), 0, {
       wd: 140,
       pr: 1,
+      ki: dutyKi(),
+      kw: dutyBy,
       star: 1,
-      tip: "Paragrafer der et program har funnet at en kommune skal gjøre noe. Bare den første av to lister er talt opp. Begge står under «Mulige plikter for kommuner» i detaljene. Ikke komplett, og ikke kontrollert av noen.",
+      tip: "Paragrafer der " + dutyWho() + " har funnet at en kommune skal gjøre noe. " + dutyLists() + " Begge står under «Mulige plikter for kommuner» i detaljene. Ikke komplett, og ikke kontrollert av noen.",
     }),
     num1(
       "Kommuner som bruker den",
       "Demografi",
       (r) => (r.i == null ? null : users.get(r.i) || null),
       (x) => nf(x) + " av " + n0,
-      { wd: 150, tip: "Kommuner med minst én lokal forskrift som bygger på loven eller forskriften.", star: 1 },
+      { u: () => "av " + n0, wd: 150, tip: "Kommuner med minst én lokal forskrift som bygger på loven eller forskriften.", star: 1 },
     ),
     num1(
       "Departementets budsjett",
       "Økonomi",
       (r) => (r.i != null && r.dep >= 0 && DATA.grant[r.dep]) || null,
       (x) => nf(x, x < 10 ? 1 : 0) + " mrd.",
-      { wd: 150, tip: bY("Budsjettet for {Y} til departementet som har ansvaret.") },
+      { u: "mrd. kr", wd: 150, tip: bY("Budsjettet for {Y} til departementet som har ansvaret.") },
     ),
   ];
   for (const id of ["tvillingen", "lover"]) {
@@ -176,6 +207,17 @@ function addAspects() {
               const d = R(r);
               return d ? c.v(d) : null;
             },
+            ...(c.uw
+              ? {
+                  uw: [
+                    c.uw[0],
+                    (r) => {
+                      const d = R(r);
+                      return d ? c.uw[1](d) : null;
+                    },
+                  ],
+                }
+              : {}),
             f: (r) => {
               const d = R(r);
               return d ? (c.f ? c.f(d) : c.v(d) == null ? "–" : nf(c.v(d))) : "–";
@@ -212,6 +254,7 @@ function addAspects() {
       (r) => KOM.cost[slug.get(r)]?.[1] ?? null,
       (x) => nf(x, x < 10 ? 1 : 0) + " mrd.",
       {
+        u: "mrd. kr",
         star: 1,
         ki: 1,
         wd: 140,
@@ -225,6 +268,7 @@ function addAspects() {
       (r) => forms.get(slug.get(r)) || null,
       (x) => nf(x) + " av " + KOM.form.filter((f) => f.length).length,
       {
+        u: () => "av " + KOM.form.filter((f) => f.length).length,
         star: 1,
         wd: 150,
         tip:
@@ -236,7 +280,6 @@ function addAspects() {
   );
   V.cols.filter((c) => ["Hvem er den for", "Utfører", "Klage til", "Tilsyn", "Område"].includes(c.h)).forEach((c) => (c.star = 1));
   /* ministries */
-  surf("departement").rows.forEach((r) => (r.svcs = V.rows.filter((q) => q.dep === r.m.d).length));
   const Dp = surf("departement"),
     qw = () => (A === Dp ? qOf()?.w : null),
     w0 = Dp.weight,
@@ -267,7 +310,7 @@ function addAspects() {
       return b;
     }),
     gr = (r, k) => r.m.g.find((x) => x[0] === k)?.[2] / 1e9 || null,
-    mrd = (x) => nf(x, x < 10 ? 1 : 0) + " mrd.";
+    mrd = Object.assign((x) => nf(x, x < 10 ? 1 : 0) + " mrd.", { u: "mrd. kr" });
   Dp.cols.find((c) => c.h === "Tjenester").off = 0;
   Dp.cols.push(
     num1(
@@ -299,8 +342,11 @@ function addAspects() {
       {
         star: 1,
         pr: 1,
+        ki: dutyKi(),
+        kw: dutyBy,
         wd: 140,
-        tip: "Paragrafer i lover og forskrifter departementet eier, der et program har funnet at en kommune skal gjøre noe. Bare den første av to lister er talt opp. Ikke komplett, og ikke kontrollert.",
+        tip:
+          "Paragrafer i lover og forskrifter departementet eier, der " + dutyWho() + " har funnet at en kommune skal gjøre noe. " + dutyLists() + " Ikke komplett, og ikke kontrollert.",
       },
     ),
     num1("EU-regler som venter", "Lover", euD, 0, { star: 1, off: 0, wd: 140 }),
@@ -311,7 +357,7 @@ function addAspects() {
       "Demografi",
       (r) => top(r)?.[1] ?? null,
       (x, r) => nf(x) + " " + top(r)[3],
-      { star: 1, ki: 1, off: 0, wd: 170, tip: docCols[0].tip },
+      { uw: ["Brukergruppe", (r) => top(r)?.[3]], star: 1, ki: 1, off: 0, wd: 170, tip: docCols[0].tip },
     ),
     num1("Brukere til 2040", "Demografi", (r) => (top(r) ? (top(r)[2] / top(r)[1] - 1) * 100 : null), pc, {
       star: 1,
@@ -334,7 +380,7 @@ function addAspects() {
       const a = DATA.kom.age["k" + r.code]?.[y];
       return a ? (a[k] / add(a)) * 100 : null;
     },
-    p1 = (x) => nf(x, 1) + " %",
+    p1 = Object.assign((x) => nf(x, 1) + " %", { u: "%" }),
     old = Object.fromEntries(Q.cols.map((c) => [c.h, c])),
     N = [],
     put3 = (c) => {
@@ -392,6 +438,7 @@ function addAspects() {
         (r, i) => KOM.v[k][i],
         (x) => nf(x, dec) + (u ? " " + u : ""),
         {
+          u,
           off: on.has(id) ? 0 : 1,
           star: star.has(id),
           wd: 128,
@@ -419,7 +466,7 @@ function addAspects() {
           f || ["rt", "rtsum", "grant", "adm"].includes(m.id) ? "Økonomi" : m.id.startsWith("fh-") ? "Demografi" : "Annet",
           L,
           (x) => (m.unit === "år" ? String(x) : nf(x, m.dec) + (m.unit ? " " + m.unit : "")),
-          { star: m.id === "rt", wd: 140, tip: m.name + ". " + m.years.at(-1) + ". " + (m.note || "") + " Kilde: " + m.src[0] },
+          { u: m.unit === "år" ? "" : m.unit, star: m.id === "rt", wd: 140, tip: m.name + ". " + m.years.at(-1) + ". " + (m.note || "") + " Kilde: " + m.src[0] },
         ),
       );
     });
@@ -510,7 +557,7 @@ function addAspects() {
   put3({ ...old["Fylke eller by"], off: 0, wd: 150 });
   put3({ ...old[bY("{ROBEK}")], wd: 190, tip: ROBEKIS + " " + rbFrom() });
   put3(old["Første året"]);
-  put3(old.Kilde);
+  put3(old["Kilde for tallet på kartet"]);
   Q.cols.splice(0, Q.cols.length, ...N);
   Q.sort = 0;
   Q.aspNote = {
@@ -591,10 +638,10 @@ function aspBar() {
   if (A.id === "kommune") {
     if (places().length) return itemChips(b);
   }
-  if (A.alt || A.dept || A.id === "tvillingen") return kindChips(b);
+  if (A.alt || A.dept || A.id === "tvillingen" || A.id === "borgerreisen" || isImp(A.id)) return kindChips(b);
   if (rowsMode()) return altChips(b);
   b.className = "";
-  const has = ASP.slice(2, 6).filter((a) => aspCols(a).length); // one theme alone is no choice
+  const has = ASP.slice(2, -1).filter((a) => aspCols(a).length); // one theme alone is no choice
   b.replaceChildren(
     ...(has.length > 1 ? has : []).map((a) =>
       el(
@@ -604,7 +651,7 @@ function aspBar() {
           class: "chip",
           "aria-pressed": aspOn(a),
           style: "--c:var(--" + ASPI[a] + ")",
-          title: (aspOn(a) ? "Skjul" : "Vis") + " det viktigste om " + a.toLowerCase(),
+          title: (aspOn(a) ? "Skjul" : "Vis") + " det viktigste om " + asShown(a).toLowerCase(),
           onclick: () => toggleAsp(a),
         },
         a,

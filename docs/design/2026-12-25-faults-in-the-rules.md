@@ -87,6 +87,27 @@ The build finds references to provisions that are gone (issue #554, [how](../lab
 
 The rows in the central regulations are not read in this round. `notes.rule_fault.outdated_references` in each build counts the rows with and without a finding, so a new one is seen. No lawyer has read any of it.
 
+## All the other findings read again, 29 December 2026
+
+The 815 open findings that nobody had read a second time were read by other AI readers, with Lovdata's packs and Norsk Lovtidend of the same day. They got the finding and the sources, not the first reader's reasons, and were asked to prove it wrong. A third reader (Claude Fable 5.2) then tried to prove each criticism wrong. It is one more AI reading, not a validation, and no lawyer has taken part.
+
+| Result | Findings |
+| --- | --- |
+| Held, with nothing to change | 743 |
+| A real fault, but a reason, a correction or a coming change had to be put right | 69 |
+| Closed: one corrected by the ministry on 17 December 2026, one in a regulation that was repealed before the finding was written | 2 |
+| Could not be read again: a circular at regjeringen.no, which refuses programs | 1 |
+
+20 findings with a small error put in on purpose, such as the neighbouring section or subsection in the correction, were hidden among them. All 20 were caught.
+
+The same day every open finding in a law or a regulation, also those read before, was held against the acts that are adopted and not yet in force. Where such an act takes the fault away, changes the correction or repeals the whole text, `coming_nb` now says so. 23 new findings came out of the reading, most of them the same dead reference in a sister regulation.
+
+Three things to know for the next reading:
+
+- **A regulation can be repealed and still lie in Lovdata's file.** Look at the final sections of newer regulations from the same body.
+- **The target can move too.** From 1 January 2027 skatteloven's chapter 21 is chapter 22, so a correct correction becomes wrong. Look for acts that change the target, not only the place.
+- **A regulation can run out by itself.** The yearly fishing regulations hold to 31 December.
+
 ## Add a finding
 
 1. `python scripts/rule_faults.py template > finding.json`, and fill it in: the source's own words, the exact place, what it does not fit with, what is wrong, why it matters, and the correction.

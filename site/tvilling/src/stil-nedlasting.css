@@ -36,7 +36,7 @@
     padding: 0 11px;
   }
   #tab #bar #getf .fit {
-    font-size: 14px;
+    font-size: var(--t2);
   }
 }
 .fits {
@@ -92,7 +92,7 @@ dialog.get input[type="checkbox"] {
 dialog.get label small {
   display: block;
   color: var(--soft);
-  font-size: 13.5px;
+  font-size: var(--t2);
   font-weight: 400;
 }
 .fitb {

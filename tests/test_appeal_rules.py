@@ -116,6 +116,15 @@ def test_an_answer_whose_words_are_gone_from_the_act_is_not_shown(tmp_path: Path
     assert build.notes["appeal_rules"]["words_gone"] == ["LOV-2001-01-01-1 3"]
 
 
+@pytest.mark.parametrize(("act", "shown"), [("Kommunens vedtak kan påklages til statsforvalteren.", 0), ("Vedtaket kan påklages til statsforvalteren.", 1), ("Kommunens vedtak kan påklages til departementet.", None)])
+def test_words_that_change_on_a_known_day_are_shown_as_the_act_has_them(tmp_path: Path, act: str, shown: int | None):
+    """Folketrygdloven § 21-12 has new words from 1 January 2027 and the same answer (issue #1297)."""
+    wordings = ("Kommunens vedtak kan påklages til statsforvalteren.", "Vedtaket kan påklages til statsforvalteren.")
+    told = {"answer_nb": "Statsforvalteren.", "passages": [{"document": "LOV-2001-01-01-1", "section": "3", "quote": wordings[0], "coming_quote": wordings[1]}]}
+    body = rule_of(built(tmp_path, (*LINES[:2], {**LINE, "rules": [{"levels": ["kommune"], "body": told}]}), graph(act)))["body"]
+    assert (body["state"], body["passages"][0]["quote"], set(body["passages"][0])) == ("unread" if shown is None else "own", None if shown is None else wordings[shown], {"document_id", "section_id", "quote"})
+
+
 def test_the_general_rule_is_not_given_when_the_act_has_a_section_on_complaints_nobody_has_read(tmp_path: Path):
     rule = rule_of(built(tmp_path, law=graph(more="Klagefristen er én uke.")))
     assert rule["body"]["state"] == "own" and (rule["deadline"]["state"], rule["deadline"]["reason"]) == ("unread", "section_not_read") and rule["deadline"]["passages"][0]["section_id"].endswith("paragraf-4")

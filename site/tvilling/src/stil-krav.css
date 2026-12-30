@@ -1,0 +1,170 @@
+/* «Krav fra staten»: bars of buttons, each with its rows in the table under the picture */
+.dk3.kr3 {
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+}
+.krl {
+  display: grid;
+  gap: 2px;
+  margin: 6px 0 10px;
+}
+.krb,
+.kr2 {
+  display: grid;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  font-size: var(--t2);
+  line-height: 1.25;
+  text-align: left;
+  color: var(--ink);
+}
+.krb {
+  font-family: inherit;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) 44px;
+  min-height: 30px;
+  padding: 2px 6px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+}
+.krb b {
+  text-align: right;
+}
+.krt i,
+.krs i {
+  display: block;
+  height: 12px;
+  min-width: 2px;
+}
+.krt i,
+.krs.r i {
+  border-radius: 0 4px 4px 0;
+}
+.krs.l i {
+  border-radius: 4px 0 0 4px;
+}
+.kr2 {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 0;
+  padding-left: 6px;
+}
+.kr2.krg {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  padding: 3px 6px;
+}
+.krg > .krn {
+  grid-column: 1 / -1;
+}
+.krg > .krs {
+  min-height: 18px;
+}
+.krg > .krs b {
+  white-space: nowrap;
+}
+.krs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+}
+button.krs {
+  cursor: pointer;
+}
+button.krs:disabled {
+  cursor: default;
+  color: var(--soft);
+}
+.krs.l {
+  justify-content: flex-end;
+  border-right: 1px solid var(--mute);
+}
+.krs.l b:last-child {
+  margin-right: 8px;
+}
+.krs.r {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+.krb:hover,
+button.krs:not(:disabled):hover {
+  background: var(--tint);
+}
+.krb[aria-pressed="true"],
+.krs[aria-pressed="true"] {
+  background: var(--tint);
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  border-radius: 8px;
+}
+.krk span {
+  margin-right: 14px;
+  white-space: nowrap;
+}
+.krk .dt {
+  display: inline-block;
+}
+#desk .krr li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: 12px;
+  align-items: center;
+  padding: 3px 0;
+}
+.krr b {
+  white-space: nowrap;
+}
+.krr .lnk2 {
+  border: 0;
+  background: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  padding: 0;
+}
+.krp {
+  margin-top: 12px;
+}
+.krws {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 8px;
+}
+.krw {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: var(--t2);
+  line-height: 1.4;
+}
+.krw h4 {
+  margin: 0;
+  font-size: var(--t3);
+  font-weight: 600;
+}
+.krw .btn {
+  margin-top: auto;
+}
+.krc {
+  margin-bottom: 12px;
+}
+.krc .btn {
+  display: block;
+  margin-top: 8px;
+}
+@media (max-width: 760px) {
+  .krws {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .krb,
+  .krs {
+    min-height: 40px;
+  }
+}

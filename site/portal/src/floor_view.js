@@ -4,6 +4,8 @@
 const floorPage = (() => {
   const { YEARS, TERMS } = floorModel, KEPT = "sim.floor";
   const nf = (n, d = 0) => Number(n.toFixed(d)).toLocaleString("nb-NO", { minimumFractionDigits: 0, maximumFractionDigits: d }).replace("-", "−").replace(/^−(?=0([.,]0+)?$)/, "");
+  // Milliards of kroner. Under half a milliard it is said in millions, so that a small amount never reads as 0 (issue #1351). A line with no amount is left out where it is made.
+  const money = v => v === 0 ? "0 kr" : v < .5 && v > -.5 ? nf(v * 1000, Math.abs(v) < .01 ? 1 : 0) + " mill. kr" : nf(v, 1) + " mrd. kr";
   const folk = k => k >= 1000 ? nf(k / 1000, 1) + " millioner" : nf(Math.round(k) * 1000);
   const low = s => /^(KI|IT)\b/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1), capital = s => s.charAt(0).toUpperCase() + s.slice(1);
   const listed = words => words.join(", ").replace(/, ([^,]*)$/, " og $1");
@@ -105,7 +107,7 @@ const floorPage = (() => {
     const against = p => el("p", { class: "soft" }, "Imot: " + p.row.against, p.row.links.length ? [" Bakgrunn: ", sources(p.row.links)] : null, p.row.laws.map(l => [" ", place(l), "."]));
     const place = l => l.section_id ? link("section/" + enc(l.section_id), l.title) : outside(l.url, l.title);
     function card(p, level = "h4") {
-      const costs = [of(p, "units") ? `${nf(of(p, "units") * 1000)} boenheter, ${nf(of(p, "units") * (S[term].unit + of(p, "extra")))} mrd. kr til sammen` : "", of(p, "once") ? nf(of(p, "once"), 1) + " mrd. kr å sette i gang" : "", of(p, "year") ? nf(of(p, "year"), 1) + " mrd. kr i året" : "", of(p, "people") ? nf(of(p, "people") * 1000) + " folk" + (p.homes ? " mens de settes opp" : "") : "", p.fills ? "folk og penger følger behovet" : "virker fullt etter " + nf((of(p, "wait") + (of(p, "ramp") || 1)) * 4) + " år"].filter(Boolean);
+      const costs = [of(p, "units") ? `${nf(of(p, "units") * 1000)} boenheter, ${money(of(p, "units") * (S[term].unit + of(p, "extra")))} til sammen` : "", of(p, "once") ? money(of(p, "once")) + " å sette i gang" : "", of(p, "year") ? money(of(p, "year")) + " i året" : "", of(p, "people") ? nf(of(p, "people") * 1000) + " folk" + (p.homes ? " mens de settes opp" : "") : "", p.fills ? "folk og penger følger behovet" : "virker fullt etter " + nf((of(p, "wait") + (of(p, "ramp") || 1)) * 4) + " år"].filter(Boolean);
       const does = p.does().map(([what, on, key]) => what === "lack" ? `${need(on).title}: ${folk(v(key))} færre ${need(on).lacks || "mangler det"}` : what === "supply" ? need(on).supply && `${need(on).title}: ${nf(v(key))} prosentpoeng mer ${need(on).supply}` : what === "less" ? `${need(on).title}: ${nf(v(key) * 1000)} færre nye folk trengs hver periode` : `${nf(v(key))} prosent billigere drift av «${project(on).row.title}»`);
       if (of(p, "eases")) does.push(`Omsorg: ${nf(of(p, "eases") * of(p, "units"))} færre årsverk når alle står klare`);
       if (of(p, "save")) does.push(`Huset blir ${nf(of(p, "save"))} prosent billigere`);
@@ -149,7 +151,7 @@ const floorPage = (() => {
     function turn() {
       const st = S[term], end = term === TERMS;
       fill(part.turn, el("h2", {}, end ? st.year + ": spillet er ferdig" : `Perioden ${st.year} til ${YEARS[term + 1]}: Hva setter du i gang?`), el("p", {}, end ? "Trykk på et år øverst for å gå tilbake og velge noe annet." : "Du har begrenset med penger og folk. Begge lagene bruker av de samme pengene."), end ? null : el("p", {}, worked()),
-        end ? null : el("dl", { class: "fl-pots" }, [[nf(st.free) + " mrd. kr", st.left < st.stepLeft ? "igjen i året. Staten har ikke mer å bruke" : "i året igjen å øke med i denne perioden"], [nf(Math.round(st.peopleLeft) * 1000), "nye folk igjen til gulvet i denne perioden"], [nf(Math.round(st.topPeople) * 1000), "arbeider i resten av økonomien"]].map(([n, words]) => el("div", {}, el("dt", {}, words), el("dd", {}, n)))));
+        end ? null : el("dl", { class: "fl-pots" }, [[money(st.free), st.left < st.stepLeft ? "igjen i året. Staten har ikke mer å bruke" : "i året igjen å øke med i denne perioden"], [nf(Math.round(st.peopleLeft) * 1000), "nye folk igjen til gulvet i denne perioden"], [nf(Math.round(st.topPeople) * 1000), "arbeider i resten av økonomien"]].map(([n, words]) => el("div", {}, el("dt", {}, words), el("dd", {}, n)))));
     }
     function course() {
       const head = () => el("thead", {}, el("tr", {}, el("td"), YEARS.map(y => el("th", { scope: "col" }, y)))), line = (title, cell) => el("tr", {}, el("th", { scope: "row" }, title), S.map((x, i) => i > term ? el("td", {}) : cell(x)));

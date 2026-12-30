@@ -12,8 +12,10 @@ function numberRegions() {
   }
 }
 if (view && typeof MutationObserver === "function") new MutationObserver(numberRegions).observe(view, { childList: true, subtree: true });
-// What a tool that runs no script reads instead of the page (ogl_publish.plainpages): taken away before the first view is drawn.
-{ const front = document.getElementById("plain-front"); if (front && front.remove) front.remove(); }
+// What a tool that runs no script reads instead of the page (ogl_publish.plainpages): taken away before the first view is drawn. A script waits
+// for the page's style, so the style is here by now, or it did not come at the first try: then the intro is kept, hidden, for the page to show
+// if the style never comes (ogl_publish.portal GUARD).
+{ const front = document.getElementById("plain-front"); if (front && front.remove && getComputedStyle(document.body).visibility !== "hidden") front.remove(); }
 const TYPE = { HENVISER_TIL: "viser til", HJEMLER: "har hjemmel i", HJEMMEL_IN_TEXT: "nevner som hjemmel i teksten", ENDRER: "endrer", OPPHEVER: "opphever" };
 const TYPE_IN = { HENVISER_TIL: "henvisninger", HJEMLER: "hjemler (fra forskriftens hode)", HJEMMEL_IN_TEXT: "steder der ordene «hjemmel i» står i teksten", ENDRER: "endringer", OPPHEVER: "opphevelser" };
 // A legal basis is of two types (issue #174). A regulation's header names the provisions it is issued under (HJEMLER):
@@ -232,6 +234,7 @@ const SOURCE_PAGES = [
   ["regel-ide", "Regel-IDE, tjenestekatalog", "https://finnuro.github.io/regel-ide/katalog/tjenester/"],
   ["domstol", "Høyesterett", "https://www.domstol.no/no/hoyesterett/avgjorelser/"],
   ["klimaservicesenter", "Norsk klimaservicesenter", "https://klimaservicesenter.no/kss/klimaprofiler/kommunevise-klimaprofiler"],
+  ["nve-ssb-naturfare", "NVE og SSB, naturfare", "https://www.varsom.no/flom-og-jordskred/varsling/"],
   ["dsb-kommuneundersokelsen", "DSB, Kommuneundersøkelsen", "https://www.dsb.no/ros-og-beredskap/kommuner/kommuneundersokelsen/"],
   ["norskpetroleum", "Norskpetroleum.no", "https://www.norskpetroleum.no/"],
   ["nve-kraftmarkedsanalyse", "NVE, langsiktig kraftmarkedsanalyse", "https://www.nve.no/energi/analyser-og-statistikk/langsiktig-kraftmarkedsanalyse/"],

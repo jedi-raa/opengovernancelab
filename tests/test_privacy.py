@@ -218,10 +218,36 @@ def test_each_kind_of_file_is_read(tmp_path: Path, file: str, text: str | None, 
     assert any(fault in f for f in privacy.folder_faults(tmp_path)), privacy.folder_faults(tmp_path)
 
 
-def test_the_owners_own_address_stands_in_the_contact_window_and_nowhere_else(tmp_path: Path):
-    """The owner chose to give it (28 December 2026). The door is open for that address in that file, and for nothing beside it."""
-    [(file, own)] = privacy.OWN_ADDRESS.items()
-    assert file == "tvilling/index.html"
+def _own_address_faults(own_address: dict[str, str], root: Path) -> list[str]:
+    """What the privacy check finds, with ``own_address`` as its rows, in the two pages and in places the address may not stand."""
+    own = own_address["tvilling/index.html"]
+    page = f'<a href="mailto:{own}">{own}</a>'
+    found = []
+    for where in ("tvilling/index.html", "tvilling/en.html", "index.html", "en.html", "tvilling/en/index.html", "les/index.html"):
+        path = root / where
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(page, "utf-8")
+        found += [(where, f) for f in privacy.folder_faults(root)]
+        path.unlink()
+    return found
+
+
+def test_the_owners_address_stands_on_both_pages_of_tvilling_and_nowhere_else(tmp_path: Path, monkeypatch):
+    """The owner gave it for the Norwegian page (28 December 2026) and for the English one (30 December 2026)."""
+    assert sorted(privacy.OWN_ADDRESS) == ["tvilling/en.html", "tvilling/index.html"]
+    assert len(set(privacy.OWN_ADDRESS.values())) == 1, "both pages have the same address"
+    found = {where for where, _ in _own_address_faults(privacy.OWN_ADDRESS, tmp_path)}
+    assert found == {"index.html", "en.html", "tvilling/en/index.html", "les/index.html"}, sorted(found)
+    # A mutant without the English row: the check then refuses the English page, so the row is what lets it through.
+    mutant = {"tvilling/index.html": privacy.OWN_ADDRESS["tvilling/index.html"]}
+    monkeypatch.setattr(privacy, "OWN_ADDRESS", mutant)
+    assert "tvilling/en.html" in {where for where, _ in _own_address_faults(mutant, tmp_path)}
+
+
+@pytest.mark.parametrize("file", ["tvilling/index.html", "tvilling/en.html"])
+def test_the_owners_own_address_stands_in_the_contact_window_and_nowhere_else(tmp_path: Path, file: str):
+    """The owner chose to give it. The door is open for that address in those files, and for nothing beside it."""
+    own = privacy.OWN_ADDRESS[file]
 
     def faults(where: str, text: str) -> list[str]:
         path = tmp_path / where
@@ -239,6 +265,27 @@ def test_the_owners_own_address_stands_in_the_contact_window_and_nowhere_else(tm
     for elsewhere in ("index.html", "tvilling/data.json", "data/documents.json", "les/index.html"):
         text = f'["{own}"]' if elsewhere.endswith(".json") else page
         assert any("holds an e-mail address" in f for f in faults(elsewhere, text)), elsewhere
+
+
+def test_a_markdown_twin_is_read_as_its_page_is_and_lets_through_only_what_its_page_may(tmp_path: Path):
+    """The twins of /les/ (issue #1331): an address in one is refused, but in the twins of the pages that may quote an official text."""
+    own = privacy.OWN_ADDRESS["tvilling/index.html"]
+
+    def faults(where: str, text: str) -> list[str]:
+        path = tmp_path / where
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, "utf-8")
+        found = privacy.folder_faults(tmp_path)
+        path.unlink()
+        return found
+
+    for where in ("les/index.md", "les/kommune/0301.md", "les/departement/x.md", "les/tjenester.md", "les/mulige-feil.md"):
+        for text in ("Skriv til kari@example.org.", f"[{own}](mailto:{own})", "kari%40example.org"):
+            assert any("holds an e-mail address" in f for f in faults(where, text)), (where, text)
+    for where in ("les/dokument/law-2005-06-17-64.md", "les/tjeneste/x.md", "les/skjemaer/974760673.md", "les/utdaterte-henvisninger-forskrifter-2.md", "les/rapportering.md"):
+        assert privacy.place_of(where) in privacy.ADDRESSES, where
+        assert faults(where, "Søknaden sendes til postmottak@example.no.") == [], where
+    assert any("national id" in f for f in faults("les/dokument/law-1.md", synthetic_id())), "a twin is read for national ids too"
 
 
 def test_a_large_folder_is_read_whole_by_several_processes(tmp_path: Path, monkeypatch):

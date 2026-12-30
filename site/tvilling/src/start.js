@@ -1,5 +1,5 @@
 /* ---- Where every surface starts: today, with today's status. Only the front page plays the last ten years. ---- */
-const nowT = () => (S.to <= TODAY ? S.to : clamp(TODAY, S.from, S.to)),
+const nowT = () => (A.clk === "life" ? S.from : S.to <= TODAY ? S.to : clamp(TODAY, S.from, S.to)),
   ahead = () => !!A.only && !playing && S.from >= TODAY - 1 && S.t <= TODAY + 1;
 /* ---- The two rows of choices in the left bar: which part, and which question ---- */
 Object.assign(ICO, {
@@ -21,6 +21,8 @@ Object.assign(ICO, {
   flask: '<path d="M9.500 4h5M10.500 4v6L5 19a1 1 0 0 0 .9 1.500h12.200A1 1 0 0 0 19 19l-5.500-9V4M7.500 15h9"/>',
   hand: '<path d="M12 20s-7.500-4.500-7.500-10A4.200 4.200 0 0 1 12 7.500 4.200 4.200 0 0 1 19.500 10c0 5.500-7.500 10-7.500 10z"/>',
   doc: '<path d="M7 3.500h7l4 4v13H7zM14 3.500v4h4M10 12h5M10 15.500h5"/>',
+  up: '<path d="M4 17l5.500-5.500 3.500 3.500L20 8M14.500 8H20v5.500"/>',
+  phone: '<rect x="7" y="3.500" width="10" height="17" rx="2"/><path d="M10.500 17.500h3"/>',
   bulb: '<path d="M9.500 17c0-2.500-3-3.500-3-7a5.500 5.500 0 0 1 11 0c0 3.500-3 4.500-3 7zM10 20.500h4"/>',
   check: '<path d="m5 12.500 4.500 4.500L19 7.500"/>',
   coin: '<circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.500 10h5M9.500 14h5"/>',
@@ -44,6 +46,10 @@ const PARTI = {
     tjenester: ["Tjenester", "hand"],
     skjemaer: ["Skjemaer", "doc"],
     losninger: ["Løsninger", "bulb"],
+    borgerreisen: ["Livshendelser", "child"],
+    departement: ["Departementer", "org"],
+    forbedring: ["Oversikt", "up"],
+    prototyper: ["Prototyper", "phone"],
   },
   QI = {
     kommune: {
@@ -54,7 +60,7 @@ const PARTI = {
       beredskap: ["Vær", "cloud"],
     },
     tjenester: { levere: ["Kommunen", "home"], klage: ["Klage", "scale"], nytt: ["Nye regler", "cal"], kost: ["Kostnad", "coin"] },
-    lover: { berort: ["Berørte", "aud"], plikt: ["Plikter", "check"], penger: ["Penger", "coin"], gamle: ["Forenkle", "broom"] },
+    lover: { berort: ["Berørte", "aud"], plikt: ["Plikter", "check"], penger: ["Penger", "coin"] },
     lovendringer: { kommer: ["Kommer", "cal"], ti: ["Siste ti år", "clock"], eu: ["Fra EU", "star"] },
     skjemaer: { tid: ["Tidsbruk", "clock"], papir: ["På papir", "doc"] },
     departement: { penger: ["Penger", "coin"], forenkle: ["Forenkle", "broom"], krav: ["Krav", "check"] },

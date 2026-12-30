@@ -73,7 +73,7 @@ def graph() -> dict:
     return made
 
 
-def build_with(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, *lines: dict) -> Build:
+def build_with(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, *lines: dict, made: dict | None = None) -> Build:
     """The small build, with the lines in a second file of drafts, as in the live build. The first has the texts the service types name."""
     tmp_path.mkdir(parents=True, exist_ok=True)
     real = moreduties.run
@@ -89,7 +89,7 @@ def build_with(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, *lines: dict) ->
         modeltext.guard(build, options)
 
     monkeypatch.setattr(moreduties, "run", run)
-    return make_build(tmp_path, graph())
+    return make_build(tmp_path, made or graph())
 
 
 def rows_of(build: Build) -> dict[str, dict]:
@@ -121,6 +121,44 @@ def test_a_find_by_a_model_is_marked_and_kept_apart_from_what_the_rules_found(tm
 def test_a_find_whose_words_are_not_in_the_section_now_is_left_out_and_counted(tmp_path: Path, monkeypatch, change: dict, why: str):
     build = build_with(tmp_path, monkeypatch, {**FIND, **change})
     assert S4 not in rows_of(build) and not failed(build) and build.notes["more_duties"]["lines_left_out"] == {why: 1}
+
+
+def test_words_the_first_list_has_in_a_chapter_inside_or_around_are_not_found_again():
+    """A chapter of a regulation holds the text of the chapters inside it (issue #1264, QA on PR #1277: ten such rows in the release)."""
+    outer, inner, deeper, beside = (f"section:2021-05-28-1666:{tail}" for tail in ("kapittel-6", "kapittel-6-kapittel-1", "kapittel-6-kapittel-1-kapittel-2", "kapittel-7"))
+    sections = {outer: {"text": "Kapittel 6. Planlegging i strandsonen skal ta hensyn til naturmangfold. Kommunen skal kartlegge."},
+                inner: {"text": "Planlegging i strandsonen skal ta  hensyn til naturmangfold."}, deeper: {"text": "Kommunen skal kartlegge."}, beside: {"text": "Kommunen skal kartlegge."}}
+    held = lambda section, words, first: moreduties.held_by_the_first_list(section, words, first, moreduties.first_inside(first), sections)  # noqa: E731
+    assert held(inner, ["Planlegging i strandsonen skal ta hensyn til naturmangfold."], {outer}) == outer      # the first list has the chapter around it
+    assert held(outer, ["Kommunen skal kartlegge."], {deeper}) == deeper                                    # ... or a chapter inside it, at any depth
+    assert held(inner, ["Planlegging i strandsonen", "Kommunen skal kartlegge."], {outer}) == outer
+    assert held(inner, ["Planlegging i strandsonen", "Noe annet."], {outer}) is None                           # not all its words: it stays
+    assert held(beside, ["Kommunen skal kartlegge."], {outer}) is None                                        # a chapter beside it is not around it
+    assert held(inner, ["Planlegging i strandsonen"], {beside}) is None and held(inner, [], {outer}) is None
+
+
+def test_a_find_in_a_chapter_inside_a_section_of_the_first_list_is_left_out_by_the_build(tmp_path: Path, monkeypatch):
+    """The step itself, not only its rule: turn the drop off and this fails (QA on PR #1277)."""
+    inner, words = f"{S2}-kapittel-1", "Kommunen skal holde lokale til prøvingen."
+    made = graph()
+    made["nodes"] += [{"id": f"paragraph:{S2}:1", "type": "paragraph", "section_id": S2, "ordinal": 1, "text": "Kommunen og fylkeskommunen skal sørge for prøving. " + words},
+                      {"id": inner, "type": "section", "law_id": LAW, "chapter_id": "chapter:2001-01-01-1:kapittel-1", "number": "2a", "title": "Lokale", "status": "in_force"},
+                      {"id": f"paragraph:{inner}:1", "type": "paragraph", "section_id": inner, "ordinal": 1, "text": words}]
+    build = build_with(tmp_path, monkeypatch, {**FIND, "section_id": inner, "quote": words}, made=made)
+    assert S2 in {r["section_id"] for r in build.rows("duty_candidate")} and not failed(build)
+    assert inner in {r["id"] for r in build.rows("section")} and inner not in rows_of(build)
+    notes = build.notes["more_duties"]
+    assert notes["lines_left_out"] == {"the same words are on the first list, in a chapter inside or around it": 1} and notes["on_the_first_list_inside_or_around"] == 1
+
+
+def test_a_find_on_a_section_of_the_first_list_is_left_out_so_the_two_lists_can_be_added(tmp_path: Path, monkeypatch):
+    """/tvilling/ adds the two lists by document (issue #1264). That counts no section twice only while no section is on both."""
+    made, words = graph(), "Kommunen og fylkeskommunen skal sørge for prøving."
+    made["nodes"].append({"id": f"paragraph:{S2}:1", "type": "paragraph", "section_id": S2, "ordinal": 1, "text": words})
+    build = build_with(tmp_path, monkeypatch, {**FIND, "section_id": S2, "quote": words}, made=made)
+    assert S2 in {r["section_id"] for r in build.rows("duty_candidate")}
+    assert S2 not in rows_of(build) and not failed(build) and build.notes["more_duties"]["lines_left_out"] == {"the first reader marks the section": 1}
+    assert not {r["section_id"] for r in build.rows("more_duty")} & {r["section_id"] for r in build.rows("duty_candidate")}
 
 
 @pytest.mark.parametrize("change", [{"review_status": "approved"}, {"generated_by": {"model": "Claude Opus"}}, {"confirmed_by": None}, {"confirmed_by": FIND["generated_by"]},

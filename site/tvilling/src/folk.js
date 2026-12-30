@@ -35,7 +35,7 @@ async function getFolk() {
   if (FOLK) return;
   FOLK = { wait: 1, say: "Henter folkene …" };
   try {
-    const d = await (await fetch("lag-folk.json")).json(),
+    const d = await askFile("lag-folk.json"),
       N = d.cuts.length,
       all = Object.values(d.k)[0].map(() => Array(N).fill(0));
     for (const c in d.k) d.k[c].forEach((b, y) => b.forEach((n, i) => (all[y][i] += n)));
@@ -124,7 +124,7 @@ const folkNow = () => {
       code = gk?.level === "k" && FOLK.k[gk.code] ? gk.code : "",
       P = pathOf(code),
       y = clamp(+A.yr(S.t) - P[0].y, 0, P.length - 1);
-    return { P, first: P[0], now: P[y], code, name: code ? gk.name : "Norge" };
+    return { P, first: P[0], now: P[y], code, name: code ? gk.name : asShown("Norge") };
   },
   money = (n) =>
     n >= 1e9 ? nf(n / 1e9, n < 2e10 ? 1 : 0) + " mrd. kr" : n >= 1e5 ? nf(n / 1e6, n < 1e7 ? 1 : 0) + " mill. kr" : nf(n) + " kr",
@@ -135,19 +135,32 @@ const folkNow = () => {
     const p = (b / a - 1) * 100;
     return Math.abs(p) > 1e-12 ? (p > 0 ? "opp " : "ned ") + nf(Math.abs(p)) + " %" : "som";
   };
+/* The services of the model that the kommune does not give: the state's and the fylkeskommune's. A service the data says nothing of is not counted among them. */
+const isKom = (code) => /^\d{4}$/.test(code || ""),
+  notOwn = () => FOLK.s.filter((v) => v.who && v.who !== "kommune"),
+  /* "Staten og fylket betaler sykehus, …": who pays them, in words, from the data (issue #1320) */
+  notOwnSay = () => {
+    const L = notOwn(),
+      who = [L.some((v) => v.who === "stat") && "staten", L.some((v) => v.who === "fylkeskommune") && "fylket"].filter(Boolean).join(" og ");
+    if (!L.length) return "";
+    const n = L.map((v) => asShown(v.n).toLowerCase());
+    return who[0].toUpperCase() + who.slice(1) + " betaler " + (n.length > 1 ? n.slice(0, -1).join(", ") + " og " + n.at(-1) : n[0]) + ".";
+  };
 function folkKpis() {
   if (!FOLK || FOLK.wait) return [];
-  const { P, first, now } = folkNow(),
+  const { P, first, now, code } = folkNow(),
+    kom = isKom(code),
     k = now.y - first.y,
     w = (a, b) => (k ? ", " + pct(a, b) + (pct(a, b) === "som" ? " i " : " siden ") + first.y : "");
   return [
     [
       money(now.kr),
-      "koster " +
+      (kom ? "er beregnet kostnad for " : "koster ") +
         nf(FOLK.s.length) +
         " tjenester i " +
         now.y +
-        (k ? ", " + pct(first.kr, now.kr).replace("som", "likt med") + (pct(first.kr, now.kr) === "som" ? " " : " siden ") + first.y : ""),
+        (k ? ", " + pct(first.kr, now.kr).replace("som", "likt med") + (pct(first.kr, now.kr) === "som" ? " " : " siden ") + first.y : "") +
+        (kom && notOwn().length ? ". Kommunen betaler ikke alle" : ""),
       P.map((p) => p.kr),
       "law",
       k,
@@ -228,26 +241,30 @@ function fitRooms(P) {
     p.cost ||= LAGS.map((_, k) => costBy(p, k));
     p.pen ||= penBy(p.b);
   });
-  const sm = W < 720,
-    top0 = sm ? 92 : 98,
-    gap = sm ? 10 : 18,
-    lw = sm ? 8 : 158,
+  // With the panel open there is less room: the money gets less of it, so that the people of every age fit
+  const sm = W < (H < 700 ? 700 : 720),
+    tight = !sm && W < 930,
+    top0 = sm ? 92 : tight ? 114 : 98,
+    gap = sm || tight ? 10 : 18,
+    lw = sm ? 8 : tight ? 130 : 158,
     mT = Math.max(...P.flatMap((p) => p.tax)),
     mK = Math.max(...P.flatMap((p) => p.cost.map((v, k) => v + p.pen[k]))),
-    zone = sm ? W - 16 : clamp(W * 0.42, 330, 720),
+    zone = sm ? W - 16 : tight ? clamp(W - 475, 225, 300) : clamp(W * 0.42, 330, 720),
     co = sm ? clamp((zone * mK) / (mT + mK), 110, zone * 0.6) : Math.max(clamp(W * 0.17, 140, 262), (zone * mK) / (mT + mK)),
     px = Math.min((zone - co) / mT, co / mK),
     ax = W - (sm ? 8 : 16) - co,
-    mw = sm ? W - 16 : W - lw - zone - 16 - 30,
+    mw = sm ? W - 16 : W - lw - zone - 16 - (tight ? 8 : 30),
     x0 = lw,
     head = sm ? 50 : 36,
     below = sm ? 42 : 0,
     most = ROOM.map((_, i) => Math.max(...P.map((p) => p.fig[i]), 1)),
     room = H - top0 - 4,
-    low = sm ? 0 : clamp(room / 5.4 - 6, 64, 100) * 0.83 - head - 8 > 22 ? clamp(room / 5.4 - 6, 64, 100) * 0.83 - head - 8 : 22;
+    flat = !sm && room < 366, // a low screen: the bands are as low as their words allow
+    lie = flat ? 3 : 6,
+    low = sm ? 0 : flat ? 10 : Math.max(22, clamp(room / 5.4 - 6, 64, 100) * 0.83 - head - 8);
   g.font = "600 13px system-ui,sans-serif";
   const named = ROOM.map((x) => g.measureText(x[1]).width + 4);
-  for (let c = 22; c > 3; c *= 0.98) {
+  for (let c = 22; c > 2.6; c *= 0.98) {
     const ch = c * 1.5,
       band = [],
       at = [];
@@ -266,9 +283,9 @@ function fitRooms(P) {
       while (!sm && (r + 1) * ch <= low && r < 4) r++;
       const h = Math.max(r * ch, low);
       band[k] = { r, h: h + head + below + 8, ph: h };
-      need += band[k].h + 6;
+      need += band[k].h + lie;
     }
-    if ((ok && need <= room) || c < 3.2) {
+    if ((ok && need <= room) || c < 2.7) {
       const free = Math.max(0, room - need) / 5;
       let y = top0;
       for (const k of [4, 3, 2, 1, 0]) {
@@ -282,7 +299,7 @@ function fitRooms(P) {
           at[i] = { x, y: y + head + free * 0.4, w, r: b.r, h: b.ph };
           x += w + gap;
         });
-        y += b.h + 6;
+        y += b.h + lie;
       }
       return { at, band, c, ch, sm, mw, x0, ax, px, left: zone - co, co, top0 };
     }
@@ -343,8 +360,8 @@ function moneyBar(x, y, w, h, side, f, col, parts) {
     g.fillRect(dir < 0 ? x - a - l : x + a, y, Math.max(0.6, l - (parts.length > 1 ? 1.5 : 0)), h);
     g.globalAlpha = 1;
     if (n) {
-      g.font = "600 12.5px system-ui,sans-serif";
-      if (g.measureText(n).width + 12 < l && h > 17) write(n, x + a + 6, y + h / 2 + 4.5, { b: 1, z: 12.5, halo: rgba(C.stage, 0.55) });
+      g.font = "600 12px system-ui,sans-serif";
+      if (g.measureText(n).width + 12 < l && h > 17) write(n, x + a + 6, y + h / 2 + 4.5, { b: 1, z: 12, halo: rgba(C.stage, 0.55) });
     }
     a += l;
   }
@@ -373,7 +390,7 @@ function drawRooms(f) {
   const hd = sm ? 12 : co < 235 ? 13.5 : 15,
     hy = top0 - (sm ? 10 : 14);
   if (!sm)
-    write(late ? nf(add(F)) + " mennesker der det var 1000 i " + first.y : "Tusen mennesker", x0, hy, { b: 1, z: 15, halo: C.stage });
+    write(late ? nf(add(F)) + " mennesker der det var 1000 i " + first.y : "Tusen mennesker", x0, hy, { b: 1, z: 14, halo: C.stage });
   write(sm ? "Skatt " + money(add(now.tax)) : "Betaler " + money(add(now.tax)) + " i skatt", xi - 8, hy, {
     al: "right",
     b: 1,
@@ -382,13 +399,16 @@ function drawRooms(f) {
     halo: C.stage,
   });
   {
-    const t1 = (sm ? "Ut " : "Tjenester ") + sum1(now.kr),
-      t2 = " + pensjon " + sum1(add(now.pen)) + unit1;
-    write(t1, xo + 8, hy, { b: 1, z: hd, c: "out", halo: C.stage });
-    g.font = "600 " + hd + "px system-ui,sans-serif";
-    const w1 = g.measureText(t1).width;
-    if (w1 + g.measureText(t2).width + 8 <= co + 12) write(t2, xo + 8 + w1, hy, { b: 1, z: hd, c: "sol", halo: C.stage });
-    else write(" + pensjon " + sum1(add(now.pen)), xo + 8 + w1, hy, { b: 1, z: hd, c: "sol", halo: C.stage });
+    let t1 = (sm ? "Ut " : "Tjenester ") + sum1(now.kr);
+    const t2 = " + pensjon " + sum1(add(now.pen)) + unit1;
+    // The unit is never left out: where the line is too long, the letters are smaller, and then it is two lines
+    const long = () => g.measureText(asShown(t1)).width + g.measureText(asShown(t2)).width,
+      fits = (z) => ((g.font = "600 " + z + "px system-ui,sans-serif"), xo + 8 + long() <= W - 4),
+      z = [hd, 13, 12].find((q) => q <= hd && fits(q)) || 12;
+    if (!fits(z)) t1 = "Ut " + sum1(now.kr);
+    const one = fits(z);
+    write(t1, xo + 8, one ? hy : hy - 14, { b: 1, z, c: "out", halo: C.stage });
+    write(one ? t2 : t2.trim(), one ? xo + 8 + g.measureText(asShown(t1)).width : xo + 8, hy, { b: 1, z, c: "sol", halo: C.stage });
   }
   LAGS.forEach(([n, ages, , , cc], k) => {
     const b = band[k],
@@ -402,17 +422,17 @@ function drawRooms(f) {
     g.globalAlpha = 1;
     g.fillRect(0, b.y, 4, b.h);
     if (sm) {
-      write(nf(N) + " " + n, 10, b.y + 16, { ...o, b: 1, z: 14 });
+      write(nf(N) + " " + n, 10, b.y + 16, { ...o, b: 1, z: 13 });
       write(ages + (since ? ", " + since : ""), 10 + g.measureText(nf(N) + " " + n).width + 10, b.y + 16, { ...o, z: 12, soft: 1 });
     } else if (b.h > 92) {
       const m = b.y + b.h / 2;
-      write(nf(N), 16, m - 14, { ...o, b: 1, z: 27 });
-      write(n, 16, m + 6, { ...o, b: 1, z: 14 });
-      write(ages, 16, m + 23, { ...o, z: 12.5, soft: 1 });
-      if (since) write(since, 16, m + 39, { ...o, z: 12.5, soft: 1 });
+      write(nf(N), 16, m - 14, { ...o, b: 1, z: 26 });
+      write(n, 16, m + 6, { ...o, b: 1, z: 13 });
+      write(ages, 16, m + 23, { ...o, z: 12, soft: 1 });
+      if (since) write(since, 16, m + 39, { ...o, z: 12, soft: 1 });
     } else {
       const m = b.y + b.h / 2;
-      write(nf(N), 16, m - 6, { ...o, b: 1, z: 21 });
+      write(nf(N), 16, m - 6, { ...o, b: 1, z: 20 });
       write(n, 16, m + 10, { ...o, b: 1, z: 13 });
       write(ages + (late ? " (" + (d > 0 ? "+" : d < 0 ? "−" : "±") + Math.abs(d) + ")" : ""), 16, m + 25, { ...o, z: 12, soft: 1 });
     }
@@ -445,24 +465,30 @@ function drawRooms(f) {
     write(tw, xi - 5, ly, { ...o, al: "right", b: 1, z });
     if (!sm) {
       const t1 = g.measureText(tw).width;
-      if (e1) write(e1, xi - t1 - 15, ly, { ...o, al: "right", z: 13, soft: 1 });
+      g.font = "400 13px system-ui,sans-serif";
+      if (e1 && t1 + 15 + g.measureText(asShown(e1)).width < left) write(e1, xi - t1 - 15, ly, { ...o, al: "right", z: 13, soft: 1 });
     }
     write(money(KG), xo + 5, ly, { ...o, b: 1, z });
     if (!sm) {
       const t2 = g.measureText(money(KG)).width;
-      write(e2, xo + t2 + 15, ly, { ...o, z: 13, soft: 1 });
+      g.font = "400 13px system-ui,sans-serif";
+      if (xo + t2 + 15 + g.measureText(e2).width < W) write(e2, xo + t2 + 15, ly, { ...o, z: 13, soft: 1 });
     }
-    if (tall)
-      write(
-        [...L, ["Pensjon og uføretrygd", G2]]
-          .sort((a, b) => b[1] - a[1])
-          .slice(0, 2)
-          .map((q) => q[0] + " " + sum1(q[1]))
-          .join(", ") + unit1,
-        xo + 5,
-        y + bh + 16,
-        { ...o, z: 12.5, soft: 1, w: co },
-      );
+    if (tall) {
+      const most = [...L, ["Pensjon og uføretrygd", G2]].sort((a, b) => b[1] - a[1]),
+        said = (n) =>
+          most
+            .slice(0, n)
+            .map((q) => q[0] + " " + sum1(q[1]))
+            .join(", ") + unit1;
+      g.font = "400 12px system-ui,sans-serif";
+      write(g.measureText(said(2)).width <= co - 5 ? said(2) : g.measureText(said(1)).width <= co ? said(1) : "", xo + 5, y + bh + 16, {
+        ...o,
+        z: 12,
+        soft: 1,
+        w: co,
+      });
+    }
     const cmp = (a, q) => (late ? " (" + first.y + ": " + money(q) + ")" : "");
     folkHits.push([
       xi - left,
@@ -534,7 +560,7 @@ function drawRooms(f) {
     const a = at[i],
       d = F[i] - F0[i];
     write(n, a.x, a.y - 19, { b: 1, z: 13, halo: C.stage });
-    write(ofK(now, i) + (d ? " (" + (d > 0 ? "+" : "−") + Math.abs(d) + ")" : ""), a.x, a.y - 5, { z: 12.5, soft: 1, halo: C.stage });
+    write(ofK(now, i) + (d ? " (" + (d > 0 ? "+" : "−") + Math.abs(d) + ")" : ""), a.x, a.y - 5, { z: 12, soft: 1, halo: C.stage });
     folkHits.push([a.x, a.y - 32, a.w, a.h + 32, () => roomFacts(i, f)]);
   });
   const seat = ROOM.map(() => 0),
@@ -583,7 +609,7 @@ function drawLand(f) {
     }
     return now.b[j];
   });
-  write("Kroner i året for én person", 10, top - 10, { z: 12.5, soft: 1, halo: C.stage });
+  write("Kroner i året for én person", 10, top - 10, { z: 12, soft: 1, halo: C.stage });
   for (const v of [1e5, 2e5, 3e5])
     if (v * tall < foot - top) {
       g.fillStyle = C.line;
@@ -617,9 +643,9 @@ function drawLand(f) {
     }
     g.globalAlpha = 1;
     for (const [v, o] of seen) {
-      g.font = "600 12.5px system-ui,sans-serif";
+      g.font = "600 12px system-ui,sans-serif";
       const w = v.n.replace(" for voksne", "");
-      if (g.measureText(w).width + 10 < o.x2 - o.x) write(w, o.x + 5, o.y, { b: 1, z: 12.5, halo: C.stage });
+      if (g.measureText(w).width + 10 < o.x2 - o.x) write(w, o.x + 5, o.y, { b: 1, z: 12, halo: C.stage });
     }
     g.setLineDash([4, 3]);
     g.lineWidth = 1.6;
@@ -641,11 +667,11 @@ function drawLand(f) {
       p = (load / l0 - 1) * 100,
       L = [
         [sm ? ages.replace(" og eldre", "+") : n, { b: 1, z: 13 }],
-        ...(sm ? [] : [[ages, { z: 12.5, soft: 1 }]]),
-        [money(load), { z: 12.5, soft: 1 }],
+        ...(sm ? [] : [[ages, { z: 12, soft: 1 }]]),
+        [money(load), { z: 12, soft: 1 }],
         [
           now.y > first.y ? (Math.abs(p) > 1e-9 ? (p > 0 ? "+" : "−") + nf(Math.abs(p)) + " %" : "som i " + first.y) : "",
-          { z: 12.5, soft: 1 },
+          { z: 12, soft: 1 },
         ],
       ],
       wide = Math.max(
@@ -693,6 +719,7 @@ function layout(jump) {
   for (const p of pos.values()) p.on = 0;
   drawLab();
   deskDraw();
+  if (JOURNEY) reiseDraw();
   mapBar();
   if (mode !== "stack") {
     $("lensc").hidden = true;
@@ -700,7 +727,7 @@ function layout(jump) {
     LM = 0;
     LN2 = null;
   }
-  if (isX() || /^(draft|desk)$/.test(A.views[S.view][1])) {
+  if (isX() || /^(draft|desk|easy)$/.test(A.views[S.view][1])) {
     for (const p of pos.values()) {
       p.fx = p.tx = p.x;
       p.fy = p.ty = p.y;
@@ -709,7 +736,11 @@ function layout(jump) {
       p.ta = 0;
     }
     anim = jump || calm ? 1 : 0;
-    if (A.sim) $("say").replaceChildren(el("b", {}, simName() + ", " + A.yr(S.t)), words);
+    if (A.sim)
+      $("say").replaceChildren(
+        el("b", {}, simName() + ", " + (mode === "goals" ? "hele veien " + simModel.START + "–" + simModel.END : A.yr(S.t))),
+        words,
+      );
     else if (!isX()) $("say").replaceChildren(); // the words of the picture one came from belong to that picture
     wake();
     return;
@@ -802,7 +833,7 @@ function layout(jump) {
           z: 13,
           w: W / inRow - 8,
         },
-        { t: nf(q.w) + (A.unit || ""), x: cx, y: top + Math.floor(i / cols) * ch + ch - 3, al: "center", z: 12.5, soft: 1 },
+        { t: nf(q.w) + (A.unit || ""), x: cx, y: top + Math.floor(i / cols) * ch + ch - 3, al: "center", z: 12, soft: 1 },
       );
     });
   } else if (mode === "calendar") {
@@ -850,6 +881,7 @@ function layout(jump) {
     const every = groups(),
       gs = every.slice(0, Math.max(3, Math.floor((H - top - 10) / 22))),
       mx = Math.max(...gs.map((x) => x.w), 1),
+      said = (q) => nf(q.w) + (A.unit || ""),
       lw = sm ? 130 : A.id === "feil" && W > 900 ? 316 : 250;
     if (A.id === "feil")
       $("say").append(
@@ -867,9 +899,11 @@ function layout(jump) {
       $("say").lastChild.textContent = words + " Bildet viser de " + gs.length + " største av " + every.length + ".";
     const tp = A.id === "feil" ? Math.max(top, $("say").offsetTop + $("say").offsetHeight + 10) : top,
       bh = Math.min(34, (H - tp - 10) / gs.length);
+    g.font = "600 13px system-ui,sans-serif";
+    const nw = Math.max(70, ...gs.map((q) => g.measureText(asShown(said(q))).width));
     gs.forEach((q, i) => {
       const y = tp + i * bh,
-        w = ((W - lw - 90) * q.w) / mx,
+        w = ((W - lw - 20 - nw) * q.w) / mx,
         v = [...q.v].sort((a, b) => lit(b) - lit(a) || weight(b) - weight(a)),
         lines = Math.max(1, Math.round((bh * 0.72) / Math.max(3, Math.sqrt((w * bh * 0.72) / v.length)))),
         per = Math.ceil(v.length / lines);
@@ -877,7 +911,8 @@ function layout(jump) {
         let x = lw;
         v.forEach((r) => {
           const ww = (w * weight(r)) / q.w;
-          put(r, x + ww / 2, y + bh * 0.4, clamp(ww / 2, 0.6, bh * 0.36));
+          put(r, x + ww / 2, y + bh * 0.44, clamp(ww / 2, 0.6, bh * 0.36));
+          pos.get(r.id).bar = [ww, bh * 0.72];
           x += ww;
         });
       } else
@@ -890,8 +925,8 @@ function layout(jump) {
           ),
         );
       labels.push(
-        { t: q.k, x: lw - 10, y: y + bh * 0.55, al: "right", z: 13.5, w: lw - 20 },
-        { t: nf(q.w) + (A.unit || ""), x: lw + w + 10, y: y + bh * 0.55, al: "left", z: 13.5, b: 1 },
+        { t: q.k, x: lw - 10, y: y + bh * 0.55, al: "right", z: 13, w: lw - 20 },
+        { t: said(q), x: lw + w + 10, y: y + bh * 0.55, al: "left", z: 13, b: 1 },
       );
     });
   } else if (mode === "map") {
@@ -899,16 +934,7 @@ function layout(jump) {
       KS.m = S.gm || A.geo[0];
       if (KS.m === "own") own();
     }
-    const x = GEO().measure(),
-      none = x.id === "own" && !sel?.places && !vis.some((r) => r.places);
-    $("say").replaceChildren(
-      el("b", {}, x.name + (x.id === "own" ? "" : ", " + GEO().yr(S.t))),
-      none
-        ? "Ingenting i utvalget hører til en bestemt kommune."
-        : A.id === "losninger" && x.id === "own"
-          ? "Fargen er hvor mange av løsningene i utvalget kommunen har oppgitt til KS."
-          : x.note || "Tall fra " + x.src[0] + ".",
-    );
+    mapSay();
     frameTo(jump);
   } else if (mode === "years") {
     const Y = A.id === "olje" ? Object.keys(OIL.tot).sort() : [],
@@ -924,9 +950,9 @@ function layout(jump) {
       if (y % 10 === 0 || i === Y.length - 1) labels.push({ t: y, x: x0 + (i + 0.5) * bw, y: H - 16, al: "center", z: 13, soft: 1 });
     });
     for (let v = 0; v <= mx; v += mx > 150 ? 50 : mx > 40 ? 20 : mx > 10 ? 5 : 1)
-      labels.push({ t: nf(v), x: x0 - 8, y: top + h - (v / mx) * h + 4, al: "right", z: 12.5, soft: 1 });
+      labels.push({ t: nf(v), x: x0 - 8, y: top + h - (v / mx) * h + 4, al: "right", z: 12, soft: 1 });
     labels.push(
-      { t: "Mill. Sm³ oljeekvivalenter", x: x0, y: top + 4, z: 12.5, soft: 1 },
+      { t: "Mill. Sm³ oljeekvivalenter", x: x0, y: top + 4, z: 12, soft: 1 },
       { t: "Olje", x: x0 + 190, y: top + 4, z: 13, b: 1, c: "oil" },
       { t: "Gass", x: x0 + 240, y: top + 4, z: 13, b: 1, c: "gas" },
       { t: "Annet", x: x0 + 296, y: top + 4, z: 13, b: 1, c: "form" },
@@ -953,7 +979,7 @@ function layout(jump) {
         }
         done.push([x, y, rad]);
         put(r, x, clamp(y, top + rad, H - 40 - rad), rad);
-        if (r === sel || r.id === HOME) labels.push({ t: r.name + " " + A.fmt(v), x, y: y - rad - 7, al: "center", b: 1, z: 14 });
+        if (r === sel || r.id === HOME) labels.push({ t: r.name + " " + A.fmt(v), x, y: y - rad - 7, al: "center", b: 1, z: 13 });
       }
       for (let i = 0; i < 5; i++) {
         const v = lo + ((hi - lo) * i) / 4;
@@ -980,6 +1006,29 @@ function layout(jump) {
     }
   anim = jump || calm ? 1 : 0;
   wake();
+}
+/* The heading over the map names what the colours show: a layer of the smallest areas takes the place of the figure, and on Min kommune so do the hazards */
+function mapSay() {
+  const x = GEO().measure(),
+    kr = krOn(),
+    none = x.id === "own" && !sel?.places && !vis.some((r) => r.places);
+  $("say").replaceChildren(
+    ...(kr
+      ? [el("b", {}, (kr === "kpop" ? "" : "Andel som er ") + krName(kr)), "Tall fra " + SSBG[0] + "."]
+      : hazOnly()
+        ? [
+            el("b", {}, [...S.layers].map((k, i) => (i ? asShown(ov(k)[1]).toLowerCase() : ov(k)[1])).join(", ")),
+            "Tall fra " + [...new Set([...S.layers].map((k) => ov(k)[2][0]))].join(", ") + ".",
+          ]
+        : [
+            el("b", {}, x.name + (x.id === "own" ? "" : ", " + GEO().yr(S.t))),
+            none
+              ? "Ingenting i utvalget hører til en bestemt kommune."
+              : A.id === "losninger" && x.id === "own"
+                ? "Fargen er hvor mange av løsningene i utvalget kommunen har oppgitt til KS."
+                : x.note || "Tall fra " + x.src[0] + ".",
+          ]),
+  );
 }
 let stackRows = [],
   years = null;
@@ -1008,9 +1057,10 @@ const sign = (x, y, h) => {
   g.restore();
 };
 const write = (t, x, y, o) => {
-  g.font = (o.b ? "600 " : "400 ") + (o.z || 14) + "px system-ui,sans-serif";
+  t = asShown(t);
+  g.font = (o.b ? "600 " : "400 ") + (o.z || 13) + "px system-ui,sans-serif";
   if (o.ki) sign(o.al === "right" ? x - g.measureText(t).width - 31 : x - 31, y - 14, 18);
-  g.font = (o.b ? "600 " : "400 ") + (o.z || 14) + "px system-ui,sans-serif";
+  g.font = (o.b ? "600 " : "400 ") + (o.z || 13) + "px system-ui,sans-serif";
   g.textAlign = o.al || "left";
   if (o.w) {
     let s = t;
@@ -1038,60 +1088,66 @@ const SPR = new Map(),
       const x = c.getContext("2d");
       x.scale(DPR, DPR);
       f(x);
-      if (SPR.size > 600) SPR.clear();
+      if (SPR.size > 4000) SPR.clear();
       SPR.set(k, c);
     }
     return c;
   };
+/* A sign is put down on whole points of the screen, so that nothing smooths it. What is left of the place, in quarters of a point, is drawn into the sign itself: it moves
+   evenly and stays sharp. (x, y) is its middle, and f draws it around 0, 0. */
+const stamp4 = (k, x, y, w, h, f) => {
+  const a = (x - w / 2) * DPR,
+    b = (y - h / 2) * DPR,
+    i = Math.floor(a),
+    j = Math.floor(b),
+    u = Math.floor((a - i) * 4),
+    v = Math.floor((b - j) * 4),
+    c = sprite(k + "@" + DPR + "." + u + v, w + 1 / DPR, h + 1 / DPR, (q) => {
+      q.translate(w / 2 + u / 4 / DPR, h / 2 + v / 4 / DPR);
+      f(q);
+    });
+  g.drawImage(c, i / DPR, j / DPR, c.width / DPR, c.height / DPR);
+};
 const parSign = (x, y, h, col) => {
   h = Math.max(4, Math.round(h * 2) / 2);
-  const w = h * 0.8,
-    c = sprite("p" + col + h + "@" + DPR, w, h + 2, (q) => {
-      q.font = "700 " + h * 1.02 + "px Arial,Helvetica,sans-serif";
-      const m = q.measureText("§"),
-        a = m.actualBoundingBoxAscent,
-        b = m.actualBoundingBoxDescent,
-        z = h / (a + b);
-      q.translate(w / 2, 1);
-      q.scale(z, z);
-      q.fillStyle = col;
-      q.textAlign = "center";
-      q.fillText("§", 0, a);
-    });
-  g.drawImage(c, x - w / 2, y - h / 2 - 1, w, h + 2);
+  stamp4("p" + col + h, x, y, h * 0.8, h + 2, (q) => {
+    q.font = "700 " + h * 1.02 + "px Arial,Helvetica,sans-serif";
+    const m = q.measureText("§"),
+      a = m.actualBoundingBoxAscent,
+      z = h / (a + m.actualBoundingBoxDescent);
+    q.scale(z, z);
+    q.fillStyle = col;
+    q.textAlign = "center";
+    q.fillText("§", 0, a - h / z / 2);
+  });
 };
+/* Flat gold with one clean edge. It turns by getting narrower, and is drawn that way, not squeezed */
 const coinSign = (x, y, R, turn = 1) => {
   R = Math.max(1.6, Math.round(R * 2) / 2);
-  const w = R * 2 + 2,
-    c = sprite("c" + R + "@" + DPR, w, w, (q) => {
-      const m = w / 2,
-        f = q.createRadialGradient(m - R * 0.35, m - R * 0.4, R * 0.1, m, m, R);
-      f.addColorStop(0, "#fff6c8");
-      f.addColorStop(0.4, "#ffd24a");
-      f.addColorStop(1, "#c98a10");
-      q.fillStyle = f;
+  const t = Math.max(1, Math.round(Math.abs(turn) * 8)) / 8,
+    e = Math.max(1 / DPR, R * 0.12),
+    w = R * 2 + 2;
+  stamp4("c" + R + "/" + t, x, y, w, w, (q) => {
+    const oval = (r, c) => {
+      q.fillStyle = c;
       q.beginPath();
-      q.arc(m, m, R, 0, 7);
+      q.ellipse(0, 0, Math.max(0.5, r * t), r, 0, 0, 7);
       q.fill();
-      q.strokeStyle = "#8a5a06";
-      q.lineWidth = Math.max(0.5, R * 0.1);
-      q.stroke();
-      if (R > 3) {
-        q.strokeStyle = "#fff0a8";
-        q.lineWidth = Math.max(0.5, R * 0.1);
-        q.beginPath();
-        q.arc(m, m, R * 0.74, 0, 7);
-        q.stroke();
-      }
-      if (R >= 5.5) {
-        q.fillStyle = "#7a4e04";
-        q.font = "700 " + R * 0.86 + "px Arial,Helvetica,sans-serif";
-        q.textAlign = "center";
-        q.fillText("kr", m, m + R * 0.27);
-      }
-    });
-  const t = Math.max(0.16, Math.abs(turn));
-  g.drawImage(c, x - (w / 2) * t, y - w / 2, w * t, w);
+    };
+    oval(R, "#a96b00");
+    if (R > 2.4) oval(R - e, "#ffc93c");
+    else oval(R, "#f5b81f");
+    if (R >= 7 && t > 0.6) {
+      q.scale(t, 1);
+      q.fillStyle = "#7a4e04";
+      q.font = "700 " + Math.round(R) + "px Arial,Helvetica,sans-serif";
+      q.textAlign = "center";
+      q.fillText("kr", 0, R * 0.34);
+    } else if (R >= 4 && t > 0.3) {
+      q.fillStyle = "#a96b00";
+      q.fillRect(-e / 2, -R * 0.45, e, R * 0.9);
+    }
+  });
 };
 const signOf = (r) => {
   A.sgn ||= A.kinds.map((k) =>
@@ -1140,6 +1196,18 @@ const euBase = {},
 let drawnow = 0;
 function draw(now) {
   raf = 0;
+  if (JOURNEY) {
+    reiseDraw();
+    lkvDraw();
+    if (IMPROVE) {
+      benchDraw();
+      galleryDraw();
+      caseDraw();
+      if (isBench() || isGallery() || isCase()) return;
+    }
+    if (isReise()) return lifeTick(now);
+    if (isLkv()) return;
+  } else if (isJourney()) return journeyWait();
   if (A.views[S.view][1] === "stack") xMoves = false;
   const dt = Math.min(60, now - (last || now)) / 1000;
   last = now;
@@ -1277,15 +1345,12 @@ function draw(now) {
       dep = !p.cone ? 1 : p.z < -0.12 ? 0.09 : p.z < 0.12 ? 0.3 + (0.45 * (p.z + 0.12)) / 0.24 : 0.8 + 0.2 * p.z,
       key = r.color + "|" + (p.a * q * dep).toFixed(1);
     (by.get(key) || by.set(key, []).get(key)).push(p);
-    if (!r.still && p.z > -0.2 && p.a > 0.6 && p.r > 0.8 && (p.cone ? fresh2(r) : timedLit(r)))
+    if (!p.bar && !r.still && p.z > -0.2 && p.a > 0.6 && p.r > 0.8 && (p.cone ? fresh2(r) : timedLit(r)))
       (glow.get(r.color) || glow.set(r.color, []).get(r.color)).push(p);
   }
   for (const [c, L] of glow) {
     g.fillStyle = C[c];
-    for (const [k, o] of [
-      [3.1, 0.07],
-      [2.05, 0.12],
-    ]) {
+    for (const [k, o] of [[1.7, 0.2]]) {
       g.globalAlpha = o;
       g.beginPath();
       for (const p of L) {
@@ -1303,8 +1368,9 @@ function draw(now) {
     g.globalAlpha = +a;
     g.beginPath();
     for (const p of L) {
-      const q = signOf(p.row);
-      if (q === 1) parSign(p.x, p.y, p.r * 3.5, C[c]);
+      const q = p.bar ? 0 : signOf(p.row);
+      if (p.bar) edge(p, p.bar[0] > 3 ? -0.5 : 0);
+      else if (q === 1) parSign(p.x, p.y, p.r * 3.5, C[c]);
       else if (q === 2) coinSign(p.x, p.y, p.r * 1.25);
       else {
         g.moveTo(p.x + p.r, p.y);
@@ -1313,19 +1379,6 @@ function draw(now) {
     }
     g.fill();
   }
-  g.globalAlpha = 0.38;
-  g.fillStyle = "#fff";
-  g.beginPath();
-  let shine = 0;
-  for (const p of pos.values())
-    if (p.r > 3.4 && p.a > 0.7 && p.z > 0 && p.row && !signOf(p.row)) {
-      const w = p.r * 0.34;
-      g.moveTo(p.x - p.r * 0.3 + w, p.y - p.r * 0.34);
-      g.arc(p.x - p.r * 0.3, p.y - p.r * 0.34, w, 0, 7);
-      shine = 1;
-    }
-  if (shine) g.fill();
-  g.globalAlpha = 1;
   for (const r of checked.size ? vis : [])
     if (checked.has(r.id)) {
       const p = pos.get(r.id);
@@ -1333,7 +1386,7 @@ function draw(now) {
         g.strokeStyle = C.ink;
         g.lineWidth = 1.5;
         g.beginPath();
-        g.arc(p.x, p.y, p.r + 2, 0, 7);
+        edge(p, 2);
         g.stroke();
       }
     }
@@ -1350,7 +1403,7 @@ function draw(now) {
       g.setLineDash([]);
     }
     if (!l.al && !cone) {
-      g.font = (l.b ? "600 " : "400 ") + (l.z || 14) + "px system-ui,sans-serif";
+      g.font = (l.b ? "600 " : "400 ") + (l.z || 13) + "px system-ui,sans-serif";
       const w = l.w ? 0 : g.measureText(l.t).width;
       if (l.x + w > W - 6) l.x = Math.max(6, W - 6 - w);
     }
@@ -1362,7 +1415,7 @@ function draw(now) {
     g.strokeStyle = C.ink;
     g.lineWidth = 2;
     g.beginPath();
-    g.arc(p.x, p.y, p.r + 4, 0, 7);
+    edge(p, 4);
     g.stroke();
   }
   if (
@@ -1376,6 +1429,11 @@ function draw(now) {
   )
     wake();
 }
+/* The line round a row, d points outside it: a rectangle where the row is a part of a bar, else a circle */
+const edge = (p, d) =>
+  p.bar
+    ? g.rect(p.x - p.bar[0] / 2 - d, p.y - p.bar[1] / 2 - d, Math.max(0.6, p.bar[0] + 2 * d), p.bar[1] + 2 * d)
+    : g.arc(p.x, p.y, p.r + d, 0, 7);
 const timedLit = (r) => !A.notime && !A.yearly && !A.only && A.views[S.view][1] !== "calendar" && A.views[S.view][1] !== "stack" && lit(r);
 const wake = () => {
   if (!raf) raf = requestAnimationFrame(draw);

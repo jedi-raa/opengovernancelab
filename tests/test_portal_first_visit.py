@@ -51,9 +51,10 @@ def _part(path: str) -> str:
 
 def test_the_page_a_first_visit_fetches_is_under_the_limit():
     front, later = portal.served(SITE)
-    size = _compressed(front) + _compressed((SITE / "reader.js").read_text("utf-8"))
-    assert size < PAGE_AND_READER, f"index.html and reader.js are {size:.0f} KB compressed, and the limit is {PAGE_AND_READER} (see the top of this file)"
-    assert {_part(path) for path in later} == PARTS
+    own = [path for path in later if _part(path) == portal.OWN]   # the page's own style, a file of its own since issue #1330, comes with the page
+    size = _compressed(front) + _compressed((SITE / "reader.js").read_text("utf-8")) + sum(_compressed(later[path]) for path in own)
+    assert size < PAGE_AND_READER, f"index.html, its style and reader.js are {size:.0f} KB compressed, and the limit is {PAGE_AND_READER} (see the top of this file)"
+    assert len(own) == 1 and {_part(path) for path in later} == PARTS | {portal.OWN}
 
 
 def test_nothing_is_lost_between_the_page_and_its_parts():
@@ -61,12 +62,15 @@ def test_nothing_is_lost_between_the_page_and_its_parts():
     whole = portal.page(SITE)
     assert "<!-- later" not in front and "<!-- later" not in whole and portal.LATER_LIST in whole
     named = json.loads(re.search(r"^const LATER = (\{.*\});$", front, re.M)[1])
-    assert sorted(path for some in named.values() for path in some) == sorted(later)
-    lines = front.replace(re.search(r"^const LATER = .*$", front, re.M)[0], "const LATER = {};").splitlines()
+    own = next(path for path in later if _part(path) == portal.OWN)   # the page asks for its own style in its head, not when a part is opened
+    assert sorted(path for some in named.values() for path in some) == sorted(set(later) - {own})
+    guard = portal.GUARD.replace("HREF", own)
+    assert front.count(guard) == 1   # the page's own style stands where the guard is, and the file shows the page at its end
+    lines = front.replace(re.search(r"^const LATER = .*$", front, re.M)[0], "const LATER = {};").replace(guard, "<style>\n</style>\n").splitlines()
     for path, text in later.items():
-        own = text.splitlines()
-        assert path.endswith(".css") or own.pop(0) == '"use strict";'   # the page's own first line, which holds for its one script only
-        lines += own
+        held = (text.removesuffix(portal.SHOWN) if path.startswith("parts/page-") else text).splitlines()
+        assert path.endswith(".css") or held.pop(0) == '"use strict";'   # the page's own first line, which holds for its one script only
+        lines += held
     assert sorted(lines) == sorted(whole.splitlines())
 
 
@@ -139,7 +143,7 @@ RUN = """<!doctype html><meta charset="utf-8"><pre id="out"></pre><script>
 const out = {}, frame = document.createElement("iframe"); frame.style.cssText = "width:375px;height:800px"; document.body.append(frame);
 const tick = (ms = 20) => new Promise(r => setTimeout(r, ms)), wait = async (test, what) => { for (let i = 0; i < 400; i++) { if (test()) return; await tick(); } throw new Error("waited for " + what); };
 let w, d; const view = () => d.getElementById("view"), head = () => (view().querySelector("h1") || {}).textContent, twin = () => { const x = d.getElementById("xp"); return !!x && !x.hidden; };
-const fetched = () => w.performance.getEntriesByType("resource").map(e => new URL(e.name).pathname.slice(1)).filter(p => /^(data|parts)\\//.test(p));
+const fetched = () => w.performance.getEntriesByType("resource").map(e => new URL(e.name).pathname.slice(1)).filter(p => /^(data|parts)\\//.test(p) && !/^parts\\/page-/.test(p));   // the page's own style comes with every page
 const open_ = async hash => { await new Promise(r => { frame.onload = r; frame.src = "index.html?" + Math.random() + "#" + hash; }); w = frame.contentWindow; d = frame.contentDocument; await wait(() => head() || twin(), "a view at " + hash); };
 // what the page puts in its head goes through `then`, so that a part can be made to be gone or to come late
 const head_ = then => { d.head.append = n => then(n, () => w.Element.prototype.append.call(d.head, n)); return () => { delete d.head.append; }; };

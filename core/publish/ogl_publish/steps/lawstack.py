@@ -118,9 +118,14 @@ class Commencement:
         return (days, len(days) == 1 and days[0] != adopted and act not in self.in_part) if days else ([adopted], False)
 
 
+def acts_on_others(title: str) -> bool:
+    """An act that only changes, repeals or starts others, by its name. /tvilling/ counts these apart among the laws that apply (issue #1308)."""
+    return bool(_CHANGES_OTHERS.search(title) or _STARTS_OTHERS.search(title[:80]))
+
+
 def is_a_law(title: str | None) -> bool:
     """Not an act that only changes, repeals or starts others, and not one made for a time only."""
-    return bool(title) and not _CHANGES_OTHERS.search(title) and not _STARTS_OTHERS.search(title[:80]) and not _FOR_A_TIME.search(title)
+    return bool(title) and not acts_on_others(title) and not _FOR_A_TIME.search(title)
 
 
 def named_in(words: str, law: str) -> str | None:

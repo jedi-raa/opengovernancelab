@@ -229,7 +229,7 @@ const fltPills = () =>
     ),
   );
 /* ---- The width of every column, the names too, is the reader's to drag. What is left over stays empty at the right. ---- */
-const nameW = () => S.w?.Navn || (innerWidth < 761 ? 190 : Math.round(clamp($("rows").clientWidth * 0.23, 230, 380)));
+const nameW = () => S.w?.Navn || (innerWidth < 761 ? 150 : Math.round(clamp($("rows").clientWidth * 0.23, 230, 380)));
 /* ---- More on the map: places people use, and the smallest areas SSB counts people in. And every figure we have for the kommuner can colour it. ---- */
 const KR = {
     kold: [2, "80 år og eldre", [2, 4, 6, 10], 4],
@@ -259,6 +259,10 @@ const krV = (q, k) => (!q[2] ? null : k === "kpop" ? q[2][0] : q[2][0] < 30 ? nu
       ? r.code.slice(0, 4)
       : store.lock || (A.id === "min" && A.codes?.every((c) => c.slice(0, 2) === A.codes[0].slice(0, 2)) ? A.codes[0] : "");
   };
+// The layer of the smallest areas that colours the map now, and whether the hazards stand there without any colour of a figure under them
+const krOn = () => Object.keys(KR).find((k) => S.over.has(k) && mapCode()),
+  krName = (k) => ov(k)[1],
+  hazOnly = () => S.haz && A.id === "min";
 OVER.unshift(
   [
     "Steder folk bruker",
@@ -317,6 +321,7 @@ const overOn = (k, on) => {
   lagMenu();
   frameTo();
   mapBar();
+  if (far()) mapSay();
   keep();
   wake();
 };
@@ -740,7 +745,7 @@ async function putMany(C) {
   if (i >= 0) U[i] = s;
   else U.push(s);
   minAt = k;
-  NAV.find((n) => n[0] === "Kommune")[1].splice(0, 9, "min", "kommune");
+  NAV.find((n) => n[0] === "Kommune")[1].splice(0, 9, ...KOMN("min", "kommune"));
   minName();
 }
 function minName() {
@@ -895,10 +900,10 @@ const ALTN = { Lovverk: "alt-lov", Tjenester: "alt-tj", Forvaltningen: "alt-dep"
     2: ["Kort fortalt", "Departement", "Tema", "Offentlige organer"],
     3: ["Område", "Hvem gir den", "Utfører", "Klage til", "Tilsyn", "Viktigste lov", "Endres neste gang", "Hvem er den for", "Hva den gir"],
     4: ["Timer i året", "Innsendinger i året", "Sendes inn", "Departement", "Offentlige organer"],
-    5: ["Departement", "Tema", "Kort fortalt"],
+    5: ["Type løsning", "Status", "Hvem står bak", "Hva den er til", "Departement", "Timer i året"],
     6: ["Kroner i {Y}", "Kroner i {Y-1}", "Endring fra {Y-1}", "Departement"],
     7: ["Slags feil", "Hva er galt", "Bygger på regelen", "Departement", "Tema"],
-    8: ["Hva skjer", "Dag", "Neste dato", "Endringen kom fra", "Endret av", "Departement", "Tema"],
+    8: ["Hva skjer", "Dag", "Neste dato", "Endringen kom fra", "Endret av", "Paragrafer", "Departement", "Tema"],
   },
   ASRT = {
     "": ["Endres neste gang", 0],
@@ -907,7 +912,7 @@ const ALTN = { Lovverk: "alt-lov", Tjenester: "alt-tj", Forvaltningen: "alt-dep"
     2: ["Departement", 0],
     3: ["Endres neste gang", 0],
     4: ["Timer i året", 1],
-    5: ["Departement", 0],
+    5: ["Type løsning", 0],
     6: ["Kroner i {Y}", 1],
     7: ["Departement", 0],
     8: ["Dag", 0],

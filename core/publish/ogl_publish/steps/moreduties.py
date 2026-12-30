@@ -14,7 +14,9 @@ supervision were counted on the first reader's sections, and a model's answer is
 **What the code decides over a model.** An election board that is not the kommune's (distriktsvalgstyret, opptellingsvalgstyret)
 gives no kommune a duty: a find that falls only on such a board is left out, and one in a section that also names a kommune's or
 fylkeskommune's body is kept as borderline, with the board named (issue #632). A find in a chapter is left out when the same
-words stand in a find in a chapter inside it, so that they are counted once.
+words stand in a find in a chapter inside it, so that they are counted once. A find is left out, too, when all its words stand in a
+section of the first list that is a chapter inside it or around it: a chapter of a regulation holds the text of the chapters inside
+it, and the same words would be counted on both lists (issue #1264).
 
 **The gate for a model's lines.** The words must stand word for word in the section as this build has it, so that a section that
 has changed since the model read it falls out by itself. A line that is not marked as rule 4 in AGENTS.md asks stops the build.
@@ -35,6 +37,7 @@ from ogl_ontology.duties.otherwords import FORMS, in_other_words
 from ogl_ontology.duties.regulations import regulation_texts
 
 from ..build import Build
+from ..english import BEGINS
 from ..modeltext import REVIEW_STATUS, day_nb, marking_faults
 from ..tables import Column, Table
 from .duties import KOMMUNELOVEN
@@ -79,7 +82,7 @@ def is_find(line: Any) -> bool:
 
 def _by_file(build: Build) -> dict[str, list[Any]]:
     """The lines of each file of drafts the build was given, by the name of its input."""
-    return {i.name: [json.loads(line) for line in Path(i.path).read_text("utf-8").splitlines() if line.strip()]
+    return {i.name: [json.loads(line) for line in Path(i.path).read_text("utf-8").splitlines() if line.strip() and not line.startswith(BEGINS)]  # the laws in English are read by their own step
             for i in build.inputs if i.name == MODEL_LINES or i.name.startswith(MODEL_LINES + "_")}
 
 
@@ -129,6 +132,34 @@ def _said_again_inside(by_model: Mapping[str, Mapping[str, Any]], sections: Mapp
             if (outer := inner[:end.start()]) in by_model and said(inner, by_model[outer])}
 
 
+def _nested(section_id: str) -> set[str]:
+    """The chapters around a section of a chapter, by their ids: ``...:kapittel-4-kapittel-3`` is inside ``...:kapittel-4``."""
+    return {section_id[:end.start()] for end in re.finditer("-kapittel-", section_id)}
+
+
+def words_of(words: Mapping[str, Any] | None, line: Mapping[str, Any] | None) -> list[str]:
+    """The words a find rests on: the sentences the rules marked, and the model's quote."""
+    return [*(s["sentence"] for s in (words or {}).get("statements", ())), *([line["quote"]] if line else [])]
+
+
+def first_inside(first: set[str]) -> dict[str, set[str]]:
+    """For each chapter, the sections of the first list inside it."""
+    inside: dict[str, set[str]] = {}
+    for section_id in first:
+        for outer in _nested(section_id):
+            inside.setdefault(outer, set()).add(section_id)
+    return inside
+
+
+def held_by_the_first_list(section_id: str, words: list[str], first: set[str], inside: Mapping[str, set[str]], sections: Mapping[str, Mapping[str, Any]]) -> str | None:
+    """A section of the first list inside or around ``section_id`` whose text holds all ``words``, or None. ``inside`` is ``first_inside(first)``."""
+    for other in sorted(inside.get(section_id, set()) | (_nested(section_id) & first)):
+        text = _spaces((sections.get(other) or {}).get("text") or "")
+        if words and text and all(_spaces(w) in text for w in words):
+            return other
+    return None
+
+
 def run(build: Build, options: Mapping[str, Any]) -> None:
     nodes = json.loads(Path(build.input(INPUT).path).read_text("utf-8"))["nodes"]
     first = {r["section_id"] for r in build.rows("duty_candidate")}
@@ -158,6 +189,14 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     for section_id in _said_again_inside(by_model, sections):
         del by_model[section_id]
         left_out["the same words are found in a chapter inside it"] += 1
+    in_the_first: dict[str, str] = {}
+    inside = first_inside(first)
+    for section_id in sorted(by_words.keys() | by_model.keys()):
+        if held := held_by_the_first_list(section_id, words_of(by_words.get(section_id), by_model.get(section_id)), first, inside, sections):
+            in_the_first[section_id] = held
+            if by_model.pop(section_id, None):
+                left_out["the same words are on the first list, in a chapter inside or around it"] += 1
+            by_words.pop(section_id, None)
 
     rows = []
     for section_id in sorted(by_words.keys() | by_model.keys()):
@@ -184,6 +223,8 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.check_none("more duties: no section is found by a model twice", [s for s, n in Counter(x.get("section_id") for x in lines).items() if n > 1])
     build.check_none("more duties: every row is a section of this build", [r["id"] for r in rows if r["section_id"] not in sections])
     build.check_none("more duties: no section is also a duty candidate", [r["id"] for r in rows if r["section_id"] in first])
+    build.check_none("more duties: no row has only words that the first list has in a chapter inside or around it",
+                     [r["id"] for r in rows if held_by_the_first_list(r["section_id"], [*(s["sentence"] for s in r["statements"]), *([r["quote"]] if r["quote"] else [])], first, inside, sections)])
     build.check_none("more duties: every row is unreviewed", [r["id"] for r in rows if r["review_status"] != "unreviewed"])
     build.check_none("more duties: every row says who found it, and has its words",
                      [r["id"] for r in rows if not r["found_by"] or ("words" in r["found_by"]) != bool(r["statements"]) or ("model" in r["found_by"]) != bool(r["quote"])
@@ -203,4 +244,4 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
                 "in_documents_not_in_force": sum(r["document_id"] in not_in_force for r in found), "reviewed": 0}
 
     build.notes["more_duties"] = {"laws": noted("law"), "regulations": noted("forskrift"), "method": MEASURED_METHOD, "method_version": MEASURED_VERSION,
-                                  "lines_by_a_model": len(lines), "lines_left_out": dict(sorted(left_out.items()))}
+                                  "lines_by_a_model": len(lines), "lines_left_out": dict(sorted(left_out.items())), "on_the_first_list_inside_or_around": len(in_the_first)}

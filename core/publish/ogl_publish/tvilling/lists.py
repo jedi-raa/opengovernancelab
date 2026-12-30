@@ -5,7 +5,9 @@ from __future__ import annotations
 import re
 from collections import defaultdict
 from typing import Any
+from urllib.parse import urljoin
 
+from ..ministrybrief import grounds, rests_on
 from .common import Files, Source, key, tail
 from .rules import short_ministries
 from .texts import FORMS_IN_A_FILE, PORTAL, Documents
@@ -41,11 +43,37 @@ def _bills(source: Source) -> list[dict[str, Any]]:
     return source.read("pending_bills.json")["bills"] if source.has("pending_bills.json") else []
 
 
+def _bill_rows(source: Source) -> list[list[Any]]:
+    """A bill's row in six.json: title, reference, events, may_concern_kommuner, url, state, committee."""
+    read = _committee_read(source)
+    return [[b["title"], b["reference"], [_pick(e, "code", "date", "step") for e in b["events"]], *_pick(b, "may_concern_kommuner", "url", "state"), _committee(b, read)]
+            for b in _bills(source)]
+
+
+def _committee_read(source: Source) -> bool:
+    return source.has("pending_bills.json") and bool(source.read("pending_bills.json").get("committee_read"))
+
+
+def _committee(bill: dict[str, Any], read: bool) -> str | None:
+    """The committee's name; "" when Stortinget names none; None when the build did not read the committee at all (issue #1364)."""
+    return (bill.get("committee") or "") if read else None
+
+
 def _faults(source: Source) -> list[list[Any]]:
     short = short_ministries(source)
     ministry = lambda name: next((i for i, s in enumerate(short) if name and name.lower().startswith(s.lower())), -1)  # noqa: E731
     return [[f["title"], f["place"], FAULT_TYPES.index(f["type"]), f["weight"], ministry((f["responsible"] or [""])[0]), f["quote"], f["wrong_nb"], f["why_nb"], f["fix_nb"],
              (f["fix"] or {}).get("from"), (f["fix"] or {}).get("to"), f["url"], f["document_id"], f["source_kind"]] for f in _open_faults(source)]
+
+
+def _on_the_web(sources: list[list[str]]) -> list[list[str]]:
+    """The sources of a decision with full addresses: a figure of the build has the portal's own ``#departementer/…``, which /tvilling/ cannot open (issue #1312)."""
+    return [[publisher, title, urljoin(PORTAL, url)] for publisher, title, url in sources]
+
+
+def _grounds(said: dict[str, Any] | None, brief: dict[str, Any]) -> list[list[Any]]:
+    """What a sentence of a ministry's brief rests on, in words and with full addresses (issue #1367)."""
+    return [[statement, publisher, title, urljoin(PORTAL, url)] for statement, publisher, title, url in grounds(said, brief)]
 
 
 def _ministries(source: Source) -> list[dict[str, Any]]:
@@ -58,9 +86,10 @@ def _ministries(source: Source) -> list[dict[str, Any]]:
         brief = m.get("brief") or {}
         out.append({"d": names.index(name) if name in names else -1, "n": name, "b": budget["before"], "w": budget["now"], "g": [_pick(g, "group", "before", "now") for g in budget["groups"]],
                     "c": [_pick(c, "chapter", "chapter_title", "before", "now", "url") for c in budget["chapters"]], "f": (m.get("staff") or {}).get("fte") or {},
-                    "a": [[a["title"], a["document_url"], (a["conclusions"] or [{"text": ""}])[0]["text"]] for a in m["audits"]], "h": (brief.get("headline") or {}).get("text"),
+                    "a": [[a["title"], a["document_url"], (a["conclusions"] or [{"text": ""}])[0]["text"]] for a in m["audits"]], "h": (brief.get("headline") or {}).get("text"), "hs": _grounds(brief.get("headline"), brief),
                     "on": brief.get("edited_on") or brief.get("written_on"), "by": brief.get("generated_by"),
-                    "k": [[d["title"], d["when"], (d.get("why") or {}).get("text", ""), [_pick(o, "title", "field", "gives", "costs") for o in d["options"]]] for d in brief.get("decisions", [])],
+                    "k": [[d["title"], d["when"], (d.get("why") or {}).get("text", ""), [_pick(o, "title", "field", "gives", "costs") for o in d["options"]], _on_the_web(rests_on(d, brief)), _grounds(d.get("why"), brief)]
+                          for d in brief.get("decisions", [])],
                     "ap": budget["apart"]})
     return out
 
@@ -84,12 +113,30 @@ def _lab(source: Source) -> dict[str, Any]:
                       *_pick(law, "pro", "con", "effect", "protects", "document_id", "role")] for law in case["laws"]]}
 
 
+def _work_years(source: Source) -> dict[str, float] | None:
+    """All årsverk in Norway (thousands, SSB 09174) and the year, as the simulator read them; None in a build without them."""
+    if not source.has("simulator.json"):
+        return None
+    found = next((f for f in source.read("simulator.json")["figures"] if f["key"] == "work_years" and f.get("value") is not None), None)
+    return found and {str(found["year"]): found["value"]}
+
+
 def _hours(source: Source) -> dict[str, Any]:
-    """Hours of paid work a week for each resident, for every year SSB has."""
-    groups = {g["id"]: g["hours_a_week"] for g in source.read("service_use.json")["hours"]["groups"]}
+    """Hours of paid work a week for each resident, for every year SSB has.
+
+    With them, for one year SSB has both: all hours worked (million, the groups added up to SSB's total) and all årsverk (thousand), both from table 09174, so that the
+    page can turn hours a week into årsverk (issue #1316). Where either is missing, neither is written and the page does not offer the picture.
+    """
+    all_groups = source.read("service_use.json")["hours"]["groups"]
+    groups = {g["id"]: g["hours_a_week"] for g in all_groups}
     years = sorted(set.intersection(*(set(groups[g]) for g in WORK.values())))
-    return {"from": int(years[0]), "to": int(years[-1]), "per": {name: [groups[g][year] for year in years] for name, g in WORK.items()},
-            "note": "SSB 09174 (timeverk etter næring) og 05803 (folketall). Timer betalt arbeid per innbygger i uken."}
+    out = {"from": int(years[0]), "to": int(years[-1]), "per": {name: [groups[g][year] for year in years] for name, g in WORK.items()},
+           "note": "SSB 09174 (timeverk etter næring) og 05803 (folketall). Timer betalt arbeid per innbygger i uken."}
+    fte = _work_years(source)
+    year = next(iter(fte), None) if fte else None
+    if year is not None and all(year in g.get("million_hours", {}) for g in all_groups):
+        out |= {"hours": {year: round(sum(g["million_hours"][year] for g in all_groups), 1)}, "fte": fte}
+    return out
 
 
 def write_six(files: Files, source: Source, roles: dict[str, dict[str, Any]], solutions: list[list[Any]]) -> None:
@@ -97,7 +144,7 @@ def write_six(files: Files, source: Source, roles: dict[str, dict[str, Any]], so
               len(f["reuses"] or []), f["approved_on"], f["web_address"]] for f in source.read("forms.json")]
     who = [[[name for name, _ in r["a"]], r["u"], r["kn"] or (["Kan ikke klages på"] if r["no"] else []), r["tn"], int(any(row[1] for row in r["k"]))]
            for r in (roles[s["id"]] for s in source.service_types)]
-    bills = [[b["title"], b["reference"], [_pick(e, "code", "date", "step") for e in b["events"]], *_pick(b, "may_concern_kommuner", "url", "state")] for b in _bills(source)]
+    bills = _bill_rows(source)
     files.write("six.json", {"feil": _faults(source), "skjema": forms, "bills": bills, "dept": _ministries(source), "sim": _simulator(source), "lab": _lab(source), "sol": solutions,
                              "cat": CATALOGUES, "hours": _hours(source), "ro": who})
 
@@ -144,7 +191,7 @@ def _service(service: dict[str, Any], source: Source, appeal: dict[str, Any], dr
         "law": [[*_basis(b), b["role"], b.get("fit_note")] for b in service["legal_basis"]],
         "app": [[_answer(r["body"]), _answer(r["deadline"]), _answer(r["send_to"]), r["no_appeal"] and (r["no_appeal"].get("text") if isinstance(r["no_appeal"], dict) else str(r["no_appeal"]))]
                 for r in appeal.get("rules", []) if any((r[k] or {}).get("text") for k in ("body", "deadline", "send_to"))],
-        "pg": [_pick(p, "kommune", "title", "url") for p in pages], "src": [_pick(s, "title", "url") for s in service.get("sources") or [] if s.get("url")], "kom": service["kommuner_with_a_form"],
+        "pg": [_pick(p, "kommune", "title", "url") for p in pages], "src": [_pick(s, "title", "url", "source") for s in service.get("sources") or [] if s.get("url")], "kom": service["kommuner_with_a_form"],
         "reg": [[*_pick(r, "title", "authority_name", "catalogue_page"), drawn_of.get(r["id"])] for r in service["registered_services"] or []],
         "sys": [i for i, s in enumerate(solutions) if service["id"] in s["service_types"]], "ks": [], "demo": demo, "by": service["drafted"], "ro": role}
 

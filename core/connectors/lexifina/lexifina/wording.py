@@ -109,7 +109,7 @@ def _is_order(line: str) -> bool:
 
 def rules(here: list[str], number: str) -> list[Rule]:
     """What the act says it does to this section, each with the words it gives."""
-    place = re.compile(r"§+ ?" + re.escape(number).replace(r"\ ", " ?") + r"(?![\w-]| [a-zæøå]\b(?! ))")
+    place = re.compile(r"§+ ?" + re.escape(number).replace(r"\ ", " ?") + r"(?![\w-]| [a-hj-zæø]\b| [iå]\b(?! ))")  # «§ 1 a oppheves» is § 1 a; «§ 1 i loven» is § 1
     named = re.compile(r"(?<![\w-])" + re.escape(number).replace(r"\ ", " ?") + r"(?![\w-])")
     out: list[Rule] = []
     taking, mark = False, ""

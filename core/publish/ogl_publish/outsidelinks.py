@@ -32,6 +32,7 @@ from pathlib import Path
 from typing import Any
 
 from .address import SITE
+from .splits import FOLDERS as _SPLIT_FOLDERS
 
 FILE = "data/outside_links.json"  # names the parts
 PARTS = "data/outside_links/"
@@ -40,8 +41,9 @@ STATUS_PARTS = "data/link_status/"
 PART_BYTES = 4_000_000  # about a quarter of what the export takes of one file
 OWN_FILES = (FILE, STATUS_FILE, "data/links_noted.json")
 PLACES_KEPT = 3
-# Where the same addresses stand by another key: the pages of a service are in data/kommune_local/ too, and the services on a section's page in data/state_services.json.
-SAID_ELSEWHERE = ("data/service_pages/", "data/section_state/")
+# Where the same addresses stand by another key: the pages of a service are in data/kommune_local/ too, the services on a section's page in data/state_services.json,
+# and the parts of a large file in the whole file (issue #1332).
+SAID_ELSEWHERE = ("data/service_pages/", "data/section_state/", *_SPLIT_FOLDERS)
 
 
 def host_of(url: str) -> str:

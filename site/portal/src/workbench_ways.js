@@ -28,9 +28,10 @@ function sectionFinder(question, at) {
 }
 
 // A sentence of the law that a page quotes itself, as a fact with its source: [section, words, what stands before them]. The words are looked up in the
-// build; a sentence that is not in the text any more gives nothing, and is never told from memory.
-async function quotedRule([id, words, lead], dated) {
+// build; a sentence that is not in the text any more gives nothing, and is never told from memory. Where an act that is passed changes the sentence from a
+// known day, `words` is a list, today's and the coming ones, and the page quotes those that stand in the build (issue #1297).
+async function quotedRule([id, wordings, lead], dated) {
   const body = await api("/sections/" + enc(id)).catch(notThere), d = body && body.data;
-  if (!d || !String(d.text || "").replace(/\s+/g, " ").includes(words)) return null;
+  const words = d && [wordings].flat().find(w => String(d.text || "").replace(/\s+/g, " ").includes(w)); if (!words) return null;
   return { label: workbenchWays.LABEL.fact, text: lead + "«" + words + "»", refs: [{ publisher: "Lovdata", title: docName(d.document.title, d.document.short_title) + " " + (/^kap/.test(d.number) ? "punkt " + d.number.replace(/^kap/, "") : sectionHead(d.number)), url: d.lovdata_url || "https://api.lovdata.no/", date: dated(d.document.id) }] };
 }

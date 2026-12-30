@@ -104,7 +104,7 @@ def http_bytes(address: str, timeout: float = 60.0, data: bytes | None = None, h
         except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
             if not left or getattr(error, "code", 500) in (400, 401, 403, 404, 410):
                 raise SourceError(f"{address} could not be read: {type(error).__name__}: {error}") from error
-            time.sleep(2)
+            time.sleep(30 if getattr(error, "code", 0) == 429 else 2)   # 429: too many questions in a minute, which SSB answers when the build asks for much else
     raise AssertionError("not reached")
 
 

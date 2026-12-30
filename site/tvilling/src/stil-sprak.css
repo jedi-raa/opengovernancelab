@@ -1,0 +1,79 @@
+/* The other language, and what the English page says of itself */
+#unoff {
+  display: flex;
+  gap: 0.4em;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  margin: 0;
+  padding: 0 12px;
+  font-size: var(--t1);
+  white-space: nowrap;
+  overflow: hidden;
+  color: #3a2c00;
+  background: #ffe08a;
+}
+#unoff ~ #app {
+  height: calc(100dvh - 26px);
+}
+#top .lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: var(--t2);
+  color: #dbe6f5;
+  text-decoration: none;
+}
+#top .lang:hover {
+  background: #ffffff1c;
+}
+#top .lang i {
+  display: flex;
+}
+#top .lang svg {
+  border-radius: 2px;
+}
+@media (max-width: 760px) {
+  #unoff {
+    display: block;
+    height: auto;
+    padding: 4px 12px;
+    white-space: normal;
+    position: sticky;
+    top: 0;
+    z-index: 4;
+  }
+  #unoff ~ #app {
+    height: auto;
+  }
+  #unoff ~ #app.full {
+    height: calc(100dvh - var(--un, 60px));
+  }
+  #unoff ~ #app #time {
+    top: var(--un, 60px);
+  }
+  #top .lang {
+    padding: 0 6px;
+  }
+}
+/* English words are longer in some of the buttons */
+html[lang="en"] #rail #qs.qn {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+/* A law in English, and the words that apply */
+.nors {
+  margin: 4px 0 10px;
+  padding-left: 12px;
+  border-left: 3px solid var(--line);
+}
+/* A window over the page neither covers nor dims the one line that says who translated it */
+html[lang="en"] dialog::backdrop {
+  inset: var(--un, 26px) 0 0;
+}
+html[lang="en"] dialog.big[open] {
+  margin-top: calc(var(--un, 26px) + 6px);
+  max-height: calc(100dvh - var(--un, 26px) - 14px);
+}

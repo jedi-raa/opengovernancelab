@@ -27,6 +27,7 @@ function addAlts() {
         links: o.links,
         places: o.places,
         ai: o.ai,
+        guess: o.guess,
         ...x,
       };
     r.spec = sp.t === "row" ? { ...sp, Z: s } : sp;
@@ -38,6 +39,7 @@ function addAlts() {
   const bn3 = (n) => bn2(n),
     sum = (n, a, b) => nf(n) + " " + (n === 1 ? a : b);
   T.rows.forEach((o) => {
+    if (o.sol) put(o, "tvillingen", 5, { src: o.src, by: o.by, note: o.note, sol: o.sol, say3: solClass(o) + (o.by ? ", " + o.by : "") });
     if (o.i == null || o.kind === 3) return;
     const f = o.kind === 4 ? one.get(o.name) : null;
     put(o, "tvillingen", o.kind, {
@@ -90,7 +92,7 @@ function addAlts() {
       put(o, "lovendringer", 8, {
         next: o.changed,
         say3: o.bill
-          ? o.what + (o.due != null ? ". " + (BEV[o.bill.next[0]] || "Neste steg") + " " + say(o.due) : "")
+          ? o.what + (o.due != null ? ". " + (EV[o.bill.next[0]] || "Neste steg") + " " + say(o.due) : "")
           : o.what + (o.changed != null ? " " + say(o.changed) : ""),
       });
   });
@@ -127,6 +129,10 @@ function addAlts() {
       }
   const cols = [
       { h: "Slags", g: G, role: "kind", v: (r) => AK[r.kind][0] },
+      { h: SOLH, g: G, off: 1, wd: 210, v: (r) => solClass(r) },
+      { h: "Status", g: G, off: 1, v: (r) => (r.kind === 4 ? "I bruk" : r.kind === 5 ? solState(r) : null) },
+      { h: "Hvem står bak", g: G, off: 1, v: (r) => (r.kind === 4 ? r.o.by : r.kind === 5 ? r.by : null) || null },
+      { h: "Hva den er til", g: G, off: 1, t: "text", wd: 300, v: (r) => (r.kind === 5 ? r.note : null) || null },
       { h: "Kort fortalt", g: G, sv: 1, t: "text", wd: 260, star: 1, v: (r) => r.say3 || "–" },
       {
         h: "Tema",
@@ -142,7 +148,7 @@ function addAlts() {
         },
         v: (r) => [...who(r).f].join(", ") || "–",
       },
-      { h: "Departement", g: "Hvem og hvor", star: 1, wd: 220, v: (r) => (r.dep >= 0 ? depName(r.dep) : "–") },
+      { h: "Departement", g: "Hvem og hvor", star: 1, wd: 220, v: (r) => (r.dep >= 0 ? depName(r.dep) : "–"), ...DEPG },
       {
         h: "Endres neste gang",
         g: "Lover",
@@ -163,6 +169,7 @@ function addAlts() {
         t: "num",
         star: 1,
         wd: 140,
+        u: "kr",
         v: (r) => (r.kind === 6 ? r.o.w : null),
         f: (r) => (r.kind === 6 ? bn2(r.o.w) : "–"),
       },
@@ -173,6 +180,7 @@ function addAlts() {
         sv: 1,
         t: "num",
         wd: 140,
+        u: "kr",
         v: (r) => (r.kind === 6 ? r.o.b || null : null),
         f: (r) => (r.kind === 6 && r.o.b ? bn2(r.o.b) : "–"),
       },
@@ -184,6 +192,7 @@ function addAlts() {
         t: "num",
         star: 1,
         wd: 130,
+        u: "%",
         v: (r) => (r.kind === 6 && r.o.b ? growth(r.o.b, r.o.w) : null),
         f: (r) => (r.kind === 6 ? (r.o.b ? sg(growth(r.o.b, r.o.w), 1) + " %" : "Nytt") : "–"),
       },
@@ -337,11 +346,11 @@ function addAlts() {
         },
         {
           id: "gamle",
-          name: (L2) => nf(L2.length) + (L2.length === 1 ? " forskrift" : " forskrifter") + " er ikke endret på 30 år",
-          rows: (r) => r.kind === 1 && r.changed != null && r.changed < OLD,
-          fact: (L2) => nf(L2.length) + " forskrifter i utvalget ble laget eller sist endret før " + iso(OLD).slice(0, 4) + ".",
-          read: "Noen kan være fullført eller ute av bruk. Det vet vi ikke.",
-          ask: "Spør departementet hvilke som fortsatt trengs.",
+          name: (L2) => oldName(L2.length),
+          rows: isOld,
+          fact: (L2) => oldFact(L2.length),
+          read: "Alder er ingen grunn til å ta bort en regel. Mange av de viktigste har stått urørt lenge.",
+          ask: "Se under Forenkle i Lovverk. Der er det andre tegn som teller.",
         },
       ],
     });
@@ -416,7 +425,13 @@ function kindCols(k, SET, SRT) {
   S.kinds = new Set(L);
   if (SET) {
     const H = [
-      ...(all ? SET[""] : L.length === 1 ? SET[L[0]] : ["Slags", ...new Set(L.flatMap((i) => SET[i]).filter((h) => h !== "Slags"))]),
+      ...(all
+        ? SET[""]
+        : isSol()
+          ? SET[5]
+          : L.length === 1
+            ? SET[L[0]]
+            : ["Slags", ...new Set(L.flatMap((i) => SET[i]).filter((h) => h !== "Slags"))]),
     ];
     if (S.org) H.unshift(OCOL);
     if (S.place) H.unshift(PCOL);
@@ -439,6 +454,7 @@ function kindCols(k, SET, SRT) {
     }
     S.sort = F.sort;
     S.desc = F.desc;
+    if (hasSol() && isSol()) solCols();
   }
   shown = 60;
   $("rows").scrollTop = $("rows").scrollLeft = 0;
@@ -464,36 +480,42 @@ const PLUR = {
 function kindChips(b) {
   b.className = "mk";
   const N = A.kinds.map(() => 0),
-    any = { role: "kind" };
-  for (const r of A.rows) if (N[r.kind] != null && through(r, any)) N[r.kind]++;
+    any = { role: "kind" },
+    pair = hasSol(); // the forms are a class of solutions, and stand under them
+  if (!isSol() && S.cf?.[SOLH]) delete S.cf[SOLH];
+  for (const r of A.rows) if (through(r, any)) for (const k of r.kk || [r.kind]) if (N[k] != null) N[k]++;
   const all = A.kinds.every((_, i) => S.kinds.has(i)),
     on = (i) => !all && S.kinds.has(i),
     go = (k) => (A.alt ? kindCols(k, ASET, ASRT) : kindCols(k)),
     tog = (i) => {
-      if (all) return go(i);
+      if (all) return go(pair && i === 5 ? [4, 5] : i);
       const L = [...S.kinds],
-        Q = on(i) ? L.filter((x) => x !== i) : [...L, i];
+        mine = pair && i === 5 ? [4, 5] : [i],
+        Q = on(i) ? L.filter((x) => !mine.includes(x)) : [...new Set([...L, ...mine])];
       go(!Q.length || Q.length === A.kinds.length ? "" : Q);
     };
   b.replaceChildren(
     el("button", { type: "button", class: "chip", "aria-pressed": all, style: "--c:var(--accent)", onclick: () => go("") }, "Alt"),
     ...A.kinds
       .map((k, i) =>
-        N[i] || on(i)
-          ? el(
-              "button",
-              {
-                type: "button",
-                class: "chip",
-                "aria-pressed": on(i),
-                style: "--c:var(--" + k[1] + ")",
-                title: { 7: "Feil KI har funnet i reglene", 8: "Vedtatte endringer, lovforslag og nye EU-regler" }[A.alt ? i : -1] || null,
-                onclick: () => tog(i),
-              },
-              (A.alt ? AK[i][2] : PLUR[k[0]] || k[0]) + " ",
-              el("small", {}, nf(N[i])),
-            )
-          : null,
+        pair && i === 4
+          ? null
+          : N[i] || on(i)
+            ? el(
+                "button",
+                {
+                  type: "button",
+                  class: "chip",
+                  "aria-pressed": on(i),
+                  style: "--c:var(--" + k[1] + ")",
+                  title:
+                    { 7: "Feil KI har funnet i reglene", 8: "Vedtatte endringer, lovforslag og nye EU-regler" }[A.alt ? i : -1] || null,
+                  onclick: () => tog(i),
+                },
+                (A.alt ? AK[i][2] : PLUR[k[0]] || k[0]) + " ",
+                el("small", {}, nf(pair && i === 5 ? N[4] + N[5] : N[i])),
+              )
+            : null,
       )
       .filter(Boolean),
   );
@@ -513,7 +535,7 @@ function altChips(b) {
   b.replaceChildren(
     el("button", { type: "button", class: "chip", "aria-pressed": "true", style: "--c:var(--accent)" }, (PARTI[A.id] || [A.name])[0]),
     ...AK.map((k, i) =>
-      PARTI[A.id]?.[0] === k[2]
+      PARTI[A.id]?.[0] === k[2] || i === 4
         ? null
         : el(
             "button",
@@ -523,7 +545,7 @@ function altChips(b) {
               "aria-pressed": "false",
               style: "--c:var(--" + k[1] + ")",
               title: "Se hver rad som hører til filteret",
-              onclick: () => goAlt(i),
+              onclick: () => goAlt(i === 5 ? [4, 5] : i),
             },
             k[2],
           ),
@@ -531,15 +553,28 @@ function altChips(b) {
   );
 }
 /* ---- Bills before Stortinget, among the changes. Each is a line from the day it was put forward to its next deadline. ---- */
-const BSTEP = { Lovforslag: "Lagt fram", Komitebehandling: "I komité", Stortinget: "Til debatt" },
-  BEV = {
+const BSTEP = {
+    Lovforslag: "Lagt fram",
+    Komitebehandling: "I komité",
+    Stortinget: "Til debatt",
+    "Innstilling avgitt": "Ferdig i komiteen, venter på salen",
+  },
+  // The dated events by Stortinget's codes, for every place that names them. One that is not here is called by its step.
+  EV = {
     FREMSATT: "Lagt fram",
+    FREMMET: "Lagt fram",
+    REFS: "Referert i Stortinget",
+    SENDT: "Sendt til komité",
     HOERFRIST: "Frist for å bli hørt",
-    HOER: "Høring",
-    AVGFRIST: "Komiteen ferdig",
+    HOER: "Høring i komiteen",
+    AVGFRIST: "Komiteen skal være ferdig",
     PLBEHS: "Behandles i salen",
+    AVGITT: "Innstilling avgitt",
+    BEH1LOV: "Behandling i salen",
+    VOTLOV1: "Avstemning i salen",
   },
   billN = (n) => {
+    if (EN && asShown(n) !== n) return asShown(n).replace(/ and consent to approval of .*$/, "");
     const k = n.replace(/\s+/g, " ").trim(),
       m = /^Representantforslag .*? og [^,]*? om (.*)$/.exec(k) || /^Representantforslag .*? om (.*)$/.exec(k),
       t = (m ? m[1] : k).replace(/ og samtykke til godkjenning av .*$/, "");
@@ -554,6 +589,8 @@ function addBills() {
       .filter((i) => !isAmend(i))
       .map((i) => [i, lawN2(DATA.docs[i][0]).toLowerCase()])
       .filter((x) => x[1].length > 7 && (/(loven|lova)$/.test(x[1]) || /^lov om .{8}/.test(x[1])));
+  // What Stortinget has voted on can no longer be influenced. The list of all bills keeps its order: win.json is read by place in it.
+  E.rows = E.rows.filter((r) => !(r.wait && r.kind === 3 && by.get(nz(r.name))?.[0].done));
   for (const r of E.rows) {
     if (!r.wait || r.kind !== 3) continue;
     const h = by.get(nz(r.name));
@@ -562,22 +599,24 @@ function addBills() {
       t = " " + nz(r.name).toLowerCase() + " ";
     r.bill = o;
     r.spec = { t: "bill", k };
-    r.base = laws
+    const named = laws
       .filter(([, w]) => {
         const i = t.indexOf(w);
         return i > 0 && !/[a-zæøå-]/.test(t[i - 1]) && !/[a-zæøå]/.test(t[i + w.length] || " ");
       })
       .map((x) => x[0]);
+    r.base = [...new Set([...r.base, ...named])]; // the build knows some laws by other names
     r.dep = r.base.length ? DATA.docs[r.base[0]][2] : -1;
     r.what = "Lovforslag: " + (BSTEP[o.st] || o.st).toLowerCase();
     r.links = o.links;
     r.ref = o.ref;
+    r.komite = o.komite; // searched too (tilstand.js)
     r.due = o.next ? o.next[1] : null;
     r.hits = r.due != null ? [r.due] : [];
   }
   const G = "Lover",
     ev = (r) => r.bill?.next,
-    wh = (e) => BEV[e[0]] || e[2];
+    wh = (e) => EV[e[0]] || e[2];
   E.cols.push(
     { h: "Steg i Stortinget", g: G, off: 1, sv: 1, t: "cat", wd: 150, v: (r) => (r.bill ? BSTEP[r.bill.st] || r.bill.st : "–") },
     {
@@ -609,7 +648,7 @@ function addBills() {
       pr: 1,
       wd: 220,
       tip: "Lovene som er nevnt i tittelen på forslaget. Funnet av et program.",
-      v: (r) => (r.bill ? r.base.map((i) => lawN2(DATA.docs[i][0])).join(", ") || "Ny lov eller ikke nevnt" : "–"),
+      v: (r) => (r.bill ? r.base.map((i) => lawN2(DATA.docs[i][0])).join(", ") || "Ikke funnet av programmet" : "–"),
     },
     {
       h: "Kan angå kommuner",
@@ -631,6 +670,7 @@ function addBills() {
       wd: 170,
       v: (r) => (r.bill ? (r.bill.kind ? "Stortingsrepresentanter" : "Regjeringen") : "–"),
     },
+    { h: "Komité", g: G, off: 1, sv: 1, t: "cat", wd: 200, v: (r) => (r.bill ? Z.cols.find((c) => c.h === "Komité").v(r.bill) : "–") },
     { h: "Nummer i Stortinget", g: G, off: 1, sv: 1, t: "text", wd: 190, v: (r) => (r.bill ? r.bill.ref : "–") },
   );
   const kp = E.kpis,
@@ -655,7 +695,7 @@ function addBills() {
     },
     sort: "Neste dato",
     asc: 1,
-    cols: ["Steg i Stortinget", "Det neste som skjer", "Neste dato", "Endrer", "Kan angå kommuner", "Fremmet av", "Departement"],
+    cols: ["Steg i Stortinget", "Det neste som skjer", "Neste dato", "Endrer", "Kan angå kommuner", "Komité", "Fremmet av", "Departement"],
     act: ["b-horing", "b-snart", "b-kom"],
   });
   QI.lovendringer.forslag = ["Forslag", "org"];
@@ -694,7 +734,7 @@ function drawBills() {
     g.fillRect(X(t), top - 4, 1, end - top + 8);
     g.globalAlpha = 1;
     write(M[q.getUTCMonth()].slice(0, 3) + (q.getUTCMonth() === 0 ? " " + q.getUTCFullYear() : ""), X(t) + 4, end + 20, {
-      z: 12.5,
+      z: 12,
       soft: 1,
     });
   }
@@ -739,7 +779,7 @@ function drawBills() {
     }
     const w =
       r.due != null
-        ? (o.ev.at(-1)[1] > r.due ? "Neste: " + (BEV[o.next[0]] || "").toLowerCase() : BEV[o.next[0]] || "") +
+        ? (o.ev.at(-1)[1] > r.due ? "Neste: " + (EV[o.next[0]] || "").toLowerCase() : EV[o.next[0]] || "") +
           " " +
           say(r.due)
             .replace(/ \d{4}$/, "")
@@ -748,12 +788,12 @@ function drawBills() {
     if (sm)
       (write(billN(r.name), 14, y - 9, { z: 12, b: on, w: W - 96 }),
         write(say(r.due).replace(/ \d{4}$/, ""), W - 14, y - 9, { z: 12, al: "right", soft: 1 }));
-    else write(billN(r.name), x0 - 16, y + 4.5, { al: "right", z: rh > 26 ? 13.5 : 12.5, b: on, w: x0 - 30 });
+    else write(billN(r.name), x0 - 16, y + 4.5, { al: "right", z: rh > 26 ? 13 : 12, b: on, w: x0 - 30 });
     const lx = (r.due != null ? b : X(TODAY)) + 12;
     if (!sm) {
-      g.font = "400 12.5px system-ui,sans-serif";
-      const tw = g.measureText(w).width;
-      write(w, Math.min(lx, W - tw - 6), y + 4.5, { z: 12.5, soft: r.due == null, halo: C.stage });
+      g.font = "400 12px system-ui,sans-serif";
+      const tw = g.measureText(asShown(w)).width;
+      write(w, Math.min(lx, W - tw - 6), y + 4.5, { z: 12, soft: r.due == null, halo: C.stage });
     }
     hitsX.push([6, y - rh / 2 - (sm ? 6 : 0), W - 12, rh, r]);
   });
@@ -762,21 +802,23 @@ function drawBills() {
   g.globalAlpha = 0.75;
   g.fillRect(tx, top - 6, 1.5, end - top + 10);
   g.globalAlpha = 1;
-  write("I dag", tx, top - 11, { al: "center", z: 12.5, b: 1, halo: C.stage });
+  write("I dag", tx, top - 11, { al: "center", z: 12, b: 1, halo: C.stage });
   if (!sm) {
-    let x = W - ($("views").offsetWidth || 170) - 430;
-    if (x > x0 - 60)
-      for (const [w, c] of [
+    const key = [
         ["Fra regjeringen", C.law],
         ["Fra representanter", C.svc],
         ["Høring", C.guide],
-      ]) {
+      ],
+      wide = (w) => ((g.font = "400 12px system-ui,sans-serif"), g.measureText(asShown(w)).width + 34);
+    let x = W - ($("views").offsetWidth || 170) - 20 - key.reduce((n, [w]) => n + wide(w), 0);
+    if (x > $("say").offsetLeft + $("say").offsetWidth + 16)
+      for (const [w, c] of key) {
         g.fillStyle = c;
         g.beginPath();
         g.arc(x, 30, 5, 0, 7);
         g.fill();
-        write(w, x + 10, 34.5, { z: 12.5, soft: 1 });
-        x += w.length * 6.6 + 34;
+        write(w, x + 10, 34.5, { z: 12, soft: 1 });
+        x += wide(w);
       }
   }
 }

@@ -1,3 +1,13 @@
+const ECON = "Økonomi og gjeld",
+  // the figures that say how the kommune's economy stands, before all the others
+  ECON1 = ["sparepenger", "driftsresultat", "gjeld"];
+/* From the first year to the last. A share changes by percentage points; the rest by per cent, which has no meaning from nought or below. */
+const sinceOf = (w, share) => {
+  const a = w[0],
+    b = w.at(-1);
+  if (a == null || b == null) return null;
+  return share ? b - a : a > 0 ? (b / a - 1) * 100 : null;
+};
 async function buildMin(c) {
   const M = await getKm(c);
   if (!KLINK)
@@ -53,17 +63,18 @@ async function buildMin(c) {
         s = KMD.f[id].s[M.z],
         w = q?.[2] || [],
         a = q?.[0] >= 3 ? KMD.f[id].h : q?.[0] >= 0 && q[0] <= 1 ? KMD.f[id].l : null;
-      row("a-t-" + id, 0, f[1], {
-        temas: [T.n],
+      row("a-t-" + id, 0, id === "enslige-eldre" ? "Eldre som bor alene, 75 år og over" : f[1], {
+        temas: id.startsWith("brukt-") && T.n !== ECON ? [T.n, ECON] : [T.n], // what a service costs is about the economy too
         k,
         fid: id,
         val: v,
+        yr: f[7] ?? null, // the year the figure is for, as the build has it from SSB (issue #1322)
         mid: s ? s[2] : null,
         land: KMD.f[id].c,
         dev: v != null && s && s[2] ? ((v - s[2]) / Math.abs(s[2])) * 100 : null,
         far: v != null && s && !q[3] ? Math.abs(v - s[2]) / (s[3] - s[1] || Math.abs(s[2]) || 1) : null,
         pl: q?.[0] ?? -1,
-        since: w[0] && w.at(-1) != null ? (w.at(-1) / w[0] - 1) * 100 : null,
+        since: sinceOf(w, f[5] === "%"),
         ask: a ? a[0][0] : null,
         here: fval(id, v),
         links: [null, KMD.f[id].u.replace("{code}", c)],
@@ -71,6 +82,23 @@ async function buildMin(c) {
       });
     }),
   );
+  /* The state's grant and its change: on the desk, and here as rows that can be found (issue #1320) */
+  if (M.g?.[0] != null) {
+    const gy = DATA.money.years.at(-1),
+      gl2 = [null, M.g[3] || null];
+    row("a-g-ramme", 0, "Rammetilskudd: penger fra staten i " + gy, {
+      temas: [ECON],
+      here: grantKr(M.g),
+      links: gl2,
+      spec: { t: "ramme", c },
+    });
+    row("a-g-endring", 0, "Rammetilskudd " + gy + ": endret fra regjeringens forslag i oktober", {
+      temas: [ECON],
+      here: grantChange(M.g),
+      links: gl2,
+      spec: { t: "ramme", c },
+    });
+  }
   const at = new Map(KOM.stid.map((s, j) => [s, j])),
     pg = new Set(KOM.page[i0]),
     fm = new Set(KOM.form[i0]),
@@ -149,7 +177,7 @@ async function buildMin(c) {
         temas: tm.length ? tm : ["Annet"],
         bill: b.bill,
         here: "Lovforslag, " + (BSTEP[b.bill.st] || b.bill.st).toLowerCase(),
-        per: b.due != null ? (BEV[b.bill.next[0]] || "Neste steg") + " " + say(b.due) : "Ingen dato satt",
+        per: b.due != null ? (EV[b.bill.next[0]] || "Neste steg") + " " + say(b.due) : "Ingen dato satt",
         by: "Stortinget",
         links: b.links,
         spec: b.spec,
@@ -255,6 +283,15 @@ async function buildMin(c) {
         tip: "Tallet kommunen har, eller hva vi har funnet hos den.",
         v: (r) => r.here,
       },
+      {
+        h: "År",
+        g: G,
+        t: "text",
+        sv: 1,
+        wd: 100,
+        tip: "Året tallet gjelder for.",
+        v: (r) => (r.yr == null ? null : String(r.yr)),
+      },
       n2("Verdi", (r) => r.val ?? null, fv, { ...off, tip: "Tallet, så du kan sortere og filtrere på det." }),
       n2("Midten", (r) => r.mid ?? null, fv, { wd: 120, tip: "Den kommunen som ligger i midten av kommuner på samme størrelse." }),
       n2("Landet", (r) => r.land ?? null, fv, { ...off, wd: 120 }),
@@ -265,11 +302,19 @@ async function buildMin(c) {
         (x, r) => (r.pl < 0 ? "–" : ["Blant de laveste", "Lavere", "Omtrent likt", "Høyere", "Blant de høyeste"][r.pl]),
         { wd: 160, tip: "Hvor langt tallet ligger fra midten av kommuner på samme størrelse. Et avvik er ikke en feil." },
       ),
-      n2("Endring over tid", (r) => r.since ?? null, pc, {
-        ...off,
-        wd: 115,
-        tip: "Fra det første til det siste året vi har tall for: " + yrsW(KMD.t[0].f[0]) + ".",
-      }),
+      n2(
+        "Endring over tid",
+        (r) => r.since ?? null,
+        (x, r) => (fdef(r.fid)[5] === "%" ? sg(x, 1) + " prosentpoeng" : pc(x)),
+        {
+          ...off,
+          wd: 160,
+          tip:
+            "Fra det første til det siste året vi har tall for: " +
+            yrsW(KMD.t[0].f[0]) +
+            ". Tall som er en andel i prosent, endres i prosentpoeng. Streken betyr at endringen ikke kan regnes ut.",
+        },
+      ),
       dy("Endres neste gang", (r) => r.next ?? null, {
         tip: "Den første vedtatte endringen i regelen, eller i en av reglene tjenesten bygger på.",
       }),
@@ -286,8 +331,10 @@ async function buildMin(c) {
       n2("Mulige plikter", (r) => (r.di != null ? KOM.duty[r.di] || null : null), 0, {
         ...off,
         pr: 1,
+        ki: dutyKi(),
+        kw: dutyBy,
         wd: 120,
-        tip: "Mulige plikter for kommuner som et program har funnet. Bare den første av to lister er talt opp. Ikke kontrollert.",
+        tip: "Mulige plikter for kommuner som " + dutyWho() + " har funnet. " + dutyLists() + " Ikke kontrollert.",
       }),
       {
         h: "KI spør",
@@ -406,6 +453,7 @@ async function buildMin(c) {
     noDep: 1,
     cols,
     sort: cols.findIndex((q) => q.h === "Skiller seg ut"),
+    order: (r) => (ECON1.includes(r.fid) ? 1e6 - ECON1.indexOf(r.fid) : (r.far ?? null)),
     kpis: () => deskKpis(),
     views: [
       ["Kart", "map", ""],
@@ -449,7 +497,22 @@ async function buildMin(c) {
         id: "jan",
         name: (L2) => nf(L2.length) + " regler endres før " + say(NY + 31),
         rows: (r) => r.kind === 3 && r.next != null && r.next <= NY + 30,
-        fact: (L2) => nf(L2.length) + " lover og forskrifter bak kommunens tjenester har vedtatte endringer.",
+        fact: (L2) => {
+          const [a, b] = janSplit(
+            c,
+            L2.map((r) => r.di),
+          );
+          return (
+            nf(a.length) +
+            " lover og forskrifter bak kommunale tjenester har vedtatte endringer" +
+            (b.length
+              ? ". " +
+                nf(b.length) +
+                " til står ikke bak en kommunal tjeneste" +
+                ((n) => (n ? ". " + (n === b.length ? "Alle" : nf(n)) + " av dem kan ha plikter for kommuner." : "."))(b.filter((d) => KOM.duty[d]).length)
+              : ".")
+          );
+        },
         read: "Nettsider, skjemaer og vedtaksmaler kan bli utdaterte.",
         ask: "Fordel dem på dem som har ansvaret, og sjekk egne forskrifter først.",
       },
@@ -470,7 +533,7 @@ let minAt = "";
 async function putMin(c) {
   const n = NAV.find((n) => n[0] === "Kommune")[1];
   if (!c) {
-    n.splice(0, n.length, "kommune");
+    n.splice(0, n.length, ...KOMN("kommune"));
     const i = U.findIndex((u) => u.id === "min");
     if (i >= 0) U.splice(i, 1);
     minAt = "";
@@ -482,7 +545,7 @@ async function putMin(c) {
   if (i >= 0) U[i] = s;
   else U.push(s);
   minAt = c;
-  n.splice(0, n.length, "min", "kommune");
+  n.splice(0, n.length, ...KOMN("min", "kommune"));
 }
 async function goMin(c, stay) {
   if (!c && A.id === "min") {
@@ -701,7 +764,7 @@ function card(r, M, c, mode, kc, pick) {
   if (r.kind === 0) {
     out2.push(el("p", { class: "big" }, r.here));
     if (mode === "kort") {
-      const s = strip(M, r.fid);
+      const s = r.fid ? strip(M, r.fid) : null;
       if (s)
         out2.push(
           s,
@@ -715,7 +778,7 @@ function card(r, M, c, mode, kc, pick) {
         out2.push(
           el("div", { class: "kq" }, kibT("Forslag fra KI til spørsmål. Ikke kontrollert.", KMD.t[r.k].mark), el("span", {}, r.ask)),
         );
-    } else if (mode === "tid") out2.push(lineBig(M, r.fid));
+    } else if (mode === "tid") out2.push(r.fid ? lineBig(M, r.fid) : null);
     else out2.push(others(r, c, kc));
   } else if (r.kind === 1)
     out2.push(
@@ -1057,6 +1120,36 @@ Object.assign(WT2, {
       ],
     };
   },
+  async ramme(x) {
+    const M = await getKm(x.c),
+      g = M.g || [],
+      gy = DATA.money.years.at(-1),
+      r = KS.rows.find((r) => r.code === x.c && r.level === "k");
+    return {
+      r: null,
+      A,
+      type: "Penger fra staten",
+      name: "Rammetilskudd til " + komName(x.c) + " i " + gy,
+      src: g[3] ? [g[3], "Rundskrivet fra departementet"] : null,
+      facts: [],
+      raw: { kommune: komName(x.c), aar: gy, rammetilskudd_1000_kr: g[0] ?? null, endret_fra_forslaget_1000_kr: g[1] ?? null },
+      tabs: [
+        [
+          "om",
+          "Tallet",
+          0,
+          [
+            factList([
+              ["Rammetilskudd", grantKr(g) || "Ikke i dataene"],
+              ["Delt på innbyggerne", g[0] != null && r?.people ? nf((g[0] * 1000) / r.people) + " kr" : null],
+              ["Endret fra regjeringens forslag i oktober", grantChange(g)],
+            ]),
+            el("p", { class: "soft" }, "Skatt er ikke med, og heller ikke det staten deler ut i løpet av året."),
+          ],
+        ],
+      ],
+    };
+  },
   async lok(x) {
     const l = x.l;
     return {
@@ -1144,7 +1237,7 @@ QS.min = [
     n: "Alt",
     t: "Hva må kommunen vite og avgjøre nå?",
     who: "Kommunalledelse og folkevalgte",
-    a: "Tabellen har alt vi vet om kommunen. Filtrer og sorter, kryss av det bildet skal vise, og trykk for detaljer til høyre.",
+    a: "Tabellen har tallene, tjenestene, reglene og stedene vi har om kommunen, og pengene fra staten. Filtrer og sorter, kryss av det bildet skal vise, og trykk for detaljer til høyre.",
     view: "Kart",
     over: ["kold", "skole"],
     sort: "Skiller seg ut",
@@ -1167,11 +1260,11 @@ QS.min = [
     n: "Økonomi",
     t: "Har vi råd til det vi må gjøre?",
     who: "Kommunalledelse",
-    a: "Alle tall om økonomi, gjeld og ansatte, og hva hver tjeneste koster per innbygger.",
+    a: "Alle tall om økonomi, gjeld og ansatte, og hva hver tjeneste koster per innbygger. Sparepenger, resultat og gjeld står først.",
     view: "Arbeidsflate",
     kinds: ["Tall"],
-    sort: "Skiller seg ut",
-    cf: { Tema: { in: ["Økonomi og gjeld", "Kommunen som arbeidsgiver", "Bygg og energi", "Næring og arbeid"] } },
+    sort: "*",
+    cf: { Tema: { in: [ECON, "Kommunen som arbeidsgiver", "Bygg og energi", "Næring og arbeid"] } },
     cols: MSET[0],
   },
   {
@@ -1263,7 +1356,7 @@ const FG = {
             : r.temas || [],
   fltOn = () => Object.entries(flt(navN())).filter(([k, v]) => v.length && fltHas(k) && !(k === "dep" && A.dept)),
   fltOk = (r, skip) => {
-    if (!ORG || A.sim) return true;
+    if (!ORG || A.sim || (IMPS.includes(partOf(A.id)) && navN() !== "Lovverk")) return true; // the filters of a surface do not follow into the improvements
     for (const [k, v] of fltOk.on || (fltOk.on = fltOn())) {
       if (
         k === skip ||
@@ -1474,7 +1567,7 @@ function navMark() {
       );
       if (on && has) {
         b.setAttribute("aria-haspopup", "dialog");
-        b.title = "Trykk en gang til for å filtrere " + w;
+        b.title = "Trykk en gang til for å filtrere " + asShown(w);
       } else {
         b.removeAttribute("aria-haspopup");
         b.removeAttribute("title");

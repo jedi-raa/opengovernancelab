@@ -30,58 +30,65 @@ const lit = (r) =>
     ahead()
       ? r.wait || r.hits.some((h) => h >= S.from && h <= S.to)
       : A.notime || r.still || A.yearly || r.wait || r.hits.some((h) => h >= S.from && h <= S.t),
+  changedIn = (r) => lit(r) && !r.still, // a row without a date is drawn bright, but nothing says it has changed
   weight = (r) => (A.weight ? A.weight(r, S.t) : 1);
 /* What the reader has set is kept in this browser: for each surface its choices, picture, columns and ticked rows, and which surface was open. A period with a name is kept by its name, so "the last 12 months" stays the last 12. */
 const STORE = "lovgraf.tvilling-valg",
+  STOREEN = "lovgraf.tvilling-valg-en", // the names of columns and pictures are in there, so each language has its own
   periods = () =>
-    A.clk
+    A.clk === "life"
       ? [
-          ...(A.clk === "folk"
-            ? [["20 år", num("2026-12-31"), num("2046-12-31")]]
-            : A.clk
-              ? [["2016–2026", num("2016-12-31"), num("2026-12-31")]]
-              : []),
+          ["30 år", A.min, num(+A.yearly[0] + 30 + "-12-31")],
           [A.yearly[0] + "–" + A.yearly.at(-1), A.min, A.max],
-          ...(A.clk === "folk"
-            ? [["Fram til 2040", A.min, num("2040-12-31")]]
-            : A.clk === "work"
-              ? [
-                  ["Målt, til 2025", A.min, num("2025-12-31")],
-                  ["Fra 2026", num("2026-12-31"), A.max],
-                ]
-              : []),
         ]
-      : A.sim
+      : A.clk
         ? [
-            ["20 år", A.min, num("2046-12-31")],
-            ["2026–2060", A.min, A.max],
-            ["Fram til 2040", A.min, num("2040-12-31")],
+            ...(A.clk === "folk"
+              ? [["20 år", num("2026-12-31"), num("2046-12-31")]]
+              : A.clk
+                ? [["2016–2026", num("2016-12-31"), num("2026-12-31")]]
+                : []),
+            [A.yearly[0] + "–" + A.yearly.at(-1), A.min, A.max],
+            ...(A.clk === "folk"
+              ? [["Fram til 2040", A.min, num("2040-12-31")]]
+              : A.clk === "work"
+                ? [
+                    ["Målt, til 2025", A.min, num("2025-12-31")],
+                    ["Fra 2026", num("2026-12-31"), A.max],
+                  ]
+                : []),
           ]
-        : A.id === "stortinget"
+        : A.sim
           ? [
-              ["Hele sesjonen", A.from, A.to],
-              ["Fra i dag", TODAY, A.max],
+              ["20 år", A.min, num("2046-12-31")],
+              ["2026–2060", A.min, A.max],
+              ["Fram til 2040", A.min, num("2040-12-31")],
             ]
-          : A.measures
-            ? A.yearly.length > 1
-              ? [
-                  [A.yearly[0] + "–" + A.yearly.at(-1), A.min, A.max],
-                  ...(A.id === "olje" && A.m === "prod" ? [["Fra 2000", num("2000-12-31"), A.max]] : []),
-                  ...(A.yearly.includes("2040") ? [["Fram til 2040", A.min, num("2040-12-31")]] : []),
-                ]
-              : []
-            : A.yearly
-              ? [
-                  ["2023–2025", A.min, A.max],
-                  ["2024–2025", num("2024-12-31"), A.max],
-                ]
-              : [
-                  ["Siste 10 år", Y10, TODAY],
-                  ["Siste 20 år", Y20, TODAY],
-                  ["Siste 12 måneder", YA, TODAY],
-                  ["Siste 5 år", Y5, TODAY],
-                  ["Det som kommer", TODAY, endOf(1)],
-                ],
+          : A.id === "stortinget"
+            ? [
+                ["Hele sesjonen", A.from, A.to],
+                ["Fra i dag", TODAY, A.max],
+              ]
+            : A.measures
+              ? A.yearly.length > 1
+                ? [
+                    [A.yearly[0] + "–" + A.yearly.at(-1), A.min, A.max],
+                    ...(A.id === "olje" && A.m === "prod" ? [["Fra 2000", num("2000-12-31"), A.max]] : []),
+                    ...(A.yearly.includes("2040") ? [["Fram til 2040", A.min, num("2040-12-31")]] : []),
+                  ]
+                : []
+              : A.yearly
+                ? [
+                    ["2023–2025", A.min, A.max],
+                    ["2024–2025", num("2024-12-31"), A.max],
+                  ]
+                : [
+                    ["Siste 10 år", Y10, TODAY],
+                    ["Siste 20 år", Y20, TODAY],
+                    ["Siste 12 måneder", YA, TODAY],
+                    ["Siste 5 år", Y5, TODAY],
+                    ["Det som kommer", TODAY, endOf(1)],
+                  ],
   shownCols = () =>
     !moneyOnly() && S.ord
       ? [...S.ord.filter((i) => S.cols.has(i)), ...A.cols.map((c, i) => i).filter((i) => S.cols.has(i) && !S.ord.includes(i))]
@@ -91,7 +98,7 @@ const STORE = "lovgraf.tvilling-valg",
           .concat();
 let store = { at: "", norail: false, s: {} };
 try {
-  const x = JSON.parse(localStorage.getItem(STORE));
+  const x = JSON.parse(localStorage.getItem(EN ? STOREEN : STORE));
   if (x && x.s) store = x;
 } catch {}
 if (store.v !== 8) {
@@ -245,7 +252,8 @@ function keep() {
     store.norail = $("app").classList.contains("norail");
     store.s[A.id] = snapV();
     try {
-      localStorage.setItem(STORE, JSON.stringify(store));
+      if (EN) localStorage.setItem(STOREEN, JSON.stringify(store));
+      else localStorage.setItem(STORE, JSON.stringify(store));
     } catch {}
   }, 250);
 }
@@ -283,8 +291,8 @@ function recall(k) {
   s.dep = d >= 0 ? String(d) : "";
   s.area = A.area && A.rows.some((r) => r.area === k.area) ? k.area : "";
   s.q = String(k.q || "");
-  const so = k.sort === "" ? -1 : A.cols.findIndex((c) => c.h === k.sort);
-  s.sort = k.sort === "" || so >= 0 ? so : s.sort;
+  const so = k.sort === "" ? -1 : k.sort === "*" ? -2 : A.cols.findIndex((c) => c.h === k.sort);
+  s.sort = so !== -1 || k.sort === "" ? so : s.sort;
   s.desc = !!k.desc;
   s.view = Math.max(
     0,
@@ -316,8 +324,9 @@ function open(id, clean) {
   }
   if (A?.clk) setClock(null);
   A = U.find((u) => u.id === id) || U.find((u) => u.id === "tvillingen");
+  impHome();
   const nav = NAV.find((n) => n[1].includes(partOf(A.id)));
-  if (nav && nav[1].length > 1) (store.last ||= {})[nav[0]] = A.id;
+  if (nav && nav[1].length > 1 && !IMPS.includes(partOf(A.id))) (store.last ||= {})[nav[0]] = A.id;
   {
     const o = { ...flt("Forvaltningen") },
       one = (o.dep || []).length === 1;
@@ -369,10 +378,30 @@ function open(id, clean) {
   $("abt").textContent = A.about;
   $("abt").hidden = !A.about;
   $("lead").hidden = !A.lead;
+  $("dfa").hidden = !A.dept?.m;
+  $("dfa").replaceChildren(...(A.dept?.m ? deptFacts(A.dept.m) : []));
   if (A.lead)
     $("lead").replaceChildren(
       kib("KI har lest budsjettet, tallene og rapportene fra Riksrevisjonen og skrevet dette.", A.when),
       el("span", {}, A.lead),
+      restsOn(A.leadOn),
+      A.dept?.m
+        ? el(
+            "button",
+            {
+              type: "button",
+              class: "lnk2",
+              onclick: () => {
+                sel = null;
+                $("app").classList.remove("nodet");
+                $("app").classList.add("det");
+                detail();
+                if (innerWidth < 761) $("det").scrollIntoView({ block: "start" });
+              },
+            },
+            "Riksrevisjonen, roller og hva pengene går til",
+          )
+        : null,
     );
   $("app").classList.toggle("notime", !!A.notime);
   $("app").classList.toggle("yr", !!A.yearly);
@@ -384,6 +413,7 @@ function open(id, clean) {
       : b.removeAttribute("aria-current"),
   );
   navMark();
+  if (innerWidth < 761) $("top").scrollLeft = ($("top").querySelector("[aria-current]")?.offsetLeft || 0) - 14; // on a phone the menu is wider than the screen
   !navKeep && $("navp").matches(":popover-open") && $("navp").hidePopover();
   if (popN) {
     popN = 0;
@@ -499,6 +529,7 @@ function rail() {
                   {
                     class: "f",
                     id: "home",
+                    onkeydown: askFirst,
                     onchange: (e) => {
                       lockTo(e.target.value.slice(1));
                     },
@@ -585,17 +616,32 @@ function apply() {
   base = A.rows.filter((r) => through(r));
   narrow();
 }
+/* What a search looks in: the name of a row, its field and whom it is for, a bill's committee, and the services a solution or a life event belongs to */
+let bySlug = null;
+const servicesOf = (r) => {
+    if (r.liv == null) return (r.base2 || []).map((i) => DATA.services[i][0]);
+    bySlug ||= new Map(DATA.services.map((s) => [s[4], s[0]]));
+    return r.e.s.map((s) => bySlug.get(s));
+  },
+  wordsIn = (r) => {
+    const L = [r.name, r.nb, r.area, r.who, r.komite, r.e?.k, ...servicesOf(r)].filter(Boolean);
+    return (EN ? [...L, ...L.map(asShown)] : L).join("\n").toLowerCase();
+  },
+  // Every word has to be there, in any order
+  finder = (q) => {
+    const W2 = q.toLowerCase().split(/\s+/).filter(Boolean);
+    return (r) => {
+      if (!W2.length) return true;
+      const t = wordsIn(r);
+      return W2.every((w) => t.includes(w));
+    };
+  };
+let found = []; // the rows after the search and what is pressed at left, before the period
 function narrow(jump) {
-  const q = S.q.toLowerCase();
-  const F = S.focus.size ? new Set(focus().flatMap(actOf)) : null;
-  vis = base.filter(
-    (r) =>
-      (!F || F.has(r)) &&
-      (!q || r.name.toLowerCase().includes(q) || (r.area || "").toLowerCase().includes(q) || (r.who || "").toLowerCase().includes(q)) &&
-      (S.only !== "lit" || lit(r)) &&
-      (S.only !== "checked" || checked.has(r.id)) &&
-      (!A.only || lit(r)),
-  );
+  const F = S.focus.size ? new Set(focus().flatMap(actOf)) : null,
+    has = finder(S.q);
+  found = base.filter((r) => (!F || F.has(r)) && has(r));
+  vis = found.filter((r) => (S.only !== "lit" || changedIn(r)) && (S.only !== "checked" || checked.has(r.id)) && (!A.only || lit(r)));
   sorted();
   figures();
   layout(jump);
@@ -609,7 +655,7 @@ function sorted() {
     moneyOnly() && !A.cols[S.sort]?.mo
       ? A.cols.find((x) => x.mo)
       : S.sort === -2
-        ? { v: (r) => (r.pay ? 1e6 + (r.pay[0][1] || r.pay[1][1]) : r.a ? 5e5 + r.a.at(-1) : r.size) }
+        ? { v: A.order || ((r) => (r.pay ? 1e6 + (r.pay[0][1] || r.pay[1][1]) : r.a ? 5e5 + r.a.at(-1) : r.size)) }
         : S.sort < 0
           ? { v: (r) => r.name }
           : A.cols[S.sort];
@@ -624,10 +670,16 @@ function sorted() {
     return (S.desc ? -d : d) || (A.id === "tvillingen" ? b.size - a.size : 0) || a.name.localeCompare(b.name, "nb");
   });
 }
+/* The figures count the rows that are chosen. Where only the period is shown, they count the changes in it themselves, and their line goes over all the years. */
 function figures() {
   figures.t = S.t;
   $("kpis").replaceChildren(
-    ...(isFolk() || isFM() ? folkKpis() : A.id === "min" && !A.codes ? deskKpis() : A.kpis(base, S))
+    ...(isFolk() || isFM()
+      ? folkKpis()
+      : A.id === "min" && !A.codes
+        ? deskKpis()
+        : A.kpis(A.only ? found : vis, A.clk === "life" ? { ...S, ...S.own, t: Math.min(S.own.to, TODAY) } : S)
+    )
       .filter((x) => x[0] !== "0")
       .map(([v, w, a, c, at]) => {
         const row = el("div", { class: "kpi" }, el("div", {}, el("strong", {}, v), el("span", {}, w)));
@@ -657,4 +709,14 @@ function figures() {
         return row;
       }),
   );
+}
+/* The two languages keep their choices apart, for the names of columns are in them. The kommune is a number, and goes along. */
+function sameKommune() {
+  try {
+    const x = JSON.parse(EN ? localStorage.getItem(STORE) : localStorage.getItem(STOREEN)) || { at: "", norail: false, s: {}, v: 8 };
+    for (const k of ["lock", "home"]) store[k] ? (x[k] = store[k]) : delete x[k];
+    if (store.last?.Kommune) (x.last ||= {}).Kommune = store.last.Kommune;
+    if (EN) localStorage.setItem(STORE, JSON.stringify(x));
+    else localStorage.setItem(STOREEN, JSON.stringify(x));
+  } catch {}
 }

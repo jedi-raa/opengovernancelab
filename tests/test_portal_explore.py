@@ -150,3 +150,13 @@ def test_the_table_narrows_a_name_in_it_opens_in_the_pyramid_and_old_addresses_s
     assert out["search"][0] == "#utforsk/valg/ord=forskrift" and set(out["search"][1]) == {"Egen forskrift", "Forskrift hos andre"} and out["search"][2].startswith("«forskrift»: 2 forskrifter")
     assert out["shared"] == [["Forskrift hos andre"], "Klimadepartementet", "Forskrift"]
     assert out["old"] == [[False, 4], [False, 4]]   # an address nobody knows leads to the whole
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node is needed to run the page's code")
+def test_an_act_with_no_number_in_the_packs_is_named_by_its_date_only():
+    """The strip names the act that changed a law by its id. An id that ends in "-0" has no number in Lovdata's packs: never "nr. 0" (issue #1336)."""
+    from test_rundskriv_comments_portal import render, text
+    ids = ["law:1967-02-10-0", "forskrift:2026-12-15-2813", "law:2018-06-22-83", "noe annet"]
+    named = json.loads(text(render(f"(() => el('p', {{}}, JSON.stringify({json.dumps(ids)}.map(exploreView.actName))))", {"__args": []})))
+    assert named == ["lov 10.2.1967", "forskrift 15.12.2026 nr. 2813", "lov 22.6.2018 nr. 83", "noe annet"]
+    assert not any(re.search(r"nr\. ?0\b", n) for n in named)

@@ -1,7 +1,8 @@
 """What a section of some laws said before this project began to keep the wordings (issues #556 and #578).
 
 The versions come from lexifina/norway-law, which has put them together from Norsk Lovtidend, and the connector ``lexifina`` has held each of them
-against the announcement (``python -m lexifina check``). They stand beside the build and are no part of it, as the kept wordings do (``sectionhistory``).
+against the announcement (``python -m lexifina check``). For the laws it has no history of, the same run takes the wordings Norsk Lovtidend prints whole
+(``made_from: lovtidend``), and nothing of Lexifina's is named there. They stand beside the build and are no part of it, as the kept wordings do (``sectionhistory``).
 
 **The last check is made here.** The newest version of a section must be what the section says in this build, or what it said at some time since the
 keeping began. Otherwise a change has been missed, and none of the section's versions are shown. ``left_out`` says how many. Today's text is thus never
@@ -50,9 +51,10 @@ def files(checked: Mapping[str, Any], db: sqlite3.Connection, history: Mapping[s
                 about["left_out"] += 1
                 continue
             versions = [*earlier, {**newest, "text": newest["text"] if earlier or not is_today else None}]  # one wording all the time: it is the section's own
-            sections[row["id"]] = {"newest_is_today": is_today, "in_force": newest["text"] is not None, **{k: found[k] for k in ("number", "source", "gaps", "formerly", "no_new_wording")}, "versions": versions}
+            sections[row["id"]] = {"newest_is_today": is_today, "in_force": newest["text"] is not None, **{k: found[k] for k in ("number", "source", "since", "gaps", "formerly", "no_new_wording") if k in found}, "versions": versions}
         if sections:
-            out[f"{FOLDER}{law.replace(':', '-')}.json"] = {"document_id": law, "since": of["since"], **{k: checked[k] for k in ("repository", "commit", "licence", "as_of", "read_by")}, "sections": sections}
+            whose = {k: None if of.get("made_from") == "lovtidend" else checked[k] for k in ("repository", "commit", "licence", "as_of", "read_by")}
+            out[f"{FOLDER}{law.replace(':', '-')}.json"] = {"document_id": law, "since": of["since"], **whose, "sections": sections}
             about["documents"].append(law)
             about["sections"] += len(sections)
     return out, about

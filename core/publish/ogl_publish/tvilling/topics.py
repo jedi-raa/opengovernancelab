@@ -95,6 +95,21 @@ def _costs(source: Source) -> dict[str, list[Any]]:
     return out
 
 
+def duty_counts(ministries: dict[str, Any], rules: dict[str, int]) -> tuple[dict[int, int], list[int | None]]:
+    """The sections of each law and regulation that may put a duty on a kommune, from both lists, and the totals the page says beside them (issue #1264).
+
+    The first list is ``duty_candidates``, the second ``more_duties`` (null in a build without it). The build holds that no section is on both
+    ("more duties: no section is also a duty candidate"), so the two counts of a document are added and no section is counted twice.
+    ``lists`` is ``[first, second, found by a model]`` over the documents counted; ``second`` and the last are None when the build has no second list.
+    The last is part of the second, stated apart because a count of finds by a model is always said apart."""
+    first, more = ministries["duty_candidates"] or {}, ministries.get("more_duties")
+    second = {i: m["found"] for i, m in (more or {}).items()}
+    duty = {rules[i]: n for i in sorted(first.keys() | second.keys()) if i in rules and (n := first.get(i, 0) + second.get(i, 0))}
+    counted = lambda numbers: sum(n for i, n in numbers.items() if i in rules)  # noqa: E731
+    by_model = {i: m["found_by_a_model"] for i, m in (more or {}).items()}
+    return duty, [counted(first), None if more is None else counted(second), None if more is None else counted(by_model)]
+
+
 def write_table(files: Files, k: Kommuner, folk: dict[str, Any] | None) -> None:
     source = k.source
     figures_of = {code: source.read(f"kommune_topics/{code}.json")["figures"] for code in k.codes}
@@ -122,9 +137,9 @@ def write_table(files: Files, k: Kommuner, folk: dict[str, Any] | None) -> None:
         forms.append(sorted(form))
         laws.append(sorted(([law, n] for law, n in count.items()), key=lambda pair: (-pair[1], pair[0])))
         links[code] = {**form, **page}
-    duties = source.read("ministries.json")["duty_candidates"]
+    duty, lists = duty_counts(source.read("ministries.json"), source.rules)
     files.write("kom.json", {"fig": figures, "v": values, "top": topics, "st": [label for _, label in services.values()], "stid": [i.split(":", 1)[1] for i in services], "page": pages, "form": forms, "law": laws,
-                             "use": _users(source, folk), "cost": _costs(source), "duty": {source.rules[i]: n for i, n in duties.items() if i in source.rules}})
+                             "use": _users(source, folk), "cost": _costs(source), "duty": duty, "dl": lists})
     files.write("kom-lenker.json", links)
 
 

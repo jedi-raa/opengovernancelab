@@ -5,7 +5,10 @@ from __future__ import annotations
 
 import datetime
 import json
+import os
 import re
+import tarfile
+from pathlib import Path
 
 import pytest
 
@@ -17,9 +20,11 @@ from test_portal_reader import NODE, ROOT
 pytestmark = pytest.mark.skipif(NODE is None, reason="node is needed to run the page's code")
 SRC = ROOT / "site/portal/src"
 PAGE = (SRC / "workbench_citizen.js").read_text("utf-8")
+FOLKETRYGDLOVEN, AMENDING_ACT = "1997-02-28-19", "nl/nl-20250620-038.xml"
 WAYS = re.search(r"const workbenchWays = .+?\n}\)\(\);\n", (SRC / "workbench_ways.js").read_text("utf-8"), re.S).group(0)
+QUOTED = re.search(r"async function quotedRule.+?\n}\n", (SRC / "workbench_ways.js").read_text("utf-8"), re.S).group(0)
 HEALTH, SOCIAL, CHILD = "law:1999-07-02-63", "law:2009-12-18-131", "law:2021-06-18-97"
-NATIONAL, CHILD_BENEFIT = "law:1997-02-28-19", "law:2002-03-08-4"
+NATIONAL, CHILD_BENEFIT, SHORT_STAY = "law:1997-02-28-19", "law:2002-03-08-4", "law:2005-04-29-21"
 STUBS = """const day = w => { const [y, m, d] = w.split("-").map(Number); return d + "." + m + "." + y; }, number = String, docName = (t, s) => s || t, sectionHead = n => "§ " + n, andList = w => w.length < 2 ? w.join("") : w.slice(0, -1).join(", ") + " og " + w[w.length - 1], sectionReport = { filled: t => !!String(t || "").trim() };
 const enc = encodeURIComponent; var lowerFirst = t => t, tag = t => t, short = t => t;
 """
@@ -28,11 +33,11 @@ const enc = encodeURIComponent; var lowerFirst = t => t, tag = t => t, short = t
 def run(then: str, rights: list[str | tuple[str, str]] = (), service: bool | str = True):
     """What `then` gives, with `L` the page's letter, `m` a matter resting on `rights`, and `s(got, law)` what the reader has filled in."""
     shared = WAYS + re.search(r"const workbench = .+?\n}\)\(\);\n", (SRC / "workbench.js").read_text("utf-8"), re.S).group(0)
-    script = STUBS + shared + PAGE + f"""
-      const L = citizenLetter, rules = Object.fromEntries(Object.entries(L.RULES).map(([k, all]) => [k, all.map(([id, words, lead]) => ({{ label: "Fakta", text: lead + "«" + words + "»", refs: [{{ publisher: "Lovdata", title: id, url: "https://lovdata.no/" + id, date: "24.12.2026" }}] }}))]));
+    script = STUBS + shared + QUOTED + PAGE + f"""
+      const L = citizenLetter, rules = Object.fromEntries(Object.entries(L.RULES).map(([k, all]) => [k, all.map(([id, words, lead]) => ({{ label: "Fakta", text: lead + "«" + [words].flat()[0] + "»", refs: [{{ publisher: "Lovdata", title: id, url: "https://lovdata.no/" + id, date: "24.12.2026" }}] }}))]));
       const m = {{ service: {json.dumps({"label": "Prøvetjeneste", "id": f"service_type:{service}"} if service else None)}, limits: L.limitsFor({json.dumps([dict(zip(("document_id", "section_number"), (r, "2-1") if isinstance(r, str) else r)) for r in rights])}), rules, texts: [], right: null }};
       const s = (got, law = "") => ({{ ...L.empty(), stand: "no", choice: "complain", what: "Prøvesak", got, law }});
-      console.log(JSON.stringify({then}));"""
+      (async () => console.log(JSON.stringify(await ({then}))))();"""
     done = run_node(script)
     assert done.returncode == 0, done.stderr[-1500:]
     return json.loads(done.stdout)
@@ -101,15 +106,15 @@ def test_a_decision_on_dagpenger_has_six_weeks_and_is_not_told_as_too_late_after
     assert said("nav") == ["open", ["Fikk du vedtaket 30.11.2026, er siste dag 11.1.2027. Det er seks uker etter."], ""]
     state, sums, past = said("", "2026-12-29")
     assert state == "part" and [x.split("siste dag ")[1].split(". ")[0] for x in sums] == ["28.12.2026", "11.1.2027", "21.12.2026"]
-    assert past == "Fristen på tre og fire uker er gått ut. Gjelder vedtaket en ytelse etter folketrygdloven eller barnetrygdloven, er fristen seks uker, og siste dag er 11.1.2027."
-    assert said("other")[2].startswith("Fristen på tre uker er gått ut. Men helse- og omsorgstjenester har fire uker og ytelser etter folketrygdloven og barnetrygdloven har seks uker. Noen lover har en annen frist.")
+    assert past == "Fristen på tre og fire uker er gått ut. Gjelder vedtaket en ytelse etter folketrygdloven, barnetrygdloven eller loven om supplerende stønad, er fristen seks uker, og siste dag er 11.1.2027."
+    assert said("other")[2].startswith("Fristen på tre uker er gått ut. Men helse- og omsorgstjenester har fire uker og ytelser etter folketrygdloven, barnetrygdloven og loven om supplerende stønad har seks uker. Noen lover har en annen frist.")
     assert said("nav", "2027-01-12")[2].startswith("Fristen vi har regnet ut, er gått ut.") and "også den på seks uker" in said("", "2027-01-12")[2]
 
 
 def test_the_choice_with_three_weeks_does_not_name_nav_and_the_one_with_six_does_not_promise_it_for_all_of_nav():
     titles = run("Object.fromEntries(m.limits.map(l => [l.kind, l.title]))", service=False)
     assert "Nav" not in titles["other"] and "økonomisk sosialhjelp" in titles["other"] and "kontantstøtte" in titles["other"]
-    assert titles["nav"].startswith("En ytelse etter folketrygdloven eller barnetrygdloven") and "Nav" not in titles["nav"]
+    assert titles["nav"].startswith("En ytelse etter folketrygdloven, barnetrygdloven eller loven om supplerende stønad") and "Nav" not in titles["nav"]
 
 
 def test_a_complaint_to_nav_can_be_spoken_and_is_sent_where_the_letter_says():
@@ -120,8 +125,131 @@ def test_a_complaint_to_nav_can_be_spoken_and_is_sent_where_the_letter_says():
         assert "Til: den som traff vedtaket." in text and "undertegnet" in text and "følg den tidligste" in text and "muntlig" not in text
 
 
+SECTION_21_12 = "section:1997-02-28-19:kapittel-7-kapittel-1-paragraf-19"
+BEFORE = "Klage eller anke settes fram skriftlig eller muntlig for den enheten som Arbeids- og velferdsdirektoratet bestemmer.\nFristen for klage og anke er seks uker, også i saker som nevnt i fjerde ledd."
+AFTER = "Klage settes fram skriftlig eller muntlig for den enheten som Arbeids- og velferdsdirektoratet bestemmer. Klage over vedtak etter kapittel 5 settes fram for det forvaltningsorgan som har truffet vedtaket, med mindre Helsedirektoratet bestemmer noe annet.\nFristen for klage er seks uker, også i saker som nevnt i fjerde ledd."
+
+
+@pytest.mark.parametrize(("says", "limit", "how"), [(BEFORE, "Fristen for klage og anke er seks uker", "Klage eller anke settes fram"), (AFTER, "Fristen for klage er seks uker", "Klage settes fram")])
+def test_the_words_of_folketrygdloven_are_found_before_and_after_they_change_on_1_january_2027(says: str, limit: str, how: str):
+    """Lov 20.6.2025 nr. 38 (issue #1297): both texts are the act's own, as the build has them today and as the amending act writes them."""
+    found = run(f"""(async () => {{ globalThis.notThere = () => null; globalThis.api = async () => ({{ data: {{ text: {json.dumps(says)}, number: "21-12", document: {{ id: "{NATIONAL}", title: "Folketrygdloven" }} }} }});
+      return Promise.all(["weeks6", "spoken"].map(k => quotedRule(L.RULES[k].find(r => r[0] === "{SECTION_21_12}"), () => "1.1.2027"))); }})()""")
+    assert f"«{limit}»" in found[0]["text"] and f"«{how} skriftlig eller muntlig" in found[1]["text"]
+
+
+def test_the_appeal_rules_of_the_service_pages_have_both_wordings_too():
+    line = next(x for x in map(json.loads, (ROOT / "core/publish/drafts/appeal_rules.jsonl").read_text("utf-8").splitlines()) if x["document"] == "LOV-1997-02-28-19")
+    passages = [p for r in line["rules"] for part in ("deadline", "send_to") for p in r[part]["passages"]]
+    assert len(passages) == 4 and all("coming_quote" in p and "anke" not in p["coming_quote"] and p["coming_quote"] != p["quote"] for p in passages)
+    assert all(p["coming_quote"] in AFTER for p in passages)
+
+
+def one_line(text: str) -> str:
+    """Whitespace as the page's quote check folds it: quotedRule looks the words up with replace(/\\s+/g, " ")."""
+    return " ".join(text.split())
+
+
+def pack_member(lov_id: str) -> str:
+    date, number = lov_id.rsplit("-", 1)
+    year, month, day = date.split("-")
+    return f"nl/nl-{year}{month}{day}-{int(number):03d}.xml"
+
+
+def letter_rules() -> dict:
+    """citizenLetter.RULES from the page's own source, not a copy of the sentences."""
+    block = re.search(r"const RULES = \{.*?\n  \};", PAGE, re.S)
+    assert block, "citizenLetter.RULES is not in the page"
+    done = run_node(block.group(0) + "\nconsole.log(JSON.stringify(RULES));")
+    assert done.returncode == 0, done.stderr[-1500:]
+    return json.loads(done.stdout)
+
+
+def section_texts(pack: Path, section_ids: set[str]) -> dict[str, str]:
+    """The text of each named section, as the build joins the paragraphs of the pack."""
+    from law_graph_agent.parser import parse_law_html
+    from ogl_publish.steps.lawgraph import _line
+
+    wanted: dict[str, set[str]] = {}
+    for section_id in section_ids:
+        wanted.setdefault(section_id.split(":")[1], set()).add(section_id)
+    found: dict[str, str] = {}
+    with tarfile.open(pack) as archive:
+        for lov_id, ids in wanted.items():
+            html = archive.extractfile(pack_member(lov_id)).read().decode("utf-8")
+            graph = parse_law_html(html, source=pack_member(lov_id), validate=False)
+            paragraphs: dict[str, list[tuple[int, str]]] = {section_id: [] for section_id in ids}
+            for node in graph["nodes"]:
+                if node["type"] == "paragraph" and node["section_id"] in paragraphs and node.get("text"):
+                    if line := _line(node):
+                        paragraphs[node["section_id"]].append((int(node.get("ordinal") or 0), line))
+            for section_id, lines in paragraphs.items():
+                found[section_id] = "\n".join(text for _, text in sorted(lines))
+    return found
+
+
+def coming_wording_of_21_12(pack: Path) -> str:
+    """Lov 20.6.2025 nr. 38 part II: the amending act's own words for folketrygdloven § 21-12, as comingchanges reads them."""
+    from ogl_publish.steps.comingchanges import read_file
+
+    with tarfile.open(pack) as archive:
+        markup = archive.extractfile(AMENDING_ACT).read().decode("utf-8")
+    found = read_file((AMENDING_ACT, markup))
+    assert found and found["document"] == "law:2025-06-20-38"
+    words = [line for change in found["changes"] if any(path.startswith(f"lov/{FOLKETRYGDLOVEN}/§21-12") for path in change["paths"]) for line in change["words"]]
+    assert words, "the pinned pack has no wording for folketrygdloven § 21-12 in lov 20.6.2025 nr. 38"
+    return "\n".join(words)
+
+
+def coming_quotes() -> list[tuple[str, str, str]]:
+    """Every coming wording in the appeal rules, with the act and the section it is for."""
+    quotes = []
+    for line in map(json.loads, (ROOT / "core/publish/drafts/appeal_rules.jsonl").read_text("utf-8").splitlines()):
+        for rule in line["rules"]:
+            for part in ("body", "deadline", "send_to", "no_appeal", "instead", "also"):
+                if part in rule:
+                    quotes.extend((p["document"], p["section"], p["coming_quote"]) for p in rule[part]["passages"] if "coming_quote" in p)
+    return quotes
+
+
+def test_the_quoted_rules_and_coming_wordings_stand_in_the_pinned_pack():
+    """QA on PR 1329: the quotes are held against Lovdata's pinned pack, not against a copy of the same sentences."""
+    pack = Path(os.environ.get("NLOD_PACK") or "/tmp/nlod/gjeldende-lover.tar.bz2")
+    if not pack.exists():
+        pytest.skip("Lovdata's pack of laws is not here")
+    rules = letter_rules()
+    current, coming = [], []
+    for rows in rules.values():
+        for section_id, wordings, _lead in rows:
+            first, *rest = [wordings] if isinstance(wordings, str) else wordings
+            current.append((section_id, first))
+            coming.extend((section_id, words) for words in rest)
+    quotes = coming_quotes()
+    # Pinned, so that a rule the reader above misses, or one that is taken away, is seen. Change the numbers with the rules.
+    assert (len(current), len(coming), len(quotes)) == (26, 2, 4)
+    # The amending act is read for § 21-12 only: a coming wording for another section needs its own act read here.
+    assert {section_id for section_id, _ in coming} == {SECTION_21_12}
+    assert {(document, section) for document, section, _ in quotes} == {(f"LOV-{FOLKETRYGDLOVEN}", "21-12")}
+    texts = section_texts(pack, {section_id for section_id, _ in current})
+    missing = [(section_id, words) for section_id, words in current if one_line(words) not in one_line(texts.get(section_id) or "")]
+    assert missing == [], missing
+    wording = coming_wording_of_21_12(pack)
+    gone = [words for *_, words in (*coming, *quotes) if one_line(words) not in one_line(wording)]
+    assert gone == [], gone
+
+
+def test_the_reader_is_told_when_the_words_on_the_time_limit_are_gone():
+    gone = "(() => {{ m.rules.weeks6 = m.rules.weeks6.slice(1); return [L.changed(m, s('2026-12-04', '{0}')), L.textOf(m, s('2026-12-04', '{0}'), '2026-12-27').some(b => b.text === L.CHANGED)]; }})()"
+    assert [run(gone.format(law), service=False) for law in ("nav", "other")] == [[True, True], [False, False]] and run("L.changed(m, s('2026-12-04', 'nav'))", service=False) is False
+
+
+def test_supplerende_stoenad_has_six_weeks_through_folketrygdloven():
+    text = run("L.textOf(m, s('2026-12-01', ''), '2026-12-29').map(b => b.text).join('\\n')", [SHORT_STAY], "supplerende")
+    assert "er siste dag 12.1.2027. Det er seks uker etter." in text and "Lov om supplerande stønad § 22 sier: «Reglane i folketrygdlova § 21-12 gjeld tilsvarande så langt dei høver.»" in text
+
+
 def test_a_service_with_one_time_limit_asks_nothing():
-    assert [run("m.limits.map(l => l.weeks)", rights) for rights in ([HEALTH], [SOCIAL], [SOCIAL, CHILD], [NATIONAL], [CHILD_BENEFIT])] == [[4], [3], [3], [6], [6]]
+    assert [run("m.limits.map(l => l.weeks)", rights) for rights in ([HEALTH], [SOCIAL], [SOCIAL, CHILD], [NATIONAL], [CHILD_BENEFIT], [SHORT_STAY])] == [[4], [3], [3], [6], [6], [6]]
 
 
 def test_the_letter_has_the_moved_day_with_its_sections_and_only_the_time_limit_the_reader_chose():

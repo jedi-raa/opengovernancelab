@@ -87,7 +87,8 @@ def test_every_page_is_reached_from_the_front_page_by_links_alone(folder):
             waiting.append(there)
     assert {p.relative_to(folder).as_posix() for p in (folder / "les").rglob("*.html")} <= found
     listed = re.findall(r"<loc>https://example\.org/(.*?)</loc>", (folder / "sitemap.xml").read_text("utf-8"))
-    assert set(listed) == {f for f in found if f.startswith("les/")} | {""}
+    pages = {f for f in found if f.startswith("les/")}
+    assert set(listed) == pages | {plainpages.twin(f) for f in pages} | {"", "llms.txt"}   # each page and its Markdown twin (issue #1331); a small build has no /tvilling/, which is listed where there is one
     assert (folder / "robots.txt").read_text("utf-8") == "User-agent: *\nAllow: /\nDisallow: /demo/\n\nSitemap: https://example.org/sitemap.xml\n"
 
 
@@ -217,7 +218,7 @@ def test_a_law_page_says_what_stands_outside_its_sections(folder):
 
 
 def test_a_picture_that_is_left_out_is_told_of_with_the_way_to_it(folder):   # issue #516
-    pages = {f.stem: f.read_text("utf-8") for f in (folder / "les" / "dokument").iterdir()}
+    pages = {f.stem: f.read_text("utf-8") for f in (folder / "les" / "dokument").glob("*.html")}
     many = re.search(r'<p>Her har loven 2 bilder eller figurer som ikke vises her\. <a href="([^"]+)"[^>]*>Se dem hos Lovdata</a>', pages["law-2001-01-01-1"])
     one = re.search(r'<p>Her har forskriften et bilde eller en figur som ikke vises her\. <a href="([^"]+)"[^>]*>Se det hos Lovdata</a>', pages["forskrift-2002-02-02-2"])
     assert many[1] == "https://lovdata.no/eli/lov/2001/01/01/1" and unquote(one[1]) == "https://lovdata.no/forskrift/2002-02-02-2/§1"
@@ -331,9 +332,10 @@ def test_a_link_that_leads_nowhere_stops_the_export(folder, monkeypatch):
 
 def test_the_page_served_beside_the_api_has_an_empty_main_area_and_offers_no_plain_pages():
     joined = page(SITE)
-    assert plainpages.HEAD_MARK in joined and plainpages.MAIN_MARK in joined and 'id="plain-pages"' not in joined
+    main = '<main id="view" class="wrap" tabindex="-1"></main>'  # the page's script takes anything in it for a view that is already drawn
+    assert plainpages.HEAD_MARK in joined and main in joined and 'id="plain-pages"' not in joined
     front = plainpages.front(joined)
-    assert 'id="plain-pages"' in front and '<main id="view" class="wrap" tabindex="-1"><div id="plain-front">' in front
+    assert 'id="plain-pages"' in front and main in front and '<body>\n<div id="plain-front" class="wrap">' in front
 
 
 def test_a_licence_is_named_only_where_the_publisher_states_one(folder):

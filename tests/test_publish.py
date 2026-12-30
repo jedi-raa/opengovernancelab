@@ -165,9 +165,9 @@ def form_link(n: int, form: str, to: str | None, document: str | None, status: s
 
 
 FORM_LINKS = [
-    form_link(1, FORM, S1, LAW, "current", "1"), form_link(2, FORM, LAW, LAW, "current"),
+    form_link(1, FORM, S1, LAW, "current", "1", title_as_written_names_another_document=False), form_link(2, FORM, LAW, LAW, "current"),
     form_link(3, FORM, "law:1985-06-21-78", "law:1985-06-21-78", "not_in_current_pack", "4-1"),
-    form_link(4, FORM2, S1, LAW, "current", "1"), form_link(5, FORM2, REG, REG, "current"), form_link(6, FORM2, None, None, "unresolved"),
+    form_link(4, FORM2, S1, LAW, "current", "1", title_as_written="Lov om noe helt annet", title_as_written_names_another_document=True), form_link(5, FORM2, REG, REG, "current"), form_link(6, FORM2, None, None, "unresolved"),
 ]
 
 
@@ -408,7 +408,7 @@ def law_case(number: int, session: str, title: str, decisions: list[str], in_ref
     """A record as ``python -m stortinget law-cases`` writes it."""
     return {"id": f"storting:case:{number}", "source_id": number, "type": "storting_law_case", "title": title, "case_type": "lovsak", "session": session,
             "reference": "Prop. 96 L (2019-2020), Innst. 302 L (2019-2020), Lovvedtak 132 (2019-2020)", "procedure": {"code": "KPRPLOV", "name": "KLovforslag fra Regjeringen"},
-            "finished": True, "short_decision": "Stortinget har vedtatt endringer i lov om prøving.\r\n",
+            "finished": True, "short_decision": "Stortinget har vedtatt endringer i lov om prøving.\r\n", "committee": None,
             "law_decision_ids": [f"storting:publication:{d}" for d in decisions], "law_decision_ids_in_reference": [f"storting:publication:{d}" for d in in_reference],
             "publications": [{"type_name": "regjering", "text": "Prop. 96 L (2019-2020)", "url": "http://www.regjeringen.no/id/PRP201920200096000DDDEPIS"},
                              {"type_name": "referat", "text": "Stortingsreferat 4.6.2020", "url": "https://www.stortinget.no/referat"},
@@ -428,7 +428,7 @@ LAW_CASES = [
     # a case carried over is in two sessions' lists: one case, and the newer answer is the one kept
     law_case(900, "2020-2021", "Endringer i lov om prøving", [DECISION], [DECISION], [COUNTED, NOT_COUNTED], finished=True),
     # on its way: one that goes on, with a day Stortinget has planned, and one that is only in the older session's list
-    law_case(902, "2020-2021", "Endringer i prøveloven (kommunenes ansvar)", [], [], [], finished=False, short_decision="",
+    law_case(902, "2020-2021", "Endringer i prøveloven (kommunenes ansvar)", [], [], [], finished=False, short_decision="", committee={"id": "PRØV", "name": "Prøvingskomiteen"},
              events=[{"code": "FREMMET", "date": "2020-12-04", "step_name": "Lovforslag"}, {"code": "SENDT", "date": "2020-12-08", "step_name": "Komitebehandling"},
                      {"code": "PLBEHS", "date": "2021-02-16", "step_name": "Første behandling"}]),
     law_case(903, "2019-2020", "Endringer i en annen lov", [], [], [], finished=False, short_decision=""),
@@ -840,9 +840,11 @@ NO_SUCH_TABLE = (
     "/v1/service-types/{id}/appeal",
     "/v1/service-types/{id}/kommune-pages",
     "/v1/service-use",
+    "/v1/simplification",
     "/v1/simulator",
     "/v1/simulator-map",
     "/v1/state-budget",
+    "/v1/state-demands",
     "/v1/state-services",
 )
 
@@ -2357,6 +2359,15 @@ def test_a_form_with_what_it_states_and_a_basis_not_in_the_packs_is_not_called_r
     assert len(unresolved) == 1 and unresolved[0]["to_id"] is None
 
 
+def test_a_basis_whose_title_and_code_name_two_acts_keeps_the_mark_through_the_build(api: Api):
+    """The resolver marks it; the build dropped the mark for forms, so the workbench said the basis was in the data (issue #1013)."""
+    marks = {r["id"][-1]: r["title_names_another_document"] for r in get(api, "/v1/form-links")["data"]}
+    assert marks == {"1": False, "2": None, "3": None, "4": True, "5": None, "6": None}
+    (basis,) = [r for r in get(api, f"/v1/forms/{FORM2}")["data"]["legal_basis"] if r["to_id"] == S1]
+    assert basis["title_names_another_document"] is True and basis["title_as_written"] == "Lov om noe helt annet"
+    assert [r["title_names_another_document"] for r in get(api, f"/v1/sections/{S1}/forms")["data"]] == [False, True]
+
+
 def test_a_service_says_what_it_is_unless_the_words_only_repeat_its_name(api: Api):
     said = {r["id"]: r["description"] for r in get(api, "/v1/catalogue-services")["data"]}
     assert said[FORM] == "Meld fra om at du prøver." and said["service:altinn:prove"] is None
@@ -2782,7 +2793,23 @@ def test_a_bill_on_its_way_is_one_the_newest_session_has_and_has_not_finished(ap
     assert bill["kommune_words"] == ["kommunenes"] and bill["may_concern_kommuner"] is True and bill["review_status"] == "unreviewed"
     assert [(e["step"], e["date"]) for e in bill["events"]][-1] == ("Første behandling", "2021-02-16")   # a planned day is kept: the page's clock says that it has not come
     assert [d["kind"] for d in bill["documents"]] == ["regjering", "innstilling"] and bill["url"].endswith("?p=902")
+    assert bill["committee"] == "Prøvingskomiteen" and body["data"]["committee_read"] is True   # issue #1364: the committee, never its rapporteur
     assert body["statements"]["review_status"] == "unreviewed" and [p["input"] for p in body["provenance"]]
+
+
+def test_a_case_keeps_its_committee_and_records_without_the_field_do_not_say_there_is_none(tmp_path: Path):
+    """Issue #1364. Records from a connector before it kept the committee leave it empty and say that it was not read."""
+    build = make_build(tmp_path)
+    assert build.notes["law_cases"]["committee_read"] is True
+    assert {r["id"]: r["committee"] for r in build.rows("storting_case")}["storting:case:902"] == "Prøvingskomiteen"
+    assert build.notes["law_cases"]["cases_without_a_committee"] == len(build.rows("storting_case")) - 1
+    for name in ("storting_case", "storting_case_decision", "storting_vote"):
+        build.tables.pop(name)
+    old = {k: v for k, v in LAW_CASES[-2].items() if k != "committee"}
+    (tmp_path / "law_cases.jsonl").write_text("".join(json.dumps(c) + "\n" for c in (*LAW_CASES[:-2], old)), "utf-8")
+    lawcases.run(build, {})
+    assert build.notes["law_cases"]["committee_read"] is False
+    assert {r["id"]: r["committee"] for r in build.rows("storting_case")}["storting:case:902"] is None
 
 
 def test_a_decision_no_act_names_is_not_announced_and_nothing_more_is_said(tmp_path: Path):

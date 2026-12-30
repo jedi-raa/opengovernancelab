@@ -1,4 +1,4 @@
-"""The owner on 29 December 2026: the table under the picture follows what is pressed in it."""
+"""The owner on 29 December 2026: details open in the standard panel at the right, with more in a window, and the table under the picture follows what is pressed in it."""
 
 from __future__ import annotations
 
@@ -19,8 +19,9 @@ const rows = { scrollTop: 0, clientHeight: 200,
   querySelector: () => ({ offsetHeight: 46 }),
   querySelectorAll: () => tabRows().slice(0, shown).map((r, i) => ({ offsetTop: 46 + i * 46, offsetHeight: 46, dataset: { id: r.id }, classList: { toggle: (c, on) => (r.on = on) } })) };
 const $ = () => rows, S = { view: 0 }, FOLK = { s: [{ id: "school", n: "Grunnskole" }] }, HOLDS = { school: ["7", "9"] },
+  RV = { direct: [] }, LIV = [], USESVC = {}, RG = { slug: new Map() }, graph = () => ({ then: (f) => f() }), docOf = (k) => k.slice(1), nodeId = (r) => r.id, nodeN = (id) => "Navn " + id,
   A = { id: "lover", rows: Array.from({ length: 200 }, (_, i) => ({ id: "d" + i, name: "Lov " + i, dep: i %% 4 })) },
-  depName = (d) => "Departement " + d, specOf = (r) => (r.t ? r : { t: "law", k: "l" + r.id.slice(1) });
+  DEP = Array.from({ length: 10 }, (_, i) => "Dep" + i), depName = (d) => "Departement " + d, specOf = (r) => (r.t ? r : { t: "law", k: "l" + r.id.slice(1) });
 let vis = [...A.rows];
 const table = () => {
   if (playing && table.id === A.id) return; // the pointer is over the table
@@ -125,3 +126,28 @@ def test_every_choice_goes_through_it():
     drawn = code["tabell.js"][code["tabell.js"].index("function table()"): code["tabell.js"].index("/* ---- one column's menu")]
     assert "T = tabRows()," in drawn and " vis" not in drawn, "the table draws the rows that belong to the choice"
     assert '"Fra bildet: "' in code["tabell.js"], "the reader sees why there are fewer rows"
+def test_the_journey_is_followed_too():
+    got = _follow("""
+pkNode("d3"); look("a node that is a row");
+RV.direct = [{ id: "d5" }, { id: "d6" }, { id: "x1" }]; pkNode("s1"); look("a node that is not");
+pkNode(null); look("outside");
+""")
+    assert [x[:4] for x in got] == [["a node that is a row", 200, None, "d3"], ["a node that is not", 2, "Navn s1", ""], ["outside", 200, None, ""]]
+
+
+def test_every_choice_on_the_journey_goes_through_it_too():
+    code = {n: (SRC / n).read_text("utf-8") for n in ("detaljer.js", "pyramide.js", "reise-rom.js", "tabell.js", "livskvalitet.js")}
+    assert code["detaljer.js"].count("if (sel) seeRow(sel);") == 2, "both ways a row is chosen"
+    assert "pkFrom(r);" in code["pyramide.js"] and "if (!stay) pkNode(RV.id);" in code["reise-rom.js"]
+    drawn = code["tabell.js"][code["tabell.js"].index("function table()"): code["tabell.js"].index("/* ---- one column's menu")]
+    assert "T = tabRows()," in drawn and " vis" not in drawn, "the table draws the rows that belong to the choice"
+    assert '"Fra bildet: "' in code["tabell.js"], "the reader sees why there are fewer rows"
+
+
+def test_the_quality_of_life_uses_the_standard_panel_and_a_window():
+    code = (SRC / "livskvalitet.js").read_text("utf-8")
+    pick = code[code.index("function lkPick("): code.index("function lkTable(")]
+    assert 'pickLag({ k: "qol"' in pick and "pkSet(" in pick and "lkEvents(g, s)" in pick
+    assert 'openWin({ t: "qol", g, s })' in code and '"Se alle detaljer"' in code
+    assert "lkSide(o)" in (SRC / "kart-lag.js").read_text("utf-8")
+    assert "async qol(x)" in (SRC / "vindu-innhold.js").read_text("utf-8")

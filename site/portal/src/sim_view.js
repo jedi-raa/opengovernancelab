@@ -13,15 +13,17 @@ const simPage = (() => {
 
   // ---- what the reader can choose: key, name, the value in words, what it does in the model ---------------------------------------------------------
   const yearly = (unit, d = 1) => v => nf(v, d) + " " + unit + " i året", none = f => v => v < .05 ? "ingenting" : f(v);
+  // Milliards of kroner a year. Under half a milliard it is said in millions, so that a small amount never reads as 0 (issue #1351); nothing chosen is «ingenting».
+  const kroner = v => !Number.isFinite(v) ? "" : v <= 0 ? "ingenting" : (v < .5 ? nf(v * 1000, v < .01 ? 1 : 0) + " mill. kr" : nf(v, 1) + " mrd. kr") + " i året";
   const CHOICES = {
-    own: ["Norsk, åpen KI på egne maskiner", yearly("mrd. kr"), "KI som er laget åpent, drives i Norge og deles av sykehus, skoler, Nav og kommuner. Den gjør verktøyene under bedre. Den tar tid å bygge, og i noen framtider gir den ingenting."],
+    own: ["Norsk, åpen KI på egne maskiner", kroner, "KI som er laget åpent, drives i Norge og deles av sykehus, skoler, Nav og kommuner. Den gjør verktøyene under bedre. Den tar tid å bygge, og i noen framtider gir den ingenting."],
     open: ["Åpen kildekode og felles systemer", none(yearly("% flyttet", 0)), "Det offentlige går fra kjøpte lisenser til systemer de deler. Det koster penger først. I noen framtider blir det dyrere enn i dag."],
     health: ["KI og automatisering på sykehusene", yearly("% av arbeidet"), "Så mye arbeid blir frigjort hvert år. Det skjer bare der arbeidet legges om."],
     tech: ["Digitale hjelpemidler i eldreomsorgen", yearly("% av arbeidet"), "Så mye arbeid blir frigjort hvert år. Kjente verktøy rekker et stykke. Resten krever verktøy som ikke finnes ennå."],
     robot: ["Roboter i omsorgen", none(v => nf(v, 1) + " på en skala til 1,5"), "Roboter som løfter, henter og flytter. De gir noen flere hender, men bare opp til et tak, og de tar ikke over omsorgen."],
     school: ["KI som støtte i skolen", none(v => nf(v, 1) + " på en skala til 2"), "Virker først ti år senere, når elevene er i jobb. I noen framtider lærer elevene mindre."],
     office: ["KI på offentlige kontorer og i Nav", none(yearly("% av kontorarbeidet", 2)), "Noe av pengene blir borte fra budsjettet. Resten blir til bedre tjenester."],
-    auto: ["Roboter i industri, landbruk og bygg", none(yearly("mrd. kr")), "Støtte til bedrifter som automatiserer. Løfter verdien av hver arbeidstime litt, hvert år."],
+    auto: ["Roboter i industri, landbruk og bygg", kroner, "Støtte til bedrifter som automatiserer. Løfter verdien av hver arbeidstime litt, hvert år."],
     tax: ["Skatter", v => Math.abs(v) < .05 ? "som i dag" : signed(v, 1) + " % av økonomien", "Høyere eller lavere skatt enn i dag. Høyere skatt gjør at folk jobber litt mindre."],
     pension: ["Senere pensjon", v => v < .05 ? "som i dag" : "+" + nf(v, 1) + " år", "Folk over 60 står lenger i jobb."],
     oil: ["Olje og gass", v => v < .05 ? "ingen nye felt" : v < .95 ? "mindre leting" : v < 1.05 ? "som ventet" : v < 1.95 ? "mer leting" : "lete etter alt", "Leting og nye felt. Det tar mange år før et nytt felt gir olje."],
@@ -29,7 +31,7 @@ const simPage = (() => {
     climate: ["Kutt i utslipp", yearly("%"), "Gjelder utslipp utenom olje, gass og jordbruk. Kutt utover dagens fart koster penger hvert år etterpå, og hvert nytt kutt koster mer enn det forrige. De krever også mer kraft."],
     power: ["Ny kraft", yearly("TWh"), "Vind, vann og sol, og naturen det tar. På land koster den omtrent det den kan selges for. Bygges det mer enn landet har plass til, må resten bli havvind, og den må staten betale for."],
     farm: ["Mat fra norske gårder", v => signed(v, 2) + " % i året", "Betales med støtte, og jorda setter en grense."],
-    protect: ["Mer sikring mot flom og skred", none(yearly("mrd. kr")), "Kommer i tillegg til det som gjøres i dag."],
+    protect: ["Mer sikring mot flom og skred", kroner, "Kommer i tillegg til det som gjøres i dag."],
     migration: ["Netto innvandring", v => nf(v * 100) + " % av SSBs hovedbane", "De som kommer, trenger bolig og tjenester, og færre av dem er i jobb de første årene."],
     industry: ["Ny industri som bruker mye kraft", yearly("TWh"), "Fabrikker og datasentre. Mer verdi, men mindre kraft til overs."],
     fish: ["Oppdrett av fisk", v => signed(v, 1) + " % i året", "Mer å selge, og mer press på fjordene."],

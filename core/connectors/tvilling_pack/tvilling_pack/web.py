@@ -10,7 +10,7 @@ import re
 import sys
 import time
 import zipfile
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 from http.client import HTTPException
 from itertools import chain, repeat
@@ -82,28 +82,36 @@ def patiently(address: str, headers: dict[str, str], patience: Patience) -> byte
 class Web:
     def __init__(self, cache: Path | None = None) -> None:
         self.cache = cache
+        self.editions: dict[str, str] = {}  # the day a source says its own file is from, by the page's file
         self.notes: list[str] = []  # what one source could not give while another could
         self.pauses: dict[str, float] = {"data.ssb.no": SSB_PAUSE}  # seconds between two questions to a host whose robots.txt or guide asks for it
 
-    def bytes(self, address: str, timeout: float = 120.0, headers: dict[str, str] | None = None, patience: Patience | None = None) -> bytes:
+    def bytes(self, address: str, timeout: float = 120.0, headers: dict[str, str] | None = None, patience: Patience | None = None, check: Callable[[bytes], object] | None = None) -> bytes:
+        """``check`` raises SourceError when the answer is an error in the form of an answer: it is then asked for again like any other fault, and is not kept."""
         name = hashlib.sha256(address.encode("utf-8")).hexdigest()[:24]
 
         def fetch() -> bytes:
             time.sleep(self.pauses.get(urlsplit(address).netloc, 0))
             try:
-                return asked.fetch(address, headers={**NAME, **(headers or {})}, timeout=timeout)
+                body = asked.fetch(address, headers={**NAME, **(headers or {})}, timeout=timeout)
             except SourceError as error:
                 raise SourceError(without_question(str(error))) from error.__cause__
+            if check:
+                check(body)
+            return body
         if patience is None:
             return asked.kept(self.cache, name, fetch)
         # Not through ``kept``: it asks three times on its own, whatever the answer was, and knows of no time that is out.
         file = self.cache / name if self.cache else None
         if file and file.is_file():
             return file.read_bytes()
+        time.sleep(self.pauses.get(urlsplit(address).netloc, 0))
         body = patiently(address, {**NAME, **(headers or {})}, patience)
         if file:
             file.parent.mkdir(parents=True, exist_ok=True)
-            file.write_bytes(body)
+            part = file.with_name(file.name + ".part")
+            part.write_bytes(body)
+            part.rename(file)
         return body
 
     def robots(self, site: str, *paths: str) -> None:
@@ -129,6 +137,21 @@ class Web:
         except ValueError as error:
             raise SourceError(f"{without_question(whole)[:200]} did not answer with JSON") from error
 
+    def arcgis(self, layer: str, **question: Any) -> Any:
+        """A question to an ArcGIS map service. It says that it failed in an answer with status 200: on 29 December 2026 "400 Failed to execute query" for a layer that answered the same
+        question a day before and an hour after."""
+        address = f"{layer}/query?{urlencode({**question, 'f': 'json'})}"
+
+        def answer(body: bytes) -> Any:
+            try:
+                said = json.loads(body)
+            except ValueError as error:
+                raise SourceError(f"{layer} did not answer with JSON") from error
+            if not isinstance(said, dict) or "error" in said:
+                raise SourceError(f"{layer} answered with an error: {str(said)[:200]}")
+            return said
+        return answer(self.bytes(address, headers={"Accept": "application/json"}, check=answer))
+
     def text(self, address: str) -> str:
         return self.bytes(address).decode("utf-8", "replace")
 
@@ -147,10 +170,8 @@ class Web:
         """Every feature of a layer of an ArcGIS map service, in EPSG:25833. ``thin`` is how many metres a line may be moved by the service."""
         out: list[dict[str, Any]] = []
         while True:
-            question = {"where": where, "outFields": fields, "returnGeometry": "true", "outSR": 25833, "resultOffset": len(out), "resultRecordCount": PAGE, "f": "json"}
-            answer = self.json(f"{layer}/query", **question, **({"maxAllowableOffset": thin} if thin else {}))
-            if "features" not in answer:
-                raise SourceError(f"{layer} answered with an error: {str(answer)[:200]}")
+            question = {"where": where, "outFields": fields, "returnGeometry": "true", "outSR": 25833, "resultOffset": len(out), "resultRecordCount": PAGE}
+            answer = self.arcgis(layer, **question, **({"maxAllowableOffset": thin} if thin else {}))
             out += answer["features"]
             if not answer["features"] or not answer.get("exceededTransferLimit"):
                 return out

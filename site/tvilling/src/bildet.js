@@ -25,4 +25,5 @@ const ensure = (r) => {
     p.on = 1;
     p.row = r;
     p.cone = null;
+    p.bar = null; // [width, height] where a row is drawn as a part of a bar
   };

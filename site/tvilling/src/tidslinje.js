@@ -7,7 +7,7 @@ const TX = () => {
   short = (d) =>
     A.yearly
       ? iso(d).slice(0, 4)
-      : new Date(T0 + d * 864e5).toLocaleDateString("nb-NO", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }),
+      : new Date(T0 + d * 864e5).toLocaleDateString(LOC, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }),
   snap = (d) =>
     A.yearly
       ? A.yearly
@@ -46,16 +46,7 @@ function hist() {
   lg.globalAlpha = 1;
   if (n) {
     let mx = 1;
-    const F = S.focus.size ? new Set(focus().flatMap(actOf)) : null,
-      src = A.only
-        ? A.rows.filter(
-            (r) =>
-              (!F || F.has(r)) &&
-              S.kinds.has(r.kind) &&
-              (S.dep === "" || r.dep === +S.dep) &&
-              (!S.q || r.name.toLowerCase().includes(S.q.toLowerCase())),
-          )
-        : vis;
+    const src = A.only ? found : vis;
     for (const r of src)
       for (const d of r.hits)
         if (d >= a0 && d <= b0) {
@@ -275,6 +266,15 @@ function openTime(on) {
 }
 // A small drawing of each kind of picture, so that the reader sees what they choose.
 const THUMB = {
+    "reise-pyr":
+      '<path class="b" d="M30 3 57 37H3z"/><path class="l" d="M30 3v12M3 37l20-12M57 37 37 25"/><rect class="a" x="21" y="14" width="18" height="13" rx="3"/><circle class="c" cx="12" cy="31" r="3"/><circle class="c" cx="48" cy="31" r="3"/>',
+    "reise-rom":
+      '<path class="b" d="M4 18h14v18H4zM42 18h14v18H42z"/><path class="a" d="M18 12h24v24H18z"/><path class="l" d="M18 12 30 5l12 7"/><path class="c" d="M22 24h4v12h-4zM28 24h4v12h-4zM34 24h4v12h-4z"/>',
+    "reise-sky":
+      '<path class="l" d="M10 30 24 12 38 24 52 8"/><circle class="a" cx="24" cy="12" r="4"/><circle class="b" cx="10" cy="30" r="3"/><circle class="c" cx="38" cy="24" r="3.5"/><circle class="b" cx="52" cy="8" r="2.5"/><circle class="b" cx="46" cy="33" r="2"/><circle class="c" cx="8" cy="9" r="2"/>',
+    "reise-liv":
+      '<path class="b" d="M3 13C14 12 18 8 30 8s18 6 27 11v2C48 26 42 32 30 32S14 28 3 27z"/><path class="a" d="M3 20c14 0 20-4 30-3s16 3 24 3c-9 3-15 6-27 6S14 27 3 27z"/><circle class="c" cx="16" cy="17" r="2"/><circle class="c" cx="30" cy="14" r="2"/><circle class="c" cx="43" cy="18" r="2"/>',
+    qol: '<path class="b" d="M6 6h9v7H6zM17 6h9v7h-9zM28 15h9v7h-9zM39 24h9v7h-9zM6 24h9v7H6z"/><path class="a" d="M28 6h9v7h-9zM39 6h9v7h-9zM17 15h9v7h-9zM28 24h9v7h-9z"/><path class="c" d="M6 15h9v7H6zM39 15h9v7h-9zM17 24h9v7h-9z"/>',
     bills: '<path class="b" d="M8 8h18M8 18h12M8 28h22"/><path class="a" d="M26 6.500h16v3H26zM20 16.500h26v3H20zM30 26.500h10v3H30z"/>',
     who: '<path class="b" d="M8 5C16 5 14 8 22 8V16C14 16 16 15 8 15zM26 8C34 8 32 5 40 5V13C32 13 34 16 26 16zM44 5C48 5 48 9 53 9V15C48 15 48 13 44 13z"/><path class="c" d="M8 19C16 19 14 21 22 21V34C14 34 16 34 8 34zM26 21C34 21 32 18 40 18V34C32 34 34 34 26 34zM44 18C48 18 48 20 53 20V34C48 34 48 34 44 34z"/><path class="a" d="M4 5h4v10H4zM4 19h4v15H4zM22 8h4v8h-4zM22 21h4v13h-4zM40 5h4v8h-4zM40 18h4v16h-4zM53 9h4v6h-4zM53 20h4v14h-4z"/>',
     stream:
@@ -380,6 +380,7 @@ const THUMB = {
       '<path class="d" d="M5 4h12v14H5zM5 22h28v14H5z"/>',
     land: '<path class="b" d="M4 36V10h7v26z"/><path class="c" d="M13 36V15h8v4h5v17z"/><path class="b" d="M28 36V22h4v5h12v9z"/><path class="c" d="M46 36V25h4v11z"/><path class="a" d="M51 36V5h6v31z"/>',
   },
+  thumbK = (v) => (v[4] ? "reise-" + v[4] : v[1]),
   thumb = (k) => {
     const t = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     t.setAttribute("viewBox", "0 0 60 40");
@@ -387,16 +388,31 @@ const THUMB = {
     t.setAttribute("aria-hidden", "true");
     t.innerHTML =
       THUMB[k] ||
-      (k === "desk"
+      (k === "desk" || k === "easy"
         ? '<g fill="var(--accent)"><rect x="8" y="8" width="20" height="11" rx="2"/><rect x="32" y="8" width="20" height="11" rx="2" opacity=".55"/><rect x="8" y="22" width="20" height="11" rx="2" opacity=".55"/><rect x="32" y="22" width="20" height="11" rx="2" opacity=".3"/></g>'
         : THUMB.groups);
     return t;
   };
+/* When a suggestion narrows the rows, the line by the date says how many of all in the period it shows: "389 av 464 endringer fram til …", never the part as the whole
+   (issue #1308). All is what the search and the buttons let through, without the suggestion. */
+const wholeAhead = () => {
+  if (!S.focus.size) return "";
+  const has = finder(S.q),
+    all = base.filter((r) => has(r) && (S.only !== "lit" || changedIn(r)) && (S.only !== "checked" || checked.has(r.id)) && (!A.only || lit(r))),
+    m = all.reduce((n, r) => n + (changedIn(r) ? 1 : 0), 0) - (A.only ? all.filter((r) => r.wait).length : 0); // counted as the line counts the part
+  return " av " + nf(m);
+};
+/* Bills and rules from the EU wait for something: their days are not days the clock has passed, so there is nothing to play */
+const waiting = () => vis.length > 0 && vis.every((r) => r.wait);
 function mark() {
   keep();
+  if (waiting()) playing = false;
+  $("play").parentElement.hidden = waiting();
   next();
   sign2($("play"), playing ? "pause" : "play", playing ? "Pause" : S.t < S.to && S.t > S.from ? "Fortsett" : "Spill av");
-  const n = vis.reduce((n, r) => n + (lit(r) && !r.still ? 1 : 0), 0);
+  const n = vis.reduce((n, r) => n + (changedIn(r) ? 1 : 0), 0),
+    dated = vis.filter((r) => r.wait && r.due != null).length;
+  $("now").setAttribute("aria-live", playing ? "off" : "polite"); // not three times a second in the ear of the one who listens
   $("now").replaceChildren(
     el("b", {}, A.measures ? A.yr(S.t) : A.yearly ? iso(S.t).slice(0, 4) : say(S.t)),
     A.clk === "work"
@@ -405,20 +421,24 @@ function mark() {
         : "Målt av SSB"
       : A.clk === "money"
         ? "Vedtatt budsjett"
-        : (isFolk() || isFM()) && !A.sim
+        : (isFolk() || isFM() || A.clk === "life") && !A.sim
           ? "SSBs framskriving, hovedalternativet"
           : A.measures
             ? A.measure().name
             : A.yearly
               ? A.sim
-                ? "Framskriving fra modellen vår. Ikke en prognose"
+                ? "Framskriving, ikke en prognose"
                 : nf(vis.length) + " yrker"
               : vis.length && vis.every((r) => r.still)
                 ? ""
-                : nf(n - (A.only ? vis.filter((r) => r.wait).length : 0)) +
-                  (ahead()
-                    ? " endringer fram til " + short(S.to)
-                    : (A.only ? " endringer" : " av " + nf(vis.length) + " berørt") + " siden " + short(S.from)),
+                : waiting()
+                  ? dated
+                    ? nf(dated) + " lovforslag har en dato foran seg"
+                    : ""
+                  : nf(n - (A.only ? vis.filter((r) => r.wait).length : 0)) +
+                    (ahead()
+                      ? wholeAhead() + " endringer fram til " + short(S.to)
+                      : (A.only ? " endringer" : " av " + nf(vis.length) + " berørt") + " siden " + short(S.from)),
   );
   $("glyph").hidden = A.views[S.view][1] !== "map";
   if ($("glyph").dataset.k !== S.glyph) {
@@ -443,22 +463,24 @@ function mark() {
     );
   }
   $("stage").classList.toggle("map", A.views[S.view][1] === "map");
-  $("stage").classList.toggle("folk", isFolk() || /^(draft|desk)$/.test(A.views[S.view][1]));
+  $("stage").classList.toggle("folk", isFolk() || /^(draft|desk|easy)$/.test(A.views[S.view][1]));
   requestAnimationFrame(() => {
-    $("say").style.maxWidth = isFolk() ? Math.max(160, W - $("views").offsetWidth - 36) + "px" : "";
+    // Of the width of the picture, whatever it is then: when the page opens on this picture, it has not got its size yet
+    $("say").style.maxWidth = isFolk() ? "max(160px, 100% - " + (($("views").offsetWidth || 170) + 36) + "px)" : "";
   });
   $("zoom").hidden = $("lagb").hidden = A.views[S.view][1] !== "map";
   if (A.views[S.view][1] !== "map") $("note").hidden = true;
   const vn = A.views[S.view];
-  if ($("vb").dataset.k !== vn[1]) {
-    $("vb").dataset.k = vn[1];
-    $("vb").replaceChildren(thumb(vn[1]), "Visualisering");
+  const tk = thumbK(vn);
+  if ($("vb").dataset.k !== tk) {
+    $("vb").dataset.k = tk;
+    $("vb").replaceChildren(thumb(tk), "Visualisering");
   }
   $("vb").setAttribute("aria-label", "Visualisering: " + vn[0]);
   const vk = A.id + S.view;
   if ($("vp").dataset.k !== vk) {
     $("vp").dataset.k = vk;
-    const vbt = ([w, k], i) =>
+    const vbt = (v, i) =>
       el(
         "button",
         {
@@ -468,14 +490,14 @@ function mark() {
             $("vp").hidePopover();
             S.view = i;
             setClock(clockOf());
-            if (osel?.k === "folk") {
+            if (/^(folk|qol)$/.test(osel?.k)) {
               osel = null;
               $("app").classList.toggle("nodet", !sel);
               $("app").classList.toggle("det", !!sel);
               detail();
             }
             if ((isFolk() || isFM()) && !A.sim && !A.yearly.includes("2050")) setMeasure("old");
-            if (A.id !== "tvillingen") {
+            if (A.id !== "tvillingen" && !A.sim) {
               S.t = nowT();
               S.tf = null;
             }
@@ -486,12 +508,16 @@ function mark() {
             $("vb").focus();
           },
         },
-        thumb(k),
-        el("span", {}, w),
+        thumb(thumbK(v)),
+        el("span", {}, v[0]),
       );
     $("vp").replaceChildren(
       ...[
-        ["Det du har valgt", (v) => !["rooms", "land", "weave", "calc", "cross", "work", "ills", "lines", "money", "goals"].includes(v[1])],
+        ["Reisen", (v) => v[1] === "reise"],
+        [
+          "Det du har valgt",
+          (v) => !["reise", "rooms", "land", "weave", "calc", "cross", "work", "ills", "lines", "money", "goals"].includes(v[1]),
+        ],
         ["Folk, tjenester og arbeid", (v) => ["rooms", "land", "weave", "calc", "cross", "work"].includes(v[1])],
         ["Veien videre", (v) => ["ills", "lines", "money", "goals"].includes(v[1])],
       ].flatMap(([h, f]) => {

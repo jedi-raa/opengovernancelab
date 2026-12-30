@@ -42,7 +42,7 @@ let MAP = null,
   asked = false,
   panels = [];
 const gs = () =>
-    sel?.level ? sel : S.place || (A.id === "min" && store.lock) ? KS.rows.find((r) => r.id === "k" + (S.place || store.lock)) : null,
+    sel?.level ? sel : S.place || (A.id === "min" && minC()) ? KS.rows.find((r) => r.id === "k" + (S.place || minC())) : null,
   gb = () => (A.measures ? base : KS.rows.filter((r) => r.level === KS.measure().level)),
   far = () => A.views[S.view][1] === "map",
   ring = (p, r) => {
@@ -90,12 +90,7 @@ async function getMap() {
   asked = true;
   try {
     // Without the background there is still a map: the kommuner stand on plain ground, and the page says what is missing.
-    const [m, B] = await Promise.all([
-        fetch("map.json").then((r) => r.json()),
-        fetch("base.json")
-          .then((r) => r.json())
-          .catch(() => NOBASE),
-      ]),
+    const [m, B] = await Promise.all([askFile("map.json"), askFile("base.json").catch(() => NOBASE)]),
       shapes = (o, l) => Object.entries(o).forEach(([c, R]) => (MAP.s[l + c] = { p: area(R), b: span2(R) }));
     MAP = {
       s: {},
@@ -206,11 +201,27 @@ const HZKIND = {
   town_hall: "Rådhus",
   airport: "Flyplass",
 };
+const inZone = (p) => LAYERS.filter(([k]) => p.h[k] === "in").map((l) => l[1].toLowerCase());
+/* The few buildings in a zone by name, each with the way to it on the map. Before the kommune's own file has come, only the kind of building is known. */
+function zoneSpots(c) {
+  const L = fare[c]
+    ? fare[c].places.filter((p) => inZone(p).length).map((p) => [p.name, p.x, p.y, inZone(p)])
+    : MAP.in.filter((p) => p[3] === c).map((p) => [p[2], p[0], p[1], inZone({ h: Object.fromEntries(p[4].map((k) => [k, "in"])) })]);
+  return L.length > 3
+    ? []
+    : L.map(([n, x, y, z]) =>
+        el(
+          "button",
+          { type: "button", class: "lnk2", title: "Vis bygget på kartet", onclick: () => mapTo([x - 900, y - 900, x + 900, y + 900]) },
+          n + " (" + z.join(" og ") + ")",
+        ),
+      );
+}
 async function getFare(c) {
   if (fare[c] !== undefined || !MAP.files.has(c)) return;
   fare[c] = null;
   try {
-    const f = await (await fetch("../data/farekart/" + c + ".json")).json(),
+    const f = await askFile("../data/farekart/" + c + ".json"),
       [ox, oy] = f.origin,
       sh = (R) => {
         const p = new Path2D();
@@ -274,7 +285,7 @@ async function getOil() {
 }
 let OIL = null;
 async function loadOil() {
-  return OIL || (OIL = await (await fetch("oil.json")).json());
+  return OIL || (OIL = await askFile("oil.json"));
 }
 const oilR = (r, s) => clamp(Math.sqrt(r.left / 576) * clamp(17 + s * 5, 17, 46), 2.4, 46);
 function offshore(c, rect, taken, lev, s) {
@@ -351,7 +362,7 @@ function offshore(c, rect, taken, lev, s) {
       (s > 1.3 || r.left > 85) &&
       free(taken, X, Y + (s < 9 ? oilR(r, s) + 9 : -9), r.name.length * 3.6 + 4, 8)
     )
-      write(r.name, X, Y + (s < 9 ? oilR(r, s) + 13 : -6), { al: "center", z: 12.5, halo: C.sea });
+      write(r.name, X, Y + (s < 9 ? oilR(r, s) + 13 : -6), { al: "center", z: 12, halo: C.sea });
   }
 }
 const GLYPHS = [
@@ -467,7 +478,7 @@ function layer(key, c, rect, paint) {
     L = LAY[key] = { sig, v };
   }
   g.setTransform(1, 0, 0, 1, 0, 0);
-  g.drawImage(L.v, 0, 0);
+  if (L.v.width && L.v.height) g.drawImage(L.v, 0, 0);
 }
 const under = (q, s, px) => {
     const G = MAP.g;
@@ -772,7 +783,7 @@ function glyphs(c, rect, taken, lev) {
           const w = GEO()
             .fmt(v)
             .replace(/ (kr|mill\. kr|innbyggere)$/, "");
-          g.font = "600 12.5px system-ui,sans-serif";
+          g.font = "600 12px system-ui,sans-serif";
           g.textAlign = "center";
           g.lineWidth = 3.5;
           g.strokeStyle = C.panel;
@@ -809,7 +820,7 @@ function glyphs(c, rect, taken, lev) {
         g.arc(x, Yy, ih, 0, 7);
         g.fill();
         g.fillStyle = C.ink;
-        g.font = "600 " + (r > 27 ? 12.5 : 10.5) + "px system-ui,sans-serif";
+        g.font = "600 " + (r > 27 ? 12 : 10.5) + "px system-ui,sans-serif";
         g.textAlign = "center";
         g.fillText(Math.round((P[3] / T) * 100) + "%", x, Yy + 4);
       }
@@ -888,7 +899,7 @@ function glyphs(c, rect, taken, lev) {
             .replace(/ (kr|mill\. kr|innbyggere)$/, ""),
           x,
           Yy - 14,
-          { al: "center", z: 11.5, b: 1 },
+          { al: "center", z: 12, b: 1 },
         );
       }
     }
@@ -896,7 +907,7 @@ function glyphs(c, rect, taken, lev) {
       late.push(() =>
         write(u.name, x, Yy + r + (kind === "soyler" || ys.length < 2 ? 12 : kind === "trend" ? 1 : 15), {
           al: "center",
-          z: wide ? 13 : 12.5,
+          z: wide ? 13 : 12,
           b: wide,
         }),
       );
@@ -1073,7 +1084,7 @@ function drawMap(now) {
           x = X(MAP.s[r.id].at[0]),
           y = Y(MAP.s[r.id].at[1]);
         if (w > 44 && free(taken, x, y - 4, Math.min(w * 0.6, r.name.length * 3.5 + 4), 8))
-          write(r.name, x, y, { al: "center", z: 12.5, b: 1, w: w * 1.2 });
+          write(r.name, x, y, { al: "center", z: 12, b: 1, w: w * 1.2 });
       });
     if (!rect[4] && (colour || s > 1.45 || (s <= 1.45 && false))) names(c, rect, taken);
     if (pin && !rect[4]) {
@@ -1105,25 +1116,33 @@ function drawMap(now) {
     for (let i = 5; i >= 0; i--) {
       if (i > 1 && b[i - 2] === Infinity) continue;
       items.push([
-        C["m" + i],
+        C["m" + (i && m.unit === "år" ? 6 - i : i)],
         i === 0
           ? GEO().fmt(null)
-          : i === 1
-            ? b[0] === Infinity
-              ? "Funnet"
-              : "Under " + GEO().fmt(b[0])
-            : i === 5 || b[i - 1] === Infinity
-              ? GEO().fmt(b[i - 2]) + " eller mer"
-              : GEO()
-                  .fmt(b[i - 2])
-                  .replace(/ (mill\. Sm³|kr|%|mill\. kr|innbyggere)$/, "") +
-                " til " +
-                GEO().fmt(b[i - 1]),
+          : m.unit === "år"
+            ? i > 1
+              ? GEO().fmt(b[i - 2])
+              : m.first
+            : i === 1
+              ? b[0] === Infinity
+                ? "Funnet"
+                : "Under " + GEO().fmt(b[0])
+              : i === 5 || b[i - 1] === Infinity
+                ? GEO().fmt(b[i - 2]) + " eller mer"
+                : GEO()
+                    .fmt(b[i - 2])
+                    .replace(/ (mill\. Sm³|kr|%|mill\. kr|innbyggere)$/, "") +
+                  " til " +
+                  GEO().fmt(b[i - 1]),
       ]);
     }
-  if (S.over.has("zone")) items.length = 0;
-  for (const k in KR) if (S.over.has(k) && mapCode()) items.splice(0, items.length, ...krLegend(k));
-  if (W < 520 && items.length === 6) items.splice(1, 4, items[3]);
+  if (S.over.has("zone") || hazOnly()) items.length = 0;
+  const kr = krOn();
+  if (kr) items.splice(0, items.length, ...krLegend(kr));
+  // on a phone there is not room for every shade and more than two layers laid on top
+  const small = W < 520;
+  if (small && [...S.over].filter((k) => !KR[k]).length > 2 && items.length === 6) items.splice(1, 4, items[3]);
+  if (kr) items.unshift([null, krName(kr)]);
   for (const k of S.over)
     if (KR[k]) continue;
     else if (k === "oil") items.push([C.oil, "Mest olje"], [C.gas, "Mest gass"]);
@@ -1134,31 +1153,36 @@ function drawMap(now) {
     else if (k === "zone") items.push([C.accent, "Strøm til overs"], [C.svc, "Mangler strøm"]);
     else items.push([C[k], ov(k)[1] + (S.mon !== "" && (k === "gear" || k === "spawn") ? ", " + M[S.mon] : "")]);
   const lh = items.length * 18 + (cam && !panels.length ? 28 : 8),
-    ly = H - lh - (W < 520 ? 58 : 12);
+    // on a phone the box lies over Sweden and Finland, where it hides nothing of Norway, when there is room above the zoom buttons
+    east = small && H * 0.35 + lh < H - 150,
+    lx = east ? W - 158 : 8,
+    ly = east ? Math.round(H * 0.35) : H - lh - (small ? 58 : 12);
   g.globalAlpha = 0.92;
   g.fillStyle = C.panel;
   g.beginPath();
-  g.roundRect(8, ly - 6, 196, lh + 8, 8);
+  g.roundRect(lx, ly - 6, small ? 150 : 196, lh + 8, 8);
   g.fill();
   g.globalAlpha = 1;
   items.forEach(([c, w], i) => {
-    g.fillStyle = c;
-    g.fillRect(18, ly + 2 + i * 18, 20, 13);
-    write(w, 46, ly + 13 + i * 18, { z: 13, w: 152, halo: C.panel });
+    if (c) {
+      g.fillStyle = c;
+      g.fillRect(lx + 10, ly + 2 + i * 18, 20, 13);
+    }
+    write(w, lx + (c ? 38 : 10), ly + 13 + i * 18, { b: !c, z: 13, w: (small ? 108 : 152) + (c ? 0 : 28), halo: C.panel });
   });
   if (cam && !panels.length) {
-    const km = [1, 2, 5, 10, 20, 50, 100, 200, 500].filter((n) => n * 1000 * cam.k < 130).pop() || 1,
+    const km = [1, 2, 5, 10, 20, 50, 100, 200, 500].filter((n) => n * 1000 * cam.k < (small ? 80 : 130)).pop() || 1,
       w = km * 1000 * cam.k,
       y = ly + items.length * 18 + 12;
     g.strokeStyle = C.ink;
     g.lineWidth = 1.5;
     g.beginPath();
-    g.moveTo(18, y - 4);
-    g.lineTo(18, y);
-    g.lineTo(18 + w, y);
-    g.lineTo(18 + w, y - 4);
+    g.moveTo(lx + 10, y - 4);
+    g.lineTo(lx + 10, y);
+    g.lineTo(lx + 10 + w, y);
+    g.lineTo(lx + 10 + w, y - 4);
     g.stroke();
-    write(km + " km", 24 + w, y + 3, { z: 12.5, soft: 1, halo: C.panel });
+    write(km + " km", lx + 16 + w, y + 3, { z: 12, soft: 1, halo: C.panel });
   }
   const code = gs() && (gs().level === "b" ? gs().code.slice(0, 4) : gs().code),
     inZ = code && hz ? MAP.in.filter((p) => p[3] === code).length : 0;
@@ -1183,9 +1207,17 @@ function drawMap(now) {
       "Hver figur er et fylke" +
       (S.glyph === "kake" ? (byUse() ? "" : ", med andelen over 80 år i midten") : TOTAL.has(m.id) ? "" : ", i snitt etter folketall") +
       ". Zoom inn for å se kommunene.";
-  nt.textContent = txt;
+  // drawn again only when it says something new, or a press on a button in it would be lost
+  const spots = inZ && MAP.files.has(code) ? code + !!fare[code] : "";
+  if (nt.dataset.k !== txt + spots) {
+    nt.dataset.k = txt + spots;
+    nt.replaceChildren(txt, ...(spots ? zoneSpots(code).map((b) => el("div", {}, b)) : []));
+  }
   nt.hidden = !txt;
 }
+/* What the size of a sign stands for, layer by layer. A layer that is not here has no figure to say. */
+const VSAY = { skole: " elever", bhg: " barn", tilf: " plasser", farm: " tonn", hydro: " MW", wind: " MW" },
+  vSay = (o) => nf(o.v, VSAY[o.k] === " MW" ? 1 : 0) + VSAY[o.k];
 function onMap(x, y) {
   if (!MAP) return null;
   const G0 = [...GL].reverse().find((q) => Math.hypot(q.x - x, q.y - y) < q.r);
@@ -1215,9 +1247,11 @@ function onMap(x, y) {
   if (!cam) return null;
   if (S.haz && gs()) {
     const F = fare[gs().level === "b" ? sel.code.slice(0, 4) : gs().code],
-      q = F && F.places.find((p) => Math.hypot(cam.x + cam.k * p.x - x, cam.y - cam.k * p.y - y) < 8);
+      off = (p) => Math.hypot(cam.x + cam.k * p.x - x, cam.y - cam.k * p.y - y),
+      // where signs lie close, the one in a zone is on top, and then the nearest
+      q = F && F.places.filter((p) => off(p) < 8).sort((a, b) => !!inZone(b).length - !!inZone(a).length || off(a) - off(b))[0];
     if (q) {
-      const z = LAYERS.filter(([k]) => q.h[k] === "in").map((l) => l[1].toLowerCase());
+      const z = inZone(q);
       return { id: "p", ghost: 1, name: q.name + (z.length ? ". Ligger i sone for " + z.join(" og ") : "") };
     }
   }
@@ -1234,8 +1268,8 @@ function onMap(x, y) {
             : o.name +
               (o.net != null
                 ? ", " + (o.net > 0 ? "til overs " : "mangler ") + nf(Math.abs(o.net), 1) + " TWh"
-                : o.v
-                  ? ", " + (o.k === "farm" ? nf(o.v) + " tonn" : nf(o.v, 1) + " MW")
+                : o.v && VSAY[o.k]
+                  ? ", " + vSay(o)
                   : ""),
       };
     if (S.oil && MAP.oil) {

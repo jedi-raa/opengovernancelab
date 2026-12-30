@@ -19,6 +19,7 @@ FILES = {
     "krets-*.json": ("Nabolagene: hvor mange som bor i hver grunnkrets", "Kartverket og SSB"),
     "bydel2.json": ("Inntekt, gjeld og formue i bydelene", "SSB"),
     "oil.json": ("Olje- og gassfeltene", "Sokkeldirektoratet"),
+    "losninger.json": ("Statens egne løsninger og de nasjonale fellesløsningene", "Digitaliseringsdirektoratet"),
     "lag-kabel.json": ("Strømmen mellom Norge og andre land", "Energy-Charts, Fraunhofer ISE, eller Statnett"),
     "lag-ref.json": ("Olje, strøm og oppdrett år for år", "SSB og Sokkeldirektoratet"),
     "lag-hydro.json": ("Vannkraftverkene", "NVE"),
@@ -45,6 +46,7 @@ PARTS = {
     "ages": ("Folketallet etter alder, år for år fram til 2050", "SSB"),
     "money_by_age": ("Skatt og pensjon etter alder", "SSB"),
     "administration": ("Hva kommunene brukte på administrasjon før det siste året", "SSB"),
+    "occupations": ("Hva slags arbeid det offentlige betaler for, yrke for yrke", "SSB"),
     "bydeler": ("Bydelene i Oslo, Bergen, Stavanger og Trondheim", "SSB og Kartverket"),
     "kostra_groups": ("Hvilke kommuner SSB regner som like", "SSB"),
     "earlier_names": ("Kommuner som er nevnt i lover med et navn de hadde før", "SSB"),
@@ -54,10 +56,10 @@ PARTS = {
 
 # The job of the connector that brings each of them, by the names in its ``not_read`` (tvilling_pack/__main__.py, ``jobs``).
 JOB_OF = {name: job for job, names in {
-    "ages": ("ages",), "money": ("money_by_age",), "administration": ("administration",), "groups": ("kostra_groups",), "names": ("earlier_names",), "kretser": ("krets-*.json", "bydel2.json", "bydeler"),
+    "ages": ("ages",), "money": ("money_by_age",), "administration": ("administration",), "occupations": ("occupations",), "groups": ("kostra_groups",), "names": ("earlier_names",), "kretser": ("krets-*.json", "bydel2.json", "bydeler"),
     "base": ("base.json",), "places": ("lag-skole.json", "lag-bhg.json", "lag-brann.json", "lag-tilf.json"), "nve": ("lag-hydro.json", "lag-wind.json", "lag-grid.json"), "series": ("lag-ref.json",),
-    "areas": ("lag-zone.json",), "fish": ("lag-farm.json", "lag-area.json", "lag-fish.json", "lag-spawn.json"), "gear": ("lag-gear.json",), "rights": ("lag-right.json",), "critical": ("lag-min.json",),
-    "deposits": ("lag-dep.json",), "oil": ("oil.json",), "cables": ("lag-kabel.json",), "life": ("life.json", "folk30.json", "qol.json"), "ks": ("ks",)}.items() for name in names}
+    "areas": ("lag-zone.json",), "fish": ("lag-farm.json", "lag-area.json", "lag-fish.json", "lag-spawn.json"), "gear": ("lag-gear.json",), "rights": ("lag-right.json",),
+    "minerals": ("lag-dep.json", "lag-min.json"), "oil": ("oil.json",), "cables": ("lag-kabel.json",), "life": ("life.json", "folk30.json", "qol.json"), "ks": ("ks",), "solutions": ("losninger.json",)}.items() for name in names}
 
 
 def _with_income(oil: dict[str, Any], source: Source) -> dict[str, Any]:
@@ -96,6 +98,7 @@ class Pack:
         jobs = content.get("jobs", {}).values()
         self.read_on: str | None = min((job["read_on"] for job in jobs), default=content.get("read_on"))
         self.file_days: dict[str, str] = {file: job["read_on"] for job in jobs for file in job["files"]}
+        self.editions: dict[str, str] = {file: day for job in jobs for file, day in job.get("editions", {}).items()}
         self.names = sorted(p.name for p in folder.iterdir() if p.is_file() and p.name != "pack.json") if folder else []
         strange = [name for name in self.names if not any(fnmatch.fnmatch(name, known) for known in FILES)] + sorted(self.parts.keys() - PARTS.keys())
         if strange:

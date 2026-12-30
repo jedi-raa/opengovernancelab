@@ -21,6 +21,7 @@ This module writes the same build as ordinary pages under ``les/``, linked from 
     les/rapportering.html, les/plikter.html, les/endringer.html, les/kommende-endringer.html, les/lovendringer.html,
     les/om-dataene.html,
     les/om-prosjektet.html, les/slik-er-det-bygget.html
+    les/<path>.md                  the Markdown twin of each page above, made from the page itself (issue #1331)
 
 It reads the JSON files ``export`` has just written and nothing else, so a page cannot say something else than the data
 does. No model is asked anything here: the texts one has written about the coming changes are in the data, and stand here with
@@ -43,6 +44,7 @@ from urllib.parse import quote, unquote, urldefrag
 from .api import section_head, section_own_title
 from .build import NOT_PROTECTED, OPEN_DOCUMENTS, PUBLIC_STATEMENTS, SHORT_QUOTES, licence_stated
 from .issuefacts import told
+from .plainmarkdown import page as markdown_twin
 from .steps.stategrants import CHANGES as GRANT_CHANGES
 
 FOLDER = "les"
@@ -106,6 +108,7 @@ SOURCE_PAGES = [
     ("regel-ide", "Regel-IDE, tjenestekatalog", "https://finnuro.github.io/regel-ide/katalog/tjenester/"),
     ("domstol", "Høyesterett", "https://www.domstol.no/no/hoyesterett/avgjorelser/"),
     ("klimaservicesenter", "Norsk klimaservicesenter", "https://klimaservicesenter.no/kss/klimaprofiler/kommunevise-klimaprofiler"),
+    ("nve-ssb-naturfare", "NVE og SSB, naturfare", "https://www.varsom.no/flom-og-jordskred/varsling/"),
     ("dsb-kommuneundersokelsen", "DSB, Kommuneundersøkelsen", "https://www.dsb.no/ros-og-beredskap/kommuner/kommuneundersokelsen/"),
     ("norskpetroleum", "Norskpetroleum.no", "https://www.norskpetroleum.no/"),
     ("nve-kraftmarkedsanalyse", "NVE, langsiktig kraftmarkedsanalyse", "https://www.nve.no/energi/analyser-og-statistikk/langsiktig-kraftmarkedsanalyse/"),
@@ -119,7 +122,6 @@ SOURCE_PAGES = [
 ]
 DIBK_LISTS = "https://sjekkliste-bygg.ft.dibk.no/"
 # The places in page.html that hold the way in. Only an export fills them; the page served beside the API has no plain pages.
-# The main area is matched empty: the page's script takes anything in it, a comment too, for a view that is already drawn.
 # The portal puts one of these pages before the # in its own address (share.js ``plainInAddress``), so that a copied address also works for an
 # assistant. In a browser this script, the pages' only one, sends such an address on to the portal. VIEWS are the views with a list for a page:
 # the names in share.js PLAIN_LISTS, which a test holds alike and apart from the pages' own anchors.
@@ -127,7 +129,7 @@ VIEWS = ("catalogue", "changed-sections", "changes", "departementer", "duties", 
          "lover", "mulige-feil", "om-dataene", "om-prosjektet", "outdated-references", "produksjon", "service-areas", "service-types", "slik-er-det-bygget")
 TO_THE_PORTAL = ('"use strict";\n// Sends a browser from an ordinary page to the portal\'s view of it, when the address names one after #.\n'
                  f'if (/^#([a-z-]+\\/.|({"|".join(VIEWS)})$)/.test(location.hash)) location.replace(new URL("../", document.currentScript.src) + location.hash);\n')
-HEAD_MARK, MAIN_MARK = "<!-- plain pages: head -->", '<main id="view" class="wrap" tabindex="-1"></main>'
+HEAD_MARK, BODY_MARK = "<!-- plain pages: head -->", "<body>\n"  # the plain intro comes first in <body> (issue #1330)
 STYLE = ("body{font:1rem/1.6 system-ui,sans-serif;max-width:60rem;margin:0 auto;padding:1rem;color-scheme:light dark}table{border-collapse:collapse}"
          "th,td{border:1px solid;padding:.25rem .5rem;text-align:left;vertical-align:top}.wide{overflow-x:auto}a,p,li,h1,h2,h3{overflow-wrap:anywhere}"
          '@media screen{a[target="_blank"]::after{content:"\\00a0↗";content:"\\00a0↗" / " (åpnes i nytt vindu)"}}')
@@ -311,13 +313,26 @@ class _Pages:
         text = "\n".join([
             "<!doctype html>", '<html lang="nb">', "<head>", '<meta charset="utf-8">', '<meta name="viewport" content="width=device-width, initial-scale=1">',
             f'<script src="{"../" * here.count("/")}portal.js"></script>',
-            f'<link rel="icon" href="{"../" * (here.count("/") + 1)}favicon.svg" type="image/svg+xml">', f"<title>{escape(title)} – Forvaltningstvilling Norge</title>", f"<style>{STYLE}</style>", "</head>", "<body>",
+            f'<link rel="icon" href="{"../" * (here.count("/") + 1)}favicon.svg" type="image/svg+xml">', self.twin_link(here), f"<title>{escape(title)} – Forvaltningstvilling Norge</title>", f"<style>{STYLE}</style>", "</head>", "<body>", self.intro(here),
             "<nav>" + a(top, "Forvaltningstvilling Norge") + " · " + self.to(here, "index.html", "Innholdet som vanlige sider") + "</nav>",
             "<main>", f"<h1>{escape(title)}</h1>", *(b for b in body if b), "</main>", "<footer>", *foot, "</footer>", "</body>", "</html>", ""])
         self.anchors[here] = set(re.findall(r' id="([^"]+)"', text))
         path = self.root / here
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(outward(text), "utf-8")
+        path.with_suffix(".md").write_text(markdown_twin(text, here), "utf-8")  # the same page as Markdown (issue #1331)
+
+    @staticmethod
+    def twin_link(here: str) -> str:
+        """Where the page's Markdown twin is, in its head (issue #1331)."""
+        return f'<link rel="alternate" type="text/markdown" href="{escape(Path(here).with_suffix(".md").name)}">'
+
+    def intro(self, here: str) -> str:
+        """The plain intro of these pages, in one line (issue #1330). The footer says the rest."""
+        top = "../" * (here.count("/") + 1)
+        return p("Forvaltningstvilling Norge er en åpen kunnskapsgraf over norske lover og forskrifter. Et privat initiativ, ikke en offentlig tjeneste. ",
+                 self.to(here, "index.html", "Alle de vanlige sidene"), ". For KI-assistenter og verktøy: ", a(f"{top}llms.txt", "llms.txt"),
+                 ". Dataene: ", a(f"{top}data/build.json", "data/build.json"), ".")
 
     def check(self) -> None:
         lost = sorted({f"{here} -> {there}" for here, there in self.links
@@ -745,6 +760,20 @@ def _preparedness(pages: _Pages, here: str, outlook: list[dict[str, Any]], name:
                                       f"KI har koblet svarene til paragrafene og rådene {DRAFT}."), ul(lines)]
 
 
+def _hazard(pages: _Pages, here: str, outlook: list[dict[str, Any]], name: str) -> list[str]:
+    """NVE's warnings, which are not events, and SSB's buildings on exposed ground, where "not mapped" is not safe (issue #636)."""
+    asked = [m for m in outlook if m["topic"] == "hazard"]
+    if not asked:
+        return []
+    said = lambda f, unit: escape(f["mark"].rstrip(".")) if f["value"] is None else f"<strong>{number(f['value'])}</strong> {escape(unit)}"  # noqa: E731
+    told = lambda t: f"{pages.section(here, t['section_id'], _basis_name(t))} sier: «{escape(t['quote'])}»" if t["kind"] == "law" else f"{a(t['url'], 'NVE')} skriver: «{escape(t['quote'])}»"  # noqa: E731
+    return ["<h2>Naturfare</h2>", p(f"Varsler fra {a(asked[0]['page'], 'NVE')} for {escape(name)}, og bygninger der kartene fra NVE og Kartverket viser fare, telt av SSB. Et varsel sier ikke at noe skjedde. "
+                                    f"Vi har talt dagene i {a('https://api.nve.no/doc/flomvarsling/', 'NVEs åpne liste over varsler')}. "
+                                    "At noe ikke er kartlagt, betyr ikke at det er trygt."),
+            ul(f"{a(m['figures'][-1]['url'] or m['page'], m['label'])}: {said(m['figures'][-1], m['unit'])}" + (f". {escape(m['note'])}" if m["note"] else "") for m in asked),
+            p(f"Dette sier loven og NVE om det. KI har valgt ut setningene {DRAFT}."), ul(told(t) for m in asked for t in m["ties"])]
+
+
 def _climate(pages: _Pages, here: str, outlook: list[dict[str, Any]], name: str) -> list[str]:
     """The climate the kommune is to plan for, as Norsk klimaservicesenter computes it for high emissions (issue #636)."""
     asked = [m for m in outlook if m["topic"] == "climate"]
@@ -752,9 +781,9 @@ def _climate(pages: _Pages, here: str, outlook: list[dict[str, Any]], name: str)
         return []
     read = next((s["retrieved_at"] for s in pages.build["provenance"].get("kommune", []) if s["source"] == "klimaservicesenter" and s.get("retrieved_at")), None)
     said = lambda m, f: escape(number(f["value"]) + (f" {m['unit']}" if m["unit"] else "") if f["value"] is not None else f["text"] or f["mark"])  # noqa: E731
-    return ["<h2>Klima</h2>", p(f"Dette har {a(asked[-1]['page'], 'Norsk klimaservicesenter')} regnet ut for {escape(name)}{f', hentet {day(read)}' if read else ''}. Tallene er regnet ut med klimamodeller for høye utslipp i verden. "
+    return ["<h2>Klima</h2>", p(f"Dette har {a(asked[-1]['page'], 'Norsk klimaservicesenter')} regnet ut for {escape(name)}{f', hentet {day(read)}' if read else ''}. Tallene er regnet ut med klimamodeller for høye utslipp i verden, scenarioet SSP3-7.0. "
                                 "De er ikke målt, og de sier ikke hvordan været blir et bestemt år."),
-            ul(f"{a(m['figures'][-1]['url'] or m['page'], m['label'])}: " + ", ".join(f"<strong>{said(m, f)}</strong> ({escape(f['period'])})" for f in m["figures"]) + (f". {escape(m['note'])}" if m["note"] else "") for m in asked),
+            ul(f"{a(m['figures'][-1]['url'] or m['page'], m['label'])}: " + ", ".join(f"<strong>{said(m, f)}</strong> ({escape(re.sub(r'(?<=[0-9]{4})-(?=[0-9]{4}$)', '–', f['period']))})" for f in m["figures"]) + (f". {escape(m['note'])}" if m["note"] else "") for m in asked),
             p(f"Dette skal kommunen gjøre med det. KI har valgt ut setningene {DRAFT}."),
             ul(f"{pages.section(here, t['section_id'], _basis_name(t))} sier: «{escape(t['quote'])}»" for m in asked for t in m["ties"])]
 
@@ -921,6 +950,7 @@ def _kommuner(pages: _Pages, areas: list[dict[str, Any]], figures: dict[str, lis
             *_meetings(whole or {}, names[code]),
             *(_economy_and_residents(pages, whole, names[code]) if whole else []),
             *_preparedness(pages, here, whole.get("outlook") or [], names[code]),
+            *_hazard(pages, here, whole.get("outlook") or [], names[code]),
             *_climate(pages, here, whole.get("outlook") or [], names[code]),
             *_health(whole.get("outlook") or [], names[code]),
             *_local(pages, here, code, names[code]),
@@ -1816,18 +1846,70 @@ def _built(pages: _Pages) -> None:
         ul([a(f"{docs}/architecture.md", "Teknisk beskrivelse, med testen av databasene") + " (på engelsk)", a("https://github.com/yazzamanz/opengovernancelab", "Koden på GitHub")])], (), "slik-er-det-bygget")
 
 
+# The plain intro (issue #1330): the first thing in <body>, so that a tool that reads only the first few thousand bytes of a page learns what the
+# site is and where its plain pages and data are. Hidden from the first moment where scripts run, so that a reader in a browser never sees it
+# flash by, and shown again only if the page's style never comes (ogl_publish.portal GUARD), with the line "lost".
+INTRO_HEAD = '<script>document.documentElement.classList.add("js")</script><style>.js #plain-front { display: none }</style>'
+INTRO = {
+    "nb": {"what": "Forvaltningstvilling Norge er en åpen kunnskapsgraf over norske lover og sentrale forskrifter, med kommunenes tjenester, kostnad og brukere. "
+                   "Et privat initiativ, ikke en offentlig tjeneste.",
+           "plain": "Innholdet som vanlige sider, som kan leses uten JavaScript", "tools": "For KI-assistenter og verktøy", "data": "Dataene",
+           "build": "kildene, lisensene og datoene", "and": "og", "documents": "alle lover og forskrifter", "rest": "llms.txt nevner resten av filene.",
+           "lost": "Siden fikk ikke hentet utseendet sitt. Last siden på nytt, eller les innholdet på de vanlige sidene."},
+    "en": {"what": "Forvaltningstvilling Norge is an open knowledge graph over Norwegian laws and central regulations, with the services of the municipalities, their cost and their users. "
+                   "A private initiative, not a public service.",
+           "plain": "The content as plain pages that need no JavaScript, in Norwegian", "tools": "For AI assistants and tools", "data": "The data",
+           "build": "the sources, licences and dates", "and": "and", "documents": "every law and regulation", "rest": "llms.txt names the other files.",
+           "lost": "The page could not fetch its style. Reload the page, or read the content on the plain pages."},
+}
+
+
+def intro(top: str = "", language: str = "nb") -> list[str]:
+    """The intro's lines, for a page ``top`` away from the root ("" or "../"): what the site is, and the links to the plain pages, llms.txt and the data."""
+    said = INTRO[language]
+    return [p(escape(said["what"])), f'<p class="if-bare" role="alert">{escape(said["lost"])}</p>',
+            p(escape(said["plain"]), ": ", a(f"{top}{FOLDER}/index.html", f"{FOLDER}/index.html"), ". ", escape(said["tools"]), ": ", a(f"{top}llms.txt", "llms.txt"), ". ",
+              escape(said["data"]), ": ", a(f"{top}data/build.json", "data/build.json"), f" ({escape(said['build'])}) {said['and']} ",
+              a(f"{top}data/documents.json", "data/documents.json"), f" ({escape(said['documents'])}). ", escape(said["rest"]))]
+
+
 def front(page: str) -> str:
-    """The portal page with the way to the plain pages in its own markup, where a tool that runs no script finds it."""
-    head = (f'<link rel="alternate" type="text/html" href="{FOLDER}/index.html" title="Innholdet som vanlige sider" id="plain-pages">\n'
-            # Hidden from the first moment where scripts run, so that a reader in a browser never sees it flash by; core.js takes it away.
-            '<script>document.documentElement.classList.add("js")</script><style>.js #plain-front { display: none }</style>')
-    main = "\n".join(['<div id="plain-front">', "<h1>Forvaltningstvilling Norge</h1>",
-                      p("En åpen kunnskapsgraf over norske lover og sentrale forskrifter, kommunenes tjenester, kostnad og brukere. Et privat initiativ, ikke en offentlig tjeneste."),
-                      p("Menyen over trenger JavaScript. Hovedinnholdet står også på vanlige sider som kan leses uten:"),
+    """The portal page with the way to the plain pages in its own markup, first in <body>, where a tool that runs no script finds it."""
+    head = f'<link rel="alternate" type="text/html" href="{FOLDER}/index.html" title="Innholdet som vanlige sider" id="plain-pages">\n' + INTRO_HEAD
+    main = "\n".join(['<div id="plain-front" class="wrap">', "<h1>Forvaltningstvilling Norge</h1>", *intro(),
+                      p("Menyen trenger JavaScript. Hovedinnholdet står også på vanlige sider som kan leses uten:"),
                       ul(a(f"{FOLDER}/{file}", name) + f": {what}" for file, name, what in WAYS_IN),
-                      p(a(f"{FOLDER}/index.html", "Alle sidene, hva som ikke er med, og hvordan en adresse med # finnes igjen"), ". For KI-assistenter og verktøy: ", a("llms.txt", "llms.txt"), "."),
+                      p(a(f"{FOLDER}/index.html", "Alle sidene, hva som ikke er med, og hvordan en adresse med # finnes igjen"), "."),
                       p("Fikk du en adresse med # og kom hit? Da står innholdet på en av de vanlige sidene. " + LEADS_TO), "</div>"])
-    return page.replace(HEAD_MARK, head).replace(MAIN_MARK, MAIN_MARK.replace("></main>", f">{main}</main>"))
+    if HEAD_MARK not in page:  # a site of one page of its own, made for a test, has no place for it
+        return page
+    if page.count(HEAD_MARK) != 1 or page.count(BODY_MARK) != 1:
+        raise PlainPageError("the portal page has no single place for the plain intro")
+    return page.replace(HEAD_MARK, head).replace(BODY_MARK, BODY_MARK + main + "\n")
+
+
+def front_of_twin(page: str, language: str = "nb", translated: tuple[str, str | None] | None = None) -> str:
+    """A page of /tvilling/ with the plain intro first in <body> (issue #1330). Without scripts its app cannot start, so it and its line "Henter dataene" are hidden then,
+    and the intro, which says what the line in the app says, is not seen beside it. ``translated`` is (model, day) of a page in another language, which AI translated:
+    the intro says so where it stands, for the page's own warning is not seen where the intro is (AGENTS.md rule 4)."""
+    if page.count("</title>") != 1 or page.count("<body>\n") != 1:
+        raise PlainPageError("a page of /tvilling/ has no single place for the plain intro")
+    # The page's own style takes every margin away, so the intro gets room of its own to be read in.
+    head = INTRO_HEAD.replace("</style>", " html:not(.js) :is(#app, #load) { display: none } #plain-front { max-width: 60rem; padding: 1rem } #plain-front p { margin: 0 0 .75rem }</style>")
+    mark = [p(escape(f"The English on this page is an unofficial translation by AI. Not validated. "
+                     f"The page's texts were translated by {translated[0]}, {day(translated[1])}."))] if translated else []
+    main = "\n".join(['<div id="plain-front">', "<h1>Forvaltningstvilling Norge</h1>", *mark, *intro("../", language), "</div>"])
+    return page.replace("</title>", "</title>\n" + head, 1).replace("<body>\n", "<body>\n" + main + "\n", 1)
+
+
+def add_to_sitemap(out: Path, paths: Iterable[str]) -> None:
+    """Addresses written after the plain pages, such as ``llms.txt`` and ``tvilling/`` (issue #1330), put at the end of ``sitemap.xml``. Without one, nothing is done."""
+    path = out / "sitemap.xml"
+    if not path.is_file():
+        return
+    text = path.read_text("utf-8")
+    base = re.search(r"<loc>([^<]*/)</loc>", text)[1]  # the first address is the root
+    path.write_text(text.replace("</urlset>\n", "".join(f"<url><loc>{escape(base + x)}</loc></url>\n" for x in paths) + "</urlset>\n"), "utf-8")
 
 
 def not_found() -> str:
@@ -1839,6 +1921,11 @@ def not_found() -> str:
         '<link rel="icon" href="/favicon.svg" type="image/svg+xml">', "<title>Vi fant ikke siden – Forvaltningstvilling Norge</title>", f"<style>{STYLE}</style>", "</head>", "<body>", "<nav>" + a("/", "Forvaltningstvilling Norge") + "</nav>", "<main>", "<h1>Vi fant ikke siden</h1>",
         p("Adressen finnes ikke på portalen. Den kan være skrevet feil, eller siden kan ha fått en ny adresse."), ul(a(there, name) + f": {what}" for there, name, what in ways),
         "</main>", "</body>", "</html>", ""])
+
+
+def twin(name: str) -> str:
+    """``kommune/0301.html`` -> ``kommune/0301.md``: the Markdown twin of a plain page (issue #1331)."""
+    return name[: -len(".html")] + ".md"
 
 
 def write(out: Path, site_url: str | None = None) -> int:
@@ -1870,9 +1957,9 @@ def write(out: Path, site_url: str | None = None) -> int:
     if site_url:
         base = site_url.rstrip("/")
         robots += f"\nSitemap: {base}/sitemap.xml\n"
-        places = [f"{base}/", *(f"{base}/{FOLDER}/{name}" for name in sorted(pages.anchors))]
+        places = [f"{base}/", *(f"{base}/{FOLDER}/{name}" for name in sorted(pages.anchors)), *(f"{base}/{FOLDER}/{twin(name)}" for name in sorted(pages.anchors))]
         (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                          + "".join(f"<url><loc>{escape(x)}</loc></url>\n" for x in places) + "</urlset>\n", "utf-8")
     (out / "robots.txt").write_text(robots, "utf-8")
     (out / "404.html").write_text(not_found(), "utf-8")
-    return len(pages.anchors) + 3 + bool(site_url)
+    return 2 * len(pages.anchors) + 3 + bool(site_url)  # each page and its Markdown twin
