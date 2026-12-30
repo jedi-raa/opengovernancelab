@@ -39,6 +39,24 @@ const sameAct = (a, b) => !!a && !!b && a.replace(/^law\//, "lov/") === b.replac
       : from
         ? "Gjelder fra " + dn(from) + "."
         : "";
+/* An adopted rule that by its own text repeals this one (issue #1303): a row of the text's rp. Gives its key, its heading and what is known of the day.
+   The day is the one in the header of the new rule; where it has none, the decree on its entry into force, which may set only a part of it in force. */
+const successor = (r) => {
+  const law = r.id.startsWith("law:"),
+    decree = r.in_force_next ? null : r.in_force_decree,
+    day = r.in_force_next || decree?.date,
+    ahead = !day || num(day) > TODAY,
+    part = decree && (decree.in_part ? "Deler av den" : "Hele eller deler av den"),
+    says = part ? part + (ahead ? " begynner å gjelde " : " begynte å gjelde ") : ahead ? "Den begynner å gjelde " : "Den begynte å gjelde ";
+  return {
+    key: (law ? "l" : "f") + r.id.slice(r.id.indexOf(":") + 1),
+    name: r.short_title || r.title,
+    head: law ? "En ny lov opphever denne" : "En ny forskrift opphever denne",
+    own: law ? "Det står i teksten til den nye loven." : "Det står i teksten til den nye forskriften.",
+    when: day ? says + dn(day) + "." : "Dagen den begynner å gjelde, er ikke fastsatt.",
+    ahead,
+  };
+};
 /* Each kind gives: the row it belongs to, its surface, the word for its kind, the first link, and its tabs [id, name, count, nodes] */
 const WT2 = {
   async law(x) {
@@ -151,7 +169,9 @@ const WT2 = {
         o ? storting(o, L.p[a[1]]) : null,
       );
     });
-    const nl = nextLaw(i);
+    const by = (L.rp || []).map(successor),
+      same = nextLaw(i),
+      nl = same && !by.some((b) => docOf(b.key) === same[0]) ? same : null; // the one that says itself that it repeals this law is told of once
     const first = L.o[(isLaw ? "lov/" : "forskrift/") + x.k.slice(1)],
       orig = first
         ? el(
@@ -244,9 +264,21 @@ const WT2 = {
         [
           "kommer",
           "Det som kommer",
-          L.k.length + (nl ? 1 : 0),
-          com.length || nl
+          L.k.length + by.length + (nl ? 1 : 0),
+          com.length || nl || by.length
             ? [
+                by.map((b) =>
+                  el(
+                    "article",
+                    { class: "ev now" },
+                    el("h3", {}, b.head),
+                    el("p", {}, docOf(b.key) == null ? el("span", { lang: langOf(b.name) }, b.name) : rowLink(docRow(docOf(b.key)))),
+                    el("p", {}, b.own + " " + b.when),
+                    b.ahead && L.st === "in_force"
+                      ? el("p", { class: "soft" }, isLaw ? "Til da gjelder loven du ser på nå." : "Til da gjelder forskriften du ser på nå.")
+                      : null,
+                  ),
+                ),
                 nl
                   ? el(
                       "article",
