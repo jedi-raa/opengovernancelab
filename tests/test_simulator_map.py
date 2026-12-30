@@ -170,6 +170,18 @@ def test_a_figure_said_to_be_known_stands_in_the_words_of_the_source(text, passa
     assert {f.split(": ")[1].split(" ")[0] for f in simulator.map_faults(rows) if "is said to be known" in f} == missing
 
 
+def test_a_front_page_is_a_source_only_where_its_own_words_are_given():
+    known = {**_first(ROWS, "challenge")["known"][0], "links": [{"words": "Et firma", "url": "https://example.org/"}]}
+    link = known["links"][0]
+    assert simulator._linked(link, front=True) and not simulator._linked(link)
+    rows = copy.deepcopy(ROWS)
+    row = _first(rows, "challenge")
+    row["known"][0] = known
+    assert not [f for f in simulator.map_faults(rows) if f.startswith(row["id"])]
+    known["passages"] = []
+    assert any("known without a source" in f for f in simulator.map_faults(rows))
+
+
 class Whole:
     """The two tables the laws are looked up in, with the Constitution as every whole build has it."""
 
