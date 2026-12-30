@@ -1,0 +1,502 @@
+{
+ "state": "unread",
+ "rests_on": "older",
+ "council_unread": {
+  "read": "kommunestyrets økonomiplan fra desember i fjor og kommunens rapport fra høsten",
+  "dated": "2026-10-03"
+ },
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Rendalen har store sparepenger. Men regningen for vann og avløp er ikke med i planen ennå.",
+  "facts": [
+   "key:free_reserve:2025",
+   "r-storre",
+   "r-titalls"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Disposisjonsfondet er {key:free_reserve:2025} prosent av inntektene, mot {land:free_reserve:2025} prosent i landet. Kommunen meldte i oktober 2026 at helse og oppvekst bruker mer enn budsjettet, men at andre inntekter dekker det.",
+   "facts": [
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "r-merforbruk",
+    "r-dekker"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Kommunen håper å bli ferdig med planen for vann og avløp senest tidlig i 2027. Utkastet viser behov for store investeringer, som betales gjennom gebyrene. Gebyrene for både vann og avløp er høyere enn i landet fra før.",
+   "facts": [
+    "r-vaplan",
+    "r-titalls",
+    "r-selvkost",
+    "gebyr",
+    "vanngebyr"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "SSB venter {diff:80+:2026:2030} flere innbyggere på 80 år og eldre i 2030. Dere må velge hvor omsorgen skal ligge i en kommune med lange avstander.",
+   "facts": [
+    "diff:80+:2026:2030",
+    "r-bil"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "En plan for vann og avløp er på vei",
+   "when": "Ventet ved årsskiftet eller tidlig i 2027",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen skrev i høst at den håper å bli ferdig med planen i 2026 eller tidlig i 2027. Å oppgradere et renseanlegg vil koste flere titalls millioner kroner.",
+    "facts": [
+     "r-vaplan",
+     "r-titalls"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Pengene i økonomiplanen er til mindre tiltak. De store kommer når planen er vedtatt.",
+    "facts": [
+     "r-storre"
+    ]
+   }
+  },
+  {
+   "title": "Demensavdelingen bygges om",
+   "when": "Oppstart ventet høsten 2026",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Avdelingen skal få større fellesarealer. Kommunestyret ba om at det vurderes hvordan bygget kan passe hvis dere trenger flere plasser senere. Tre firmaer hadde gitt pris i høst.",
+    "facts": [
+     "r-demens",
+     "r-fleks",
+     "r-tilbud"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Ombyggingen på Otnes, med legekontor og helsestasjon, må vente. Kommunen vil starte med demensavdelingen først.",
+    "facts": [
+     "r-otnes"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-03",
+   "fact": {
+    "kind": "fakta",
+    "text": "Et utvalg mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse- og omsorgstjenestene. Det anbefaler også å flytte legevakt til spesialisthelsetjenesten.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Rendalen har {pop:all:2026} innbyggere og store sparepenger. Et svar bør si hva dere klarer alene, og hva dere trenger andre til.",
+    "facts": [
+     "pop:all:2026",
+     "key:free_reserve:2025",
+     "nou12"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Kommunen og SSB er uenige om folketallet",
+   "kind": "analyse",
+   "text": "SSB venter {diff:all:2026:2030} flere innbyggere i 2030. Kommunen bruker tall fra Telemarksforsking, som venter færre hvert år. Kommunen mener de treffer bedre, men flyktninger fra Ukraina er ikke med. Blir dere færre, kan nye rør og bygg få færre å dele regningen på.",
+   "facts": [
+    "diff:all:2026:2030",
+    "r-telemark",
+    "r-telemarktall",
+    "r-ukraina",
+    "r-selvkost"
+   ]
+  },
+  {
+   "title": "Rensekravet nås ikke for mange",
+   "kind": "analyse",
+   "text": "En større andel av innbyggerne enn i landet hører til anlegg der rensekravet ikke er oppfylt. Andelen er også høyere enn i 2024. Kommunen skrev at den så ut til å klare kravene bedre i 2026. Tallet for fornyede avløpsledninger er null.",
+   "facts": [
+    "ikkerens",
+    "r-rens",
+    "ror"
+   ]
+  },
+  {
+   "title": "Mye av tiden i hjemmesykepleien går til kjøring",
+   "kind": "analyse",
+   "text": "De ansatte bruker nesten halve arbeidstiden i bil. For hver innbygger på 80 år og eldre er det {per80:2026} innbyggere fra 19 til 66 år nå. SSB venter {per80:2030} i 2030. Da kan tiden i bilen bli vanskeligere å unnvære.",
+   "facts": [
+    "r-bil",
+    "per80:2026",
+    "per80:2030"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvem skal betale for vann og avløp, og når?",
+   "when": "Når planen kommer til kommunestyret",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen har regnet med at gebyrene stiger klart fram til 2030. Den skriver at de store tiltakene først kommer når planen er vedtatt.",
+    "facts": [
+     "r-gebyrvekst",
+     "r-storre"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Ta arbeidet i trinn, og vis gebyret for hvert trinn",
+     "gives": "Kan gi innbyggerne en jevnere og mer synlig økning.",
+     "costs": "Det tar lenger tid før utslippene blir mindre.",
+     "facts": [
+      "r-titalls",
+      "r-gebyrvekst"
+     ]
+    },
+    {
+     "field": "Miljø",
+     "title": "Ta renseanlegget med størst utslipp først",
+     "gives": "Kan gi renere vann i vassdragene tidligere.",
+     "costs": "Gebyret kan øke mye på kort tid.",
+     "facts": [
+      "r-titalls",
+      "ikkerens"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Del drift og fagfolk med nabokommuner",
+     "gives": "Kan gi flere fagfolk og færre feil.",
+     "costs": "Kommunen bestemmer mindre selv, og avtaler tar tid.",
+     "facts": [
+      "r-titalls"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal omsorgen nå fram når avstandene er lange?",
+   "when": "I arbeidet med neste økonomiplan",
+   "why": {
+    "kind": "analyse",
+    "text": "Helse og omsorg ventet et merforbruk på minst to millioner kroner i 2026. Kommunen skriver at den må samle tjenestene mer.",
+    "facts": [
+     "r-merforbruk",
+     "r-samle"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bolig",
+     "title": "Bygg omsorgsboliger samlet, nær sykehjemmet",
+     "gives": "Kan gi mindre kjøring og mer tid hos den enkelte.",
+     "costs": "Noen må flytte fra grenda si, og byggingen koster.",
+     "facts": [
+      "r-samle",
+      "r-bil"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Bruk varsling og videosamtaler der kjøringen er lengst",
+     "gives": "Kan spare reiser og la folk bo hjemme lenger.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "r-bil",
+      "r-velferd"
+     ]
+    },
+    {
+     "field": "Rekruttering",
+     "title": "Bruk mer av sparepengene på å beholde fagfolk",
+     "gives": "Kan gi flere faste ansatte. Kommunestyret har alt en ordning å bygge på.",
+     "costs": "Virkningen er usikker, og fondet blir mindre.",
+     "facts": [
+      "r-kompetanse"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvilke regler skal gjelde for KI og persondata?",
+   "when": "Innen september 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kontrollutvalget ber kommunestyret om rammer for kunstig intelligens og bedre oppfølging av informasjonssikkerhet. Det vil ha en rapport innen 1. september 2027.",
+    "facts": [
+     "r-ki",
+     "r-kifrist"
+    ]
+   },
+   "options": [
+    {
+     "field": "Styring",
+     "title": "Vedta korte regler nå, og bygg dem ut senere",
+     "gives": "Kan gi ansatte klare svar raskt.",
+     "costs": "Korte regler dekker ikke alt.",
+     "facts": [
+      "r-ki"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Lag felles regler med de andre eierne av FARTT IKT",
+     "gives": "Kan spare arbeid og gi likt nivå.",
+     "costs": "Det tar lenger tid når flere skal bli enige.",
+     "facts": [
+      "r-ki",
+      "r-fartt"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi fant ikke budsjettet for 2027 på kommunens sider. Teksten bygger på planen fra desember 2025 og rapporter fra høsten 2026.",
+  "Vi vet ikke om planen for vann og avløp er vedtatt, eller hva hele regningen blir.",
+  "Vi har ikke sett om kommunestyret har behandlet saken fra kontrollutvalget."
+ ],
+ "own_facts": {
+  "r-merforbruk": {
+   "source": "u-tert",
+   "statement": "Kommunen ventet i oktober 2026 et merforbruk på minst to millioner kroner i helse og omsorg og minst én million i oppvekst.",
+   "quotes": [
+    "For Helse og omsorg er årsprognose definert til minimum 2 MNOK i merforbruk, mens det for Oppvekst er minimum 1 MNOK i merforbruk."
+   ]
+  },
+  "r-dekker": {
+   "source": "u-tert",
+   "statement": "Merinntekter og lavere kostnader på sentrale områder dekker merforbruket.",
+   "quotes": [
+    "Sentrale inntektsområder har prognose på merinntekt eller mindrekostnader, og dette kompenserer for det merforbruk som er oppstått pr 2. tertial."
+   ]
+  },
+  "r-vaplan": {
+   "source": "u-inv26",
+   "statement": "Kommunen håpet høsten 2026 å bli ferdig med planen for vann og avløp i 2026 eller tidlig i 2027.",
+   "quotes": [
+    "Det jobbes med gjennomgangen på utkastet til VA plan, håper og kunne lande den 2026 eller tidlig 2027."
+   ]
+  },
+  "r-tilbud": {
+   "source": "u-inv26",
+   "statement": "Tre firmaer hadde gitt pris på utbyggingen av demensavdelingen. Oppstart var ventet etter tildeling i slutten av september 2026.",
+   "quotes": [
+    "3 stk har lagt inn pris, avklaring og tildeling vil bli utført i slutten av september. Oppstart umidelbart etterpå."
+   ]
+  },
+  "r-otnes": {
+   "source": "u-inv26",
+   "statement": "Ombyggingen på Otnes er ikke i gang. Kommunen vil starte utbyggingen av demensavdelingen først.",
+   "quotes": [
+    "Ombygging H&O Otnes (kontorlokaler, legekontor, helsestasjon m.m.)",
+    "ikke i gangsat enda, må få startet opp utbygging av demensavdeling først."
+   ]
+  },
+  "r-titalls": {
+   "source": "u-gebyr",
+   "statement": "Planen for vann og avløp viser behov for store investeringer. Å oppgradere et renseanlegg vil kreve flere titalls millioner kroner.",
+   "quotes": [
+    "Denne viser behov for store investeringer skal vi klare utfordringer med kapasitet og miljøkrav for fremtiden, en oppgradering av et renseanlegg vil kreve investeringer til flere titalls millioner."
+   ]
+  },
+  "r-selvkost": {
+   "source": "u-gebyr",
+   "statement": "Kommunen skriver at investeringer i vann og avløp kommer inn i selvkostregnskapet og gir høyere priser for innbyggerne.",
+   "quotes": [
+    "kostnader som vil komme inn i selvkostregnskapet og derav gi økte priser til innbyggerne"
+   ]
+  },
+  "r-gebyrvekst": {
+   "source": "u-gebyr",
+   "statement": "Kommunen har laget en prognose der samlede gebyrer øker med over sju tusen kroner fra 2025 til 2030 for en vanlig bolig.",
+   "quotes": [
+    "Dersom prognosen inntreffer vil en da ha gebyrer på ca kr. 38 200 pr år i 2030 mot ca kr 30 900 pr 2025."
+   ]
+  },
+  "r-storre": {
+   "source": "u-inv",
+   "statement": "Pengene i økonomiplanen er til mindre tiltak. Større tiltak kommer når planen er vedtatt og prosjektert.",
+   "quotes": [
+    "er mindre oppgraderingstiltak som avdekkes i løpende drift. Større investeringstiltak vil fremmes i planperioden når plan er vedtatt og tiltakene er prosjektert."
+   ]
+  },
+  "r-demens": {
+   "source": "u-inv",
+   "statement": "Fellesarealene ved demensavdelingen skal utvides.",
+   "quotes": [
+    "Utvidelse av fellesarealer tilknyttet demensavdelingen: kjøkken, spisestue vinterhage og aktivitetsrom"
+   ]
+  },
+  "r-velferd": {
+   "source": "u-inv",
+   "statement": "Økonomiplanen har penger til velferdsteknologi hvert år.",
+   "quotes": [
+    "Midler til løpende utvikling av velferdsteknologi innen Helse og omsorg og de ulike tjenesteområdene."
+   ]
+  },
+  "r-fleks": {
+   "source": "u-vedtak",
+   "statement": "Kommunestyret ba i desember 2025 om at det vurderes hvordan demensavdelingen kan bygges så den kan få flere plasser.",
+   "quotes": [
+    "Det vurderes hvordan en utbygging kan gjøres fleksibel i forhold til et framtidig behov om flere plasser."
+   ]
+  },
+  "r-kompetanse": {
+   "source": "u-vedtak",
+   "statement": "Kommunestyret satte av inntil én million kroner i året til å beholde og utvikle kritisk kompetanse. Pengene tas fra disposisjonsfondet.",
+   "quotes": [
+    "Det settes av inntil kr 1 million årlig i økonomiplanperioden til tiltak for å beholde og videreutvikle kritisk kompetanse. Tas av disposisjonsfondet."
+   ]
+  },
+  "r-telemark": {
+   "source": "u-folk",
+   "statement": "Kommunen bruker framskrivinger fra Telemarksforsking fordi de har vist seg å treffe bedre enn SSBs.",
+   "quotes": [
+    "Rendalen kommune har i senere år benyttet befolkningsprognoser utarbeidet av Telemarksforskning da disse har vist seg å treffe bedre på underliggende demografiske trender enn hva SSB sine prognoser har gjort."
+   ]
+  },
+  "r-telemarktall": {
+   "source": "u-folk",
+   "statement": "Framskrivingen kommunen bruker, viser færre innbyggere hvert år fra 2025 til 2035.",
+   "quotes": [
+    "| 2025 | 2026 | 2027 | 2028 | 2029 | 2030 | 2031 | 2032 | 2033 | 2034 | 2035",
+    "Total | 1 846 | 1 718 | 1 706 | 1 682 | 1 668 | 1 650 | 1 643 | 1 623 | 1 599 | 1 582 | 1 567"
+   ]
+  },
+  "r-ukraina": {
+   "source": "u-folk",
+   "statement": "Innbyggertallet har økt de siste årene fordi kommunen har bosatt flyktninger fra Ukraina. Det er ikke med i framskrivingen fra Telemarksforsking.",
+   "quotes": [
+    "kommunens innbyggertall har økt vesentlig i de siste tre årene grunnet bosetting av ukrainske flyktninger, og dette er ikke med i Telemarksforskning sine langsiktige prognoser."
+   ]
+  },
+  "r-fartt": {
+   "source": "u-kpmg",
+   "statement": "FARTT IKT eies av Folldal, Alvdal, Rendalen, Tolga og Tynset.",
+   "quotes": [
+    "FARTT IKT IKS er et interkommunalt selskap som eies av kommunene Folldal, Alvdal, Rendalen, Tolga og Tynset"
+   ]
+  },
+  "r-rens": {
+   "source": "u-drift",
+   "statement": "Kommunen skrev i desember 2025 at den så ut til å klare rensekravene bedre i 2026.",
+   "quotes": [
+    "Det ser ut som vi i 2026 kan klare å ivareta rensekravene på en bedre måte."
+   ]
+  },
+  "r-bil": {
+   "source": "u-helse",
+   "statement": "De ansatte i hjemmesykepleien bruker nesten halve arbeidstiden i bil.",
+   "quotes": [
+    "Bosettingsmønsteret i kommunen gir store reiseavstander og kartlegging av arbeidstid og bruk av denne, viser at de ansatte bruker nesten 50% av sin arbeidstid i bil"
+   ]
+  },
+  "r-samle": {
+   "source": "u-helse",
+   "statement": "Kommunen skriver at den trenger å samle tjenestene, for eksempel ved å samle omsorgsboliger.",
+   "quotes": [
+    "Vi ser også at vi trenger å samle tjenesteytingen, f.eks ved å samle omsorgsboliger/ HDO- boliger slik at vi kan yte mer til flere på mindre område."
+   ]
+  },
+  "r-ki": {
+   "source": "u-kontroll",
+   "statement": "Kontrollutvalget ber kommunestyret om å kreve bedre oppfølging av informasjonssikkerhet og personvern, og rammer for bruk av kunstig intelligens.",
+   "quotes": [
+    "Styrke systematisk oppfølging av informasjonssikkerhet og personvern",
+    "Fastsette rammer for bruk av kunstig intelligens"
+   ]
+  },
+  "r-kifrist": {
+   "source": "u-kontroll",
+   "statement": "Kontrollutvalget vil ha en skriftlig og muntlig rapport innen 1. september 2027.",
+   "quotes": [
+    "muntlig om oppfølgingen av kommunestyrets vedtak innen den 1. september 2027."
+   ]
+  }
+ },
+ "own_sources": {
+  "u-tert": {
+   "publisher": "Rendalen kommune",
+   "title": "Regnskapsrapportering for andre tertial 2026, saksframlegg 3. oktober 2026, lagt ut av kontrollutvalgets sekretariat",
+   "url": "https://www.konsek.no/wp-content/uploads/2025/11/0029-Vedlegg-Regnskapsrapportering-2.pdf",
+   "read_on": "2026-12-30"
+  },
+  "u-inv26": {
+   "publisher": "Rendalen kommune",
+   "title": "Rapport for andre tertial 2026, investeringer",
+   "url": "https://pub.framsikt.net/2026/rendalen/mr-202608-tertialsrapporteringrendalenkommune2tertial2026#/generic/summary/invstmainchap",
+   "read_on": "2026-12-30"
+  },
+  "u-gebyr": {
+   "publisher": "Rendalen kommune",
+   "title": "Økonomiplan 2026–2029, vedtatt i kommunestyret 18. desember 2025, gebyrbelagte tjenester",
+   "url": "https://pub.framsikt.net/2026/rendalen/bm-2026-rendalenkommuneokonomiplan26-29_vedtatt_i_ks#/generic/summary/97c189cb-2f18-4054-b114-867175dff905-cn",
+   "read_on": "2026-12-30"
+  },
+  "u-inv": {
+   "publisher": "Rendalen kommune",
+   "title": "Økonomiplan 2026–2029, vedtatt i kommunestyret 18. desember 2025, investeringer",
+   "url": "https://pub.framsikt.net/2026/rendalen/bm-2026-rendalenkommuneokonomiplan26-29_vedtatt_i_ks#/generic/summary/investmentplan",
+   "read_on": "2026-12-30"
+  },
+  "u-vedtak": {
+   "publisher": "Rendalen kommune",
+   "title": "Økonomiplan 2026–2029, budsjettvedtak 18. desember 2025",
+   "url": "https://pub.framsikt.net/2026/rendalen/bm-2026-rendalenkommuneokonomiplan26-29_vedtatt_i_ks#/generic/summary/budprp",
+   "read_on": "2026-12-30"
+  },
+  "u-folk": {
+   "publisher": "Rendalen kommune",
+   "title": "Økonomiplan 2026–2029, befolkningsutvikling",
+   "url": "https://pub.framsikt.net/2026/rendalen/bm-2026-rendalenkommuneokonomiplan26-29_vedtatt_i_ks#/generic/summary/popstat",
+   "read_on": "2026-12-30"
+  },
+  "u-drift": {
+   "publisher": "Rendalen kommune",
+   "title": "Økonomiplan 2026–2029, plan, næring og drift",
+   "url": "https://pub.framsikt.net/2026/rendalen/bm-2026-rendalenkommuneokonomiplan26-29_vedtatt_i_ks#/budsa/orgstructuremain/4",
+   "read_on": "2026-12-30"
+  },
+  "u-helse": {
+   "publisher": "Rendalen kommune",
+   "title": "Økonomiplan 2026–2029, helse og omsorg",
+   "url": "https://pub.framsikt.net/2026/rendalen/bm-2026-rendalenkommuneokonomiplan26-29_vedtatt_i_ks#/budsa/orgstructuremain/2",
+   "read_on": "2026-12-30"
+  },
+  "u-kpmg": {
+   "publisher": "KPMG",
+   "title": "Forvaltningsrevisjon av IKT-sikkerhet og eierskap i FARTT IKT, Rendalen kommune, november 2026",
+   "url": "https://www.konsek.no/wp-content/uploads/2025/11/0003-Vedlegg-Rapport-IKT-sikkerhet-og-eierskap-til-FARTT-IKT-IKS.pdf",
+   "read_on": "2026-12-30"
+  },
+  "u-kontroll": {
+   "publisher": "Konsek Trøndelag",
+   "title": "Møteprotokoll fra kontrollutvalget i Rendalen 7. desember 2026",
+   "url": "https://www.konsek.no/wp-content/uploads/2025/11/Moteprotokoll-Kontrollutvalgets-mote-07.12.2026-1.pdf",
+   "read_on": "2026-12-30"
+  }
+ }
+}

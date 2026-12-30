@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "council",
  "written_on": "2026-12-30",
  "generated_by": {
@@ -17,7 +17,7 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "Kommunestyret vedtok budsjettet 14. desember 2026. Det la tilbake penger på tiltaket om å avvikle Østby barnehage fra 2028, og senket eiendomsskatten litt mot forslaget. Kommunen ventet i november et klart pluss for 2026.",
+   "text": "Kommunestyret vedtok budsjettet 14. desember 2026. Det la tilbake penger på tiltaket om å avvikle Østby barnehage fra 2028, og regnet med litt mindre eiendomsskatt enn forslaget. Økonomisjefen ventet i november et klart pluss for 2026.",
    "facts": [
     "y-vedtak",
     "y-ostby",
@@ -27,10 +27,11 @@
   },
   {
    "kind": "analyse",
-   "text": "Sparepengene var tomme, og et merforbruk fra 2024 måtte dekkes inn. For 2027 budsjetterer dere med et resultat litt under egen minstegrense på én prosent. I planen er gjelden per innbygger over kommunens eget mål.",
+   "text": "Sparepengene var tomme, og et merforbruk fra 2024 måtte dekkes inn. For 2027 budsjetterer dere med et resultat litt under kommunens mål på én prosent. I planen er sparepengene over målet i 2030, men gjelden per innbygger er også over sitt mål.",
    "facts": [
     "y-tomt",
     "y-resultat",
+    "y-fond",
     "y-gjeld"
    ]
   },
@@ -45,21 +46,22 @@
  ],
  "changes": [
   {
-   "title": "Boligene på Østhagen skal planlegges på nytt",
+   "title": "Østhagen skal få en samlet skisse",
    "when": "Skisse innen 1. mai 2027",
    "status": "pågår",
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kommunestyret vil ha en samlet skisse for Østhagen innen 1. mai 2027. Planen har penger til boliger for over tre hundre millioner kroner, det meste fra 2028.",
+    "text": "Kommunestyret vil ha en samlet skisse for Østhagen innen 1. mai 2027. Planen har over tre hundre millioner kroner til boliger der, det meste fra 2028. Kommunen venter at rundt hundre millioner dekkes av tilskudd, momskompensasjon og oppgjør etter en brann.",
     "facts": [
      "y-skisse",
-     "y-osthagen"
+     "y-osthagen",
+     "y-tilskudd"
     ]
    },
    "here": {
     "kind": "analyse",
-    "text": "Kommunen sier at boliger med heldøgns omsorg mangler i dag. Driftsutgiftene er ikke regnet inn ennå. Be om dem sammen med skissen.",
+    "text": "Kommunen sier at boliger med heldøgns omsorg mangler i dag. Husleie og drift er i hovedsak ikke lagt inn ennå.",
     "facts": [
      "y-heldogn",
      "y-drift"
@@ -73,10 +75,11 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kommunen skriver at anlegget er belastet og må utvides. Beløpet i planen er lagt inn for å vise behovet. Et endelig vedtak krever en plan for hele finansieringen.",
+    "text": "Kommunen skriver at anlegget er belastet og må utvides. Prosjektet er ført med over tre hundre og seksti millioner kroner i alt, for å vise behovet. Et endelig vedtak krever en plan for hele finansieringen.",
     "facts": [
      "y-rens",
-     "y-renspenger"
+     "y-renspenger",
+     "y-rensum"
     ]
    },
    "here": {
@@ -101,10 +104,11 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Budsjettet for 2027 bruker over tolv millioner kroner fra skogen. Hvis uttaket går ned, må andre inntekter eller kutt dekke det.",
+    "text": "Budsjettet for 2027 bruker over tolv millioner kroner fra skogen. Planen har alt lagt inn mindre fra 2028. Går uttaket enda mer ned, må andre inntekter eller kutt dekke det.",
     "facts": [
      "y-skogkr",
-     "y-skog"
+     "y-skog",
+     "y-skogplan"
     ]
    }
   },
@@ -123,7 +127,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Trysil har {pop:all:2026} innbyggere. Et svar bør si hva lang avstand betyr for legevakt og omsorg hos dere.",
+    "text": "Trysil har {pop:all:2026} innbyggere. Et svar bør si hvordan legevakt og omsorg skal fungere hos dere.",
     "facts": [
      "pop:all:2026",
      "nou12"
@@ -135,7 +139,7 @@
   {
    "title": "Planen regner med stabile inntekter, SSB med færre folk",
    "kind": "analyse",
-   "text": "Rammetilskudd og skatt står med samme beløp hvert år til 2030. Kommunen venter at folketallet holder seg stabilt i 2027. SSB venter {diff:all:2026:2030} færre innbyggere i 2030, og det kan gi lavere inntekter enn planen viser.",
+   "text": "Rammetilskudd og skatt står med samme beløp hvert år til 2030. Kommunen skriver at folketallet er noe dalende, men venter at det stabiliserer seg i 2027. SSB venter {diff:all:2026:2030} færre innbyggere i 2030, og det kan gi lavere inntekter enn planen viser.",
    "facts": [
     "y-flat",
     "y-stabil",
@@ -145,7 +149,7 @@
   {
    "title": "Gjelden er innenfor ett mål og over et annet",
    "kind": "analyse",
-   "text": "Målt mot inntektene holder planen seg så vidt under kommunens grense i 2030. Målt per innbygger er gjelden over målet både i 2027 og 2030. SSB viser at netto lånegjeld var lavere enn i landet i 2025, men planen øker den.",
+   "text": "Målt mot inntektene holder planen seg så vidt under kommunens grense i 2030. Målt per innbygger er gjelden over målet både i 2027 og 2030. SSB viser at netto lånegjeld var lavere enn i landet i 2025.",
    "facts": [
     "y-gjeldpst",
     "y-gjeld",
@@ -154,9 +158,9 @@
    ]
   },
   {
-   "title": "Færre på sykehjem, men mye penger til omsorg",
+   "title": "Lavere andel på sykehjem, men mye penger til omsorg",
    "kind": "analyse",
-   "text": "SSB viser at en mindre andel på 80 år og eldre er på institusjon enn i landet, mens omsorg tar en større del av pengene. Statsforvalteren har også hatt tilsyn, og kommunen måtte vise endret praksis innen 15. desember 2026.",
+   "text": "SSB viser at en mindre andel på 80 år og eldre er på institusjon enn i landet, mens omsorg tar en større del av pengene. Statsforvalteren har også hatt tilsyn innen helse og mestring, og kommunen måtte vise endret praksis innen 15. desember 2026.",
    "facts": [
     "inst",
     "omsorgandel",
@@ -170,7 +174,7 @@
    "when": "Senest september 2027",
    "why": {
     "kind": "analyse",
-    "text": "Kommunestyret har bedt om en langtidsplan før neste budsjett. Den bør behandles sammen med skissen for Østhagen.",
+    "text": "Kommunestyret har bedt om en langtidsplan før neste budsjett. Den henger sammen med skissen for Østhagen.",
     "facts": [
      "y-langtid",
      "y-skisse"
@@ -181,7 +185,7 @@
      "field": "Bygg",
      "title": "Bygg Østhagen i trinn, og start med boliger med heldøgns omsorg",
      "gives": "Kan gi lavere gjeld i starten og tid til å se behovet.",
-     "costs": "Samlet pris kan bli høyere, og noen må vente lenger.",
+     "costs": "Samlet pris kan bli høyere, og noen må vente.",
      "facts": [
       "y-osthagen",
       "y-gjeld"
@@ -231,8 +235,8 @@
     },
     {
      "field": "Utbygging",
-     "title": "Avtal hva hytte- og boligutbyggere skal betale før renseanlegget vedtas",
-     "gives": "Kan gi mindre lån for innbyggerne.",
+     "title": "Avtal hva utbyggere skal betale før renseanlegget vedtas",
+     "gives": "Kan gi mindre lån for kommunen.",
      "costs": "Noen prosjekter kan bli dyrere eller stoppe.",
      "facts": [
       "y-bidrag"
@@ -241,14 +245,14 @@
    ]
   },
   {
-   "title": "Hva gjør dere hvis barnetallet i grendene synker?",
+   "title": "Hva gjør dere hvis det blir færre barn i barnehagene?",
    "when": "Ved neste budsjett",
    "why": {
     "kind": "analyse",
-    "text": "Kommunestyret la tilbake penger til Østby barnehage, men økte sparingen på en lærerstilling på Innbygda skole. SSB venter {diff:1-5:2026:2030} færre barn fra 1 til 5 år i 2030.",
+    "text": "Kommunestyret la tilbake penger til Østby barnehage. Kommunedirektøren skriver at dere må ta stilling til barnehagestrukturen i planperioden. SSB venter {diff:1-5:2026:2030} færre barn fra 1 til 5 år i hele kommunen i 2030.",
     "facts": [
      "y-ostby",
-     "y-larer",
+     "y-struktur",
      "diff:1-5:2026:2030"
     ]
    },
@@ -257,15 +261,15 @@
      "field": "Oppvekst",
      "title": "Avtal på forhånd hvor få barn en barnehage kan drives med",
      "gives": "Kan gi foreldre og ansatte forutsigbarhet.",
-     "costs": "En fast grense kan ramme en grend i ett dårlig år.",
+     "costs": "En fast grense kan ramme en grend i et dårlig år.",
      "facts": [
       "y-ostby"
      ]
     },
     {
      "field": "Bosetting",
-     "title": "Knytt tomter og boliger i grendene til ledige barnehageplasser",
-     "gives": "Kan gi flere barn der det er plass.",
+     "title": "Tilby tomter og boliger der det er en barnehage å fylle",
+     "gives": "Kan gi flere barn i barnehagene i grendene.",
      "costs": "Det er usikkert om familier flytter dit.",
      "facts": [
       "y-ostby",
@@ -276,9 +280,9 @@
   }
  ],
  "unsure": [
-  "Tabellen med vedtatte tiltak lot seg ikke lese. Vi vet ikke om hele besparelsen på Østby barnehage er tatt bort, og det kan være kutt vi ikke har sett.",
+  "Tabellen med vedtatte tiltak lot seg ikke lese. Det kan være kutt vi ikke har sett.",
   "Mye tekst i det vedtatte budsjettet er kommunedirektørens fra november.",
-  "SSB og kommunen måler sparepengene ulikt for 2025. Vi har brukt kommunens egne tall."
+  "Vi vet ikke hva tilsynet fra Statsforvalteren gjaldt."
  ],
  "own_facts": {
   "y-vedtak": {
@@ -300,13 +304,6 @@
    "statement": "Kommunestyret regnet med to millioner kroner mindre i eiendomsskatt hvert år enn forslaget.",
    "quotes": [
     "Eiendomsskatt | 2 000 | 2 000 | 2 000 | 2 000"
-   ]
-  },
-  "y-larer": {
-   "source": "r-vedtak",
-   "statement": "Kommunestyret økte sparingen på en lærerstilling på Innbygda skole, også i årene etter 2027.",
-   "quotes": [
-    "Reduksjon 60 % lærer Innbygda skole 5/12 effekt 2027 | -215 | -505 | -505 | -505"
    ]
   },
   "y-sensor": {
@@ -393,7 +390,7 @@
   },
   "y-stabil": {
    "source": "r-for",
-   "statement": "Kommunen venter at innbyggertallet stabiliserer seg i 2027.",
+   "statement": "Kommunen skriver at folketallet er noe dalende i planperioden, men venter at det stabiliserer seg i 2027.",
    "quotes": [
     "Innbyggertallet i planperioden er noe dalende, men vi forventer en stabilisering i 2027 rundt 6475."
    ]
@@ -485,6 +482,45 @@
    "quotes": [
     "Tomter til kr. 1,- i Søre Osen",
     "Boligfelt på Jordet (nye tomter)"
+   ]
+  },
+  "y-fond": {
+   "source": "r-utv",
+   "statement": "I planen vokser disposisjonsfondet fra under tre prosent av inntektene i 2027 til over kommunens mål på fem prosent i 2030.",
+   "quotes": [
+    "Indikatornavn | Målsetting | Økonomiplan 2027 | Økonomiplan 2030",
+    "Disposisjonsfond i % av brutto driftsinntekter | 5,0 % | 2,8 % | 7,7 %"
+   ]
+  },
+  "y-tilskudd": {
+   "source": "r-inv",
+   "statement": "Kommunen venter at rundt hundre millioner kroner av boligene på Østhagen dekkes av tilskudd, momskompensasjon og oppgjør etter en brann.",
+   "quotes": [
+    "det er forventet en delvis finansiering via investeringstilskudd fra Husbanken, momskompensasjon, og skadeoppgjør etter brannen på til sammen kr. 103 300 000,-"
+   ]
+  },
+  "y-rensum": {
+   "source": "r-inv",
+   "statement": "Renseanlegget i Innbygda er ført med over tre hundre og seksti millioner kroner i alt. Rundt halvparten ligger i 2029 og 2030.",
+   "quotes": [
+    "Investeringsprosjekter | Samlede prosjektbeløp Brutto prosjektutgift | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30",
+    "Innbygda renseanlegg - Utredning og planleggingLenke åpnes i Sprettoppvindu | 365 000 | 0 | 0 | 15 000 | 175 000 | 190 000"
+   ]
+  },
+  "y-skogplan": {
+   "source": "r-vedtak",
+   "statement": "Planen har alt lagt inn lavere overføring fra det kommunale foretaket i 2028 og 2029 enn i 2027.",
+   "quotes": [
+    "| Regnskap 2025 | Rev. budsjett 2026 | Øk.plan 2027 | Øk.plan 2028 | Øk.plan 2029 | Øk.plan 2030",
+    "Ovf KF | -14 358 | -16 758 | -13 058 | -11 058 | -9 058 | -9 058"
+   ]
+  },
+  "y-struktur": {
+   "source": "r-forord",
+   "statement": "Kommunedirektøren skriver at Trysil i planperioden må ta stilling til barnehagestrukturen og kapasiteten i institusjonsomsorgen.",
+   "quotes": [
+    "Denne utviklingen gjør at Trysil i løpet av planperioden må ta stilling til noen grunnleggende spørsmål om framtidig tjenestestruktur.",
+    "Det gjelder blant annet barnehagestrukturen i kommunen og framtidig kapasitet innen institusjonsomsorgen."
    ]
   }
  },

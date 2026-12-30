@@ -1,0 +1,499 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "formannskapets innstilling og kommunedirektørens forslag til økonomiplan",
+  "dated": "2026-11-18"
+ },
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Formannskapet ville beholde barnehagen i Sollia. Gjelden går over kommunens egen grense.",
+  "facts": [
+   "e-sollia",
+   "e-gjeld"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Formannskapet foreslo 18. november 2026 å beholde Sollia barnehage, nattevaktene og en stilling i rus og psykisk helse. Det ville betale ved å sette av mindre til sparepengene i 2027. Kommunestyret skulle behandle saken 9. desember.",
+   "facts": [
+    "e-sollia",
+    "e-natt",
+    "e-rus",
+    "e-fondkutt",
+    "e-mote"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Kommunedirektørens forslag når ikke kommunens egne mål for resultat, gjeld og sparepenger i 2027. Formannskapets endringer gjør avstanden til målet for sparepengene større.",
+   "facts": [
+    "e-resultat",
+    "e-gjeld",
+    "e-fond",
+    "e-fondkutt"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "En felles skole for første til tiende trinn på Koppang er neste store valg. Det meste av regningen er ikke med i planen.",
+   "facts": [
+    "e-skole",
+    "e-skoleikke"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Skal skolene på Koppang bli én?",
+   "when": "Forprosjektet ventes i januar 2027",
+   "status": "uavklart",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Et forprosjekt ser på å samle barneskolen og ungdomsskolen på Koppang. Det skal gi grunnlag for en egen politisk sak. Kommunen skriver at elevtallet har falt i flere år.",
+    "facts": [
+     "e-skole",
+     "e-skolesak"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Planen har femten millioner kroner i 2028, ført som forprosjekt. Kommunen skriver at låneopptaket for 2027 ikke tar med ombygging til skolen.",
+    "facts": [
+     "e-skolepenger",
+     "e-skoleikke"
+    ]
+   }
+  },
+  {
+   "title": "Høyere eiendomsskatt",
+   "when": "Fra 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Formannskapet foreslo å sette den generelle satsen til seks promille og boligsatsen til fire. Takster som kommunen selv har satt, skal opp med ti prosent.",
+    "facts": [
+     "e-skatt",
+     "e-takst"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Økte takster kan gi høyere skatt også for eiere som ikke får ny sats. Kommunen bør vise hva det betyr for en vanlig bolig og en hytte.",
+    "facts": [
+     "e-skatt",
+     "e-takst"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-03",
+   "fact": {
+    "kind": "fakta",
+    "text": "Et utvalg mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse- og omsorgstjenestene. Det anbefaler også å flytte legevakt til spesialisthelsetjenesten.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Stor-Elvdal har {pop:all:2026} innbyggere og kjøper alt barnevern av Åmot. Et svar kan bruke den erfaringen.",
+    "facts": [
+     "pop:all:2026",
+     "e-barnevern",
+     "nou12"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Unntakene koster mer etter 2027",
+   "kind": "analyse",
+   "text": "Å beholde barnehagen i Sollia koster over dobbelt så mye i året fra 2028 som i 2027. Forslaget sier hvordan det skal betales i 2027, men ikke i årene etter. Det gjelder også nattevaktene og stillingen i rus og psykisk helse. Barnehagen har nå fire barn.",
+   "facts": [
+    "e-sollia",
+    "e-natt",
+    "e-rus",
+    "e-fondkutt",
+    "e-fire"
+   ]
+  },
+  {
+   "title": "Folketallet har falt, men SSB venter vekst",
+   "kind": "analyse",
+   "text": "Folketallet gikk ned hvert år fra 2021 til 2025. SSB venter likevel {diff:all:2026:2030} flere innbyggere i 2030, og {diff:80+:2026:2030} flere på 80 år og eldre. Kommunen skriver at det er født få barn i 2026.",
+   "facts": [
+    "e-folk",
+    "diff:all:2026:2030",
+    "diff:80+:2026:2030",
+    "e-barn"
+   ]
+  },
+  {
+   "title": "Færre på sykehjem, og færre ansatte hjemme",
+   "kind": "analyse",
+   "text": "En mindre andel på 80 år og eldre er på institusjon enn i landet og enn i 2024. Kommunedirektøren foreslo også færre årsverk i hjemmetjenesten. Går begge ned mens gruppen vokser, må flere klare seg med mindre hjelp.",
+   "facts": [
+    "inst",
+    "e-hjemme",
+    "diff:80+:2026:2030"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva kan dere bruke på en ny skoleløsning?",
+   "when": "Når forprosjektet er klart",
+   "why": {
+    "kind": "analyse",
+    "text": "Gjelden er ventet å øke fra litt over kommunens grense i 2027 til godt over i 2030. Kommunedirektøren skriver at dere må være måteholdne med nye prosjekter.",
+    "facts": [
+     "e-gjeld",
+     "e-mate"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Samle skolene, og selg eller riv bygg som blir tomme",
+     "gives": "Kan gi lavere drift og et større fagmiljø.",
+     "costs": "Gjelden øker mer, og tomme bygg kan bli vanskelige å selge.",
+     "facts": [
+      "e-skole",
+      "e-gjeld"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Vent til gjelden er under grensen",
+     "gives": "Kan gi rom for vann, avløp og andre ting som må gjøres.",
+     "costs": "Dere må drive gamle bygg lenger, og ombygging kan bli dyrere.",
+     "facts": [
+      "e-gjeld",
+      "e-mate",
+      "e-gamle"
+     ]
+    },
+    {
+     "field": "Oppvekst",
+     "title": "Del lærere og ledelse først, uten å bygge",
+     "gives": "Kan vise hva samarbeidet gir før dere låner.",
+     "costs": "Reising mellom byggene tar tid, og husene koster det samme.",
+     "facts": [
+      "e-skolesak"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal nettene bemannes?",
+   "when": "Før våren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren foreslo færre nattevakter. Formannskapet ville beholde dem. Kommunen skriver at nattevakter er vanskelige å få tak i.",
+    "facts": [
+     "e-natt",
+     "e-nattforslag",
+     "e-nattrekrutt"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Prøv varsling og digitalt tilsyn før antallet vakter endres",
+     "gives": "Kan gi færre unødige besøk og vise hva som er trygt.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "e-nattforslag"
+     ]
+    },
+    {
+     "field": "Bemanning",
+     "title": "Behold vaktene, og lag en felles nattvakt på tvers av enhetene",
+     "gives": "Kan gjøre det lettere å dekke fravær.",
+     "costs": "Sparingen blir borte, og vaktene får et større område.",
+     "facts": [
+      "e-natt",
+      "e-nattforslag"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Spør nabokommunene om felles vakt for alarmer om natten",
+     "gives": "Kan gi flere å dele vaktene på.",
+     "costs": "Avstandene er lange, og hver kommune må fortsatt kunne rykke ut.",
+     "facts": [
+      "e-nattrekrutt"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva er planen for barnehagen i Sollia?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Barnehagen har fire barn og over tre årsverk. Det er åtte mil til Koppang.",
+    "facts": [
+     "e-fire",
+     "e-mil"
+    ]
+   },
+   "options": [
+    {
+     "field": "Oppvekst",
+     "title": "Avtal nå hvor få barn barnehagen kan drives med",
+     "gives": "Kan gi foreldre og ansatte forutsigbarhet.",
+     "costs": "En fast grense kan ramme bygda i ett dårlig år.",
+     "facts": [
+      "e-fire"
+     ]
+    },
+    {
+     "field": "Bosetting",
+     "title": "Bruk barnehagen aktivt for å få familier til Sollia",
+     "gives": "Kan gi flere barn og liv i bygda.",
+     "costs": "Det er usikkert om noen flytter, og regningen løper så lenge.",
+     "facts": [
+      "e-sollia",
+      "e-mil"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi fant ikke kommunestyrets vedtak fra 9. desember 2026. Tallene kan være endret.",
+  "Målene for økonomien er regnet ut før formannskapets endringer. Vi har ikke sett nye tall.",
+  "Møteprotokollen fra kontrollutvalget i november 2026 er et bilde og lot seg ikke lese."
+ ],
+ "own_facts": {
+  "e-mote": {
+   "source": "t-prot",
+   "statement": "Kommunestyret skulle behandle budsjettet 9. desember 2026.",
+   "quotes": [
+    "Økonomiplan 2027-2030 m/årsbudsjett 2027 legges frem for behandling i formannskapet den 18. november 2026 og kommunestyre 9. desember 2026."
+   ]
+  },
+  "e-sollia": {
+   "source": "t-prot",
+   "statement": "Formannskapet foreslo å beholde barnehagen i Sollia. Det koster over åtte hundre tusen kroner i 2027 og nær to millioner i året fra 2028.",
+   "quotes": [
+    "Barnehagen i Sollia opprettholdes. Merkostnad på 826.000 for budsjettåret 2027. For økonomiplanperioden 2028-2030 er merkostnaden 1.825.000 per år."
+   ]
+  },
+  "e-natt": {
+   "source": "t-prot",
+   "statement": "Formannskapet foreslo å beholde nattevaktene på dagens nivå. Det koster over en million kroner i året.",
+   "quotes": [
+    "Nattevaktsressurs opprettholdes på dagens nivå. Merkostnad på 1.336.000 kroner per år gjennom økonomiplanperioden."
+   ]
+  },
+  "e-rus": {
+   "source": "t-prot",
+   "statement": "Formannskapet foreslo å beholde en stilling i rus og psykisk helse.",
+   "quotes": [
+    "Stilling rus og psykisk helse opprettholdes. Merkostnad på 875.000 kroner per år i økonomiplanperioden."
+   ]
+  },
+  "e-fondkutt": {
+   "source": "t-prot",
+   "statement": "Formannskapet ville dekke kostnaden ved å sette av to og en halv million kroner mindre til disposisjonsfondet i 2027.",
+   "quotes": [
+    "Økt nettokostnad dekkes ved å redusere avsetning til disposisjonsfond med 2.512.000 kroner i 2027."
+   ]
+  },
+  "e-skatt": {
+   "source": "t-prot",
+   "statement": "Formannskapet foreslo en generell sats på seks promille i 2027 og fire promille for bolig og fritidsbolig.",
+   "quotes": [
+    "Generell skattesats settes til 6 ‰ i 2027, jf. eiendomsskatteloven § 13.",
+    "For bolig- og fritidseiendommer settes skattesatsen til 4 ‰, jf. eiendomsskatteloven § 12."
+   ]
+  },
+  "e-takst": {
+   "source": "t-prot",
+   "statement": "Takster som kommunen selv har satt, skal opp med ti prosent i 2027.",
+   "quotes": [
+    "Kommunalt fastsatte takster kontorjusteres med 10 prosent for skatteåret 2027"
+   ]
+  },
+  "e-skole": {
+   "source": "t-prot",
+   "statement": "Et forprosjekt om en skole for første til tiende trinn skal gi grunnlag for en sak om å slå sammen barneskolen og ungdomsskolen på Koppang.",
+   "quotes": [
+    "Konklusjonene fra forprosjektet vil danne grunnlaget for en politisk sak om en mulig sammenslåing av barneskolen og ungdomsskolen på Koppang."
+   ]
+  },
+  "e-resultat": {
+   "source": "t-utv",
+   "statement": "Netto driftsresultat er lavere enn målet i 2027 og høyere enn målet i 2030.",
+   "quotes": [
+    "Indikatornavn | Målsetting | Økonomiplan 2027 | Økonomiplan 2030",
+    "Netto driftsresultat i % av brutto driftsinntekter | 1,8 % | 1,6 % | 3,3 %"
+   ]
+  },
+  "e-gjeld": {
+   "source": "t-utv",
+   "statement": "Netto lånegjeld er over målet i 2027 og lenger over i 2030, i kommunedirektørens forslag.",
+   "quotes": [
+    "Indikatornavn | Målsetting | Økonomiplan 2027 | Økonomiplan 2030",
+    "Netto lånegjeld i % av brutto driftsinntekter | 100,0 % | 109,2 % | 122,6 %"
+   ]
+  },
+  "e-fond": {
+   "source": "t-utv",
+   "statement": "Disposisjonsfondet er under målet i 2027 og over målet i 2030.",
+   "quotes": [
+    "Indikatornavn | Målsetting | Økonomiplan 2027 | Økonomiplan 2030",
+    "Disposisjonsfond i % av brutto driftsinntekter | 10,0 % | 8,0 % | 18,8 %"
+   ]
+  },
+  "e-skoleikke": {
+   "source": "t-utv",
+   "statement": "Låneopptaket for 2027 tar ikke med ombygging til en skole for første til tiende trinn.",
+   "quotes": [
+    "Dette låneopptaket er ikke inkludert ombygging pga 1-10 skole"
+   ]
+  },
+  "e-skolesak": {
+   "source": "t-inv",
+   "statement": "Forprosjektet ventes ferdig i januar 2027 og skal gi grunnlag for en egen politisk sak. Elevtallet har falt over flere år.",
+   "quotes": [
+    "Forprosjektet forventes ferdigstilt i januar 2027 og vil danne grunnlag for en egen politisk sak om gjennomføring av prosjektet og transformasjon til en framtidig 1–10-skole.",
+    "Elevtallet i Stor-Elvdal kommune har vært synkende over flere år"
+   ]
+  },
+  "e-gamle": {
+   "source": "t-inv",
+   "statement": "Skolebyggene er i stor grad fra 1970- og 1980-tallet.",
+   "quotes": [
+    "Skolebygningene er i stor grad oppført på 1970- og 1980-tallet"
+   ]
+  },
+  "e-skolepenger": {
+   "source": "t-inv",
+   "statement": "Planen har femten millioner kroner i 2028 på linjen for forprosjekt til skolen.",
+   "quotes": [
+    "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30",
+    "Forprosjekt 1-10 SkoleLenke åpnes i Sprettoppvindu | 0 | 15 000 | 0 | 0 | 15 000"
+   ]
+  },
+  "e-mate": {
+   "source": "t-inv",
+   "statement": "Kommunedirektøren skriver at gjelden er så høy at kommunen må være måteholden og velge mellom prosjekter.",
+   "quotes": [
+    "Vår lånegjeld er nå såpass høy at vi må være måteholdne og selektive i forhold til hvilke prosjekter vi prioriterer i den neste økonomiplanperioden."
+   ]
+  },
+  "e-fire": {
+   "source": "t-oppv",
+   "statement": "Barnehagen i Sollia har fire barn fra oktober 2026 og bruker over tre årsverk.",
+   "quotes": [
+    "Det var seks barn i Sollia barnehage per juni 2026, og fra 01.10.2026 er barnetallet redusert til fire. For å opprettholde samme åpningstid som ved Koppang barnehage benyttes det 3,4 årsverk."
+   ]
+  },
+  "e-mil": {
+   "source": "t-oppv",
+   "statement": "Det er åtte mil fra barnehagen i Sollia til Koppang.",
+   "quotes": [
+    "det er 8 mil fra barnehagen i Sollia til Koppang"
+   ]
+  },
+  "e-barn": {
+   "source": "t-oppv",
+   "statement": "Kommunen skriver at det er født få barn i 2026.",
+   "quotes": [
+    "Samtidig er det født få barn i 2026"
+   ]
+  },
+  "e-barnevern": {
+   "source": "t-oppv",
+   "statement": "Kommunen har ikke egne ansatte i barnevernet fra 2027. Den kjøper tjenesten av Åmot.",
+   "quotes": [
+    "da vi ikke lenger har ansatte i barneverntjenesten, men kjøper tjenesten fra Åmot"
+   ]
+  },
+  "e-folk": {
+   "source": "t-folk",
+   "statement": "Folketallet gikk ned hvert år fra 2021 til 2025.",
+   "quotes": [
+    "| 2021 | 2022 | 2023 | 2024 | 2025",
+    "Folkevekst | -60 | -37 | -5 | -26 | -11"
+   ]
+  },
+  "e-hjemme": {
+   "source": "t-helse",
+   "statement": "Kommunedirektøren foreslo færre årsverk i hjemmetjenesten.",
+   "quotes": [
+    "På bakgrunn av dette foreslås det å redusere bemanningen i hjemmebaserte tjenester med ytterligere ett årsverk."
+   ]
+  },
+  "e-nattforslag": {
+   "source": "t-helse",
+   "statement": "Kommunedirektøren foreslo å fordele oppgavene på nytt og ha færre nattevakter. Kommunen skriver at digitale løsninger vil være viktige.",
+   "quotes": [
+    "samtidig som antall nattevakter totalt reduseres",
+    "Bruk av digitale løsninger / velferdsteknologi vil også være viktig for å sikre forsvarlighet i tjenesten både for de som bor på institusjon / bofellesskap og de som bor hjemme."
+   ]
+  },
+  "e-nattrekrutt": {
+   "source": "t-helse",
+   "statement": "Kommunen skriver at det er krevende å rekruttere nattevakter, spesielt sykepleiere.",
+   "quotes": [
+    "Det er krevende å rekruttere nattevakter, spesielt sykepleiere"
+   ]
+  }
+ },
+ "own_sources": {
+  "t-prot": {
+   "publisher": "Stor-Elvdal kommune",
+   "title": "Saksprotokoll fra formannskapet 18. november 2026, økonomiplan 2027–2030 med årsbudsjett 2027",
+   "url": "https://www.stor-elvdal.kommune.no/_f/p1/i775c81c6-4254-4983-96e0-1763f8303934/saksprotokoll-okonomiplan-2027-2030-med-arsbudsjett-2027-for-stor-elvdal-kommune.pdf",
+   "read_on": "2026-12-30"
+  },
+  "t-utv": {
+   "publisher": "Stor-Elvdal kommune",
+   "title": "Økonomiplan 2027–2030, kommunedirektørens forslag, økonomisk utvikling",
+   "url": "https://pub.framsikt.net/2027/stor-elvdal/bm-2027-okonomiplan_27-30#/generic/summary/prfrev",
+   "read_on": "2026-12-30"
+  },
+  "t-inv": {
+   "publisher": "Stor-Elvdal kommune",
+   "title": "Økonomiplan 2027–2030, kommunedirektørens forslag, investeringer",
+   "url": "https://pub.framsikt.net/2027/stor-elvdal/bm-2027-okonomiplan_27-30#/generic/summary/investmentplan",
+   "read_on": "2026-12-30"
+  },
+  "t-oppv": {
+   "publisher": "Stor-Elvdal kommune",
+   "title": "Økonomiplan 2027–2030, kommunedirektørens forslag, oppvekst og utdanning",
+   "url": "https://pub.framsikt.net/2027/stor-elvdal/bm-2027-okonomiplan_27-30#/budsa/orgstructuremain/2",
+   "read_on": "2026-12-30"
+  },
+  "t-helse": {
+   "publisher": "Stor-Elvdal kommune",
+   "title": "Økonomiplan 2027–2030, kommunedirektørens forslag, helse og mestring",
+   "url": "https://pub.framsikt.net/2027/stor-elvdal/bm-2027-okonomiplan_27-30#/budsa/orgstructuremain/3",
+   "read_on": "2026-12-30"
+  },
+  "t-folk": {
+   "publisher": "Stor-Elvdal kommune",
+   "title": "Økonomiplan 2027–2030, befolkningsutvikling",
+   "url": "https://pub.framsikt.net/2027/stor-elvdal/bm-2027-okonomiplan_27-30#/generic/summary/popstat",
+   "read_on": "2026-12-30"
+  }
+ }
+}

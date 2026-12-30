@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "council",
  "written_on": "2026-12-30",
  "generated_by": {
@@ -8,7 +8,7 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Sørskogbygda skole fikk ett år til. Kommunen når ikke sine egne mål for økonomien.",
+  "text": "Sørskogbygda skole fikk ett år til. Forslaget til plan nådde ikke kommunens mål for økonomien.",
   "facts": [
    "e-skole",
    "e-mal"
@@ -17,7 +17,7 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "Kommunestyret vedtok budsjettet 10. desember 2026 med én stemmes flertall. Flertallet utsatte nedleggelsen av Sørskogbygda skole til skolestart 2028. De sa nei til å kutte bemanningen i barnehagene og åpningstiden i SFO.",
+   "text": "Kommunestyret vedtok budsjettet 10. desember 2026. Endringene i forslaget gikk gjennom med én stemmes flertall. Nedleggelsen av Sørskogbygda skole ble utsatt til skolestart 2028. Flertallet sa nei til å kutte bemanningen i barnehagene og åpningstiden i SFO.",
    "facts": [
     "e-vedtak",
     "e-skole",
@@ -26,7 +26,7 @@
   },
   {
    "kind": "analyse",
-   "text": "Kommunedirektøren ventet at de frie sparepengene ville være rundt én prosent av inntektene ved utgangen av 2026. Målet er fire. Det var før kommunestyret la til flere utgifter og regnet med mer eiendomsskatt.",
+   "text": "Kommunedirektøren ventet at de frie sparepengene ville være rundt én prosent av inntektene ved utgangen av 2026, og over fire prosent først ved utgangen av 2029. Målet er minst fire. Det var før kommunestyret la til flere utgifter og regnet med mer eiendomsskatt.",
    "facts": [
     "e-fond",
     "e-mal",
@@ -50,7 +50,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Skolen skulle etter planen legges ned 1. august 2027. Kommunestyret satte av penger til drift i 2027 og 2028.",
+    "text": "Skolen skulle etter planen legges ned 1. august 2027. Kommunestyret satte av penger til den i 2027 og 2028.",
     "facts": [
      "e-plan27",
      "e-skole",
@@ -59,7 +59,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Elever og foreldre har fått tid, men ikke et nytt vedtak om å beholde skolen. Bruk året til å planlegge skyss, ny skole og bruk av bygget.",
+    "text": "Nedleggelsen er utsatt, ikke avlyst. Bruk året til å planlegge skyss, ny skole og bruk av bygget.",
     "facts": [
      "e-skole"
     ]
@@ -83,7 +83,8 @@
     "kind": "analyse",
     "text": "Kommunestyret vil vite innen 1. mai 2027 om den nyeste fløyen kan leies ut som bofellesskap for eldre. Det kan gi et tilbud mellom hjem og sykehjem.",
     "facts": [
-     "e-etterbruk"
+     "e-etterbruk",
+     "e-mellom"
     ]
    }
   },
@@ -94,7 +95,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kommunedirektøren foreslo store investeringer i vann og avløp i 2029 og 2030. Kommunens netto lånegjeld var da ventet å gå over kommunens eget tak.",
+    "text": "Kommunedirektøren foreslo store investeringer i vann og avløp i 2029 og 2030. I forslaget gikk netto lånegjeld da over kommunens eget tak.",
     "facts": [
      "e-va",
      "e-tak"
@@ -146,7 +147,7 @@
    ]
   },
   {
-   "title": "Budsjettet sparer på fravær som må ned",
+   "title": "Budsjettforslaget sparer på vikarer mens fraværet er høyt",
    "kind": "analyse",
    "text": "Forslaget regnet med å spare atten millioner kroner på ledige stillinger, sen rekruttering og færre vikarer. Samtidig var sykefraværet over ti prosent i oktober, og målet er sju og en halv. Da kan sparingen gi mer press på dem som er på jobb.",
    "facts": [
@@ -155,9 +156,9 @@
    ]
   },
   {
-   "title": "Bygg forfaller mens nye bygges",
+   "title": "Bygg forfaller mens en skole bygges ut",
    "kind": "analyse",
-   "text": "Etterslepet på vedlikehold er over fire hundre millioner kroner. Vestad skole har ikke plass til flere elever og bygges ut fra 2027. Samtidig venter SSB færre barn i skolealder i hele kommunen.",
+   "text": "Kommunedirektøren skriver at etterslepet på vedlikehold er over fire hundre millioner kroner. Vestad skole har ikke plass til flere elever og bygges ut fra 2027. Samtidig venter SSB færre barn i skolealder i hele kommunen.",
    "facts": [
     "e-etterslep",
     "e-vestad",
@@ -168,15 +169,14 @@
  ],
  "decisions": [
   {
-   "title": "Hvor skal eldre bo når Sætre er borte?",
+   "title": "Hvor skal eldre bo når Sætre er avviklet?",
    "when": "Innen 1. mai 2027",
    "why": {
     "kind": "analyse",
-    "text": "Kommunen sier at den mangler et tilbud mellom hjem og sykehjem. Utredningen om Sætre kommer før nye omsorgsboliger er lagt inn med penger.",
+    "text": "Kommunen sier at den mangler et tilbud mellom hjem og sykehjem. Kommunestyret har bedt om en utredning av den nyeste fløyen på Sætre.",
     "facts": [
      "e-mellom",
-     "e-etterbruk",
-     "e-kjokken"
+     "e-etterbruk"
     ]
    },
    "options": [
@@ -184,17 +184,18 @@
      "field": "Bolig",
      "title": "Lei ut den nyeste fløyen på Sætre til eldre som ikke trenger mye pleie",
      "gives": "Kan gi fellesskap i et bygg dere har.",
-     "costs": "Sætre ligger utenfor sentrum, og hjelp må kjøres dit.",
+     "costs": "Kommunestyret viser til at det ikke har lyktes å leie ut Sætre. Stedet ligger utenfor sentrum, og ansatte og pårørende trenger ofte bil.",
      "facts": [
       "e-etterbruk",
-      "e-avstand"
+      "e-avstand",
+      "e-utleie"
      ]
     },
     {
      "field": "Bygg",
      "title": "Legg inn penger til omsorgsboliger nær sentrum i neste plan",
      "gives": "Kan korte veien mellom ansatte og beboere.",
-     "costs": "Gir mer gjeld når kommunen alt venter å gå over eget tak.",
+     "costs": "Gir mer gjeld, og kommunedirektørens plan går alt over kommunens eget tak.",
      "facts": [
       "e-270",
       "e-tak"
@@ -202,7 +203,7 @@
     },
     {
      "field": "Teknologi",
-     "title": "Bygg ut digitale hjemmebesøk før flere plasser legges ned",
+     "title": "Prøv digitale hjemmebesøk og mål hva de sparer",
      "gives": "Kan frigjøre tid til dem som trenger hjelp på stedet.",
      "costs": "Kommunen sier selv at det ikke passer for alle. Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
      "facts": [
@@ -216,11 +217,12 @@
    "when": "Strategikonferansen i juni 2027",
    "why": {
     "kind": "analyse",
-    "text": "Noe av omstillingen er forsinket, og reserven er liten. Kommunedirektøren skal se på organiseringen i første halvår 2027.",
+    "text": "Kommunedirektøren skrev i oktober at noe av omstillingen er forsinket, og ventet en liten reserve ved årsskiftet. Kommunedirektøren vil gå gjennom organiseringen i første halvår 2027.",
     "facts": [
      "e-sen",
      "e-fond",
-     "e-struktur"
+     "e-struktur",
+     "e-konferanse"
     ]
    },
    "options": [
@@ -466,6 +468,20 @@
    "statement": "Sykefraværet var over ti prosent ved utgangen av oktober 2026. Målet er sju og en halv prosent.",
    "quotes": [
     "Sykefravær 31.10.26 - totalt 10,60 %, korttidsfravær 2,33 % og langtidsfravær 8,2 %. Måltallet er 7,5 %."
+   ]
+  },
+  "e-utleie": {
+   "source": "r-ved",
+   "statement": "Kommunestyret viser til at det ikke har lyktes å leie ut Sætre.",
+   "quotes": [
+    "Elverum kommunestyre er kjent med at det ikke har lyktes med å leie ut Sætre alders/sykehjem"
+   ]
+  },
+  "e-konferanse": {
+   "source": "r-kd",
+   "statement": "Kommunestyret har en strategikonferanse i midten av juni, som en del av arbeidet med planen.",
+   "quotes": [
+    "Kommunestyrets strategikonferanse medio juni er en milepæl i denne prosessen."
    ]
   }
  },

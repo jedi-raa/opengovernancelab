@@ -1,0 +1,486 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "formannskapets innstilling til budsjett og økonomiplan",
+  "dated": "2026-12-02"
+ },
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Åmot har brukt mye av sparepengene. Nå står store kutt og et nytt helsehus i samme plan.",
+  "facts": [
+   "a-fond",
+   "a-kutt",
+   "a-hus"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Formannskapet foreslo 2. desember 2026 et budsjett med pluss i 2027, etter et stort minus i 2025. Kommunestyret skulle vedta det 16. desember. Sparepengene på disposisjonsfondet går fra over sytti millioner kroner ved starten av 2025 til rundt tjueseks ved utgangen av 2026, etter kommunens egen tabell.",
+   "facts": [
+    "a-form",
+    "a-resultat",
+    "a-fond"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Plusset hviler på omstillingstiltak for nær tretti millioner kroner i 2027 og rundt førti millioner fra 2028. Over halvparten av kuttene i 2027 gjelder helse og velferd.",
+   "facts": [
+    "a-kutt",
+    "a-kuttsektor"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "SSB venter {diff:80+:2026:2030} flere innbyggere på 80 år og eldre i 2030. Dere må velge hva helsehuset skal romme, og hvor mye gjeld det kan gi.",
+   "facts": [
+    "diff:80+:2026:2030",
+    "a-hus",
+    "a-gjeldopp"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Nytt helsehus gir lån uten avdrag i starten",
+   "when": "Mest penger i 2028 og 2029",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret har besluttet å etablere et nytt helsehus. Forslaget til plan har over tre hundre millioner kroner til huset. Lånet er lagt inn uten avdrag i hele planperioden.",
+    "facts": [
+     "a-husvedtak",
+     "a-hus",
+     "a-avdrag"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Rentene øker med rundt en tredel fra 2027 til 2030. Avdragene på helsehuset kommer først etter det, og synes derfor ikke i planen.",
+    "facts": [
+     "a-rente",
+     "a-avdrag"
+    ]
+   }
+  },
+  {
+   "title": "Færre årsverk i helse og på skolen",
+   "when": "Fra 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Forslaget har nesten fjorten færre årsverk i helse og velferd enn i 2026. Samtidig kommer over seks årsverk i en vikarpool. Åmot barne- og ungdomsskole får rundt sju færre årsverk.",
+    "facts": [
+     "a-arsverk",
+     "a-skole"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Skolen skal klare seg med færre ansatte. SSB venter {diff:6-15:2026:2030} færre innbyggere fra 6 til 15 år i 2030.",
+    "facts": [
+     "a-skole",
+     "diff:6-15:2026:2030"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-03",
+   "fact": {
+    "kind": "fakta",
+    "text": "Et utvalg mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse- og omsorgstjenestene. Det anbefaler også å flytte legevakt til spesialisthelsetjenesten.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Åmot har {pop:all:2026} innbyggere og planlegger et helsehus som skal brukes i mange år. Et høringssvar bør si hva forslaget kan bety for huset.",
+    "facts": [
+     "pop:all:2026",
+     "a-husvedtak",
+     "nou12"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Sykehjemmet brukte for mye og skal få færre på vakt",
+   "kind": "analyse",
+   "text": "I oktober 2026 var det største merforbruket på helse og velferd, særlig sykehjemmet. For 2027 er grunnbemanningen på institusjon foreslått kuttet med nesten fire millioner kroner. Sykefraværet har vært høyere enn budsjettet regnet med. Går det ikke ned, kan merforbruket fortsette.",
+   "facts": [
+    "a-merforbruk",
+    "a-sykehjem",
+    "a-fravar"
+   ]
+  },
+  {
+   "title": "Framskrivingene peker hver sin vei",
+   "kind": "analyse",
+   "text": "SSB venter {diff:all:2026:2030} flere innbyggere i Åmot i 2030. COWI, som har regnet for kommunen, venter kraftig nedgang i folketallet, men sterk vekst i de eldste gruppene. Begge venter flere eldre. Forskjellen gjelder resten, og kan bety mye for inntekter og ansatte.",
+   "facts": [
+    "diff:all:2026:2030",
+    "diff:80+:2026:2030",
+    "a-cowi"
+   ]
+  },
+  {
+   "title": "Mye vann lekker, og fornyelsen står på null",
+   "kind": "analyse",
+   "text": "Andelen vann som lekker ut, er høyere enn i landet og høyere enn i 2024. Tallet for fornyede vannledninger er null. Kommunen skriver selv at vann og avløp har et betydelig etterslep. Forslaget til plan har over hundre millioner kroner til arbeid som betales med avgifter, nesten alt til vann og avløp.",
+   "facts": [
+    "lekk",
+    "vannror",
+    "a-etterslep",
+    "a-avgift"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvor stort skal helsehuset være?",
+   "when": "Før dere binder dere til bygget",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunens egen regel sier at gjelden ikke skal være større enn inntektene fra 2027. Kommunedirektøren skriver at gjelden kan øke betydelig med nytt helsebygg.",
+    "facts": [
+     "a-gjeldregel",
+     "a-gjeldopp"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Bygg i trinn, med de plassene som trengs først",
+     "gives": "Kan gi mindre lån i starten og tid til å se hvilken framskriving som treffer.",
+     "costs": "Samlet pris kan bli høyere, og to byggeperioder kan være krevende for beboerne.",
+     "facts": [
+      "a-hus",
+      "a-cowi"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Bygg alt nå, men vis avdragene i planen før vedtaket",
+     "gives": "Kan samle fagfolkene i ett hus og gi et ærlig bilde av kostnaden.",
+     "costs": "Avdragene kan kreve flere kutt etter 2030.",
+     "facts": [
+      "a-samle",
+      "a-avdrag"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Planlegg huset og hjemmetjenesten med felles utstyr for varsling",
+     "gives": "Kan la flere bo hjemme lenger og gi roligere netter.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "a-velferd"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal dere sikre at kuttene virker?",
+   "when": "Ved første rapport i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren skriver at driften ikke kan være avhengig av fond over tid. I planen når fondet likevel ikke kommunens eget mål i 2030.",
+    "facts": [
+     "a-ikkefond",
+     "a-fondmal"
+    ]
+   },
+   "options": [
+    {
+     "field": "Styring",
+     "title": "Be om en liste hver måned over tiltak som virker og ikke virker",
+     "gives": "Kan gi tid til å rette opp før året er brukt.",
+     "costs": "Lederne må bruke tid på rapporter mens de omstiller.",
+     "facts": [
+      "a-kutt"
+     ]
+    },
+    {
+     "field": "Arbeidsmiljø",
+     "title": "Bruk noe av sparingen på å få ned fraværet i helse og velferd",
+     "gives": "Kan gi mindre bruk av vikarer og tryggere drift.",
+     "costs": "Det koster før det virker, og virkningen er usikker.",
+     "facts": [
+      "a-fravar",
+      "a-merforbruk"
+     ]
+    },
+    {
+     "field": "Tjenester",
+     "title": "Bestem på forhånd hvilke tilbud som skal vernes hvis mer må kuttes",
+     "gives": "Kan gi innbyggere og ansatte forutsigbarhet.",
+     "costs": "Kuttene blir større på det som ikke vernes.",
+     "facts": [
+      "a-kuttsektor"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi fant ikke kommunestyrets vedtak fra 16. desember 2026. Tallene kan være endret.",
+  "Kurven for gjelden fram til 2030 er et bilde som ikke lot seg lese. Vi vet ikke om planen holder seg under kommunens egen grense.",
+  "Merforbruket i 2026 er kommunens tall fra oktober. Endelig resultat er ikke kjent.",
+  "Vi vet ikke hva den høye lekkasjen skyldes. Målingen kan ha endret seg."
+ ],
+ "own_facts": {
+  "a-form": {
+   "source": "s-nyhet",
+   "statement": "Formannskapet behandlet budsjettet 2. desember 2026. Kommunestyret skulle vedta det 16. desember.",
+   "quotes": [
+    "Formannskapet behandlet saken den 2.12.2026.",
+    "Endelig vedtak gjennomføres i kommunestyret onsdag 16. desember."
+   ]
+  },
+  "a-resultat": {
+   "source": "s-inn",
+   "statement": "Netto driftsresultat var minus trettifem millioner kroner i 2025. For 2027 er det foreslått pluss sju millioner. I tabellen er pluss skrevet med minustegn.",
+   "quotes": [
+    "Netto driftsresultat | 35 020 | 5 933 | 14 028 | -7 246 | -15 771 | -12 626 | -14 290"
+   ]
+  },
+  "a-fond": {
+   "source": "s-hoved",
+   "statement": "Disposisjonsfondet var over sytti millioner kroner ved starten av 2025. Det er regnet til rundt tjueseks millioner ved utgangen av 2026.",
+   "quotes": [
+    "Disposisjonsfond 1.1. | 72 232 | 39 130 | 39 130 | 26 123 | 34 357 | 51 017 | 64 432",
+    "Disposisjonsfond 31.12 | 39 130 | 33 740 | 26 123 | 34 357 | 51 017 | 64 432 | 79 511"
+   ]
+  },
+  "a-fondmal": {
+   "source": "s-hoved",
+   "statement": "Fondet når ikke kommunens eget mål på femten prosent av inntektene ved utgangen av planen.",
+   "quotes": [
+    "Kommunen har vedtatt en handlingsregel som innebærer at kommunens disposisjonsfond skal utgjøre 15 % av kommunens brutto driftsinntekter. Ved utgangen av økonomiplanperioden utgjør disposisjonsfondet 14 %, og handlingsregelen er ikke oppfylt."
+   ]
+  },
+  "a-avdrag": {
+   "source": "s-hoved",
+   "statement": "Lånet til nytt helsehus er lagt inn uten avdrag i hele planperioden.",
+   "quotes": [
+    "Låneopptak til nytt Helsehus er lagt inn med avdragsfrihet i hele økonomiplanperioden."
+   ]
+  },
+  "a-rente": {
+   "source": "s-hoved",
+   "statement": "Renteutgiftene øker med rundt en tredel fra 2027 til 2030.",
+   "quotes": [
+    "Renteutgifter | 22 271 | 22 404 | 24 781 | 25 841 | 29 815 | 34 115 | 34 641"
+   ]
+  },
+  "a-gjeldregel": {
+   "source": "s-hoved",
+   "statement": "Kommunens egen regel er at gjelden fra 2027 ikke skal være større enn driftsinntektene.",
+   "quotes": [
+    "Kommunens handlingsregel tilsier at gjeldsgraden fra 2027 ikke skal overstige 100 % av sum driftsinntekter."
+   ]
+  },
+  "a-kutt": {
+   "source": "s-dir",
+   "statement": "Tiltakene er på nær tretti millioner kroner i 2027 og om lag førti millioner fra 2028.",
+   "quotes": [
+    "i 2027, økende til om lag 40 mill. kr fra 2028. Dette representerer en svært omfattende tilpasning av kommunens drift, tilsvarende nær 10 prosent av driftsbudsjettet.",
+    "i underkant av 30 mill. kr i 2027"
+   ]
+  },
+  "a-ikkefond": {
+   "source": "s-dir",
+   "statement": "Kommunedirektøren skriver at driften ikke over tid kan være avhengig av å bruke fond.",
+   "quotes": [
+    "Åmot kommune kan ikke over tid ha en drift som er avhengig av bruk av fond for å balansere budsjettet."
+   ]
+  },
+  "a-gjeldopp": {
+   "source": "s-dir",
+   "statement": "Kommunedirektøren skriver at gjelden kan øke betydelig hvis helsebygget blir bygd.",
+   "quotes": [
+    "Gjeldsgraden vil kunne øke betydelig i økonomiplanperioden dersom kommunen gjennomfører den planlagte investeringen i nytt helsebygg."
+   ]
+  },
+  "a-kuttsektor": {
+   "source": "s-tiltak",
+   "statement": "Helse og velferd har over halvparten av tiltakene i 2027.",
+   "quotes": [
+    "Sektor for Helse og velferd | -16 973 | -18 395 | -18 395 | -18 395",
+    "| -28 178 | -39 280 | -39 815 | -40 515"
+   ]
+  },
+  "a-hus": {
+   "source": "s-inv",
+   "statement": "Forslaget har over tre hundre millioner kroner til helsehuset fra 2027 til 2029, det meste i 2028 og 2029.",
+   "quotes": [
+    "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30",
+    "HELSEHUSLenke åpnes i Sprettoppvindu | 22 604 | 140 000 | 165 000 | 0 | 327 604"
+   ]
+  },
+  "a-husvedtak": {
+   "source": "s-helse",
+   "statement": "Kommunestyret har besluttet å etablere et nytt helsehus.",
+   "quotes": [
+    "Kommunestyret har besluttet å etablere et nytt helsehus, og prosjektet omfatter både tjenesteutvikling og bygg."
+   ]
+  },
+  "a-samle": {
+   "source": "s-helse",
+   "statement": "Kommunen skriver at et helsehus gjør det mulig å samle helsepersonellet.",
+   "quotes": [
+    "Et helsehus vil gi kommunen mulighet til å samle helsepersonellet, styrke det tverrfaglige samarbeidet og legge til rette for bedre utnyttelse av ressursene."
+   ]
+  },
+  "a-velferd": {
+   "source": "s-helse",
+   "statement": "Kommunen skriver at velferdsteknologi vil være et sentralt satsingsområde.",
+   "quotes": [
+    "Ernæring, velferdsteknologi og rehabilitering vil også være sentrale satsingsområder for helsetjenesten i årene fremover."
+   ]
+  },
+  "a-arsverk": {
+   "source": "s-helse",
+   "statement": "Helse og velferd får nesten fjorten færre årsverk fra 2026 til 2027, og over seks årsverk i en vikarpool.",
+   "quotes": [
+    "Sektoren er redusert med 13,77 årsverk fra 2026 til 2027. Samtidig er det en bemanningsøkning på 6,52 årsverk knyttet til *vikarpool som er finansiert gjennom redusert vikarbudsjett i sektoren."
+   ]
+  },
+  "a-sykehjem": {
+   "source": "s-helse",
+   "statement": "Grunnbemanningen på institusjon er foreslått kuttet med nesten fire millioner kroner i 2027.",
+   "quotes": [
+    "20.3 Institusjon - Redusert grunnbemanningLenke åpnes i sprettoppvindu | -3 740 | -4 080 | -4 080 | -4 080"
+   ]
+  },
+  "a-skole": {
+   "source": "s-oppvekst",
+   "statement": "Årsverkene på Åmot barne- og ungdomsskole går fra over syttitre i 2026 til rundt sekstiseks i 2027.",
+   "quotes": [
+    "260 Åmot barne- og ungdomsskole | 74,45 | 79,30 | 73,51 | 66,20"
+   ]
+  },
+  "a-cowi": {
+   "source": "s-premiss",
+   "statement": "COWI har laget en framskriving for kommunen. Den viser sterk nedgang i folketallet og sterk vekst i de eldste gruppene.",
+   "quotes": [
+    "For befolkningen i sum (alle aldersgrupper) viser COWI sin fremskriving en kraftig fallende trend.",
+    "befolkningen over 80 år stiger kraftig i fremskrivningen fra COWI"
+   ]
+  },
+  "a-etterslep": {
+   "source": "s-samf",
+   "statement": "Kommunen skriver at vann og avløp har et betydelig vedlikeholdsetterslep.",
+   "quotes": [
+    "Også vann og avløp har i dag betydelig, godt synlige vedlikeholdsetterslep."
+   ]
+  },
+  "a-merforbruk": {
+   "source": "s-okt",
+   "statement": "I oktober 2026 var merforbruket i driften på over ti millioner kroner. Det største var på helse og velferd, på sykehjemmet.",
+   "quotes": [
+    "Nå er merforbruk i driften på vel 10 mill. kr.",
+    "Det største merforbruket er på helse og velferd, sykehjem."
+   ]
+  },
+  "a-fravar": {
+   "source": "s-okt",
+   "statement": "Sykefraværet i helse og velferd har vært høyere enn budsjettet regnet med.",
+   "quotes": [
+    "Var lagt inn en forutsetning i budsjettet på 10 % fravær innenfor helse og velferd, og 8 % i organisasjonen ellers. Fraværet har vært høyere."
+   ]
+  },
+  "a-avgift": {
+   "source": "s-inv",
+   "statement": "Forslaget har over hundre millioner kroner til investeringer som betales med avgifter fra 2027 til 2030. Nesten alt er vann og avløp.",
+   "quotes": [
+    "Sum Sektor for Samfunnsutvikling | 11 500 | 45 900 | 60 400 | 10 000 | 127 800",
+    "VA GRINIHAGENLenke åpnes i Sprettoppvindu | 4 000 | 34 000 | 25 200 | 0 | 63 200",
+    "VA LAPPLANDLenke åpnes i Sprettoppvindu | 0 | 0 | 25 200 | 0 | 25 200"
+   ]
+  }
+ },
+ "own_sources": {
+  "s-nyhet": {
+   "publisher": "Åmot kommune",
+   "title": "Formannskapets innstilling til budsjett 2027 og økonomiplan 2027–2030",
+   "url": "https://www.amot.kommune.no/aktuelt/formannskapets-innstilling-til-budsjett-2027-og-handlings-og-okonomiplan-2027-2030.13508.aspx",
+   "read_on": "2026-12-30"
+  },
+  "s-inn": {
+   "publisher": "Åmot kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, formannskapets innstilling",
+   "url": "https://pub.framsikt.net/2027/amot/bm-2027-budsjett_og_okonomiplan_2027_til_2030#/generic/summary/introduction/4f7cfb91-50fd-438e-8b14-7715e0cc56a5-cn",
+   "read_on": "2026-12-30"
+  },
+  "s-hoved": {
+   "publisher": "Åmot kommune",
+   "title": "Budsjett 2027, hovedtallene i budsjettforslaget",
+   "url": "https://pub.framsikt.net/2027/amot/bm-2027-budsjett_og_okonomiplan_2027_til_2030#/generic/summary/2464b133-d2e4-4c74-a538-a692b3e38372-cn",
+   "read_on": "2026-12-30"
+  },
+  "s-dir": {
+   "publisher": "Åmot kommune",
+   "title": "Budsjett 2027, kommunedirektørens innledning",
+   "url": "https://pub.framsikt.net/2027/amot/bm-2027-budsjett_og_okonomiplan_2027_til_2030#/generic/summary/introduction/e277f789-9e37-4ef1-b178-e2d69a0748d4-cn",
+   "read_on": "2026-12-30"
+  },
+  "s-tiltak": {
+   "publisher": "Åmot kommune",
+   "title": "Budsjett 2027, omstillingstiltak",
+   "url": "https://pub.framsikt.net/2027/amot/bm-2027-budsjett_og_okonomiplan_2027_til_2030#/generic/summary/18493182-1057-4bff-9ebd-85c9ece4eee8-cn",
+   "read_on": "2026-12-30"
+  },
+  "s-inv": {
+   "publisher": "Åmot kommune",
+   "title": "Økonomiplan 2027–2030, investeringer",
+   "url": "https://pub.framsikt.net/2027/amot/bm-2027-budsjett_og_okonomiplan_2027_til_2030#/generic/summary/investmentplan",
+   "read_on": "2026-12-30"
+  },
+  "s-premiss": {
+   "publisher": "Åmot kommune",
+   "title": "Budsjett 2027, budsjettpremisser og finansielle handlingsregler",
+   "url": "https://pub.framsikt.net/2027/amot/bm-2027-budsjett_og_okonomiplan_2027_til_2030#/generic/summary/00f40bba-bc7a-4a23-9af2-f5abc29bf353-cn",
+   "read_on": "2026-12-30"
+  },
+  "s-helse": {
+   "publisher": "Åmot kommune",
+   "title": "Budsjett 2027, sektor for helse og velferd",
+   "url": "https://pub.framsikt.net/2027/amot/bm-2027-budsjett_og_okonomiplan_2027_til_2030#/budsa/orgstructuremain/30",
+   "read_on": "2026-12-30"
+  },
+  "s-oppvekst": {
+   "publisher": "Åmot kommune",
+   "title": "Budsjett 2027, sektor for oppvekst og kultur",
+   "url": "https://pub.framsikt.net/2027/amot/bm-2027-budsjett_og_okonomiplan_2027_til_2030#/budsa/orgstructuremain/20",
+   "read_on": "2026-12-30"
+  },
+  "s-samf": {
+   "publisher": "Åmot kommune",
+   "title": "Budsjett 2027, sektor for samfunnsutvikling",
+   "url": "https://pub.framsikt.net/2027/amot/bm-2027-budsjett_og_okonomiplan_2027_til_2030#/budsa/orgstructuremain/60",
+   "read_on": "2026-12-30"
+  },
+  "s-okt": {
+   "publisher": "Konsek Øst",
+   "title": "Møteprotokoll fra kontrollutvalget i Åmot 15. oktober 2026",
+   "url": "https://www.konsek-ost.no/download/protokoll-15-10-2026/?wpdmdl=5999",
+   "read_on": "2026-12-30"
+  }
+ }
+}
