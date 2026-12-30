@@ -39,8 +39,8 @@ def _run(program: str) -> object:
 ROWS = """
 const DEP = ["Arbeids- og inkluderings", "Barne- og familie", "Kunnskaps", "Klima- og miljø"],
   A = { id: "tvillingen", name: "Tvillingen", title: "Alt", src: "Kilden.", kinds: [["Lov"]], cols: [], views: [["Bilde"]],
-    rows: Array.from({ length: 200 }, (_, i) => ({ id: "d" + i, name: "Lov " + i, dep: i % 4 })) },
-  depName = (d) => DEP[d] + "departementet", FOLK = { s: [] }, HOLDS = {}, LIV = [];
+    rows: Array.from({ length: 200 }, (_, i) => ({ id: "d" + i, name: "Lov " + i, dep: i % 4 === 3 && i < 80 ? -1 : i % 4 })) },
+  depName = (d) => (d < 0 ? "Uten departement" : DEP[d] + "departementet"), FOLK = { s: [] }, HOLDS = {}, LIV = [];
 let S = { view: 0, from: 1, t: 2, dep: "", kinds: new Set([0]), q: "skole" }, vis = A.rows.filter((r) => +r.id.slice(1) < 100), shown = 60, sel = null;
 const $ = () => ({ scrollTop: 0, querySelectorAll: () => [] }), pills = () => {}, table = () => {}, specOf = (r) => ({ t: "row" });
 """
@@ -188,3 +188,20 @@ for (const [checked, n] of [[new Set(["a", "b"]), 2], [new Set(["a"]), 1], [new 
         ["lover-og-forskrifter-1-valgt", "1 valgt for hånd"],
         ["lover-og-forskrifter-lov-barnehage", "Type: Lov · Søk: barnehage"],
     ]
+
+
+def test_a_ministry_the_receivers_build_lacks_chooses_nothing_and_not_the_rows_without_a_ministry():
+    """QA on #1429: a renamed or split ministry is not found by name. It must not fall to -1, the rows with no ministry."""
+    got = _ai("""
+const out = [];
+for (const d of ["Ukjent departement", "-"]) {
+  PK = null;
+  PKW = { a: "tvillingen", p: { d } };
+  const made = pkPut(PKW.p);
+  out.push([d, made, tabRows().length, pkNow()?.w || null, PKW]);
+}
+console.log(JSON.stringify({ out }));
+""")
+    unknown, none = got["out"]
+    assert unknown == ["Ukjent departement", False, 100, None, None], "nothing is chosen, and the view opens with all its rows"
+    assert none[1] is True and none[2] == 20 and none[3] == "Uten departement", "the rows without a ministry are still a choice of their own"

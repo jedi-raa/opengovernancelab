@@ -95,7 +95,8 @@ function pkFrom(r) {
 /* The rows of a ministry or a service pressed in the picture, from what a view carries. False while the service figures are still on their way. */
 function pkPut(p) {
   let w, rows;
-  const i = typeof p?.d === "string" ? (p.d === "-" ? -1 : DEP.indexOf(p.d)) : -2;
+  // A name this build does not have (a ministry renamed or split) chooses nothing; it is not the rows without a ministry (QA, #1429)
+  const i = typeof p?.d !== "string" ? -2 : p.d === "-" ? -1 : DEP.includes(p.d) ? DEP.indexOf(p.d) : -2;
   if (i > -2) {
     w = depName(i).replace(/departementet$/, "dep.");
     rows = A.rows.filter((x) => x.dep === i);
