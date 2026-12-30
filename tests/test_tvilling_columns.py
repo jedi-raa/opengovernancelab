@@ -255,6 +255,50 @@ def test_a_limit_ai_chose_says_so():
     assert '["2040"] >= 12' in code and "?? 99) < 3" in code
 
 
+def test_the_map_keeps_the_first_kommune_name_for_position_and_label():
+    """Brekken comes before Røros in the map file. Røros still matches by name when the table also shows Rosse."""
+    if not shutil.which("node"):
+        pytest.skip("no node")
+    source = (SRC / "kart.js").read_text("utf-8")
+    anchor = source[source.index("function firstKommuneName("): source.index("function readBase(")]
+    unit = source[source.index("function unitOf("): source.index("function glyphs(")]
+    # From data/kommune_spending.json and tvilling/base.json on 29 December 2026.
+    program = anchor + unit + """
+const DATA = {kom: {}}, r = {level: "k", code: "5025", name: "Røros - Rosse"};
+const names = [["Brekken", 339068, 6950581, 1, 402, "5025"], ["Røros", 315384, 6941590, 1, 402, "5025"]];
+console.log(JSON.stringify([kommuneAnchor(r, names).slice(0, 3), unitOf(r, {}).name, firstKommuneName("Sør-Varanger")]));"""
+    done = run_node(program, timeout=30)
+    assert done.returncode == 0, done.stderr[-800:]
+    assert json.loads(done.stdout) == [["Røros", 315384, 6941590], "Røros", "Sør-Varanger"]
+
+
+def test_local_regulation_titles_use_the_first_name_in_both_languages():
+    """The title in lok-56.json stays in Norwegian when the page is translated."""
+    if not shutil.which("node"):
+        pytest.skip("no node")
+    from ogl_publish import english
+
+    translate = english.change(SRC.parent)
+    for change in (lambda _, text: text, translate):
+        names = change("kart.js", (SRC / "kart.js").read_text("utf-8"))
+        desk = change("samme-tid.js", (SRC / "samme-tid.js").read_text("utf-8"))
+        first = names[names.index("function firstKommuneName("): names.index("function kommuneAnchor(")]
+        title = desk[desk.index("function localRegulationTitle("): desk.index("async function buildMin(")]
+        # LTII/forskrift/2006-05-11-559 and the names in data/kommune_spending.json.
+        done = run_node(first + title + """
+const law = "Forskrift om hundehold, Porsanger kommune, Finnmark.";
+console.log(JSON.stringify([localRegulationTitle(law, "Porsanger - Porsángu - Porsanki"),
+                            localRegulationTitle(law, "Hammerfest - Hámmerfeasta")]));""", timeout=30)
+        assert done.returncode == 0, done.stderr[-800:]
+        assert json.loads(done.stdout) == ["Forskrift om hundehold", "Forskrift om hundehold, Porsanger kommune, Finnmark."]
+
+
+def test_saved_kommune_filters_keep_the_first_name_for_a_group_of_kommuner():
+    several = _code("kart-filter.js")
+    assert "names = C.map((c) => firstKommuneName(komName(c)));" in several
+    assert "ks: [names[k]]" in several and "ks: names," in several and "vs: (r) => r.ks," in several
+
+
 def test_a_layer_on_the_map_says_when_it_was_read():
     if not (SRC / "kart-lag.js").is_file():
         pytest.skip("comes with a later part")
@@ -587,6 +631,17 @@ def test_the_power_across_the_border_has_the_years_and_the_day_of_the_file():
     assert 'const src = (k === "kabel" && LAG.kabel?.by) || src0;' in _code("kart-lag.js"), "the source under the map is the one the file names"
     assert '"Tilgjengelig for handel" + (l.av_y ? " i " + l.av_y : ""),' in code
     assert 'l.now == null ? "Ikke målt"' in code and "if (kNow() && l.now == null) return null;" in code, "a figure that did not come is not a cable that stands still"
+
+
+def test_the_figures_for_power_say_when_they_are_from_and_what_they_leave_out():
+    """The map had flows without an hour, and said that a cable was not in operation when the file had no figure for it."""
+    if not (SRC / "om.js").is_file():
+        pytest.skip("comes with a later part")
+    code, layers = _code("om.js"), _code("kart-lag.js")
+    assert "if (z && kNow()) write(kAt()," in code and 'z ? z.w : "Ingen tall"' in code and "Ikke i drift" not in code
+    assert "M[(m + 1200) % 12]" in code, "a month before the first in the file has a name too"
+    assert "(raw.area || raw).map(" in layers and '"Tap i nettet"' in layers
+    assert "names.forEach((f) => f());" in layers, "the figures lie over the dots"
 
 
 def test_ai_text_in_lovlab_and_the_prototypes_says_where_it_stands_that_no_one_has_checked_it():

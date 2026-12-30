@@ -768,7 +768,7 @@ function figures() {
     )
       .filter((x) => x[0] !== "0")
       .map(([v, w, a, c, at]) => {
-        const row = el("div", { class: "kpi" }, el("div", {}, el("strong", {}, v), el("span", {}, w)));
+        const row = el("div", { class: "kpi" }, el("div", {}, el("strong", {}, unbroken(v)), el("span", {}, unbroken(w))));
         if (a && a.length > 1) {
           const mx = Math.max(...a),
             mn = Math.min(...a) * 0.92,
