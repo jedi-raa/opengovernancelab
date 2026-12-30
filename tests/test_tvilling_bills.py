@@ -106,4 +106,4 @@ def test_under_a_ministry_filter_the_table_says_how_many_bills_have_no_ministry(
                 'S.dep = ""; const out = [noDepBills()]; S.dep = "1"; out.push(noDepBills());\nconsole.log(JSON.stringify(out));')
     assert said == ["", "1 lovforslag har ikke noe departement i dataene, så de vises ikke når du velger departement. "]
     page, table = (SRC / "page.html").read_text("utf-8"), (SRC / "tabell.js").read_text("utf-8")
-    assert '<p id="nodep" class="soft" hidden></p>' in page and '$("nodep").textContent = noDepBills();' in table
+    assert '<p id="nodep" hidden></p>' in page and '$("nodep").textContent = noDepBills();' in table
