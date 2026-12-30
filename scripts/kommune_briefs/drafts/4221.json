@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "council",
  "written_on": "2026-12-30",
  "generated_by": {
@@ -17,7 +17,7 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "Kommunestyret har vedtatt budsjettet for 2027. Gjelden er over kommunens eget tak i 2027 og 2028. Overskuddet når ikke målet før i 2030.",
+   "text": "Kommunestyret har vedtatt budsjettet for 2027. Gjelden er over kommunens eget tak i 2027 og 2028. Planen når målet for overskudd først i 2030.",
    "facts": [
     "v-vedtak",
     "v-gjeld",
@@ -26,13 +26,14 @@
   },
   {
    "kind": "analyse",
-   "text": "Barnehagene merker et økende barnetall nå, mens SSB venter færre i 2030. Tallet på 80 år og eldre ventes å øke. Dere skal altså bygge for to grupper som går hver sin vei.",
+   "text": "Barnehagene merker et økende barnetall. Kommunen venter at veksten holder fram i planperioden, mens SSB venter færre barn fra 1 til 5 år i 2030. SSB venter også flere på 80 år og eldre.",
    "facts": [
     "v-press",
     "pop:1-5:2026",
     "pop:1-5:2030",
     "pop:80+:2026",
-    "pop:80+:2030"
+    "pop:80+:2030",
+    "v-prognose"
    ]
   },
   {
@@ -61,7 +62,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Pedagogene i grunnskolen går ned med mer enn én stilling fra 2026 til 2027. Kommunestyret har samtidig økt utdanningsstipend, landbrukstilskudd og tilskudd til kirken med penger fra disposisjonsfondet, som er kommunens frie sparepenger.",
+    "text": "Pedagogene i grunnskolen går ned med mer enn én stilling fra 2026 til 2027, mens fagarbeiderne i skole og SFO øker om lag like mye. Kommunestyret har samtidig økt utdanningsstipend, landbrukstilskudd og tilskudd til kirken med penger fra disposisjonsfondet, som er kommunens frie sparepenger.",
     "facts": [
      "v-pedagog",
      "v-fondsbruk"
@@ -69,7 +70,7 @@
    }
   },
   {
-   "title": "Kommunen kjøper eiendom til barnehage på Hylestad",
+   "title": "Penger til å kjøpe eiendom for Hylestad barnehage",
    "when": "2027",
    "status": "vedtatt",
    "until": null,
@@ -77,7 +78,8 @@
     "kind": "fakta",
     "text": "Kommunestyret har satt av fire millioner kroner til kjøp og en halv million til prosjektering. Hele investeringen er foreløpig anslått til mellom vel ni og nær femten millioner. Kommunen kaller anslagene usikre.",
     "facts": [
-     "v-hylestad"
+     "v-hylestad",
+     "v-hylestadplan"
     ]
    },
    "here": {
@@ -115,21 +117,22 @@
  ],
  "patterns": [
   {
-   "title": "Mange små barn nå, færre om noen år",
+   "title": "Kommunen og SSB venter ulikt barnetall",
    "kind": "analyse",
-   "text": "Kommunedirektøren skriver at areal og bemanning i barnehagene må økes. SSB venter at tallet på barn fra 1 til 5 år går fra {pop:1-5:2026} i 2026 til {pop:1-5:2030} i 2030, og opp igjen til {pop:1-5:2040} i 2040. Flyttingen kan gi et annet tall enn SSB venter. Bygget bør derfor tåle begge deler.",
+   "text": "Kommunedirektøren skriver at areal og bemanning i barnehagene må økes. Likevel går stillingene i barnehagene ned fra 2026 til 2027. Kommunen venter at veksten i barnetallet holder fram i planperioden. SSB venter at tallet på barn fra 1 til 5 år går fra {pop:1-5:2026} i 2026 til {pop:1-5:2030} i 2030, og opp til {pop:1-5:2040} i 2040. Bygget bør derfor tåle begge deler.",
    "facts": [
     "v-areal",
+    "v-bhgstill",
+    "v-prognose",
     "pop:1-5:2026",
     "pop:1-5:2030",
-    "pop:1-5:2040",
-    "v-innflytting"
+    "pop:1-5:2040"
    ]
   },
   {
    "title": "Lavest overskudd når gjelden er høyest",
    "kind": "analyse",
-   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. SSB viser {key:net_operating_result:2025} prosent i 2025. Planen har under én prosent i 2027 og litt over i 2028. Det er de samme årene som gjelden er over taket. Disposisjonsfondet er på kommunens eget mål, men et fall i kraftprisen kan ikke utelukkes, skriver kommunen.",
+   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. SSB viser {key:net_operating_result:2025} prosent i 2025, og kommunens egen tabell viser litt mer. Planen har under én prosent i 2027 og litt over i 2028. Det er de samme årene som gjelden er over taket. Disposisjonsfondet er på kommunens eget mål, men et fall i kraftprisen kan ikke utelukkes, skriver kommunen.",
    "facts": [
     "key:net_operating_result:2025",
     "v-resultat",
@@ -139,9 +142,9 @@
    ]
   },
   {
-   "title": "Flere eldre, men lavere ramme for omsorg",
+   "title": "SSB venter flere eldre, men rammen for omsorg går ned etter 2027",
    "kind": "analyse",
-   "text": "SSB venter at tallet på 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030 og {pop:80+:2040} i 2040. Rammen for pleie og omsorg er likevel lavere fra 2028 enn i 2027. Mye av forskjellen er utredningen, som bare er betalt i 2027. Tallet på sysselsatte som bor i kommunen, er ventet å falle fram til 2050, mye mer enn kommunens eget behov for ansatte.",
+   "text": "SSB venter at tallet på 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030 og {pop:80+:2040} i 2040. Rammen for pleie og omsorg er likevel lavere fra 2028 enn i 2027. Mye av forskjellen er utredningen, som bare er betalt i 2027. Telemarksforsking venter at tallet på sysselsatte som bor i kommunen, faller fram til 2050, mye mer enn kommunens eget behov for ansatte.",
    "facts": [
     "pop:80+:2026",
     "pop:80+:2030",
@@ -200,7 +203,7 @@
    "when": "Når prosjekteringen er ferdig",
    "why": {
     "kind": "analyse",
-    "text": "Kommunen trenger mer plass på Hylestad nå, og kan også måtte tilpasse barnehagen i Valle.",
+    "text": "Kommunen skriver at Hylestad barnehage trenger større plass, og at det også kan bli behov for å tilpasse barnehagen i Valle.",
     "facts": [
      "v-press"
     ]
@@ -265,7 +268,7 @@
  "unsure": [
   "Protokollen fra kommunestyrets møte er ikke lest. Vedtaket er lest i kommunens budsjettdokument.",
   "Mye av teksten i kapitlene er fra før vedtaket. Forordet oppgir andre overskudd enn tabellen i det vedtatte budsjettet. Her er tabellen brukt.",
-  "Kommunens egne mål på gjeld og overskudd regnes ikke på samme måte som SSBs tall. De er derfor ikke satt opp mot hverandre.",
+  "Kommunens egne mål på gjeld og overskudd regnes ikke på samme måte som SSBs tall.",
   "Kommunestyret hadde også foreldrebetaling i barnehagen til behandling. Utfallet er ikke lest."
  ],
  "own_facts": {
@@ -360,10 +363,11 @@
   },
   "v-pedagog": {
    "source": "v-sku",
-   "statement": "Grunnskolen går fra tjue pedagogstillinger i 2026 til knapt nitten i 2027.",
+   "statement": "Grunnskolen går fra tjue pedagogstillinger i 2026 til knapt nitten i 2027. Fagarbeiderne i skole og SFO går fra to og en halv til fire.",
    "quotes": [
     "Funksjon | Stillingar 2026 | Stillingar 2027 |",
-    "Pedagogar grunnskule | 20 | 18,7 |"
+    "Pedagogar grunnskule | 20 | 18,7 |",
+    "Fagarbeidarar grunnskule og sfo | 2,5 | 4 |"
    ]
   },
   "v-press": {
@@ -409,6 +413,21 @@
    "quotes": [
     "Senger med sensorteknologi (%) | 30 % på sjukeavdeling for å auke i åra framover",
     "Brukarar med sensorar/GPS/kamera (%) (ikkje inst) | auke"
+   ]
+  },
+  "v-prognose": {
+   "source": "v-bar",
+   "statement": "Kommunens prognose for økonomiplanperioden er at veksten i barnetallet holder fram.",
+   "quotes": [
+    "Løpande opptak gjennom året fører til ein jamn auke i talet på småbarnsplassar, og prognosane for økonomiplanperioden viser at denne utviklinga vil halde fram."
+   ]
+  },
+  "v-bhgstill": {
+   "source": "v-bar",
+   "statement": "Barnehagene går fra vel tjuefem stillinger i 2026 til under tjuefem i 2027.",
+   "quotes": [
+    "Funksjon\n | Stillingar 2026\n | Stillingar 2027",
+    "Pedagogisk leiar | 3,0\n | 3,0\n | \nSum | 25,5\n | 24,6"
    ]
   }
  },

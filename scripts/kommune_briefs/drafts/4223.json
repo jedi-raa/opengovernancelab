@@ -1,0 +1,533 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "kommunedirektørens forslag til budsjett for 2027 og økonomiplan",
+  "dated": "2026-11-05"
+ },
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "fakta",
+  "text": "Kommunedirektøren foreslo å utsette sykehjemsplasser og å bruke av fondet til drift i 2027.",
+  "facts": [
+   "v-utsatt",
+   "v-fondbruk"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Budsjettet skulle vedtas 17. desember 2026. Forslaget har et underskudd på nær fire millioner kroner i 2027. Kommunens eget mål for resultatet nås først i 2030.",
+   "facts": [
+    "v-mote",
+    "v-resultat"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "De foreslåtte innsparingene er store og øker hvert år fram til 2030. Skolene skal ta en stor del av dem.",
+   "facts": [
+    "v-kutt",
+    "v-skolekutt"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Tre valg haster: hvordan flere kan få hjelp hjemme, hvordan skolene skal spare, og hva dere gjør når idrettshallen ser ut til å bli rimeligere.",
+   "facts": [
+    "v-hjemme",
+    "v-skolekutt",
+    "v-hall"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Nye sykehjemsplasser kan bli utsatt til 2030",
+   "when": "Planlagt drift fra 2030",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo å utsette byggingen på Holtet til 2028 og 2029. Første trinn er seksten plasser for personer med demens.",
+    "facts": [
+     "v-bygg"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Når de er klare, skal tretten andre plasser legges ned. Det gir tre flere langtidsplasser enn i dag. Fram til da må flere med store behov bo hjemme.",
+    "facts": [
+     "v-netto",
+     "v-hjemme"
+    ]
+   }
+  },
+  {
+   "title": "Skolene får mindre penger",
+   "when": "Fra 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Forslaget kutter seks millioner kroner i skolenes rammer i 2027. Kuttet øker til tjuefire millioner i 2030.",
+    "facts": [
+     "v-skolekutt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunen viser til at elevtallet faller. Den skriver også at utgiftene ikke faller like mye, fordi skolene har store faste kostnader.",
+    "facts": [
+     "v-elever",
+     "v-faste"
+    ]
+   }
+  },
+  {
+   "title": "Søndagsbakken barnehage kan bli lagt ned",
+   "when": "1. august 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren la opp til å avvikle Klokkerstua Søndagsbakken når leieavtalen går ut. Barna skal sikres plass i Klokkerstua kulturbarnehage. Saken sto på sakslisten 17. desember 2026.",
+    "facts": [
+     "v-sondag",
+     "v-mote"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "SSB venter flere barn fra 1 til 5 år: {pop:1-5:2026} i 2026 og {pop:1-5:2030} i 2030. Tell plassene på nytt før høsten 2027.",
+    "facts": [
+     "pop:1-5:2026",
+     "pop:1-5:2030",
+     "v-sondag"
+    ]
+   }
+  },
+  {
+   "title": "Dobbelthallen kan bli rimeligere",
+   "when": "Kontrakt etter 7. januar 2027",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Dobbelthallen i Skolevegen ligger an til å koste vel tjue millioner kroner mindre enn budsjettert. Kommunen tar forbehold om klager.",
+    "facts": [
+     "v-hall",
+     "v-karens"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Hallen er kommunens største investering noensinne. Blir den rimeligere, kan dere låne mindre enn planlagt.",
+    "facts": [
+     "v-hall",
+     "v-storst"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Flere eldre før de nye plassene er klare",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. De nye plassene er planlagt klare først i 2030. Hjemmetjenesten er foreslått styrket med tre millioner kroner i 2027 og mer i 2028 og 2029.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "v-utsatt",
+    "v-hjemme",
+    "v-styrking"
+   ]
+  },
+  {
+   "title": "Resultatet i 2028 hviler på et høyt utbytte",
+   "kind": "analyse",
+   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. SSB viser {key:net_operating_result:2025} prosent i 2025. For 2028 regner forslaget med et utbytte fra Å Energi på vel førti millioner kroner. Selskapets eget «gulv» er under halvparten. Kommunen mener gulvet er lite egnet som prognose. Overskuddet i 2028 er ventet å bli under seks millioner, så et mye lavere utbytte kan gi underskudd.",
+   "facts": [
+    "key:net_operating_result:2025",
+    "v-utbytte",
+    "v-gulv",
+    "v-resultat"
+   ]
+  },
+  {
+   "title": "Elevtallet faller, men kan stige igjen",
+   "kind": "analyse",
+   "text": "SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. I 2040 venter SSB {pop:6-15:2040}. Kutt som er vanskelige å gjøre om, kan bli dyre senere.",
+   "facts": [
+    "pop:6-15:2026",
+    "pop:6-15:2030",
+    "pop:6-15:2040",
+    "v-skolekutt"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan skal flere få hjelp hjemme fram til 2030?",
+   "when": "Tidlig i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "For hver innbygger på 80 år og eldre er det {per80:2026} innbyggere fra 19 til 66 år i 2026. SSB venter {per80:2030} i 2030. Det kan bli vanskeligere å løse alt med flere ansatte.",
+    "facts": [
+     "per80:2026",
+     "per80:2030"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Gjør digitale hjemmebesøk til en fast del av tjenesten",
+     "gives": "Kommunens prøveprosjekt viste kortere tidsbruk og mindre kjøring. Det kan gi mer tid til dem som trenger besøk.",
+     "costs": "Lisenser koster hvert år. Det passer ikke for alle, og samtykke og personvern må avklares først.",
+     "facts": [
+      "v-digital"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Finn ut om eldre rom på Venneslaheimen kan brukes til flere plasser",
+     "gives": "Kan gi plasser uten et helt nytt bygg.",
+     "costs": "Kommunen skriver at kapasitet, teknikk og kostnader må avklares.",
+     "facts": [
+      "v-mulig"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "La apotekteknikere ta mer av medisinarbeidet",
+     "gives": "Kan frigjøre tid for sykepleierne til dem som er sykest.",
+     "costs": "Stillingen koster penger.",
+     "facts": [
+      "v-apotek"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal skolene spare?",
+   "when": "Før skoleåret 2027/2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Hvor mye en skole kan spare, avhenger av hvor elevene blir færre.",
+    "facts": [
+     "v-faste"
+    ]
+   },
+   "options": [
+    {
+     "field": "Undervisning",
+     "title": "Fordel kuttet etter klasser og trinn, skole for skole",
+     "gives": "Kan treffe der det blir færre klasser.",
+     "costs": "Noen skoler får større kutt enn andre.",
+     "facts": [
+      "v-faste",
+      "v-elever"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Ta kuttet saktere, og bruk litt mer av fondet",
+     "gives": "Kan gi elever og lærere roligere år fram til elevtallet kan stige.",
+     "costs": "Kommunedirektøren advarer sterkt mot å bruke mer av fondene enn foreslått.",
+     "facts": [
+      "v-elever",
+      "v-advarsel"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva gjør dere hvis hallen blir rimeligere?",
+   "when": "Når kontrakten er inngått i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Forslaget gir lån noe over kommunens egen grense i hele perioden. Samtidig venter andre byggesaker.",
+    "facts": [
+     "v-gjeld",
+     "v-bygg"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Lån mindre",
+     "gives": "Kan gi lavere renter og avdrag.",
+     "costs": "Andre bygg må vente like lenge som før.",
+     "facts": [
+      "v-gjeld",
+      "v-hall"
+     ]
+    },
+    {
+     "field": "Omsorg",
+     "title": "Start byggingen på Holtet tidligere",
+     "gives": "Kan gi plasser før 2030.",
+     "costs": "Lånene går ikke ned, og kommunen må finne penger til driften tidligere.",
+     "facts": [
+      "v-bygg",
+      "v-hall",
+      "v-utsatt"
+     ]
+    },
+    {
+     "field": "Beredskap",
+     "title": "Sikre strøm og varme i omsorgsbyggene",
+     "gives": "Kommunens øvelse i juni 2026 fant at dette mangler for sårbare brukere. Tiltak kan gi tryggere drift når strømmen går.",
+     "costs": "Utstyret må vedlikeholdes, og gjelden går mindre ned.",
+     "facts": [
+      "v-nodstrom",
+      "v-hall"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kommunestyrets vedtak fra 17. desember 2026 er ikke lest. Møtepapirene ligger i en portal vi ikke leser.",
+  "I formannskapet la et flertall fram endringer. De ville bruke mer av fondet og ikke stenge barnehagene fire uker om sommeren. Vi vet ikke om det ble vedtatt.",
+  "Budsjettet bygger på regjeringens forslag til statsbudsjett. Stortinget endret rammetilskuddet i desember, og vi vet ikke hvordan kommunen har tatt det inn."
+ ],
+ "own_facts": {
+  "v-mote": {
+   "source": "n-mote",
+   "statement": "Budsjettet, avviklingen av Klokkerstua Søndagsbakken og omstilling i hjemmetjenesten sto på sakslisten til kommunestyret 17. desember 2026.",
+   "quotes": [
+    "Kommuenestyret torsdag 17. desember starter klokka 09.00. Budsjettet skal vedtas.",
+    "85/26 Avvikling av avdeling Klokkerstua Søndagsbakken fra august 2027"
+   ]
+  },
+  "v-resultat": {
+   "source": "b-linjer",
+   "statement": "Forslaget har et negativt netto driftsresultat på nær fire millioner kroner i 2027, og overskudd på under seks millioner i 2028. Kommunens mål om én prosent nås først i 2030.",
+   "quotes": [
+    "I 2027 budsjetteres det med et negativt resultat på ca. 3,9 mill. kr. De påfølgende årene budsjetteres det med positive resultat (5,6 mill. i 2028 og 4,8 mill. i 2029), men det er først i 2030 en når målet om et resultat tilsvarende 1 %."
+   ]
+  },
+  "v-fondbruk": {
+   "source": "b-tall",
+   "statement": "Kommunedirektøren foreslo å bruke av det generelle disposisjonsfondet til drift i 2027, og skriver at det ikke er bærekraftig over tid.",
+   "quotes": [
+    "I 2027 er det foreslått å bruke kr. 4.653.000,- av fondet for å dekke kommunens drift.",
+    "Dette er ikke bærekraftig over tid, men kommunedirektøren ser likevel ingen annen mulighet for 2027."
+   ]
+  },
+  "v-advarsel": {
+   "source": "b-tall",
+   "statement": "Kommunedirektøren advarer sterkt mot å bruke mer av fondene enn foreslått.",
+   "quotes": [
+    "Kommunedirektøren vil derfor sterkt advare mot å bruke mer av fondene enn det som allerede er foreslått."
+   ]
+  },
+  "v-kutt": {
+   "source": "b-linjer",
+   "statement": "De foreslåtte innsparingene er vel tjue millioner kroner i 2027 og øker til over seksti millioner i 2030.",
+   "quotes": [
+    "Samlet utgjør forslaget til reduserte kostnader cirka 21,2 millioner kroner i 2027, økende til cirka, 67,2 millioner kroner i 2030."
+   ]
+  },
+  "v-skolekutt": {
+   "source": "b-tall",
+   "statement": "Skolenes ramme er foreslått kuttet med seks millioner kroner i 2027, økende til tjuefire millioner i 2030.",
+   "quotes": [
+    "Befolkningsprognosene viser at elevtallet i skolene går betydelig ned de nærmeste årene og det er derfor lagt inn en reduksjon i skolenes budsjettramme på 6 mill. kroner i 2027. Dette er økt gradvis til 24 mill. i 2030."
+   ]
+  },
+  "v-elever": {
+   "source": "b-oppvekst",
+   "statement": "Kommunen viser til færre barn i skolealder fram til 2030. Etter 2030 stabiliserer elevgrunnlaget seg og øker igjen på lengre sikt, etter prognosene.",
+   "quotes": [
+    "Vennesla kommune står foran en periode med nedgang i antall barn i grunnskolealder.",
+    "Prognosene viser at elevgrunnlaget stabiliserer seg etter 2030 og på lengre sikt øker igjen."
+   ]
+  },
+  "v-faste": {
+   "source": "b-oppvekst",
+   "statement": "Kommunen skriver at færre elever ikke gir like mye lavere kostnader, og at muligheten til å spare avhenger av hvordan nedgangen fordeler seg.",
+   "quotes": [
+    "En reduksjon i elevtallet gir imidlertid ikke en tilsvarende reduksjon i kostnadene. Skolene har betydelige faste kostnader, og muligheten for å redusere ressursbruken påvirkes blant annet av hvordan elevnedgangen fordeler seg mellom skoler, trinn og klasser."
+   ]
+  },
+  "v-utsatt": {
+   "source": "b-heimen",
+   "statement": "Kommunedirektøren anbefaler å utsette de seksten sykehjemsplassene på Holtet ett år til, med drift fra 2030.",
+   "quotes": [
+    "Kommunedirektøren anbefaler å utsette oppstart av utbyggingen ytterligere et år - med planlagt oppstart av drift fra 2030."
+   ]
+  },
+  "v-netto": {
+   "source": "b-heimen",
+   "statement": "Når første byggetrinn er ferdig, er det vedtatt å legge ned en avdeling med tretten langtidsplasser. Det gir tre flere plasser enn i dag.",
+   "quotes": [
+    "Når 1. byggetrinn er ferdig, er det vedtatt å legge ned langtidsavdelingen som heter Klyba (fordelt over 1 og 3 etg. i den gamle delen av Venneslaheimen) med til sammen 13 langtidsplasser",
+    "Totalt vil kommunen da ha 84 langtidsplasser, bare en nettoøkning med 3 flere enn i dag."
+   ]
+  },
+  "v-bygg": {
+   "source": "b-inv",
+   "statement": "Første byggetrinn er seksten plasser for personer med demens. Kommunedirektøren foreslo å bygge i 2028 og 2029.",
+   "quotes": [
+    "Sykehjemsprosjektet omfatter første byggetrinn med 16 sykehjemsplasser for personer med demens. Kommunedirektøren foreslår nå å utsette byggestart ytterligere, til 2028–2029."
+   ]
+  },
+  "v-mulig": {
+   "source": "b-inv",
+   "statement": "En studie viser at deler av Venneslaheimen kan ha potensial for sykehjemsdrift, men kapasitet, teknikk og kostnader må avklares.",
+   "quotes": [
+    "En gjennomført mulighetsstudie viser at deler av Venneslaheimen kan ha potensial for tilpasning til sykehjemsdrift, men at det er behov for videre avklaringer knyttet til blant annet kapasitet, tekniske løsninger, ombyggingskostnader og driftsmessig nytte."
+   ]
+  },
+  "v-hjemme": {
+   "source": "b-hjemme",
+   "statement": "Kommunen skriver at utsettelsen betyr at flere med omfattende behov må kunne bo hjemme lenger.",
+   "quotes": [
+    "Dette innebærer at flere innbyggere med omfattende helse- og omsorgsbehov må kunne bo hjemme og motta nødvendige tjenester der over en lengre periode."
+   ]
+  },
+  "v-styrking": {
+   "source": "b-hjemme",
+   "statement": "Hjemmetjenesten er foreslått styrket med tre millioner kroner i 2027, og det legges opp til fire millioner til i 2028 og i 2029.",
+   "quotes": [
+    "For 2027 foreslås det å styrke budsjettet til hjemmetjenesten med 3 mill. kroner. Det legges videre opp til en opptrapping med 4 mill. kroner i 2028 og ytterligere 4 mill. kroner i 2029."
+   ]
+  },
+  "v-digital": {
+   "source": "b-hjemme",
+   "statement": "Et prøveprosjekt med digitale hjemmebesøk i 2026 brukte mindre tid per tjeneste og sparte kjøring. Fast drift krever penger til lisenser.",
+   "quotes": [
+    "I snitt klarte enheten å levere tjenesten digital 45% mer tidseffektiv (i tillegg faller kjøring bort).",
+    "En fast finansiering av driftslisens fra 2027 er nødvendig for å realisere gevinstene og etablere digitale hjemmebesøk som en integrert del av ordinær tjenestedrift."
+   ]
+  },
+  "v-apotek": {
+   "source": "b-hjemme",
+   "statement": "Sykepleiere bruker mye tid på medisinrommene. Kommunedirektøren foreslo en deltidsstilling som apotektekniker.",
+   "quotes": [
+    "I dag benyttes betydelig sykepleierkapasitet til legemiddelrelaterte og praktiske oppgaver på medisinrommene.",
+    "Det foreslås å øke budsjettramme tilsvarende 0,6 årsverk apotektekniker for å arbeid knyttet til medisinrommene ved enhetens to lokasjoner, med halvårsvirkning fra 2027."
+   ]
+  },
+  "v-sondag": {
+   "source": "b-klokker",
+   "statement": "Klokkerstua Søndagsbakken er foreslått avviklet fra 1. august 2027, når leieavtalen går ut. Barna sikres plass ved Klokkerstua kulturbarnehage.",
+   "quotes": [
+    "Klokkerstua Søndagsbakken barnehage avvikles fra 1. august 2027, i tråd med utløpet av gjeldende leieavtale med Norkirken.",
+    "Barna som skal fortsette i barnehage sikres plass ved Klokkerstua kulturbarnehage"
+   ]
+  },
+  "v-hall": {
+   "source": "n-hall",
+   "statement": "Dobbelthallen i Skolevegen ligger an til å bli vel tjue millioner kroner rimeligere enn budsjettert.",
+   "quotes": [
+    "Dobbelthallen i Skolevegen ligger an til å bli 21 millioner rimeligere enn budsjettert."
+   ]
+  },
+  "v-karens": {
+   "source": "n-hall",
+   "statement": "Klagefristen går ut 7. januar 2027. Kommunen vil inngå kontrakt kort tid etter.",
+   "quotes": [
+    "Det er fastsatt en karensperiode (klagefrist) til og med 7. januar 2027. Kommunen tar sikte på å inngå kontrakt med entreprenøren kort tid etter at karensperioden er utløpt."
+   ]
+  },
+  "v-storst": {
+   "source": "n-hall",
+   "statement": "Dobbelthallen er den største investeringen kommunen har gjort.",
+   "quotes": [
+    "Dobbelthallen er den størte investeringen noensinne gjort av Vennesla kommune."
+   ]
+  },
+  "v-gjeld": {
+   "source": "b-tall",
+   "statement": "Lån utenom vann og avløp ligger noe over kommunens egen grense i hele perioden, etter forslaget.",
+   "quotes": [
+    "Av grafen ser vi at vi er noe over målsetningen i hele planperioden. Dette skyldes i hovedsak store og nødvendige investeringer innen helse- og omsorg og investeringer knyttet til idrettshall."
+   ]
+  },
+  "v-utbytte": {
+   "source": "b-tall",
+   "statement": "Forslaget regner med vel førti millioner kroner i utbytte fra Å Energi i 2028.",
+   "quotes": [
+    "Basert på disse fakta og vurderinger, er det foreslått budsjettert med et utbytte på 40,1 mill. kroner for 2028."
+   ]
+  },
+  "v-gulv": {
+   "source": "b-tall",
+   "statement": "Å Energi har oppgitt et «gulv» for utbyttet på mellom femten og sytten millioner kroner i året fra 2028. Kommunen mener gulvet er lite egnet som prognose.",
+   "quotes": [
+    "Når det gjelder resten av økonomiplanperioden (2028 – 2030) er det fra Å Energi gitt et estimat, et såkalt «gulv» for utbytteutbetaling som for Vennesla kommunes del, vil utgjøre mellom 15,1 og 17,1 mill. kroner i året.",
+    "Dette «gulvet» er likevel lite egnet som en prediksjon for hva de sannsynlige utbytteutbetalingene vil bli i disse årene."
+   ]
+  },
+  "v-nodstrom": {
+   "source": "b-inv",
+   "statement": "Kommunens øvelse i juni 2026 viste at manglende nødstrøm og oppvarming for sårbare brukere er en vesentlig utfordring.",
+   "quotes": [
+    "Behovet er tydeliggjort gjennom enhetenes ROS-analyser og kommunens beredskapsøvelse i juni 2026, hvor manglende tilgang til nødstrøm og oppvarming for sårbare brukere ble identifisert som en vesentlig utfordring."
+   ]
+  }
+ },
+ "own_sources": {
+  "n-mote": {
+   "publisher": "Vennesla kommune",
+   "title": "Kommunestyret 17. desember (saksliste)",
+   "url": "https://www.vennesla.kommune.no/nyheter-aktuelt/kommunestyret-17-desember.10848.aspx",
+   "read_on": "2026-12-30"
+  },
+  "n-hall": {
+   "publisher": "Vennesla kommune",
+   "title": "Dobbelthall blir vesentlig billigere",
+   "url": "https://www.vennesla.kommune.no/nyheter-aktuelt/dobbelthall-blir-vesentlig-billigere.10856.aspx",
+   "read_on": "2026-12-30"
+  },
+  "b-linjer": {
+   "publisher": "Vennesla kommune",
+   "title": "Budsjett og økonomiplan 2027–2030, kommunedirektørens forslag 5. november 2026: økonomiske linjer og hovedutfordringer",
+   "url": "https://pub.framsikt.net/2027/vennesla/bm-2027-budsjett2027-2030#/generic/summary/bef9effd-6f9f-45c7-8b9f-3091a6c271d7-cn",
+   "read_on": "2026-12-30"
+  },
+  "b-tall": {
+   "publisher": "Vennesla kommune",
+   "title": "Budsjett og økonomiplan 2027–2030, kommunedirektørens forslag 5. november 2026: hovedtallene",
+   "url": "https://pub.framsikt.net/2027/vennesla/bm-2027-budsjett2027-2030#/generic/summary/budsum",
+   "read_on": "2026-12-30"
+  },
+  "b-oppvekst": {
+   "publisher": "Vennesla kommune",
+   "title": "Budsjett og økonomiplan 2027–2030, kommunedirektørens forslag 5. november 2026: seksjon for oppvekst og inkludering",
+   "url": "https://pub.framsikt.net/2027/vennesla/bm-2027-budsjett2027-2030#/budsa/orgstructuremain/114",
+   "read_on": "2026-12-30"
+  },
+  "b-heimen": {
+   "publisher": "Vennesla kommune",
+   "title": "Budsjett og økonomiplan 2027–2030, kommunedirektørens forslag 5. november 2026: Venneslaheimen omsorgssenter",
+   "url": "https://pub.framsikt.net/2027/vennesla/bm-2027-budsjett2027-2030#/budsa/orgstructuremain/402",
+   "read_on": "2026-12-30"
+  },
+  "b-hjemme": {
+   "publisher": "Vennesla kommune",
+   "title": "Budsjett og økonomiplan 2027–2030, kommunedirektørens forslag 5. november 2026: hjemmetjenesten",
+   "url": "https://pub.framsikt.net/2027/vennesla/bm-2027-budsjett2027-2030#/budsa/orgstructuremain/404",
+   "read_on": "2026-12-30"
+  },
+  "b-klokker": {
+   "publisher": "Vennesla kommune",
+   "title": "Budsjett og økonomiplan 2027–2030, kommunedirektørens forslag 5. november 2026: Klokkerstua barnehage",
+   "url": "https://pub.framsikt.net/2027/vennesla/bm-2027-budsjett2027-2030#/budsa/orgstructuremain/211",
+   "read_on": "2026-12-30"
+  },
+  "b-inv": {
+   "publisher": "Vennesla kommune",
+   "title": "Budsjett og økonomiplan 2027–2030, kommunedirektørens forslag 5. november 2026: investeringer",
+   "url": "https://pub.framsikt.net/2027/vennesla/bm-2027-budsjett2027-2030#/generic/summary/investmentplan",
+   "read_on": "2026-12-30"
+  }
+ }
+}

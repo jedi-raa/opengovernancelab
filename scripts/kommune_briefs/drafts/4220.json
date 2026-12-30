@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "council",
  "written_on": "2026-12-30",
  "generated_by": {
@@ -8,7 +8,7 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Bygland når overskuddsmålet bare i 2028, med mer utbytte enn Å Energi selv venter.",
+  "text": "Planen når overskuddsmålet bare i 2028, med mer utbytte enn Å Energi selv har anslått.",
   "facts": [
    "b-resultat",
    "b-utbytte"
@@ -17,7 +17,7 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "Kommunestyret vedtok budsjettet 16. desember 2026. Skole, kultur, helse og omsorg får kutt på fire millioner kroner i 2027. Kommunedirektøren skriver at ikke alle tiltakene er ferdig utredet.",
+   "text": "Kommunestyret vedtok budsjettet 16. desember 2026. Skole, kultur, helse og omsorg får rammekutt på fire millioner kroner i 2027. Kommunedirektøren skrev i november at ikke alle tiltakene er ferdig utredet.",
    "facts": [
     "b-vedtak",
     "b-kutt",
@@ -34,6 +34,14 @@
    ]
   },
   {
+   "kind": "fakta",
+   "text": "Bygland hadde i 2025 de klart høyeste utgiftene til barnevern i Agder, regnet per innbygger under 25 år. Råvannet til Bygland vassverk er ikke godt nok, og kommunen skriver at arbeidet med en ny barriere må starte i 2027.",
+   "facts": [
+    "b-barnevern",
+    "b-vatn"
+   ]
+  },
+  {
    "kind": "analyse",
    "text": "Dere må avgjøre om grunnvarmen skal bygges, hvordan omsorgen skal legges om, og hva to små barneskoler skal være.",
    "facts": [
@@ -45,13 +53,13 @@
  ],
  "changes": [
   {
-   "title": "Skole og omsorg får mindre å drive for",
+   "title": "Skole og omsorg får rammekutt",
    "when": "Fra 2027",
    "status": "vedtatt",
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Oppvekst og kultur får rammen kuttet med to og en halv million kroner i 2027. Helse og omsorg får halvannen million mindre. Nye kutt følger fram til 2030.",
+    "text": "Oppvekst og kultur får et rammekutt på to og en halv million kroner i 2027. Helse og omsorg får et kutt på halvannen million. Nye kutt følger fram til 2030.",
     "facts": [
      "b-kutt"
     ]
@@ -89,7 +97,7 @@
   },
   {
    "title": "Tilskuddet for flyktninger faller bort",
-   "when": "2028–2030",
+   "when": "2027–2030",
    "status": "ventet",
    "until": null,
    "fact": {
@@ -102,7 +110,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Fra 2028 venter kommunen at utgiftene på området er høyere enn inntektene. Sosialhjelpen kan øke for dem som ikke har fått arbeid.",
+    "text": "Fra 2028 venter kommunen at utgiftene på området er høyere enn inntektene. Utgiftene til sosialhjelp kan øke hvis flyktningene ikke kommer i arbeid.",
     "facts": [
      "b-integrering",
      "b-integrering0"
@@ -137,7 +145,7 @@
   {
    "title": "Det beste året hviler på et usikkert utbytte",
    "kind": "analyse",
-   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. SSB viser {key:net_operating_result:2025} prosent i 2025. Planen ligger under kommunens eget mål i 2027, 2029 og 2030. For 2028 har kommunen lagt inn om lag fire millioner kroner mer i utbytte enn Å Energis egen prognose. Får selskapet rett, kan også 2028 havne under målet.",
+   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. SSB viser {key:net_operating_result:2025} prosent i 2025. Planen ligger under kommunens eget mål i 2027, 2029 og 2030. For 2028 har kommunen lagt inn om lag fire millioner kroner mer i utbytte enn Å Energis egen prognose. Kommunen begrunner det med selskapets resultat for første halvår 2026, men kaller anslaget usikkert. Får selskapet rett, kan også 2028 havne under målet.",
    "facts": [
     "key:net_operating_result:2025",
     "b-resultat",
@@ -148,7 +156,7 @@
   {
    "title": "God plass på Byglandsheimen nå, men SSB venter flere eldre",
    "kind": "analyse",
-   "text": "Kommunen skriver at Byglandsheimen har god kapasitet. SSB venter at tallet på 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030 og {pop:80+:2040} i 2040. For hver av dem er det {per80:2026} innbyggere fra 19 til 66 år i 2026, og SSB venter {per80:2040} i 2040. Rammen kuttes altså rett før behovet kan vokse.",
+   "text": "Kommunen skriver at Byglandsheimen har god kapasitet. SSB venter at tallet på 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030 og {pop:80+:2040} i 2040. For hver av dem er det {per80:2026} innbyggere fra 19 til 66 år i 2026, og SSB venter {per80:2040} i 2040. Rammen kuttes før behovet kan vokse.",
    "facts": [
     "b-kapasitet",
     "pop:80+:2026",
@@ -178,7 +186,7 @@
    "when": "Når tiltakspakken kommer våren 2027",
    "why": {
     "kind": "analyse",
-    "text": "Tallet på sysselsatte som bor i kommunen, er ventet å falle fram til 2050, mens kommunens behov for ansatte er ventet å vokse.",
+    "text": "Telemarksforsking venter at tallet på sysselsatte som bor i kommunen, faller fram til 2050, mens kommunens behov for ansatte vokser.",
     "facts": [
      "tf"
     ]
@@ -195,11 +203,12 @@
     },
     {
      "field": "Bygg",
-     "title": "Finn ut hvilke rom på Byglandsheimen som kan brukes på nye måter",
+     "title": "Bruk kartleggingen av byggene i 2027 til å finne nye måter å bruke Byglandsheimen på",
      "gives": "Kan gi plass til flere uten et nytt bygg.",
      "costs": "Ombygging koster, og plasser i bruk må skjermes.",
      "facts": [
-      "b-kapasitet"
+      "b-kapasitet",
+      "b-kartbygg"
      ]
     }
    ]
@@ -209,9 +218,10 @@
    "when": "Før første tertialrapport 2027",
    "why": {
     "kind": "analyse",
-    "text": "Begge prosjektene har fått støtte fra Enova. Lånegjelden øker og nærmer seg kommunens egen grense, men er ventet å holde seg innenfor.",
+    "text": "Begge prosjektene har fått støtte fra Enova. Kommunen har regnet ut at strømutgiftene går ned mer enn renter og avdrag går opp. Lånegjelden øker og nærmer seg kommunens egen grense, men er ventet å holde seg innenfor.",
     "facts": [
      "b-enova",
+     "b-virkning",
      "b-gjeld"
     ]
    },
@@ -220,11 +230,13 @@
      "field": "Energi",
      "title": "Bygg begge anleggene",
      "gives": "Kan gi lavere strømutgifter og slutt på oljefyren på skolen.",
-     "costs": "Lånene øker, og regnestykket avhenger av strømprisen.",
+     "costs": "Lånene øker, og innsparingen avhenger av energiprisene.",
      "facts": [
       "b-grunnsum",
       "b-olje",
-      "b-gjeld"
+      "b-gjeld",
+      "b-energipris",
+      "b-virkning"
      ]
     },
     {
@@ -276,8 +288,7 @@
  ],
  "unsure": [
   "Protokollen fra møtet er ikke lest. Mye av teksten i kapitlene er skrevet før vedtaket.",
-  "Kommunen viser til et politisk vedtak om hvilke rammer som kan vurderes for skoler og barnehager. Vedtaket er ikke lest.",
-  "Vedtatt budsjett har mer i rammetilskudd fra staten enn kommunedirektøren foreslo. Bedringen kommer altså ikke bare fra egne tiltak."
+  "Kommunen viser til et politisk vedtak om hvilke rammer som kan vurderes for skoler og barnehager. Vedtaket er ikke lest."
  ],
  "own_facts": {
   "b-vedtak": {
@@ -312,10 +323,10 @@
   },
   "b-utbytte": {
    "source": "b-tal",
-   "statement": "For 2028 har kommunen lagt inn et høyere utbytte enn Å Energis egen prognose, og kaller anslaget usikkert.",
+   "statement": "For 2028 har kommunen lagt inn et høyere utbytte enn Å Energis egen prognose. Den viser til resultatet for første halvår 2026, og kaller anslaget usikkert.",
    "quotes": [
     "For 2028 er det lagt til grunn eit høgare anslag enn prognosen frå Å Energi.",
-    "Å Energi sin prognose for kommunen sitt utbytte i 2028 er på om lag 9,5 mill.",
+    "Å Energi sin prognose for kommunen sitt utbytte i 2028 er på om lag 9,5 mill., basert på eit underliggjande resultat etter skatt på rundt 1.700 mill. i 2026. Det underliggjande resultatet etter skatt (majoriteten sin andel) for første halvår 2026 er allereie på 2.261 mill.",
     "Kommunen har difor lagt til grunn same utbytte i 2028 som i 2027, på om lag 13,6 mill. Halvårsresultatet gir ikkje grunnlag for å fastslå årsresultatet, og anslaget er usikkert."
    ]
   },
@@ -449,6 +460,42 @@
    "quotes": [
     "Innføring av nytt elektronisk pasientjournalsystem og vidare satsing på velferdsteknologi skal bidra til betre kvalitet, meir effektiv ressursbruk og tryggare tenester."
    ]
+  },
+  "b-virkning": {
+   "source": "b-utv",
+   "statement": "Kommunen har beregnet at grunnvarmen senker energiutgiftene mer enn den øker renter og avdrag.",
+   "quotes": [
+    "Samstundes er den berekna reduksjonen i energiutgifter vesentleg større enn auken i rente- og avdragsutgifter knytt til investeringane."
+   ]
+  },
+  "b-energipris": {
+   "source": "b-inv",
+   "statement": "Innsparingen ved grunnvarme avhenger blant annet av energiprisene.",
+   "quotes": [
+    "Dei faktiske innsparingane vil mellom anna avhenge av energiprisane og drifta av anlegget."
+   ]
+  },
+  "b-kartbygg": {
+   "source": "b-inv",
+   "statement": "Det er satt av penger i 2027 til å kartlegge Byglandsheimen og andre bygg i helse og omsorg.",
+   "quotes": [
+    "Det er sett av midlar til prosjektering/kartlegging i 2027. Først etter dette er gjort, har ein føresetnad for å vite kva ein bør setje av i budsjettet til oppgradering av Byglandsheimen og andre bygg innanfor Helse og omsorg dei neste åra."
+   ]
+  },
+  "b-vatn": {
+   "source": "b-inv",
+   "statement": "Råvannet til Bygland vassverk er ikke tilfredsstillende, og arbeidet med en ekstra barriere må starte i 2027.",
+   "quotes": [
+    "Råvass prøver til Bygland vassverk er ikkje tilfredsstillande.",
+    "Tiltaket er naudsynt og må setjast i gang i 2027."
+   ]
+  },
+  "b-barnevern": {
+   "source": "b-kos",
+   "statement": "Bygland hadde i 2025 de klart høyeste netto driftsutgiftene til barnevern i Agder, regnet per innbygger fra 0 til 24 år.",
+   "quotes": [
+    "Grafen som samanliknar netto driftsutgifter til barnevern per innbyggjar 0–24 år i Agder viser at Bygland også i 2025 hadde dei klart høgaste utgiftene i fylket."
+   ]
   }
  },
  "own_sources": {
@@ -498,6 +545,12 @@
    "publisher": "Bygland kommune",
    "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunestyrets vedtak 16. desember 2026: helse og omsorg",
    "url": "https://pub.framsikt.net/2027/bygland/bm-2027-vedtatt_budsjett_2027#/budsa/orgstructuremain/33",
+   "read_on": "2026-12-30"
+  },
+  "b-kos": {
+   "publisher": "Bygland kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunestyrets vedtak 16. desember 2026: status økonomi",
+   "url": "https://pub.framsikt.net/2027/bygland/bm-2027-vedtatt_budsjett_2027#/generic/summary/a52121d0-0054-4b12-a1e1-569958ec5b98-cn",
    "read_on": "2026-12-30"
   }
  }
