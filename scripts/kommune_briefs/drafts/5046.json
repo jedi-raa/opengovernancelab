@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "formannskapets innstilling og kommunedirektørens forslag til budsjett for 2027",
@@ -24,10 +24,18 @@
   },
   {
    "kind": "fakta",
-   "text": "Kommunedirektøren skrev i november at fondet i praksis er tømt. Kommunen måtte ta opp et kortsiktig lån for å ha penger til å betale regninger.",
+   "text": "Kommunedirektøren skrev i november at fondet i praksis er tømt. Kommunen skulle derfor ta opp et kortsiktig lån i november 2026 for å kunne betale regninger.",
    "facts": [
     "h-tomt",
     "h-likvid"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Revisor ga en negativ beretning 15. april 2026, fordi regnskapet for 2025 kom for sent. Den endelige beretningen kom 21. mai. Revisor fant ingen vesentlige feil.",
+   "facts": [
+    "h-negativ",
+    "h-endelig"
    ]
   },
   {
@@ -56,7 +64,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Kommunedirektøren peker på fare for svakere læring og et vanskeligere læringsmiljø, men mener kuttet er nødvendig. Følg med på begge deler fra første høst.",
+    "text": "Kommunedirektøren peker på fare for svakere læring og et vanskeligere læringsmiljø, men mener kuttet er nødvendig.",
     "facts": [
      "h-skolerisk"
     ]
@@ -105,6 +113,27 @@
      "h-integ"
     ]
    }
+  },
+  {
+   "title": "Statsforvalteren fant fem avvik i beredskapen",
+   "when": "Tilsyn i mai 2026",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen manglet plan for å varsle og evakuere innbyggerne. Kontrollutvalget ba i september om beskjed når avvikene er lukket.",
+    "facts": [
+     "h-avvik",
+     "h-lukket"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Be om å få vite hva som gjenstår.",
+    "facts": [
+     "h-lukket"
+    ]
+   }
   }
  ],
  "patterns": [
@@ -133,7 +162,7 @@
   {
    "title": "SSB venter færre skolebarn først og flere senere",
    "kind": "analyse",
-   "text": "SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. I 2040 venter SSB {pop:6-15:2040}. Kommunedirektøren skriver at skolebygget er laget for flere elever enn det ventes. Rom kan brukes til annet uten å gi dem bort for godt.",
+   "text": "SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. I 2040 venter SSB {pop:6-15:2040}. Kommunedirektøren skriver at skolebygget er laget for flere elever enn det ventes. Kommunedirektøren mener ledige rom kan brukes til blant annet praktiske fag og grupperom.",
    "facts": [
     "pop:6-15:2026",
     "pop:6-15:2030",
@@ -148,7 +177,7 @@
    "when": "Når regnskapet for 2026 er klart",
    "why": {
     "kind": "analyse",
-    "text": "Da må overskuddet i 2027 dekke gammelt merforbruk, og fondet blir ikke bygd opp som planlagt.",
+    "text": "Slår prognosen til, går overskuddet i 2027 med til å dekke gammelt merforbruk. Da blir fondet ikke bygd opp som planlagt.",
     "facts": [
      "h-tomt",
      "h-avsett"
@@ -159,7 +188,7 @@
      "field": "Økonomi",
      "title": "Få en kort rapport om kuttene hver måned",
      "gives": "Kan vise tidlig om et tiltak ikke virker.",
-     "costs": "Tar tid fra en liten administrasjon.",
+     "costs": "Tar tid fra andre oppgaver i administrasjonen.",
      "facts": [
       "h-effekt"
      ]
@@ -168,7 +197,7 @@
      "field": "Eiendom",
      "title": "Selg kommunale boliger raskere",
      "gives": "Kan frigjøre penger og gi mindre vedlikehold.",
-     "costs": "Færre boliger til dem som trenger hjelp til å bo. Et salg gir penger én gang.",
+     "costs": "Færre boliger til dem som trenger hjelp til å bo.",
      "facts": [
       "h-bolig"
      ]
@@ -176,7 +205,7 @@
     {
      "field": "Vei",
      "title": "Avklar i 2027 hvilke veier kommunen skal eie",
-     "gives": "Kan spare halvannen million kroner i året fra 2028, etter forslaget.",
+     "gives": "Kan spare halvannen million kroner i året fra 2028.",
      "costs": "De som bor langs veiene, får ansvar og utgifter.",
      "facts": [
       "h-vei"
@@ -218,7 +247,7 @@
      "field": "Frivillighet",
      "title": "Avtal faste besøk med frivillige",
      "gives": "Kan gi kontakt og aktivitet.",
-     "costs": "Skal ikke erstatte kommunens tjenester, og hviler på få personer.",
+     "costs": "Skal ikke erstatte kommunens tjenester, og krever at noen stiller opp.",
      "facts": [
       "h-friv"
      ]
@@ -263,7 +292,8 @@
  "unsure": [
   "Vi har ikke lest kommunestyrets budsjettvedtak. Saken skulle behandles 10. desember 2026, og forslaget kan være endret.",
   "Forslaget sier ikke hvor stort merforbruket i 2026 er ventet å bli.",
-  "Kommunestyret skulle i juni 2026 ta stilling til om en vindkraftsak kan utredes. Vi har ikke funnet hva det vedtok."
+  "Vi har ikke funnet hva kommunestyret vedtok i juni 2026 om å utrede vindkraft.",
+  "Vi har ikke lest den endelige revisjonsberetningen for 2025. Den omtaler også «andre forhold»."
  ],
  "own_facts": {
   "h-innst": {
@@ -351,16 +381,17 @@
   },
   "h-omsstilling": {
    "source": "h-oms",
-   "statement": "Endringer i stillinger er ført opp med seks millioner kroner mindre i 2027.",
+   "statement": "Nye endringer i stillinger er ført opp med seks millioner kroner mindre i 2027.",
    "quotes": [
     "Nye tiltak\t-6 000\t-6 000\t-5 300\t-5 300"
    ]
   },
   "h-hjemme": {
    "source": "h-oms",
-   "statement": "Flere skal kunne bo hjemme lengst mulig.",
+   "statement": "Flere skal kunne bo hjemme lengst mulig. En ny helse- og omsorgsplan skal være ferdig i 2027.",
    "quotes": [
-    "Legge til rette for at flere kan mestre hverdagen og bo hjemme lengst mulig gjennom forebygging, rehabilitering, hjemmebaserte tjenester og velferdsteknologi."
+    "Legge til rette for at flere kan mestre hverdagen og bo hjemme lengst mulig gjennom forebygging, rehabilitering, hjemmebaserte tjenester og velferdsteknologi.",
+    "Ny helse- og omsorgsplan, som ferdigstilles i 2027, skal gi langsiktig retning for utviklingen."
    ]
   },
   "h-vtek": {
@@ -442,6 +473,37 @@
    "quotes": [
     "Gjennom Namdalssamarbeidet er det tildelt 2 millioner kroner i skjønnsmidler fra Statsforvalteren til implementering av samarbeidstiltak."
    ]
+  },
+  "h-negativ": {
+   "source": "h-rev",
+   "statement": "Revisor kunne ikke uttale seg om regnskapet for 2025 innen fristen 15. april 2026, fordi det kom for sent, og ga en negativ beretning.",
+   "quotes": [
+    "På grunn av sent avlagt årsregnskap har vi ikke vært i stand til å utføre nødvendig revisjon i samsvar med lov, forskrift og god kommunal revisjonsskikk innen fristen for å avgi revisjonsberetning.",
+    "Vi kan derfor ikke uttale oss om årsregnskapet og har vært nødt til å avgi en negativ beretning."
+   ]
+  },
+  "h-endelig": {
+   "source": "h-revpres",
+   "statement": "Den endelige revisjonsberetningen kom 21. mai 2026. Revisjonen avdekket ingen vesentlige feil eller mangler.",
+   "quotes": [
+    "Endelig beretning 21.05.2026, andre forhold",
+    "Ingen vesentlige feil eller mangler avdekket"
+   ]
+  },
+  "h-avvik": {
+   "source": "h-tilsyn",
+   "statement": "Statsforvalteren fant fem avvik i beredskapen i mai 2026. Kommunen manglet plan for befolkningsvarsling og evakuering.",
+   "quotes": [
+    "Statsforvalteren avdekket 5 avvik under tilsynet i Høylandet kommune.",
+    "Kommunen har ikke en fullverdig ressursoversikt, og mangler plan for befolkningsvarsling og evakuering."
+   ]
+  },
+  "h-lukket": {
+   "source": "h-ku",
+   "statement": "Kontrollutvalget ba 8. september 2026 om tilbakemelding når avvikene er lukket.",
+   "quotes": [
+    "Kontrollutvalget ber om muntlig og skriftlig tilbakemelding når avvikene er lukket."
+   ]
   }
  },
  "own_sources": {
@@ -491,6 +553,30 @@
    "publisher": "Høylandet kommune",
    "title": "Årsberetning 2025 (kopi hos Konsek)",
    "url": "https://www.konsek.no/wp-content/uploads/2026/06/0005-Vedlegg-Arsberetning-2025.pdf",
+   "read_on": "2026-12-30"
+  },
+  "h-rev": {
+   "publisher": "Revisjon Midt-Norge (kopi hos Konsek)",
+   "title": "Brev nr. 4 til kontrollutvalget i Høylandet, negativ revisjonsberetning, 15. april 2026",
+   "url": "https://www.konsek.no/wp-content/uploads/2026/06/0009-Vedlegg-Nummerert-brev-nr-4-vedr-neg.-beretning-2025-Hoylandet-kommune-15.04.pdf",
+   "read_on": "2026-12-30"
+  },
+  "h-revpres": {
+   "publisher": "Revisjon Midt-Norge (kopi hos Konsek)",
+   "title": "Årsrevisjon 2025 Høylandet kommune, presentasjon for kontrollutvalget 9. juni 2026",
+   "url": "https://www.konsek.no/wp-content/uploads/2026/06/Revisjon-Midt-Norge-presentasjon-9.-juni.pdf",
+   "read_on": "2026-12-30"
+  },
+  "h-tilsyn": {
+   "publisher": "Statsforvalteren i Trøndelag (kopi hos Konsek)",
+   "title": "Endelig rapport, tilsyn med kommunal beredskapsplikt og helseberedskap, Høylandet kommune 5. mai 2026",
+   "url": "https://www.konsek.no/wp-content/uploads/2025/11/0003-Vedlegg-Endelig-rapport-etter-tilsyn-Hoylandet.pdf",
+   "read_on": "2026-12-30"
+  },
+  "h-ku": {
+   "publisher": "Kontrollutvalget i Høylandet (hos Konsek)",
+   "title": "Møteprotokoll, kontrollutvalget 8. september 2026",
+   "url": "https://www.konsek.no/wp-content/uploads/2025/11/Protokoll-08.09.2026-Hoylande.pdf",
    "read_on": "2026-12-30"
   }
  }

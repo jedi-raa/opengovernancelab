@@ -1,5 +1,5 @@
 {
- "state": "read",
+ "state": "judged",
  "written_on": "2026-12-30",
  "generated_by": {
   "model": "Claude Opus",
@@ -24,7 +24,7 @@
   },
   {
    "kind": "fakta",
-   "text": "Kommunen anslår at disposisjonsfondet, den frie reserven, faller fra over hundre millioner kroner til litt over seksti i løpet av 2026. Hvis driften fra 2026 fortsetter, kan fondet i verste fall være tomt ved utgangen av 2027.",
+   "text": "Kommunen anslår at disposisjonsfondet, den frie reserven, faller fra over hundre millioner kroner til litt over seksti i løpet av 2026. Planen venter over nitti i 2030. Hvis driften fra 2026 fortsetter, kan fondet i verste fall være tomt ved utgangen av 2027.",
    "facts": [
     "fond",
     "balanse"
@@ -274,7 +274,7 @@
   }
  ],
  "unsure": [
-  "Budsjettforliket på Stortinget var ikke lagt inn i tallene da vi leste dem. Etter Stortingets vedtak ble rammetilskuddet høyere, og en del av økningen skal dekke nye oppgaver. Tallene kan bli endret i januar 2027.",
+  "Budsjettforliket på Stortinget var ikke lagt inn i tallene. Etter Stortingets vedtak ble rammetilskuddet høyere, og en del av økningen skal dekke nye oppgaver. Tallene kan bli endret i januar 2027.",
   "Kommunen skriver ett sted at fondet kan være tomt ved utgangen av 2027 hvis driften fra 2026 fortsetter, og et annet sted at det skjer i løpet av 2028. Vi har brukt det som står i vedtaket.",
   "Bevilgningen til grunnskolen kan også omfatte voksne elever. Da sier barnetallet ikke alt om hvor stort kuttet blir for hvert barn."
  ],
@@ -385,7 +385,7 @@
   },
   "fond": {
    "source": "rom",
-   "statement": "Kommunen anslår at disposisjonsfondet faller fra over hundre millioner kroner til litt over seksti i løpet av 2026.",
+   "statement": "Kommunen anslår at disposisjonsfondet faller fra over hundre millioner kroner til litt over seksti i løpet av 2026, og at det vokser igjen til over nitti millioner i 2030.",
    "quotes": [
     " tall i 1000 kr | 2026\n | 2027\n | 2028\n | 2029\n | 2030",
     "Disposisjonsfond IB | 107 293 | 62 318 | 64 118 | 83 418 | 85 795",

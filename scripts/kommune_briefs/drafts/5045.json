@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "kommunedirektørens forslag til budsjett for 2027 og økonomiplan, som formannskapet la ut til ettersyn",
@@ -8,7 +8,7 @@
  "written_on": "2026-12-30",
  "headline": {
   "kind": "analyse",
-  "text": "Forslaget krever over ti millioner kroner spart i året fra 2028. Flere krav mangler tiltak.",
+  "text": "Forslaget krever over ti millioner kroner spart i året fra 2028. Ikke alt har konkrete tiltak.",
   "facts": [
    "g-spar",
    "g-ukonkret"
@@ -31,7 +31,7 @@
   },
   {
    "kind": "analyse",
-   "text": "Dere må ta stilling til om skolestrukturen skal utredes i 2027, og finne ut hvor resten av sparingen skal tas.",
+   "text": "Er det ikke alt avgjort i budsjettvedtaket, må dere ta stilling til om skolestrukturen skal utredes i 2027. Dere må finne ut hvor resten av sparingen skal tas.",
    "facts": [
     "g-utred",
     "g-spar",
@@ -62,7 +62,7 @@
    }
   },
   {
-   "title": "Ny barnehage i sentrum er ikke med i planen",
+   "title": "Ny barnehage i sentrum var ikke med i forslaget",
    "when": "Etter at saken er behandlet",
    "status": "uavklart",
    "until": null,
@@ -76,7 +76,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Kommunedirektøren venter at gjelden da blir om lag like stor som inntektene i 2030. Det er under kommunens eget tak, men kan gi mindre til drift.",
+    "text": "Kommunedirektøren venter at gjelden da blir om lag like stor som inntektene i 2030. Det er under kommunens eget tak, men kommunedirektøren skriver at det kan påvirke driften.",
     "facts": [
      "g-bhggjeld",
      "g-tak",
@@ -102,6 +102,26 @@
     "facts": [
      "g-omsorg",
      "g-omsrisiko"
+    ]
+   }
+  },
+  {
+   "title": "Vedlikeholdet av bygg ligger etter",
+   "when": "Fra 2026",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen har regnet ut et etterslep på femti millioner kroner i 2026. Det øker med om lag fem millioner i året med dagens budsjett.",
+    "facts": [
+     "g-etterslep"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren peker på fare for kostbare utbedringer.",
+    "facts": [
+     "g-etterslep"
     ]
    }
   }
@@ -147,19 +167,20 @@
    "when": "Før budsjettet for 2028",
    "why": {
     "kind": "analyse",
-    "text": "Administrasjonen anbefalte å starte i 2027. Arbeiderpartiet i formannskapet ville ikke ha en slik utredning det året. Foreløpige beregninger viser rundt fem millioner kroner lavere utgifter i året med én skole, men tallet er ikke bekreftet.",
+    "text": "Administrasjonen anbefalte å starte i 2027, selv om de politiske signalene var andre. Arbeiderpartiet i formannskapet ville ikke ha en slik utredning det året. Foreløpige beregninger viser rundt fem millioner kroner lavere utgifter i året med én skole, men tallet er ikke bekreftet.",
     "facts": [
      "g-utred",
      "g-ap",
-     "g-enskole"
+     "g-enskole",
+     "g-signal"
     ]
    },
    "options": [
     {
      "field": "Skole",
-     "title": "Utred én og to skoler side om side",
+     "title": "Utred både én og to skoler",
      "gives": "Kan vise både penger, kvalitet og reisevei før noe avgjøres.",
-     "costs": "Kan skape uro i Harran, også om svaret blir to skoler.",
+     "costs": "Kan skape uro i Harran.",
      "facts": [
       "g-enskole",
       "g-utred"
@@ -257,8 +278,7 @@
  ],
  "unsure": [
   "Vi har ikke lest kommunestyrets budsjettvedtak fra 10. desember 2026. Forslaget kan være endret.",
-  "Arbeiderpartiet foreslo også gratis halleie for barn og unge. Kommunen melder at det gjelder fra 1. januar 2027. Vi vet ikke hvilke av partiets andre punkter som ble vedtatt.",
-  "Forslaget regner med en gevinst på konsesjonskraft fra 2027. Den er usikker, skriver kommunedirektøren."
+  "Arbeiderpartiet foreslo også gratis halleie for barn og unge. Kommunen melder at det gjelder fra 1. januar 2027. Vi vet ikke hvilke av partiets andre punkter som ble vedtatt."
  ],
  "own_facts": {
   "g-spar": {
@@ -433,6 +453,22 @@
    "statement": "Erfaringen med felles legetjeneste er at samarbeidet er krevende.",
    "quotes": [
     "Erfaringene fra prosjektet felles legetjeneste viser at slikt samarbeid er krevende av flere årsaker."
+   ]
+  },
+  "g-etterslep": {
+   "source": "g-bud",
+   "statement": "Etterslepet på vedlikehold av kommunens bygg er beregnet til femti millioner kroner i 2026 og øker med om lag fem millioner i året. Det gir fare for kostbare utbedringer.",
+   "quotes": [
+    "Hovedplan Formålsbygg har blitt ferdigstilt og beregnet vedlikeholdsetterslep er 50 millioner kroner per 2026. Dette øker med ca. 5 MNOK per år så lenge vedlikeholdsbudsjettene holder seg på dagens nivå.",
+    "Manglende forebyggende vedlikehold øker risikoen for omfattende og kostbare utbedringer, særlig innen VVS."
+   ]
+  },
+  "g-signal": {
+   "source": "g-bud",
+   "statement": "Kommunedirektøren følger ikke de politiske signalene om skolestruktur og veier, og ber om forståelse for det.",
+   "quotes": [
+    "Kommunedirektøren er helt klar over de politiske signalene som er gitt på disse områdene, og ber om forståelse når en med dette ikke følger disse.",
+    "Skolestruktur og kommunalt veiansvar bør derfor prioriteres for grundig utredning tidlig i økonomiplanperioden."
    ]
   }
  },
