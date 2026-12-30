@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "kommunedirektørens forslag til budsjett for 2027 og økonomiplan til 2030",
@@ -12,7 +12,7 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "I forslaget bryter lån til omsorgsbygg Tinns egen gjeldsgrense i 2029 og 2030.",
+  "text": "I forslaget går Tinn over egen gjeldsgrense i 2029 og 2030, mest på grunn av omsorgsbygget.",
   "facts": [
    "grense"
   ]
@@ -20,14 +20,14 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "Vi har ikke lest kommunestyrets budsjettvedtak. Vi bygger på kommunedirektørens forslag til budsjett og økonomiplan.",
+   "text": "Vi har ikke lest kommunestyrets budsjettvedtak, men kommunedirektørens forslag til budsjett og økonomiplan.",
    "facts": [
     "forslag"
    ]
   },
   {
    "kind": "fakta",
-   "text": "Forslaget har et nytt helse- og omsorgsbygg som tar ni tideler av de ordinære investeringene. Renter og avdrag kommer over kommunens egen grense i 2030.",
+   "text": "Forslaget har et nytt helse- og omsorgsbygg som tar ni tideler av investeringene utenom vann og avløp. Renter og avdrag kommer over kommunens egen grense i 2030.",
    "facts": [
     "bygg",
     "renter"
@@ -43,9 +43,10 @@
   },
   {
    "kind": "analyse",
-   "text": "Dere hadde et fond å bruke av ved utgangen av 2025. I 2027 må dere velge størrelsen på omsorgsbygget og hvilke skoler og barnehager dere skal ha.",
+   "text": "Forslaget har et driftsresultat over kommunens eget krav i alle fire årene. Samtidig er utgiftene satt nær seksti millioner kroner lavere i 2030 enn i 2027. I 2027 kommer planen som kan endre størrelsen på omsorgsbygget, og saken om hvilke skoler og barnehager dere skal ha.",
    "facts": [
-    "key:free_reserve:2025",
+    "krav",
+    "lavere",
     "bjork",
     "skole"
    ]
@@ -67,10 +68,9 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Lånegjelden ventes å passere tre milliarder kroner innen utgangen av 2030, medregnet lån til videreutlån. Omsorgsbygget er hovedgrunnen til at grensen for gjeld brytes.",
+    "text": "Kommunedirektøren venter at lånegjelden passerer tre milliarder kroner innen utgangen av 2030, medregnet lån til videreutlån.",
     "facts": [
-     "gjeld",
-     "grense"
+     "gjeld"
     ]
    }
   },
@@ -89,7 +89,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "De fleste pengene til renseanlegget er ført opp i 2028 og 2029. Husholdningene betaler dette over gebyrene, ikke over budsjettet til skole og omsorg.",
+    "text": "De fleste pengene til renseanlegget er ført opp i 2028 og 2029. Innbyggerne må dekke kostnadene gjennom høyere avgifter.",
     "facts": [
      "rensetid",
      "selvkost"
@@ -111,7 +111,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Tinn har {pop:all:2026} innbyggere og planlegger et stort omsorgsbygg før svaret fra staten er kjent. Hva vil dere svare i høringen?",
+    "text": "Tinn har {pop:all:2026} innbyggere og planlegger et stort omsorgsbygg mens forslaget er på høring. Hva vil dere svare i høringen?",
     "facts": [
      "pop:all:2026",
      "bygg",
@@ -125,19 +125,18 @@
   {
    "title": "Gjelden stiger mens kraftinntekten synker",
    "kind": "analyse",
-   "text": "Netto lånegjeld var {key:net_loan_debt:2025} prosent av inntektene i 2025, lavere enn landet. Kommunen venter over tre milliarder kroner i lån ved utgangen av 2030, medregnet lån til videreutlån. Forslaget fører opp under halvparten så mye fra konsesjonskraft i 2030 som i 2027. I 2030 kommer renter og avdrag over kommunens egen grense.",
+   "text": "Netto lånegjeld var {key:net_loan_debt:2025} prosent av inntektene i 2025, lavere enn landet. Kommunen venter over tre milliarder kroner i lån ved utgangen av 2030, medregnet lån til videreutlån. Forslaget fører opp under halvparten så mye fra konsesjonskraft i 2030 som i 2027.",
    "facts": [
     "key:net_loan_debt:2025",
     "land:net_loan_debt:2025",
     "gjeld",
-    "kraft",
-    "renter"
+    "kraft"
    ]
   },
   {
-   "title": "Omsorgen skal spare mens overtiden stiger",
+   "title": "Omsorgen skal spare etter at overtiden økte",
    "kind": "analyse",
-   "text": "Forslaget kutter ett årsverk ved Rjukan sykehjem og ett ved Solvang. Kommunen skriver selv at risikoen er høy for at omorganiseringen sparer mindre enn forutsatt. Overtiden fram til og med april 2026 var om lag en tredel høyere enn i 2025, og det meste kom i Levekår.",
+   "text": "Forslaget kutter ett årsverk ved Rjukan sykehjem og ett ved Solvang. Kommunen skriver at risikoen er høy for at omorganiseringen sparer mindre enn forutsatt. Overtiden fram til og med april 2026 var om lag en tredel høyere enn i 2025, og det meste kom i Levekår.",
    "facts": [
     "kutt",
     "risiko",
@@ -145,9 +144,9 @@
    ]
   },
   {
-   "title": "Flere eldre og færre i arbeidsfør alder",
+   "title": "SSB venter flere eldre og færre i arbeidsfør alder",
    "kind": "analyse",
-   "text": "SSB venter {pop:80+:2040} innbyggere på 80 år og eldre i 2040, mot {pop:80+:2026} i 2026. Tallet på innbyggere fra 19 til 66 år ventes å synke med {diff:19-66:2026:2040}. Kommunen skriver at den kan mangle folk lenge før den mangler penger.",
+   "text": "SSB venter {pop:80+:2040} innbyggere på 80 år og eldre i 2040, mot {pop:80+:2026} i 2026. Tallet fra 19 til 66 år ventes å synke med {diff:19-66:2026:2040}. Kommunen skriver at den kan mangle folk lenge før den mangler penger.",
    "facts": [
     "pop:80+:2026",
     "pop:80+:2040",
@@ -191,7 +190,7 @@
     },
     {
      "field": "Teknologi",
-     "title": "Prøv digital hjemmesykepleie i større omfang først",
+     "title": "Prøv digital hjemmesykepleie før størrelsen på bygget avgjøres",
      "gives": "Kan gi færre kjøreturer og la flere bo lenger hjemme.",
      "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
      "facts": [
@@ -239,7 +238,7 @@
    "when": "Første halvår 2027",
    "why": {
     "kind": "analyse",
-    "text": "Et nedtrekk på vel to millioner kroner manglet dekning da forslaget ble lagt fram. Etter april 2026 ventet tjenesteområdene samlet et merforbruk på over sytten millioner kroner for 2026.",
+    "text": "Forslaget har et nedtrekk på vel to millioner kroner i helse og omsorg som det ikke var funnet dekning for. Etter april 2026 ventet helse og omsorg et merforbruk på elleve millioner kroner for 2026.",
     "facts": [
      "udekket",
      "sprekk"
@@ -260,19 +259,20 @@
      "field": "Personell",
      "title": "Bruk noe av fondet til flere faste stillinger",
      "gives": "Kan gi mindre overtid og roligere turnus.",
-     "costs": "Fondet blir mindre før lånene øker, og stillingene kan være vanskelige å fylle.",
+     "costs": "Fondet blir mindre før lånene øker. Kommunedirektøren skriver at fondet ikke bør betale for varig høyere utgifter.",
      "facts": [
       "overtid",
       "fond",
-      "hender"
+      "hender",
+      "varig"
      ]
     }
    ]
   }
  ],
  "unsure": [
-  "Formannskapets behandling fra 1. desember 2026 og kommunestyrets vedtak ligger i kommunens saksarkiv, som vi ikke leser. Tiltak og rammer kan være endret der.",
-  "Forslaget oppgir to ulike tall for hvor høy gjelden blir i forhold til inntektene. Vi gjengir ingen av dem.",
+  "Formannskapets vedtak fra 1. desember 2026 ligger i kommunens saksarkiv, som vi ikke leser. Kommunestyrets vedtak har vi ikke funnet. Tiltak og rammer kan være endret.",
+  "Forslaget oppgir to ulike tall for gjelden i forhold til inntektene.",
   "Forslaget sier at renseanlegget må være klart i 2027, men fører opp det meste av pengene i 2028 og 2029. Vi vet ikke hvilken frist som gjelder.",
   "Rammetilskuddet til Tinn ble noe høyere etter Stortingets vedtak enn i statens forslag. Vi vet ikke om budsjettet er rettet."
  ],
@@ -293,14 +293,14 @@
   },
   "gjeld": {
    "source": "tinn-kort",
-   "statement": "Lånegjelden ventes å ha passert tre milliarder kroner ved utgangen av 2030, medregnet lån til videreutlån.",
+   "statement": "Kommunedirektøren venter at lånegjelden har passert tre milliarder kroner ved utgangen av 2030, medregnet lån til videreutlån.",
    "quotes": [
     "Lånegjelden vil ved utgangen av 2030 ha passert 3 milliarder kroner, inkludert lån til videreutlån."
    ]
   },
   "grense": {
    "source": "tinn-utv",
-   "statement": "Kommunens egen grense for gjeld nås ikke i 2029 og 2030. Hovedgrunnen er lån til helse- og omsorgsbygget.",
+   "statement": "Kommunens egen grense for gjeld holdes ikke i 2029 og 2030. Hovedgrunnen er lån til helse- og omsorgsbygget.",
    "quotes": [
     "Det finnes ikke måloppnåelse i 2029 og 2030, dette skyldes i all hovedsak stor belastning på låneopptak med tilhørende renter og avdrag i forbindelse med investering av nytt helse-og omsorgsbygg."
    ]
@@ -325,6 +325,7 @@
    "source": "tinn-kort",
    "statement": "Disposisjonsfondet vokser i perioden, men i 2030 brukes det mer enn det settes av.",
    "quotes": [
+    "Disposisjonsfondet har en positiv utvikling i perioden, fra 245 millioner kroner til 311 millioner kroner.",
     "Det er likevel verdt å nevne at bruk av disposisjonsfond er større enn avsetning i 2030, da brukes det 20 millioner kroner mer enn det avsettes."
    ]
   },
@@ -346,7 +347,7 @@
   },
   "udekket": {
    "source": "tinn-levek",
-   "statement": "Et nedtrekk på vel to millioner kroner manglet dekning da forslaget ble lagt fram.",
+   "statement": "I helse og omsorg er det et nedtrekk på vel to millioner kroner som det ikke var funnet dekning for da forslaget ble lagt fram.",
    "quotes": [
     "I tilleg er det vel -2 200 000.- i nedtrekk som det ikke er funnet dekning for når budsjettet legges frem."
    ]
@@ -430,10 +431,11 @@
   },
   "sprekk": {
    "source": "tinn-t1",
-   "statement": "Etter første tertial 2026 ventet tjenesteområdene et merforbruk på over sytten millioner kroner for året. Sentrale poster ventet et overskudd på over ti millioner.",
+   "statement": "Etter første tertial 2026 ventet Levekår, tjenesteområdet for helse og omsorg, å bruke elleve millioner kroner mer enn rammen for året.",
    "quotes": [
-    "Det rapporteres om et positivt avvik på ca. 10,7 mill. kr på sentrale inntekter/ utgifter . Tjenesteområdene rapporter et negativt avvik på kr 17,4 mill. kr",
-    "Rapportene gjelder prognose ved årets slutt."
+    "Tjenesteområdene rapporter et negativt avvik på kr 17,4 mill. kr",
+    "Rapportene gjelder prognose ved årets slutt.",
+    "Levekår : 11 mill. kr"
    ]
   },
   "selvkost": {
@@ -449,6 +451,28 @@
    "quotes": [
     "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30",
     "Sprettoppvindu | 15 000 | 250 000 | 350 000 | 225 000 | 840 000"
+   ]
+  },
+  "krav": {
+   "source": "tinn-utv",
+   "statement": "Korrigert netto driftsresultat ligger over kommunens eget minstekrav i alle fire årene.",
+   "quotes": [
+    "Resultatet ligger godt over minimumskravet på 3% i alle fire årene."
+   ]
+  },
+  "lavere": {
+   "source": "tinn-utv",
+   "statement": "Utgiftene er satt nær seksti millioner kroner lavere i 2030 enn i 2027.",
+   "quotes": [
+    "| Budsjett 2026 | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Sum utgifter | 869 274 | 862 920 | 819 902 | 804 902 | 804 902"
+   ]
+  },
+  "varig": {
+   "source": "tinn-utv",
+   "statement": "Kommunedirektøren skriver at disposisjonsfondet ikke bør ses som varig finansiering av et varig høyere utgiftsnivå.",
+   "quotes": [
+    "Reduksjonen fra 2029 til 2030 viser likevel at disposisjonsfondet ikke bør anses som varig finansieringsgrunnlag for et varig høyere utgiftsnivå."
    ]
   }
  },

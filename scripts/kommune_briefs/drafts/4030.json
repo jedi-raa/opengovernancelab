@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "formannskapets framlegg til budsjett for 2027 og økonomiplan til 2030",
@@ -45,17 +45,16 @@
   },
   {
    "kind": "analyse",
-   "text": "I 2027 må dere finne tiltak som varer, før kraftinntekten faller og omsorgssenteret skal bygges ut.",
+   "text": "I 2027 skal et utvalg legge fram en tiltaksplan for økonomien. Dere må velge tiltak før omsorgssenteret skal bygges ut i 2029 og 2030.",
    "facts": [
-    "kraft",
-    "bygg",
-    "utval"
+    "utval",
+    "bygg"
    ]
   }
  ],
  "changes": [
   {
-   "title": "Kraftinntekten ventes å nå toppen",
+   "title": "Konsesjonskraften ventes å gi mindre etter 2027",
    "when": "2027, så lavere til 2030",
    "status": "ventet",
    "until": null,
@@ -68,8 +67,9 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Et godt år i 2027 kan skjule at driften er for dyr for årene etter. Planen mangler dekning fra 2029.",
+    "text": "Også tilskuddet til integrering er ekstra høyt i 2027 og faller med nær fem millioner kroner til 2028. Et godt år i 2027 kan skjule at driften er for dyr for årene etter. Planen mangler dekning fra 2029.",
     "facts": [
+     "integr",
      "kraft",
      "mangel"
     ]
@@ -91,11 +91,11 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Stortinget vedtok i desember 2026 mer penger, som skal gå til gratis SFO på fjerde trinn fra 1. august. Barna på Felle og Fjone må ha en SFO å dra til for å få nytte av det.",
+    "text": "Stortinget vedtok i desember 2026 mer penger, som skal gå til gratis SFO på fjerde trinn fra 1. august 2027. I framlegget koster inntil tolv timer i uka allerede null kroner til og med fjerde klasse.",
     "facts": [
      "sfo",
      "sfo-vedtak",
-     "sfo-kutt"
+     "sfo-pris"
     ]
    }
   },
@@ -128,7 +128,7 @@
   {
    "title": "Færre pasienter nå, men SSB venter flere eldre",
    "kind": "analyse",
-   "text": "Budsjettet for 2027 er satt ned med virkningen av færre pasienter på institusjonen. SSB venter samtidig {pop:80+:2030} innbyggere på 80 år og eldre i 2030 og {pop:80+:2040} i 2040, mot {pop:80+:2026} i 2026. Omsorgssenteret har tolv langtidsplasser.",
+   "text": "Framlegget trekker nær to millioner kroner fra rammen til velferd i 2027 fordi det er færre pasienter på institusjonen. SSB venter samtidig {pop:80+:2030} innbyggere på 80 år og eldre i 2030 og {pop:80+:2040} i 2040, mot {pop:80+:2026} i 2026. Omsorgssenteret har tolv langtidsplasser.",
    "facts": [
     "farre",
     "pop:80+:2026",
@@ -138,26 +138,27 @@
    ]
   },
   {
-   "title": "Renter tar mer når utbyggingen nærmer seg",
+   "title": "Høy gjeld før en ny utbygging",
    "kind": "analyse",
-   "text": "Netto lånegjeld var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet. Renteutgiftene er satt fem millioner kroner høyere i 2027 enn i det opprinnelige budsjettet for 2026. De store byggene er ført opp i 2029 og 2030, da planen også mangler dekning.",
+   "text": "Netto lånegjeld var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet. Renteutgiftene er satt fem millioner kroner høyere i 2027 enn i det opprinnelige budsjettet for 2026. Formannskapet venter at rentene på dagens lån så faller hvert år til 2030. De store byggene er ført opp i 2029 og 2030, da planen også mangler dekning.",
    "facts": [
     "key:net_loan_debt:2025",
     "land:net_loan_debt:2025",
     "renter",
     "bygg",
-    "mangel"
+    "mangel",
+    "renter-ned"
    ]
   },
   {
-   "title": "Flere trenger hjelp, men ikke flere til å gi den",
+   "title": "Omsorgen trenger mer, men SSB venter få flere i arbeidsfør alder",
    "kind": "analyse",
-   "text": "Hvis SSBs framskriving slår til og beløpet per innbygger i hver aldersgruppe er som i dag, trenger omsorgen {omsorg:add:2030} mer i 2030. SSB venter {pop:19-66:2040} innbyggere fra 19 til 66 år i 2040, mot {pop:19-66:2026} i 2026. Framlegget øker også rammen til habilitering med over seks millioner kroner i 2027.",
+   "text": "Framlegget beregner at pleie og omsorg trenger om lag sju millioner kroner mer fram til 2030 med samme standard. Rammen til habilitering øker med over seks millioner kroner alt i 2027. SSB venter {pop:19-66:2030} innbyggere fra 19 til 66 år i 2030, mot {pop:19-66:2026} i 2026.",
    "facts": [
-    "omsorg:add:2030",
+    "demo",
+    "habil",
     "pop:19-66:2026",
-    "pop:19-66:2040",
-    "habil"
+    "pop:19-66:2030"
    ]
   }
  ],
@@ -230,7 +231,7 @@
     {
      "field": "Teknologi",
      "title": "Ta i bruk trygghetssensorer og digitalt tilsyn i hjemmene",
-     "gives": "Kan la flere bo hjemme lenger og spare kjøring om natten.",
+     "gives": "Kan la flere bo hjemme lenger og spare kjøring.",
      "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
      "facts": [
       "tek"
@@ -250,7 +251,7 @@
  ],
  "unsure": [
   "Vi har ikke lest kommunestyrets vedtak om budsjettet for 2027. Kuttene og rammene kan være endret der.",
-  "Kommunens nettsted brøt forbindelsen da vi ba om siden for de politiske utvalgene. Den er ikke lest.",
+  "Kommunens side for kommunestyremøtet 10. desember 2026 viser til et annet nettsted for møtepapirene. Det har vi ikke lest.",
   "Rammetilskuddet til Nissedal ble noe høyere etter Stortingets vedtak enn i statens forslag. Vi vet ikke om budsjettet er rettet."
  ],
  "own_facts": {
@@ -315,7 +316,7 @@
   },
   "farre": {
    "source": "ni-plan",
-   "statement": "Rammen for 2027 er satt ned med virkningen av færre pasienter på institusjonen.",
+   "statement": "Rammen til velferd i 2027 er trukket ned med nær to millioner kroner som virkning av færre pasienter på institusjonen.",
    "quotes": [
     "Frå 2.tertial: Effekt av færre pasientar på institusjonen              -1 800 000"
    ]
@@ -353,7 +354,7 @@
   },
   "skatt": {
    "source": "ni-plan",
-   "statement": "Satsen for eiendomsskatt på boliger og fritidsboliger går opp i 2027. Høyeste lovlige sats er mer enn dobbelt så høy.",
+   "statement": "Framlegget regner med høyere sats for eiendomsskatt på boliger og fritidsboliger i 2027. Høyeste sats staten tillater, er mer enn dobbelt så høy.",
    "quotes": [
     "Staten har og bestemt at høgaste promille for hus/fritidsbustader er 4‰.",
     "For bustader og\nfritidsbustader vart det vedteke ein skattesats på 1,23‰ .",
@@ -365,6 +366,37 @@
    "statement": "Kommunen vil kartlegge fallrisiko og tilpasse boligen for alle brukere med omfattende tjenester.",
    "quotes": [
     "Systematisk kartlegging av fallrisiko og bustadtilpassing for alle brukarar med omfattande\n          tenester."
+   ]
+  },
+  "integr": {
+   "source": "ni-plan",
+   "statement": "Integreringstilskuddet er særlig høyt i 2027 og faller med nær fem millioner kroner fra 2027 til 2028.",
+   "quotes": [
+    "Tilskotet er særleg høgt i B2027 grunna nokre individbaserte «ekstra-tilskot», og reduserast med 4,8 millionar frå 2027 til 2028."
+   ]
+  },
+  "sfo-pris": {
+   "source": "ni-plan",
+   "statement": "Framlegget har null kroner i foreldrebetaling for inntil tolv timer SFO i uka for første til fjerde klasse i 2027.",
+   "quotes": [
+    "Foreldrebetaling skulefritid pr. mnd. 1-4. klasse.",
+    "0 - 12 timar pr. veke 0 0 0 0,0 %"
+   ]
+  },
+  "renter-ned": {
+   "source": "ni-plan",
+   "statement": "Renteutgiftene på dagens lån er ført opp lavere for hvert år fra 2027 til 2030.",
+   "quotes": [
+    "R2025 B2026 B2026 B2027 B2028 B2029 B2030",
+    "Renteutgifter på eksterne lån 25 338 512 24 984 000 28 140 000 30 035 000 28 324 000 25 952 000 23 919 000"
+   ]
+  },
+  "demo": {
+   "source": "ni-plan",
+   "statement": "Framlegget beregner at utgiftsbehovet i pleie og omsorg øker med om lag sju millioner kroner fra 2027 til 2030 ved uendret standard.",
+   "quotes": [
+    "Tallene viser beregnet kostnadsendring ved uendret standard, dekningsgrad og produktivitet.",
+    "Pleie og omsorg øker med 7,0 mill. kr, mens barnehage og grunnskole reduseres med henholdsvis 0,6 og 0,9 mill. kr."
    ]
   }
  },
