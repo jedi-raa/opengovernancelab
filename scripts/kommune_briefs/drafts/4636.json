@@ -1,32 +1,33 @@
 {
- "state": "unread",
- "rests_on": "older",
+ "state": "judged",
+ "rests_on": "none",
  "council_unread": {
-  "read": "kommunens møtepapirer fra høsten 2025 og våren 2026, og samfunnsdelen som ble vedtatt i mars 2026",
-  "dated": "2026-03-26"
+  "read": null,
+  "dated": null
  },
  "headline": {
   "kind": "analyse",
-  "text": "Solunds reserve falt kraftig i 2025, og pengene fra havbruk er usikre.",
+  "text": "Solunds reserve falt kraftig i 2025, og pengene fra havbruk svinger.",
   "facts": [
    "key:free_reserve:2025",
    "key:free_reserve:2024",
-   "hav26"
+   "annethvert"
   ]
  },
  "summary": [
   {
    "kind": "fakta",
-   "text": "Reserven falt fra {key:free_reserve:2024} prosent av inntektene i 2024 til {key:free_reserve:2025} prosent i 2025. Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Det var {key:net_operating_result:2025} prosent i 2025.",
+   "text": "Reserven falt fra {key:free_reserve:2024} prosent av inntektene i 2024 til {key:free_reserve:2025} prosent i 2025. Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Det var {key:net_operating_result:2025} prosent i 2025. I juni 2025 vedtok kommunestyret å bruke rundt tretti millioner kroner av reserven til investeringer.",
    "facts": [
     "key:free_reserve:2024",
     "key:free_reserve:2025",
-    "key:net_operating_result:2025"
+    "key:net_operating_result:2025",
+    "fondinv"
    ]
   },
   {
    "kind": "fakta",
-   "text": "Kommunen fikk nesten nitten millioner kroner fra Havbruksfondet i 2026, noe mer enn i 2025, selv om det var auksjon. Det meste som ble lagt ut, ble ikke solgt.",
+   "text": "Kommunen fikk nesten nitten millioner kroner fra Havbruksfondet i 2026, om lag en femtedel mer enn i 2025. Det var auksjon i 2026, men det meste ble ikke solgt.",
    "facts": [
     "hav26",
     "hav25",
@@ -35,7 +36,7 @@
   },
   {
    "kind": "analyse",
-   "text": "Vi har ikke funnet budsjettet for 2027. De store valgene ser ut til å være hvor mye av havbrukspengene driften skal leve av, hvordan omsorgen får nok folk, og når vannrørene skal fornyes.",
+   "text": "De store valgene ser ut til å være hvor mye av havbrukspengene driften skal leve av, hvordan omsorgen får nok folk, og når vannrørene skal fornyes.",
    "facts": [
     "havsam",
     "vikar",
@@ -59,7 +60,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Det kan gi penger til Solund, men ingen vet hvor mye. Regn ikke med dem i driften før de er delt ut.",
+    "text": "Det kan gi penger til Solund, men summen er ikke kjent. Regn ikke med dem i driften før de er delt ut.",
     "facts": [
      "nyauksjon",
      "hav26"
@@ -73,14 +74,14 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Den forrige økonomiplanen la opp til et kutt i barnehagen i 2027. Skole og barnehage sa derfor nei til lærlinger skoleåret 2026/2027.",
+    "text": "Den forrige økonomiplanen la opp til et kutt i barnehagen i 2027. Kommunedirektøren sa i mars 2026 nei til lærlinger i skole og barnehage, og viste blant annet til kuttet.",
     "facts": [
      "bhg"
     ]
    },
    "here": {
     "kind": "analyse",
-    "text": "Sjekk om kuttet står i budsjettet for 2027. Uten lærlinger blir det vanskeligere å skaffe egne fagfolk.",
+    "text": "Sjekk om kuttet står i budsjettet for 2027. Kommunen skriver selv at læreplasser er viktige for å rekruttere.",
     "facts": [
      "bhg"
     ]
@@ -93,7 +94,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "NAV har flyttet inn i kommunehuset mens det nye kommunehuset bygges. Høsten 2025 var det ikke avklart om kommunen skulle leie, kjøpe eller gi lånegaranti.",
+    "text": "NAV skriver at kontoret er flyttet inn i kommunehuset i forbindelse med bygging av nytt kommunehus. Høsten 2025 var det ikke avklart om kommunen skulle leie, kjøpe eller gi lånegaranti.",
     "facts": [
      "nav",
      "khus"
@@ -101,9 +102,8 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Leie og garantier binder også penger. Netto lånegjeld var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet.",
+    "text": "Netto lånegjeld var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet.",
     "facts": [
-     "khus",
      "key:net_loan_debt:2025",
      "land:net_loan_debt:2025"
     ]
@@ -134,20 +134,20 @@
  ],
  "patterns": [
   {
-   "title": "Et auksjonsår ga lite ekstra",
+   "title": "Auksjonsåret 2026 ga ikke full gevinst",
    "kind": "analyse",
-   "text": "Det er vanlig med auksjon annethvert år. 2025 var et år uten, og 2026 et år med. Likevel fikk Solund bare noe mer i 2026 enn i 2025. Da kan 2026 gi mindre til reserven enn et godt auksjonsår ville gitt.",
+   "text": "Det er auksjon annethvert år, også i 2026. Solund fikk om lag en femtedel mer da enn i 2025. Samfunnsbedriftene skriver at kommuner og fylkeskommuner langs kysten går glipp av store summer fordi så lite ble solgt. Da kan også Solund ha fått mindre å legge i reserven.",
    "facts": [
     "annethvert",
     "hav25",
     "hav26",
-    "key:free_reserve:2025"
+    "auksjon"
    ]
   },
   {
-   "title": "Flere eldre, færre i arbeid og dyre vikarer",
+   "title": "Flere eldre, færre i yrkesaktiv alder og dyre vikarer",
    "kind": "analyse",
-   "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. SSB venter også {diff:19-66:2026:2030} færre i yrkesaktiv alder. Alt i 2025 ventet kommunen å bruke over dobbelt så mye som budsjettert på vikarbyrå.",
+   "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. SSB venter også {diff:19-66:2026:2030} færre i yrkesaktiv alder da. Alt i 2025 ventet kommunen å bruke over dobbelt så mye som budsjettert på vikarbyrå.",
    "facts": [
     "pop:80+:2030",
     "pop:80+:2026",
@@ -173,7 +173,7 @@
    "when": "I budsjettet for 2027 og planen fram til 2030",
    "why": {
     "kind": "analyse",
-    "text": "Reserven er halvparten av landets nivå, og inntektene fra havbruk svinger.",
+    "text": "Reserven var halvparten av landets nivå i 2025, og inntektene fra havbruk svinger.",
     "facts": [
      "key:free_reserve:2025",
      "land:free_reserve:2025",
@@ -185,8 +185,8 @@
     {
      "field": "Økonomi",
      "title": "Betal driften med faste inntekter, og spar auksjonspengene",
-     "gives": "Tjenestene tåler bedre et år uten auksjon, og reserven kan bygges opp.",
-     "costs": "Dere må kutte eller finne andre inntekter nå.",
+     "gives": "Kan gjøre at tjenestene tåler bedre et år uten auksjon, og at reserven bygges opp.",
+     "costs": "Kan kreve kutt eller andre inntekter alt i 2027.",
      "facts": [
       "annethvert",
       "key:free_reserve:2025"
@@ -200,15 +200,6 @@
      "facts": [
       "key:free_reserve:2025",
       "key:net_interest:2025"
-     ]
-    },
-    {
-     "field": "Samarbeid",
-     "title": "Del flere tjenester med nabokommuner",
-     "gives": "Kan gi større fagmiljø og færre faste kostnader på hver kommune.",
-     "costs": "Reiseveien er lang fra øyene, og dere får mindre å si alene.",
-     "facts": [
-      "pop:all:2026"
      ]
     }
    ]
@@ -241,17 +232,18 @@
      "field": "Bolig",
      "title": "Bygg lettstelte boliger nær hjelpen",
      "gives": "Kan gjøre hjemmetjenesten enklere og frigi eneboliger til familier.",
-     "costs": "Noen må ta risikoen ved å bygge, og kommunens gjeld er alt høy.",
+     "costs": "Noen må ta risikoen ved å bygge, og kommunens gjeld var høyere enn landets i 2025.",
      "facts": [
       "lettstelt",
-      "key:net_loan_debt:2025"
+      "key:net_loan_debt:2025",
+      "land:net_loan_debt:2025"
      ]
     },
     {
      "field": "Teknologi",
      "title": "Bruk digitalt tilsyn og alarmer der det kan spare reiser",
      "gives": "Kan gi ansatte mer tid til dem som trenger pleie.",
-     "costs": "Høsten 2025 ble det foreslått å flytte penger bort fra velferdsteknologi. Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "costs": "Høsten 2025 ble penger foreslått flyttet fra velferdsteknologi, kanskje bare til 2026. Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
      "facts": [
       "tekno"
      ]
@@ -263,11 +255,12 @@
    "when": "I planen fram til 2030",
    "why": {
     "kind": "analyse",
-    "text": "En større andel av vannet lekker ut enn i landet, og ingen rør ble fornyet i 2025. Gebyret er også høyere enn i landet.",
+    "text": "En større andel av vannet lekker ut enn i landet, og ingen rør ble fornyet i 2025. Gebyret er også høyere enn i landet. Høsten 2025 skrev kommunen at den trenger en vedlikeholdsplan for ledningene.",
     "facts": [
      "lekk",
      "vannror",
-     "vanngebyr"
+     "vanngebyr",
+     "lekksok"
     ]
    },
    "options": [
@@ -284,19 +277,20 @@
     },
     {
      "field": "Teknologi",
-     "title": "Sett ut målere som viser hvor vannet lekker",
-     "gives": "Dere kan rette pengene mot de verste stedene.",
+     "title": "Bygg videre på lekkasjesøket med faste målere",
+     "gives": "Kan vise hvor pengene gjør størst nytte.",
      "costs": "Målerne må følges opp, og de reparerer ikke rørene.",
      "facts": [
-      "lekk"
+      "lekk",
+      "lekksok"
      ]
     }
    ]
   }
  ],
  "unsure": [
-  "Vi har ikke funnet budsjettet for 2027 eller hva kommunestyret bestemte i desember 2026.",
-  "Den vedtatte planen for 2026 til 2029 ligger på en adresse som avviste programmet vårt. Forslaget fra november 2025 er lagt ut som bilder, så vi har ikke gjengitt tall fra det. Sammenlign det med pengene som kom fra Havbruksfondet i 2026.",
+  "Vi har ikke funnet budsjettet for 2027 eller hva kommunestyret bestemte i desember 2026. Teksten bygger på eldre møtepapirer og tall fra SSB.",
+  "Den vedtatte planen for 2026 til 2029 ligger på en adresse som avviste programmet vårt. Forslaget fra november 2025 er lagt ut som bilder.",
   "Vi vet ikke hvordan det nye kommunehuset blir betalt, eller hvor mye reserven er på ved slutten av 2026."
  ],
  "own_facts": {
@@ -333,9 +327,10 @@
   },
   "auksjon": {
    "source": "nfkk",
-   "statement": "Bare én femdel av kapasiteten i havbruksauksjonen i november 2026 ble solgt.",
+   "statement": "Bare én femdel av kapasiteten i havbruksauksjonen i november 2026 ble solgt. Samfunnsbedriftene skriver at kommuner og fylkeskommuner langs kysten derfor går glipp av store summer.",
    "quotes": [
-    "Bare én femdel av kapasiteten i årets havbruksauksjon ble solgt."
+    "Bare én femdel av kapasiteten i årets havbruksauksjon ble solgt.",
+    "Dermed går kommuner og fylkeskommuner langs kysten glipp av rundt 920 millioner kroner fra Havbruksfondet."
    ]
   },
   "havsam": {
@@ -347,8 +342,9 @@
   },
   "lettstelt": {
    "source": "sam",
-   "statement": "Samfunnsdelen sier at mer lettstelte boliger til eldre gjør det enklere å gi hjemmetjenester.",
+   "statement": "Samfunnsdelen sier at mer lettstelte boliger til eldre gjør det enklere å gi hjemmetjenester. Det kan også gjøre at barnefamilier får kjøpe eneboliger.",
    "quotes": [
+    "Slik kan det bli mogleg for barnefamiliar å kjøpe einebustader.",
     "Meir lettstelte bustader til den eldre delen av befolkninga gjer det også enklare å tilby heimetenester slik at fleire kan klare seg sjølv lenger."
    ]
   },
@@ -391,10 +387,11 @@
   },
   "bhg": {
    "source": "mars",
-   "statement": "Økonomiplanen la opp til et kutt i barnehagen i 2027. Kommunen ventet lavt barnetall i 2026/2027 og sa nei til lærlinger i skole og barnehage.",
+   "statement": "Økonomiplanen la opp til et kutt i barnehagen i 2027. Kommunen ventet lavt barnetall i 2026/2027 og sa nei til lærlinger i skole og barnehage, som den ellers mener er viktige for å rekruttere.",
    "quotes": [
     "i økonomiplanen er det lagt opp til eit kutt på kr 250 000 i budsjettet til\nbarnehagen i 2027. Det inneber at det ikkje er økonomisk handlingsrom til å tilsetje lærlingar.",
-    "For barnehageåret 2026/2027 er det også venta eit lågt barnetal"
+    "For barnehageåret 2026/2027 er det også venta eit lågt barnetal",
+    "I utgangspunktet er sektoren\npositiv til å ha læreplassar, då dette er viktig for å rekruttere framtidig arbeidskraft."
    ]
   },
   "omsbolig": {
@@ -402,6 +399,21 @@
    "statement": "Folkehelseoversikten fra 2025 peker på at kommunen kan få for få omsorgsboliger.",
    "quotes": [
     "Framtidig mangel på omsorgsbustader"
+   ]
+  },
+  "fondinv": {
+   "source": "okt",
+   "statement": "Kommunestyret vedtok i juni 2025 å bruke rundt tretti millioner kroner av disposisjonsfondet til investeringer det året.",
+   "quotes": [
+    "Handsaming i Kommunestyre 12.06.2025:\nVotering:\nFormannskapet sitt framlegg til vedtak vart samrøystes vedteke.\nKOM- 033/25 VEDTAK:\nSolund kommunestyre vedtek budsjettendringane, slik dei går fram av dei vedlagte\ntabellane:",
+    "Bruk av midlar frå disposisjonsfond til investering   30.326.000,-"
+   ]
+  },
+  "lekksok": {
+   "source": "okt",
+   "statement": "Høsten 2025 skrev kommunen at det trengs en vedlikeholdsplan for ledningsnettet, og at lekkasjesøk var i gang.",
+   "quotes": [
+    "Det trengs ein vedlikehaldsplan for leidningsnettet.\nLekkasjesøk er i gang."
    ]
   }
  },

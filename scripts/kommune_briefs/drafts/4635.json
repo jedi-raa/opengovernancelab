@@ -1,11 +1,12 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "council",
  "headline": {
   "kind": "analyse",
-  "text": "Gulen bruker mye av reserven i 2027 og skal kutte i helse uten at tiltakene er valgt.",
+  "text": "Gulen bruker mye av reserven i 2027 og skal kutte i helse fra 2028, uten at tiltakene er valgt.",
   "facts": [
    "fond",
+   "fondmal",
    "helsekutt"
   ]
  },
@@ -20,10 +21,11 @@
   },
   {
    "kind": "fakta",
-   "text": "Reserven er ventet å falle til så vidt over kommunens eget mål i 2027. I snitt for planperioden når ikke resultatet målet på en prosent.",
+   "text": "Reserven er ventet å falle til så vidt over kommunens mål i 2027. I snitt for planperioden er resultatet så vidt over minstekravet kommunestyret satte, men under målet på en prosent.",
    "facts": [
     "fondmal",
-    "snitt"
+    "snitt",
+    "minst"
    ]
   },
   {
@@ -52,7 +54,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Gir ikke endringen nok, må pengene spares et annet sted i oppvekst og kultur. Et nei til nedlegging gir derfor en ny regning.",
+    "text": "Gir ikke endringen ventet innsparing, skal pengene spares et annet sted i oppvekst og kultur. Sier dere nei, må dere regne med det samme.",
     "facts": [
      "spar-likevel"
     ]
@@ -74,7 +76,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Kuttet i helse er det største av de tre. Avtaler med en nabo tar tid.",
+    "text": "Kuttet i helse er det største av de tre.",
     "facts": [
      "helsekutt",
      "admkutt",
@@ -96,7 +98,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Ny takst treffer også innbyggere som merker kutt i tjenester. Forklar begge deler samlet.",
+    "text": "Ny takst kan også treffe innbyggere som merker kutt i tjenester.",
     "facts": [
      "skatt",
      "hovden-bud"
@@ -128,7 +130,7 @@
  ],
  "patterns": [
   {
-   "title": "Færre barnehager, men kanskje flere barn",
+   "title": "Færre barnehager, mens barnetallet kan øke først og falle siden",
    "kind": "analyse",
    "text": "SSB venter {pop:1-5:2030} barn fra 1 til 5 år i 2030, mot {pop:1-5:2026} i 2026. For 2040 venter SSB {pop:1-5:2040}. Forslaget om Hovden bør prøves mot begge tallene, og mot plassen i Dalsøyra.",
    "facts": [
@@ -139,9 +141,9 @@
    ]
   },
   {
-   "title": "Flere eldre møter ledige stillinger og kutt",
+   "title": "Flere eldre, ledige stillinger og kutt på samme tid",
    "kind": "analyse",
-   "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Pleie og omsorg hadde tolv ledige stillinger i oktober 2026. Så kommer kuttet i helse.",
+   "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Pleie og omsorg hadde tolv ledige stillinger i oktober 2026. Fra 2028 kommer kuttet i helse.",
    "facts": [
     "pop:80+:2030",
     "pop:80+:2026",
@@ -165,7 +167,7 @@
    "when": "Etter høringen, i 2027",
    "why": {
     "kind": "analyse",
-    "text": "Valget står mellom nærhet og penger til andre tjenester for barn. Samme sum må spares uansett.",
+    "text": "Valget står mellom nærhet og penger til andre tiltak i oppvekst og kultur.",
     "facts": [
      "hovden",
      "spar-likevel"
@@ -185,7 +187,7 @@
     {
      "field": "Økonomi",
      "title": "Behold Hovden, og finn pengene et annet sted i oppvekst",
-     "gives": "Bygda beholder barnehagen, og dere får se om barnetallet øker.",
+     "gives": "Hovden beholder barnehagen, og dere kan se om barnetallet øker.",
      "costs": "Skoler, kultur eller andre barnehager får mindre.",
      "facts": [
       "spar-likevel",
@@ -208,7 +210,7 @@
     {
      "field": "Samarbeid",
      "title": "Lag en felles legetjeneste med Masfjorden",
-     "gives": "Kan gi større fagmiljø og færre vakter på hver lege.",
+     "gives": "Kan gi et større fagmiljø for legene.",
      "costs": "Reisen til legen kan bli lengre, og det er usikkert hvor mye dere sparer.",
      "facts": [
       "helsekutt"
@@ -218,7 +220,7 @@
      "field": "Organisering",
      "title": "Samle hjemmesykepleien på én base",
      "gives": "Kan gjøre dere mindre sårbare når noen er syke, og gi mindre bruk av vikarer.",
-     "costs": "Noen ansatte får lengre vei til første bruker, og brukere kan møte flere ulike folk.",
+     "costs": "Noen ansatte kan få lengre vei til første bruker, og brukere kan møte flere ulike folk.",
      "facts": [
       "base",
       "base-ulempe"
@@ -228,7 +230,7 @@
      "field": "Teknologi",
      "title": "Bruk digitalt tilsyn og alarmer der det kan spare reiser",
      "gives": "Kan gi ansatte mer tid til dem som trenger pleie.",
-     "costs": "Helse har ikke folk å avse til innføringen. Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "costs": "Det er vanskelig å frigjøre ansatte til innføringen. Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
      "facts": [
       "tekno"
      ]
@@ -240,12 +242,14 @@
    "when": "Før byggingen som er planlagt i 2028",
    "why": {
     "kind": "analyse",
-    "text": "Planen har store summer til bygg i pleie og omsorg og et eget helsebygg i 2030. Fagmiljøet anbefaler Dalsøyra, men kostnadene var ikke regnet ut i oktober 2026. Kommunen venter at gjelden vokser mye, men holder seg under kommunens eget tak.",
+    "text": "Planen har store summer til bygg i pleie og omsorg og et helsebygg i 2030. Administrasjonen anbefaler Dalsøyra, men kostnadene var ikke regnet ut i oktober 2026. Rådet betyr at døgntilbudet i Brekke og på Byrknes blir avviklet. Samtidig ble et kutt i nattilbudet i Brekke tatt ut av planen. Kommunen venter at gjelden vokser mye, men holder seg under sitt eget tak.",
     "facts": [
      "bygg",
      "omsorgvalg",
      "ukjent",
-     "gjeld"
+     "gjeld",
+     "brekke",
+     "avvikle"
     ]
    },
    "options": [
@@ -262,8 +266,8 @@
     {
      "field": "Bygg",
      "title": "Bygg alt ved sykehjemmet i Eivindvik",
-     "gives": "Kan gi ett sterkt fagmiljø og størst innsparing i driften over tid.",
-     "costs": "Flere får lang vei, og det kan bli vanskelig å finne nok ansatte der.",
+     "gives": "Kan gi størst gevinst i driften over tid.",
+     "costs": "Bygget blir trolig dyrt. Noen får lengre vei, og det kan bli vanskelig å finne nok ansatte der.",
      "facts": [
       "alt1"
      ]
@@ -272,7 +276,7 @@
      "field": "Prioritering",
      "title": "La visningsbygget på Gulatinget vente til omsorgen er avklart",
      "gives": "Kan gi mindre lån mens de store helsebyggene planlegges.",
-     "costs": "Kommunestyret har nettopp flyttet bygget fram til 2028, og fylkeskommunen er byggherre.",
+     "costs": "Kommunestyret tok bygget inn i planen for 2028 i desember 2026, og fylkeskommunen skal være byggherre.",
      "facts": [
       "gulating",
       "gulating-fylke"
@@ -283,7 +287,7 @@
  ],
  "unsure": [
   "Vi har lest kommunens egen gjengivelse av budsjettvedtaket, ikke møteprotokollen.",
-  "Vi har ikke lest saken om Hovden fra desember 2026. Den ligger i en portal vi ikke leser. Vi vet ikke hvor mange ledige plasser Dalsøyra har.",
+  "Vi har ikke lest saken om Hovden fra desember 2026. Vi vet ikke hvor mange ledige plasser Dalsøyra har.",
   "Vi har ikke funnet hva kommunestyret bestemte om omsorgsboligene høsten 2026."
  ],
  "own_facts": {
@@ -316,7 +320,7 @@
   },
   "snitt": {
    "source": "utv",
-   "statement": "Snittet for netto driftsresultat i årene 2027 til 2030 er lavere enn kommunens mål på en prosent.",
+   "statement": "Snittet for netto driftsresultat i årene 2027 til 2030 er litt over null og lavere enn kommunens mål på en prosent.",
    "quotes": [
     "Gjennomsnitt for åra 2027-2030 er etter kommunestyret sitt vedtak er 0,16%, dette er lågare enn det måltalet kommunen har sett på 1%."
    ]
@@ -422,9 +426,11 @@
   },
   "bygg": {
    "source": "inv",
-   "statement": "Planen har store summer til nybygg i pleie og omsorg fram til 2029 og penger til et helsebygg i 2030.",
+   "statement": "Planen har store summer til nybygg i pleie og omsorg, mest i 2028 og 2029, og penger til et helsebygg i 2030.",
    "quotes": [
-    "Det er sett av kr 115 mill. til nybygg innan pleie og omsorg i 2026–2029 og kr 74 mill. til Helsebygg 2030."
+    "Det er sett av kr 115 mill. til nybygg innan pleie og omsorg i 2026–2029 og kr 74 mill. til Helsebygg 2030.",
+    "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30",
+    "Sum Helse og omsorg | 1 000 | 60 000 | 54 000 | 74 000 | 189 000"
    ]
   },
   "ukjent": {
@@ -444,9 +450,9 @@
   },
   "alt1": {
    "source": "utg",
-   "statement": "Utredningen mener bygging ved sykehjemmet kan gi størst gevinst i driften, men lengre avstand for noen og vansker med å finne ansatte.",
+   "statement": "Utredningen mener bygging ved sykehjemmet kan gi størst gevinst i driften, men trolig koster mye å bygge. Den nevner lengre avstand for noen og vansker med å finne ansatte.",
    "quotes": [
-    "kan gje størst driftsgevinst over tid",
+    "truleg høg investeringskostnad\n• kan gje størst driftsgevinst over tid",
     "større avstand for enkelte brukarar, pårørande og tilsette",
     "Kan bli utfordrande å rekruttere til denne potensielt store arbeidsstaden"
    ]
@@ -487,6 +493,28 @@
    "quotes": [
     "Prosjektet har førebels ikkje oppnådd statleg finansiering",
     "Vestland fylkeskommune vert byggherre for prosjektet"
+   ]
+  },
+  "minst": {
+   "source": "ved",
+   "statement": "Kommunestyret vedtok at netto driftsresultat i snitt for planperioden skal være minst null, og at kommunen skal jobbe mot en prosent.",
+   "quotes": [
+    "Netto driftsresultat skal i økonomiplanperioden som eit måltall i snitt vere minimum 0% av brutto driftsinntekter. Kommunen skal i perioden jobbe mot eit måltal på 1%."
+   ]
+  },
+  "avvikle": {
+   "source": "dir",
+   "statement": "Administrasjonens råd innebærer at døgntilbudet i Brekke og på Byrknes blir avviklet.",
+   "quotes": [
+    "Ei slik organisering vil innebere at dagens heildøgnstilbod i Brekke og på Byrknes blir avvikla, og omsorgsbustader vert seniorbustader eller ordinære utleigebustader."
+   ]
+  },
+  "brekke": {
+   "source": "sam",
+   "statement": "Formannskapet tok ut et forslag om å kutte nattilbudet i Brekke, og kommunestyret vedtok innstillingen uten å endre dette.",
+   "quotes": [
+    "Innan langtidsplan innan omsorg ligg føre går kuttforslag reduksjon heildøgnstilbod Brekke (fjerne natt) ut.",
+    "Formannskapet si innstilling til vedtak vart vedteke med fylgjande endringar:"
    ]
   }
  },

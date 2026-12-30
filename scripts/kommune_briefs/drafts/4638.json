@@ -1,0 +1,553 @@
+{
+ "state": "unread",
+ "rests_on": "council",
+ "written_on": "2026-12-30",
+ "headline": {
+  "kind": "analyse",
+  "text": "Høyangers overskudd i 2027 hviler på uvanlig høye kraftinntekter, og nye kutt venter.",
+  "facts": [
+   "kraft",
+   "res",
+   "kuttsam"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret vedtok budsjettet 10. desember 2026. Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Det er budsjettert med overskudd i 2027 og underskudd i 2028 og 2029.",
+   "facts": [
+    "vedtak",
+    "res"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Nettoinntekten fra kraft er budsjettert til nær nitti millioner kroner i 2027 og under halvparten fra 2028. Planen har også krav om innsparing som er større for hvert år. De største ligger i samfunn og i helse og omsorg.",
+   "facts": [
+    "kraft",
+    "kutt",
+    "kuttsam"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "I 2027 bør dere avgjøre hvor det skal spares, hvordan omsorgen skal møte flere eldre, og hva dere vil med barnehager og skoler i bygdene.",
+   "facts": [
+    "kutt",
+    "kuttsam",
+    "hjem",
+    "senter"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Kraftinntektene er ventet å falle",
+   "when": "Fra 2028",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen har solgt konsesjonskraften for 2027 til fast pris. For årene etter regner den med langt lavere inntekter fra kraft.",
+    "facts": [
+     "fastpris",
+     "kraft"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Overskuddet i 2027 er mye mindre enn fallet i kraftinntekter året etter. Bruk 2027 til å senke utgiftene.",
+    "facts": [
+     "res",
+     "kraft"
+    ]
+   }
+  },
+  {
+   "title": "Tre plasser på sykehjem skal stå ledige",
+   "when": "2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen tar delvis tilbake tjenester som en privat aktør har utført i institusjon. Det skal spare flere millioner kroner, forutsatt at tre langtidsplasser holdes ledige.",
+    "facts": [
+     "plasser"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Blir plassene fylt, kan innsparingen glippe. Følg med på ventetiden hver måned.",
+    "facts": [
+     "plasser"
+    ]
+   }
+  },
+  {
+   "title": "Høyere vanngebyr og ny eiendomsskatt",
+   "when": "Fra 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Budsjettet regner med at vanngebyret må opp nær en tredel for å dekke et underskudd. Boliger får eiendomsskatt etter Skatteetatens høyere grunnlag. Kommunedirektøren foreslo en sats på en firedel av den gamle.",
+    "facts": [
+     "vann",
+     "skatt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Samlet gir skatten en liten økning, men noen eiere kan få en klart høyere regning. Forklar skatt og gebyr samtidig.",
+    "facts": [
+     "skatt",
+     "vann"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Utvalget bak NOU 2026: 12 mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Høyanger har {pop:all:2026} innbyggere og har nettopp gitt opp et eget psykologteam. Et svar bør si hva dere klarer alene.",
+    "facts": [
+     "pop:all:2026",
+     "psykolog"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Kutt som ikke ble gjennomført, er flyttet til 2027",
+   "kind": "analyse",
+   "text": "Innsparinger uten faste tiltak i 2026 ble ikke gjennomført. I 2030 skal samfunn og oppvekst spare langt mer, men ny struktur for skoler og barnehager gir ikke grunnlag for å regne inn noe. Reserven var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet.",
+   "facts": [
+    "ikkekutt",
+    "kuttsam",
+    "kuttopp",
+    "struktur",
+    "key:free_reserve:2025",
+    "land:free_reserve:2025"
+   ]
+  },
+  {
+   "title": "Tilskuddet til integrering faller mens skolen har fått flere ansatte",
+   "kind": "analyse",
+   "text": "Høyanger skole får flere årsverk på grunn av bosetting, og utgiften ligger inne i hele planen. Kommunen venter at integreringstilskuddet faller kraftig mot 2030. Vedtar dere å bosette flere, blir det høyere. SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026.",
+   "facts": [
+    "skoleplus",
+    "integ",
+    "pop:6-15:2030",
+    "pop:6-15:2026"
+   ]
+  },
+  {
+   "title": "Flere eldre og færre i arbeidsfør alder",
+   "kind": "analyse",
+   "text": "SSB venter {pop:80+:2040} innbyggere på 80 år og eldre i 2040, mot {pop:80+:2026} i 2026. Tallet på dem fra 19 til 66 år venter SSB går ned med {diff:19-66:2026:2040}. Helse og omsorg skal likevel spare mer for hvert år i planen.",
+   "facts": [
+    "pop:80+:2040",
+    "pop:80+:2026",
+    "diff:19-66:2026:2040",
+    "kutt"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvor skal innsparingene tas?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren vil gjøre kommunen mindre avhengig av kraft og havbruk. Reserven er ventet å bli brukt av i 2028 og 2029, og store behov for vedlikehold ligger utenfor planen.",
+    "facts": [
+     "avhengig",
+     "fond",
+     "vedlikehold"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Sett navn, sum og ansvarlig på hvert kutt innen sommeren",
+     "gives": "Kan gjøre det mer sannsynlig at innsparingen kommer.",
+     "costs": "Innbyggere og ansatte får tidlig vite hva de mister, også i et valgår.",
+     "facts": [
+      "ikkekutt",
+      "valg"
+     ]
+    },
+    {
+     "field": "Reserve",
+     "title": "Sett av mer i år med høye kraftpriser",
+     "gives": "Kan gi tid til å omstille når prisen faller.",
+     "costs": "Mindre til tjenester og veier med en gang.",
+     "facts": [
+      "kraft",
+      "fond"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal omsorgen møte flere eldre med mindre penger?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen vil at flere skal bo hjemme lengst mulig. Da må hjemmetjenesten tåle at langtidsplasser står ledige.",
+    "facts": [
+     "hjem",
+     "plasser",
+     "kutt"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Ta i bruk nøkkelboksene det er satt av penger til, og vurder tilsyn på avstand",
+     "gives": "Kan spare kjøring der avstandene er store, som i Lavik.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "noklar",
+      "bil"
+     ]
+    },
+    {
+     "field": "Frivillighet",
+     "title": "Bruk frivillige til besøk og praktisk hjelp",
+     "gives": "Kan gi fagfolk mer tid til pleie.",
+     "costs": "Frivillige kan ikke erstatte fagfolk, og noen må følge dem opp.",
+     "facts": [
+      "friv"
+     ]
+    },
+    {
+     "field": "Omsorgsbolig",
+     "title": "Flytt penger fra sykehjem til boliger med hjelp hele døgnet",
+     "gives": "Kan gi flere et tilbud mellom hjem og sykehjem.",
+     "costs": "Sykehjemmene får mindre, og bygging krever lån.",
+     "facts": [
+      "hjem",
+      "gjeld"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Skal Bjordal, Lavik og Kyrkjebø få oppvekstsenter?",
+   "when": "Når saken er utredet",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen skal utrede om barnehage og skole skal få felles ledelse tre steder. Den venter begrenset direkte innsparing.",
+    "facts": [
+     "senter"
+    ]
+   },
+   "options": [
+    {
+     "field": "Oppvekst",
+     "title": "Lag oppvekstsenter der fagmiljøet er minst",
+     "gives": "Kan gi tryggere overganger og bedre bruk av kompetansen.",
+     "costs": "Lederen får et bredere ansvar, og pengene som spares er få.",
+     "facts": [
+      "senter"
+     ]
+    },
+    {
+     "field": "Rekruttering",
+     "title": "Bruk kreftene på barnehagelærere først",
+     "gives": "Kan hjelpe dere å nå pedagognormen, som kommunestyret vil ha en sak om i februar 2027.",
+     "costs": "Utdanning tar tid, og lønn eller stipend koster.",
+     "facts": [
+      "pedagog",
+      "norm"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har lest kommunens gjengivelse av vedtaket i budsjettet på nett, ikke møteprotokollen.",
+  "Vi har ikke lest vedtaket fra juni 2026 om skoler og barnehager. Vi har lest budsjettets omtale.",
+  "Vi har ikke funnet hvilken promillesats kommunestyret endte på for boliger. Teksten bygger på kommunedirektørens forslag.",
+  "Kraftprisen fra 2028 er kommunens anslag. Den kan bli både høyere og lavere."
+ ],
+ "own_facts": {
+  "vedtak": {
+   "source": "ved",
+   "statement": "Kommunestyret vedtok driftsbudsjettet for 2027 og økonomiplanen for 2027 til 2030 den 10. desember 2026.",
+   "quotes": [
+    "10.12.2026 Kommunestyret",
+    "KS096/26VEDTAK:\nKommunestyret vedtek driftsbudsjettet i samsvar med skjema “§ 5-4 Løyvingsoversikt- drift” som viser Løyvingar drift på kr 392 459 000"
+   ]
+  },
+  "res": {
+   "source": "utv",
+   "statement": "Netto driftsresultat er budsjettert til et overskudd på femten millioner kroner i 2027. I 2028 og 2029 er det budsjettert med underskudd, og målet nås ikke.",
+   "quotes": [
+    "Netto driftsresultat i 2027 er 15,373 mill.kr som utgjer 2% av driftsinntektene til kommunen. Resultata vidare i planperioden er svake og ein når ikkje måltalet om 1,75% i 2028 og 2029.",
+    "Netto resultat i prosent av sum inntekter | -0,9 % | 2,0 % | -1,0 % | -0,3 % | 2,6 %"
+   ]
+  },
+  "fond": {
+   "source": "utv",
+   "statement": "Planen bruker av disposisjonsfondet i 2028 og 2029, etter at det er satt av penger i 2027.",
+   "quotes": [
+    "Bruk | 0 | 0 | 8 519 | 3 525 | 0 |",
+    "Avsetning | 13 542 | 13 385 | 0 | 0 | 16 482 |",
+    "Tabellen er oppdatert etter handsaming i kommunestyret."
+   ]
+  },
+  "gjeld": {
+   "source": "utv",
+   "statement": "Kommunen skriver at lånegjelden er høy når den har lite oppsparte midler, og at den er sårbar for høyere rente.",
+   "quotes": [
+    "Samla sett er likevel lånegjelda høg med tanke på at kommunen har lite oppsparte midlar, dette gjer at kommunen sårbar for eventuell renteauke og svekkar handlingsrommet til kommunen."
+   ]
+  },
+  "kraft": {
+   "source": "kra",
+   "statement": "Nettoinntekten fra konsesjonskraft og heimfallskraft er budsjettert til nær nitti millioner kroner i 2027 og om lag førti millioner hvert år fra 2028. I det opprinnelige budsjettet for 2026 var den under femti millioner.",
+   "quotes": [
+    " | Rekneskap 2025 | Budsjett 2026 | Rev.budsjett 2026 | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Sum | -49 003 | -46 729 | -76 729 | -89 883 | -40 940 | -40 940 | -40 940",
+    "I planperioden er det lagt inn årleg inntekter frå salg av kraft på 40,940 mill.kr."
+   ]
+  },
+  "fastpris": {
+   "source": "kra",
+   "statement": "Kommunen selger konsesjonskraften på ettårige kontrakter med fast pris.",
+   "quotes": [
+    "For å sikra føreseieleg inntekter frå kraftsalet, har solgt konsesjonskrafta på eittårige fastpriskontraktar."
+   ]
+  },
+  "kutt": {
+   "source": "hel",
+   "statement": "Helse og omsorg har et innsparingskrav på halvannen million kroner i 2027, som øker til ti millioner i 2030.",
+   "quotes": [
+    "Tenestområdet har eit innsparingskrav på 1,5 mill.kr. i 2027 som aukar til 10 mill.kr. i 2030.",
+    "Innsparingskrav i økonomiplanperiodenLenke åpnes i sprettoppvindu | -1 500 | -3 750 | -8 750 | -10 000"
+   ]
+  },
+  "kuttsam": {
+   "source": "smf",
+   "statement": "Tjenesteområdet samfunn har et innsparingskrav på nær tre millioner kroner i 2027, som øker til tjue millioner i 2030.",
+   "quotes": [
+    "Det ligg innsparingskrav på 2,6 mill.kr i 2027, som aukar opp til 20 mill.kr. i 2030.",
+    "Innsparingskrav i økonomiplanperiodenLenke åpnes i sprettoppvindu | -2 600 | -7 500 | -17 500 | -20 000"
+   ]
+  },
+  "vann": {
+   "source": "smf",
+   "statement": "Kommunen skriver at vanngebyret må øke med over tretti prosent i 2027 og ti prosent i 2028 for å dekke underskuddet på vann.",
+   "quotes": [
+    "For å klare å dekke inn underskotet på vatn er det behov for å auke vassgebyra med 30,1% i 2027, og ytterlegare 10% i 2028."
+   ]
+  },
+  "kuttopp": {
+   "source": "opp",
+   "statement": "Oppvekst har et innsparingskrav på én million kroner i 2027, som øker til sju millioner i 2030.",
+   "quotes": [
+    "Tenesteområdet har eit innsparingskrav på 1 mill.kr. i 2027, som aukar til 7 mill.kr i 2030.",
+    "Innsparingskrav i økonomiplanperiodenLenke åpnes i sprettoppvindu | -1 000 | -2 625 | -6 125 | -7 000"
+   ]
+  },
+  "ikkekutt": {
+   "source": "dir",
+   "statement": "Uspesifiserte innsparinger på om lag fem og en halv million kroner i 2026 ble ikke gjennomført og er videreført i budsjettet for 2027.",
+   "quotes": [
+    "Det er basert på at uspesifiserte innsparingar for 2026 på om lag 5,5 mill., kr ikkje vart gjennomført, og vert vidareført inn i budsjett 2027."
+   ]
+  },
+  "avhengig": {
+   "source": "dir",
+   "statement": "Administrasjonen mener kommunen må bli mindre avhengig av ekstrainntekter fra kraft og havbruk.",
+   "quotes": [
+    "Administrasjonen ser at vi må gjere oss mindre avhengig av ekstrainntekter frå kraft og havbruk i åra framover, for å kunne takle eventuell nedgang eller endringar i inntektssystemet."
+   ]
+  },
+  "plasser": {
+   "source": "hel",
+   "statement": "Kommunen tar delvis tilbake tjenester en privat aktør har utført i institusjon. Det gir en innsparing på seks og en halv million kroner, forutsatt at tre langtidsplasser holdes ledige.",
+   "quotes": [
+    "Under institusjonsdrift tek ein delevis tilbake tenester som har vore utført av privat aktør. Det vil gi ei innsparing på 6,5 mill.kr. Føresetnaden for dette er at ein held 3 langtidsplassar ledige."
+   ]
+  },
+  "hjem": {
+   "source": "hel",
+   "statement": "Målet er at folk skal bo lengst mulig hjemme, med mer vekt på hjemmetjenesten og omsorgsboliger med og uten bemanning hele døgnet.",
+   "quotes": [
+    "Den overordna målsettinga er at folk skal bu lengst mogleg i eigen heim. Tenestetilbodet må då endrast med auka tyngde på heimetenesta og på auka bruk av omsorgsbustader med og utan heildøgnsbemanning."
+   ]
+  },
+  "psykolog": {
+   "source": "hel",
+   "statement": "Kommunen avslutter forsøket på å bygge opp et psykologteam, fordi det var vanskelig å rekruttere og beholde psykologer.",
+   "quotes": [
+    "Ein har over fleire år prøvd å etablere eit psykologteam, med tre kommunespykologar, og selge tenester til andre kommunar. Det har visst seg å vere vanskelge å rekruttere og behalde psykologar.",
+    "Tiltaket vert no avslutta"
+   ]
+  },
+  "bil": {
+   "source": "hel",
+   "statement": "Kjøreavstandene i Lavik er store, og ansatte når ikke alltid fram i tide.",
+   "quotes": [
+    "Køyreavstandane er store, og det er ei ekstra belastning både for brukarar og tilsette at ein ikkje når fram i tide, spesielt på dagvakter."
+   ]
+  },
+  "noklar": {
+   "source": "inv",
+   "statement": "Nøkkelbokser til hjemmetjenesten hadde penger i 2026 som ikke var brukt ved utgangen av oktober.",
+   "quotes": [
+    "Prosjekt | Rekneskap pr. oktober | Revidert budsjett 2027 | Rest til overføring pr. oktober |",
+    "Velferdsteknologi - nøkkelboksar Open omsorg | 0 | 625 000 | 625 000 |"
+   ]
+  },
+  "vedlikehold": {
+   "source": "inv",
+   "statement": "Flere større behov for investering og vedlikehold er ikke tatt inn i planen, blant annet skolen i Høyanger, kommunekaia og veier.",
+   "quotes": [
+    "Kommunen står overfor fleire større investerings- og vedlikehaldsbehov som førebels ikkje er innarbeidde i budsjett- og økonomiplanen. Dette omfattar mellom anna oppgradering og vedlikehald av kommunale formålsbygg (spesielt Høyanger barne- og ungdomsskule), sikring og rehabilitering av kommunekaia i Høyanger, utbetring og oppgradering av kommunale vegar"
+   ]
+  },
+  "struktur": {
+   "source": "opp",
+   "statement": "Kommunen skriver at vedtaket om skole- og barnehagebruksplanen ikke gir grunnlag for å legge inn innsparinger fra strukturendringer.",
+   "quotes": [
+    "Vedtaket om skule- og barnehagebruksplanen inneber at det ikkje er grunnlag for å leggje inn innsparingar som følge av strukturendringar."
+   ]
+  },
+  "senter": {
+   "source": "opp",
+   "statement": "Kommunen skal utrede oppvekstsenter i Bjordal, Lavik og Kyrkjebø. Den venter bedre organisering, men mer begrenset direkte innsparing.",
+   "quotes": [
+    "I tråd med kommunestyrevedtaket i juni 2026 vil adminstrasjon i planperioden greie ut sak om eventuelt etablere oppvekstsenter i Bjordal, Lavik og Kyrkjebø.",
+    "Gevinstane vil først og fremst vere knytte til betre organisering, kvalitet og driftsfordelar, medan potensialet for direkte økonomiske innsparingar er meir avgrensa."
+   ]
+  },
+  "skoleplus": {
+   "source": "opp",
+   "statement": "Høyanger skole og SFO får nær fem flere årsverk fra 2026 til 2027, knyttet til bosetting og integrering. Utgiften ligger inne i alle årene i planen.",
+   "quotes": [
+    "Bemanninga aukar frå 43,19 årsverk i 2026 til 47,93 årsverk i 2027. Auken på 4,74 årsverk er knytt til busetjing og integrering.",
+    "Høyanger skule og sfo - Auka bemanning grunna busetting og integreringLenke åpnes i sprettoppvindu | 4 006 | 4 006 | 4 006 | 4 006"
+   ]
+  },
+  "norm": {
+   "source": "opp",
+   "statement": "Kommunen har over tid hatt problemer med å oppfylle pedagognormen i alle barnehagene.",
+   "quotes": [
+    "Kommunen har over tid hatt utfordringar med å oppfylle pedagognorma i alle barnehagane."
+   ]
+  },
+  "pedagog": {
+   "source": "ved",
+   "statement": "Kommunestyret har bedt om en sak i februar 2027 om å beholde og rekruttere for å nå pedagognormen.",
+   "quotes": [
+    "Pedagogar i barnehagar: Kommunestyret ber om at ein kjem tilbake med ei sak feb. 2027 med innstilling på å behalde og rekruttere for å nå pedagognorma – jf. kvalitetsmeldinga 2025."
+   ]
+  },
+  "integ": {
+   "source": "hov",
+   "statement": "Integreringstilskuddet er budsjettert til over tjue millioner kroner i 2027 og under tre millioner i 2030. Tallet blir høyere hvis kommunen vedtar å bosette flere i 2027.",
+   "quotes": [
+    "Integreringstilskot | -30 872 | -20 564 | -30 000 | -21 900 | -13 140 | -5 900 | -2 550",
+    "Det er budsjettert med integreringstilskot for dei flyktningane som er busett i perioden 2022-2026. Tilskotet vert høgare dersom kommunen gjer vedtak om ytterlegare busetjing i 2027."
+   ]
+  },
+  "skatt": {
+   "source": "hov",
+   "statement": "Kommunen går over til Skatteetatens grunnlag for eiendomsskatt på boliger, som er betydelig høyere. Kommunedirektøren la til grunn en sats på en firedel av den gamle, som samlet gir en liten økning.",
+   "quotes": [
+    "Kommunen går over til å nytte eigedomskattegrunnlag frå Skatteetaten for bustadar. Takstane til Skatteetaten er betydeleg høgare enn takstane kommunen har nytta. Dersom ein fortsett med ein promillesats på 4‰ vil det føre til ein betydeleg auke i skatten.",
+    "I kommunedirektøren sitt framlegg er det lagt til grunn ein sats på 1‰ på bustad og fritidseigedommar, samla sett vil det gi ein liten auke i inntekter for kommunen.\nEndeleg takstar vil ikkje være klare før tidlig i 2027."
+   ]
+  },
+  "friv": {
+   "source": "fri",
+   "statement": "Hjemmetjenesten har lagt ut de første oppdragene for frivillige. Kommunen mener det kan frigjøre tid for fagfolk.",
+   "quotes": [
+    "Som eit resultat av prosjektet har open omsorg no publisert sine fyrste frivillige oppdrag i kommunen sin aktivitets- og frivilligkalender på Friskus.",
+    "Når frivillige kan bidra med sosiale og praktiske aktivitetar hjå heimebuande, frigjer det meir tid for fagfolka til helsefaglege kjerneoppgåver"
+   ]
+  }
+ },
+ "own_sources": {
+  "ved": {
+   "publisher": "Høyanger kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunestyrets vedtak 10. desember 2026",
+   "url": "https://pub.framsikt.net/2027/h%C3%B8yanger/bm-2027-okplan2730#/generic/summary/budprp",
+   "read_on": "2026-12-30"
+  },
+  "utv": {
+   "publisher": "Høyanger kommune",
+   "title": "Økonomisk utvikling i planperioden, budsjett 2027 og økonomiplan 2027–2030",
+   "url": "https://pub.framsikt.net/2027/h%C3%B8yanger/bm-2027-okplan2730#/generic/summary/prfrev",
+   "read_on": "2026-12-30"
+  },
+  "dir": {
+   "publisher": "Høyanger kommune",
+   "title": "Kommunedirektørens innledning, budsjett 2027 og økonomiplan 2027–2030",
+   "url": "https://pub.framsikt.net/2027/h%C3%B8yanger/bm-2027-okplan2730#/generic/summary/introduction/6119be8e-83e4-4918-aa22-63e8e1ea2bac-cn",
+   "read_on": "2026-12-30"
+  },
+  "hov": {
+   "publisher": "Høyanger kommune",
+   "title": "Hovedtallene, budsjett 2027 og økonomiplan 2027–2030",
+   "url": "https://pub.framsikt.net/2027/h%C3%B8yanger/bm-2027-okplan2730#/generic/summary/budsum",
+   "read_on": "2026-12-30"
+  },
+  "kra": {
+   "publisher": "Høyanger kommune",
+   "title": "Konsesjonskraft og heimfallskraft, budsjett 2027 og økonomiplan 2027–2030",
+   "url": "https://pub.framsikt.net/2027/h%C3%B8yanger/bm-2027-okplan2730#/budsa/orgstructuremain/81",
+   "read_on": "2026-12-30"
+  },
+  "hel": {
+   "publisher": "Høyanger kommune",
+   "title": "Helse og omsorg, budsjett 2027 og økonomiplan 2027–2030",
+   "url": "https://pub.framsikt.net/2027/h%C3%B8yanger/bm-2027-okplan2730#/budsa/orgstructuremain/30",
+   "read_on": "2026-12-30"
+  },
+  "opp": {
+   "publisher": "Høyanger kommune",
+   "title": "Oppvekst, budsjett 2027 og økonomiplan 2027–2030",
+   "url": "https://pub.framsikt.net/2027/h%C3%B8yanger/bm-2027-okplan2730#/budsa/orgstructuremain/20",
+   "read_on": "2026-12-30"
+  },
+  "smf": {
+   "publisher": "Høyanger kommune",
+   "title": "Samfunn, budsjett 2027 og økonomiplan 2027–2030",
+   "url": "https://pub.framsikt.net/2027/h%C3%B8yanger/bm-2027-okplan2730#/budsa/orgstructuremain/40",
+   "read_on": "2026-12-30"
+  },
+  "inv": {
+   "publisher": "Høyanger kommune",
+   "title": "Investeringer, budsjett 2027 og økonomiplan 2027–2030",
+   "url": "https://pub.framsikt.net/2027/h%C3%B8yanger/bm-2027-okplan2730#/generic/summary/investmentplan",
+   "read_on": "2026-12-30"
+  },
+  "fri": {
+   "publisher": "Høyanger kommune",
+   "title": "Åpen omsorg tar i bruk Friskus gjennom TØRN-prosjektet, desember 2026",
+   "url": "https://www.hoyanger.kommune.no/aktuelt/nye-vegar-i-helse-og-omsorg-open-omsorg-tek-i-bruk-friskus-gjennom-torn-prosjektet.30041.aspx",
+   "read_on": "2026-12-30"
+  }
+ },
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ }
+}

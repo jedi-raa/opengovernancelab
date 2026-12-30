@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "formannskapets innstilling til budsjett for 2027 og økonomiplan 2027–2030",
@@ -21,7 +21,7 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "Formannskapet tilrådde rådmannens budsjett for 2027. Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Det er budsjettert over kommunens eget mål i 2027, men under null i 2029.",
+   "text": "Formannskapet tilrådde rådmannens budsjett for 2027, med en endring om gebyrer. Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Det er budsjettert over kommunens eget mål i 2027, men under null i 2029.",
    "facts": [
     "tilrad",
     "res",
@@ -40,7 +40,7 @@
   },
   {
    "kind": "analyse",
-   "text": "I 2027 må dere avgjøre om omsorgsboligene skal bygges, og hvordan de skal betales. Dere må også velge hva en utredning av skoler og barnehager skal svare på.",
+   "text": "I 2027 bør dere avgjøre om omsorgsboligene skal bygges, og hvordan de skal betales. Dere bør også bestemme hva en utredning av skoler og barnehager skal svare på.",
    "facts": [
     "bygg-vidare",
     "struktur"
@@ -59,12 +59,13 @@
     "facts": [
      "horing",
      "trinn",
-     "bygg-vidare"
+     "bygg-vidare",
+     "heildogn"
     ]
    },
    "here": {
     "kind": "analyse",
-    "text": "Sykehjemmet har vært fullt de siste tre årene, og kommunen har kjøpt plasser hos naboer. Dere trenger en løsning også før noe står ferdig.",
+    "text": "Sykehjemmet har vært fullt de siste tre årene, og kommunen har kjøpt plasser hos naboer.",
     "facts": [
      "fullt",
      "kjop"
@@ -85,11 +86,10 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. Rådmannen skriver at færre barn ikke gir like stort kutt i kostnadene av seg selv.",
+    "text": "SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026.",
     "facts": [
      "pop:6-15:2030",
-     "pop:6-15:2026",
-     "barnkost"
+     "pop:6-15:2026"
     ]
    }
   },
@@ -100,7 +100,7 @@
    "until": "2027-02-02",
    "fact": {
     "kind": "fakta",
-    "text": "Utvalget bak NOU 2026: 12 mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg. Det anbefaler også å flytte legevakten til spesialisthelsetjenesten.",
+    "text": "Utvalget bak NOU 2026: 12 mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg.",
     "facts": [
      "nou12",
      "nou-frist"
@@ -108,7 +108,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Masfjorden har {pop:all:2026} innbyggere. Omsorg tar en større del av pengene her enn i landet. Begge deler bør med i et svar.",
+    "text": "Masfjorden har {pop:all:2026} innbyggere. Omsorg tok en større del av pengene her enn i landet i 2025.",
     "facts": [
      "pop:all:2026",
      "omsorgandel"
@@ -118,9 +118,9 @@
  ],
  "patterns": [
   {
-   "title": "Hjelp om natta kan bety mye for hvor mye dere må bygge",
+   "title": "Hjelp om natta kan påvirke hvor mye dere må bygge",
    "kind": "analyse",
-   "text": "SSB venter {pop:80+:2040} innbyggere på 80 år og eldre i 2040, mot {pop:80+:2026} i 2026. Kommunen mangler en nattevakt som reiser hjem til folk, og ferja stenger om kvelden. Rapporten mener begge deler øker behovet for plasser. En modell fra KS viser mye mindre vekst i behovet hvis flere får god hjelp hjemme.",
+   "text": "SSB venter {pop:80+:2040} innbyggere på 80 år og eldre i 2040, mot {pop:80+:2026} i 2026. Kommunen mangler en nattevakt som reiser hjem til folk. Rapporten mener det kan gi flere innleggelser, og at stengt ferje om kvelden øker behovet for plasser. En modell fra KS viser mye mindre vekst i behovet med bedre boliger, teknologi og mer hjelp hjemme.",
    "facts": [
     "pop:80+:2040",
     "pop:80+:2026",
@@ -130,10 +130,11 @@
    ]
   },
   {
-   "title": "Kraftpengene holder driften oppe",
+   "title": "Driften er avhengig av kraftpenger som varierer",
    "kind": "analyse",
-   "text": "Kraftinntektene er sikret i 2027. Men rådmannen skriver at de ikke alene viser at driften er sunn over tid. Kommunen skriver også at staten har endret tolkningen av reglene. Et nytt datasenter vil da ikke gi Masfjorden rett til å ta ut mer konsesjonskraft.",
+   "text": "Kraftinntektene er sikret i 2027. Men rådmannen skriver at de ikke alene viser at driften er sunn over tid. Kommunens blad skriver at staten har endret tolkningen av reglene, og at et nytt datasenter derfor ikke vil gi Masfjorden mer konsesjonskraft å ta ut.",
    "facts": [
+    "avhengig",
     "kraft",
     "barekraft",
     "datasenter"
@@ -142,7 +143,7 @@
   {
    "title": "Omsorgen kan trenge mer enn skolen kan gi fra seg",
    "kind": "analyse",
-   "text": "Med samme pengebruk per innbygger i aldersgruppen og SSBs framskriving vil omsorgen koste {omsorg:add:2040} mer i 2040 og skolen {skole:add:2040} mindre. Og rådmannen peker på at kostnadene ikke faller like mye når det blir færre barn.",
+   "text": "Et regnestykke med samme pengebruk per innbygger i aldersgruppen og SSBs framskriving gir {omsorg:add:2040} mer til omsorg i 2040 og {skole:add:2040} mindre til skole. Rådmannen peker på at kostnadene ikke faller like mye av seg selv når det blir færre barn.",
    "facts": [
     "omsorg:add:2040",
     "skole:add:2040",
@@ -156,11 +157,13 @@
    "when": "Etter høringen, i 2027",
    "why": {
     "kind": "analyse",
-    "text": "Også etter tilskudd fra Husbanken er kommunens del av første trinn anslått til mer enn alt dere planla å investere i 2027. Tallene er foreløpige.",
+    "text": "Etter tilskudd fra Husbanken er kommunens egen del av første trinn anslått høyere enn investeringene planlagt i 2027. Tallene er foreløpige. Renter og avdrag vokser alt mer enn kommunens mål tillater i 2027. KS-modellen starter med flere eldre enn rapportens egen tabell over folketallet.",
     "facts": [
      "bygg1",
      "inv",
-     "kvalitet"
+     "kvalitet",
+     "rentemaal",
+     "ks-start"
     ]
    },
    "options": [
@@ -168,18 +171,19 @@
      "field": "Bygg",
      "title": "Bygg første trinn, og bestem resten etterpå",
      "gives": "Kan lette presset på sykehjemmet og gi flere en egen bolig med hjelp døgnet rundt.",
-     "costs": "Gir mer lån og nye utgifter til renter og avdrag. Innbyggere i andre deler av kommunen får lang vei.",
+     "costs": "Kan gi mer lån, renter og avdrag. Pårørende fra sørsida og Indrefjorden får lang vei.",
      "facts": [
       "bygg1",
       "fullt",
-      "vei"
+      "vei",
+      "heildogn"
      ]
     },
     {
      "field": "Helse",
      "title": "Prøv en ambulerende nattevakt først",
      "gives": "Kan gjøre det tryggere å bo hjemme og gi lavere behov for plasser.",
-     "costs": "Krever ansatte som er vanskelige å finne. Det løser ikke behovet for dem som trenger hjelp hele døgnet.",
+     "costs": "Krever fagfolk, og det har vært vanskelig å få tak i dem. Det løser ikke behovet for dem som trenger hjelp hele døgnet.",
      "facts": [
       "natt",
       "ks",
@@ -203,9 +207,10 @@
    "when": "Når utredningen bestilles",
    "why": {
     "kind": "analyse",
-    "text": "Planen sier bare at det skal skje fra 2027 til 2030. Barn, foreldre og ansatte trenger å vite hva som vurderes, og når det avgjøres.",
+    "text": "Planen vil ha flere løsninger vurdert, men sier ikke hvilke. Rådmannen skriver at endringer må bygge på nye prognoser og på hva de betyr for barna.",
     "facts": [
-     "struktur"
+     "struktur",
+     "barnkost"
     ]
    },
    "options": [
@@ -213,7 +218,7 @@
      "field": "Skole",
      "title": "Behold skolene, og del lærere og tilbud mellom dem",
      "gives": "Barna kan slippe lengre skolevei, og små fagmiljøer kan bli sterkere.",
-     "costs": "Bygg og drift koster omtrent som før. Lærere må reise mer.",
+     "costs": "Bygg og drift kan koste omtrent som før. Lærere kan måtte reise mer.",
      "facts": [
       "barnkost",
       "struktur"
@@ -221,8 +226,8 @@
     },
     {
      "field": "Økonomi",
-     "title": "Regn ut hva færre enheter vil spare, også med skyss",
-     "gives": "Kan vise om penger kan flyttes fra bygg til undervisning eller omsorg.",
+     "title": "Regn ut hva færre enheter kan spare, også med skyss",
+     "gives": "Faste kostnader følger ikke barnetallet av seg selv. Svaret kan vise om penger kan flyttes fra bygg til undervisning eller omsorg.",
      "costs": "Uro om skolene kan gjøre det vanskeligere å få familier til å flytte hit.",
      "facts": [
       "barnkost",
@@ -247,7 +252,7 @@
      "field": "Økonomi",
      "title": "Bestem et fast nivå for kraftinntekter i driften, og spar det som kommer over",
      "gives": "Kan gjøre tjenestene mindre utsatt når prisene faller.",
-     "costs": "Gir mindre til tjenester i gode år. Noe må kuttes eller vente.",
+     "costs": "Gir mindre til tjenester i gode år. Noe kan måtte kuttes eller vente.",
      "facts": [
       "kraft",
       "kraftlav"
@@ -267,9 +272,9 @@
   }
  ],
  "unsure": [
-  "Kommunestyret skulle behandle budsjettet 17. desember 2026. Vi har ikke funnet vedtaket og vet ikke hva som ble endret.",
-  "Vi har ikke funnet penger til omsorgsboligene i listen over tiltak for 2027. Listen er et bilde i dokumentet.",
-  "Budsjettet er laget før Stortinget vedtok statsbudsjettet. Rammetilskuddet kan være endret siden."
+  "Kommunestyret skulle behandle budsjettet 17. desember 2026. Vi har ikke funnet vedtaket.",
+  "Vi har ikke funnet penger til omsorgsboligene i budsjettet for 2027. Listen over tiltak er et bilde.",
+  "Budsjettet er laget før Stortinget vedtok statsbudsjettet. Rammetilskuddet til Masfjorden ble endret etter det."
  ],
  "own_facts": {
   "tilrad": {
@@ -454,9 +459,10 @@
   },
   "barnkost": {
    "source": "bud",
-   "statement": "Rådmannen skriver at lavere barnetall ikke automatisk gir like stor nedgang i kostnadene.",
+   "statement": "Rådmannen skriver at lavere barnetall ikke automatisk gir like stor nedgang i kostnadene. Endringer må bygge på oppdaterte prognoser og en vurdering av følgene for barna.",
    "quotes": [
-    "Lågare tal gjev ikkje automatisk ein tilsvarande reduksjon i kostnadene. Bemanning, opningstid, lovfesta krav og bygningsdrift gjev faste kostnader som må vurderast konkret."
+    "Lågare tal gjev ikkje automatisk ein tilsvarande reduksjon i kostnadene. Bemanning, opningstid, lovfesta krav og bygningsdrift gjev faste kostnader som må vurderast konkret.",
+    "Eventuelle endringar i organiseringa må\nbyggje på oppdaterte prognosar og ei vurdering av konsekvensane for barna og tenestekvaliteten."
    ]
   },
   "folketal": {
@@ -472,6 +478,35 @@
    "quotes": [
     "I samarbeid med Gulen kommune styrkja jordmorkompetansen. Gulen vert vertskommune for 100% stilling som jordmor. Masfjorden kommune kjøper tenester tilsvarande 40% stilling.",
     "Oppstart august 2027"
+   ]
+  },
+  "avhengig": {
+   "source": "sak",
+   "statement": "Rådmannen skriver at driftsnivået er avhengig av varierende inntekter fra konsesjonskraft og Havbruksfondet.",
+   "quotes": [
+    "Kommunen har sjølv peika på at driftsnivået er avhengig av variable\ninntekter frå konsesjonskraft og Havbruksfondet"
+   ]
+  },
+  "rentemaal": {
+   "source": "sak",
+   "statement": "Netto renter og avdrag øker mer enn inntektene i budsjettet for 2027. Kommunens mål om det motsatte er ikke nådd.",
+   "quotes": [
+    "Måltalet om lågare vekst i netto rente- og avdragsutgifter enn i brutto driftsinntekter er ikkje\noppfylt."
+   ]
+  },
+  "heildogn": {
+   "source": "pres",
+   "statement": "Presentasjonen for kommunestyret tilrår Hosteland som sted for nye omsorgsboliger med ansatte hele døgnet.",
+   "quotes": [
+    "Velje Hosteland som stad for nye\n heildøgnsbemanna omsorgsbustadar."
+   ]
+  },
+  "ks-start": {
+   "source": "rap",
+   "statement": "Tabellen med KS sin modell har klart flere innbyggere på 80 år og eldre i 2025 enn rapportens egen tabell med befolkningsframskriving.",
+   "quotes": [
+    "Tabell 5-2 Behovsframskriving frå KS-kalkulator.\n\n                            2025          2030     2035    2040        2045       2050\n\n 80 år og over              191           186      215     251         283        298",
+    "Aldersgruppe               2025              2030             2035             2040   2050\n 65–74 år                   232               248              230              218    205\n 75–79 år                   89                98               113              114    101\n 80 år +                    148               156              180              209    233"
    ]
   }
  },

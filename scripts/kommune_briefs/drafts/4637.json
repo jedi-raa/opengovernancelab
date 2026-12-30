@@ -1,0 +1,440 @@
+{
+ "state": "unread",
+ "rests_on": "older",
+ "council_unread": {
+  "read": "kommunens korte omtale av budsjettvedtaket, og årsmeldingen for det siste hele regnskapsåret",
+  "dated": "2026-12-18"
+ },
+ "written_on": "2026-12-30",
+ "headline": {
+  "kind": "analyse",
+  "text": "Hyllestads reserve synker, og kommunen er avhengig av havbrukspenger som svinger.",
+  "facts": [
+   "tomt",
+   "havbruk"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret vedtok budsjettet for 2027 10. desember 2026. Legevaktsatellitten ved sykehjemmet blir lagt ned. Varm mat i skolen fortsetter, mens barnehagen får varm mat én dag i uka.",
+   "facts": [
+    "vedtak"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Det var et underskudd i 2025, også om det var mindre enn budsjettert. Kommunedirektøren anslo i mars 2026 at reserven er tom i 2032 eller 2033 hvis driften fortsetter som nå.",
+   "facts": [
+    "res",
+    "tomt"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "I 2027 bør dere bestemme hvordan de gode havbruksårene skal bære de svake, hva som skal komme etter legevaktsatellitten, og hvordan flere kan få bolig.",
+   "facts": [
+    "havbruk",
+    "vedtak",
+    "bolig"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Legevaktsatellitten blir lagt ned",
+   "when": "Vedtatt 10. desember 2026",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Satellitten ved sykehjemmet hadde elleve pasienter de første åtte månedene i 2024. Kommunen skrev da at kostnaden ikke sto i forhold til nytten.",
+    "facts": [
+     "vedtak",
+     "satt",
+     "nytte"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Få pasienter betyr ikke at tilbudet var uten verdi for dem som brukte det. Fortell innbyggerne når det stenger og hvor de skal henvende seg.",
+    "facts": [
+     "satt",
+     "vedtak"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Utvalget bak NOU 2026: 12 mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg. Det anbefaler også å flytte legevakten til spesialisthelsetjenesten.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Hyllestad har {pop:all:2026} innbyggere og løser alt legevakt og barnevern sammen med andre. Et svar bør si hva dere vil beholde selv, og hvorfor.",
+    "facts": [
+     "pop:all:2026",
+     "samarbeid"
+    ]
+   }
+  },
+  {
+   "title": "Kommunestyret blir mindre",
+   "when": "Fra valget 13. september 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret går fra sytten til femten medlemmer i neste valgperiode.",
+    "facts": [
+     "vedtak",
+     "valg"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Dagens kommunestyre har vedtatt budsjettet for 2027. Lag en kort oversikt over økonomien før valget.",
+    "facts": [
+     "vedtak",
+     "valg"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Gode år har skjult et for høyt utgiftsnivå",
+   "kind": "analyse",
+   "text": "Resultatet har vært bedre enn budsjettert tre år på rad. En del av hjelpen kom fra uvanlig høy avkastning på pensjonspengene, og alt overskuddet derfra er brukt. Kommuneplanen fra juni 2026 sier at driftsnivået har vært for høyt siden 2022, og at det ikke er rom for nye større investeringer før gjelden er lavere.",
+   "facts": [
+    "bedre",
+    "pensjon",
+    "niva"
+   ]
+  },
+  {
+   "title": "Flere eldre, og høyt sykefravær der de trenger hjelp",
+   "kind": "analyse",
+   "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. I helse og omsorg var sykefraværet i 2025 klart høyere enn i kommunen samlet, selv om det hadde gått ned.",
+   "facts": [
+    "pop:80+:2030",
+    "pop:80+:2026",
+    "fravar"
+   ]
+  },
+  {
+   "title": "Én strømlinje og en uklar plan for langvarig brudd",
+   "kind": "analyse",
+   "text": "Kommuneplanen kaller strømforsyningen sårbar fordi den er knyttet til én linje og et gammelt nett. I 2026 svarte kommunen selv «ikke sikker» på om den har planlagt hvordan den skal nå folk når strøm og nett er borte lenge.",
+   "facts": [
+    "strom",
+    "dsb-ku-outage-plan"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan skal gode havbruksår bære de svake?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren skriver at kommunen er blitt helt avhengig av havbrukspengene, som er ekstra høye annethvert år. Reserven var over kommunens eget minstemål ved utgangen av 2025, men den synker.",
+    "facts": [
+     "havbruk",
+     "tomt"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Sett av en fast del av havbrukspengene i gode år",
+     "gives": "Kan gjøre kutt i svake år mindre brå.",
+     "costs": "Tjenestene får mindre å bruke i de gode årene.",
+     "facts": [
+      "havbruk"
+     ]
+    },
+    {
+     "field": "Pensjon",
+     "title": "Spar framtidige overskudd på pensjonspengene",
+     "gives": "Kan dekke senere pensjonsregninger, slik kommunedirektøren har foreslått.",
+     "costs": "Driften får mindre å bruke når overskuddet spares.",
+     "facts": [
+      "pensjon",
+      "pensjonrad"
+     ]
+    },
+    {
+     "field": "Arbeidsmiljø",
+     "title": "Sett mål for lavere sykefravær i helse og omsorg",
+     "gives": "Kan spare penger. Kommunen regner nedgangen siden 2022 som flere millioner i året.",
+     "costs": "Ledere må få tid til oppfølging, og gevinsten er usikker.",
+     "facts": [
+      "fravar",
+      "fravarspar"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal komme etter legevaktsatellitten?",
+   "when": "Før satellitten stenger",
+   "why": {
+    "kind": "analyse",
+    "text": "Vedtaket fjerner et tilbud på stedet. Vi har ikke funnet når det skjer, eller hva som skal erstatte det.",
+    "facts": [
+     "vedtak"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "La hjemmetjenesten og sykehjemmet bruke video mot legevakten",
+     "gives": "Kan gi raskere hjelp. Kommunen har skrevet at utstyret kan brukes også uten satellitten.",
+     "costs": "Ansatte må læres opp, og personvern og ansvar må avklares. Det hjelper ikke når nettet er nede.",
+     "facts": [
+      "video",
+      "strom"
+     ]
+    },
+    {
+     "field": "Bemanning",
+     "title": "La sykepleierne gå inn i de vanlige vaktene",
+     "gives": "Kan gi mer hjelp på sykehjemmet og hjemme, og mindre bruk av vikarer.",
+     "costs": "Noe av innsparingen forsvinner hvis stillingene beholdes.",
+     "facts": [
+      "topp"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Avtal med legevaktsamarbeidet hvordan Hyllestad skal betjenes",
+     "gives": "Kan gi innbyggerne et klart svar på hvem som kommer, og når.",
+     "costs": "Bedre beredskap kan gi en høyere regning fra samarbeidet.",
+     "facts": [
+      "samarbeid"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan kan flere få bolig i Hyllestad?",
+   "when": "Når boligplanen kommer",
+   "why": {
+    "kind": "analyse",
+    "text": "Bedrifter melder om behov for folk, og prosjektet «Bygg og bu» kartlegger hvilke boliger som trengs. Samtidig brukte kommunen i 2025 mer tid på byggesaker med lang frist enn landet.",
+    "facts": [
+     "bolig",
+     "byggtid12"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bolig",
+     "title": "Prøv leie til eie eller prøveboliger",
+     "gives": "Kan gjøre det lettere å flytte hit uten å kjøpe med en gang.",
+     "costs": "Kommunen har høy gjeld og bør ikke bære risikoen alene.",
+     "facts": [
+      "bolig",
+      "niva"
+     ]
+    },
+    {
+     "field": "Saksbehandling",
+     "title": "Del byggesaksarbeidet med en nabokommune",
+     "gives": "Kan gi kortere ventetid og mindre sårbarhet.",
+     "costs": "Kjennskapen til stedet kan bli svakere, og avtalen tar tid.",
+     "facts": [
+      "byggtid12"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke lest selve budsjettet for 2027, og vet ikke hvilket resultat det har eller hvor mye reserve det bruker.",
+  "Møtepapirene ligger i en portal vi ikke leser. Der ligger også budsjettkontrollen for tredje kvartal 2026.",
+  "Regnskapet for 2025 viser et udekket beløp på flere millioner kroner i investeringene. Vi har ikke funnet årsaken, eller om det er dekket siden.",
+  "Vurderingen av legevaktsatellitten er fra budsjettet som ble laget høsten 2024. Bruken kan ha endret seg."
+ ],
+ "own_facts": {
+  "vedtak": {
+   "source": "nyh",
+   "statement": "Kommunestyret vedtok 10. desember 2026 budsjettet for 2027. Legevaktsatellitten legges ned, varm mat fortsetter i skolen og reduseres til én dag i uka i barnehagen, og kommunestyret får femten medlemmer, mot sytten, fra neste valgperiode.",
+   "quotes": [
+    "Hyllestad kommunestyre avvikla årets siste møte 10. desember, og vedtok mellom anna budsjett for 2027.",
+    "Vidareføre varm mat i skulen\nVidareføre varm mat i barnehagen, men redusert til ein dag per veke",
+    "Legevaktsatelitten ved sjukeheimen blir lagt ned\nTal kommunestyremedlemer vert redusert frå 17 til 15 frå neste valbolk"
+   ]
+  },
+  "res": {
+   "source": "sam",
+   "statement": "Netto driftsresultat i 2025 var et underskudd på ti millioner kroner. Målet er et overskudd. Underskuddet var mindre enn budsjettert.",
+   "quotes": [
+    "Årsrekneskapen for 2025 syner at Hyllestad kommune hadde negativt netto driftsresultat på -10 mill. kr. Dette utgjer -4,4% av brutto driftsinntekter. Måltalet er eit positivt resultat med 1,75 %. I opprinneleg budsjett var det eit underskot med 14,4 mill."
+   ]
+  },
+  "tomt": {
+   "source": "sam",
+   "statement": "Disposisjonsfondet var over kommunens mål på åtte prosent ved utgangen av 2025. Kommunedirektørens prognose er at det er tomt i 2032 eller 2033 hvis kommunen fortsetter som nå.",
+   "quotes": [
+    "Såleis er vi framleis over handlingsregelen som seier 8 %, men kurva peikar nedover. Prognosen tilseier at held vi fram slik som no, så er disposisjonsfondet tomt i 2032 eller 2033."
+   ]
+  },
+  "havbruk": {
+   "source": "sam",
+   "statement": "Havbruksinntektene er ekstra høye annethvert år, og resultatet svinger med dem. Kommunedirektøren skriver at kommunen er blitt helt avhengig av dem.",
+   "quotes": [
+    "Ekstra høge havbruksinntekter annankvart år gjer til at Hyllestad sitt resultat vil svinge i takt med desse. Kommunen har blitt heilt avhengig av desse inntektene, og er dermed svært sårbar viss havbruksinntektene sviktar."
+   ]
+  },
+  "bedre": {
+   "source": "sam",
+   "statement": "Driftsresultatet har vært bedre enn budsjettert tre år på rad.",
+   "quotes": [
+    "Driftsresultatet har vore betre enn budsjettert tre år på rad."
+   ]
+  },
+  "pensjon": {
+   "source": "sam",
+   "statement": "Uvanlig høy avkastning på pensjonspengene i tre år ga et overskudd som er brukt i sin helhet, og et vesentlig bedre resultat.",
+   "quotes": [
+    "Dei siste tre åra har KLP hatt uvanleg høg avkasting på forvaltninga. Totalt har den gitt eit samla overskot på ca. 30 mill. som er tilført Hyllestad kommune sitt premiefond.",
+    "I Hyllestad har alt blitt brukt.",
+    "Dette har gitt eit vesentleg betre resultat enn om avkastinga hadde vore slik KLP garanterer, dvs. rundt 3 %."
+   ]
+  },
+  "pensjonrad": {
+   "source": "sam",
+   "statement": "Kommunedirektøren mener det er fornuftig å bygge opp kapital til framtidige pensjonskostnader.",
+   "quotes": [
+    "Det vil vere fornuftig å bygge opp ein kapital på kommunen sitt premiefond til framtidige pensjonskostnader."
+   ]
+  },
+  "niva": {
+   "source": "plan",
+   "statement": "Kommuneplanen sier at driftsnivået har vært for høyt siden 2022, at kommunen har høy gjeld, og at det ikke er rom for nye større investeringer før gjeldsgraden er redusert.",
+   "quotes": [
+    "Kostnadsnivået steig kraftig i 2022, og\nkommunen har sidan vore prega av eit\nfor høgt driftsnivå. Difor er det frå 2025\nvedteke store innsparingskrav, og det er\nikkje rom for nye større investeringar før\ngjeldsgraden er redusert.",
+    "Kommunen har høge driftsutgifter, høg\ngjeld, avgrensa midlar på\ndisposisjonsfondet"
+   ]
+  },
+  "strom": {
+   "source": "plan",
+   "statement": "Kommuneplanen kaller strømforsyningen sårbar fordi den er knyttet til én forsyningslinje og et gammelt regionalnett.",
+   "quotes": [
+    "Sjølv om kommunen\nproduserer mykje kraft, er\nstraumforsyninga sårbar fordi ho er\nknytt til éi forsyningslinje og eit gamalt\nregionalnett."
+   ]
+  },
+  "satt": {
+   "source": "hel",
+   "statement": "Kommunen skrev at aktiviteten i legevaktsatellitten var svært begrenset, med elleve pasienter de første åtte månedene i 2024.",
+   "quotes": [
+    "Aktiviteten i legevaktsatelitt er svært begrensa og etterspurnaden frå SYSIKL er låg (11 pasientar dei første 8 månadane i 2024 sjølv med ei oppetid på 778 timar)"
+   ]
+  },
+  "nytte": {
+   "source": "hel",
+   "statement": "I budsjettet for 2025 skrev kommunen at den ikke så det som mulig å drive legevaktsatellitten videre, og at kostnaden ikke sto i forhold til nytten.",
+   "quotes": [
+    "Fordi vi har ei velfungerande og forsvarleg legevakt ser vi ikkje at det er mogeleg å bruke ressursar på vidare drift av legevaktsatelitt. Kostnadane står ikkje i forhold til nytte."
+   ]
+  },
+  "video": {
+   "source": "hel",
+   "statement": "Kommunen skrev at videoteknologien er etablert og kan brukes i hjemmetjenesten og på institusjon, også uten legevaktsatellitt.",
+   "quotes": [
+    "Denne teknologien er etablert og kan nyttast både i heimetenestene og institusjon uavhengig av om ein har legevaktastelitt."
+   ]
+  },
+  "topp": {
+   "source": "hel",
+   "statement": "Legevaktsatellitten ble bemannet av sykepleiere som kom i tillegg til de vanlige ansatte i pleien.",
+   "quotes": [
+    "bemanna av sjukepleiarar som går på toppen av det øvrige pleiepersonellet."
+   ]
+  },
+  "samarbeid": {
+   "source": "hel",
+   "statement": "Legevakt og barnevern er blant tjenestene kommunen løser i samarbeid med andre kommuner.",
+   "quotes": [
+    "Hyllestad kommune har ei rekke sentrale og lovpålagde tenester som inngår i interkommunalt samarbeid. Det vere seg jordmortenesta, krisesentertilbod, folkehelse, barnevern og legevakt."
+   ]
+  },
+  "fravar": {
+   "source": "per",
+   "statement": "Sykefraværet i helse og omsorg var over elleve prosent i 2025, mot drøyt sju prosent i hele kommunen. Det gikk ned fra 2024.",
+   "quotes": [
+    "Tenesteområde | Fråvær 2025 Korttid i % | Fråvær 2025 Langtid i % | Fråvær 2025 Samla fråvær i % | Fråvær 2024 Korttid % | Fråvær 2024 Langtid i % | Fråvær 2024 Samla fråvær i %",
+    "Helse og omsorg | 2,62 % | 8,69 % | 11,30 % | 3,31 % | 9,56 % | 12,87 %",
+    "Sum tenesteområde | 2,24 % | 5,06 % | 7,30 % | 2,41 % | 5,87 % | 8,28 %"
+   ]
+  },
+  "fravarspar": {
+   "source": "sam",
+   "statement": "Kommunen regner nedgangen i sykefravær fra 2022 til 2025 som en årlig innsparing på om lag seks millioner kroner.",
+   "quotes": [
+    "Eit samla fråvære på 7,3 % er ein fin nedgang frå “toppåret” 2022, der det var eit fråvære på 11,17 %. Rundt rekna med 150 årsverk i organisasjonen, så inneber nedgangen ei årleg innsparing på ca. 6 mill. kr."
+   ]
+  },
+  "bolig": {
+   "source": "bol",
+   "statement": "Flere bedrifter melder om behov for folk. Prosjektet «Bygg og bu i Hyllestad» kartlegger boligbehov og vurderer blant annet prøveboliger og leie til eie. Det skal gi grunnlag for en boligplan.",
+   "quotes": [
+    "Hyllestad opplever aktivitet og utvikling i næringslivet, og fleire verksemder melder om behov for arbeidskraft.",
+    "Mellom tema som skal vurderast er ulike eigarformer, prøvebu-ordningar, leige til eige og andre modellar som kan gjere det enklare å etablere seg i bustadmarknaden.",
+    "Kunnskapen frå gruppene skal samlast og danne grunnlaget for ein heilskapleg bustadplan for Hyllestad."
+   ]
+  }
+ },
+ "own_sources": {
+  "nyh": {
+   "publisher": "Hyllestad kommune",
+   "title": "Hyllestad kommunestyre, budsjett 2027: kommunens egen omtale av vedtakene 10. desember 2026",
+   "url": "https://www.hyllestad.kommune.no/aktuelt/hyllestad-kommunestyre-budsjett-2027.22946.aspx",
+   "read_on": "2026-12-30"
+  },
+  "sam": {
+   "publisher": "Hyllestad kommune",
+   "title": "Årsmelding og regnskap 2025, sammendrag",
+   "url": "https://pub.framsikt.net/2025/hyllestad/mr-202512-rapport25_2#/generic/summary/foreword-2",
+   "read_on": "2026-12-30"
+  },
+  "per": {
+   "publisher": "Hyllestad kommune",
+   "title": "Årsmelding og regnskap 2025, personal og organisasjon",
+   "url": "https://pub.framsikt.net/2025/hyllestad/mr-202512-rapport25_2#/generic/summary/personalandorg",
+   "read_on": "2026-12-30"
+  },
+  "plan": {
+   "publisher": "Hyllestad kommune",
+   "title": "Kommuneplanens samfunnsdel 2026–2036, vedtatt 18. juni 2026",
+   "url": "https://www.hyllestad.kommune.no/_f/p4/iba9dd2ff-e895-42bd-b4d1-2fc63a61bbf9/kommuneplanen-sin-samfunnsdel-2026-2036-vedteken-18juni-2026.pdf",
+   "read_on": "2026-12-30"
+  },
+  "hel": {
+   "publisher": "Hyllestad kommune",
+   "title": "Helse og omsorg, vedtatt budsjett 2025 og økonomiplan 2025–2028",
+   "url": "https://pub.framsikt.net/2025/hyllestad/bm-2025-vedteke_budsjett_og_okonomiplan_2025-2028#/budsa/orgstructuremain/30",
+   "read_on": "2026-12-30"
+  },
+  "bol": {
+   "publisher": "Hyllestad kommune",
+   "title": "Hyllestad får 900.000 til å utvikle framtidas bustadtilbod, 16. september 2026",
+   "url": "https://www.hyllestad.kommune.no/aktuelt/hyllestad-far-900-000-til-a-utvikle-framtidas-bustadtilbod.22798.aspx",
+   "read_on": "2026-12-30"
+  }
+ },
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ }
+}
