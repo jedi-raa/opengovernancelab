@@ -80,12 +80,7 @@ const WT2 = {
       el(
         "article",
         { class: "ev" },
-        el(
-          "h3",
-          {},
-          (c[0] ? dn(c[0]) : "Dagen er ikke fastsatt") + ": ",
-          c[2] ? el("span", { lang: langOf(c[2]) }, c[2]) : "Hele teksten",
-        ),
+        el("h3", {}, (c[0] ? dn(c[0]) : "Dagen er ikke fastsatt") + ": ", c[2] ? el("span", { lang: langOf(c[2]) }, c[2]) : "Hele teksten"),
         el("p", {}, (COMES[c[1]] || "Endres") + ". ", el("span", { class: "soft", lang: langOf(c[3]) }, c[3] || "")),
         c[4].map(([sy, wo]) =>
           el(
@@ -442,17 +437,20 @@ const WT2 = {
           "klage",
           "Klage",
           ap.length,
-          ap.length
-            ? [
-                el(
-                  "div",
-                  { class: "aih" },
-                  kib("KI har lest klagereglene. Ordene fra loven er lovens egne.", ...madeBy("win.json tj.app", "27. desember 2026")),
-                  el("h3", {}, "Hvis du er uenig i vedtaket"),
-                ),
-                ...ap,
-              ]
-            : [el("p", { class: "soft" }, "Vi har ikke lest en egen klageregel for denne tjenesten.")],
+          [
+            ap.length
+              ? [
+                  el(
+                    "div",
+                    { class: "aih" },
+                    kib("KI har lest klagereglene. Ordene fra loven er lovens egne.", ...madeBy("win.json tj.app", "27. desember 2026")),
+                    el("h3", {}, "Hvis du er uenig i vedtaket"),
+                  ),
+                  ...ap,
+                ]
+              : [el("p", { class: "soft" }, "Vi har ikke lest en egen klageregel for denne tjenesten.")],
+            el("p", {}, toolLink("innbygger")),
+          ],
         ],
         [
           "hvem",
