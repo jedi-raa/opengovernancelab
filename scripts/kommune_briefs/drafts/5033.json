@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "written_on": "2026-12-30",
  "generated_by": {
   "model": "Claude Opus",
@@ -22,7 +22,7 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "Kommunedirektøren foreslår et budsjett for 2027 med et lite overskudd. Gjelden mer enn dobles fra 2025 til 2027, og disposisjonsfondet, kommunens frie reserve, går ned med omtrent en tredel.",
+   "text": "Kommunedirektøren foreslo et budsjett for 2027 med et lite overskudd. I forslaget mer enn dobles gjelden fra 2025 til 2027, og disposisjonsfondet, kommunens frie reserve, går ned med omtrent en tredel.",
    "facts": [
     "res",
     "lan",
@@ -31,7 +31,7 @@
   },
   {
    "kind": "fakta",
-   "text": "Kommunen har hatt god råd. Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, var {key:net_operating_result:2025} prosent av inntektene i 2025, mot {land:net_operating_result:2025} i landet.",
+   "text": "Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, var {key:net_operating_result:2025} prosent av inntektene i 2025, mot {land:net_operating_result:2025} i landet.",
    "facts": [
     "key:net_operating_result:2025",
     "land:net_operating_result:2025"
@@ -56,7 +56,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kommunedirektøren skriver at regjeringen i mai 2026 bestemte at datasentre ikke lenger skal regnes med når det avgjøres hvor mye rimelig kraft kommunen har rett til. Etter fem års overgang kan Tydal miste over halvparten av denne kraften.",
+    "text": "Kommunedirektøren skriver at regjeringen i mai 2026 bestemte at datasentre ikke lenger skal regnes med når det avgjøres hvor mye konsesjonskraft kommunen har rett til. Etter fem års overgang kan Tydal miste over halvparten av denne kraften.",
     "facts": [
      "kraft"
     ]
@@ -85,7 +85,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Allerede fra 2028 skal helse og omsorg etter planen klare seg med to millioner kroner mindre i året. Det gir kort tid.",
+    "text": "Allerede fra 2028 skal helse og omsorg etter planen klare seg med to millioner kroner mindre i året.",
     "facts": [
      "kutt",
      "hus-inn"
@@ -107,7 +107,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Tydal har {pop:all:2026} innbyggere og kjøper alt tjenester fra Selbu og Stjørdal. Dere kan svare med egne erfaringer om hva samarbeid løser, og hva det ikke løser.",
+    "text": "Tydal har {pop:all:2026} innbyggere og kjøper allerede tjenester fra Selbu og Stjørdal. Dere kan svare med egne erfaringer om hva samarbeid løser, og hva det ikke løser.",
     "facts": [
      "samarb",
      "nou12",
@@ -120,7 +120,7 @@
   {
    "title": "Planen viser overskudd, men tar ikke med tapet av kraft",
    "kind": "analyse",
-   "text": "Forslaget regner med like store kraftinntekter hvert år til 2030, etter dagens regler, og høyere enn i forrige plan. Det ventede årlige tapet er omtrent dobbelt så stort som overskuddet i planen for 2028 til 2030. Uten andre tiltak kan overskuddet bli til underskudd.",
+   "text": "Forslaget regner med like store kraftinntekter hvert år til 2030, etter dagens regler, og høyere enn i innstillingen til forrige plan. Fullt ut, i 2031–2032, er det anslåtte tapet mer enn dobbelt så stort som det årlige overskuddet i 2028–2030. Uten andre tiltak kan overskuddet bli til underskudd.",
    "facts": [
     "kraft-plan",
     "kraft-26",
@@ -140,15 +140,15 @@
    ]
   },
   {
-   "title": "Huset åpner mens tallet på de eldste er på veg ned",
+   "title": "Huset åpner mens SSB venter færre av de eldste",
    "kind": "analyse",
-   "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026, og så {pop:80+:2040} i 2040. Tydalshuset får samtidig flere plasser. Det kan gi rom i noen år, men ansatte må finnes også når behovet kan øke.",
+   "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026, og så {pop:80+:2040} i 2040. Tydalshuset får flere plasser, og det kan gi rom i noen år. Men SSB venter også {diff:67-79:2026:2030} flere fra 67 til 79 år i 2030 enn i 2026.",
    "facts": [
     "plasser",
-    "folk",
     "pop:80+:2030",
     "pop:80+:2026",
-    "pop:80+:2040"
+    "pop:80+:2040",
+    "diff:67-79:2026:2030"
    ]
   }
  ],
@@ -167,8 +167,8 @@
    "options": [
     {
      "field": "Skatt",
-     "title": "Behold eiendomsskatt på næring når takstene er klare",
-     "gives": "Kan gi inntekter fra datasenteret, som er grunnen til at skatten vurderes nå.",
+     "title": "Bruk de nye takstene til å avgjøre skatten på næring",
+     "gives": "Kan gi inntekter fra datasenteret, som er hovedgrunnen til at skatten vurderes.",
      "costs": "Inntekten er usikker, og også andre bedrifter kan få skatt.",
      "facts": [
       "skatt",
@@ -198,7 +198,7 @@
    ]
   },
   {
-   "title": "Hvordan skal Tydalshuset drives med færre penger?",
+   "title": "Hvordan skal Tydalshuset drives med mindre penger?",
    "when": "Før innflyttingen i mai 2027",
    "why": {
     "kind": "analyse",
@@ -221,9 +221,9 @@
     },
     {
      "field": "Arbeidsliv",
-     "title": "La ansatte på sykehjem og i hjemmetjeneste arbeide på tvers",
+     "title": "La flere arbeide på tvers av sykehjem og hjemmetjeneste",
      "gives": "Kan gi hele stillinger og mindre sårbarhet ved fravær.",
-     "costs": "Krever opplæring og nye turnuser midt i flyttingen.",
+     "costs": "Krever opplæring midt i flyttingen, og flere arbeider alt på tvers.",
      "facts": [
       "folk",
       "plasser"
@@ -232,7 +232,7 @@
     {
      "field": "Samarbeid",
      "title": "Spør Selbu om å dele noen plasser i de første årene",
-     "gives": "Kan gi inntekt til huset mens de eldste er færre.",
+     "gives": "Kan gi inntekt hvis de eldste blir færre, som SSB venter i 2030.",
      "costs": "Tydal binder plasser som egne innbyggere kan trenge.",
      "facts": [
       "samarb",
@@ -267,7 +267,7 @@
      "field": "Vedlikehold",
      "title": "Ta det nødvendigste i barnehagen først",
      "gives": "Barn og ansatte kan få bedre rom uten nye store lån.",
-     "costs": "Et større behov blir skjøvet på.",
+     "costs": "Større bygging blir skjøvet på.",
      "facts": [
       "barnehage",
       "tak"
@@ -279,12 +279,12 @@
  "unsure": [
   "Vi har ikke funnet kommunestyrets vedtak om budsjettet for 2027, og vi vet ikke om forslaget ble endret. Sakspapirer i møteportalen er ikke lest.",
   "Kommunedirektøren skriver ett sted at regjeringen har bestemt den nye regelen om datasentre, og andre steder at den er foreslått eller mulig. Vi har ikke lest regjeringens egen tekst.",
-  "Kommunen regner tapet av kraft fra 2028 og fram til 2031–2032, men viser ikke hvor stort det er hvert år."
+  "Kommunen viser ikke hvor stort tapet av kraft er hvert år fra 2028."
  ],
  "own_facts": {
   "kraft": {
    "source": "t-ok",
-   "statement": "Kommunedirektøren skriver at regjeringen i mai 2026 bestemte at datasentre fra 2028 ikke lenger regnes med når kommunens rett til konsesjonskraft beregnes. Etter fem års overgang kan Tydal da ikke utnytte mer enn halvparten av kraften.",
+   "statement": "Kommunedirektøren skriver at regjeringen i mai 2026 bestemte at datasentre fra 2028 ikke lenger regnes med når kommunens rett til konsesjonskraft beregnes. Etter fem års overgang kan Tydal da miste bruken av over halvparten av kraften.",
    "quotes": [
     "Regjeringen besluttet i mai 2026 å forandre en forvaltningspraksis – slik at datasentre fra 2028 ikke lenger inngår i definisjonen av alminnelig elektrisitetsforsyning.",
     "Det resulterer i at Tydal kommune – etter en overgangsperiode på fem år – ikke kan utnytte ca. 60 prosent av sin konsesjonskraftmengde."
@@ -314,7 +314,7 @@
   },
   "kraft-26": {
    "source": "t-26",
-   "statement": "Kommunens forrige plan regnet med lavere netto inntekter fra konsesjonskraft: samme beløp hvert år i 2026–2029.",
+   "statement": "Kommunedirektørens innstilling til forrige plan regnet med lavere netto inntekter fra konsesjonskraft: samme beløp hvert år i 2026–2029.",
    "quotes": [
     "netto inn-\ntekt på 18 mill. kr i 2026 som er videreført i hele planperioden."
    ]
@@ -389,9 +389,10 @@
   },
   "folk": {
    "source": "t-hel",
-   "statement": "Kommunen skriver at tilgang på kompetent arbeidskraft er en av de største utfordringene i helse og omsorg.",
+   "statement": "Kommunen skriver at tilgang på kompetent arbeidskraft er en av de største utfordringene i helse og omsorg. Flere ansatte arbeider alt på tvers av tjenestene.",
    "quotes": [
-    "Tilgang på kompetent arbeidskraft er fortsatt en av de største utfordringene for kommuneområdet."
+    "Tilgang på kompetent arbeidskraft er fortsatt en av de største utfordringene for kommuneområdet.",
+    "Flere ansatte arbeider på tvers av tjenesteområder gjennom arbeidsdagen, og enkelte tjenester er avhengige av få personer."
    ]
   },
   "tekno": {

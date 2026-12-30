@@ -1,0 +1,545 @@
+{
+ "state": "unread",
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "rests_on": "council",
+ "headline": {
+  "kind": "analyse",
+  "text": "Verdal bygger åtti nye omsorgsplasser, men har ikke satt av penger til å drive dem.",
+  "facts": [
+   "vbb",
+   "drift"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret vedtok budsjettet for 2027 den 14. desember 2026. Det ga kommunedirektøren mandat til å kutte i bemanningen, også med oppsigelser der det er nødvendig.",
+   "facts": [
+    "mandat"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Kommunen anslår at disposisjonsfondet, den frie reserven, faller med over førti prosent i løpet av 2026. Hvis driften fra 2026 fortsetter, kan fondet i verste fall være tomt ved utgangen av 2027.",
+   "facts": [
+    "fond",
+    "balanse"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere må i 2027 finne penger til de nye omsorgsplassene, velge hvilke bygg kommunen skal slutte å bruke, og avgjøre hvordan demensomsorgen skal styrkes.",
+   "facts": [
+    "vbb",
+    "drift",
+    "areal",
+    "demens"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Kommunen skal drive med færre ansatte",
+   "when": "Fra 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret ba om at tiltakene i rapporten fra KS Konsulent utredes og settes i gang. Tidligere politiske vedtak som begrenser mulighetene til å spare, oppheves for planperioden.",
+    "facts": [
+     "ksvedtak",
+     "opphev",
+     "mandat"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Tilbud som eldre vedtak har vernet, kan komme opp på nytt. Følg med i delårsrapportene.",
+    "facts": [
+     "opphev",
+     "ksvedtak"
+    ]
+   }
+  },
+  {
+   "title": "Nye omsorgsboliger skal åpne",
+   "when": "Planlagt midt i 2028",
+   "status": "pågår",
+   "until": "2028-06-30",
+   "fact": {
+    "kind": "fakta",
+    "text": "Driften av andre byggetrinn ved Verdal bo- og behandlingssenter er ikke med i økonomiplanen. Tidligere beregninger sa om lag førtifem millioner kroner i året i full drift.",
+    "facts": [
+     "vbb",
+     "drift"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Bygget øker gjelden betydelig. Uten penger til drift kan plasser bli stående tomme.",
+    "facts": [
+     "vbbgjeld",
+     "drift"
+    ]
+   }
+  },
+  {
+   "title": "Høyere gebyrer, men samme sats for eiendomsskatt",
+   "when": "2027",
+   "status": "vedtatt",
+   "until": "2027-12-31",
+   "fact": {
+    "kind": "fakta",
+    "text": "Gebyrsatsene øker med en femdel for vann og nær en tidel for avløp. Kommunedirektøren foreslo også høyere eiendomsskatt, men formannskapet tok ut økningen.",
+    "facts": [
+     "gebyr",
+     "skatt",
+     "sats"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Innbyggerne betaler mer for vann og avløp, men tjenestene får ikke skattepengene kommunedirektøren ville hente inn.",
+    "facts": [
+     "skatt",
+     "gebyr"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Pengene til helse faller mens tallet på eldre vokser",
+   "kind": "analyse",
+   "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. For hver av dem ventes det {per80:2030} innbyggere fra 19 til 66 år, mot {per80:2026} i 2026. Bevilgningen til helse og omsorg er likevel om lag åtte prosent lavere i 2030 enn i 2027, regnet i faste priser.",
+   "facts": [
+    "helse",
+    "priser",
+    "pop:80+:2030",
+    "pop:80+:2026",
+    "per80:2030",
+    "per80:2026"
+   ]
+  },
+  {
+   "title": "Skolen får kutt som er større enn nedgangen i barnetallet",
+   "kind": "analyse",
+   "text": "Bevilgningen til grunnskolen er om lag tolv prosent lavere i 2030 enn i 2027. SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. Det er en klart mindre nedgang. Kommunen skriver at skolene dekker tretti prosent av den individuelt tilpassede opplæringen.",
+   "facts": [
+    "skole",
+    "priser",
+    "ito",
+    "pop:6-15:2030",
+    "pop:6-15:2026"
+   ]
+  },
+  {
+   "title": "Målene for økonomien nås ikke, og reserven er liten",
+   "kind": "analyse",
+   "text": "Planen når ikke kommunens mål for lånegjeld, fond og netto driftsresultat, som er det som er igjen når drift, renter og avdrag er betalt. Lånegjelden var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet. Kommunen ventet også en ubalanse på tolv millioner kroner i 2026.",
+   "facts": [
+    "maal",
+    "merf",
+    "key:net_loan_debt:2025",
+    "land:net_loan_debt:2025"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan skal de nye omsorgsplassene betales og åpnes?",
+   "when": "I løpet av 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Pengene til driften må finnes i 2027. Kommunen venter at plassene må åpnes gradvis.",
+    "facts": [
+     "vbb",
+     "gradvis"
+    ]
+   },
+   "options": [
+    {
+     "field": "Omsorg",
+     "title": "Flytt beboerne fra Vuku bo og helsetun først",
+     "gives": "Kan gi større fagmiljø og bruke ansatte kommunen alt har.",
+     "costs": "Vuku mister et tilbud nær der folk bor, og det blir færre nye plasser.",
+     "facts": [
+      "vuku",
+      "vukualt",
+      "gradvis"
+     ]
+    },
+    {
+     "field": "Skatt",
+     "title": "Vurder forslaget om høyere eiendomsskatt på nytt",
+     "gives": "Kan gi faste penger til å drive flere plasser.",
+     "costs": "Eiere av bolig og andre bygg betaler mer, samtidig som gebyrene øker.",
+     "facts": [
+      "skatt",
+      "gebyr"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Bruk digitalt tilsyn hos flere som bor hjemme",
+     "gives": "Kan gjøre at noen klarer seg lenger hjemme før de trenger plass.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler. Kommunestyret vedtok mindre penger til digitalisering enn foreslått.",
+     "facts": [
+      "tilsyn",
+      "digi"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvilke bygg skal kommunen slutte å bruke?",
+   "when": "Når saken legges fram i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Færre bygg kan spare over tjue millioner kroner i året, men det krever også engangsinvesteringer.",
+    "facts": [
+     "areal"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skole",
+     "title": "Utred å flytte ungdomsskolen i Vuku til Verdalsøra",
+     "gives": "Kan spare om lag tre millioner kroner i året.",
+     "costs": "Elever kan få lengre vei, og nye klasser kan spise opp sparingen. Barnas beste må vurderes først.",
+     "facts": [
+      "vukuskole",
+      "barnet"
+     ]
+    },
+    {
+     "field": "Eiendom",
+     "title": "Slutt først å bruke bygg der tjenestene likevel skal flytte",
+     "gives": "Kan spare penger uten å røre skolene.",
+     "costs": "Vuku kan miste helsetunet, og innbyggerne der må høres.",
+     "facts": [
+      "vuku",
+      "vukualt",
+      "areal"
+     ]
+    },
+    {
+     "field": "Frivillighet",
+     "title": "Gjør Tindved til aktivitetssenter sammen med frivillige",
+     "gives": "Kan gi et møtested for flere aldersgrupper.",
+     "costs": "Bygget må rustes opp og koster penger så lenge kommunen eier det.",
+     "facts": [
+      "tindved"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal demensomsorgen styrkes?",
+   "when": "Senest ved første økonomirapport i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunestyret har bedt om et forslag som også viser hvordan det skal betales.",
+    "facts": [
+     "demens"
+    ]
+   },
+   "options": [
+    {
+     "field": "Helse",
+     "title": "Gi hukommelsesteamet flere timer",
+     "gives": "Kan gi tidligere hjelp og kortere ventetid.",
+     "costs": "Pengene må tas fra andre tilbud, siden rammen til helse faller.",
+     "facts": [
+      "hukom",
+      "helse"
+     ]
+    },
+    {
+     "field": "Forebygging",
+     "title": "Se saken sammen med hjemmebesøk til eldre",
+     "gives": "Kan fange opp sykdom tidlig.",
+     "costs": "Besøk hjelper mindre for dem som alt er alvorlig syke.",
+     "facts": [
+      "besok",
+      "demens"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Budsjettforliket på Stortinget er ikke lagt inn i tallene ennå. Etter Stortingets vedtak ble rammetilskuddet høyere, og en del av økningen skal dekke nye oppgaver. Tallene kan bli endret i januar 2027.",
+  "Kommunen skriver ett sted at fondet kan være tomt ved utgangen av 2027 hvis driften fra 2026 fortsetter, og et annet sted at det skjer i løpet av 2028. Vi har brukt det som står i vedtaket.",
+  "Det var ikke avklart om brukere skal få tilbake penger de har betalt for trygghetsalarm. Det kan gi en ny utgift.",
+  "Bevilgningen til grunnskolen kan også omfatte voksne elever. Da sier barnetallet ikke alt om hvor stort kuttet blir for hvert barn."
+ ],
+ "own_facts": {
+  "mandat": {
+   "source": "ved",
+   "statement": "Kommunestyret ga kommunedirektøren mandat til å kutte i bemanningen, også med oppsigelser der det er nødvendig.",
+   "quotes": [
+    "Kommunedirektøren gis mandat til å gjennomføre nødvendige organisatoriske tilpasninger og bemanningsreduksjoner, herunder oppsigelser der dette er nødvendig, innenfor gjeldende lov- og avtaleverk og med forutsetning om at lovpålagte tjenester og individuelle rettigheter ivaretas."
+   ]
+  },
+  "ksvedtak": {
+   "source": "ved",
+   "statement": "Kommunestyret ba kommunedirektøren utrede og sette i gang tiltakene i rapporten fra KS Konsulent og melde fra om framdriften i delårsrapportene.",
+   "quotes": [
+    "Kommunestyret ber kommunedirektøren iverksette arbeidet med utredning og implementering av tiltak iht KSK-rapporten Framdrift rapporteres i delårsrapportene."
+   ]
+  },
+  "balanse": {
+   "source": "ved",
+   "statement": "Kommunestyret vedtok at det raskest mulig må vedta tiltak som gir økonomisk balanse. Hvis driften fra 2026 fortsetter, kan disposisjonsfondet i verste fall være tomt ved utgangen av 2027.",
+   "quotes": [
+    "Kommunestyret må raskest mulig vedta tiltak som skaper økonomisk balanse for årene som kommer.",
+    "Dersom driftsnivået fra 2026 videreføres, viser beregningen at disposisjonsfondet i verste fall er tomt ved regnskapsavslutning 2027."
+   ]
+  },
+  "opphev": {
+   "source": "ved",
+   "statement": "Kommunestyret opphever for planperioden alle tidligere politiske vedtak som begrenser mulighetene til å spare.",
+   "quotes": [
+    "Alle tidligere politiske vedtak som binder opp eller begrenser mulighet for innsparing, forutsettes derfor opphevet for økonomiplanperioden."
+   ]
+  },
+  "skatt": {
+   "source": "ved",
+   "statement": "Kommunedirektøren foreslo høyere eiendomsskatt. Formannskapet tok ut økningen.",
+   "quotes": [
+    "Det opprinnelige forslaget innebar en økning i eiendomsskatt i forhold til nivå 2026. Formannskapet har tatt ut forslaget om økning."
+   ]
+  },
+  "sats": {
+   "source": "dri",
+   "statement": "Satsene for eiendomsskatt holdes uforandret i planperioden.",
+   "quotes": [
+    "Dette innebærer at promillesatsen holdes uforandret i perioden."
+   ]
+  },
+  "gebyr": {
+   "source": "ved",
+   "statement": "Gebyrsatsene øker i 2027 med en femdel for vann og nær en tidel for avløp.",
+   "quotes": [
+    "Gebyrsatsene på vann økes med 20%.",
+    "Gebyrsatsene på avløp økes med 9 %."
+   ]
+  },
+  "demens": {
+   "source": "ved",
+   "statement": "Kommunestyret ber om et forslag til hvordan demensomsorgen og oppfølgingen av alvorlig syke kan styrkes, og hvordan det skal betales. Fristen er den første økonomirapporten i 2027.",
+   "quotes": [
+    "Kommunestyret ber kommunedirektøren utrede og legge til rette for å styrke demensomsorgen og koordinator alvorlig syke i\nløpet av budsjettåret, og komme tilbake til kommunestyret med forslag til innretning og inndekning senest ved behandling av 1. økonomirapport i 2027."
+   ]
+  },
+  "besok": {
+   "source": "ved",
+   "statement": "Kommunestyret skal i 2027 få en sak om hjemmebesøk eller annen veiledning til eldre som bor hjemme.",
+   "quotes": [
+    "Det legges fram egen sak i 2027 om hjemmebesøk eller annen form for råd og veiledning, til eldre som bor hjemme."
+   ]
+  },
+  "tindved": {
+   "source": "ved",
+   "statement": "I saken om kommunens arealer i 2027 skal det vurderes om Tindved kan bli kultur- og aktivitetssenter for flere aldersgrupper, også for frivilligheten.",
+   "quotes": [
+    "I forbindelse med sak om bruk av kommunale areal i 2027, vurderes det om Tindved skal rustes opp og brukes som et levende kultur- og aktivitetssenter for\nflere aldersgrupper, og være et bygg som frivilligheten kan benytte."
+   ]
+  },
+  "digi": {
+   "source": "ved",
+   "statement": "Kommunestyret vedtok mindre penger til digitalisering enn kommunedirektøren foreslo.",
+   "quotes": [
+    "Digitalisering | Redusert bevilgning | -590 | 2 610",
+    "Formannskapets endringer som også ble vedtatt av kommunestyret."
+   ]
+  },
+  "helse": {
+   "source": "ved",
+   "statement": "Bevilgningen til helse og omsorg er om lag åtte prosent lavere i 2030 enn i 2027.",
+   "quotes": [
+    " | Regnskap 2025 | Oppr. budsjett 2026 | Rev. budsjett 2026 | Øk.plan 2027 | Øk.plan 2028 | Øk.plan 2029 | Øk.plan 2030",
+    "Helse og omsorg | 387 429 | 355 281 | 366 458 | 379 404 | 363 883 | 357 990 | 349 051"
+   ]
+  },
+  "skole": {
+   "source": "ved",
+   "statement": "Bevilgningen til grunnskolen er om lag tolv prosent lavere i 2030 enn i 2027.",
+   "quotes": [
+    " | Regnskap 2025 | Oppr. budsjett 2026 | Rev. budsjett 2026 | Øk.plan 2027 | Øk.plan 2028 | Øk.plan 2029 | Øk.plan 2030",
+    "Grunnskole | 279 274 | 265 337 | 273 069 | 276 947 | 260 363 | 253 259 | 244 036"
+   ]
+  },
+  "priser": {
+   "source": "rom",
+   "statement": "Økonomiplanen er regnet i faste priser for alle årene.",
+   "quotes": [
+    "Både inntekts- og utgiftssiden i den nye økonomiplanen er regnet i faste 2027-priser for alle årene i økonomiplanperioden."
+   ]
+  },
+  "fond": {
+   "source": "rom",
+   "statement": "Kommunen anslår at disposisjonsfondet faller med over førti prosent i løpet av 2026.",
+   "quotes": [
+    " tall i 1000 kr | 2026\n | 2027\n | 2028\n | 2029\n | 2030",
+    "Disposisjonsfond IB | 107 293 | 62 318 | 64 118 | 83 418 | 85 795",
+    "Disposisjonsfond UB | 62 318 | 63 138 | 67 798 | 78 398 | 95 963"
+   ]
+  },
+  "maal": {
+   "source": "maal",
+   "statement": "Planen når ikke noen av kommunens tre økonomiske mål i noen av årene fra 2027 til 2030. Målene gjelder netto driftsresultat, lånegjeld og disposisjonsfond.",
+   "quotes": [
+    "Netto driftsresultat | 2,0 %\n | 0,2 %\n | 0,4 %\n | 0,8 %\n | 1,3 %",
+    "Netto lånegjeld i % av driftsinntekter | 120,0 %\n | 144,4 %\n | 143,8 %\n | 144,7 %\n | 144,3 %",
+    "Disposisjonsfond i % av driftsinntekter | 10,0 %\n | 5,2 %\n | 5,5 %\n | 6,2 %\n | 7,2 %"
+   ]
+  },
+  "merf": {
+   "source": "maal",
+   "statement": "Kommunen ventet i den tredje delårsrapporten en ubalanse på tolv millioner kroner i driften i 2026.",
+   "quotes": [
+    "Prognose i delårsrapport 3/26 viser en ubalanse i driften på 12 mill kroner."
+   ]
+  },
+  "vbb": {
+   "source": "inn",
+   "statement": "Andre byggetrinn ved Verdal bo- og behandlingssenter skal etter planen tas i bruk midt i 2028. Driften er ikke lagt inn i økonomiplanen, og kommunen må finne rom for den i løpet av 2027.",
+   "quotes": [
+    "Så langt er det ikke lagt inn driftssetting av VBB 2 i økonomiplanen og det er viktig at vi i løpet av 2027 får på plass nødvendig handlingsrom til å ta i bruk bygget som planlagt medio 2028."
+   ]
+  },
+  "vbbgjeld": {
+   "source": "inn",
+   "statement": "Kommunen skriver at det nye bygget øker gjelden betydelig når det er ferdig i 2028.",
+   "quotes": [
+    "Ferdigstilling av VBB 2 i 2028 øker gjelden betydelig, men det er ikke lagt opp til noen større nye investeringer i perioden."
+   ]
+  },
+  "drift": {
+   "source": "beh",
+   "statement": "Tidligere beregninger sa at åtti nye plasser i heldøgns omsorgsboliger koster om lag førtifem millioner kroner i året i full drift. Uten mer penger kan ikke alle åpnes.",
+   "quotes": [
+    "Tidligere beregninger har anslått om lag 45 millioner kroner årlig ved full drift av de 80 planlagte HDO-plassene.",
+    "Uten økte rammer vil det ikke være mulig å åpne alle planlagte plasser."
+   ]
+  },
+  "gradvis": {
+   "source": "beh",
+   "statement": "Kommunen venter at plassene må åpnes gradvis, etter behov, ansatte og penger.",
+   "quotes": [
+    "Det må derfor forventes en gradvis innfasing, basert på behov, tilgjengelig personell og økonomisk handlingsrom."
+   ]
+  },
+  "vuku": {
+   "source": "ks",
+   "statement": "KS Konsulent foreslår å avvikle Vuku bo og helsetun. Beboerne og de ansatte flytter da til det nye bygget i 2028.",
+   "quotes": [
+    "Avvikling av Vuku bo og helsetun: Beboerne og tilhørende",
+    "bemanning flytter inn i VBB2 i 2028. Tiltaket vil gi en"
+   ]
+  },
+  "vukualt": {
+   "source": "beh",
+   "statement": "Kommunen skriver at Vuku bo og helsetun kan bli trygghetsboliger, og at det krever dialog med dem som bor i området.",
+   "quotes": [
+    "Alternativ bruk av Vuku bo og helsetun kan da være trygghetsbolig/omsorg+, dette krever dialog med innbyggere i nærområdet og vil bli del av den helhetlige utredningen innen eiendom."
+   ]
+  },
+  "tilsyn": {
+   "source": "beh",
+   "statement": "Kommunen arbeider med digitalt tilsyn og digital hjemmeoppfølging for dem som bor hjemme.",
+   "quotes": [
+    "Vi fortsetter implementering av digital hjemmeoppfølging, og har fokus på digitale tilsynsløsninger for hjemmeboende."
+   ]
+  },
+  "ito": {
+   "source": "beh",
+   "statement": "Kommunen skriver at skolene innenfor rammen dekker tretti prosent av den individuelt tilpassede opplæringen. Lærernormen holdes i 2027.",
+   "quotes": [
+    "30% oppdekking av ITO (Individuelt tilpasset opplæring) (Jf. Opplæringslova §11).",
+    "Opprettholder lærernorm på alle skolene (Jf. Opplæringslova § 14-3, opplæringsforskriften §12-19)"
+   ]
+  },
+  "hukom": {
+   "source": "beh",
+   "statement": "Kommunen skriver at flere med demens gir behov for mer utredning og veiledning. Uten styrking kan ventetiden øke.",
+   "quotes": [
+    "Uten styrking kan ventetiden øke og muligheten for tidlig innsats og systematisk oppfølging bli redusert."
+   ]
+  },
+  "areal": {
+   "source": "inn",
+   "statement": "Kommunedirektøren vil legge fram forslag i 2027 om å samle tjenester i færre bygg. Rapporten viser at det kan spare over tjue millioner kroner i året, men det krever også engangsinvesteringer.",
+   "quotes": [
+    "KS-utredningen peker videre på at det er store innsparingsmuligheter på arealoptimalisering og skisserer et potensial på over 20 millioner kroner årlig.",
+    "En slik arealoptimalisering vil kreve noen engangsinvesteringer, men vil samtidig gi salgsinntekter ved frigjøring av eiendommer til andre eiendomsutviklere.",
+    "kommunedirektøren planlegger å gjennomføre en helhetlig konsekvensvurdering og foreslå tiltak som skal legges frem til politisk behandling i 2027."
+   ]
+  },
+  "vukuskole": {
+   "source": "ks",
+   "statement": "KS Konsulent regner med at det kan spare om lag tre millioner kroner i året å flytte elevene fra Vuku ungdomsskole til Verdalsøra. Det forutsetter at elevene får plass i klassene som finnes.",
+   "quotes": [
+    "I dette tilfellet vil den totale innsparingen ligge på rundt 3,0 mill per år, det vil da\nsi 0,9 mill på sparte driftsutgifter og 2,1 mill på sparte personalkostnader.",
+    "En forutsetning er at\nelevene fra Vuku kan gå inn i eksisterende klasser på Verdal."
+   ]
+  },
+  "barnet": {
+   "source": "ks",
+   "statement": "Rapporten sier at ansatte og andre må få medvirke, og at barnas beste må vurderes, før skolestrukturen kan endres.",
+   "quotes": [
+    "En barnets beste – vurdering skal være en betydelig del av det\nendelige vedtaket, barnets stemme skal tillegges vesentlig vekt står det i lovverket."
+   ]
+  }
+ },
+ "own_sources": {
+  "ved": {
+   "publisher": "Verdal kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunestyrets vedtak 14. desember 2026",
+   "url": "https://pub.framsikt.net/2027/nyeverdal/bm-2027-okonomiplan_2027-2030_og_budsjett_2027#/generic/summary/budprp",
+   "read_on": "2026-12-30"
+  },
+  "inn": {
+   "publisher": "Verdal kommune",
+   "title": "Kommunedirektørens innledning, budsjett 2027 og økonomiplan 2027–2030",
+   "url": "https://pub.framsikt.net/2027/nyeverdal/bm-2027-okonomiplan_2027-2030_og_budsjett_2027#/generic/summary/67a0e9b0-a471-4690-be58-49a9892955d4-cn",
+   "read_on": "2026-12-30"
+  },
+  "maal": {
+   "publisher": "Verdal kommune",
+   "title": "Økonomisk bærekraft og måltall, budsjett 2027 og økonomiplan 2027–2030",
+   "url": "https://pub.framsikt.net/2027/nyeverdal/bm-2027-okonomiplan_2027-2030_og_budsjett_2027#/generic/summary/95bd7034-906b-4286-a6ba-0b11453ff8df-cn",
+   "read_on": "2026-12-30"
+  },
+  "rom": {
+   "publisher": "Verdal kommune",
+   "title": "Handlingsrom for endring, budsjett 2027 og økonomiplan 2027–2030",
+   "url": "https://pub.framsikt.net/2027/nyeverdal/bm-2027-okonomiplan_2027-2030_og_budsjett_2027#/generic/summary/f8c9048c-3e90-42a0-9fda-21cadead3393-cn",
+   "read_on": "2026-12-30"
+  },
+  "beh": {
+   "publisher": "Verdal kommune",
+   "title": "Behov, tiltak og premiss i tjenestene, budsjett 2027 og økonomiplan 2027–2030",
+   "url": "https://pub.framsikt.net/2027/nyeverdal/bm-2027-okonomiplan_2027-2030_og_budsjett_2027#/generic/summary/412e1c6d-f2f7-43f7-93dd-f006845c51dc-cn",
+   "read_on": "2026-12-30"
+  },
+  "dri": {
+   "publisher": "Verdal kommune",
+   "title": "Driftsrammer, dokumentasjon, budsjett 2027 og økonomiplan 2027–2030",
+   "url": "https://pub.framsikt.net/2027/nyeverdal/bm-2027-okonomiplan_2027-2030_og_budsjett_2027#/generic/summary/6bef70ef-4514-42da-8f56-9b44377549c0-cn",
+   "read_on": "2026-12-30"
+  },
+  "ks": {
+   "publisher": "KS Konsulent for Verdal kommune",
+   "title": "Tiltaksplan 2027–2030 for Verdal kommune",
+   "url": "https://www.verdal.kommune.no/_f/p1/i706d0df6-ccad-4920-b1cc-b7d2fed0f236/utredning-kob-verdal-kommune_260915.pdf",
+   "read_on": "2026-12-30"
+  }
+ }
+}

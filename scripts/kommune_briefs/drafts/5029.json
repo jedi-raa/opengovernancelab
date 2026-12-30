@@ -1,5 +1,5 @@
 {
- "state": "judged",
+ "state": "read",
  "written_on": "2026-12-30",
  "generated_by": {
   "model": "Claude Opus",
@@ -110,7 +110,7 @@
    }
   },
   {
-   "title": "Lekeplassene må utbedres",
+   "title": "Penger til bedre lekeplasser",
    "when": "2027 og 2028",
    "status": "foreslått",
    "until": null,

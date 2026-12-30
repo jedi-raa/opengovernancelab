@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "written_on": "2026-12-30",
  "generated_by": {
   "model": "Claude Opus",
@@ -12,7 +12,7 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Planen regner med færre skoler, men kommunestyret har sagt nei til å utrede det.",
+  "text": "Kommunedirektøren foreslo færre skoler. Kommunestyret sa i juni 2026 nei til å utrede det.",
   "facts": [
    "skole",
    "fast"
@@ -21,10 +21,12 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "Vi har lest kommunedirektørens forslag til budsjett for 2027, ikke vedtaket. Kommunedirektøren foreslo store kutt og færre skoler fra 2028. Byggingen av nytt bo- og velferdssenter ble ikke lagt inn i planen til og med 2030.",
+   "text": "Vi har lest kommunedirektørens forslag til budsjett for 2027, ikke vedtaket. Forslaget hadde store kutt fra 2027, blant annet i barnehagene, og færre skoler fra 2028. Kommunestyret hadde i juni 2026 vedtatt at skolestrukturen ligger fast. Byggingen av nytt bo- og velferdssenter ble ikke lagt inn i planen til og med 2030.",
    "facts": [
     "kutt",
+    "hvor",
     "skole",
+    "fast",
     "senter"
    ]
   },
@@ -57,24 +59,25 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kommunedirektøren la til grunn en til tre færre skoler fram til 2030. Tiltakslisten regner med tre. Følgene for elever og ansatte er ikke utredet.",
+    "text": "Kommunedirektøren la til grunn en til tre færre skoler fram til 2030. Kommunestyret vedtok i juni 2026 at skolestrukturen ligger fast i denne perioden, og at den ikke skal utredes. Tiltakslisten regner med tre: Forradal, Elvran og Haraldreina, ifølge kommunedirektørens svar i november 2026.",
     "facts": [
      "skole",
-     "tre"
+     "fast",
+     "tre",
+     "hvilke"
     ]
    },
    "here": {
     "kind": "analyse",
-    "text": "SSB venter {diff:6-15:2026:2030} færre innbyggere fra 6 til 15 år i 2030 enn i 2026. Familiene vet ennå ikke hvilke skoler det kan gjelde.",
+    "text": "SSB venter {diff:6-15:2026:2030} færre innbyggere fra 6 til 15 år i 2030 enn i 2026. Følgene for elever og ansatte er ikke utredet.",
     "facts": [
-     "skole",
-     "tre",
-     "diff:6-15:2026:2030"
+     "diff:6-15:2026:2030",
+     "tre"
     ]
    }
   },
   {
-   "title": "Nytt bo- og velferdssenter er utsatt",
+   "title": "Nytt bo- og velferdssenter er foreslått utsatt",
    "when": "Sak i første halvår 2027",
    "status": "foreslått",
    "until": "2027-07-01",
@@ -88,7 +91,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. De må få hjelp før et nytt bygg kan stå klart.",
+    "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Forslaget har ikke byggestart i disse årene.",
     "facts": [
      "senter",
      "pop:80+:2030",
@@ -97,13 +100,13 @@
    }
   },
   {
-   "title": "Vannmåler hos alle",
+   "title": "Vannmåler for alle abonnenter",
    "when": "Høringsfristen var 16. desember 2026",
    "status": "foreslått",
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kommunen foreslo digitale vannmålere for alle. Noen kan få høyere gebyr og andre lavere. Et prøveprosjekt skal komme først.",
+    "text": "Kommunen foreslo digitale vannmålere for alle abonnenter. Noen kan få høyere gebyr og andre lavere. Et prøveprosjekt skal komme først.",
     "facts": [
      "vannm",
      "pilot"
@@ -111,29 +114,29 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "I 2025 lakk en større del av vannet ut av ledningene i Stjørdal enn i landet. Målere kan vise hvor vannet blir borte, men de stopper ikke lekkasjene.",
+    "text": "I 2025 lakk en større del av vannet ut av ledningene i Stjørdal enn i landet. Målere kan bidra til at lekkasjer blir oppdaget tidligere.",
     "facts": [
      "lekk",
-     "vannm"
+     "pilot"
     ]
    }
   }
  ],
  "patterns": [
   {
-   "title": "Planen sparer på noe kommunestyret ikke vil utrede",
+   "title": "Forslaget sparer på noe kommunestyret ikke vil utrede",
    "kind": "analyse",
-   "text": "Kommunestyret vedtok i juni 2026 at skolestrukturen ligger fast i denne perioden, uten utredning. Likevel regner tiltakslisten med innsparing fra 2028 ved å legge ned tre skoler. Uten utredning er innsparingen usikker.",
+   "text": "Kommunestyret vedtok i juni 2026 at skolestrukturen ligger fast i denne perioden, uten utredning. Likevel regner tiltakslisten med innsparing fra 2028 ved å legge ned tre skoler. Kommunedirektøren skriver at tallene bygger på tidligere beregninger.",
    "facts": [
     "fast",
     "tre",
-    "skole"
+    "hvilke"
    ]
   },
   {
    "title": "Reserven er liten når kuttene kommer",
    "kind": "analyse",
-   "text": "Disposisjonsfondet, kommunens frie sparepenger, var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Etter forslaget når kommunen ikke sitt eget mål for fondet i noen av årene til og med 2030. Også etter forliket på Stortinget tar budsjettet penger fra fondet.",
+   "text": "Disposisjonsfondet, kommunens frie sparepenger, var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Etter forslaget nådde kommunen ikke sitt eget mål for fondet i noen av årene til og med 2030. Også etter forliket på Stortinget tok forslaget penger fra fondet i 2027.",
    "facts": [
     "maal",
     "notat",
@@ -142,9 +145,9 @@
    ]
   },
   {
-   "title": "Nye bygg tar penger som trengs til nye behov",
+   "title": "Høyere finansutgifter mens bygg til eldre er utsatt",
    "kind": "analyse",
-   "text": "Netto finansutgifter er mye høyere enn i 2023. Nye Halsen barneskole ble planlagt for flere elever enn kommunen nå venter. Samtidig venter SSB {diff:80+:2026:2040} flere på 80 år og eldre i 2040, og senteret for dem er utsatt.",
+   "text": "Netto finansutgifter var i forslaget for 2027 mye høyere enn i 2023. Nye Halsen barneskole ble planlagt for flere elever enn kommunen nå venter. Samtidig venter SSB {diff:80+:2026:2040} flere på 80 år og eldre i 2040 enn i 2026, og bo- og velferdssenteret er foreslått utsatt.",
    "facts": [
     "rente",
     "hara",
@@ -159,7 +162,7 @@
    "when": "I første halvår 2027",
    "why": {
     "kind": "analyse",
-    "text": "Andelen på 80 år og eldre som bodde på institusjon, var lavere enn i landet i 2025. Saken om senteret må si hva som skjer i ventetiden.",
+    "text": "Andelen på 80 år og eldre som bodde på institusjon, var lavere enn i landet i 2025. En sak om veien videre for senteret skal komme i første halvår 2027.",
     "facts": [
      "inst",
      "senter"
@@ -180,7 +183,7 @@
      "field": "Omsorg",
      "title": "Frigjør demensplassene ved Fosslia først",
      "gives": "Kan gi flere plasser uten å vente på det store senteret.",
-     "costs": "De som bruker plassene nå, må få et varig tilbud først.",
+     "costs": "De som bruker plassene nå, må få en ny bolig først, til flere titalls millioner kroner.",
      "facts": [
       "fosslia"
      ]
@@ -201,7 +204,7 @@
    "when": "Før neste økonomiplan",
    "why": {
     "kind": "analyse",
-    "text": "Vedtaket fra juni 2026 gjelder denne perioden. Kommunevalget er 13. september 2027, og planen venter innsparing fra 2028.",
+    "text": "Vedtaket fra juni 2026 gjelder denne perioden. Kommunevalget er 13. september 2027, og forslaget regner med innsparing fra 2028.",
     "facts": [
      "fast",
      "skole",
@@ -223,7 +226,7 @@
      "field": "Bygg",
      "title": "Utred bare Haraldreina og nye Halsen",
      "gives": "Kan gi en innsparing uten å røre de andre skolene.",
-     "costs": "Elevene på Haraldreina må bytte skole, og resten av spørsmålet står igjen.",
+     "costs": "Også dette krever at kommunestyret endrer vedtaket. Elevene på Haraldreina kan måtte bytte skole.",
      "facts": [
       "hara",
       "fast"
@@ -247,7 +250,7 @@
    "when": "I arbeidet med planen for 2028",
    "why": {
     "kind": "analyse",
-    "text": "Kommunestyret har sagt nei til eiendomsskatt. Forslaget når heller ikke målene for driftsresultat og fond.",
+    "text": "Kommunestyret har sagt nei til eiendomsskatt i perioden. Forslaget nådde heller ikke målene for driftsresultat og fond.",
     "facts": [
      "skattnei",
      "maal"
@@ -258,7 +261,7 @@
      "field": "Skatt",
      "title": "Be om en sak som viser hva eiendomsskatt betyr for husstandene",
      "gives": "Kommunedirektøren mener at skatten kan gjøre at alle målene nås.",
-     "costs": "Innbyggerne må betale mer, og kommunestyret må endre vedtaket sitt.",
+     "costs": "Eiere av eiendom får en ny skatt, og kommunestyret må endre vedtaket sitt.",
      "facts": [
       "skatt",
       "skattnei",
@@ -269,7 +272,7 @@
      "field": "Eiendom",
      "title": "Selg bygg og tomter kommunen ikke trenger",
      "gives": "Kan gi mindre gjeld og lavere renter.",
-     "costs": "Det kan bare gjøres én gang, og kommunen kan trenge tomtene senere.",
+     "costs": "Hvert bygg kan selges én gang, og kommunen kan trenge tomtene senere.",
      "facts": [
       "selg"
      ]
@@ -279,7 +282,7 @@
  ],
  "unsure": [
   "Vi har ikke funnet hva kommunestyret vedtok om budsjettet for 2027. Møtet var satt til 18. desember 2026. Kutt, skoler og bygg kan være endret.",
-  "Vi vet ikke hvilke skoler som kan bli lagt ned. Forslaget nevner bare Haraldreina ved navn som en mulighet.",
+  "De tre skolene er nevnt i et svar til et parti. Vi vet ikke om kommunedirektøren eller kommunestyret har valgt andre siden.",
   "Vi har ikke funnet svarene i høringen om vannmålere eller hva private har svart om bo- og velferdssenteret."
  ],
  "own_facts": {
@@ -342,10 +345,11 @@
   },
   "fosslia": {
    "source": "s-bud",
-   "statement": "Seksten plasser ved Fosslia omsorgssenter var laget for personer med demens, men brukes av en annen gruppe. Forslaget vil gi gruppen en varig løsning og frigjøre plassene.",
+   "statement": "Seksten plasser ved Fosslia omsorgssenter var laget for personer med demens, men brukes av en annen gruppe. Forslaget vil gi gruppen en varig løsning og frigjøre plassene. En ny bolig til gruppen er ført opp med flere titalls millioner kroner.",
    "quotes": [
     "brukergruppe benytter per i dag 16 plasser ved Fosslia omsorgssenter, som opprinnelig er tilrettelagt for\npersoner med demens.",
-    "Midlene foreslås lagt inn for å sikre framdrift\nmot en varig løsning for brukergruppen og frigjøre kapasitet ved Fosslia omsorgssenter."
+    "Midlene foreslås lagt inn for å sikre framdrift\nmot en varig løsning for brukergruppen og frigjøre kapasitet ved Fosslia omsorgssenter.",
+    "Samlet sett utgjør dette 74 mill. eks. mva., noe som utgjør en nedjustering på 11 mill. fra Strateginotatet."
    ]
   },
   "rute": {
@@ -411,7 +415,7 @@
   },
   "vannm": {
    "source": "s-vann",
-   "statement": "Kommunen foreslo digitale vannmålere for alle. Noen kan få høyere gebyr og andre lavere. Høringsfristen var 16. desember 2026.",
+   "statement": "Kommunen foreslo digitale vannmålere for alle abonnenter. Noen kan få høyere gebyr og andre lavere. Høringsfristen var 16. desember 2026.",
    "quotes": [
     "Stjørdal kommune vurderer å innføre vannmåler for alle abonnenter og kommunalt eide digitale vannmålere.",
     "Overgangen til målt forbruk kan føre til at noen får høyere gebyr, mens andre får lavere gebyr.",
@@ -420,10 +424,25 @@
   },
   "pilot": {
    "source": "s-vann",
-   "statement": "Et avgrenset prøveprosjekt skal komme før en eventuell full innføring av vannmålere. Saken skal behandles politisk etter høringen.",
+   "statement": "Et avgrenset prøveprosjekt skal komme før en eventuell full innføring av vannmålere. Saken skal behandles politisk etter høringen. Målerne kan bidra til at lekkasjer blir oppdaget tidligere.",
    "quotes": [
     "Før en eventuell full utrulling skal kommunen gjennomføre et avgrenset pilotprosjekt.",
-    "Både mandatet for piloten og den videre utrullingen skal behandles politisk etter høring."
+    "Både mandatet for piloten og den videre utrullingen skal behandles politisk etter høring.",
+    "Digitale målere kan også redusere behovet for manuell avlesning og bidra til at lekkasjer og unormalt vannforbruk oppdages tidligere."
+   ]
+  },
+  "hvilke": {
+   "source": "s-svar",
+   "statement": "Kommunedirektøren svarte i november 2026 at de tre skolene i tiltakslisten er Forradal oppvekstsenter, Elvran skole og Haraldreina skole. Tallene bygger på tidligere beregninger, fordi kommunestyret ikke ville ha skolestrukturen utredet.",
+   "quotes": [
+    "I og med at vi ikke har brukt tid eller analyser på skolenedleggelser (ref kommunestyrevedtak) har vi brukt tidligere beregninger som utgangspunkt. De tre skolene er Forradal oppvekstsenter, Elvran skole og Haraldreina skole."
+   ]
+  },
+  "hvor": {
+   "source": "s-bud",
+   "statement": "Forslaget tok ned barnehagebudsjettet med mer enn fjorten millioner kroner.",
+   "quotes": [
+    "Totalt legger vi til grunn et nedtrekk på 14,5 mill. for barnehagebudsjettet."
    ]
   }
  },
@@ -456,6 +475,12 @@
    "publisher": "Stjørdal kommune",
    "title": "Har din virksomhet innspill til nytt bo- og velferdssenter i Stjørdal?",
    "url": "https://www.stjordal.kommune.no/nyhetssaker-aktuelt/har-din-virksomhet-innspill-til-nytt-bo-og-velferdssenter-i-stjordal.87996.aspx",
+   "read_on": "2026-12-30"
+  },
+  "s-svar": {
+   "publisher": "Stjørdal kommune",
+   "title": "Svar på spørsmål til budsjettforslaget for 2027, november 2026",
+   "url": "https://www.stjordal.kommune.no/_f/p3/i0e41982e-b642-4e2d-8afa-367ae7216c5f/sporsmal-budsjett-2027-fra-sp_siv-satran-8nov.pdf",
    "read_on": "2026-12-30"
   }
  }
