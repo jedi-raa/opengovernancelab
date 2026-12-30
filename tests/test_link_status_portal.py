@@ -231,6 +231,13 @@ def test_a_link_that_worked_or_was_refused_or_not_checked_is_a_plain_link(addres
 
 
 @needs_node
+@pytest.mark.parametrize("address, words", [("https://etat.example.no", "Nettstedet til etaten"), ("https://www.etat.example.no/", "Nettstedet til etaten"), ("www.etat.example.no", "Nettstedet til etaten"), ("https://etat.example.no/skjema/x", "Skjemaets side hos etaten"), ("https://etat.example.no/?skjema=1", "Skjemaets side hos etaten")])
+def test_the_address_of_a_whole_site_is_not_called_the_forms_page(address, words):
+    """Issue #1030: 86 forms have only the address of the body's front page."""
+    assert text(shown("formPage", {**A_FORM, "web_address": address, "register_page": None})) == words
+
+
+@needs_node
 def test_an_address_without_https_is_a_link_to_that_site_and_not_to_ours():
     assert find(shown("formPage", {**A_FORM, "web_address": "www.altinn.no", "register_page": None}), "a")[0]["attrs"]["href"] == "https://www.altinn.no"
     assert not find(shown("formPage", {**A_FORM, "web_address": "www.altinn.no", "register_page": None}, [record("www.altinn.no", "dead", 404)]), "a")

@@ -828,7 +828,7 @@ CARRIES_OUT = "\n".join(re.search(rf"^const {name} = .+;$", (ROOT / "site/portal
 def section_report(then: str, **more):
     """What the utreder's workbench makes of one section, from rows made here. A layer that is not given is one the build does not have."""
     helpers = """const day = w => { const [y, m, d] = w.slice(0, 10).split("-").map(Number); return d + "." + m + "." + y; }, number = String, enc = encodeURIComponent, sectionHead = n => "§ " + n, sectionLabel = (n, t) => "§ " + n + " " + t, sectionOwnTitle = (n, t) => t === "§ " + n ? null : t, docName = (t, s) => s || t,
-      lowerFirst = t => t.charAt(0).toLowerCase() + t.slice(1), citedAct = p => { const [, y, m, d, n] = p.match(/lov\\/(\\d+)-(\\d+)-(\\d+)-(\\d+)/); return "lov " + Number(d) + ". " + { "06": "juni" }[m] + " " + y + " nr. " + n; }, issuedUnder = r => r.type === "HJEMLER", basisInText = r => r.type === "HJEMMEL_IN_TEXT", lineName = l => l.label, kroner = n => n + " tusen kr", groupWords = g => g;
+      lowerFirst = t => t.charAt(0).toLowerCase() + t.slice(1), citedAct = p => { const [, y, m, d, n] = p.match(/lov\\/(\\d+)-(\\d+)-(\\d+)-(\\d+)/); return "lov " + Number(d) + ". " + { "06": "juni" }[m] + " " + y + " nr. " + n; }, issuedUnder = r => r.type === "HJEMLER", basisInText = r => r.type === "HJEMMEL_IN_TEXT", lineName = l => l.label, kroner = n => n + " tusen kr", groupWords = g => g, PORTAL = "https://portal.example/";
       """ + CARRIES_OUT
     source = WAYS + "".join(re.search(rf"const {name} = .+?\n}}\)\(\);\n", (ROOT / "site/portal/src" / file).read_text("utf-8"), re.S).group(0) for name, file in (("workbench", "workbench.js"), ("sectionReport", "workbench_section.js")))
     d = {"section": {"id": "s1", "number": "2", "title": "Prøving", "text": "Kommunen skal prøve.", "lovdata_url": "https://lovdata.no/lov/x/§2", "document": {"id": "law:x", "title": "Prøveloven", "short_title": None}}, "asOf": {"laws": "2026-12-22T00:00:00Z", "regulations": "2026-12-21T00:00:00Z"}, "incoming": [], **more}
@@ -878,7 +878,7 @@ def test_a_duty_of_the_fylkeskommune_alone_is_not_called_the_kommunes(levels: li
 @needs_node
 def test_a_long_list_of_regulations_says_how_many_are_not_named():
     said = section_report("layer('forskrifter').says.map(x => x.text)", incoming=[under(n) for n in range(33)] + [under(1)])
-    assert said[0].startswith("33 forskrifter oppgir paragrafen som hjemmel: Forskrift 0; Forskrift 1;") and said[0].endswith("Forskrift 29; 3 til.")
+    assert said[0].startswith("33 forskrifter oppgir paragrafen som hjemmel: Forskrift 0; Forskrift 1;") and said[0].endswith("Forskrift 29; 3 til (hele listen: https://portal.example/#section/s1).")
     assert section_report("m.ground.change.map(x => x.text)", incoming=[under(1)]) == ["1 forskrift oppgir paragrafen som hjemmel."]
 
 
@@ -1025,7 +1025,7 @@ def standing(note: str, href: str, today: str = "2026-12-24") -> list:
 
 def notice(then: str, rows=(), **more):
     report = re.search(r"const clientNotice = .+?\n}\)\(\);\n", (ROOT / "site/portal/src/workbench_notice.js").read_text("utf-8"), re.S).group(0)
-    words = "\n".join(re.search(rf"^const {name} = .+?;$", (ROOT / "site/portal/src/lists.js").read_text("utf-8"), re.S | re.M).group(0) for name in ("minutesWords", "dayMonth", "timesWords"))
+    words = "\n".join(re.search(rf"^const {name} = .+?;$", (ROOT / "site/portal/src/lists.js").read_text("utf-8"), re.S | re.M).group(0) for name in ("minutesWords", "dayMonth", "timesWords", "siteOnly"))
     d = {"changes": list(rows), "forms": [], "head": None, "isLaw": True, "limits": "", "today": "2026-12-24", "texts": None, **more}
     return background(f"(() => {{ {words}\nconst linkNote = u => /dead/.test(u) ? {{ words: 'x' }} : null;\n{report}\nconst c = clientNotice.matterOf(m, {json.dumps(d)}), v = clientNotice.empty(), letter = () => clientNotice.textOf(c, v, '2026-12-24').map(b => (b.label ? b.label + ': ' : '') + b.text); return {then}; }})()")
 
