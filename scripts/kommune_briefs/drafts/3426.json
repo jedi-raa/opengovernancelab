@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "older",
  "council_unread": {
   "read": "økonomiplanen for de neste fire årene, som kommunestyret vedtok i juni",
@@ -7,38 +7,40 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Kommunestyret strøk en stor innsparing i juni. Planen for 2028 trenger en ny.",
+  "text": "Tolga ventet merforbruk i 2026, mest i velferd. SSB venter mange flere eldre etter 2030.",
   "facts": [
-   "t-strok",
-   "t-justering",
-   "t-tre"
+   "t-merforbruk",
+   "t-velferd",
+   "pop:80+:2030",
+   "pop:80+:2040"
   ]
  },
  "summary": [
   {
    "kind": "fakta",
-   "text": "Kommunestyret vedtok økonomiplanen for 2027–2030 i juni 2026. Én innsparing ble tatt ut uten at noe kom i stedet. I planen var den på tre millioner kroner i 2028.",
+   "text": "Kommunestyret vedtok økonomiplanen for 2027–2030 i juni 2026, men tok ut en innsparing på tre millioner kroner i 2028. Planen ble vedtatt på nytt 8. september.",
    "facts": [
     "t-vedtak",
     "t-strok",
-    "t-justering",
-    "t-tre"
+    "t-tre",
+    "t-ny"
    ]
   },
   {
    "kind": "fakta",
-   "text": "I høst ventet kommunen å bruke om lag tre og en halv million kroner mer enn budsjettet i 2026. Mye av det gjelder velferd, der det er vanskelig å få tak i lege og andre fagfolk.",
+   "text": "I høst ventet kommunen å bruke om lag tre og en halv million kroner mer enn budsjettet i 2026. Mye av det gjelder velferd, der det er vanskelig å få tak i lege og andre fagfolk. Kommunen skriver at den ikke når sitt eget mål for driftsresultatet med dagens drift.",
    "facts": [
     "t-merforbruk",
     "t-velferd",
-    "t-lege"
+    "t-lege",
+    "t-netto"
    ]
   },
   {
    "kind": "analyse",
-   "text": "Tre valg haster: hva som skal erstatte innsparingen, hvordan dere får nok leger, og hvordan omsorgen skal møte flere eldre.",
+   "text": "Dere har tre valg foran dere: hvordan innsparingen kan dekkes, hvordan dere får nok leger, og hvordan omsorgen skal møte flere eldre.",
    "facts": [
-    "t-justering",
+    "t-strok",
     "t-lege",
     "t-eldre"
    ]
@@ -46,9 +48,9 @@
  ],
  "changes": [
   {
-   "title": "Flere sykehjemsplasser og nattevakt hjemme",
-   "when": "Fra 2027",
-   "status": "vedtatt",
+   "title": "Planen har flere sykehjemsplasser og nattevakt hjemme",
+   "when": "Fra 2027, hvis budsjettet følger planen",
+   "status": "ventet",
    "until": null,
    "fact": {
     "kind": "fakta",
@@ -121,7 +123,7 @@
   {
    "title": "Sparepengene er mindre frie enn tallet viser",
    "kind": "analyse",
-   "text": "Disposisjonsfondet, altså sparepengene, var {key:free_reserve:2025} prosent av inntektene i 2025. Det er over kommunens eget mål. Men kommunen skriver at en vesentlig del er bundet til bestemte formål. Den frie delen er klart under målet, og i 2026 venter dere merforbruk.",
+   "text": "Etter SSBs tall var disposisjonsfondet, altså sparepengene, {key:free_reserve:2025} prosent av inntektene i 2025. Det er over kommunens eget mål. Men kommunen skriver at en vesentlig del er bundet til bestemte formål. Den frie delen er klart under målet, og i 2026 venter dere merforbruk.",
    "facts": [
     "key:free_reserve:2025",
     "t-fond",
@@ -129,7 +131,7 @@
    ]
   },
   {
-   "title": "Barnehagene får færre barn før skolene gjør det",
+   "title": "SSB venter færre små barn, men ikke færre skolebarn, fram til 2030",
    "kind": "analyse",
    "text": "Planen kutter ansatte i barnehagene fra 2028 og i skolen fra 2029. SSB venter at tallet på barn fra 1 til 5 år går fra {pop:1-5:2026} i 2026 til {pop:1-5:2030} i 2030. For barn fra 6 til 15 år venter SSB {pop:6-15:2030} i 2030, mot {pop:6-15:2026} nå. Kuttet i skolen kan komme for tidlig.",
    "facts": [
@@ -142,7 +144,7 @@
    ]
   },
   {
-   "title": "Omsorgsboliger står tomme mens sykehjemmet fylles",
+   "title": "Ledige omsorgsboliger, men flere beboere på sykehjemmet",
    "kind": "analyse",
    "text": "Rapporten fra høsten viser ledige omsorgsboliger og flere beboere på sykehjemmet. Det taler for å gjøre boliger om til plasser. Men SSB venter mye større økning i tallet på eldre etter 2030 enn før. Da kan dere trenge både boliger og plasser.",
    "facts": [
@@ -156,27 +158,17 @@
  ],
  "decisions": [
   {
-   "title": "Hva skal erstatte innsparingen dere strøk?",
-   "when": "Når økonomiplanen justeres",
+   "title": "Hvordan skal dere dekke innsparingen som ble tatt ut?",
+   "when": "Hvis budsjettet for 2027 ikke har løst det",
    "why": {
     "kind": "analyse",
-    "text": "Kommunestyret ville beholde avtalen med Tynset opplæringssenter. Planen skrev at det trengs et nytt vedtak som retter den opp.",
+    "text": "Kommunestyret valgte å ikke gå videre med å si opp avtalen med Tynset opplæringssenter. Planen ble vedtatt på nytt i september, men vi vet ikke om en annen innsparing kom inn.",
     "facts": [
      "t-tynset",
-     "t-justering"
+     "t-ny"
     ]
    },
    "options": [
-    {
-     "field": "Bygg",
-     "title": "Flytt tjenestene ut av helsesenteret, og selg bygget",
-     "gives": "Kommunen anslår inntil en halv million kroner spart i året fra 2028.",
-     "costs": "Det dekker en liten del, og andre lokaler må bygges om.",
-     "facts": [
-      "t-areal",
-      "t-tre"
-     ]
-    },
     {
      "field": "Integrering",
      "title": "Avtal med Tynset en opplæring som ligger nærmere arbeid",
@@ -204,7 +196,7 @@
    "when": "Når utredningen om felles legetjeneste er ferdig",
    "why": {
     "kind": "analyse",
-    "text": "Kommunen har lyst ut stillinger flere ganger uten å få lege nå. Den bruker vikarbyrå for å holde beredskapen. En lege fra regionen er ansatt, men er først klar i 2028.",
+    "text": "Kommunen har lyst ut stillinger flere ganger uten å få ansatt lege nå. Den bruker vikarbyrå for å holde beredskapen. En lege fra regionen er ansatt, men er først klar i 2028.",
     "facts": [
      "t-lege",
      "t-legeutred"
@@ -234,7 +226,7 @@
    ]
   },
   {
-   "title": "Hva må være på plass før tallet på eldre stiger etter 2030?",
+   "title": "Hva må være på plass før SSB venter mange flere eldre?",
    "when": "I neste økonomiplan",
    "why": {
     "kind": "analyse",
@@ -248,19 +240,20 @@
    "options": [
     {
      "field": "Teknologi",
-     "title": "Skaff digitalt tilsyn sammen med den nye nattevakten",
+     "title": "Bruk det digitale tilsynet i planen sammen med den nye nattevakten",
      "gives": "Kan gi færre faste besøk om natten.",
      "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
      "facts": [
       "t-natt",
-      "t-eldre"
+      "t-eldre",
+      "t-digital"
      ]
     },
     {
      "field": "Bolig",
      "title": "Hjelp folk å gjøre egen bolig klar i god tid",
      "gives": "Kan la flere bo hjemme lenger.",
-     "costs": "Mange må betale en del selv, og det krever veiledning.",
+     "costs": "Den enkelte kan måtte betale selv, og kommunen må gi råd.",
      "facts": [
       "t-hjemme"
      ]
@@ -269,7 +262,7 @@
   }
  ],
  "unsure": [
-  "Vi fant ikke budsjettet for 2027. Etter kommunens egen plan skulle kommunestyret vedta det 10. desember 2026. Da kan den strøkne innsparingen være erstattet.",
+  "Vi fant ikke budsjettet for 2027. Etter kommunens egen plan skulle kommunestyret vedta det 10. desember 2026. Vi vet derfor ikke om innsparingen som ble tatt ut, er erstattet.",
   "Økonomiplanen ble laget før statsbudsjettet, så inntektene i den er anslag.",
   "Revisjonens rapport om kvalitet i helse og omsorg var ventet ved årsskiftet. Vi har ikke sett den."
  ],
@@ -302,13 +295,6 @@
    "statement": "Planen foreslo å trekke seg ut av samarbeidet med Tynset opplæringssenter. Forslaget ble stemt ned og skal ut av økonomiplanen.",
    "quotes": [
     "Denne utredningen er ved budsjettbehandlingen nedstemt, og tas ut av økonomiplanen som tiltak."
-   ]
-  },
-  "t-justering": {
-   "source": "t-innl",
-   "statement": "Ett av tiltakene ble tatt ut uten at noe annet ble satt inn. Kommunen skriver at planen må justeres med et eget vedtak.",
-   "quotes": [
-    "I forbindelse med den politiske behandlingen av økonomiplan ble det besluttet at ett av de foreslåtte tiltakene skulle tas ut. Det ble ikke angitt erstatningstiltak. Det blir derfor behov for et justeringsvedtak av økonomiplan 2027 - 2030 i forkant av budsjettprosessen for 2027."
    ]
   },
   "t-tre": {
@@ -376,14 +362,6 @@
    "statement": "Planen har kutt i ansatte i skolen fra 2029.",
    "quotes": [
     "Personalressurs skole Lenke åpnes i sprettoppvindu 0 0 -500 -1 200"
-   ]
-  },
-  "t-areal": {
-   "source": "t-samf",
-   "statement": "Kommunen vurderer å flytte tjenestene ut av helsesenteret og selge bygget. Den anslår inntil en halv million kroner spart i året fra 2028.",
-   "quotes": [
-    "Ett lokale som kan være verdt å se på er Helsesenteret, hvor det vil kunne være mulig å lokalisere de kommunale tjenestene som bruker huset i dag til kommunehuset og omsorgstunet, med relativt små ombyggingskostnader.",
-    "Faktisk innsparing på dette kan dreie seg om inntil kr. 500 000 pr år fra 2028"
    ]
   },
   "t-fond": {
@@ -465,6 +443,27 @@
    "quotes": [
     "Ekspropriasjonen gjennomføres ikke i den utstrekning frivillig avtale sikrer tilsvarende rådighet."
    ]
+  },
+  "t-ny": {
+   "source": "t-ks9",
+   "statement": "Kommunestyret vedtok økonomiplanen for 2027–2030 på nytt 8. september 2026. Investeringsplanen fra juni ble stående.",
+   "quotes": [
+    "Investeringsplanen for 2027 - 2030 står som vedtatt i k-sak 27/26, og skal ikke behandles på nytt."
+   ]
+  },
+  "t-netto": {
+   "source": "t-utv",
+   "statement": "Kommunen når ikke sitt eget mål for netto driftsresultat med nåværende driftsnivå.",
+   "quotes": [
+    "Det er et vedtatt måltall i Tolga kommune at man skal tilstrebe et netto driftsresultat på minst 1,75 %. Dette klarer vi ikke å få til med nåværende driftsnivå."
+   ]
+  },
+  "t-digital": {
+   "source": "t-velf",
+   "statement": "Planen har alt en liten innsparing på digitale tilsyn i alle fire årene.",
+   "quotes": [
+    "Velferdsteknologi helse - Digitale tilsyn Lenke åpnes i sprettoppvindu -100 -100 -100 -100"
+   ]
   }
  },
  "own_sources": {
@@ -472,12 +471,6 @@
    "publisher": "Tolga kommune",
    "title": "Økonomiplan og handlingsprogram 2027–2030, kommunestyrets vedtak 11. juni 2026",
    "url": "https://apppublishframsikt-staging.azurewebsites.net/2027/tolga/c844074e-fe60-49e1-8d3e-9cae621eaf61/bm-2027-tolga_kommune#/generic/summary/introduction/63b76e29-f592-4a82-9248-6ed90d8f63b3-cn",
-   "read_on": "2026-12-30"
-  },
-  "t-innl": {
-   "publisher": "Tolga kommune",
-   "title": "Økonomiplan og handlingsprogram 2027–2030: kommunedirektørens innledning",
-   "url": "https://apppublishframsikt-staging.azurewebsites.net/2027/tolga/c844074e-fe60-49e1-8d3e-9cae621eaf61/bm-2027-tolga_kommune#/generic/summary/introduction/141c4fdc-76e5-49b8-8a3c-50e023afadaf-cn",
    "read_on": "2026-12-30"
   },
   "t-utr": {
@@ -516,12 +509,6 @@
    "url": "https://apppublishframsikt-staging.azurewebsites.net/2027/tolga/c844074e-fe60-49e1-8d3e-9cae621eaf61/bm-2027-tolga_kommune#/budsa/orgstructuremain/2",
    "read_on": "2026-12-30"
   },
-  "t-samf": {
-   "publisher": "Tolga kommune",
-   "title": "Økonomiplan og handlingsprogram 2027–2030: samfunnsutvikling",
-   "url": "https://apppublishframsikt-staging.azurewebsites.net/2027/tolga/c844074e-fe60-49e1-8d3e-9cae621eaf61/bm-2027-tolga_kommune#/budsa/orgstructuremain/6",
-   "read_on": "2026-12-30"
-  },
   "t-t2": {
    "publisher": "Tolga kommune",
    "title": "Tertialrapport 2. tertial 2026: sammendrag",
@@ -538,6 +525,18 @@
    "publisher": "Tolga kommune, gjengitt av Konsek Trøndelag",
    "title": "Møteprotokoll, kommunestyret 19. november 2026",
    "url": "https://www.konsek.no/wp-content/uploads/2025/12/0003-Vedlegg-Protokoll-Kommunestyret-19_11_2026.pdf",
+   "read_on": "2026-12-30"
+  },
+  "t-ks9": {
+   "publisher": "Tolga kommune, gjengitt av Konsek Trøndelag",
+   "title": "Møteprotokoll, kommunestyret 8. september 2026",
+   "url": "https://www.konsek.no/wp-content/uploads/2025/12/0003-Vedlegg-Moteprotokoll-Kommunestyret-08_09_2026.pdf",
+   "read_on": "2026-12-30"
+  },
+  "t-utv": {
+   "publisher": "Tolga kommune",
+   "title": "Økonomiplan og handlingsprogram 2027–2030: økonomisk utvikling i planperioden",
+   "url": "https://apppublishframsikt-staging.azurewebsites.net/2027/tolga/c844074e-fe60-49e1-8d3e-9cae621eaf61/bm-2027-tolga_kommune#/generic/summary/prfrev",
    "read_on": "2026-12-30"
   }
  },

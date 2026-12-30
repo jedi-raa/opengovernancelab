@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "council",
  "headline": {
   "kind": "analyse",
@@ -28,7 +28,7 @@
   },
   {
    "kind": "analyse",
-   "text": "Tre valg haster: om legesenteret skal bygges nå, hvordan helse skal klare seg med færre ansatte, og hvor nye inntekter skal komme fra.",
+   "text": "Dere har tre valg foran dere: om legesenteret skal bygges nå, hvordan helse skal klare seg med færre ansatte, og hvor nye inntekter skal komme fra.",
    "facts": [
     "e-lege",
     "e-helsefolk",
@@ -52,7 +52,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Det må være avklart hvem som svarer når utstyret varsler, og hva som skjer når det svikter. SSB venter {diff:80+:2026:2030} flere innbyggere på 80 år og eldre i 2030.",
+    "text": "Det må være avklart hvem som svarer når utstyret varsler, og hva som skjer når det svikter. SSB venter {diff:80+:2026:2030} flere innbyggere på 80 år og eldre i 2030 enn i 2026.",
     "facts": [
      "e-natt",
      "e-varsling",
@@ -97,7 +97,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Engerdal har {pop:all:2026} innbyggere. Flere fagområder i helse har bare én fagperson. Et svar bør si hva dere klarer alene, og hva dere trenger andre til.",
+    "text": "Engerdal har {pop:all:2026} innbyggere. Flere funksjoner i helse og omsorg har bare én fagperson. Et svar bør si hva dere klarer alene, og hva dere trenger andre til.",
     "facts": [
      "pop:all:2026",
      "e-enperson",
@@ -110,18 +110,17 @@
   {
    "title": "Gjelden vokser mens driften går med minus",
    "kind": "analyse",
-   "text": "Kommunens regel er at gjelden ikke skal være over tre firedeler av inntektene. SSB viser {key:net_loan_debt:2025} prosent i 2025. Kommunedirektørens plan viser gjeld større enn inntektene fra 2028. Budsjettet har minus i tre år, så det er lite å betale høyere renter og avdrag med.",
+   "text": "Kommunens regel er at gjelden ikke skal være over tre firedeler av inntektene. Kommunedirektørens plan viser gjeld større enn inntektene fra 2028. Det vedtatte budsjettet har minus i tre av fire år, også når renter og avdrag er regnet med.",
    "facts": [
     "e-gjeld",
     "e-maltall",
-    "e-minus",
-    "key:net_loan_debt:2025"
+    "e-minus"
    ]
   },
   {
-   "title": "Det forebyggende kuttes mens flere blir gamle",
+   "title": "To forebyggende stillinger får mindre tid, mens SSB venter flere eldre",
    "kind": "analyse",
-   "text": "Eldrekoordinatoren og helsekoordinatoren får mindre tid til sitt eget arbeid. De skal dekke vakter i turnus, mens en sykepleierstilling står tom. Målet er samtidig at koordinatoren skal hjelpe flere til å bo hjemme lenger. SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030.",
+   "text": "Eldrekoordinatoren og helsekoordinatoren får mindre tid til sitt eget arbeid. De skal dekke vakter i turnus, mens en sykepleierstilling står tom. Målet er samtidig at eldrekoordinatoren skal hjelpe flere til å bo hjemme lenger. SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030.",
    "facts": [
     "e-koord",
     "e-koordmal",
@@ -130,9 +129,9 @@
    ]
   },
   {
-   "title": "Skolen kutter for færre elever, men tallene snur",
+   "title": "Skolen kutter for færre elever, men kommunens tabell viser flere fra 2028",
    "kind": "analyse",
-   "text": "Skolen skal ha færre ansatte. Kommunen begrunner det med synkende elevtall, og venter færre elever fra asylmottaket. Men kommunens egen tabell viser flere barn i grunnskolealder i 2028 enn i 2026. SSB venter {pop:6-15:2030} i 2030, mot {pop:6-15:2026} i 2026.",
+   "text": "Skolen skal ha færre ansatte. Kommunen begrunner det med synkende elevtall, og budsjetterer med færre elever fra asylmottaket. Men kommunens egen tabell viser flere barn i grunnskolealder i 2028 enn i 2026. SSB venter {pop:6-15:2030} i 2030, mot {pop:6-15:2026} i 2026.",
    "facts": [
     "e-skolekutt",
     "e-mottakelev",
@@ -158,7 +157,7 @@
    "options": [
     {
      "field": "Økonomi",
-     "title": "Vent til brannstasjonen er betalt og gjelden er regnet på nytt",
+     "title": "Vent til brannstasjonen er ferdig og gjelden er regnet på nytt",
      "gives": "Kan gi lavere renter og avdrag i årene med minus.",
      "costs": "Ansatte og pasienter må bruke dagens lokaler lenger, og bygget kan bli dyrere.",
      "facts": [
@@ -218,7 +217,7 @@
    "when": "Innen 1. oktober 2027",
    "why": {
     "kind": "analyse",
-    "text": "Kommunedirektøren mener at effektivisering alene ikke er nok lenger. Kommunestyret vil ha en utredning om vindkraft, vannkraft, solkraft og kjernekraft.",
+    "text": "Kommunedirektøren vurderer at mulighetene med effektivisering alene nå er begrenset. Kommunestyret vil ha en utredning om vindkraft, vannkraft, solkraft og kjernekraft.",
     "facts": [
      "e-effekt",
      "e-kraft"
@@ -228,7 +227,7 @@
     {
      "field": "Energi",
      "title": "La utredningen vise hva kraft kan gi, når og til hvem",
-     "gives": "Kan gi varige inntekter og arbeidsplasser.",
+     "gives": "Kan gi kommunen nye inntekter.",
      "costs": "Det kan ta mange år, og natur og lokale interesser blir berørt.",
      "facts": [
       "e-kraft",
@@ -239,9 +238,10 @@
      "field": "Skatt",
      "title": "Øk eiendomsskatten litt",
      "gives": "Kan gi penger uten nye bygg eller lange utredninger.",
-     "costs": "Kommunen har regnet ut at det gir under en halv million kroner i året. Innbyggerne betaler.",
+     "costs": "Kommunen har regnet ut at det gir under en halv million kroner i året. Eierne av boliger og hytter betaler. Kommunestyret holdt satsene uendret for 2027.",
      "facts": [
-      "e-skatt"
+      "e-skatt",
+      "e-skattvedtak"
      ]
     },
     {
@@ -259,7 +259,7 @@
  ],
  "unsure": [
   "Gjelden og folketallet er kommunedirektørens tall fra før vedtaket. Kommunestyret endret ikke investeringene.",
-  "Kommunens framskriving av folketallet regner ikke med innvandring. SSB venter flere innbyggere enn kommunen gjør.",
+  "Kommunens framskriving av folketallet regner ikke med netto innvandring. SSB venter flere innbyggere enn kommunen gjør.",
   "Budsjettet ble vedtatt før Stortinget vedtok statsbudsjettet. Vi har ikke sett om kommunen har regnet på nytt.",
   "Kommunestyret viser til en ekstern gjennomgang av drift og økonomi. Den har vi ikke lest."
  ],
@@ -459,6 +459,13 @@
    "quotes": [
     "Oppvekst felles - effektivisering gjennom samarbeid med andre 0 -325 -470 -650 kommuner",
     "Undersøke muligheter for samarbeid med andre kommuner innenfor fagfeltene Landbruk, Plan, Natur, utmark og miljø, Byggesak, Geodata, VVA, Beredskap og Eiendom"
+   ]
+  },
+  "e-skattvedtak": {
+   "source": "u-nytt",
+   "statement": "Kommunestyret vedtok uendrede satser for eiendomsskatten i 2027.",
+   "quotes": [
+    "Kommunestyret vedtok å videreføre eiendomsskatten med uendrede satser i 2027."
    ]
   }
  },

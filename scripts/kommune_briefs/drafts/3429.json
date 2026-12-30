@@ -1,0 +1,507 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "kommunedirektørens budsjettforslag med formannskapets endringer, slik det ligger i kommunens budsjettutgave",
+  "dated": "2026-11-19"
+ },
+ "written_on": "2026-12-30",
+ "headline": {
+  "kind": "analyse",
+  "text": "Folldal venter et fond under halvparten av målet, og det meste av gjelden har flytende rente.",
+  "facts": [
+   "f-maal",
+   "f-rente"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Budsjettforslaget når ingen av kommunens tre mål for økonomien i 2027. Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, er for lavt. Gjelden er for høy, og fondet er for lite.",
+   "facts": [
+    "f-maal"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "I 2026 skulle kommunen spare. I stedet må den bruke av fondet. Høyere renter, dyrere energi og problemer med å få nok folk i helse og omsorg er grunnene kommunen gir.",
+   "facts": [
+    "f-2026"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere har tre valg foran dere: hvilke bygg og veger kommunen skal beholde, hvordan fondet skal bygges opp, og hvordan omsorgen skal møte flere eldre.",
+   "facts": [
+    "f-verb",
+    "f-vegd",
+    "f-maal",
+    "f-eldre"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Færre årsverk i administrasjonen og skolen",
+   "when": "Gjennom 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Forslaget tar to årsverk fra administrasjonen, med halv virkning i 2027. Skolen mister ett årsverk fra høsten 2027. De yngste elevene får tre kortere skoledager.",
+    "facts": [
+     "f-adm",
+     "f-skole"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Skolen ble redusert med drøyt to årsverk også i 2026. Kommunen skriver at det nye kuttet gir færre voksne rundt elevene.",
+    "facts": [
+     "f-skole"
+    ]
+   }
+  },
+  {
+   "title": "Nye takster for eiendomsskatten",
+   "when": "I 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen tar i bruk nye takster. Forslaget senker satsen for boliger og hytter fra fire til to komma sju promille.",
+    "facts": [
+     "f-skatt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunen venter likevel nesten to millioner kroner mer i eiendomsskatt enn i budsjettet for 2026. For noen eiere kan skatten øke selv om satsen går ned.",
+    "facts": [
+     "f-skatt",
+     "f-skattsum"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-03",
+   "fact": {
+    "kind": "fakta",
+    "text": "Et utvalg mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse- og omsorgstjenestene. Det anbefaler også å flytte legevakt til spesialisthelsetjenesten.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Folldal har {pop:all:2026} innbyggere. Kommunen strever alt med å få tak i helsepersonell.",
+    "facts": [
+     "pop:all:2026",
+     "f-eldre",
+     "nou12"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Innsparinger er regnet inn før valgene er tatt",
+   "kind": "analyse",
+   "text": "Planen regner med lavere utgifter fra 2028 ved å gi fra seg halvparten av vegene og færre bygg. Et tilleggspunkt til budsjettet ber om egne saker om vegene og Follvang før neste budsjett. Revisjonen skriver at kommunen mangler en samlet oversikt over hva byggene trenger av vedlikehold. Sier dere nei, må pengene finnes et annet sted.",
+   "facts": [
+    "f-spar",
+    "f-verb",
+    "f-vedl"
+   ]
+  },
+  {
+   "title": "Renten kan spise opp det dere vil spare",
+   "kind": "analyse",
+   "text": "Nær ni av ti lånekroner har flytende rente. En halv prosent høyere rente enn ventet koster over en million kroner i året. Det er mer enn halvparten av det kommunen vil sette av til fondet i 2027. Revisjonen skriver at gjelden og renten gjør kommunen sårbar.",
+   "facts": [
+    "f-rente",
+    "f-avsett",
+    "f-rev"
+   ]
+  },
+  {
+   "title": "SSB venter flere eldre, mens tjenestene skal ned",
+   "kind": "analyse",
+   "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. I helse og omsorg skal strengere tildeling spare en halv million kroner i 2027 og tre ganger så mye fra 2028. Terskelen for å få hjelp kan bli høyere mens flere trenger den.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "f-niva"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvilke bygg og veger skal kommunen beholde?",
+   "when": "I god tid før budsjettet for 2028 behandles",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen har mange bygg, og noen står delvis tomme. Å sette Follvang i stand er anslått til om lag tjuetre millioner kroner.",
+    "facts": [
+     "f-tomt",
+     "f-follv"
+    ]
+   },
+   "options": [
+    {
+     "field": "Eiendom",
+     "title": "Gi fra dere Follvang, og finn nye lokaler til aktivitetene",
+     "gives": "Kan gi lavere utgifter hvert år og et mindre lån.",
+     "costs": "Kinoen er foreslått avviklet, og bygda mister et kjent samlingssted.",
+     "facts": [
+      "f-follv",
+      "f-verb"
+     ]
+    },
+    {
+     "field": "Samferdsel",
+     "title": "La oppsitterne overta veger, med driftstilskudd",
+     "gives": "Kan gi lavere utgifter fra 2028.",
+     "costs": "De som bor langs vegene, får mer arbeid og høyere utgifter, og det kan bli bom.",
+     "facts": [
+      "f-vegd"
+     ]
+    },
+    {
+     "field": "Planlegging",
+     "title": "Kartlegg vedlikeholdet før dere velger",
+     "gives": "Kan gi et tryggere valg av hvilke bygg som bør beholdes.",
+     "costs": "Det tar tid, og innsparingen fra 2028 kan bli forsinket.",
+     "facts": [
+      "f-vedl",
+      "f-spar"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal fondet vokse og renterisikoen ned?",
+   "when": "Når økonomien følges opp i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Fondet er ventet å være under målet også i 2030. Gjelden er ventet å være over målet hele tiden.",
+    "facts": [
+     "f-maal"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Bind renten på en større del av lånene",
+     "gives": "Kan gi utgifter som er lettere å forutse.",
+     "costs": "Fast rente kan bli dyrere hvis renten faller.",
+     "facts": [
+      "f-rev",
+      "f-rente"
+     ]
+    },
+    {
+     "field": "Investering",
+     "title": "Hold investeringene på det lave nivået i planen",
+     "gives": "Kan gi lavere gjeld over tid.",
+     "costs": "Fortau og nye boligfelt må vente.",
+     "facts": [
+      "f-lavt",
+      "f-utsatt"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal omsorgen møte flere eldre?",
+   "when": "I løpet av 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "For hver innbygger på 80 år og eldre er det {per80:2026} innbyggere fra 19 til 66 år i 2026. SSB venter {per80:2030} i 2030 og {per80:2040} i 2040. Vikarer er blitt vanskeligere å få.",
+    "facts": [
+     "per80:2026",
+     "per80:2030",
+     "per80:2040",
+     "f-vikar"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "La flere få trygghetsutstyr hjemme før behovet blir stort",
+     "gives": "Kan gi flere mulighet til å bo hjemme lenger.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "f-tekno"
+     ]
+    },
+    {
+     "field": "Arbeidsmiljø",
+     "title": "Sett ett felles mål for lavere sykefravær",
+     "gives": "Kan gi mindre behov for innleie.",
+     "costs": "Ledere og ansatte må få tid til arbeidet.",
+     "facts": [
+      "f-fravar"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kommunestyret skulle behandle budsjettet 10. desember 2026. Vi fant ikke vedtaket. Budsjettutgaven på nettet kan være den vedtatte, men det står ikke der.",
+  "Kommunen har to tabeller med ulike tall for gjelden og fondet etter 2027. Vi har brukt tabellen over økonomisk utvikling. I begge er målene for gjeld og fond ikke nådd i 2030.",
+  "Forslaget bygger på statsbudsjettet fra oktober. Stortinget vedtok endringer i desember, så inntektene kan bli andre."
+ ],
+ "own_facts": {
+  "f-maal": {
+   "source": "f-utv",
+   "statement": "I 2027 er resultatet ventet å bli en komma fire prosent, mot et mål på en komma sju. Gjelden er ventet å bli nittisju prosent av inntektene, mot et mål på åtti. Fondet er ventet å bli under fem prosent, mot et mål på ti. I 2030 er gjelden nitti prosent og fondet under ni.",
+   "quotes": [
+    "Indikatornavn | Målsetting | Økonomiplan 2027 | Økonomiplan 2030",
+    "Netto driftsresultat i % av brutto driftsinntekter | 1,7 % | 1,4 % | 1,9 % Netto lånegjeld i % av brutto driftsinntekter | 80,0 % | 97,4 % | 89,6 % Disposisjonsfond i % av brutto driftsinntekter | 10,0 % | 4,6 % | 8,7 %",
+    "Folldal | 76,0 % | 106,1 % | 101,4 % | 99,8 % | 96,3 % | 97,4 % | 96,4 % | 93,6 % | 89,6 %"
+   ]
+  },
+  "f-2026": {
+   "source": "f-inn",
+   "statement": "Kommunen må bruke av disposisjonsfondet i 2026 i stedet for å sette av penger. Årsakene er renter og avdrag, energi og rekruttering og bemanning i helse og omsorg.",
+   "quotes": [
+    "Tertialrapportene for 2026 viser at økte renter- og avdrag, økte energikostnader og utfordringer særlig innen helse, rehabilitering og omsorg med rekruttering og bemanning gjør at vi i stedet for å avsette må bruke av disposisjonsfondet for å komme i balanse for 2026."
+   ]
+  },
+  "f-avsett": {
+   "source": "f-inn",
+   "statement": "Forslaget setter av to millioner kroner til disposisjonsfondet.",
+   "quotes": [
+    "Det foreslås derfor å avsette 2 millioner til disposisjonsfond"
+   ]
+  },
+  "f-tomt": {
+   "source": "f-inn",
+   "statement": "Kommunen har en stor bygningsmasse, og en del av den står ubrukt.",
+   "quotes": [
+    "Kommunen har en stor bygningsmasse som delvis står ubrukt"
+   ]
+  },
+  "f-lavt": {
+   "source": "f-inn",
+   "statement": "Planen har et lavt nivå for investeringer, på fire millioner kroner i året.",
+   "quotes": [
+    "i planperioden er det lagt opp til et lavt årlig investeringsnivå på 4 millioner"
+   ]
+  },
+  "f-utsatt": {
+   "source": "f-inv",
+   "statement": "Et fortau og boligfelt er foreslått utsatt på grunn av økonomien.",
+   "quotes": [
+    "Som følge av kommunens økonomiske situasjon og prioritering av andre investeringstiltak foreslås prosjektet fortsatt utsatt.",
+    "Videreført fra økonomiplanen, men foreslås fortsatt utsatt som følge av kommunens økonomiske situasjon og prioritering av andre investeringstiltak. Investeringen omfatter nødvendige grunnlagsinvesteringer knyttet til gjennomføring av vedtatt reguleringsplan."
+   ]
+  },
+  "f-rente": {
+   "source": "f-ramme",
+   "statement": "Åttisju prosent av gjelden har flytende rente. En halv prosent høyere rente enn ventet koster en komma to millioner kroner.",
+   "quotes": [
+    "Folldal kommune har netto lånegjeld på 224 mill kr, 87 % flytende rente og 13% fast rente.",
+    "En renteøkning på O,5% utover renteprognosen utgjør økte kostnader på 1,2 million."
+   ]
+  },
+  "f-skatt": {
+   "source": "f-ramme",
+   "statement": "Kommunen tar i bruk nye takster i 2027. Satsen for bolig og fritid er foreslått senket fra fire til to komma sju promille.",
+   "quotes": [
+    "For eiendomsskatteåret 2027 skriver kommunen ut eiendomsskatt på nye eiendomsskattetakster som følge av gjennomført alminnelig taksering",
+    "Administrasjonen foreslår derfor å redusere promillesatsen for bolig og fritid fra 4 til 2,7 slik at økningen i skattebelastningen for innbyggerne begrenses."
+   ]
+  },
+  "f-skattsum": {
+   "source": "f-bev",
+   "statement": "Eiendomsskatten er budsjettert til nesten seks millioner kroner i 2027, mot drøyt fire millioner i budsjettet for 2026.",
+   "quotes": [
+    "| Regnskap 2025 | Oppr. budsjett 2026 | Regulert budsjett 2026 | Rev. budsjett 2026 | Oppr. budsjett 2027",
+    "Eiendomsskatt | -4 201 | -4 200 | -4 200 | -4 200 | -5 976"
+   ]
+  },
+  "f-verb": {
+   "source": "f-verbal",
+   "statement": "Et tilleggspunkt til budsjettet ber om at Follvang vurderes sammen med de andre byggene, og at det vises hvor aktivitetene kan være hvis bygget fases ut. Vegene skal komme som egen sak. Begge skal komme i god tid før neste budsjett.",
+   "quotes": [
+    "Dersom utvalgets konklusjon er at bruk av Follvang bør fases ut, må det komme klart fram hvilke lokaliteter som kan tilbys de ulike aktivitetene som i dag er i huset.",
+    "Saken legges fram i god tid før neste års budsjettbehandling.",
+    "D. Privatisering av veier legges frem som egen sak i god tid før neste års budsjettbehandling."
+   ]
+  },
+  "f-adm": {
+   "source": "f-sentral",
+   "statement": "Bemanningen i sentraladministrasjonen er foreslått redusert med to årsverk, med halvårsvirkning i 2027.",
+   "quotes": [
+    "For 2027 en reduksjon på 1 million i redusert bemanning (2 årsverk med halvårseffekt), dette tiltaket er videreført i økonomiplanperioden (2 millioner, helårsvirkning tilsvarende 2 årsverk)."
+   ]
+  },
+  "f-skole": {
+   "source": "f-skolek",
+   "statement": "Skolen ble redusert med to komma to årsverk i 2026 og er foreslått redusert med ett til fra høsten 2027. Det gir lavere voksentetthet. De yngste trinnene får tre kortere skoledager.",
+   "quotes": [
+    "Det er i 2026 gjennomført reduksjon med 2,2 årsverk",
+    "Redusere med ett årsverk skole fra høsten 2027. Tiltaket vil medføre lavere voksentetthet og mindre styrking i klassene.",
+    "Endre skoledagen fra høst 2027 slik at de yngste trinnene har 3 kortere skoledager."
+   ]
+  },
+  "f-niva": {
+   "source": "f-helse",
+   "statement": "Nye kriterier for tildeling av helse- og omsorgstjenester skal spare en halv million kroner i 2027 og en og en halv million i året fra 2028.",
+   "quotes": [
+    "Beskrivelse tiltak | Tiltak | Avdeling | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "| Helse, rehabilitering og omsorg | -500 | -1 500 | -1 500 | -1 500",
+    "Redusere tjenestenivå som følge av nye kriterier for tildeling av helse og omsorgstjenester"
+   ]
+  },
+  "f-eldre": {
+   "source": "f-helse",
+   "statement": "Kommunen venter et økende behov for helse- og omsorgstjenester og har vansker med å rekruttere helsepersonell.",
+   "quotes": [
+    "Den store utfordringen for enheten vil være et økende behov for helse- og omsorgstjenester samtidig som det er utfordrende å rekruttere kvalifisert helsepersonell."
+   ]
+  },
+  "f-vikar": {
+   "source": "f-helse",
+   "statement": "Det er blitt vanskeligere å få vikarer enn før.",
+   "quotes": [
+    "Vikartilgangen er mer krevende enn tidligere."
+   ]
+  },
+  "f-fravar": {
+   "source": "f-helse",
+   "statement": "Nærværet i helse og omsorg er under åttifem prosent i 2026. Målet for enheten er nitti prosent. Fraværet går ned, men er fortsatt høyt.",
+   "quotes": [
+    "HRO har et måltall for nærvær på 90% og kommunens måltall er 92,4% nærvær. Nærværet er så langt i 2026 på 84,58%. Fraværet i enheten er synkende, men fortsatt på et høyt nivå."
+   ]
+  },
+  "f-tekno": {
+   "source": "f-helse",
+   "statement": "Velferdsteknologi skal gi trygghet og kan bidra til at folk bor hjemme lengst mulig. Kommunen har en koordinator i deltidsstilling.",
+   "quotes": [
+    "Dette vil kunne bidra til at personer kan bo hjemme lengst mulig. Dette er et viktig satsingsområde for enheten.",
+    "Enheten har en velferdsteknologikoordinator i 40% stilling"
+   ]
+  },
+  "f-spar": {
+   "source": "f-drift",
+   "statement": "Planen regner med lavere utgifter til kommunale veger og bygg fra 2028.",
+   "quotes": [
+    "Beskrivelse tiltak | Tiltak | Avdeling | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "I forslaget er det lagt til grunn at ca halvparten av dette privatiseres",
+    "| Teknisk, landbruk og utvikling | 0 | -618 | -618 | -618"
+   ]
+  },
+  "f-vegd": {
+   "source": "f-drift",
+   "statement": "Om lag halvparten av de kommunale vegene er foreslått overført til oppsitterne, med driftstilskudd fra kommunen. Det gir oppsitterne mer arbeid og høyere utgifter, og kan føre til bom.",
+   "quotes": [
+    "I forslaget er det lagt til grunn at ca halvparten av dette privatiseres",
+    "Som forutsetning er det videre lagt til grunn at kommunen i ettertid yter et driftstilskudd til disse vegene",
+    "Tiltaket vil påføre oppsittere merbelastning og ekstrakostnader, og det kan også medføre etablering av bomløsninger."
+   ]
+  },
+  "f-follv": {
+   "source": "f-drift",
+   "statement": "Administrasjonen anbefaler å avhende Follvang og avvikle kinoen. Å ruste opp bygget er anslått til om lag tjuetre millioner kroner.",
+   "quotes": [
+    "Administrasjonen anbefaler avhending av Follvang",
+    "Oppgradering til godkjent standard er anslått til om lag 23 mill. kroner",
+    "Kinodriften foreslås avviklet, og øvrige aktiviteter flyttes til andre kommunale bygg."
+   ]
+  },
+  "f-rev": {
+   "source": "f-konsek",
+   "statement": "Revisjonen mener høy gjeld og mye flytende rente gjør kommunen sårbar. Kommunen er anbefalt å vurdere om renteavtalene bør endres.",
+   "quotes": [
+    "Høy gjeldsgrad og stor renteeksponering gjør kommunen sårbar for renteøkninger og reduserer handlingsrommet.",
+    "vurdere om kommunens renteavtaler på lånegjeld bør endres for å redusere finansiell"
+   ]
+  },
+  "f-vedl": {
+   "source": "f-konsek",
+   "statement": "Kommunen mangler en samlet kartlegging av hva bygg og infrastruktur trenger av vedlikehold.",
+   "quotes": [
+    "Kommunen mangler en samlet kartlegging av vedlikeholdsbehov og vedlikeholdsetterslep for"
+   ]
+  }
+ },
+ "own_sources": {
+  "f-utv": {
+   "publisher": "Folldal kommune",
+   "title": "Årsbudsjett 2027 og økonomiplan 2027–2030, økonomisk utvikling",
+   "url": "https://pub.framsikt.net/2027/folldal/bm-2027-budsjett2027_okonomiplan2027-2030#/generic/summary/prfrev",
+   "read_on": "2026-12-30"
+  },
+  "f-inn": {
+   "publisher": "Folldal kommune",
+   "title": "Årsbudsjett 2027 og økonomiplan 2027–2030, innledning",
+   "url": "https://pub.framsikt.net/2027/folldal/bm-2027-budsjett2027_okonomiplan2027-2030#/generic/summary/introduction/c1dd192a-1493-445c-878c-510042eb511d-cn",
+   "read_on": "2026-12-30"
+  },
+  "f-inv": {
+   "publisher": "Folldal kommune",
+   "title": "Årsbudsjett 2027 og økonomiplan 2027–2030, investeringer",
+   "url": "https://pub.framsikt.net/2027/folldal/bm-2027-budsjett2027_okonomiplan2027-2030#/generic/summary/investmentplan",
+   "read_on": "2026-12-30"
+  },
+  "f-ramme": {
+   "publisher": "Folldal kommune",
+   "title": "Årsbudsjett 2027 og økonomiplan 2027–2030, rammebetingelser",
+   "url": "https://pub.framsikt.net/2027/folldal/bm-2027-budsjett2027_okonomiplan2027-2030#/generic/summary/fd4f975b-1e4e-4c50-b881-302953e3534e-cn",
+   "read_on": "2026-12-30"
+  },
+  "f-bev": {
+   "publisher": "Folldal kommune",
+   "title": "Årsbudsjett 2027 og økonomiplan 2027–2030, bevilgningsoversikt",
+   "url": "https://pub.framsikt.net/2027/folldal/bm-2027-budsjett2027_okonomiplan2027-2030#/generic/summary/budprp",
+   "read_on": "2026-12-30"
+  },
+  "f-verbal": {
+   "publisher": "Folldal kommune",
+   "title": "Årsbudsjett 2027 og økonomiplan 2027–2030, verbalpunkter",
+   "url": "https://pub.framsikt.net/2027/folldal/bm-2027-budsjett2027_okonomiplan2027-2030#/generic/summary/finplanassignmentsummary",
+   "read_on": "2026-12-30"
+  },
+  "f-sentral": {
+   "publisher": "Folldal kommune",
+   "title": "Årsbudsjett 2027 og økonomiplan 2027–2030, sentraladministrasjonen",
+   "url": "https://pub.framsikt.net/2027/folldal/bm-2027-budsjett2027_okonomiplan2027-2030#/budsa/orgstructuremain/10",
+   "read_on": "2026-12-30"
+  },
+  "f-skolek": {
+   "publisher": "Folldal kommune",
+   "title": "Årsbudsjett 2027 og økonomiplan 2027–2030, skole",
+   "url": "https://pub.framsikt.net/2027/folldal/bm-2027-budsjett2027_okonomiplan2027-2030#/generic/orgstructuremain/20/205",
+   "read_on": "2026-12-30"
+  },
+  "f-helse": {
+   "publisher": "Folldal kommune",
+   "title": "Årsbudsjett 2027 og økonomiplan 2027–2030, helse, rehabilitering og omsorg",
+   "url": "https://pub.framsikt.net/2027/folldal/bm-2027-budsjett2027_okonomiplan2027-2030#/budsa/orgstructuremain/30",
+   "read_on": "2026-12-30"
+  },
+  "f-drift": {
+   "publisher": "Folldal kommune",
+   "title": "Årsbudsjett 2027 og økonomiplan 2027–2030, drift, veger og bygg",
+   "url": "https://pub.framsikt.net/2027/folldal/bm-2027-budsjett2027_okonomiplan2027-2030#/generic/orgstructuremain/50/505",
+   "read_on": "2026-12-30"
+  },
+  "f-konsek": {
+   "publisher": "Konsek Trøndelag",
+   "title": "Forvaltningsrevisjon av økonomisk bærekraft i Folldal, sak til kontrollutvalget",
+   "url": "https://www.konsek.no/wp-content/uploads/2026/01/0006-45_26-Forvaltningsrevisjon-okonomisk-baerekraft-behandling-av-rapporten.pdf",
+   "read_on": "2026-12-30"
+  }
+ },
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ }
+}

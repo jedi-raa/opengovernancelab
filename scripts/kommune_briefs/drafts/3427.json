@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "kommunedirektørens budsjettforslag, som formannskapet sendte på høring i slutten av november",
@@ -7,24 +7,23 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Fåset skole kan bli lagt ned. Barnehagene er fulle, og flere elever er på vei.",
+  "text": "Fåset skole er foreslått lagt ned. Kommunen venter flere elever fra 2031.",
   "facts": [
    "y-innst",
-   "y-full",
    "y-topp"
   ]
  },
  "summary": [
   {
    "kind": "fakta",
-   "text": "Kommunedirektøren foreslo i november å starte arbeidet med å legge ned Fåset skole fra høsten 2027. Tylldalen skole skulle vurderes etterpå. Vi fant ikke noe vedtak.",
+   "text": "Kommunedirektøren foreslo i november å starte arbeidet med å legge ned Fåset skole fra høsten 2027. Tylldalen skole skulle vurderes etterpå. Vi vet ikke om kommunestyret har avgjort saken.",
    "facts": [
     "y-innst"
    ]
   },
   {
    "kind": "fakta",
-   "text": "Budsjettforslaget for 2027 går med underskudd og bruker av sparepengene. Det når ikke de økonomiske målene kommunestyret satte. De lette kuttene er brukt opp, skriver kommunen.",
+   "text": "Budsjettforslaget for 2027 går med underskudd og bruker av sparepengene. Det når ikke målene kommunestyret satte for resultatet og fondet. De lette kuttene er brukt opp, skriver kommunedirektøren.",
    "facts": [
     "y-maal",
     "y-fond",
@@ -33,7 +32,7 @@
   },
   {
    "kind": "analyse",
-   "text": "Tre valg haster: hvilke skoler dere skal ha, hva som skal dekke resten av underskuddet, og hvordan omsorgen skal møte flere eldre.",
+   "text": "Dere har tre valg foran dere: hvilke skoler dere skal ha, hvordan økonomien skal komme i balanse, og hvordan omsorgen skal møte flere eldre.",
    "facts": [
     "y-innst",
     "y-behov",
@@ -58,7 +57,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Kuttene kommer selv om alle skolene består. Et eldre sparekrav bygde på færre skoler. Det er beholdt og fordelt på skolene uten at noen skole er lagt ned.",
+    "text": "Et eldre sparekrav bygde på endret skolestruktur. Det er beholdt og fordelt på skolene, selv om ingen endring var vedtatt da forslaget ble lagt fram.",
     "facts": [
      "y-krav"
     ]
@@ -79,10 +78,9 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Kommunen må gi plass til alle barn som har rett til det. Løsningen er ikke prosjektert ennå.",
+    "text": "Kommunen må gi plass til alle barn som har rett til det.",
     "facts": [
-     "y-full",
-     "y-brakke"
+     "y-full"
     ]
    }
   },
@@ -101,7 +99,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Tynset har {pop:all:2026} innbyggere og driver tjenester for nabokommunene. Kontrollutvalget ba 1. desember om at avtalene om dette blir oppdatert. Svaret deres angår derfor også naboene.",
+    "text": "Tynset har {pop:all:2026} innbyggere og driver tjenester for nabokommunene. Kontrollutvalget anbefalte 1. desember at avtaler om dette blir oppdatert.",
     "facts": [
      "pop:all:2026",
      "y-ppt",
@@ -113,32 +111,32 @@
  ],
  "patterns": [
   {
-   "title": "Færre elever nå, men flere om noen år",
+   "title": "SSB venter færre skolebarn først, og så flere",
    "kind": "analyse",
-   "text": "SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. I 2040 venter SSB {pop:6-15:2040}. Kommunedirektøren mener det er for høyt, men venter også en elevtopp. Flyttes elevene fra Fåset, må Tynset barneskole tilpasses før 2031. Ta med den regningen når dere veier innsparingen.",
+   "text": "SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. I 2040 venter SSB {pop:6-15:2040}. Kommunedirektøren mener det er for høyt, men venter også en elevtopp. Flyttes elevene fra Fåset, må Tynset barneskole tilpasses før 2031.",
    "facts": [
     "pop:6-15:2026",
     "pop:6-15:2030",
     "pop:6-15:2040",
     "y-optim",
-    "y-topp",
-    "y-fsum"
+    "y-topp"
    ]
   },
   {
    "title": "Innsparingen er regnet inn før valget er tatt",
    "kind": "analyse",
-   "text": "Sparekravet på fem og en halv million kroner bygger på færre skoler. Å legge ned Fåset skole gir etter kommunens regnestykke om lag tre og en halv million kroner i året, med full virkning først i 2029. Én nedleggelse dekker altså ikke kravet, og den hjelper ikke budsjettet for 2027.",
+   "text": "Sparekravet på fem og en halv million kroner er knyttet til endret skolestruktur. Å legge ned Fåset skole gir etter kommunens regnestykke om lag tre og en halv million kroner i året, med full virkning først i 2029. En annen regnemåte gir litt over to millioner. Én nedleggelse dekker altså ikke kravet, og den hjelper ikke budsjettet for 2027.",
    "facts": [
     "y-krav",
     "y-krav55",
-    "y-fsum"
+    "y-fsum",
+    "y-lav"
    ]
   },
   {
-   "title": "Eldreomsorgen kutter på begge sider",
+   "title": "Mindre tilbud til eldre, mens SSB venter flere av dem",
    "kind": "analyse",
-   "text": "Kommunen la ned ti sykehjemsplasser i 2026. Hjemmetjenesten fikk ti boliger til, men bemanningen ble for knapp. Nå foreslås også færre dager på dagsenteret. Kommunen skriver at det kan gi behov for dyrere tjenester tidligere. SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026.",
+   "text": "Kommunen la ned ti plasser på institusjon i 2026, og langtidsplassene som er igjen, er alltid i bruk. Hjemmetjenesten fikk ti boliger til, men bemanningen ble for knapp. Nå foreslås også færre dager på dagsenteret. Kommunen skriver at det kan gi behov for dyrere tjenester tidligere. SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026.",
    "facts": [
     "y-ti",
     "y-kaarstua",
@@ -151,14 +149,13 @@
  "decisions": [
   {
    "title": "Hvilke skoler skal Tynset ha?",
-   "when": "Før skoleåret 2027–2028 planlegges",
+   "when": "Hvis kommunestyret ikke avgjorde det i desember",
    "why": {
     "kind": "analyse",
-    "text": "Fåset har tjue elever og Tylldalen trettiseks. Kommunedirektøren legger mest vekt på faglig kvalitet. Barna er opptatt av trygghet og kort skolevei. De fleste i Tylldalen ville fått ny skoleskyss.",
+    "text": "Fåset har tjue elever og Tylldalen trettiseks. Kommunedirektøren legger mest vekt på faglig kvalitet. De fleste i Tylldalen ville fått ny skoleskyss.",
     "facts": [
      "y-elever",
      "y-innst",
-     "y-barn",
      "y-skyss"
     ]
    },
@@ -177,23 +174,22 @@
     {
      "field": "Organisering",
      "title": "Behold skolene med felles ledelse og felles vikarer",
-     "gives": "Bygdene kan beholde skolene, og tilskuddet fra staten faller ikke bort.",
-     "costs": "Lærerkuttene må tas likevel, og byggene trenger vedlikehold.",
+     "gives": "Bygdene kan beholde skolene.",
+     "costs": "Kommunedirektøren skriver at det da må kuttes mer enn planlagt, og byggene trenger vedlikehold.",
      "facts": [
       "y-pluss",
-      "y-tap",
-      "y-krav",
+      "y-storre",
       "y-bygg"
      ]
     }
    ]
   },
   {
-   "title": "Hva skal dekke resten av underskuddet?",
+   "title": "Hvordan skal økonomien komme i balanse?",
    "when": "Når økonomiplanen justeres i 2027",
    "why": {
     "kind": "analyse",
-    "text": "Kommunedirektøren regner med at tjuefire millioner kroner må spares for at dere også skal kunne legge av nok hvert år. Forslaget bruker av fondet i 2027 og 2029.",
+    "text": "Kommunedirektøren regner med et behov for omstilling på tjuefire millioner kroner. Forslaget bruker av fondet i 2027 og 2029.",
     "facts": [
      "y-behov",
      "y-fond"
@@ -202,11 +198,12 @@
    "options": [
     {
      "field": "Skatt",
-     "title": "Flytt den nye takseringen av eiendommer fram fra 2029",
-     "gives": "Kan gi de ti millionene kommunen venter fra 2030, noe tidligere.",
-     "costs": "Innbyggere og bedrifter får høyere skatt, og takseringen tar tid.",
+     "title": "Finn ut om eiendommene kan takseres på nytt før 2029",
+     "gives": "Kan gi de ti millionene kommunen venter fra 2030, tidligere, hvis loven åpner for det.",
+     "costs": "Noen får høyere skatt, og kommunen har nettopp utsatt inntekten ett år.",
      "facts": [
-      "y-skatt"
+      "y-skatt",
+      "y-flyttet"
      ]
     },
     {
@@ -247,7 +244,7 @@
     {
      "field": "Forebygging",
      "title": "Behold dagene på dagsenteret",
-     "gives": "Avlaster pårørende og kan utsette behovet for dyrere hjelp.",
+     "gives": "Kan avlaste pårørende og utsette behovet for dyrere hjelp.",
      "costs": "Innsparingen på tre hundre tusen kroner må tas et annet sted.",
      "facts": [
       "y-dag",
@@ -256,9 +253,9 @@
     },
     {
      "field": "Bolig",
-     "title": "Bygg de ti planlagte omsorgsboligene",
-     "gives": "Gir døgnbemannede boliger, og Husbanken kan dekke en del av prisen.",
-     "costs": "Koster rundt trettisju millioner kroner før tilskudd, og boligene må bemannes.",
+     "title": "Hold fast ved de ti planlagte omsorgsboligene",
+     "gives": "Kan gi boliger med bemanning hele døgnet, og Husbanken kan dekke en del av prisen.",
+     "costs": "Forslaget setter av rundt trettisju millioner kroner, og boligene må bemannes.",
      "facts": [
       "y-hdo",
       "y-hdosum"
@@ -269,9 +266,9 @@
  ],
  "unsure": [
   "Vi fant ikke kommunestyrets vedtak om budsjettet for 2027. Høringsfristen var 10. desember 2026. Vedtaket kan ha endret tallene.",
-  "Vi fant heller ikke noe vedtak i skolesaken etter forslaget fra november. Den kan være avgjort eller utsatt.",
+  "Kommunestyret møttes 11. desember 2026. Vi vet ikke om det avgjorde skolesaken da.",
   "Forslaget bygger på statsbudsjettet fra oktober. Stortinget vedtok endringer i desember, så inntektene kan bli andre.",
-  "Utredningen viser til forskning som sjelden finner igjen innsparingen i regnskapet etter at skoler er lagt ned."
+  "Utredningen viser til forskning der det er svært vanskelig å påvise lavere utgifter på kort sikt etter at skoler er lagt ned."
  ],
  "own_facts": {
   "y-innst": {
@@ -313,9 +310,9 @@
   },
   "y-fsum": {
    "source": "y-utr",
-   "statement": "Kommunen regner med å spare om lag tre og en halv million kroner i året på å legge ned Fåset skole, med full virkning fra 2029. Tapt statstilskudd og mer skyss er trukket fra. Ombygging i sentrum er holdt utenfor.",
+   "statement": "Kommunen regner med å spare om lag tre og en halv million kroner i året på å legge ned Fåset skole, med full virkning fra 2029. Tapt statstilskudd og mer skyss er trukket fra. Ombygging i sentrum er holdt utenfor. Tabellen har ingen innsparing i 2027.",
    "quotes": [
-    "2027 2027 2028 2029 2030",
+    "3 413 395 0 2 047 248 3 413 395 3 413 395",
     "Sum innsparing 3 583 058 3 583 058",
     "Vi holder kostnader og lån ved et evt nybygg, full renovering, riving eller ved å holde drift i et tomt bygg utenfor."
    ]
@@ -342,19 +339,12 @@
     "Driftsreduksjoner tas ut gjennom organisatoriske grep i \"Tynsetskolen\" (felles ledelse, vikardeling og ENØK-tiltak påbygg)."
    ]
   },
-  "y-tap": {
-   "source": "y-utr",
-   "statement": "Kommunen mister et statstilskudd på litt over seks hundre tusen kroner i året for hver skole som legges ned.",
-   "quotes": [
-    "Det beregnede tapet i det særskilte grunnskoletilskuddet utgjør 605 397 kroner årlig per nedlagt skolested."
-   ]
-  },
   "y-maal": {
    "source": "y-komm",
-   "statement": "Kommunestyret satte mål for resultatet, fondet og gjelden. Budsjettforslaget for 2027 har et underskudd på en halv prosent av inntektene, og fondet er like under målet. Kommunedirektøren skriver at det ikke er rom for å nå målene.",
+   "statement": "Budsjettforslaget for 2027 har et underskudd på en halv prosent av inntektene. Det er dårligere enn målet kommunestyret satte. Fondet er like under målet.",
    "quotes": [
-    "1. Netto driftsresultat i % av driftsinntekter settes til -0,3 %",
-    "Netto driftsresultat i % av driftsinntektene er -0,5%",
+    "1. Netto driftsresultat i % av driftsinntekter settes til -0,3 % 2. Disposisjonsfond i % av driftsinntekter settes til minst 10 %",
+    "Netto driftsresultat i % av driftsinntektene er -0,5% Disposisjonsfond i % av driftsinntekter er 9,9 %.",
     "Med andre ord er det ikke funnet rom for å nå måltallene."
    ]
   },
@@ -382,7 +372,7 @@
   },
   "y-krav55": {
    "source": "y-komm",
-   "statement": "Økonomiplanen har et sparekrav på fem og en halv million kroner som bygger på endret skolestruktur.",
+   "statement": "Økonomiplanen har et sparekrav på fem og en halv million kroner som er knyttet til endret skolestruktur.",
    "quotes": [
     "I Økonomiplanen 2025-2028 er det lagt inn et innsparingskrav på 5,5 millioner kroner knyttet til strukturendringer. Dette følger med som grunnlag for økonomiplanen 2027 - 2030."
    ]
@@ -454,7 +444,7 @@
   },
   "y-ti": {
    "source": "y-inst",
-   "statement": "Kommunen la ned ti sykehjemsplasser i 2026 og flyttet noen av de ansatte til hjemmetjenesten.",
+   "statement": "Kommunen la ned ti plasser på institusjon i 2026 og flyttet noen av de ansatte til hjemmetjenesten. De førti langtidsplassene er alltid i bruk.",
    "quotes": [
     "institusjonsplasser og flyttet noen av de ansatte over til hjemmetjenesten. Alle 40 langtidsplasser er til enhver tid belagt."
    ]
@@ -502,6 +492,28 @@
    "statement": "Kontrollutvalget ba 1. desember 2026 om at avtalene om vertskommunesamarbeid blir oppdatert.",
    "quotes": [
     "oppdatere samarbeidsavtalene slik at de samsvarer med gjeldende regelverk og faktisk styringspraksis."
+   ]
+  },
+  "y-lav": {
+   "source": "y-utr",
+   "statement": "En annen regnemåte i utredningen gir en innsparing på litt over to millioner kroner for Fåset skole. Kommunen skriver at innsparinger er usikre.",
+   "quotes": [
+    "Fåset skole: 112 000*20 elever lik 2 200 000",
+    "Det vil alltid hefte en stor usikkerhet rundt innsparinger."
+   ]
+  },
+  "y-storre": {
+   "source": "y-komm",
+   "statement": "Kommunedirektøren skriver at det må kuttes mer enn planlagt hvis alle skolene skal bestå.",
+   "quotes": [
+    "Dersom man velger å opprettholde skolestrukturen, må det tas større kutt til framover enn det som allerede ligger inne i gjeldende virksomhetsplan."
+   ]
+  },
+  "y-flyttet": {
+   "source": "y-komm",
+   "statement": "Den økte inntekten fra ny taksering er flyttet fra 2029 til 2030.",
+   "quotes": [
+    "retaksering eiendomsskatt er flyttet fra 2029 - 2030."
    ]
   }
  },
