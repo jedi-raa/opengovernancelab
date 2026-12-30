@@ -240,6 +240,31 @@ def test_no_summary_calls_a_lower_figure_a_saving():
     assert {code: words for code, words in said.items() if words} == {}
 
 
+SUMMARIES = ("ministry_brief", "ministry_issues", "ministry_work", "role_brief", "country_brief", "perspective_brief")
+QUOTED = ("passages", "sources", "findings", "url")   # the source's own words and addresses, not the model's
+
+
+def model_text(value):
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, dict):
+        for key, inner in value.items():
+            if key not in QUOTED:
+                yield from model_text(inner)
+    elif isinstance(value, list):
+        for inner in value:
+            yield from model_text(inner)
+
+
+def test_no_ministry_role_or_country_summary_calls_a_lower_figure_a_saving():
+    """Rule 5 as for the kommuner, for the other summaries (issue #1486), and for the project's own words beside an issue's figures."""
+    drafts = [json.loads(line) for line in brief.LINES.read_text("utf-8").splitlines() if line.strip()]
+    assert {d["kind"] for d in drafts} >= set(SUMMARIES)
+    assert {d["id"]: words for d in drafts if d["kind"] in SUMMARIES and (words := [w for text in model_text(d) for w in brief.called_saving(text)])} == {}
+    facts = [json.loads(line) for line in (ROOT / "core" / "publish" / "sources" / "issue_facts.jsonl").read_text("utf-8").splitlines() if line.strip()]
+    assert [f["id"] for f in facts if brief.called_saving(f["what"]) or brief.called_saving(f.get("note") or "")] == []
+
+
 @pytest.mark.parametrize(("text", "words"), [("Innsparingen kommer i 2028.", 1), ("Planen skal spare to millioner.", 1), ("Et sparetiltak er tatt ut.", 1), ("Kommunen kaller det «innsparing».", 0),
                                              ("Sparepengene er snart brukt opp.", 0), ("Budsjettet kutter fire millioner i 2027.", 0)])
 def test_the_words_for_a_saving_are_found_outside_a_quote(text, words):
