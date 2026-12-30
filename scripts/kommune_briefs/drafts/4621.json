@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "rådmannens forslag til budsjett for 2027 og endringsforslag fra partiene i desember",
@@ -12,7 +12,7 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Rådmannen ventet at sparepengene tar slutt i 2029. Heradsstyret vil ikke legge ned sykehjem.",
+  "text": "Rådmannen ventet tomt fond i 2029. Heradsstyret har sagt nei til å legge ned to sykehjem.",
   "facts": [
    "v-tomt",
    "v-juni"
@@ -28,11 +28,12 @@
   },
   {
    "kind": "fakta",
-   "text": "Fondet var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Heradets eget minstemål er fem prosent.",
+   "text": "Fondet var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Heradets eget minstemål er fem prosent. Arbeiderpartiet skriver at det første forslaget fører Voss inn på ROBEK i 2030, statens liste over kommuner i økonomisk ubalanse.",
    "facts": [
     "key:free_reserve:2025",
     "land:free_reserve:2025",
-    "v-mal"
+    "v-mal",
+    "v-ap-robek"
    ]
   },
   {
@@ -56,9 +57,9 @@
  ],
  "changes": [
   {
-   "title": "Støtten til å bosette flyktninger ventes å falle",
+   "title": "Rådmannen venter mindre støtte til å bosette flyktninger",
    "when": "2027–2030",
-   "status": "foreslått",
+   "status": "ventet",
    "until": null,
    "fact": {
     "kind": "fakta",
@@ -69,7 +70,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Rådmannen foreslo mindre penger til skole, barn og familie og sosiale tjenester. De største kuttene kommer etter 2027. Sjekk at behovet faller like fort som pengene.",
+    "text": "Pengene i Ukraina-budsjettet til skole, barn og familie og sosiale tjenester går også ned. De største kuttene kommer etter 2027.",
     "facts": [
      "v-ukraina-skole",
      "v-ukraina-barn",
@@ -101,33 +102,33 @@
    }
   },
   {
-   "title": "Barnehagen på Hagahaugen er foreslått lagt ned",
-   "when": "Fra 2027",
-   "status": "foreslått",
+   "title": "To gamle skoler skal bli barnehager",
+   "when": "Fra 2028",
+   "status": "vedtatt",
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Rådmannen foreslo å avvikle barnehagen på Hagahaugen fra 2027 og å øke sommerstengingen i kommunale barnehager til tre uker.",
+    "text": "Heradsstyret vedtok i juni 2026, i en retningsgivende plan, å oppgradere Rongen skole på Bolstad og gamle Oppheim skole til barnehager.",
     "facts": [
-     "v-hagahaugen",
-     "v-sommar"
+     "v-juni-bygg"
     ]
    },
    "here": {
     "kind": "analyse",
-    "text": "Fellesforslaget fra fem partier omtaler andre barnehager som skal bestå, men ikke Hagahaugen. Sjekk hva som ble vedtatt.",
+    "text": "Rådmannen foreslo pengene i 2028. Fem partier ville starte planleggingen i 2027. Arbeiderpartiet ville ta pengene ut.",
     "facts": [
-     "v-felles-nei",
-     "v-hagahaugen"
+     "v-bhg-inv",
+     "v-felles-plan",
+     "v-ap-bhg"
     ]
    }
   }
  ],
  "patterns": [
   {
-   "title": "Kraft og pensjon skjulte overforbruket i 2026",
+   "title": "Ekstra inntekter dekket overforbruket i 2026",
    "kind": "analyse",
-   "text": "Etter åtte måneder ventet rådmannen at tjenestene ville bruke mer enn budsjettert i 2026. Økonomien var likevel i balanse, i hovedsak på grunn av ekstra sentrale inntekter og lavere pensjonskostnader. Fellesforslaget for 2027 bygger også på høyere kraftpris. Rådmannen skriver at kraftpenger helst bør gå til engangsutgifter og investeringer.",
+   "text": "Etter åtte måneder ventet rådmannen at tjenestene ville bruke mer enn budsjettert i 2026. Økonomien var likevel i balanse, i hovedsak på grunn av ekstra sentrale inntekter og lavere pensjonskostnader. Fellesforslaget for 2027 bygger også på høyere kraftpris. Rådmannen skriver at kraftpenger i stor grad bør gå til engangsutgifter og investeringer.",
    "facts": [
     "v-tertial",
     "v-felles-inn",
@@ -135,7 +136,7 @@
    ]
   },
   {
-   "title": "Omsorgen vokser før de mange eldre kommer",
+   "title": "Omsorgen koster mer, og SSB venter mange flere eldre",
    "kind": "analyse",
    "text": "Den største økningen i omsorgen i forslaget for 2027 gjelder flere brukere som trenger heldøgns omsorg fra andre enn heradet. SSB venter at tallet på dem som er 80 år og eldre, går fra {pop:80+:2026} i 2026 til {pop:80+:2040} i 2040. En større andel av dem bor på institusjon enn i landet, og en mindre andel får hjemmetjenester.",
    "facts": [
@@ -147,7 +148,7 @@
    ]
   },
   {
-   "title": "Nye barnehagebygg mens barnetallet ventes å falle",
+   "title": "Nye barnehagebygg mens SSB venter færre små barn til 2030",
    "kind": "analyse",
    "text": "Rådmannen foreslo penger til barnehager på Bolstad, på Oppheim og i sentrum. SSB venter at tallet på barn fra 1 til 5 år går fra {pop:1-5:2026} i 2026 til {pop:1-5:2030} i 2030, og så opp til {pop:1-5:2040} i 2040. Budsjettdokumentet sier at små barnehager er dyre og vanskelige å bemanne. Gjelden ville komme over heradets eget mål fra 2028.",
    "facts": [
@@ -166,7 +167,7 @@
    "when": "Våren 2027",
    "why": {
     "kind": "analyse",
-    "text": "Heradsstyret sa i juni 2026 nei til å legge ned sykehjem og barnehager i bygdene. Rådmannen mener at mulige tiltak i omstillingsprosjektet i stor grad er tatt ut. Da må pengene finnes andre steder.",
+    "text": "Heradsstyret sa i juni 2026 nei til å legge ned to sykehjem og to barnehager i bygdene. Rådmannen mener at mulige tiltak i omstillingsprosjektet i stor grad er tatt ut.",
     "facts": [
      "v-juni",
      "v-ipluss"
@@ -177,7 +178,7 @@
      "field": "Økonomi",
      "title": "Vurder høyere eiendomsskatt på boliger og hytter fra 2028",
      "gives": "Kan bremse bruken av fondet.",
-     "costs": "Innbyggere og hytteeiere betaler mer. Driften blir ikke billigere.",
+     "costs": "Innbyggere og hytteeiere betaler mer, og satsen økte også i 2026. Driften blir ikke billigere.",
      "facts": [
       "v-skatt"
      ]
@@ -195,7 +196,7 @@
      "field": "Organisering",
      "title": "Se på nytt på hvor tjenestene skal ligge",
      "gives": "Kan gi varig lavere utgifter og større fagmiljøer.",
-     "costs": "Folk i bygdene får lengre vei, og dere må gå tilbake på et vedtak.",
+     "costs": "Folk i bygdene kan få lengre vei, og dere må gå tilbake på et vedtak.",
      "facts": [
       "v-struktur",
       "v-juni"
@@ -208,10 +209,11 @@
    "when": "2027",
    "why": {
     "kind": "analyse",
-    "text": "Administrasjonen vil samle langtidsplassene på færre steder. Heradsstyret sa i juni 2026 nei til å avvikle sykehjemmene i Granvin og på Vossestrand.",
+    "text": "Administrasjonen vil samle langtidsplassene på færre steder. Heradsstyret sa i juni 2026 nei til å avvikle sykehjemmene i Granvin og på Vossestrand. Fem partier holdt fast ved det i desember 2026.",
     "facts": [
      "v-samle",
-     "v-juni"
+     "v-juni",
+     "v-felles-nei"
     ]
    },
    "options": [
@@ -237,7 +239,7 @@
      "field": "Fagfolk",
      "title": "Samle langtidsplassene på færre steder",
      "gives": "Kan gjøre det lettere å skaffe sykepleiere og bruke færre vikarer.",
-     "costs": "Beboere og pårørende i bygdene får lengre avstand.",
+     "costs": "Beboere og pårørende i bygdene kan få lengre avstand.",
      "facts": [
       "v-samle"
      ]
@@ -249,7 +251,7 @@
    "when": "Før byggingen starter i 2028",
    "why": {
     "kind": "analyse",
-    "text": "Rådmannen foreslo at det meste av pengene til Bolstad og Oppheim kommer i 2028, og til sentrum fra 2029.",
+    "text": "Rådmannen foreslo pengene til Bolstad og Oppheim i 2028, og det meste til sentrum fra 2029.",
     "facts": [
      "v-bhg-inv"
     ]
@@ -259,10 +261,11 @@
      "field": "Bygg",
      "title": "Sett sentrum først, og bruk bygg dere har",
      "gives": "Kan samle flere barn og ansatte og gi lavere lån.",
-     "costs": "Bygdene må vente på bedre lokaler.",
+     "costs": "Bygdene må vente på bedre lokaler, og dere må endre vedtaket fra juni 2026.",
      "facts": [
       "v-bhg-inv",
-      "v-sentrum"
+      "v-sentrum",
+      "v-juni-bygg"
      ]
     },
     {
@@ -371,7 +374,7 @@
   },
   "v-ukraina-skole": {
    "source": "v-skule",
-   "statement": "Rådmannen foreslo mindre penger til grunnskolen gjennom Ukraina-budsjettet. Kuttet vokser fram til 2029.",
+   "statement": "Ukraina-budsjettet i forslaget trekker fra budsjettet til grunnskolen. Trekket vokser fram til 2029.",
    "quotes": [
     "Beskriving tiltak | Avdeling | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
     "UkrainabudsjettLenke åpnes i sprettoppvindu | Oppvekst | -1 600 | -4 500 | -7 000 | -7 000"
@@ -407,22 +410,6 @@
    "quotes": [
     "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
     "Voss interkommunale legevakt (IKL)Lenke åpnes i sprettoppvindu | 0 | 0 | 0 | 10 000 | 10 000"
-   ]
-  },
-  "v-hagahaugen": {
-   "source": "v-bhg",
-   "statement": "Rådmannen foreslo å avvikle Hagahaugen barnehage, med innsparing fra 2027.",
-   "quotes": [
-    "Beskriving tiltak | Avdeling | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
-    "Avvikla Hagahaugen barnehageLenke åpnes i sprettoppvindu | Oppvekst | -1 800 | -2 700 | -3 500 | -3 500"
-   ]
-  },
-  "v-sommar": {
-   "source": "v-bhg",
-   "statement": "Rådmannen foreslo å øke sommerstengingen i kommunale barnehager til tre uker.",
-   "quotes": [
-    "Beskriving tiltak | Avdeling | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
-    "Auka tal veker sommarstengt i kommunale barnehagar til 3 vekerLenke åpnes i sprettoppvindu | Oppvekst | -1 400 | -1 400 | -2 100 | -2 100"
    ]
   },
   "v-bhg-inv": {
@@ -507,6 +494,31 @@
    "quotes": [
     "I framtida må dette også inkludere struktur på kvar me leverer tenestene våre."
    ]
+  },
+  "v-ap-robek": {
+   "source": "v-ap",
+   "statement": "Arbeiderpartiet skriver at det første forslaget til budsjett og økonomiplan legger opp til at Voss kommer på ROBEK-lista i 2030.",
+   "quotes": [
+    "I opprinneleg framlegg til budsjett og økonomiplan vert det lagt opp til at Voss skal verta del av ROBEK-lista i 2030."
+   ]
+  },
+  "v-ap-bhg": {
+   "source": "v-ap",
+   "statement": "Arbeiderpartiet foreslo å ta ut pengene til barnehager på Bolstad og Oppheim i 2028.",
+   "quotes": [
+    "2027 2028 2029 2030 Investering Innstilling Endring Mitt forslag",
+    "Etablering barnehage Bolstad Lenke åpnast i sprettoppvindu 0 0 0 15 000 -15 000 0",
+    "Etablering barnehage Oppheim Lenke åpnast i sprettoppvindu 0 0 0 19 000 -19 000 0"
+   ]
+  },
+  "v-juni-bygg": {
+   "source": "v-plan",
+   "statement": "Heradsstyret vedtok 18. juni 2026, i en retningsgivende plan, å oppgradere Rongen skole på Bolstad og gamle Oppheim skole til barnehager.",
+   "quotes": [
+    "Heradssstyret vedtek retningsgivande økonomiplan 2027 - 2030 med fylgjande endringar:",
+    "Oppgradering av Rongen skule på Bolstad til barnehage",
+    "Oppgradering av Gamle Oppheim skule til barnehage"
+   ]
   }
  },
  "own_sources": {
@@ -580,6 +592,12 @@
    "publisher": "Voss herad",
    "title": "Rapport for andre tertial 2026: Innledning og sammendrag",
    "url": "https://pub.framsikt.net/2026/voss/mr-202608-andre_tertial_2026#/generic/summary/97a0486c-1dbc-4938-b8ca-c11572ce200e-cn",
+   "read_on": "2026-12-30"
+  },
+  "v-ap": {
+   "publisher": "Voss herad",
+   "title": "Alternativt budsjettforslag fra Arbeiderpartiet, 17. desember 2026",
+   "url": "https://pub.framsikt.net/2027/voss/ps-2027-alternativt_budsjettframlegg_ap_-_kopi/#/polsim/politicalsimulation/",
    "read_on": "2026-12-30"
   }
  }

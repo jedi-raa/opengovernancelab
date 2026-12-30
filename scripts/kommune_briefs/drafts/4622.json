@@ -1,0 +1,575 @@
+{
+ "state": "unread",
+ "rests_on": "council",
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Kraft gir pluss i 2027. Omsorgen må likevel kutte, og nye kutt fra 2028 er ikke avklart.",
+  "facts": [
+   "k-kraft",
+   "k-omsorg",
+   "k-nytt"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Heradsstyret vedtok budsjettet 10. desember 2026. Blant annet barnehage, SFO og lag fikk mer enn rådmannen foreslo.",
+   "facts": [
+    "k-dato",
+    "k-mer"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Det var {key:net_operating_result:2025} prosent i 2025, mot {land:net_operating_result:2025} i landet. Sparepengene, disposisjonsfondet, falt fra {key:free_reserve:2023} prosent av inntektene i 2023 til {key:free_reserve:2025} i 2025.",
+   "facts": [
+    "key:net_operating_result:2025",
+    "land:net_operating_result:2025",
+    "key:free_reserve:2023",
+    "key:free_reserve:2025"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Rådmannen ventet et driftsresultat under heradets eget mål i 2030. Gjelden holder seg så vidt under heradets egen grense.",
+   "facts": [
+    "k-mal",
+    "k-gjeld"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere må velge hva de nye kuttene skal være, og hvordan flere eldre skal få hjelp med færre ansatte.",
+   "facts": [
+    "k-nytt",
+    "k-omsorg",
+    "k-behov"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Omsorgen får nye turnuser med færre ansatte",
+   "when": "Fra mars 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Pleie og omsorg skal kutte stillinger i 2027. Rådmannen skriver at det skjer med ny turnus fra midten av mars, og at mer må tas fra 2029.",
+    "facts": [
+     "k-omsorg",
+     "k-turnus"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Planen for helse og omsorg er på høring til 19. mars 2027. Turnusene endres før innbyggernes svar er behandlet.",
+    "facts": [
+     "k-turnus",
+     "k-hoyring"
+    ]
+   }
+  },
+  {
+   "title": "Tilskuddet til tidligere vertskommuner halveres",
+   "when": "2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Regjeringen foreslo å fjerne tilskuddet. Etter budsjettavtalen på Stortinget får kommuner som sto til å miste alt, halvparten i 2027.",
+    "facts": [
+     "k-vert",
+     "k-halv"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Rådmannens tall bygger på at Kvam mister hele tilskuddet fra 2027. Sjekk om halvparten nå kan legges inn, og hva som skjer fra 2028.",
+    "facts": [
+     "k-vert",
+     "k-halv"
+    ]
+   }
+  },
+  {
+   "title": "Eiendomsskatten ventes å øke for boliger og hytter",
+   "when": "2028 og 2030",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Heradsstyret holdt bunnfradraget uendret i 2027. Rådmannens plan har et lavere fradrag i 2028 og ikke noe fradrag i 2030.",
+    "facts": [
+     "k-skatt",
+     "k-bunn"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Pengene til å holde fradraget oppe gjelder ett år. Det nye heradsstyret må ta stilling til resten.",
+    "facts": [
+     "k-skatt",
+     "k-bunn",
+     "valg"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Et utvalg anbefaler å flytte legevakten til spesialisthelsetjenesten. Det mener også at små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kvam har {pop:all:2026} innbyggere. Avklar om dere vil svare.",
+    "facts": [
+     "pop:all:2026",
+     "nou-frist"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Plusset i 2027 hviler på kraft",
+   "kind": "analyse",
+   "text": "SSB viser minus i driften både i 2024 og 2025. Rådmannen forklarer mye av plusset i 2027 med ekstra kraftinntekter og utbytte. Uten kraft ville det vært et stort minus. Heradsstyret la til et ekstraordinært utbytte fra Kvam Energi. Rådmannen skriver at markedet venter noe lavere priser fra 2028.",
+   "facts": [
+    "key:net_operating_result:2024",
+    "key:net_operating_result:2025",
+    "k-kraft",
+    "k-uten",
+    "k-utbytte",
+    "k-pris"
+   ]
+  },
+  {
+   "title": "Omsorgen skal ned mens behovet ventes å øke",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2040} i 2040. Verktøyet Omsorg 2050 viser om lag halvparten flere mottakere av heldøgns omsorg i 2040, hvis behovet er som i dag. Veksten blir mindre hvis folk holder seg friske lenger.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2040",
+    "k-behov",
+    "k-omsorg"
+   ]
+  },
+  {
+   "title": "Avløp trenger både penger og folk",
+   "kind": "analyse",
+   "text": "SSB viser at en større andel enn i landet er knyttet til anlegg der rensekravet ikke er oppfylt. Heradet skal også følge opp et pålegg fra statsforvalteren. Rådmannen skriver at det mangler flere tusen arbeidstimer i 2027 for de viktigste prosjektene, og ba om to nye prosjektledere.",
+   "facts": [
+    "ikkerens",
+    "k-palegg",
+    "k-timar"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva skal de nye kuttene være?",
+   "when": "I løpet av 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Rådmannen foreslo å ta tilbake tidligere kutt og erstatte dem med et nytt program fra 2028. Innhold og fordeling skal avklares i 2027.",
+    "facts": [
+     "k-nytt"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Sett et tak for hvor mye kraftpenger driften kan bruke",
+     "gives": "Kan gjøre tjenestene mindre sårbare når prisene faller, og gi mer til fondet.",
+     "costs": "Kuttene må komme raskere, og noen tjenester får mindre.",
+     "facts": [
+      "k-avhengig",
+      "k-pris"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "La KI og digitale løsninger ta rutinearbeid først",
+     "gives": "Kan frigjøre tid til oppgaver som trenger mennesker.",
+     "costs": "Koster opplæring og utstyr først. Gevinsten er usikker og må måles.",
+     "facts": [
+      "k-ki"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Samle barna i færre barnehager i sentrum",
+     "gives": "Kan gi lavere utgifter til bygg. Flere barnehager har ledig plass.",
+     "costs": "Noen får lengre vei. Rådmannen skriver at slike prosesser er krevende og kan gi liten økonomisk effekt.",
+     "facts": [
+      "k-ledig",
+      "k-sentrum"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal flere eldre få hjelp med færre ansatte?",
+   "when": "Når planen for helse og omsorg vedtas",
+   "why": {
+    "kind": "analyse",
+    "text": "Målet er at flere skal bo hjemme lenge. SSB viser at andelen på 80 år og eldre som får hjemmetjenester, alt er høyere enn i landet.",
+    "facts": [
+     "k-heime",
+     "hjemme"
+    ]
+   },
+   "options": [
+    {
+     "field": "Arbeid",
+     "title": "Tilby større stillinger til dem som ønsker det",
+     "gives": "Kan gi mer arbeidstid fra folk dere alt har. Snittet i Kvam er lavere enn i bergensområdet.",
+     "costs": "Kan bety mer helgearbeid, og noen ønsker ikke større stilling.",
+     "facts": [
+      "k-stilling",
+      "k-helg"
+     ]
+    },
+    {
+     "field": "Forebygging",
+     "title": "Bruk mer på trening og tilrettelegging hjemme",
+     "gives": "Kan utsette behovet for heldøgns plass.",
+     "costs": "Virkningen kommer sent og er usikker. Pengene må tas fra noe annet.",
+     "facts": [
+      "k-behov",
+      "k-heime"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Avklar tidlig hvor mange nye sykehjemsplasser dere trenger",
+     "gives": "Kan gi tid til å planlegge.",
+     "costs": "Planen har ikke penger til utvidelsen etter 2027. Nye lån kan bryte heradets egen gjeldsgrense.",
+     "facts": [
+      "k-plassar",
+      "k-gjeld"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har lest heradets egen melding om vedtaket og budsjettutgaven som er merket «politisk vedtak», ikke møteprotokollen. De fleste kapitlene har fortsatt rådmannens tekst fra før vedtaket.",
+  "Heradsstyret la inn en ventet økning i rammetilskuddet. Resten av tallene bygger på statsbudsjettet slik det ble foreslått i oktober 2026.",
+  "Tallene fra Omsorg 2050 er et hjelpemiddel for planlegging, ikke en fasit. Vi har lest kunnskapsgrunnlaget, men ikke hele planforslaget for helse og omsorg."
+ ],
+ "own_facts": {
+  "k-dato": {
+   "source": "nytt",
+   "statement": "Heradsstyret vedtok budsjett 2027 og økonomiplan 2027–2030 den 10. desember 2026.",
+   "quotes": [
+    "I heradsstyremøtet 10.12.26 vart rådmannen sitt framlegg til budsjett for 2027 og økonomiplan 2027-2030 vedteke."
+   ]
+  },
+  "k-mer": {
+   "source": "vedtak",
+   "statement": "Heradsstyret ga mer til barnehage, SFO og lag enn rådmannen foreslo.",
+   "quotes": [
+    "Gjenopning av SFO, haust og vinterferie, bindande påmelding. Varig frå 2027",
+    "To årlege opptak i barnehage. Kostnad: 2 millionar i 2027, 3 millionar årleg resten av økonomiplanperioden.",
+    "Straumstøtte (søkbar) til lag og organisasjonar i 2027 | 1 000 000 | 0 | 0 | 0 | Straumstøtte (søkbar) til lag og organisasjonar: Kostnad: 1 million kroner i 2027"
+   ]
+  },
+  "k-skatt": {
+   "source": "vedtak",
+   "statement": "Heradsstyret beholdt bunnfradraget i eiendomsskatten i 2027, med penger bare for det året.",
+   "quotes": [
+    "Skatt på eigedom | 4 000 000 | 0 | 0 | 0 | Oppretthalda 350.000 kr i botnfrådrag i eigedomsskatten. Kostnad: 4 millionar kroner i 2027"
+   ]
+  },
+  "k-bunn": {
+   "source": "risiko",
+   "statement": "Rådmannen la til grunn et lavere bunnfradrag i 2027–2029 enn heradsstyret vedtok for 2027, og ikke noe fradrag i 2030.",
+   "quotes": [
+    "Det ligg inne eit botnfrådrag på kr 200 000 for åra 2027, 2028 og 2029. Botnfrådraget fell bort i 2030."
+   ]
+  },
+  "k-utbytte": {
+   "source": "vedtak",
+   "statement": "Heradsstyret la inn et ekstraordinært utbytte fra Kvam Energi i 2027.",
+   "quotes": [
+    "Ekstraordinært utbyte frå Kvam energi i 2027 på 5 millionar kroner."
+   ]
+  },
+  "k-kraft": {
+   "source": "hovud",
+   "statement": "Rådmannen forklarer mye av det positive driftsresultatet i 2027 med ekstra kraftinntekter og utbytte.",
+   "quotes": [
+    "Mykje av forklaringa på at kommunen kan budsjettere med eit positivt netto driftsresultat på 46,2 mnok i 2027 er ekstra kraftinntekter og ekstra utbytte på kraft."
+   ]
+  },
+  "k-uten": {
+   "source": "hovud",
+   "statement": "Uten kraftinntektene ville driftsresultatet i 2027 vært et stort minus, etter rådmannens beregning.",
+   "quotes": [
+    "Heilt uten kraft ville kommunen hatt eit stort negativt driftsresultat på 97 mnok i 2027."
+   ]
+  },
+  "k-pris": {
+   "source": "kraft",
+   "statement": "Rådmannen skriver at markedet venter noe lavere kraftpriser fra 2028.",
+   "quotes": [
+    "Frå og med 2028 forventar marknaden noko reduserte prisar."
+   ]
+  },
+  "k-avhengig": {
+   "source": "spar",
+   "statement": "Rådmannen skriver at driften er for avhengig av ekstra kraftinntekter, og at det gjør økonomien sårbar.",
+   "quotes": [
+    "Drifta er framleis for avhengig av ekstra kraftinntekter, noko som gjer økonomien sårbar."
+   ]
+  },
+  "k-mal": {
+   "source": "maltal",
+   "statement": "Rådmannen ventet at driftsresultatet i 2030 blir lavere enn heradets eget mål på to prosent.",
+   "quotes": [
+    "Grafen viser at netto driftsresultat i utgangen av økonomiplanperioden er 1,6%, altså under måltalet på 2%."
+   ]
+  },
+  "k-gjeld": {
+   "source": "maltal",
+   "statement": "Gjelden holder seg så vidt innenfor heradets egen grense. Flere investeringer må da betales på andre måter enn med lån, eller andre prosjekter må vike.",
+   "quotes": [
+    "Grafen syner at kommunen klarer å halda seg så vidt innanfor nøkkeltalet. Eit slik måltal inneber at om kommunen ynskjer å gjera ytterlagare investeringar, må dei finansierast på andre måtar enn lån eller andre prosjekt må vika eller skyvast i tid."
+   ]
+  },
+  "k-omsorg": {
+   "source": "spar",
+   "statement": "Pleie og omsorg skal redusere stillinger i 2027, og kravet øker fram til 2029.",
+   "quotes": [
+    "Tiltak | Bud. 2027 | Øk.plan 2028 | Øk.plan 2029 | Øk.plan 2030 | Beskrivelse",
+    "Innsparing helse: Nedbemanning pleie og omsorg | -6 000 | -9 000 | -17 000 | -17 000 | Reduksjon i stillingar i PU, heimetenesta og heildøgns omsorg."
+   ]
+  },
+  "k-turnus": {
+   "source": "spar",
+   "statement": "En ny nedbemanning starter med ny turnus fra midten av mars 2027. Fra 2029 må omsorgen ytterligere ned.",
+   "quotes": [
+    "Organisasjonen er i gang med nytt nedtrekk i ny turnus frå midten av mars 2027.",
+    "I 2028 ligg det i praksis fullårseffekt av nedtrekk i 2027, men frå 2029 må tenestene ytterlegare ned med minst 8 mnok til om me skal få ein økonomi i balanse."
+   ]
+  },
+  "k-nytt": {
+   "source": "spar",
+   "statement": "Rådmannen foreslo et nytt innsparingsprogram fra 2028 i stedet for tidligere kutt. Fordeling og innhold skal arbeides fram i 2027.",
+   "quotes": [
+    "Rådmann foreslår å reversere eller redusere enkelte av dei tidlegare vedtekne krava. Reduksjonen vert erstatta med eit nytt innsparingsprogram frå 2028.",
+    "Det nye innsparingsprogrammet er førebels fordelt på dei største tenestene, men fordeling og innhald må arbeidast vidare med i 2027."
+   ]
+  },
+  "k-sentrum": {
+   "source": "spar",
+   "statement": "Barnehagene i Norheimsund og Øystese har begynt å få ledig areal. Rådmannen skriver at omstrukturering er krevende og kan gi relativt liten økonomisk effekt.",
+   "quotes": [
+    "Barnehagane i sentrum (Norheimsund og Øystese) har byrja å få ledig areal, som opnar for ny omstrukturering, men av erfaring er dette krevjande prosessar der økonomisk effektar kan vera relativt små."
+   ]
+  },
+  "k-ledig": {
+   "source": "bhg",
+   "statement": "Flere barnehager i Kvam har plass til flere barn i de byggene de har.",
+   "quotes": [
+    "Kvam herad har samla sett ledig kapasitet i barnehagesektoren målt opp mot dagens barnetal og tilgjengeleg areal. Fleire barnehagar har moglegheit til å ta imot fleire born innanfor eksisterande bygningsmasse."
+   ]
+  },
+  "k-vert": {
+   "source": "just",
+   "statement": "Rådmannen la til grunn at vertskommunetilskuddet faller helt bort for Kvam fra 2027, slik regjeringen foreslo.",
+   "quotes": [
+    "Sidan Kvam herad har mindre enn ein halv promille med bebuarar som kommunen får vertskommunetilskot for, vil ordninga felle heilt bort frå og med 2027.",
+    "For Kvam sin del gjeld det bortfall av heile det årlege tilskotet på 9 mnok."
+   ]
+  },
+  "k-halv": {
+   "source": "st",
+   "statement": "Etter budsjettavtalen på Stortinget får kommunene som var foreslått kuttet helt, halvert tilskuddet i 2027.",
+   "quotes": [
+    "viser til budsjettavtalen der kuttet i vertskommunetilskuddet delvis reverseres, ved at de kommunene som har blitt foreslått kuttet helt i 2027, får halvert sitt tilskudd i 2027."
+   ]
+  },
+  "k-hoyring": {
+   "source": "hoyr",
+   "statement": "Planen for helse og omsorg er på høring med frist 19. mars 2027. Heradet spør hva som bør prioriteres.",
+   "quotes": [
+    "Du kan senda skriftlege innspel til Kvam herad innan høyringsfristen 19.mars 2027",
+    "Kva som bør prioriterast for å sikra gode og berekraftige tenester i framtida"
+   ]
+  },
+  "k-behov": {
+   "source": "kunn",
+   "statement": "Verktøyet Omsorg 2050 viser hvor mange i Kvam som kan trenge heldøgns omsorg i 2025 og 2040: om lag halvparten flere hvis behovet er som i dag, færre hvis folk blir friskere.",
+   "quotes": [
+    "Tabell 2: Oversikt over endring i forventa behov for mottakarar (alle aldersgrupper) av heildøgns omsorg per kommune i helsefellesskapet for bergensområdet (Kjelde: Omsorg 2050)",
+    "Kvam                131      107      201     153   131        107      182     141    131        107      165     129"
+   ]
+  },
+  "k-stilling": {
+   "source": "kunn",
+   "statement": "Gjennomsnittlig stilling i helse og omsorg er mindre i Kvam enn i helsefellesskapet for bergensområdet.",
+   "quotes": [
+    "I helsefellesskapet for bergensområdet er den gjennomsnittlege stillingsstorleiken omkring 83 % for kommunane (sjå figur 15). Gjennomsnittet for Kvam er 77,4 %."
+   ]
+  },
+  "k-helg": {
+   "source": "kunn",
+   "statement": "Større stillinger kan bety mer helgearbeid for noen, og ikke alle deltidsansatte ønsker større stilling.",
+   "quotes": [
+    "mange deltidstilsette ikkje nødvendigvis ønskjer auka stilling",
+    "For nokre medarbeidarar kan dette innebere meir helgearbeid enn tidlegare, noko som kan opplevast som mindre attraktivt."
+   ]
+  },
+  "k-heime": {
+   "source": "pleie",
+   "statement": "Heradets mål er at flere eldre skal bo hjemme så lenge som mulig.",
+   "quotes": [
+    "Målet er at fleire eldre skal bu heime så lenge som mogeleg."
+   ]
+  },
+  "k-plassar": {
+   "source": "pros",
+   "statement": "Investeringsplanen har penger til framtidig utvidelse av sykehjemsplasser i 2027 og ikke senere.",
+   "quotes": [
+    "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30",
+    "0*Framtidig utviding av sjukeheimsplassarLenke åpnes i Sprettoppvindu | 1 000 | 0 | 0 | 0 | 1 000"
+   ]
+  },
+  "k-palegg": {
+   "source": "va",
+   "statement": "Heradet skal gjøre en risikoanalyse av avløpssystemene for å følge opp et pålegg fra statsforvalteren.",
+   "quotes": [
+    "Gjennomføre ROS-analyse på avløpssystema for å fylgje opp pålegg frå statsforvaltar"
+   ]
+  },
+  "k-timar": {
+   "source": "va",
+   "statement": "Rådmannen anslår at det mangler flere tusen timer i 2027 for de høyest prioriterte prosjektene, og vil ha to prosjektledere.",
+   "quotes": [
+    "I 2027 er det eit forsiktig estimat med underskot på 3000 timar, berre for dei høgast prioriterte prosjekta.",
+    "Det er difor behov for å styrkje organisasjonen med to prosjektleiar frå 2027."
+   ]
+  },
+  "k-ki": {
+   "source": "org",
+   "statement": "Heradet skriver at det må vurdere hvordan KI kan gjøre arbeidet mer effektivt og frigjøre tid.",
+   "quotes": [
+    "Kommunen må difor aktivt vurdera korleis kunstig intelligens kan takast i bruk for å effektivisera arbeidsprosessar og frigjera kapasitet til oppgåver som krev menneskeleg innsikt."
+   ]
+  }
+ },
+ "own_sources": {
+  "nytt": {
+   "publisher": "Kvam herad",
+   "title": "Vedtatt budsjett for 2027, heradets egen melding om heradsstyrets vedtak 10. desember 2026",
+   "url": "https://www.kvam.no/nyhende-fra-kvam/vedteke-budsjett-for-2027.66676.aspx",
+   "read_on": "2026-12-30"
+  },
+  "vedtak": {
+   "publisher": "Kvam herad",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, heradsstyrets vedtak 10. desember 2026",
+   "url": "https://pub.framsikt.net/2027/kvam/bm-2027-budsjett_2027_politisk_vedtak#/generic/summary/budprp",
+   "read_on": "2026-12-30"
+  },
+  "hovud": {
+   "publisher": "Kvam herad",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, hovedtall",
+   "url": "https://pub.framsikt.net/2027/kvam/bm-2027-budsjett_2027_politisk_vedtak#/generic/summary/budsum",
+   "read_on": "2026-12-30"
+  },
+  "kraft": {
+   "publisher": "Kvam herad",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kraftinntekter",
+   "url": "https://pub.framsikt.net/2027/kvam/bm-2027-budsjett_2027_politisk_vedtak#/generic/summary/e7d163e6-fe1e-4425-8231-4bb12dcbfcad-cn",
+   "read_on": "2026-12-30"
+  },
+  "maltal": {
+   "publisher": "Kvam herad",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, finansielle måltall",
+   "url": "https://pub.framsikt.net/2027/kvam/bm-2027-budsjett_2027_politisk_vedtak#/generic/summary/3ededb9e-445b-4994-8cf5-093d83e18083-cn",
+   "read_on": "2026-12-30"
+  },
+  "spar": {
+   "publisher": "Kvam herad",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, innsparingsprogram",
+   "url": "https://pub.framsikt.net/2027/kvam/bm-2027-budsjett_2027_politisk_vedtak#/generic/summary/introduction/ca64b643-b1bc-4b43-af97-4ad84743ea25-cn",
+   "read_on": "2026-12-30"
+  },
+  "just": {
+   "publisher": "Kvam herad",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, justeringer og tiltak",
+   "url": "https://pub.framsikt.net/2027/kvam/bm-2027-budsjett_2027_politisk_vedtak#/generic/summary/introduction/fc82f6ec-16ec-4a66-9185-355d18ab7e60-cn",
+   "read_on": "2026-12-30"
+  },
+  "risiko": {
+   "publisher": "Kvam herad",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, forutsetninger og risiko",
+   "url": "https://pub.framsikt.net/2027/kvam/bm-2027-budsjett_2027_politisk_vedtak#/generic/summary/introduction/57c755f1-8297-4141-82bb-7298d858b06d-cn",
+   "read_on": "2026-12-30"
+  },
+  "bhg": {
+   "publisher": "Kvam herad",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, barnehager",
+   "url": "https://pub.framsikt.net/2027/kvam/bm-2027-budsjett_2027_politisk_vedtak#/budsa/orgstructuremain/C1",
+   "read_on": "2026-12-30"
+  },
+  "pleie": {
+   "publisher": "Kvam herad",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, pleie og omsorg",
+   "url": "https://pub.framsikt.net/2027/kvam/bm-2027-budsjett_2027_politisk_vedtak#/budsa/orgstructuremain/F1",
+   "read_on": "2026-12-30"
+  },
+  "pros": {
+   "publisher": "Kvam herad",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, prosjekter",
+   "url": "https://pub.framsikt.net/2027/kvam/bm-2027-budsjett_2027_politisk_vedtak#/generic/summary/investmentplan",
+   "read_on": "2026-12-30"
+  },
+  "va": {
+   "publisher": "Kvam herad",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, vann og avløp",
+   "url": "https://pub.framsikt.net/2027/kvam/bm-2027-budsjett_2027_politisk_vedtak#/budsa/orgstructuremain/I1",
+   "read_on": "2026-12-30"
+  },
+  "org": {
+   "publisher": "Kvam herad",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, organisasjon",
+   "url": "https://pub.framsikt.net/2027/kvam/bm-2027-budsjett_2027_politisk_vedtak#/generic/summary/b55b8323-0011-44f2-b20e-a5c97af1afd8-cn",
+   "read_on": "2026-12-30"
+  },
+  "hoyr": {
+   "publisher": "Kvam herad",
+   "title": "Kommunedelplan for helse og omsorg på høring",
+   "url": "https://www.kvam.no/nyhende-fra-kvam/kommunedelplan-for-helse-og-omsorg-pa-hoyring.66936.aspx",
+   "read_on": "2026-12-30"
+  },
+  "kunn": {
+   "publisher": "Kvam herad",
+   "title": "Kunnskapsgrunnlag til kommunedelplan for helse og omsorg",
+   "url": "https://www.kvam.no/_f/p1/i9ccd5a3b-eb76-48b7-ac4b-e53f168cb986/kunnskapsgrunnlag-til-kommunedelplan-for-helse-og-omsorg.pdf",
+   "read_on": "2026-12-30"
+  },
+  "st": {
+   "publisher": "Stortinget",
+   "title": "Innst. 11 S (2026–2027) om helse- og omsorgsbudsjettet for 2027",
+   "url": "https://www.stortinget.no/globalassets/pdf/innstillinger/stortinget/2026-2027/inns-202627-011s.pdf",
+   "read_on": "2026-12-30"
+  }
+ }
+}

@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "older",
  "council_unread": {
   "read": "budsjettet for 2026 og økonomiplanen kommunestyret vedtok sammen med det",
@@ -12,7 +12,7 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Målet for driftsresultatet i 2027 er ti prosent. Planen fra 2025 viste under halvparten.",
+  "text": "Målet for driftsresultat i 2027 er ti prosent. Planen fra desember 2025 viste under halvparten.",
   "facts": [
    "e-ti",
    "e-plan27"
@@ -30,7 +30,7 @@
   },
   {
    "kind": "fakta",
-   "text": "Sparepengene, disposisjonsfondet, gikk fra {key:free_reserve:2023} prosent av inntektene i 2023 til {key:free_reserve:2025} i 2025. I landet var tallet {land:free_reserve:2025}. Planen fra desember 2025 viser et fond som minker videre til 2029.",
+   "text": "Sparepengene, disposisjonsfondet, gikk fra {key:free_reserve:2023} prosent av inntektene i 2023 til {key:free_reserve:2025} i 2025. I landet var tallet {land:free_reserve:2025}. Planen fra desember 2025 viser også et fond som minker til 2029, men der er penger til pensjon holdt utenfor.",
    "facts": [
     "key:free_reserve:2023",
     "key:free_reserve:2025",
@@ -85,10 +85,9 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Kommunen skriver at et skjønn kan ta fra et halvt til et helt år. Til da er det uklart hva grunnen vil koste.",
+    "text": "Kommunen skriver at et skjønn kan ta fra et halvt til et helt år.",
     "facts": [
-     "e-ski-tid",
-     "e-ski"
+     "e-ski-tid"
     ]
    }
   },
@@ -130,9 +129,9 @@
    ]
   },
   {
-   "title": "Planen regner med mer penger fra turismen hvert år",
+   "title": "Planen regner med mer penger fra Visit Eidfjord hvert år",
    "kind": "analyse",
-   "text": "Planen øker overføringen fra det kommunale foretaket Visit Eidfjord hvert år til 2029. I 2025 kom det inn mindre derfra enn budsjettert. Eiendomsskatten fra kraft har nådd taket og er ikke ventet å øke. Kommer det mindre fra turismen, må pengene finnes et annet sted.",
+   "text": "Planen øker overføringen fra det kommunale foretaket Visit Eidfjord hvert år til 2029. I 2025 kom det inn mindre derfra enn budsjettert. Eiendomsskatten fra kraft har nådd taket og er ikke ventet å øke. Kommer det mindre derfra, må pengene finnes et annet sted.",
    "facts": [
     "e-visit",
     "e-visit25",
@@ -140,7 +139,7 @@
    ]
   },
   {
-   "title": "Flere eldre møter en tjeneste som er dyr å bemanne",
+   "title": "SSB venter flere eldre, og ledige stillinger er dyre",
    "kind": "analyse",
    "text": "SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030 og {pop:80+:2040} i 2040. Et døgn på institusjon kostet mer enn i landet i 2025. Kommunen skriver at det er dyrt å ha ledige stillinger i turnus.",
    "facts": [
@@ -158,7 +157,7 @@
    "when": "Våren 2027",
    "why": {
     "kind": "analyse",
-    "text": "Budsjettet for 2026 sier at driftsnivået er for høyt. Årsmeldingen sier at dere har tid til å omstille dere.",
+    "text": "Budsjettet for 2026 sier at driftsnivået er for høyt. Årsmeldingen sier at dere har tid til å omstille dere, men at kostnadene er for høye på sikt uten grep.",
     "facts": [
      "e-niva",
      "e-tid"
@@ -169,7 +168,7 @@
      "field": "Økonomi",
      "title": "Bruk flere år på å nå målet, med et fast delmål for hvert år",
      "gives": "Kan gi tid til å endre tjenestene i ro.",
-     "costs": "Fondet kan minke mer før utgiftene er nede. Et mål som flyttes, kan miste kraft.",
+     "costs": "Fondet kan minke mer før utgiftene er nede.",
      "facts": [
       "e-ti",
       "e-fond"
@@ -179,7 +178,7 @@
      "field": "Samarbeid",
      "title": "Del flere fagstillinger med Ulvik",
      "gives": "Kan gi færre vikarer. Dere har alt en avtale om felles kommuneoverlege.",
-     "costs": "Fagfolk må reise mer.",
+     "costs": "Fagfolk kan måtte reise mer.",
      "facts": [
       "e-ulvik",
       "e-vakans"
@@ -212,7 +211,7 @@
      "field": "Transport",
      "title": "Ta betalt for parkering i sentrum",
      "gives": "Kan gi en inntekt fra dem som bruker plassene.",
-     "costs": "Kommunestyret valgte parkering uten betaling i april 2026. Innbyggere og butikker kan merke det.",
+     "costs": "Kommunestyret valgte i april 2026 vilkårsparkering uten betaling på utvalgte plasser. Innbyggere og butikker kan merke det.",
      "facts": [
       "e-parkering",
       "e-besok-penger"
@@ -220,8 +219,8 @@
     },
     {
      "field": "Reiseliv",
-     "title": "Gå sammen med kommunene i Hardanger om et felles besøksbidrag",
-     "gives": "Kan spre regningen på flere besøkende.",
+     "title": "Følg opp samtalene med kommunene i Hardanger om et felles besøksbidrag",
+     "gives": "Kan spre regningen på flere besøkende. Kommunestyret ba om slike samtaler i desember 2025.",
      "costs": "Det avhenger av loven og av hva de andre kommunene vil.",
      "facts": [
       "e-bidrag",
@@ -245,11 +244,10 @@
    "when": "Innen 2. februar 2027",
    "why": {
     "kind": "analyse",
-    "text": "Utvalget knytter ansvaret for helse og omsorg til spørsmålet om sammenslåing. Dere er under tusen innbyggere.",
+    "text": "Utvalget knytter ansvaret for helse og omsorg til spørsmålet om sammenslåing.",
     "facts": [
      "nou12",
-     "nou-frist",
-     "pop:all:2026"
+     "nou-frist"
     ]
    },
    "options": [

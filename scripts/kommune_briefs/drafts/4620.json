@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "older",
  "council_unread": {
   "read": "budsjettet for 2026 og økonomiplanen heradsstyret vedtok sammen med det",
@@ -12,7 +12,7 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Heradet skal ta ned driften med ti millioner. Barnehagen trenger samtidig en stor investering.",
+  "text": "Heradsstyret ba om å få driften ned med ti millioner. Barnehagebygget trenger en stor innsats.",
   "facts": [
    "u-ti",
    "u-bhg"
@@ -62,7 +62,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Planen fra desember 2025 viser nesten samme eiendomsskatt i 2027 som i 2026. En ny skatt på boliger og hytter ser ikke ut til å være regnet med.",
+    "text": "Planen fra desember 2025 viser nesten samme eiendomsskatt i 2027 som i 2026.",
     "facts": [
      "u-skatt-tall",
      "u-skatt"
@@ -84,7 +84,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Ulvik har {pop:all:2026} innbyggere i 2026. Heradet kjøper legevakt gjennom et samarbeid med Voss og deler kommuneoverlege med Eidfjord.",
+    "text": "Ulvik har {pop:all:2026} innbyggere i 2026. Heradet samarbeider med Voss om legevakt og deler kommuneoverlege med Eidfjord.",
     "facts": [
      "pop:all:2026",
      "u-samarbeid",
@@ -93,20 +93,20 @@
    }
   },
   {
-   "title": "Almenningen i sentrum skal få ny form",
+   "title": "Ny form på Almenningen i sentrum er på høring",
    "when": "Slutten av januar 2027",
    "status": "på høring",
    "until": "2027-02-01",
    "fact": {
     "kind": "fakta",
-    "text": "Landskapsplanen for Almenningen skal avgjøres i heradsstyret i slutten av januar 2027. Fristen for innspill er 3. januar.",
+    "text": "Landskapsplanen for Almenningen skal avgjøres i heradsstyret i slutten av januar 2027. Fristen for innspill er 3. januar 2027.",
     "facts": [
      "u-alm"
     ]
    },
    "here": {
     "kind": "analyse",
-    "text": "Planen fra desember 2025 hadde ikke plass til sentrumsutvikling. Spør hvor pengene skal komme fra før dere vedtar.",
+    "text": "Planen fra desember 2025 hadde ikke plass til sentrumsutvikling. Vi har ikke funnet hvor pengene skal komme fra.",
     "facts": [
      "u-sentrum",
      "u-alm"
@@ -118,7 +118,7 @@
   {
    "title": "Planen når ingen av de fire økonomiske målene i 2027",
    "kind": "analyse",
-   "text": "Planen fra desember 2025 bommer i 2027 på heradets mål for driftsresultat, fond, gjeld og utgifter til renter og avdrag. Heradsstyret vedtok et større lån for 2026 enn det nøkkeltallene i planen bygger på. Gjelden kan bli høyere enn planen viser.",
+   "text": "Planen fra desember 2025 bommer i 2027 på heradets mål for driftsresultat, fond, gjeld og utgifter til renter og avdrag. Heradsstyret vedtok et større lån for 2026 enn planen regner med. Gjelden kan bli høyere enn planen viser.",
    "facts": [
     "u-mal",
     "u-lan",
@@ -126,9 +126,9 @@
    ]
   },
   {
-   "title": "Flere små barn, færre elever",
+   "title": "SSB venter flere små barn og færre elever",
    "kind": "analyse",
-   "text": "SSB venter at tallet på barn fra 1 til 5 år går fra {pop:1-5:2026} i 2026 til {pop:1-5:2030} i 2030. Tallet på barn fra 6 til 15 år ventes å gå fra {pop:6-15:2026} til {pop:6-15:2030}. Barnehagen har fått lengre feriestenging for å spare. Behovet kan altså vokse der heradet har strammet inn.",
+   "text": "SSB venter at tallet på barn fra 1 til 5 år går fra {pop:1-5:2026} i 2026 til {pop:1-5:2030} i 2030. Tallet på barn fra 6 til 15 år ventes å gå fra {pop:6-15:2026} til {pop:6-15:2030}. Barnehagen har fått lengre feriestenging for å spare. Behovet for plasser kan altså vokse samtidig som barnehagen holder stengt lenger.",
    "facts": [
     "pop:1-5:2026",
     "pop:1-5:2030",
@@ -138,7 +138,7 @@
    ]
   },
   {
-   "title": "Omsorgen har lite å gå på når flere blir gamle",
+   "title": "Omsorgen har lite å gå på, og SSB venter flere eldre",
    "kind": "analyse",
    "text": "Budsjettdokumentet for 2026 sier at helse og velferd nærmer seg et absolutt minimum for å levere lovpålagte tjenester. En mindre andel av dem på 80 år og eldre bor på institusjon enn i landet, og en større andel har hjemmetjenester. SSB venter at gruppen går fra {pop:80+:2026} i 2026 til {pop:80+:2040} i 2040.",
    "facts": [
@@ -167,7 +167,7 @@
      "field": "Samarbeid",
      "title": "Del flere fagstillinger med Eidfjord",
      "gives": "Kan gi mindre sårbare tjenester i begge kommunene.",
-     "costs": "Avstanden tar tid. Dere bestemmer ikke alene.",
+     "costs": "Avstanden kan ta tid. Dere bestemmer ikke alene.",
      "facts": [
       "u-lege"
      ]
@@ -198,11 +198,10 @@
    "when": "2027",
    "why": {
     "kind": "analyse",
-    "text": "Planen fra desember 2025 hadde med om lag halve prisen for et nytt bygg. Budsjettdokumentet sier at et nytt bygg må dekkes inn med konkrete kutt i driften. Miljødirektoratet oppgir at et støttet prosjekt om riving og nybygg er avlyst.",
+    "text": "Planen fra desember 2025 hadde med om lag halve prisen for et nytt bygg. Budsjettdokumentet sier at merkostnaden ved et nytt bygg må dekkes med tiltak som sparer penger i driften.",
     "facts": [
      "u-bhg-halv",
-     "u-bhg-kutt",
-     "u-klima"
+     "u-bhg-kutt"
     ]
    },
    "options": [
@@ -229,7 +228,7 @@
      "field": "Prioritering",
      "title": "Bygg nytt, og utsett andre byggesaker",
      "gives": "Kan gi barn og ansatte et godt bygg i mange år.",
-     "costs": "Gjelden øker, og sentrum og andre bygg må vente.",
+     "costs": "Gjelden øker mer, og sentrum og andre bygg må vente.",
      "facts": [
       "u-bhg",
       "u-sentrum",
@@ -275,7 +274,8 @@
  ],
  "unsure": [
   "Vi har ikke funnet budsjettet for 2027 eller økonomiplanen 2027–2030 på heradets nettsider, og heller ikke vedtaket. Saksdokumentene i innsynsportalen har vi ikke lest.",
-  "Vi vet ikke hva heradsstyret har bestemt om eiendomsskatt, barnehage og nye kutt i 2026."
+  "Vi vet ikke hva heradsstyret har bestemt om eiendomsskatt, barnehage og nye kutt i 2026.",
+  "Sakspapiret sier ikke hva det høyere lånet for 2026 skal gå til. Vi vet ikke om det gjelder barnehagen."
  ],
  "own_facts": {
   "u-ti": {
@@ -403,14 +403,6 @@
     "Landskapsplanen skal opp til endeleg avgjerd i heradsstyret i slutten av januar.",
     "skriftleg innan 03.01.2027."
    ]
-  },
-  "u-klima": {
-   "source": "u-klimasats",
-   "statement": "Miljødirektoratet oppgir at Ulviks prosjekt om riving og bygging av ny barnehage er avlyst.",
-   "quotes": [
-    "Riving og bygging av ny barnehage",
-    "Søker: ULVIK HERAD Tilskudd: 187 500 Status: Avlyst"
-   ]
   }
  },
  "own_sources": {
@@ -436,12 +428,6 @@
    "publisher": "Eidfjord kommune",
    "title": "Årsmelding 2025",
    "url": "https://www.eidfjord.kommune.no:443/_f/p1/i175abbe8-d68a-4f6e-bd68-20993f12ff81/arsmelding-2025_nyredigert.pdf",
-   "read_on": "2026-12-30"
-  },
-  "u-klimasats": {
-   "publisher": "Miljødirektoratet",
-   "title": "Klimasats: Riving og bygging av ny barnehage",
-   "url": "https://www.miljodirektoratet.no/tjenester/klimasats/2026/riving-og-bygging-av-ny-barnehage/",
    "read_on": "2026-12-30"
   }
  }
