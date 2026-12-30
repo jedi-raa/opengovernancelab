@@ -1,0 +1,499 @@
+{
+ "state": "unread",
+ "rests_on": "council",
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Budsjettet for 2027 går opp med fond. Uten omstilling kan pengene ta slutt tidlig i 2029.",
+  "facts": [
+   "nr-fond",
+   "nr-2029"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret vedtok budsjettet 8. desember 2026. Vedtaket sier at økonomien ikke tåler dagens driftsnivå, og ber om planer for å rette det opp i løpet av planperioden.",
+   "facts": [
+    "nr-vedtak",
+    "nr-baerekraft"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Budsjettet bruker over hundre millioner kroner fra disposisjonsfondet, kommunens sparepenger. I forslaget gikk det meste til å innfri lån, og flere titalls millioner dekket et hull i den vanlige driften.",
+   "facts": [
+    "nr-fond",
+    "nr-hull"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Fondet var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, var {key:net_operating_result:2025} prosent. Landet hadde {land:net_operating_result:2025}.",
+   "facts": [
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "key:net_operating_result:2025",
+    "land:net_operating_result:2025"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Tre valg venter: hvor omstillingen skal tas fra 2028, hva helsebyggene skal brukes til, og hvilken skole som skal rustes opp først.",
+   "facts": [
+    "nr-omstilling",
+    "nr-helsebygg",
+    "nr-naroysundet",
+    "nr-rorvik"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Omstillingen skal gi penger fra 2028",
+   "when": "2028 til 2030",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Innsparingsbehovet er ikke tatt med i budsjettet for 2027. Økonomiplanen legger til grunn omstilling i 2028, 2029 og 2030. Beløpet er størst i 2028.",
+    "facts": [
+     "nr-ikke2027",
+     "nr-omstilling"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Beløpene er fordelt etter et teoretisk handlingsrom, funnet ved å sammenligne kommuner. Det er ikke ferdige tiltak. Dem må dere velge i 2027.",
+    "facts": [
+     "nr-teoretisk",
+     "nr-omstilling"
+    ]
+   }
+  },
+  {
+   "title": "Samme eiendomsskatt i 2027, nye takster i 2028",
+   "when": "Fra 1. januar 2028",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret holdt eiendomsskatten for 2027 lik 2026. Kommunedirektøren hadde foreslått høyere sats for boliger og fritidsboliger. Eiendommene skal takseres på nytt i 2027, med virkning fra 2028.",
+    "facts": [
+     "nr-eskatt",
+     "nr-eskatt-forslag",
+     "nr-takst"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Fondet dekker inntekten som falt bort. Nye takster kan endre regningen for mange i 2028, også om satsen står stille.",
+    "facts": [
+     "nr-eskatt",
+     "nr-takst"
+    ]
+   }
+  },
+  {
+   "title": "Mindre tilskudd til arbeidet med flyktninger",
+   "when": "2027",
+   "status": "vedtatt",
+   "until": "2028-01-01",
+   "fact": {
+    "kind": "fakta",
+    "text": "Budsjettet regner med om lag en tredel mindre i integreringstilskudd i 2027 enn i 2026. Kommunedirektøren skriver at det krever rask omstilling.",
+    "facts": [
+     "nr-integrering",
+     "nr-rask"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunestyret vil ha en gjennomgang av hvordan NAV og Mangfolds- og kvalifiseringssenteret virker sammen, innen 1. juli 2027.",
+    "facts": [
+     "nr-nav",
+     "nr-integrering"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Havbrukspengene går til drift, mens gjelden er høyere enn i landet",
+   "kind": "analyse",
+   "text": "Kommunens egne regler sier at havbrukspengene skal betale ned gjeld og investeringer. Kommunedirektøren skriver at reglene ikke kan følges i planperioden, på grunn av det høye driftsnivået. SSB viser en netto lånegjeld på {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet.",
+   "facts": [
+    "nr-havbruk",
+    "nr-havbruk-brudd",
+    "key:net_loan_debt:2025",
+    "land:net_loan_debt:2025"
+   ]
+  },
+  {
+   "title": "Flere på første trinn nå, færre elever på sikt",
+   "kind": "analyse",
+   "text": "På Kolvereid skole blir første trinn omtrent dobbelt så stort fra august 2027. SSB venter likevel at tallet på barn fra 6 til 15 år går fra {pop:6-15:2026} i 2026 til {pop:6-15:2040} i 2040. Planen har store beløp til Rørvik skole i 2028 og 2029. Størrelsen bør passe til begge deler.",
+   "facts": [
+    "nr-kolvereid",
+    "pop:6-15:2026",
+    "pop:6-15:2040",
+    "nr-rorvik"
+   ]
+  },
+  {
+   "title": "To sykehjem, og færre voksne for hver eldre",
+   "kind": "analyse",
+   "text": "Kommunedirektøren skriver at to sykehjem ikke gir gunstig drift eller god bruk av de ansatte. I 2026 er det {per80:2026} innbyggere fra 19 til 66 år for hver på 80 år og eldre. SSB venter {per80:2040} i 2040. Kommunestyret vil samtidig vite hva eldre utenfor sentrene kan vente av hjelp hjemme.",
+   "facts": [
+    "nr-sykehjem",
+    "per80:2026",
+    "per80:2040",
+    "nr-hjemme"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvor skal omstillingen i 2028 tas?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren skriver at de ledige pengene er brukt opp tidlig i 2029 hvis omstillingen ikke lykkes.",
+    "facts": [
+     "nr-omstilling",
+     "nr-2029"
+    ]
+   },
+   "options": [
+    {
+     "field": "Organisering",
+     "title": "Slå sammen tjenester som fortsatt drives som i to kommuner",
+     "gives": "Kan gi større fagmiljøer og mindre dobbeltarbeid.",
+     "costs": "Noen får lengre vei, og ansatte må bytte arbeidssted.",
+     "facts": [
+      "nr-tokommuner"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Sett et tak for hvor mye fond driften kan bruke hvert år",
+     "gives": "Kan vise tidlig om tiltakene ikke holder.",
+     "costs": "Kan tvinge fram raske kutt i et dårlig år.",
+     "facts": [
+      "nr-hull",
+      "nr-2029"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Mål tidsbruken før og etter ny journal og vaktsentral for alarmer",
+     "gives": "Kan vise om verktøyene frigjør tid til omsorg.",
+     "costs": "Opplæring koster. Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "nr-aidn",
+      "nr-vaernes"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal sykehjemmene og de andre helsebyggene brukes til?",
+   "when": "Når kartleggingen er ferdig",
+   "why": {
+    "kind": "analyse",
+    "text": "I 2027 skal kommunen kartlegge helsebyggene, med mulig ombygging og nybygg fram mot 2030. Kommunestyret vil også ha vurdert hjemmetjenestene.",
+    "facts": [
+     "nr-helsebygg",
+     "nr-hjemme"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Regn på å samle mer av døgnomsorgen i ett hus",
+     "gives": "Kan gjøre vaktene lettere å fylle.",
+     "costs": "Pårørende kan få lengre vei, og ombygging krever lån.",
+     "facts": [
+      "nr-sykehjem",
+      "nr-helsebygg"
+     ]
+    },
+    {
+     "field": "Omsorg",
+     "title": "Behold to hus med hver sin oppgave",
+     "gives": "Pårørende kan få kortere vei enn med ett hus.",
+     "costs": "Kommunen betaler fortsatt for to døgnbemannede bygg.",
+     "facts": [
+      "nr-sykehjem",
+      "nr-funksjon"
+     ]
+    },
+    {
+     "field": "Bolig",
+     "title": "Bygg flere boliger som passer for eldre",
+     "gives": "Flere kan bo hjemme lenger.",
+     "costs": "Virker sent, og gjeld eller tomter må settes inn.",
+     "facts": [
+      "nr-bolig"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvilken skole skal rustes opp først?",
+   "when": "Mars 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunestyret skal ha en sak om Nærøysundet skole i mars 2027. Samtidig har planen store beløp til Rørvik skole i 2028 og 2029.",
+    "facts": [
+     "nr-naroysundet",
+     "nr-rorvik"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Løs inngang og SFO på Nærøysundet før skolestart",
+     "gives": "Elevene kan få det bedre fra høsten 2027.",
+     "costs": "Noe kan måtte gjøres på nytt ved en større oppgradering.",
+     "facts": [
+      "nr-naroysundet"
+     ]
+    },
+    {
+     "field": "Skole",
+     "title": "Avklar skolestrukturen før Rørvik skole tegnes",
+     "gives": "Kan gi et bygg som passer elevtallet.",
+     "costs": "Tar tid og skaper uro i bygdene.",
+     "facts": [
+      "nr-struktur",
+      "nr-rorvik"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Budsjettet oppgir to beløp for bruken av fondet i 2027: ett i teksten og et lavere i tabellen. Begge er over hundre millioner kroner.",
+  "Det meste av teksten er kommunedirektørens forslag fra 4. november 2026.",
+  "Vi har ikke funnet den endelige rapporten fra omstillingsprogrammet. Kommunens nettside omtaler et utkast fra sommeren 2026."
+ ],
+ "own_facts": {
+  "nr-vedtak": {
+   "source": "nr-budsjett",
+   "statement": "Kommunestyret vedtok budsjettet for 2027 og økonomiplanen 8. desember 2026.",
+   "quotes": [
+    "Kommunestyrets budsjettvedtak i møte 8.12.2026",
+    "1. Kommunedirektørens framlagte forslag til årsbudsjett 2027 og økonomiplan 2027 – 2030 for Nærøysund kommune, drift og investering, vedtas med de føringer og premisser som framgår av budsjettdokumentet og dette vedtaket."
+   ]
+  },
+  "nr-baerekraft": {
+   "source": "nr-budsjett",
+   "statement": "Vedtaket sier at driftsnivået ikke er økonomisk bærekraftig, og ber om planer for å rette det opp i planperioden.",
+   "quotes": [
+    "9. Nærøysund kommune har et driftsnivå som ikke er økonomisk bærekraftig. Kommunedirektøren bes fortløpende fremlegge og informere om planer, utredninger og prosesser som anses nødvendig for å etablere en bærekraftig økonomi i Nærøysund kommune i løpet av økonomiplanperioden."
+   ]
+  },
+  "nr-fond": {
+   "source": "nr-budsjett",
+   "statement": "Budsjettet for 2027 bruker over hundre millioner kroner fra disposisjonsfondet for å gå i balanse.",
+   "quotes": [
+    "I forslaget til budsjett og økonomiplan er det lagt opp til bruk av disposisjonsfond med 133 mill. kroner i 2027 for å få et budsjett i balanse.",
+    "Tall i 1000 kroner 2026 2025 2027 2028 2029 2030",
+    "Bruk av disposisjonsfond -20 269 -23 222 -124 206 -6 849"
+   ]
+  },
+  "nr-hull": {
+   "source": "nr-budsjett",
+   "statement": "I forslaget gikk det meste av fondsbruken til å innfri lån, og rundt førti millioner kroner dekket et hull i den vanlige driften.",
+   "quotes": [
+    "Det ligger i driftsbudsjettet for 2027 ekstra avdrag for innfrielse av lån på 86 mill. kroner.",
+    "Resterende 40 mill. kroner er underdekning i ordinær drift."
+   ]
+  },
+  "nr-2029": {
+   "source": "nr-budsjett",
+   "statement": "Kommunedirektøren skriver at kommunen er uten ledig likviditet tidlig i 2029 hvis omstillingen ikke lykkes.",
+   "quotes": [
+    "Om man ikke lykkes med nødvendig omstilling i perioden, vil kommunen være fri for ledig likviditet allerede tidlig i 2029."
+   ]
+  },
+  "nr-ikke2027": {
+   "source": "nr-budsjett",
+   "statement": "Innsparingsbehovet er ikke tatt med i budsjettet for 2027.",
+   "quotes": [
+    "Innsparingsbehovet er ikke hensyntatt i budsjett for 2027."
+   ]
+  },
+  "nr-omstilling": {
+   "source": "nr-budsjett",
+   "statement": "Økonomiplanen legger til grunn et samlet omstillingsbehov fordelt på 2028, 2029 og 2030, med mest i 2028 og minst i 2030.",
+   "quotes": [
+    "Kommunedirektøren har i økonomiplanperioden lagt til grunn et samlet omstillingsbehov på 65 mill. kroner, fordelt med henholdsvis 30 mill. kroner i 2028, 25 mill. kroner i 2029 og 10 mill. kroner i 2030."
+   ]
+  },
+  "nr-teoretisk": {
+   "source": "nr-budsjett",
+   "statement": "Omstillingsbehovet er fordelt etter et teoretisk handlingsrom ifølge KOSTRA-analyser.",
+   "quotes": [
+    "Omstillingsbehovet er fordelt med utgangspunkt i teoretisk handlingsrom ifølge KOSTRA-analyser"
+   ]
+  },
+  "nr-eskatt": {
+   "source": "nr-budsjett",
+   "statement": "Eiendomsskatten for 2027 er lik 2026. Den reduserte inntekten dekkes fra disposisjonsfondet.",
+   "quotes": [
+    "3. Eiendomsskatten for 2027 settes lik 2026. Reduserte inntekter dekkes inn med økte overføringer fra kommunens disposisjonsfond."
+   ]
+  },
+  "nr-eskatt-forslag": {
+   "source": "nr-budsjett",
+   "statement": "Kommunedirektøren foreslo å øke satsen for boliger og fritidsboliger.",
+   "quotes": [
+    "Kommunedirektøren har i forslag til budsjett foreslått å utnytte kommunens handlingsrom, og foreslår å øke skatteøren på bolig-/fritidseiendom til 4 ‰."
+   ]
+  },
+  "nr-takst": {
+   "source": "nr-budsjett",
+   "statement": "Eiendommene skal takseres på nytt i 2027 med virkning fra 2028.",
+   "quotes": [
+    "Det vil derfor bli gjennomført ny alminnelig taksering i 2027 med virkning fra 2028."
+   ]
+  },
+  "nr-integrering": {
+   "source": "nr-budsjett",
+   "statement": "Budsjettet har om lag en tredel mindre i integreringstilskudd i 2027 enn i 2026.",
+   "quotes": [
+    "I 2027 er det budsjettert med 22 mill. kroner i integreringstilskudd, som er en reduksjon på 11,6 mill. kroner fra 2026."
+   ]
+  },
+  "nr-rask": {
+   "source": "nr-budsjett",
+   "statement": "Kommunedirektøren skriver at nedgangen i tilskuddet krever rask omstilling.",
+   "quotes": [
+    "Siste års reduksjon i bosetting av flyktninger gir en reduksjon i integreringstilskudd fra 2026 til 2027 på 11,6 mill. kroner, som fordrer rask omstilling og tilpasning av driftsnivå."
+   ]
+  },
+  "nr-nav": {
+   "source": "nr-budsjett",
+   "statement": "Kommunestyret ber om en gjennomgang av NAV og Mangfolds- og kvalifiseringssenteret innen 1. juli 2027.",
+   "quotes": [
+    "Kommunedirektøren bes gjennomgå ytelsene og oppfølgingen fra NAV og Mangfolds- og kvalifiseringssenteret (MAKS) og se dem i sammenheng.",
+    "Gjennomgangen legges fram for kommunestyret innen 1.juli 2027."
+   ]
+  },
+  "nr-havbruk": {
+   "source": "nr-budsjett",
+   "statement": "Kommunens regler sier at havbrukspengene skal brukes til å betale ned gjeld og investeringer til gjelden er lav nok.",
+   "quotes": [
+    "Anvendelsen i form av nedbetaling av gjeld og egenfinansiering av investeringer «stresses» fram til gjeldsgraden er i grønn sone."
+   ]
+  },
+  "nr-havbruk-brudd": {
+   "source": "nr-budsjett",
+   "statement": "Kommunedirektøren skriver at reglene for havbruksfondet ikke kan følges i planperioden, fordi driftsnivået er høyt. Pengene brukes i vanlig drift.",
+   "quotes": [
+    "Som følge av kommunens høye driftsnivå, vil man ikke klare å følge de vedtatte handlingsreglene for havbruksfondet i planperioden.",
+    "I dette ligger blant annet bruk av produksjonsavgift fra havbruksfond og vindkraft inn i ordinær drift."
+   ]
+  },
+  "nr-kolvereid": {
+   "source": "nr-budsjett",
+   "statement": "Første trinn på Kolvereid skole blir omtrent dobbelt så stort fra 1. august 2027.",
+   "quotes": [
+    "På Kolvereid skole økes elevtallet med 40 elever fra 1. august 2027, der økningen i antall elever er fordelt på 1. trinn som øker med 100 % fra 30 til 61 elever, og 8. trinn som øker fra 58 til 67 elever."
+   ]
+  },
+  "nr-rorvik": {
+   "source": "nr-budsjett",
+   "statement": "Investeringsplanen har store beløp til Rørvik skole i 2028 og 2029.",
+   "quotes": [
+    "sasjon Regnskap 2025 Budsjett 2026 Budsjett 2027 2028 2029 2030",
+    "Rørvik skole, KS 133/24                                                  2 000 000        3 000 000      75 000 000       75 000 000"
+   ]
+  },
+  "nr-sykehjem": {
+   "source": "nr-budsjett",
+   "statement": "Kommunedirektøren skriver at drift av to sykehjem ikke gir gunstig drift og bruk av de ansatte.",
+   "quotes": [
+    "Det at vi fortsatt drifter to sykehjem gir ingen gunstig drift og utnyttelse av personalressursene."
+   ]
+  },
+  "nr-hjemme": {
+   "source": "nr-budsjett",
+   "statement": "Kommunestyret vil ha utredet et realistisk nivå for hjemmetjenester, også for eldre utenfor sentrene.",
+   "quotes": [
+    "Prosjektet bør derfor utrede et realistisk nivå for hjemmebaserte tjenester, også for eldre som bor utenfor kommunens sentra og ønsker å bli boende i sitt nærmiljø. Det må avklares hvilke tjenester hjemmeboende eldre kan forvente i framtiden."
+   ]
+  },
+  "nr-helsebygg": {
+   "source": "nr-budsjett",
+   "statement": "I 2027 skal et prosjekt kartlegge helsebyggene og vurdere ombygging og nybygg fram mot 2030.",
+   "quotes": [
+    "I 2027 skal det gjennomføres et prosjekt som kartlegger eksisterende helsebygg, dagens bruk og tilgjengelig kapasitet. Prosjektet skal vurdere alternative måter å bruke bygningsmassen på, behov for ombygging og tilpasninger samt eventuelt behov for nybygg fram mot 2030."
+   ]
+  },
+  "nr-funksjon": {
+   "source": "nr-budsjett",
+   "statement": "Kommunestyret vil at delingen av oppgaver mellom Nærøy bo- og behandlingssenter og Rørvik sykestue blir evaluert.",
+   "quotes": [
+    "Prosjektet bør også evaluere erfaringene med funksjonsdelingen mellom NBBS og Rørvik sykestue"
+   ]
+  },
+  "nr-bolig": {
+   "source": "nr-budsjett",
+   "statement": "Kommunestyret vil vurdere mulighetene for å bygge boliger for eldre.",
+   "quotes": [
+    "21. Mulighetene for å bygge boliger for eldre vurderes i lys av enigheten om statsbudsjettet."
+   ]
+  },
+  "nr-tokommuner": {
+   "source": "nr-budsjett",
+   "statement": "Kommunedirektøren skriver at kommunen i stor grad har vært drevet som to kommuner siden sammenslåingen.",
+   "quotes": [
+    "Nærøysund kommune har siden kommunesammenslåingen i stor grad vært strukturelt drevet som to kommuner, og det er ikke hentet inn vesentlige samordningsgevinster som forutsatt ved sammenslåingen."
+   ]
+  },
+  "nr-aidn": {
+   "source": "nr-budsjett",
+   "statement": "Ny elektronisk pasientjournal skal etter planen innføres i tredje kvartal 2027.",
+   "quotes": [
+    "Aidn skal etter planen innføres som ny elektronisk pasientjournal i de berørte helse- og omsorgstjenestene i tredje kvartal 2027."
+   ]
+  },
+  "nr-vaernes": {
+   "source": "nr-budsjett",
+   "statement": "Kommunen skal etter forslaget knyttes til en vaktsentral som tar imot varsler fra trygghetsalarmer.",
+   "quotes": [
+    "Det foreslås å knytte kommunen til Værnes respons for mottak og håndtering av varsler fra trygghetsalarmer og relevant velferdsteknologi."
+   ]
+  },
+  "nr-naroysundet": {
+   "source": "nr-budsjett",
+   "statement": "Kommunestyret vil ha en sak om oppgradering av Nærøysundet skole i mars 2027, med inngang og SFO løst før skolestart 2027.",
+   "quotes": [
+    "6. Kommunestyret ber kommunedirektøren legge frem en sak vedrørende oppgradering av Nærøysundet skole i kommunestyrets møte i mars 2027.",
+    "Målet er å få løst utfordringene rundt SFO og Inngangsparti før skolestart 2027-2028"
+   ]
+  },
+  "nr-struktur": {
+   "source": "nr-budsjett",
+   "statement": "Kommunedirektøren nevner skolestruktur som en endring som krever tid og politiske vedtak.",
+   "quotes": [
+    "Noen strukturelle endringer lar seg gjennomføre raskt, mens andre krever tid og politiske vedtak, som eksempelvis skolestruktur mm."
+   ]
+  }
+ },
+ "own_sources": {
+  "nr-budsjett": {
+   "publisher": "Nærøysund kommune",
+   "title": "Budsjett og økonomiplan 2027–2030, kommunestyrets vedtak 8. desember 2026",
+   "url": "https://www.naroysund.kommune.no/_f/p5/i42a8c178-e8fc-4d88-8945-e0e3ba8a939b/budsjett-og-okonomiplan-2027-2030-med-vedtak.pdf",
+   "read_on": "2026-12-30"
+  }
+ }
+}

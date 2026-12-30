@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "kommunedirektørens forslag til handlingsplan med budsjett",
@@ -8,7 +8,7 @@
  "written_on": "2026-12-30",
  "headline": {
   "kind": "analyse",
-  "text": "Kommunedirektøren venter mye mer gjeld og høyere gebyrer. Helse får ikke det den trenger.",
+  "text": "Kommunedirektøren venter mer gjeld og høyere gebyrer, og fant ikke rom for alt helse trenger.",
   "facts": [
    "o-gjeld",
    "o-gebyr",
@@ -18,7 +18,7 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "Kommunedirektøren foreslo å bygge nytt helsetun på Orkdal og nytt renseanlegg på Orkanger. Lånegjelden er ventet å bli mye høyere fram til 2030, og den er alt over kommunens egen grense.",
+   "text": "Kommunedirektøren foreslo å bygge nytt helsetun på Orkdal og nytt renseanlegg på Orkanger. Kommunedirektøren venter mye høyere lånegjeld fram til 2030, og den er alt over kommunens egen grense.",
    "facts": [
     "o-tun",
     "o-rens",
@@ -28,7 +28,7 @@
   },
   {
    "kind": "fakta",
-   "text": "Kommunedirektøren fant ikke rom for å øke budsjettet til helse og mestring like mye som behovet. Hjemmetjenesten får et kutt i forslaget, og skolen får mindre penger.",
+   "text": "Kommunedirektøren fant ikke rom for å øke budsjettet til helse og mestring like mye som det ventede behovet. Hjemmetjenesten får et kutt i forslaget, og skolen får mindre penger.",
    "facts": [
     "o-helse",
     "o-hjem",
@@ -36,8 +36,15 @@
    ]
   },
   {
+   "kind": "fakta",
+   "text": "TechnipFMC skal legge ned spolebasen på Grønøra. Deler av næringslivet ansetter færre, skriver kommunedirektøren.",
+   "facts": [
+    "o-spole"
+   ]
+  },
+  {
    "kind": "analyse",
-   "text": "Dere har store sparepenger, men de løser ikke alt. Netto driftsresultat, det kommunen sitter igjen med etter drift, renter og avdrag, er lavere enn deres eget mål hvert år i planen.",
+   "text": "Dere har store sparepenger. Men netto driftsresultat, det kommunen sitter igjen med etter drift, renter og avdrag, er lavere enn deres eget mål hvert år i planen.",
    "facts": [
     "key:free_reserve:2025",
     "land:free_reserve:2025",
@@ -53,7 +60,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kommunedirektøren foreslo at vanngebyret øker med en femdel i 2027. Avløpsgebyret er ventet å øke mye hvert år til og med 2030. Begge øker mer i 2027 enn forrige plan regnet med.",
+    "text": "Kommunedirektøren foreslo at vanngebyret øker med en femdel i 2027. Forslaget regner med at avløpsgebyret øker mye hvert år til og med 2030. Begge øker mer i 2027 enn forrige plan regnet med.",
     "facts": [
      "o-gebyr",
      "o-gebyrtab"
@@ -61,11 +68,10 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Andelen innbyggere på anlegg som ikke oppfyller rensekravet, var høyere enn i landet i 2025. Renseanlegget er vanskelig å utsette. Si tidlig fra om hva det betyr for regningen.",
+    "text": "Andelen innbyggere på anlegg som ikke oppfyller rensekravet, var høyere enn i landet i 2025. Nytt renseanlegg på Orkanger påvirker avløpsgebyret, skriver kommunedirektøren.",
     "facts": [
      "ikkerens",
-     "o-rens",
-     "o-gebyr"
+     "o-rensgebyr"
     ]
    }
   },
@@ -84,7 +90,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Dere kan få noe mer i 2027 enn forslaget regnet med. Kommunedirektøren vil da lette på kuttene, og hjemmetjenesten står høyt på listen. Ikke bygg faste utgifter på pengene.",
+    "text": "Dere kan få noe mer i 2027 enn forslaget regnet med. Gir statsbudsjettet rom, anbefaler kommunedirektøren å lette på kuttene, med hjemmetjenesten høyt på listen.",
     "facts": [
      "o-vert",
      "o-halv",
@@ -93,7 +99,7 @@
    }
   },
   {
-   "title": "Slutt på barnehageopptak gjennom vinteren",
+   "title": "Barnehageopptak gjennom vinteren kan ta slutt",
    "when": "Full virkning fra 2028",
    "status": "foreslått",
    "until": null,
@@ -107,7 +113,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Kommunen slipper å skaffe ekstra ansatte hver vår. Noen familier må vente til august og finne en annen løsning.",
+    "text": "Kommunen slipper å skaffe ekstra ansatte hver vår. Noen familier kan måtte vente til august.",
     "facts": [
      "o-opptakfolk",
      "o-opptak",
@@ -122,10 +128,11 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kommunedirektøren satte av over en milliard kroner. Kostnaden er svært usikker. Den avhenger av hvor stort dere bygger, og hvilke tjenester som skal være der.",
+    "text": "Kommunedirektøren satte av over en milliard kroner. Kostnaden er svært usikker. En firedel er tenkt lånt. Resten er tilskudd, momskompensasjon og fond.",
     "facts": [
      "o-tun",
-     "o-tunusikker"
+     "o-tunusikker",
+     "o-tunpenger"
     ]
    },
    "here": {
@@ -141,7 +148,7 @@
   {
    "title": "Mye penger på bok, og likevel mer lån",
    "kind": "analyse",
-   "text": "SSB viser et disposisjonsfond, altså sparepenger, på {key:free_reserve:2025} prosent av inntektene i 2025. I landet var det {land:free_reserve:2025}. Kommunedirektøren vil bruke av fondet til helsetunet, men venter at gjelden likevel øker hvert år til 2030. Nesten halvparten av gjelden gjelder tjenester som innbyggerne betaler gebyr for. Den andre delen må betales av det vanlige budsjettet.",
+   "text": "SSB viser et disposisjonsfond, altså sparepenger, på {key:free_reserve:2025} prosent av inntektene i 2025. I landet var det {land:free_reserve:2025}. Kommunedirektøren ville bruke av fondet til helsetunet, men venter at gjelden øker hvert år til 2030. I 2030 venter kommunedirektøren at nesten halvparten av gjelden gjelder tjenester som innbyggerne betaler gebyr for.",
    "facts": [
     "key:free_reserve:2025",
     "land:free_reserve:2025",
@@ -151,21 +158,22 @@
    ]
   },
   {
-   "title": "Flere eldre, men mindre til hjelp hjemme",
+   "title": "SSB venter flere eldre, men hjemmetjenesten får kutt i forslaget",
    "kind": "analyse",
-   "text": "SSB venter {diff:80+:2026:2030} flere innbyggere på 80 år og eldre i 2030 enn i 2026. For hver av dem er det {per80:2026} innbyggere fra 19 til 66 år i 2026, og SSB venter {per80:2030} i 2030. Planen sier at flere skal bo hjemme lenger. Samtidig foreslo kommunedirektøren å kutte i hjemmetjenesten.",
+   "text": "SSB venter {diff:80+:2026:2030} flere innbyggere på 80 år og eldre i 2030 enn i 2026. For hver av dem er det {per80:2026} innbyggere fra 19 til 66 år i 2026, og SSB venter {per80:2030} i 2030. Planen sier at flere skal bo hjemme lenger. Kommunedirektøren foreslo å kutte én million kroner i hjemmetjenesten, men hele rammen til tjenester hjemme øker noe.",
    "facts": [
     "diff:80+:2026:2030",
     "per80:2026",
     "per80:2030",
     "o-hjemme",
-    "o-hjem"
+    "o-hjem",
+    "o-hjemramme"
    ]
   },
   {
-   "title": "Færre elever, men fullt på Orkanger",
+   "title": "SSB venter færre barn, men det er trangt på Orkanger",
    "kind": "analyse",
-   "text": "SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. Skolene har samlet god plass, men ungdomsskolen på Orkanger er et unntak. I sentrum trengs det også flere barnehageplasser fra 2030. Pengene følger elevtallet ned.",
+   "text": "SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. Skolene har samlet god plass, men ungdomsskolen på Orkanger er et unntak. Kommunedirektøren skriver at sentrum også trenger flere barnehageplasser fra 2030. Staten gir mindre penger til skole når elevtallet synker.",
    "facts": [
     "pop:6-15:2030",
     "pop:6-15:2026",
@@ -181,7 +189,7 @@
    "when": "Før helsetunet får endelig ramme",
    "why": {
     "kind": "analyse",
-    "text": "Kommunedirektøren vil gå gjennom kommunens egne regler for økonomien i 2027. Samtidig er helsetunet og renseanlegget ventet å kreve mye lån.",
+    "text": "Kommunedirektøren vil gå gjennom kommunens egne regler for økonomien i 2027. Samtidig venter kommunedirektøren at gjelden øker mens helsetunet og renseanlegget bygges.",
     "facts": [
      "o-regler",
      "o-tun",
@@ -194,7 +202,7 @@
      "field": "Økonomi",
      "title": "Sett én grense for vanlig gjeld og én for gebyrgjeld",
      "gives": "Kan vise hva som tar penger fra tjenestene.",
-     "costs": "Gjelden blir ikke mindre av det, og gebyrene må følges for seg.",
+     "costs": "Gjelden blir ikke mindre av det.",
      "facts": [
       "o-regler",
       "o-selvkost"
@@ -217,7 +225,7 @@
    "when": "2027",
    "why": {
     "kind": "analyse",
-    "text": "Kommunedirektøren skriver at dagens måte å arbeide på ikke er nok. Det er vanskelig å få tak i nok fagfolk.",
+    "text": "Kommunedirektøren skriver at dagens måte å arbeide på ikke er nok. Tilgangen på fagfolk er begrenset.",
     "facts": [
      "o-omstill"
     ]
@@ -227,7 +235,7 @@
      "field": "Helse",
      "title": "Bruk ekstra penger på hjemmetjenesten og avlastning",
      "gives": "Kan gjøre at pårørende holder ut lenger, og at færre trenger sykehjem.",
-     "costs": "Mindre til andre kutt som også kan tas bort.",
+     "costs": "Det blir mindre til å ta bort andre kutt.",
      "facts": [
       "o-revers",
       "o-avlast"
@@ -247,7 +255,7 @@
      "field": "Bolig",
      "title": "Legg til rette for boliger nær tjenestene",
      "gives": "Kan gi kortere reiser og flere møteplasser.",
-     "costs": "Noen må flytte fra stedet de kjenner.",
+     "costs": "Noen kan måtte flytte fra stedet de kjenner.",
      "facts": [
       "o-bolig"
      ]
@@ -270,7 +278,7 @@
      "field": "Oppvekst",
      "title": "Samle elevene på færre skoler",
      "gives": "Kan gi større fagmiljøer.",
-     "costs": "Noen barn får lengre skolevei, og bygda mister en møteplass.",
+     "costs": "Noen barn får lengre skolevei, og noen bygder kan miste en møteplass.",
      "facts": [
       "o-plan",
       "o-omfordel"
@@ -280,7 +288,7 @@
      "field": "Areal",
      "title": "Se skoler og barnehager i sentrum under ett",
      "gives": "Kan gi bedre bruk av rom der det er trangt.",
-     "costs": "Ombygging koster, og nye skolegrenser kan skape uro.",
+     "costs": "Ombygging koster, og nye grenser kan skape uro.",
      "facts": [
       "o-plass",
       "o-bhg"
@@ -292,7 +300,7 @@
  "unsure": [
   "Kommunestyret skulle vedta budsjettet 15. desember 2026. Vi fant ikke vedtaket på kommunens åpne sider 30. desember. Forslaget kan være endret.",
   "Formannskapet behandlet budsjettet 1. desember 2026. Vi har ikke lest hva det endret.",
-  "Vi vet ikke hvor mye Orkland får av det halverte tilskuddet.",
+  "Vi vet ikke hvor mye Orkland får i halvert tilskudd.",
   "Kommunen og SSB kan regne gjeld på ulike måter."
  ],
  "own_facts": {
@@ -526,6 +534,37 @@
    "statement": "Etter budsjettavtalen på Stortinget får kommunene som var foreslått kuttet helt, halvert tilskuddet i 2027.",
    "quotes": [
     "viser til budsjettavtalen der kuttet i vertskommunetilskuddet delvis reverseres, ved at de kommunene som har blitt foreslått kuttet helt i 2027, får halvert sitt tilskudd i 2027."
+   ]
+  },
+  "o-rensgebyr": {
+   "source": "o-24",
+   "statement": "Kommunedirektøren skriver at renter og nye investeringer påvirker avgiftene, særlig for avløp, der det planlegges nytt renseanlegg på Orkanger.",
+   "quotes": [
+    "Både rentenivået og fremtidige investeringer påvirker avgiftene fremover, spesielt for avløp der det blant annet planlegges nytt renseanlegg på Orkanger."
+   ]
+  },
+  "o-tunpenger": {
+   "source": "o-09",
+   "statement": "Av byggekostnaden på litt over en milliard kroner er om lag en firedel tenkt som lån. Resten er tilskudd, momskompensasjon og fond.",
+   "quotes": [
+    "Samlet byggekostnad 1 083 000",
+    "Mva. kompensasjon 216 600 Bruk av fond 160 000 Tilskudd 433 384 Lån 273 016"
+   ]
+  },
+  "o-hjemramme": {
+   "source": "o-20",
+   "statement": "Rammen til hjemmebaserte tjenester er høyere i forslaget for 2027 enn i det opprinnelige budsjettet. Hjemmetjenesten får et kutt på én million kroner.",
+   "quotes": [
+    "Opprinnelig budsjett 333 162 333 162 333 162 333 162",
+    "Redusere ramme hjemmetjenesteLenke åpnes i sprettoppvindu -1 000 -1 000 -1 000 -1 000",
+    "Ramme 2027-2030 344 710 344 704 348 562 348 562"
+   ]
+  },
+  "o-spole": {
+   "source": "o-07",
+   "statement": "TechnipFMC har besluttet å legge ned spolebasen på Grønøra. Deler av næringslivet har lavere aktivitet og færre nyansettelser.",
+   "quotes": [
+    "Deler av næringslivet opplever lavere aktivitet, færre nyansettelser og større usikkerhet rundt investeringer. Beslutningen om å legge ned TechnipFMCs spolebase på Grønøra viser at også etablerte industrimiljøer påvirkes av endringer i markeder og rammevilkår."
    ]
   }
  },

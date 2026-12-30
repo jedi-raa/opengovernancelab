@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "budsjettnemndas innstilling til budsjett og økonomiplan",
@@ -8,7 +8,7 @@
  "written_on": "2026-12-30",
  "headline": {
   "kind": "analyse",
-  "text": "Budsjettnemnda vil bygge for sparepenger. Rådmannen venter mindre vindkraftskatt i 2030.",
+  "text": "Budsjettnemnda ville bruke sparepenger på bygg. Rådmannen venter mindre eiendomsskatt i 2030.",
   "facts": [
    "a-ek",
    "a-fond",
@@ -35,10 +35,11 @@
   },
   {
    "kind": "analyse",
-   "text": "Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, er et lite minus i 2027. Budsjettet regner ikke med høyere rente. Stiger renten, må det mer penger til.",
+   "text": "Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, er et lite minus i 2027. Inntekten fra Havbruksfondet er langt lavere enn i budsjettet for 2026. Stiger renten, må det mer penger til.",
    "facts": [
     "a-res",
-    "a-rente"
+    "a-rente",
+    "a-havbruk"
    ]
   }
  ],
@@ -102,7 +103,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Nesten halve prisen er ventet å komme fra Husbanken. Blir tilskuddet mindre, må dere bruke mer av fondet eller låne.",
+    "text": "Nesten halve prisen er ventet å komme fra Husbanken. Blir tilskuddet mindre, må dere bygge færre, bruke mer av fondet eller låne.",
     "facts": [
      "a-omsorgtab"
     ]
@@ -123,7 +124,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Rådmannen skriver at Fosen fortsatt skal ha fire kommuner, med mer samarbeid. Svar på om det samarbeidet er nok for helse og omsorg.",
+    "text": "Rådmannen skriver at Fosen fortsatt skal ha fire kommuner, med mer samarbeid. Spørsmålet er om det samarbeidet er nok for helse og omsorg.",
     "facts": [
      "a-fosen",
      "nou12"
@@ -146,21 +147,20 @@
    ]
   },
   {
-   "title": "Flere trenger hjelp, og færre kan gi den",
+   "title": "SSB venter flere eldre, og nye stillinger må godkjennes",
    "kind": "analyse",
-   "text": "SSB venter {diff:80+:2026:2030} flere innbyggere på 80 år og eldre i 2030 enn i 2026. For hver av dem er det {per80:2026} innbyggere fra 19 til 66 år i 2026, og SSB venter {per80:2030} i 2030. Rådmannen vil samtidig ha ansettelsesstopp som grunnregel. Nye boliger trenger også folk.",
+   "text": "SSB venter {diff:80+:2026:2030} flere innbyggere på 80 år og eldre i 2030 enn i 2026. For hver av dem er det {per80:2026} innbyggere fra 19 til 66 år i 2026, og SSB venter {per80:2030} i 2030. Ansettelsesstopp er samtidig grunnregelen i kommunen, og rådmannen må godkjenne nye stillinger.",
    "facts": [
     "diff:80+:2026:2030",
     "per80:2026",
     "per80:2030",
-    "a-stopp",
-    "a-omsorg"
+    "a-stopp"
    ]
   },
   {
-   "title": "Skolen i sentrum vokser, de små kan få færre elever",
+   "title": "Rådmannen ser flest nye elever i sentrum",
    "kind": "analyse",
-   "text": "Rådmannen skriver at sentrumsskolen får den største økningen, og at distriktsskolene ser ut til å få færre elever. SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030 og {pop:6-15:2040} i 2040. Den nye skolen og barnehagen i Brandsfjord koster over hundre millioner kroner. Rommene bør også kunne brukes til annet.",
+   "text": "Rådmannen skriver at sentrumsskolen får den største økningen, og at distriktsskolene ser ut til å få færre elever. SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030 og {pop:6-15:2040} i 2040. Den nye skolen og barnehagen i Brandsfjord er ventet å koste over hundre millioner kroner.",
    "facts": [
     "a-elever",
     "pop:6-15:2030",
@@ -185,12 +185,12 @@
    "options": [
     {
      "field": "Økonomi",
-     "title": "Sett av en fast del av den nye skatten hvert år fram til 2030",
+     "title": "Sett av mer av den nye skatten enn de tre millionene i året som planen har fra 2028",
      "gives": "Kan gi en mykere overgang.",
      "costs": "Mindre til tjenestene i årene før.",
      "facts": [
       "a-nyskatt",
-      "a-tiltak"
+      "a-avsett"
      ]
     },
     {
@@ -239,7 +239,7 @@
      "field": "Bygg",
      "title": "Sett i stand boligene i Stoksund og på Roan først",
      "gives": "Kan gi flere et godt sted å bo nær hjemmet.",
-     "costs": "Ansatte må dekke flere steder.",
+     "costs": "Ansatte må fortsatt dekke flere steder.",
      "facts": [
       "a-stoksund"
      ]
@@ -251,7 +251,7 @@
    "when": "2027",
    "why": {
     "kind": "analyse",
-    "text": "Budsjettnemnda vil fortsette med skolemat i Stoksund og utrede ordninger for de andre skolene. Rådmannen fant ikke rom for løsningen som ble prøvd i 2026.",
+    "text": "Budsjettnemnda ville fortsette med skolemat i Stoksund og utrede ordninger for de andre skolene. Rådmannen fant ikke rom for løsningen som ble prøvd i 2026.",
     "facts": [
      "a-mat",
      "a-matpris"
@@ -499,6 +499,21 @@
    "statement": "Rådmannen foreslo nytt kjøkken ved helsesenteret i 2027.",
    "quotes": [
     "Rådmannen foreslår, uavhengig av skolemat, å oppgradere kjøkkenet ved helsesenteret i løpet av 2027."
+   ]
+  },
+  "a-havbruk": {
+   "source": "a-bud",
+   "statement": "Budsjettet regner med seksten millioner kroner fra Havbruksfondet i 2027, mot seksti millioner i budsjettet for 2026.",
+   "quotes": [
+    "Tall i 1000kr 2026 2027 2028 2029 2030",
+    "Havbruksfond 60 000 16 000 46 000 16 000 46 000"
+   ]
+  },
+  "a-avsett": {
+   "source": "a-bud",
+   "statement": "Av den nye eiendomsskatten setter planen av tre millioner kroner i året til disposisjonsfondet fra 2028 til 2030.",
+   "quotes": [
+    "Avsetning disposisjonsfond - 3 000 000,00 3 000 000,00 3 000 000,00"
    ]
   }
  },
