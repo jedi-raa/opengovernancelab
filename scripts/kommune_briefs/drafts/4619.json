@@ -1,0 +1,506 @@
+{
+ "state": "unread",
+ "rests_on": "older",
+ "council_unread": {
+  "read": "budsjettet for 2026 og økonomiplanen kommunestyret vedtok sammen med det",
+  "dated": "2025-12-01"
+ },
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Målet for driftsresultatet i 2027 er ti prosent. Planen fra 2025 viste under halvparten.",
+  "facts": [
+   "e-ti",
+   "e-plan27"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret har vedtatt at budsjettet for 2027 skal gi et netto driftsresultat på ti prosent. Det er det som er igjen når drift, renter og avdrag er betalt. I 2025 var det {key:net_operating_result:2025} prosent, mot {land:net_operating_result:2025} i landet.",
+   "facts": [
+    "e-ti",
+    "key:net_operating_result:2025",
+    "land:net_operating_result:2025"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Sparepengene, disposisjonsfondet, gikk fra {key:free_reserve:2023} prosent av inntektene i 2023 til {key:free_reserve:2025} i 2025. I landet var tallet {land:free_reserve:2025}. Planen fra desember 2025 viser et fond som minker videre til 2029.",
+   "facts": [
+    "key:free_reserve:2023",
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "e-fond"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere må velge hvordan utgiftene skal ned, hva besøkende skal betale for, og hva dere svarer på forslaget om små kommuner.",
+   "facts": [
+    "e-niva",
+    "e-besok",
+    "nou12",
+    "nou-frist"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Nytt renseanlegg i Sysendalen skal i drift",
+   "when": "Mars 2027",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen planlegger at anlegget er i ordinær drift innen mars 2027. Går alt etter planen, kan den åpne for nye tilkoblinger fra 1. mars 2027.",
+    "facts": [
+     "e-rens-drift"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Budsjettet for 2026 har et stort lån til anlegget. Abonnentene i Sysendalen skal dekke kostnaden, og avløpsgebyret der ble satt opp med nær en tredel i 2026.",
+    "facts": [
+     "e-rens-lan",
+     "e-rens-gebyr"
+    ]
+   }
+  },
+  {
+   "title": "Delvis ja til å ekspropriere grunn til skisenteret",
+   "when": "2027",
+   "status": "uavklart",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Statsforvalteren har gitt kommunen delvis medhold i søknaden om å ekspropriere grunn til Sysendalen skisenter. Kommunen får ikke ta over eiendommene før skjønnet er rettskraftig.",
+    "facts": [
+     "e-ski"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunen skriver at et skjønn kan ta fra et halvt til et helt år. Til da er det uklart hva grunnen vil koste.",
+    "facts": [
+     "e-ski-tid",
+     "e-ski"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Et utvalg mener at små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg. Det anbefaler også at legevakten flyttes til spesialisthelsetjenesten.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Eidfjord har {pop:all:2026} innbyggere i 2026. Kommunen samarbeider allerede med andre om blant annet legevakt, jordmor og barnevern.",
+    "facts": [
+     "pop:all:2026",
+     "e-samarbeid"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Planen når ikke kommunens egne mål for fond og gjeld",
+   "kind": "analyse",
+   "text": "Kommunens mål er et fond på minst en firedel av inntektene. Planen fra desember 2025 viser et lavere fond hvert år til 2029, når penger til pensjon er holdt utenfor. Gjelden ligger over kommunens egen grense hvert år. Det meste av lånene i 2026 gjelder renseanlegget, som abonnentene skal betale. Årsmeldingen for 2025 sier at tjenestene ligger høyere enn inntektene kan bære på lang sikt.",
+   "facts": [
+    "e-mal",
+    "e-fond",
+    "e-gjeld",
+    "e-rens-lan",
+    "e-rens-gebyr",
+    "e-baere"
+   ]
+  },
+  {
+   "title": "Planen regner med mer penger fra turismen hvert år",
+   "kind": "analyse",
+   "text": "Planen øker overføringen fra det kommunale foretaket Visit Eidfjord hvert år til 2029. I 2025 kom det inn mindre derfra enn budsjettert. Eiendomsskatten fra kraft har nådd taket og er ikke ventet å øke. Kommer det mindre fra turismen, må pengene finnes et annet sted.",
+   "facts": [
+    "e-visit",
+    "e-visit25",
+    "e-tak"
+   ]
+  },
+  {
+   "title": "Flere eldre møter en tjeneste som er dyr å bemanne",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030 og {pop:80+:2040} i 2040. Et døgn på institusjon kostet mer enn i landet i 2025. Kommunen skriver at det er dyrt å ha ledige stillinger i turnus.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "pop:80+:2040",
+    "dogn",
+    "e-vakans"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan skal utgiftene ned?",
+   "when": "Våren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Budsjettet for 2026 sier at driftsnivået er for høyt. Årsmeldingen sier at dere har tid til å omstille dere.",
+    "facts": [
+     "e-niva",
+     "e-tid"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Bruk flere år på å nå målet, med et fast delmål for hvert år",
+     "gives": "Kan gi tid til å endre tjenestene i ro.",
+     "costs": "Fondet kan minke mer før utgiftene er nede. Et mål som flyttes, kan miste kraft.",
+     "facts": [
+      "e-ti",
+      "e-fond"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Del flere fagstillinger med Ulvik",
+     "gives": "Kan gi færre vikarer. Dere har alt en avtale om felles kommuneoverlege.",
+     "costs": "Fagfolk må reise mer.",
+     "facts": [
+      "e-ulvik",
+      "e-vakans"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Fullfør det digitale i helse og omsorg, og mål hva det sparer",
+     "gives": "Kan gi mer tid til pasientene.",
+     "costs": "To planlagte tiltak ble ikke gjennomført i 2025. Det krever penger og opplæring først.",
+     "facts": [
+      "e-digital"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal de besøkende betale for?",
+   "when": "Høring til 1. februar 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "En plan for besøk i Eidfjord er på høring. Den nevner brukerbetaling og et mulig besøksbidrag.",
+    "facts": [
+     "e-besok",
+     "e-besok-penger"
+    ]
+   },
+   "options": [
+    {
+     "field": "Transport",
+     "title": "Ta betalt for parkering i sentrum",
+     "gives": "Kan gi en inntekt fra dem som bruker plassene.",
+     "costs": "Kommunestyret valgte parkering uten betaling i april 2026. Innbyggere og butikker kan merke det.",
+     "facts": [
+      "e-parkering",
+      "e-besok-penger"
+     ]
+    },
+    {
+     "field": "Reiseliv",
+     "title": "Gå sammen med kommunene i Hardanger om et felles besøksbidrag",
+     "gives": "Kan spre regningen på flere besøkende.",
+     "costs": "Det avhenger av loven og av hva de andre kommunene vil.",
+     "facts": [
+      "e-bidrag",
+      "e-besok-penger"
+     ]
+    },
+    {
+     "field": "Prioritering",
+     "title": "La fellesgodene vente til pengene er på plass",
+     "gives": "Kan holde driftsutgiftene nede.",
+     "costs": "Slitasje på natur og sentrum kan bli dyrere å rette opp senere.",
+     "facts": [
+      "e-besok-penger",
+      "e-niva"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal Eidfjord svare om små kommuner?",
+   "when": "Innen 2. februar 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Utvalget knytter ansvaret for helse og omsorg til spørsmålet om sammenslåing. Dere er under tusen innbyggere.",
+    "facts": [
+     "nou12",
+     "nou-frist",
+     "pop:all:2026"
+    ]
+   },
+   "options": [
+    {
+     "field": "Demokrati",
+     "title": "Spør innbyggerne før dere svarer",
+     "gives": "Svaret kan få bedre støtte i bygda.",
+     "costs": "Fristen er kort.",
+     "facts": [
+      "nou-frist"
+     ]
+    },
+    {
+     "field": "Helse",
+     "title": "Skriv et felles svar med kommunene dere deler helsetjenester med",
+     "gives": "Kan vise hva samarbeid får til uten sammenslåing.",
+     "costs": "Kommunene kan være uenige, og svaret kan bli vagt.",
+     "facts": [
+      "e-samarbeid",
+      "nou12"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke funnet budsjettet for 2027 eller økonomiplanen 2027–2030 på kommunens nettsider, og heller ikke vedtaket. Møteportalen har vi ikke lest. Vi vet ikke om målet på ti prosent ble nådd, endret eller utsatt.",
+  "Tallene for fond og gjeld er fra planen som ble vedtatt 1. desember 2025. Kommunen skriver at de er svært usikre.",
+  "Vedtaket om skisenteret kunne påklages. Vi vet ikke om noen har klaget."
+ ],
+ "own_facts": {
+  "e-ti": {
+   "source": "e-ars",
+   "statement": "Kommunestyret har vedtatt at kommunen skal oppnå ti prosent netto driftsresultat i budsjettet for 2027.",
+   "quotes": [
+    "Kommunestyre har vedteke at me skal oppnå 10 % netto driftsresultat til budsjettet for 2027."
+   ]
+  },
+  "e-plan27": {
+   "source": "e-bud",
+   "statement": "Planen fra desember 2025 viser for 2027 et netto driftsresultat på under fem prosent av driftsinntektene.",
+   "quotes": [
+    "2024 2025 2026 2027 2028 2029",
+    "9 Sum driftsinntekter 260 614 249 005 266 560 269 776 276 620 277 555",
+    "24 Netto driftsresultat 3 313 14 456 10 173 12 969 5 334 2 927"
+   ]
+  },
+  "e-mal": {
+   "source": "e-bud",
+   "statement": "Kommunens egne mål er et disposisjonsfond på en firedel av driftsinntektene og en lånegjeld på høyst ni tideler av dem.",
+   "quotes": [
+    "Disposisjonsfond i % av brutto driftsinntekter: 25 %",
+    "Lånegjeld i % av brutto driftsinntekter: 90 %"
+   ]
+  },
+  "e-fond": {
+   "source": "e-bud",
+   "statement": "Planen fra desember 2025 viser et disposisjonsfond som minker hvert år fra 2026 til 2029, og som er under kommunens mål alle årene. Penger til pensjon er holdt utenfor.",
+   "quotes": [
+    "5.5 Disposisjonsfond ex. avsetjing til dekking av premieavvik 2026 2027 2028 2029 Disposisjonsfond i % av brutto driftsinntekter 17 16 13 10",
+    "Det finansielle måtallet er 25 %."
+   ]
+  },
+  "e-gjeld": {
+   "source": "e-bud",
+   "statement": "Planen fra desember 2025 viser en lånegjeld over kommunens egen grense i alle årene fra 2026 til 2029.",
+   "quotes": [
+    "Samla lånegjeld vil då vera over det finansielle måtalet på 90 % av brutto driftsinntekter.",
+    "Lånegjeld i % av brutto 139 % 145 % 137 % 133 % 60 %"
+   ]
+  },
+  "e-niva": {
+   "source": "e-bud",
+   "statement": "Budsjettdokumentet for 2026 sier at driftsnivået er for høyt, og at kommunen må ta grep for å få ned utgiftene.",
+   "quotes": [
+    "Driftsnivået er for høgt, og me når ikkje det finansielle måltalet. Kommunen må gjera grep i åra framover for å få ned driftsutgiftene."
+   ]
+  },
+  "e-tak": {
+   "source": "e-bud",
+   "statement": "Eiendomsskatten fra kraft har nådd taket, og kommunen venter ingen økning de neste årene.",
+   "quotes": [
+    "Ein har no nådd dette makstaket, og kan difor ikkje venta noko auke i eigedomsskatten dei neste åra."
+   ]
+  },
+  "e-visit": {
+   "source": "e-bud",
+   "statement": "Planen regner med en overføring fra Visit Eidfjord KF som øker hvert år i planperioden.",
+   "quotes": [
+    "Det er budsjettert med kr 7 mill. i overføring frå Visit Eidfjord KF, og med ein auke på kr 1 mill.pr år i planperioden."
+   ]
+  },
+  "e-visit25": {
+   "source": "e-ars",
+   "statement": "Overføringen fra Visit Eidfjord KF ble i 2025 lavere enn budsjettert.",
+   "quotes": [
+    "Netto mindreinntekt. Budsjettert overføring frå Visit Eidfjord KF 700"
+   ]
+  },
+  "e-baere": {
+   "source": "e-ars",
+   "statement": "Rådmannen skriver at tjenestene samlet ligger på et høyere nivå enn inntektene kan bære på lang sikt.",
+   "quotes": [
+    "det samla nivået på tenestene er høgare enn det inntektene våre kan bera på lang sikt."
+   ]
+  },
+  "e-tid": {
+   "source": "e-ars",
+   "statement": "Rådmannen skriver at kommunen har tid til å omstille seg, men at kostnadsnivået ikke er bærekraftig uten grep.",
+   "quotes": [
+    "Me har tid til å omstilla oss, men kostnadsnviået er ikkje berekraftig på sikt utan grep."
+   ]
+  },
+  "e-rens-lan": {
+   "source": "e-bud",
+   "statement": "Lånet til renseanlegget i Sysendalen er det klart største i budsjettet for 2026.",
+   "quotes": [
+    "For 2026 er det budsjettert med låneopptak på samla kr 135’ mill., og av dette utgjer låneopptak til nytt renseanlegg i Sysendalen kr 115 mill."
+   ]
+  },
+  "e-rens-gebyr": {
+   "source": "e-bud",
+   "statement": "Abonnentene i Sysendalen skal dekke kostnaden for renseanlegget gjennom gebyrene. Avløpsgebyret der ble satt opp med nær en tredel i 2026. Økningen videre avhenger blant annet av nye tilkoblinger, driftsutgifter og rente.",
+   "quotes": [
+    "Tilknytningsavgift og årsavgift avløp Sysendalen aukar med 30 %",
+    "Ved 100 % sjølvkost er dette kostnadar som skal dekkjast av abonementane i Sysendalen, og det er lagt inn ein stor auke i gebyrsatsane for å dekka denne kostnaden i planperioden. Kor mykje auken vert vil blant anna vera avhengig av antall nye tilknytningar, samt driftsutgifter og rentenivå."
+   ]
+  },
+  "e-rens-drift": {
+   "source": "e-nytt",
+   "statement": "Kommunen planlegger at renseanlegget i Sysendalen er i ordinær drift innen mars 2027, og at den kan åpne for nye tilkoblinger fra 1. mars 2027 hvis alt går etter planen.",
+   "quotes": [
+    "Planen er at verifiseringsperioden skal vera gjennomført innan mars 2027, og at anlegget då er i ordinær drift.",
+    "Dersom alt går etter planen, kan kommunen opna for nye tilkoplingar frå 1. mars 2027."
+   ]
+  },
+  "e-ski": {
+   "source": "e-skis",
+   "statement": "Statsforvalteren har delvis innvilget søknaden om å ekspropriere grunn til Sysendalen skisenter. Kommunen fikk ikke lov til å ta over eiendommene før det er et rettskraftig skjønn. Vedtaket hadde tre ukers klagefrist.",
+   "quotes": [
+    "Søknaden er delvis innvilga. Statsforvaltaren i Vestland gjev medhald av oreigningslova § 2 første ledd nr. 39 samtykke til at Eidfjord kommune kan ekspropriera nødvendig grunn og rettar",
+    "Søknad om samtykke til at kommunen kan tiltre eigedomane før det ligg føre rettskraftig skjønn, vert avslått. Det er no ein klagefrist på 3 veker for grunneigar og kommune."
+   ]
+  },
+  "e-ski-tid": {
+   "source": "e-skis",
+   "statement": "Kommunen skriver at et skjønn om grunnen kan ta fra seks til tolv måneder.",
+   "quotes": [
+    "Ein skjønnsprosess kan ta frå 6 - 12 mnd."
+   ]
+  },
+  "e-samarbeid": {
+   "source": "e-bud",
+   "statement": "Kommunen samarbeider med andre kommuner om blant annet legevakt på kveld og natt, jordmor og barnevern.",
+   "quotes": [
+    "Tenesta vil i økonomiperioden sjå på nye arena for interkommunalt samarbeid og vidareføre samarbeidet om: • Legevakt på kveld, natt og helg/heilagdagar • Jordmor • ØH senger • Kommunepsykolog • Barnevern"
+   ]
+  },
+  "e-ulvik": {
+   "source": "e-ars",
+   "statement": "Eidfjord og Ulvik har en vedtatt avtale om felles kommuneoverlege.",
+   "quotes": [
+    "Eidfjord kommune har eit godt samarbeid med Ulvik herad kring legetenester. I 2025 har kommunane samarbeidd om kommuneoverlege og bakvakt/legevakt. Det er utarbeidd og vedteke vertskommuneavtale om kommuneoverlege."
+   ]
+  },
+  "e-vakans": {
+   "source": "e-bud",
+   "statement": "Kommunen skriver at ledige stillinger i turnus er dyre, fordi kortsiktig arbeidskraft koster mer enn stabil.",
+   "quotes": [
+    "Å ha vakansar i turnus eller andre stillingar der ein må ha folk på arbeid til ei kvar tid er dyrt for kommunen då kortsiktig",
+    "arbeidskraft alltid er dyrare enn stabil og planlagt arbeidskraft."
+   ]
+  },
+  "e-digital": {
+   "source": "e-ars",
+   "statement": "I helse og omsorg ble et nytt journalsystem tatt i bruk i november 2025. To andre digitale tiltak ble ikke gjennomført.",
+   "quotes": [
+    "Digitalisering av internkontroll medisinsk teknisk utstyr er ikkje gjennomført og Noteless er ikkje utført. Ny pasientjournalsystem – AIDN - vart teke i bruk i november 2025."
+   ]
+  },
+  "e-besok": {
+   "source": "e-bes",
+   "statement": "Forslaget til besøksforvaltningsplan for 2027–2031 er på høring til 1. februar 2027.",
+   "quotes": [
+    "Fristen for å senda inn høyringsinnspel er 1. februar 2027."
+   ]
+  },
+  "e-besok-penger": {
+   "source": "e-bplan",
+   "statement": "Forslaget til besøksforvaltningsplan nevner flere måter å betale for fellesgoder på, også brukerbetaling og et mulig besøksbidrag. Et bidrag avhenger av lov, ordning og politiske vedtak.",
+   "quotes": [
+    "Finansieringa bør byggja på ei blanding av ordinære kommunale midlar, inntekter og ansvar knytte til hamn, bidrag frå næringa, brukarbetaling der det er juridisk og praktisk mogleg, regionale og statlege prosjektmidlar og eventuelle framtidige besøksbidrag."
+   ]
+  },
+  "e-bidrag": {
+   "source": "e-bud",
+   "statement": "Kommunestyret ba i desember 2025 rådmannen og ordføreren om å snakke med kommunene i Hardanger om et felles besøksbidrag.",
+   "quotes": [
+    "Rådmann og ordførar får i oppdrag å gå i dialog med Hardangerkommunane om ein felles innføring av besøksbidrag i regionen."
+   ]
+  },
+  "e-parkering": {
+   "source": "e-nytt2",
+   "statement": "Kommunestyret vedtok 13. april 2026 vilkårsparkering uten betaling på utvalgte plasser.",
+   "quotes": [
+    "Eidfjord kommunestyre vedtok 13.4.2026 innføring av vilkårsparkering, utan avgiftsparkering på utvalde kommunale parkeringsplassar."
+   ]
+  }
+ },
+ "own_sources": {
+  "e-bud": {
+   "publisher": "Eidfjord kommune",
+   "title": "Budsjett 2026 og økonomiplan 2026–2029, kommunestyrets vedtak 1. desember 2025",
+   "url": "https://www.eidfjord.kommune.no:443/tenester/samfunnsutvikling/planar-budsjett-og-styringsdokument/budsjett-og-arsmeldingar/budsjett-2026/",
+   "read_on": "2026-12-30"
+  },
+  "e-ars": {
+   "publisher": "Eidfjord kommune",
+   "title": "Årsmelding 2025",
+   "url": "https://www.eidfjord.kommune.no:443/_f/p1/i175abbe8-d68a-4f6e-bd68-20993f12ff81/arsmelding-2025_nyredigert.pdf",
+   "read_on": "2026-12-30"
+  },
+  "e-nytt": {
+   "publisher": "Eidfjord kommune",
+   "title": "EidfjordNytt nr. 2 2026",
+   "url": "https://www.eidfjord.kommune.no/_f/p1/i3b926e65-6ec6-4838-bd53-5f0ea2022060/eidfjordnytt-2-26.pdf",
+   "read_on": "2026-12-30"
+  },
+  "e-skis": {
+   "publisher": "Eidfjord kommune",
+   "title": "Sysendalen Skisenter, status 15. desember 2026",
+   "url": "https://www.eidfjord.kommune.no/tenester/kultur-idrett-og-fritid/idrett/vintersport-i-eidfjord/sysendalen-skisenter/",
+   "read_on": "2026-12-30"
+  },
+  "e-bes": {
+   "publisher": "Eidfjord kommune",
+   "title": "Høring av besøksforvaltningsplan 2027–2031",
+   "url": "https://www.eidfjord.kommune.no/tenester/samfunnsutvikling/hoyringar-og-kunngjeringar/hoyring-og-offentleg-ettersyn-besoksforvaltingsplan-med-tilhoyrande-handlingsdel-2027-2031.19861.aspx",
+   "read_on": "2026-12-30"
+  },
+  "e-bplan": {
+   "publisher": "Eidfjord kommune",
+   "title": "Forslag til besøksforvaltningsplan 2027–2031",
+   "url": "https://www.eidfjord.kommune.no/_f/p1/i5a88f064-e69c-4525-b438-ace94a2a6bb8/bfp_besoksforvaltingsplan-2027-2031.pdf",
+   "read_on": "2026-12-30"
+  },
+  "e-nytt2": {
+   "publisher": "Eidfjord kommune",
+   "title": "Vilkårsparkering i Eidfjord sentrum",
+   "url": "https://www.eidfjord.kommune.no/aktuelt/vilkarsparkering-i-eidfjord-sentrum.15228.aspx",
+   "read_on": "2026-12-30"
+  }
+ }
+}

@@ -1,0 +1,448 @@
+{
+ "state": "unread",
+ "rests_on": "older",
+ "council_unread": {
+  "read": "budsjettet for 2026 og økonomiplanen heradsstyret vedtok sammen med det",
+  "dated": "2025-12-10"
+ },
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Heradet skal ta ned driften med ti millioner. Barnehagen trenger samtidig en stor investering.",
+  "facts": [
+   "u-ti",
+   "u-bhg"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "I desember 2025 ga heradsstyret administrasjonen i oppdrag å ta ned driften med ti millioner kroner. Saken skulle legges fram politisk innen utgangen av 2026.",
+   "facts": [
+    "u-ti"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, var {key:net_operating_result:2025} prosent i 2025. Året før var det {key:net_operating_result:2024}. Sparepengene, disposisjonsfondet, var {key:free_reserve:2025} prosent av inntektene, mot {land:free_reserve:2025} i landet.",
+   "facts": [
+    "key:net_operating_result:2025",
+    "key:net_operating_result:2024",
+    "key:free_reserve:2025",
+    "land:free_reserve:2025"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere må velge hva som skal bort, hvordan barnehagen skal løses, og hva dere svarer på forslaget om små kommuner.",
+   "facts": [
+    "u-ti",
+    "u-bhg",
+    "nou12",
+    "nou-frist"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Eiendomsskatt på boliger og hytter kan komme",
+   "when": "Fra 2027",
+   "status": "uavklart",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Heradsstyret vedtok i desember 2025 å ta sikte på eiendomsskatt fra 2027. Næringseiendom, boliger og fritidsboliger skulle utredes, og takseringen skulle skje i 2026.",
+    "facts": [
+     "u-skatt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Planen fra desember 2025 viser nesten samme eiendomsskatt i 2027 som i 2026. En ny skatt på boliger og hytter ser ikke ut til å være regnet med.",
+    "facts": [
+     "u-skatt-tall",
+     "u-skatt"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Et utvalg mener at små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg. Det anbefaler også at legevakten flyttes til spesialisthelsetjenesten.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Ulvik har {pop:all:2026} innbyggere i 2026. Heradet kjøper legevakt gjennom et samarbeid med Voss og deler kommuneoverlege med Eidfjord.",
+    "facts": [
+     "pop:all:2026",
+     "u-samarbeid",
+     "u-lege"
+    ]
+   }
+  },
+  {
+   "title": "Almenningen i sentrum skal få ny form",
+   "when": "Slutten av januar 2027",
+   "status": "på høring",
+   "until": "2027-02-01",
+   "fact": {
+    "kind": "fakta",
+    "text": "Landskapsplanen for Almenningen skal avgjøres i heradsstyret i slutten av januar 2027. Fristen for innspill er 3. januar.",
+    "facts": [
+     "u-alm"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Planen fra desember 2025 hadde ikke plass til sentrumsutvikling. Spør hvor pengene skal komme fra før dere vedtar.",
+    "facts": [
+     "u-sentrum",
+     "u-alm"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Planen når ingen av de fire økonomiske målene i 2027",
+   "kind": "analyse",
+   "text": "Planen fra desember 2025 bommer i 2027 på heradets mål for driftsresultat, fond, gjeld og utgifter til renter og avdrag. Heradsstyret vedtok et større lån for 2026 enn det nøkkeltallene i planen bygger på. Gjelden kan bli høyere enn planen viser.",
+   "facts": [
+    "u-mal",
+    "u-lan",
+    "u-lan-plan"
+   ]
+  },
+  {
+   "title": "Flere små barn, færre elever",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på barn fra 1 til 5 år går fra {pop:1-5:2026} i 2026 til {pop:1-5:2030} i 2030. Tallet på barn fra 6 til 15 år ventes å gå fra {pop:6-15:2026} til {pop:6-15:2030}. Barnehagen har fått lengre feriestenging for å spare. Behovet kan altså vokse der heradet har strammet inn.",
+   "facts": [
+    "pop:1-5:2026",
+    "pop:1-5:2030",
+    "pop:6-15:2026",
+    "pop:6-15:2030",
+    "u-ferie"
+   ]
+  },
+  {
+   "title": "Omsorgen har lite å gå på når flere blir gamle",
+   "kind": "analyse",
+   "text": "Budsjettdokumentet for 2026 sier at helse og velferd nærmer seg et absolutt minimum for å levere lovpålagte tjenester. En mindre andel av dem på 80 år og eldre bor på institusjon enn i landet, og en større andel har hjemmetjenester. SSB venter at gruppen går fra {pop:80+:2026} i 2026 til {pop:80+:2040} i 2040.",
+   "facts": [
+    "u-minimum",
+    "inst",
+    "hjemme",
+    "pop:80+:2026",
+    "pop:80+:2040"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva skal bort for å ta ned driften?",
+   "when": "Tidlig i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Planen fra desember 2025 har alt med kutt i stab, oppvekst og helse. Oppdraget om ti millioner kroner kom i tillegg.",
+    "facts": [
+     "u-kutt",
+     "u-ti"
+    ]
+   },
+   "options": [
+    {
+     "field": "Samarbeid",
+     "title": "Del flere fagstillinger med Eidfjord",
+     "gives": "Kan gi mindre sårbare tjenester i begge kommunene.",
+     "costs": "Avstanden tar tid. Dere bestemmer ikke alene.",
+     "facts": [
+      "u-lege"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Bruk et nytt varslingsanlegg til å endre måten dere arbeider på",
+     "gives": "Kan gi færre turer som ikke trengs, og hjelpe flere til å bo hjemme.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "u-varsling"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "La eiendomsskatt dekke en del av beløpet",
+     "gives": "Kan skåne tjenester til barn og eldre.",
+     "costs": "Innbyggere og hytteeiere betaler mer. Presset for å endre driften kan bli mindre.",
+     "facts": [
+      "u-skatt",
+      "u-ti"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal barnehagen løses?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Planen fra desember 2025 hadde med om lag halve prisen for et nytt bygg. Budsjettdokumentet sier at et nytt bygg må dekkes inn med konkrete kutt i driften. Miljødirektoratet oppgir at et støttet prosjekt om riving og nybygg er avlyst.",
+    "facts": [
+     "u-bhg-halv",
+     "u-bhg-kutt",
+     "u-klima"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Velg rimeligere moduler",
+     "gives": "Kan gi lavere lån og mer igjen til drift.",
+     "costs": "Bygget kan vare kortere og være vanskeligere å tilpasse.",
+     "facts": [
+      "u-bhg"
+     ]
+    },
+    {
+     "field": "Vedlikehold",
+     "title": "Sett i stand bygget dere har",
+     "gives": "Kan gi tid til å se om barnetallet vokser slik SSB venter.",
+     "costs": "Gamle feil kan koste mer enn ventet, og barna må kanskje flytte mens det pågår.",
+     "facts": [
+      "u-bhg",
+      "pop:1-5:2030"
+     ]
+    },
+    {
+     "field": "Prioritering",
+     "title": "Bygg nytt, og utsett andre byggesaker",
+     "gives": "Kan gi barn og ansatte et godt bygg i mange år.",
+     "costs": "Gjelden øker, og sentrum og andre bygg må vente.",
+     "facts": [
+      "u-bhg",
+      "u-sentrum",
+      "u-mal"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal Ulvik svare om små kommuner?",
+   "when": "Innen 2. februar 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Utvalget knytter ansvaret for helse og omsorg til spørsmålet om sammenslåing.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "options": [
+    {
+     "field": "Demokrati",
+     "title": "Hør innbyggerne før dere svarer",
+     "gives": "Svaret kan få bedre støtte.",
+     "costs": "Fristen er kort.",
+     "facts": [
+      "nou-frist"
+     ]
+    },
+    {
+     "field": "Helse",
+     "title": "Svar sammen med Eidfjord og Voss",
+     "gives": "Kan vise hva samarbeid klarer uten sammenslåing.",
+     "costs": "Kommunene har ulik størrelse og kan ville ulike ting.",
+     "facts": [
+      "u-samarbeid",
+      "u-lege",
+      "nou12"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke funnet budsjettet for 2027 eller økonomiplanen 2027–2030 på heradets nettsider, og heller ikke vedtaket. Saksdokumentene i innsynsportalen har vi ikke lest.",
+  "Vi vet ikke hva heradsstyret har bestemt om eiendomsskatt, barnehage og nye kutt i 2026."
+ ],
+ "own_facts": {
+  "u-ti": {
+   "source": "u-vedtak",
+   "statement": "Heradsstyret ga 10. desember 2025 administrasjonen i oppdrag å ta ned driften med ti millioner kroner. Saken skulle legges fram politisk innen utgangen av 2026.",
+   "quotes": [
+    "22. Administrasjonen får i oppdrag i 2026 og ta ned drifta med 10 mill, og rigga heradet for ei forsvarleg drift i komande økonomiplanperiode. Saka må leggjast fram for politisk behandling innan utgangen av 2026."
+   ]
+  },
+  "u-skatt": {
+   "source": "u-vedtak",
+   "statement": "Heradsstyret vedtok i desember 2025 å ta sikte på eiendomsskatt fra skatteåret 2027. Det innebar å utrede skatt på næringseiendom, boliger og fritidsboliger, og å taksere i 2026.",
+   "quotes": [
+    "Ulvik herad tek sikte på å innføre eigedomsskatt etter eigedomsskattelova § 3 bokstav a frå og med skatteåret 2027. Dette inneber arbeid med utgreiing av eigedomsskatt på næringseigedom, bustader og fritidsbustader, samt takseringsarbeid i 2026."
+   ]
+  },
+  "u-lan": {
+   "source": "u-vedtak",
+   "statement": "Heradsstyret vedtok et låneopptak for investeringer på inntil litt over sytti millioner kroner.",
+   "quotes": [
+    "kr 95 268 500 og eit låneopptak på inntil kr 70 448 634."
+   ]
+  },
+  "u-lan-plan": {
+   "source": "u-plan",
+   "statement": "Planen regner med et låneopptak på litt over femti millioner kroner i 2026.",
+   "quotes": [
+    "2026 -52 448 634 NOK 11 075 978 NOK 8 755 912 NOK"
+   ]
+  },
+  "u-skatt-tall": {
+   "source": "u-plan",
+   "statement": "Planen viser en eiendomsskatt i 2027 som er bare litt høyere enn i 2026.",
+   "quotes": [
+    "Beskrivelse Regnskap 2024 Budsjett 2025 Budsjett 2026 Budsjett 2027 Budsjett 2028 Budsjett 2029",
+    "Eiendomsskatt -12 580 000 -11 949 000 -11 850 000 -12 350 000 -12 850 000 -13 350 000"
+   ]
+  },
+  "u-bhg": {
+   "source": "u-plan",
+   "statement": "Budsjettdokumentet sier at barnehagebygget trenger en stor innsats. Valget sto mellom nytt bygg, rimeligere moduler og tiltak på det gamle bygget.",
+   "quotes": [
+    "At det trengst ein stor innsats med barnehagebygget er det ingen tvil om.",
+    "om det skal byggast ny barnehage jf tilbod etter anbodskonkurranse, om det skal søkjast løyst gjennom bygging av rimelegare modular eller om ein skal setja i verk naudsynte tiltak på eksisterande bygg."
+   ]
+  },
+  "u-bhg-halv": {
+   "source": "u-plan",
+   "statement": "Planen hadde med om lag halve kostnaden for et nytt barnehagebygg.",
+   "quotes": [
+    "Tilbodet vedk ny barnehage er berre delvis lagt inn i budsjettet, dvs ca halve kostnaden for nytt bygg, med mål om å løysa barnehagebehovet rimelegare."
+   ]
+  },
+  "u-bhg-kutt": {
+   "source": "u-plan",
+   "statement": "Velger heradet å bygge ny barnehage etter tilbudet det har fått, må merkostnaden løses i driften med konkrete tiltak som sparer penger.",
+   "quotes": [
+    "Dersom ein vel bygging av ny barnehage, jf motteke tilbod etter anbodskonkurranse, så må me løysa meirkostnaden på drift med konkrete kostnadssparande tiltak."
+   ]
+  },
+  "u-mal": {
+   "source": "u-plan",
+   "statement": "Heradets mål er et driftsresultat på nær to prosent, et fond over fem prosent, renter og avdrag under ti prosent og en gjeld under tre firedeler av driftsinntektene. Planen når ingen av dem i 2027.",
+   "quotes": [
+    "Type nykkeltal 2024 2026 2027 2028 2029 Mål Netto -1,98% -0,6% 0,2% -0,00% 1,10% 1,75%",
+    "Disposisjonsfond 4,4% 2,9% 4,2% 4,7% 6,4% >5%",
+    "Brutto renter* 8,9% 8,8% 10,12% 11,90% 11,33% <10% og avdrag i % av driftsinntekter Netto lånegjeld* 68,7% 89,2% 97,3% 97,7% 97,1% <75%"
+   ]
+  },
+  "u-sentrum": {
+   "source": "u-plan",
+   "statement": "Sentrumsutvikling fikk ikke plass i økonomiplanen fra desember 2025.",
+   "quotes": [
+    "Andre tiltak som ikkje har fått plass i økonomiplanen er mellom anna sentrumsutvikling og bru i Hallanger."
+   ]
+  },
+  "u-kutt": {
+   "source": "u-plan",
+   "statement": "Planen fra desember 2025 har med færre årsverk i stab, oppvekst og helse.",
+   "quotes": [
+    "Det er lagt inn reduksjon på 4,5 årsverk fordelt på stab, oppvekst og helse"
+   ]
+  },
+  "u-ferie": {
+   "source": "u-plan",
+   "statement": "Barnehagen skal ha fire uker feriestengt og tre dager stengt i påskeuken. Det er et tiltak for å redusere kostnader.",
+   "quotes": [
+    "Heradet skal gjennomføra tiltak for å effektivisere drift og redusere kostnader på område der det er",
+    "Ferie- og stengingsdagar i barnehage: 4 veker feriestengt og 3 dagar stengt i påskeveka."
+   ]
+  },
+  "u-minimum": {
+   "source": "u-plan",
+   "statement": "Budsjettdokumentet sier at budsjettet for helse og velferd nærmer seg et absolutt minimum for å kunne levere lovpålagte tjenester.",
+   "quotes": [
+    "Budsjettet som no blir lagt fram nærmar seg eit absolutt minimum for å ha von om å levere på målsetningar og levere lovpålagte tenester."
+   ]
+  },
+  "u-samarbeid": {
+   "source": "u-plan",
+   "statement": "Ulvik samarbeider med Voss om blant annet brann og redning og legevakt.",
+   "quotes": [
+    "Me har samarbeid med Voss herad om brann og redning, legevakt og ØH-senger (øyeblikkeleg hjelp)."
+   ]
+  },
+  "u-lege": {
+   "source": "u-eid",
+   "statement": "Eidfjord og Ulvik har en vedtatt avtale om felles kommuneoverlege.",
+   "quotes": [
+    "Eidfjord kommune har eit godt samarbeid med Ulvik herad kring legetenester. I 2025 har kommunane samarbeidd om kommuneoverlege og bakvakt/legevakt. Det er utarbeidd og vedteke vertskommuneavtale om kommuneoverlege."
+   ]
+  },
+  "u-varsling": {
+   "source": "u-plan",
+   "statement": "Heradet har satt av penger til et nytt anlegg for pasientvarsling med plattform for velferdsteknologi. Det skulle ut på anbud tidlig i 2026.",
+   "quotes": [
+    "investering i pasientvarslingsanlegg med platform for velferdsteknologi som er dekkande for behovet i 2025. Dagens løysing er ikkje tilfredsstillande.",
+    "pasientvarslingsanlegg skal ut på anbod på nyåret."
+   ]
+  },
+  "u-alm": {
+   "source": "u-almenning",
+   "statement": "Landskapsplanen for Almenningen skal avgjøres i heradsstyret i slutten av januar 2027. Innspill kan sendes til 3. januar.",
+   "quotes": [
+    "Landskapsplanen skal opp til endeleg avgjerd i heradsstyret i slutten av januar.",
+    "skriftleg innan 03.01.2027."
+   ]
+  },
+  "u-klima": {
+   "source": "u-klimasats",
+   "statement": "Miljødirektoratet oppgir at Ulviks prosjekt om riving og bygging av ny barnehage er avlyst.",
+   "quotes": [
+    "Riving og bygging av ny barnehage",
+    "Søker: ULVIK HERAD Tilskudd: 187 500 Status: Avlyst"
+   ]
+  }
+ },
+ "own_sources": {
+  "u-plan": {
+   "publisher": "Ulvik herad",
+   "title": "Budsjett 2026 og økonomiplan 2026–2029",
+   "url": "https://www.ulvik.kommune.no/_f/p1/i26608833-d6db-4d6c-9c0b-72dd3361bd01/budsjett-og-okonomiplan-2026-2029.pdf",
+   "read_on": "2026-12-30"
+  },
+  "u-vedtak": {
+   "publisher": "Ulvik herad",
+   "title": "Sakspapir for budsjett 2026 og økonomiplan 2026–2029, med heradsstyrets vedtak 10. desember 2025",
+   "url": "https://www.ulvik.kommune.no/_f/p1/id9b8b2b6-4656-4eb6-b732-7373811adb13/budsjett-og-okonomiplan-2026-2029-sakspapir.pdf",
+   "read_on": "2026-12-30"
+  },
+  "u-almenning": {
+   "publisher": "Ulvik herad",
+   "title": "Høring om landskapsplan for Almenningen, 18. desember 2026",
+   "url": "https://www.ulvik.kommune.no/aktuelt/hoyring-landskapsplan-for-almenningen-er-klar.7248.aspx",
+   "read_on": "2026-12-30"
+  },
+  "u-eid": {
+   "publisher": "Eidfjord kommune",
+   "title": "Årsmelding 2025",
+   "url": "https://www.eidfjord.kommune.no:443/_f/p1/i175abbe8-d68a-4f6e-bd68-20993f12ff81/arsmelding-2025_nyredigert.pdf",
+   "read_on": "2026-12-30"
+  },
+  "u-klimasats": {
+   "publisher": "Miljødirektoratet",
+   "title": "Klimasats: Riving og bygging av ny barnehage",
+   "url": "https://www.miljodirektoratet.no/tjenester/klimasats/2026/riving-og-bygging-av-ny-barnehage/",
+   "read_on": "2026-12-30"
+  }
+ }
+}

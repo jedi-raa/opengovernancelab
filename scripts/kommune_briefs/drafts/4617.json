@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "kommunedirektørens forslag, som formannskapet la ut på høring, og fem partiers felles budsjettforslag",
@@ -39,7 +39,7 @@
   },
   {
    "kind": "analyse",
-   "text": "Kommunedirektøren foreslo et budsjett for 2027 nær null, langt under kommunens eget mål. Fem partier ville fjerne mange av kuttene. Vi har ikke fått lest hva kommunestyret vedtok 17. desember 2026.",
+   "text": "Kommunedirektøren foreslo et budsjett for 2027 nær null, langt under kommunens eget mål. Fem partier ville fjerne mange av kuttene. Budsjettet sto på sakslisten til kommunestyret 17. desember 2026. Vi har ikke fått lest vedtaket.",
    "facts": [
     "k-res",
     "k-mal",
@@ -64,10 +64,9 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Forslaget regnet med mer i rammetilskudd og høyere avkastning. Fra 2028 brukte det også litt av fondet hvert år. Blir avkastningen lavere, mangler dere penger til noe av dette.",
+    "text": "Forslaget regnet med mer i rammetilskudd og høyere avkastning. Blir avkastningen lavere, mangler dere penger til noe av dette.",
     "facts": [
-     "k-dekning",
-     "k-partifond"
+     "k-dekning"
     ]
    }
   },
@@ -85,7 +84,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Mye av inntektene kommer fra kraft og havbruk. Et godt år kan derfor koste dere tilskuddet senere.",
+    "text": "Inntekter fra kraft og havbruk teller med. Et godt år kan derfor koste dere tilskuddet senere.",
     "facts": [
      "k-distrikt",
      "k-distrikt2"
@@ -127,17 +126,18 @@
    ]
   },
   {
-   "title": "Omsorgen skal spare mens tallet på eldre øker",
+   "title": "Omsorgen skal spare mens SSB venter flere eldre",
    "kind": "analyse",
-   "text": "Forslaget legger inn mer penger til flere eldre, men også innsparing i omsorgstjenestene fra 2029. I 2030 er innsparingen litt større enn påslaget. For hver innbygger på 80 år og eldre er det {per80:2026} innbyggere fra 19 til 66 år i 2026. SSB venter {per80:2030} i 2030.",
+   "text": "Forslaget legger inn mer penger til flere eldre, men også innsparing i omsorgstjenestene fra 2029. I 2030 er innsparingen litt større enn påslaget. Kommunedirektøren la også til grunn at omsorgen holder budsjettet i 2027, med tiltak fra en rapport som ikke var ferdig. For hver innbygger på 80 år og eldre er det {per80:2026} innbyggere fra 19 til 66 år i 2026. SSB venter {per80:2030} i 2030.",
    "facts": [
     "k-omsorg",
+    "k-pwc",
     "per80:2026",
     "per80:2030"
    ]
   },
   {
-   "title": "Mye vann lekker ut, og få ledninger fornyes",
+   "title": "Mer vann lekker ut enn i landet, og mindre av ledningene fornyes",
    "kind": "analyse",
    "text": "Andelen vann som lekker ut, er høyere enn i landet, og økte i 2025. Andelen vannledninger som fornyes, er lavere enn i landet. En ny plan for vann og avløp er på høring til 11. februar 2027. Sjekk om planen gjør noe med dette.",
    "facts": [
@@ -153,7 +153,7 @@
    "when": "Våren 2027",
    "why": {
     "kind": "analyse",
-    "text": "Forslaget har innsparinger fra 2028 uten å si hva de er. En gjennomgang av to sektorer skal gi et råd mot slutten av første kvartal 2027.",
+    "text": "Forslaget har innsparinger fra 2028 uten å si hva de er. En gjennomgang av to sektorer har som mål å gi et råd mot slutten av første kvartal 2027.",
     "facts": [
      "k-struktur",
      "k-gjennomgang"
@@ -172,7 +172,7 @@
     {
      "field": "Teknologi",
      "title": "La flere enkle søknader få svar automatisk",
-     "gives": "Kan gi raskere svar og frigjøre tid, slik dere alt prøver for piperehabilitering.",
+     "gives": "Kan gi svar med en gang, slik dere alt gjør for piperehabilitering, og kan frigjøre tid.",
      "costs": "Regler og systemer må være på plass, og noen må kontrollere svarene.",
      "facts": [
       "k-pipe"
@@ -182,7 +182,7 @@
      "field": "Organisering",
      "title": "Slå sammen budsjettområder og ha færre ledere",
      "gives": "Kan spare penger uten å kutte direkte i tilbudet.",
-     "costs": "Hver leder får flere å følge opp, og sykefraværet kan øke.",
+     "costs": "Hver leder kan få flere å følge opp.",
      "facts": [
       "k-struktur"
      ]
@@ -194,7 +194,7 @@
    "when": "2027",
    "why": {
     "kind": "analyse",
-    "text": "Kommunedirektøren ville samle legene i Rosendal. Fem partier ville beholde kontoret og bruke mer på å skaffe lege. Lange reiser og ferge gjør begge valg krevende.",
+    "text": "Kommunedirektøren ville samle legene i Rosendal. Fem partier ville beholde kontoret og bruke mer på å skaffe lege. Kommunedirektøren pekte selv på lengre reise og ferge.",
     "facts": [
      "k-lege",
      "k-legeparti"
@@ -215,7 +215,7 @@
      "field": "Samarbeid",
      "title": "Avtal mer beredskap med Tysnes",
      "gives": "Kan bygge på en avtale dere alt har.",
-     "costs": "Tysnes har lite ledig, og kan ta seg betalt.",
+     "costs": "Beredskapen må kjøpes, og Tysnes kan ha lite ledig.",
      "facts": [
       "k-lege"
      ]
@@ -342,7 +342,7 @@
   },
   "k-lege": {
    "source": "s-omst",
-   "statement": "Kommunedirektøren foreslo å samle legene fra Hatlestrand i Rosendal. Forslaget peker på lengre reise, fergesamband og behov for mer beredskap fra Tysnes, som har lite ledig.",
+   "statement": "Kommunedirektøren foreslo å samle legene fra Hatlestrand i Rosendal. Forslaget peker på lengre reise, fergesamband og behov for mer beredskap kjøpt fra Tysnes, som kan ha lite ledig. Det siste må sjekkes, skriver kommunen.",
    "quotes": [
     "Ferjesambandet mellom Hatlestrand og resten av kommunen",
     "Dette tilseier at eksisterande samarbeidsavtale med Tysnes kommune bør gjennomgåast og truleg utvidast for å kompensere for bortfall av lokal legedekning på dagtid.",
@@ -389,13 +389,6 @@
     "-30 000 -6 000 -36 000"
    ]
   },
-  "k-partifond": {
-   "source": "s-parti",
-   "statement": "De fem partienes forslag bruker litt av disposisjonsfondet hvert år fra 2028.",
-   "quotes": [
-    "Bruk av disposisjonsfond 0 0 0 0 -1 094 -1 094 0 -1 488 -1 488 0 -1 487 -1 487"
-   ]
-  },
   "k-behandling": {
    "source": "s-partier",
    "statement": "Kommunestyret hadde budsjettet for 2027 til vedtak 17. desember 2026.",
@@ -420,7 +413,7 @@
   },
   "k-omsorg": {
    "source": "s-omsorg",
-   "statement": "Forslaget har innsparing i omsorgstjenestene fra 2029 og påslag for flere eldre. I 2030 er innsparingen litt større enn påslaget.",
+   "statement": "Forslaget har innsparing i omsorgstjenestene fra 2029 og påslag for flere eldre. I 2030 er innsparingen litt større enn påslaget. Kommunedirektøren la også til grunn at omsorgen holder budsjettet i 2027, med tiltak fra en rapport som ikke var ferdig.",
    "quotes": [
     "Beskriving tiltak | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
     "Effektivisering av omsorgstenesterLenke åpnes i sprettoppvindu | 0 | 0 | -7 500 | -15 000",
@@ -453,6 +446,14 @@
    "statement": "Kommunen behandler nå søknader om rehabilitering av piper automatisk og vil gjøre det med flere sakstyper.",
    "quotes": [
     "Når søknaden blir sendt inn digitalt på rett måte, får søkjaren svar med ein gong. Me følgjer utviklinga tett, og me vil vere ein føregangskommune som tek i bruk slike løysingar for fleire sakstypar"
+   ]
+  },
+  "k-pwc": {
+   "source": "s-omst",
+   "statement": "Kommunedirektørens forslag legger til grunn at tiltakene i en rapport om helse og omsorg blir gjennomført, og at omsorgen går uten merforbruk i 2027. Rapporten var ventet ferdig i november 2026.",
+   "quotes": [
+    "PWC-rapporten om helse- og omsorgstenester blir venteleg ferdig i løpet av november.",
+    "I forslaget til handlings- og økonomiplan er det lagt til grunn at kommunen klarer å gjennomføre dei tiltak som er føreslått i rapporten med følgjande gevinstar:Levere rekneskap utan meirforbruk i 2027"
    ]
   }
  },

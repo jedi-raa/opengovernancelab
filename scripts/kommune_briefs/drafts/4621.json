@@ -1,0 +1,586 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "rådmannens forslag til budsjett for 2027 og endringsforslag fra partiene i desember",
+  "dated": null
+ },
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Rådmannen ventet at sparepengene tar slutt i 2029. Heradsstyret vil ikke legge ned sykehjem.",
+  "facts": [
+   "v-tomt",
+   "v-juni"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Rådmannen foreslo i oktober 2026 et budsjett med minus. Det er første gang i Voss herad. Rådmannen ventet at sparepengene, disposisjonsfondet, blir brukt opp i løpet av 2029.",
+   "facts": [
+    "v-tomt"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Fondet var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Heradets eget minstemål er fem prosent.",
+   "facts": [
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "v-mal"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Fem partier foreslo i desember 2026 å bruke om lag halvparten så mye av fondet i 2027. De regnet med høyere kraftpris og mer penger fra staten.",
+   "facts": [
+    "v-felles-fond",
+    "v-felles-inn"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere må velge hvordan driften skal ned, hvor de eldre skal få hjelp, og hvilke barnehager dere skal bygge.",
+   "facts": [
+    "v-tomt",
+    "v-juni",
+    "v-samle",
+    "v-bhg-inv"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Støtten til å bosette flyktninger ventes å falle",
+   "when": "2027–2030",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Rådmannen ventet at integreringstilskuddet faller med om lag en firedel fra 2027 til 2030.",
+    "facts": [
+     "v-integrering"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Rådmannen foreslo mindre penger til skole, barn og familie og sosiale tjenester. De største kuttene kommer etter 2027. Sjekk at behovet faller like fort som pengene.",
+    "facts": [
+     "v-ukraina-skole",
+     "v-ukraina-barn",
+     "v-ukraina-sosial",
+     "v-integrering"
+    ]
+   }
+  },
+  {
+   "title": "Skal staten overta legevakten?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Et utvalg anbefaler at ansvaret for legevakt flyttes til spesialisthelsetjenesten. Det mener også at små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Voss har en legevakt sammen med andre kommuner. Rådmannen foreslo penger til den i 2030. Flyttingen til sjukeheimen er satt på vent etter at sykehuset utsatte sin utbygging.",
+    "facts": [
+     "v-legevakt",
+     "v-legevakt-inv"
+    ]
+   }
+  },
+  {
+   "title": "Barnehagen på Hagahaugen er foreslått lagt ned",
+   "when": "Fra 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Rådmannen foreslo å avvikle barnehagen på Hagahaugen fra 2027 og å øke sommerstengingen i kommunale barnehager til tre uker.",
+    "facts": [
+     "v-hagahaugen",
+     "v-sommar"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Fellesforslaget fra fem partier omtaler andre barnehager som skal bestå, men ikke Hagahaugen. Sjekk hva som ble vedtatt.",
+    "facts": [
+     "v-felles-nei",
+     "v-hagahaugen"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Kraft og pensjon skjulte overforbruket i 2026",
+   "kind": "analyse",
+   "text": "Etter åtte måneder ventet rådmannen at tjenestene ville bruke mer enn budsjettert i 2026. Økonomien var likevel i balanse, i hovedsak på grunn av ekstra sentrale inntekter og lavere pensjonskostnader. Fellesforslaget for 2027 bygger også på høyere kraftpris. Rådmannen skriver at kraftpenger helst bør gå til engangsutgifter og investeringer.",
+   "facts": [
+    "v-tertial",
+    "v-felles-inn",
+    "v-kraft"
+   ]
+  },
+  {
+   "title": "Omsorgen vokser før de mange eldre kommer",
+   "kind": "analyse",
+   "text": "Den største økningen i omsorgen i forslaget for 2027 gjelder flere brukere som trenger heldøgns omsorg fra andre enn heradet. SSB venter at tallet på dem som er 80 år og eldre, går fra {pop:80+:2026} i 2026 til {pop:80+:2040} i 2040. En større andel av dem bor på institusjon enn i landet, og en mindre andel får hjemmetjenester.",
+   "facts": [
+    "v-ekstern",
+    "pop:80+:2026",
+    "pop:80+:2040",
+    "inst",
+    "hjemme"
+   ]
+  },
+  {
+   "title": "Nye barnehagebygg mens barnetallet ventes å falle",
+   "kind": "analyse",
+   "text": "Rådmannen foreslo penger til barnehager på Bolstad, på Oppheim og i sentrum. SSB venter at tallet på barn fra 1 til 5 år går fra {pop:1-5:2026} i 2026 til {pop:1-5:2030} i 2030, og så opp til {pop:1-5:2040} i 2040. Budsjettdokumentet sier at små barnehager er dyre og vanskelige å bemanne. Gjelden ville komme over heradets eget mål fra 2028.",
+   "facts": [
+    "v-bhg-inv",
+    "pop:1-5:2026",
+    "pop:1-5:2030",
+    "pop:1-5:2040",
+    "v-bhg-sma",
+    "v-gjeld"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan skal driften ned før fondet er tomt?",
+   "when": "Våren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Heradsstyret sa i juni 2026 nei til å legge ned sykehjem og barnehager i bygdene. Rådmannen mener at mulige tiltak i omstillingsprosjektet i stor grad er tatt ut. Da må pengene finnes andre steder.",
+    "facts": [
+     "v-juni",
+     "v-ipluss"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Vurder høyere eiendomsskatt på boliger og hytter fra 2028",
+     "gives": "Kan bremse bruken av fondet.",
+     "costs": "Innbyggere og hytteeiere betaler mer. Driften blir ikke billigere.",
+     "facts": [
+      "v-skatt"
+     ]
+    },
+    {
+     "field": "Eiendom",
+     "title": "Selg bygg heradet ikke trenger",
+     "gives": "Kan gi lavere gjeld og mindre vedlikehold.",
+     "costs": "Salg gir penger bare én gang.",
+     "facts": [
+      "v-bygg"
+     ]
+    },
+    {
+     "field": "Organisering",
+     "title": "Se på nytt på hvor tjenestene skal ligge",
+     "gives": "Kan gi varig lavere utgifter og større fagmiljøer.",
+     "costs": "Folk i bygdene får lengre vei, og dere må gå tilbake på et vedtak.",
+     "facts": [
+      "v-struktur",
+      "v-juni"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvor skal de eldre få hjelp?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Administrasjonen vil samle langtidsplassene på færre steder. Heradsstyret sa i juni 2026 nei til å avvikle sykehjemmene i Granvin og på Vossestrand.",
+    "facts": [
+     "v-samle",
+     "v-juni"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bolig",
+     "title": "Gjør ledige plasser om til omsorgsboliger med bemanning",
+     "gives": "Kan gi et tilbud mellom hjemmet og sykehjemmet.",
+     "costs": "Ombygging koster, og boligene trenger ansatte.",
+     "facts": [
+      "v-trapp"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Bruk trygghetsteknologi og digital oppfølging hjemme",
+     "gives": "Kan gi flere en trygg hverdag hjemme.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "v-tekno"
+     ]
+    },
+    {
+     "field": "Fagfolk",
+     "title": "Samle langtidsplassene på færre steder",
+     "gives": "Kan gjøre det lettere å skaffe sykepleiere og bruke færre vikarer.",
+     "costs": "Beboere og pårørende i bygdene får lengre avstand.",
+     "facts": [
+      "v-samle"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvilke barnehager skal dere bygge først?",
+   "when": "Før byggingen starter i 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Rådmannen foreslo at det meste av pengene til Bolstad og Oppheim kommer i 2028, og til sentrum fra 2029.",
+    "facts": [
+     "v-bhg-inv"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Sett sentrum først, og bruk bygg dere har",
+     "gives": "Kan samle flere barn og ansatte og gi lavere lån.",
+     "costs": "Bygdene må vente på bedre lokaler.",
+     "facts": [
+      "v-bhg-inv",
+      "v-sentrum"
+     ]
+    },
+    {
+     "field": "Lokalsamfunn",
+     "title": "Bygg om skolene på Oppheim og Bolstad først",
+     "gives": "Kan gi familier i bygdene et trygt tilbud nær hjemmet.",
+     "costs": "Små barnehager er dyre i drift og sårbare når ansatte mangler.",
+     "facts": [
+      "v-felles-plan",
+      "v-bhg-sma"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke funnet heradsstyrets vedtak om budsjettet for 2027. Heradets budsjettside viser rådmannens forslag og partienes forslag, men ikke et vedtatt budsjett.",
+  "Rådmannen brukte statsbudsjettet fra oktober 2026. De fem partiene regnet med mer etter budsjettforliket på Stortinget."
+ ],
+ "own_facts": {
+  "v-tomt": {
+   "source": "v-innl",
+   "statement": "Rådmannen la fram heradets første budsjett og økonomiplan med negativt driftsresultat. Etter forutsetningene vil disposisjonsfondet være brukt opp i løpet av 2029.",
+   "quotes": [
+    "Dette er fyrste gong for Voss herad at det vert lagt fram budsjett og økonomiplan med eit negativt driftsresultat. Med dei føresetnadene som ligg til grunn i dag, og med dagens utviklingstakt, vil disposisjonsfondet vera oppbrukt i løpet av 2029."
+   ]
+  },
+  "v-mal": {
+   "source": "v-utv",
+   "statement": "Heradets minstemål for disposisjonsfondet er fem prosent av brutto driftsinntekter.",
+   "quotes": [
+    "Måltal | Minimum | Mål | Skildring",
+    "Disposisjonsfond i prosent av brutto driftsinntekter | 5 % | 7 %"
+   ]
+  },
+  "v-gjeld": {
+   "source": "v-utv",
+   "statement": "Forslaget viser en netto lånegjeld over heradets eget mål fra 2028.",
+   "quotes": [
+    "Netto lånegjeld i prosent av brutto driftsinntekter | Ikkje relevant | 65 %",
+    "Tabell | KOSTRA 2022 | KOSTRA 2023 | KOSTRA 2024 | KOSTRA 2025 | Budsjett 2026 | Økplan 2027 | Økplan 2028 | Økplan 2029 | Økplan 2030",
+    "Voss Herad | 52,7 % | 51,3 % | 46,5 % | 55,9 % | 60,8 % | 63,7 % | 67,8 % | 67,6 % | 68,8 %"
+   ]
+  },
+  "v-juni": {
+   "source": "v-plan",
+   "statement": "Heradsstyret vedtok 18. juni 2026 at flere tiltak ikke skal gjennomføres. Det gjelder å avvikle sykehjemmene i Granvin og på Vossestrand og barnehagene på Bolstad og Hauge. Hauge skal flytte til Oppheim når bygget der er klart.",
+   "quotes": [
+    "Ut av tiltakslista. Desse tiltaka vert IKKJE gjennomførte:",
+    "H1 | Avvikla sjukeheimar Granvin og Vossestrand",
+    "O6 | Avvikla Hauge bhg (barnehagen vert flytta til Oppheim etter bygg er klart)"
+   ]
+  },
+  "v-bygg": {
+   "source": "v-plan",
+   "statement": "Heradsstyret ba i juni 2026 om å se på salg av kommunale bygg. Engangsinntektene skal brukes til å redusere gjelden.",
+   "quotes": [
+    "Gjennomgang av bustadforvaltinga og auke potensialet for avhending av kommunale bygg. Nytte eingongsinntektene på å redusera gjeldsgrada."
+   ]
+  },
+  "v-felles-fond": {
+   "source": "v-felles",
+   "statement": "Høyre, INP, Frp, KrF og Sp foreslo å bruke om lag halvparten så mye av disposisjonsfondet i 2027 som rådmannen.",
+   "quotes": [
+    "Dette er eit fellesframlegg fremja av partia: H, INP, Frp, Krf og Sp",
+    "2027 2028 2029 2030 Innstilling Endring Mitt forslag",
+    "Bruk av disposisjonsfond -23 400 10 570 -12 830"
+   ]
+  },
+  "v-felles-inn": {
+   "source": "v-felles",
+   "statement": "De fem partiene la inn mer inntekt i 2027 fra salg av konsesjonskraft fordi kraftprisen har steget. De la også inn mer i frie inntekter etter budsjettforliket på Stortinget.",
+   "quotes": [
+    "Kraftprisen har gått vesentleg opp sidan rådmannen laga sitt framlegg til budsjett for 2027.",
+    "Budsjettforliket føreslår ei auke til primærkommunane i budsjettforhandlingane på Stortinget."
+   ]
+  },
+  "v-felles-nei": {
+   "source": "v-felles",
+   "statement": "De fem partiene ville ikke samle langtidsplasser fra Granvin og Vossestrand på Voss sjukeheim, og ikke avvikle barnehagene på Hauge og Bolstadøyri.",
+   "quotes": [
+    "Det inneber at me ikkje ønskjer å gjennomføra dei føreslåtte innsparingane knytte til samlokalisering av langtidsplassar frå Granvin og Vossestrand til Voss sjukeheim, nedlegging av kjøkkenet i Granvin eller avvikling av barnehagane på Hauge og Bolstadøyri."
+   ]
+  },
+  "v-felles-plan": {
+   "source": "v-felles",
+   "statement": "De fem partiene foreslo penger i 2027 til å planlegge ombygging av tidligere Oppheim skule og Rongen skule til barnehager. Målet er å ta dem i bruk i 2028.",
+   "quotes": [
+    "til å starta planlegginga av ombygging av tidlegare Oppheim skule til barnehage og aktivitetshus og Rongen skule på Bolstadøyri til barnehage med sikte på å ta i bruk bygga til barnehageåret 2028."
+   ]
+  },
+  "v-sentrum": {
+   "source": "v-felles",
+   "statement": "De fem partiene vil ha utredet en ny barnehage i sentrum, med vekt på å bruke bygg og anlegg som finnes.",
+   "quotes": [
+    "Administrasjonen vert beden om å greia ut alternative løysingar for etablering av ny sentrumsbarnehage, med særleg vekt på god ressursutnytting av eksisterande bygg, anlegg og uteområde."
+   ]
+  },
+  "v-integrering": {
+   "source": "v-hovud",
+   "statement": "Rådmannen budsjetterte med integreringstilskudd i 2027 og ventet en gradvis nedgang på om lag en firedel fram til 2030.",
+   "quotes": [
+    "Det er budsjettert med 34 mill.kr i integreringstilskot i 2027",
+    "Det er planlagt at integreringstilskot vil reduserast gradvis til 25 mill.kr i 2030."
+   ]
+  },
+  "v-ukraina-skole": {
+   "source": "v-skule",
+   "statement": "Rådmannen foreslo mindre penger til grunnskolen gjennom Ukraina-budsjettet. Kuttet vokser fram til 2029.",
+   "quotes": [
+    "Beskriving tiltak | Avdeling | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "UkrainabudsjettLenke åpnes i sprettoppvindu | Oppvekst | -1 600 | -4 500 | -7 000 | -7 000"
+   ]
+  },
+  "v-ukraina-barn": {
+   "source": "v-barn",
+   "statement": "Ukraina-budsjettet øker barne- og familietjenestene i 2027 og kutter dem fra 2028. Det største kuttet kommer fra 2029.",
+   "quotes": [
+    "Beskriving tiltak | Avdeling | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "UkrainabudsjettLenke åpnes i sprettoppvindu | Oppvekst | 1 000 | -1 402 | -13 402 | -13 402"
+   ]
+  },
+  "v-ukraina-sosial": {
+   "source": "v-sosial",
+   "statement": "Ukraina-budsjettet kutter sosialtjenestene. Kuttene er større fra 2028 enn i 2027.",
+   "quotes": [
+    "Beskriving tiltak | Avdeling | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "UkrainabudsjettLenke åpnes i sprettoppvindu | Helse og omsorg | -1 855 | -5 873 | -5 873 | -5 873"
+   ]
+  },
+  "v-legevakt": {
+   "source": "v-helse",
+   "statement": "Den interkommunale legevakten skulle flytte til sjukeheimen. Saken er satt på vent fordi sykehuset har utsatt sin utbygging.",
+   "quotes": [
+    "På bakgrunn av sjukehuset sine planar skulle IKL (interkommunal legevakt) flyttast til sjukeheimen.",
+    "På bakgrunn av endringane i sjukehuset sine planar er denne saka sett på vent."
+   ]
+  },
+  "v-legevakt-inv": {
+   "source": "v-helse",
+   "statement": "Rådmannen foreslo en investering i Voss interkommunale legevakt i 2030.",
+   "quotes": [
+    "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Voss interkommunale legevakt (IKL)Lenke åpnes i sprettoppvindu | 0 | 0 | 0 | 10 000 | 10 000"
+   ]
+  },
+  "v-hagahaugen": {
+   "source": "v-bhg",
+   "statement": "Rådmannen foreslo å avvikle Hagahaugen barnehage, med innsparing fra 2027.",
+   "quotes": [
+    "Beskriving tiltak | Avdeling | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Avvikla Hagahaugen barnehageLenke åpnes i sprettoppvindu | Oppvekst | -1 800 | -2 700 | -3 500 | -3 500"
+   ]
+  },
+  "v-sommar": {
+   "source": "v-bhg",
+   "statement": "Rådmannen foreslo å øke sommerstengingen i kommunale barnehager til tre uker.",
+   "quotes": [
+    "Beskriving tiltak | Avdeling | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Auka tal veker sommarstengt i kommunale barnehagar til 3 vekerLenke åpnes i sprettoppvindu | Oppvekst | -1 400 | -1 400 | -2 100 | -2 100"
+   ]
+  },
+  "v-bhg-inv": {
+   "source": "v-bhg",
+   "statement": "Rådmannen foreslo penger til barnehager på Bolstad og Oppheim i 2028. Barnehagen i sentrum får litt i 2027 og det meste i 2029 og 2030.",
+   "quotes": [
+    "Etablering barnehage BolstadLenke åpnes i sprettoppvindu | 0 | 15 000 | 0 | 0 | 15 000",
+    "Etablering barnehage OppheimLenke åpnes i sprettoppvindu | 0 | 19 000 | 0 | 0 | 19 000",
+    "Ny barnehage Voss sentrumLenke åpnes i sprettoppvindu | 2 000 | 0 | 30 000 | 30 000 | 62 000"
+   ]
+  },
+  "v-bhg-sma": {
+   "source": "v-bhg",
+   "statement": "Budsjettdokumentet sier at mange av barnehagene er små, dyre å drive og stadig vanskeligere å bemanne.",
+   "quotes": [
+    "Små barnehagar er kostbare å driva, i tillegg til at det visar seg å vera meir og meir krevjande å bemanna alle barnehagane etter norm."
+   ]
+  },
+  "v-tertial": {
+   "source": "v-tert",
+   "statement": "Rådmannen ventet etter andre tertial 2026 at tjenestene ville bruke mer enn budsjettert. Balansen skyldtes i hovedsak ekstraordinære sentrale inntekter og lavere pensjonskostnader.",
+   "quotes": [
+    "Prognosen for tenesteområda syner eit samla meirforbruk på om lag 12 mill.kr samanlikna med regulert budsjett.",
+    "At økonomien likevel er i balanse skuldast i hovudsak ekstraordinære sentrale inntekter og lågare pensjonskostnader enn føresett."
+   ]
+  },
+  "v-ipluss": {
+   "source": "v-tert",
+   "statement": "Rådmannen vurderer at mulige tiltak i omstillingsprosjektet i stor grad er gjennomført, og ville råde heradsstyret til å avslutte det.",
+   "quotes": [
+    "Rådmannen vurderer no at moglege tiltak i stor grad er realisert, og vil i eiga sak til heradsstyret tilrå at prosjektet vert avslutta."
+   ]
+  },
+  "v-kraft": {
+   "source": "v-hovud",
+   "statement": "Rådmannen mener at kraftinntekter i stor grad bør brukes til engangsutgifter og investeringer.",
+   "quotes": [
+    "Kraftinntekter gjev Voss herad eit ekstra handlingsrom som i stor grad bør nyttast til eingongsutgifter og finansiering av investeringar."
+   ]
+  },
+  "v-ekstern": {
+   "source": "v-omsorg",
+   "statement": "Den største enkeltposten som øker omsorgsbudsjettet i 2027, gjelder flere brukere med behov for heldøgns omsorg fra eksterne.",
+   "quotes": [
+    "Beskriving tiltak | Avdeling | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Fleire brukarar med behov for heildøgnsomsorgstilbod gitt av eksterneLenke åpnes i sprettoppvindu | Helse og omsorg | 24 000 | 10 000 | 10 000 | 10 000"
+   ]
+  },
+  "v-samle": {
+   "source": "v-omsorg",
+   "statement": "Administrasjonen mener det er nødvendig å samle langtidsplassene i færre institusjoner. Den viser til fagmiljø, rekruttering og mindre sårbar drift.",
+   "quotes": [
+    "Administrasjonen vurderer det som nødvendig å samle langtidsplassar i færre og meir robuste institusjonar, hovudsakleg ved Aust og Vest."
+   ]
+  },
+  "v-trapp": {
+   "source": "v-omsorg",
+   "statement": "Budsjettdokumentet sier at omsorgsboliger med bemanning kan redusere behovet for institusjonsplasser. Noen institusjoner har mye ledig plass.",
+   "quotes": [
+    "Bemanna omsorgsbustader får ei særleg viktig rolle i denne modellen, då dei kan redusere behovet for institusjonsplassar",
+    "heradet har betydeleg ledig kapasitet i enkelte institusjonar"
+   ]
+  },
+  "v-tekno": {
+   "source": "v-omsorg",
+   "statement": "Budsjettdokumentet peker på digital hjemmeoppfølging, medisindispensere og trygghetsteknologi i omsorgen.",
+   "quotes": [
+    "Dette omfattar mellom anna digital heimeoppfølging, medisindispenser, tryggleiksteknologi og digitale arbeidsverktøy i tenestene."
+   ]
+  },
+  "v-skatt": {
+   "source": "v-hovud",
+   "statement": "Satsen for eiendomsskatt på boliger og fritidsboliger økte fra 2026. Rådmannen foreslo å sette den litt ned for å unngå at inntekten blir høyere enn planlagt.",
+   "quotes": [
+    "Eigedomsskatt for bustad og fritidsbustad vart auka frå 2,1 til 3,1 promille frå 2026",
+    "I økonomiplan 2027-2030 tilrår rådmannen å setje ned promillesats for å unngå at auken i eigedomsskatten vert høgare enn 20 mill.kr."
+   ]
+  },
+  "v-struktur": {
+   "source": "v-innl",
+   "statement": "Rådmannen mener at heradet i framtiden også må se på hvor tjenestene leveres.",
+   "quotes": [
+    "I framtida må dette også inkludere struktur på kvar me leverer tenestene våre."
+   ]
+  }
+ },
+ "own_sources": {
+  "v-innl": {
+   "publisher": "Voss herad",
+   "title": "Rådmannens forslag til budsjett 2027 og økonomiplan 2027–2030: Innledning, 23. oktober 2026",
+   "url": "https://pub.framsikt.net/2027/voss/bm-2027-budsjett_2027_og_okonomiplan_2027-2030#/generic/summary/369e16ea-283d-42df-b426-60396679f3e9-cn",
+   "read_on": "2026-12-30"
+  },
+  "v-utv": {
+   "publisher": "Voss herad",
+   "title": "Rådmannens forslag til budsjett 2027: Økonomisk utvikling i planperioden",
+   "url": "https://pub.framsikt.net/2027/voss/bm-2027-budsjett_2027_og_okonomiplan_2027-2030#/generic/summary/prfrev",
+   "read_on": "2026-12-30"
+  },
+  "v-hovud": {
+   "publisher": "Voss herad",
+   "title": "Rådmannens forslag til budsjett 2027: Hovedtallene",
+   "url": "https://pub.framsikt.net/2027/voss/bm-2027-budsjett_2027_og_okonomiplan_2027-2030#/generic/summary/budsum",
+   "read_on": "2026-12-30"
+  },
+  "v-skule": {
+   "publisher": "Voss herad",
+   "title": "Rådmannens forslag til budsjett 2027: Grunnskole",
+   "url": "https://pub.framsikt.net/2027/voss/bm-2027-budsjett_2027_og_okonomiplan_2027-2030#/budsa/orgstructuremain/2",
+   "read_on": "2026-12-30"
+  },
+  "v-bhg": {
+   "publisher": "Voss herad",
+   "title": "Rådmannens forslag til budsjett 2027: Barnehage",
+   "url": "https://pub.framsikt.net/2027/voss/bm-2027-budsjett_2027_og_okonomiplan_2027-2030#/budsa/orgstructuremain/3",
+   "read_on": "2026-12-30"
+  },
+  "v-barn": {
+   "publisher": "Voss herad",
+   "title": "Rådmannens forslag til budsjett 2027: Barne- og familietjenester",
+   "url": "https://pub.framsikt.net/2027/voss/bm-2027-budsjett_2027_og_okonomiplan_2027-2030#/budsa/orgstructuremain/4",
+   "read_on": "2026-12-30"
+  },
+  "v-helse": {
+   "publisher": "Voss herad",
+   "title": "Rådmannens forslag til budsjett 2027: Helse",
+   "url": "https://pub.framsikt.net/2027/voss/bm-2027-budsjett_2027_og_okonomiplan_2027-2030#/budsa/orgstructuremain/6",
+   "read_on": "2026-12-30"
+  },
+  "v-omsorg": {
+   "publisher": "Voss herad",
+   "title": "Rådmannens forslag til budsjett 2027: Omsorg",
+   "url": "https://pub.framsikt.net/2027/voss/bm-2027-budsjett_2027_og_okonomiplan_2027-2030#/budsa/orgstructuremain/7",
+   "read_on": "2026-12-30"
+  },
+  "v-sosial": {
+   "publisher": "Voss herad",
+   "title": "Rådmannens forslag til budsjett 2027: Sosialtjenester",
+   "url": "https://pub.framsikt.net/2027/voss/bm-2027-budsjett_2027_og_okonomiplan_2027-2030#/budsa/orgstructuremain/8",
+   "read_on": "2026-12-30"
+  },
+  "v-plan": {
+   "publisher": "Voss herad",
+   "title": "Retningsgivende økonomiplan 2027–2030, med heradsstyrets vedtak 18. juni 2026",
+   "url": "https://pub.framsikt.net/2027/voss/bm-2027-strategisk_okonomiplan_2027_til_2030#/generic/summary/budprp",
+   "read_on": "2026-12-30"
+  },
+  "v-felles": {
+   "publisher": "Voss herad",
+   "title": "Fellesforslag til budsjett 2027 fra H, INP, Frp, KrF og Sp, desember 2026",
+   "url": "https://pub.framsikt.net/2027/voss/ps-2027-fellesframlegg,_årsbudsjett_2027_og_økonomiplan_20/#/polsim/politicalsimulation/",
+   "read_on": "2026-12-30"
+  },
+  "v-tert": {
+   "publisher": "Voss herad",
+   "title": "Rapport for andre tertial 2026: Innledning og sammendrag",
+   "url": "https://pub.framsikt.net/2026/voss/mr-202608-andre_tertial_2026#/generic/summary/97a0486c-1dbc-4938-b8ca-c11572ce200e-cn",
+   "read_on": "2026-12-30"
+  }
+ }
+}

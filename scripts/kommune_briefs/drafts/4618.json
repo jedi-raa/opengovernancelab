@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "council",
  "written_on": "2026-12-30",
  "generated_by": {
@@ -35,15 +35,16 @@
   },
   {
    "kind": "analyse",
-   "text": "Planen har innsparinger fra 2028 som krever endringer i tjenestene. Rådmannen nevner skolene vest for Sørfjorden, men peker ikke ut steder. Det må dere velge.",
+   "text": "Planen har innsparinger fra 2028 som krever endringer i tjenestene. Rådmannen nevner skolene vest for Sørfjorden, men peker ikke ut steder.",
    "facts": [
-    "k-struktur"
+    "k-struktur",
+    "k-skole"
    ]
   }
  ],
  "changes": [
   {
-   "title": "Gjelda passerer kommunens egen grense",
+   "title": "Planen lar gjelda passere kommunens egen grense",
    "when": "Fra 2028",
    "status": "vedtatt",
    "until": null,
@@ -57,7 +58,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Gjelda var {key:net_loan_debt:2025} prosent av inntektene i 2025, lavere enn i landet. Rentene og avdragene må betales av driften.",
+    "text": "Gjelda var {key:net_loan_debt:2025} prosent av inntektene i 2025, lavere enn i landet. Renter og avdrag øker i planen fram til 2030.",
     "facts": [
      "key:net_loan_debt:2025",
      "land:net_loan_debt:2025",
@@ -73,7 +74,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Sektoren tar ned faste stillinger fra 2026 til 2027. Samtidig utredes en felles skole for Hauso og Vikebygd. Kommunestyret skal etter planen behandle saken i juni 2027. Ingenting er bestemt om skolene.",
+    "text": "Sektoren tar ned faste stillinger fra 2026 til 2027. Samtidig utredes en felles skole for Hauso og Vikebygd. Kommunestyret skal etter planen behandle saken i juni 2027. Kommunestyret har ikke tatt stilling.",
     "facts": [
      "k-arsverk",
      "k-skole"
@@ -81,7 +82,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "SSB venter {diff:6-15:2026:2030} færre barn fra 6 til 15 år i 2030 enn i 2026. Kommunestyret sa at stillinger ute i tjenestene bare skal bort når tjenestene naturlig tilpasses. Da kan det ta tid å spare.",
+    "text": "SSB venter {diff:6-15:2026:2030} færre barn fra 6 til 15 år i 2030 enn i 2026. Kommunestyret sa at stillinger ute i tjenestene bare skal bort når tjenestene naturlig tilpasses.",
     "facts": [
      "diff:6-15:2026:2030",
      "k-naturlig"
@@ -102,29 +103,29 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Budsjettet har en ny linje for lokale skatter alt fra 2027. Vi leser det som turistskatten. Blir den forsinket, mangler dere disse pengene.",
+    "text": "Planer, forskrifter og godkjenninger må på plass først. Det er usikkert når pengene kommer.",
     "facts": [
-     "k-turist",
-     "k-turistpenger"
+     "k-turist"
     ]
    }
   }
  ],
  "patterns": [
   {
-   "title": "Strømsalget dekker over for høye utgifter",
+   "title": "Kraftinntekter dekker for høyt forbruk",
    "kind": "analyse",
-   "text": "I 2026 ventet kommunen langt mer fra salg av kraft enn budsjettert. Det dekket inn for høyt forbruk, særlig i helse og omsorg og administrasjonen. Rådmannen vil gjøre kommunen mindre avhengig av kraftpenger.",
+   "text": "I 2026 ventet kommunen langt mer fra salg av kraft enn budsjettert. Det var ventet å dekke for høyt forbruk i driften, blant annet i helse og omsorg. Rådmannen vil gjøre kommunen mindre avhengig av kraftpenger. Også eiendomsskatten er usikker: Kommunen ble i 2026 dømt til å betale motpartens sakskostnader i en sak om hvordan eiendom verdsettes, og har anket.",
    "facts": [
     "k-kraft",
     "k-q3",
-    "k-avhengig"
+    "k-avhengig",
+    "k-skattesak"
    ]
   },
   {
-   "title": "Penger til sykehjem mens en avdeling står tom",
+   "title": "Penger til sykehjem mens en avdeling ikke er åpnet",
    "kind": "analyse",
-   "text": "En avdeling på Eide helsetun er ikke åpnet, og få venter på plass. Samtidig har planen penger til å bygge om og på Bråvolltunet. SSB venter {pop:80+:2040} innbyggere på 80 år og eldre i 2040, mot {pop:80+:2026} i 2026. Plassene kan trengs senere, men først må dere ha nok ansatte.",
+   "text": "En avdeling på Eide helsetun er ikke åpnet, og få ventet på plass i oktober 2026. Planen er å åpne den innen 2030. Samtidig har planen penger til å bygge om og på Bråvolltunet. SSB venter {pop:80+:2040} innbyggere på 80 år og eldre i 2040, mot {pop:80+:2026} i 2026. Plassene kan trengs senere, men først må dere ha nok ansatte.",
    "facts": [
     "k-tom",
     "k-bravoll",
@@ -134,7 +135,7 @@
    ]
   },
   {
-   "title": "Mye vann lekker ut, og det ble satt av mindre penger",
+   "title": "Mye vann lekker ut, og det ble satt av mindre enn foreslått",
    "kind": "analyse",
    "text": "Andelen vann som lekker ut, er høyere enn i landet, og økte i 2025. Kommunestyret satte av mindre til vann og avløp fram til 2030 enn formannskapet foreslo. Da kan det ta lengre tid å nå kommunens eget mål om lekkasjer.",
    "facts": [
@@ -151,7 +152,7 @@
    "when": "Før budsjettet for 2028",
    "why": {
     "kind": "analyse",
-    "text": "Innsparingene er lagt inn i planen, men ikke fordelt på steder. Skolesaken kommer i juni 2027. Se den sammen med resten av kuttene.",
+    "text": "Innsparingene er lagt inn i planen, men ikke fordelt på steder. Skolesaken kommer etter planen i juni 2027.",
     "facts": [
      "k-struktur",
      "k-skole"
@@ -238,7 +239,7 @@
      "field": "Forebygging",
      "title": "Start forebyggende hjemmebesøk hos eldre",
      "gives": "Kan oppdage behov tidlig og utsette behovet for mer hjelp.",
-     "costs": "Krever fagfolk nå. Tilbudet er vedtatt, men ikke startet fordi folk mangler.",
+     "costs": "Tilbudet er vedtatt, men ikke startet fordi kapasiteten mangler.",
      "facts": [
       "k-besok",
       "k-besokstopp"
@@ -259,7 +260,7 @@
  "unsure": [
   "Teksten om økonomien i den vedtatte planen er ikke oppdatert etter vedtaket. Noen tall der er andre enn i tabellene. Vi har brukt tabellene.",
   "Vi vet ikke om planen regner med overskuddet som kommunen ventet for 2026. Gjør den ikke det, kan fondet bli større.",
-  "Skoleutredningen er ikke ferdig. Vi vet ikke hva en felles skole vil koste eller spare."
+  "Budsjettet har en ny linje med navnet «Lokale skatter» fra 2027. Vi har ikke funnet forklart hva den gjelder."
  ],
  "own_facts": {
   "k-vedtak": {
@@ -365,17 +366,10 @@
   },
   "k-turist": {
    "source": "s-verbal",
-   "statement": "Kommunestyret vedtok å innføre turistskatt i løpet av 2027. En sak skal legges fram innen utgangen av mars 2027.",
+   "statement": "Kommunestyret vedtok å innføre turistskatt i løpet av 2027. En sak skal legges fram innen utgangen av mars 2027. Det trengs planer, forskrifter og godkjenninger.",
    "quotes": [
-    "Ullensvang kommune skal innføra turistskatt (besøksbidrag) så snart som råd, og i løpet av 2027. Det skal leggjast fram ei politisk sak innan utgangen av mars 2027."
-   ]
-  },
-  "k-turistpenger": {
-   "source": "s-finans",
-   "statement": "Budsjettet har inntekter fra lokale skatter fra 2027, som ikke fantes i 2026.",
-   "quotes": [
-    "Beløp i 1000\n | Rekneskap 2025 | Budsjett 2026 | Rev.budsjett 2026 | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
-    "Lokale skatter | 0 | 0 | 0 | -4 000 | -7 000 | -7 000 | -7 000"
+    "Ullensvang kommune skal innføra turistskatt (besøksbidrag) så snart som råd, og i løpet av 2027. Det skal leggjast fram ei politisk sak innan utgangen av mars 2027.",
+    "Administrasjonen skal prioritera arbeidet med nødvendige planar, forskrifter og godkjenningar, slik at ordninga kan setjast i verk så snart som mogleg."
    ]
   },
   "k-kraft": {
@@ -387,7 +381,7 @@
   },
   "k-q3": {
    "source": "s-q3",
-   "statement": "Uventet høye inntekter dekket inn for høyt forbruk i driften i 2026, særlig i helse og omsorg og administrasjonen.",
+   "statement": "Uventet høye inntekter var i 2026 ventet å dekke for høyt forbruk i driften, blant annet i helse og omsorg.",
    "quotes": [
     "Positiv prognose kjem av uventa høge inntekter, som dekkar inn meirforbruk i drifta.",
     "Oversikta viser eit venta meirforbruk særleg i sektorane Helse og omsorg og sentraladministrasjonen."
@@ -395,10 +389,11 @@
   },
   "k-tom": {
    "source": "s-helse",
-   "statement": "En avdeling på Eide helsetun er ikke åpnet. Sykehjemmene hadde god dekning og få på venteliste i oktober 2026.",
+   "statement": "En avdeling på Eide helsetun er ikke åpnet. Sykehjemmene hadde god dekning og få på venteliste i oktober 2026. Siste avdeling skal etter planen åpnes i perioden 2027 til 2030.",
    "quotes": [
     "Ved Eide helsetun står éi avdeling framleis uopna.",
-    "Sjukeheimane har per oktober 2026 god dekning av institusjonsplassar og få personar på venteliste."
+    "Sjukeheimane har per oktober 2026 god dekning av institusjonsplassar og få personar på venteliste.",
+    "opning av siste avdeling ved Eide helsetun"
    ]
   },
   "k-folk": {
@@ -505,6 +500,14 @@
    "quotes": [
     "Aktivitetane ved Eide Helsetun er ferdig og avslutta. No er det Bokko bu- og behandling som er neste steg."
    ]
+  },
+  "k-skattesak": {
+   "source": "s-q3v",
+   "statement": "Kommunen må etter en dom fra tingretten i oktober 2026 betale motpartens sakskostnader. Saken gjelder hvordan eiendom verdsettes når eiendomsskatten regnes ut. Kommunen har anket.",
+   "quotes": [
+    "Saka gjeld metode for verdsetjing av eigedom i samband med eigedomsskatt.",
+    "Kommunen har anka dommen, for å få ein avklart praksis på området."
+   ]
   }
  },
  "own_sources": {
@@ -542,12 +545,6 @@
    "publisher": "Ullensvang kommune",
    "title": "Økonomiplan 2027–2030 og budsjett 2027, kommunestyrets vedtak: investeringene",
    "url": "https://pub.framsikt.net/2027/ullensvang/bm-2027-kommunestyret_sitt_vedtak_27-30#/generic/summary/investmentplan",
-   "read_on": "2026-12-30"
-  },
-  "s-finans": {
-   "publisher": "Ullensvang kommune",
-   "title": "Økonomiplan 2027–2030 og budsjett 2027, kommunestyrets vedtak: finans",
-   "url": "https://pub.framsikt.net/2027/ullensvang/bm-2027-kommunestyret_sitt_vedtak_27-30#/budsa/orgstructuremain/90",
    "read_on": "2026-12-30"
   },
   "s-oppvekst": {
@@ -590,6 +587,12 @@
    "publisher": "Ullensvang kommune",
    "title": "Offentlig ettersyn av reguleringsplan for Beredskapshus Odda",
    "url": "https://ullensvang.kommune.no/aktuelt/offentleg-ettersyn-av-reguleringsplan-beredskapshus-odda.8061.aspx",
+   "read_on": "2026-12-30"
+  },
+  "s-q3v": {
+   "publisher": "Ullensvang kommune",
+   "title": "Økonomirapport for tredje kvartal 2026: innstilling til vedtak",
+   "url": "https://pub.framsikt.net/2026/ullensvang/mr-202609-okonomirapport_q3#/generic/summary/decisions",
    "read_on": "2026-12-30"
   }
  }

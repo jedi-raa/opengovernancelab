@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "older",
  "council_unread": {
   "read": "økonomiplanen som kommunestyret vedtok i desember 2025, og årsmeldingen for 2025",
@@ -12,7 +12,7 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Tysnes planla å bruke over halvparten av sparepengene innen 2029. Innleide vikarer koster mye.",
+  "text": "Tysnes planla å bruke over halvparten av sparepengene innen 2029. Innleie kostet mye i 2025.",
   "facts": [
    "t-fond",
    "t-innleie"
@@ -56,7 +56,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Økonomiplanen fra desember 2025 hadde minus i 2027 og 2029 og et lite overskudd i 2028. Minus skal dekkes av fondet.",
+    "text": "Økonomiplanen fra desember 2025 hadde minus i 2027 og 2029 og overskudd i 2028. Minus skal dekkes av fondet.",
     "facts": [
      "t-minus",
      "t-bruk"
@@ -119,7 +119,7 @@
   {
    "title": "Penger til velferdsteknologi ble ikke brukt",
    "kind": "analyse",
-   "text": "Økonomiplanen sier at velferdsteknologi blir avgjørende i pleie og omsorg. Kommunen fikk midler til dette i 2024 og 2025, men kom ikke i gang fordi den manglet folk. Samtidig kostet innleide i helse og omsorg flere titalls millioner i 2025.",
+   "text": "Økonomiplanen sier at velferdsteknologi blir avgjørende i pleie og omsorg. Kommunen fikk midler til dette i 2024 og 2025, men kom ikke i gang fordi den manglet ressurser. Samtidig kostet innleide i helse og omsorg over tjue millioner kroner i 2025.",
    "facts": [
     "t-tekviktig",
     "t-tekubrukt",
@@ -127,9 +127,9 @@
    ]
   },
   {
-   "title": "Uggdal fikk kokevarsel etter at vannanlegget ble utsatt",
+   "title": "Vannet i Uggdal: utsatt anlegg og et kokevarsel",
    "kind": "analyse",
-   "text": "Kommunestyret skjøv nytt renseanlegg og høydebasseng i Uggdal et år, i påvente av en plan for vannet. Sommeren 2026 måtte abonnenter i Uggdal koke vannet en periode. Vi vet ikke årsaken, eller om utsettelsen hadde noe å si.",
+   "text": "Kommunestyret skjøv nytt renseanlegg og høydebasseng i Uggdal et år, i påvente av en plan for vannet. I juli 2026 opphevet kommunen et kokevarsel for abonnenter i Uggdal. Vi vet ikke årsaken, eller om utsettelsen hadde noe å si.",
    "facts": [
     "t-vannutsatt",
     "t-koke"
@@ -138,12 +138,11 @@
   {
    "title": "Pengene fra havbruk svinger fra år til år",
    "kind": "analyse",
-   "text": "Nye tillatelser selges annethvert år, så inntektene til kommunen varierer. I 2025 var det ikke salg, og da var netto driftsresultat {key:net_operating_result:2025} prosent. Planen har minus i 2027 og 2029. Kommunedirektøren kalte det risikofylt å basere seg på havbrukspenger.",
+   "text": "Nye tillatelser selges annethvert år, så inntektene til kommunen varierer. I 2025 var det ikke salg. Planen har minus i 2027 og 2029. Kommunedirektøren kalte det risikofylt å basere seg på havbrukspenger.",
    "facts": [
     "t-havbruk",
     "t-havrisiko",
     "t-ikkesalg",
-    "key:net_operating_result:2025",
     "t-minus"
    ]
   }
@@ -176,7 +175,7 @@
      "field": "Arbeid",
      "title": "Gjør en del av innleien om til faste stillinger med felles vikarer",
      "gives": "Kan gi kjente ansatte og lavere utgifter.",
-     "costs": "Det er krevende å få folk, særlig til helg.",
+     "costs": "Kommunen skriver selv at det er krevende å få folk.",
      "facts": [
       "t-innleie",
       "t-helg"
@@ -373,7 +372,7 @@
   },
   "t-innleie": {
    "source": "s-aar",
-   "statement": "Innleide på omsorgssenteret, i åpen omsorg og på legekontoret kostet flere titalls millioner i 2025.",
+   "statement": "Innleide på omsorgssenteret, i åpen omsorg og på legekontoret kostet over tjue millioner kroner i 2025.",
    "quotes": [
     "me leiger inn mykje eksternt personell på omsorgssenteret og open omsorg samt legekontoret for å fylle turnusen. Samla innleige på desse områda vart 21,5 mill.kr i 2025."
    ]
@@ -387,7 +386,7 @@
   },
   "t-helg": {
    "source": "s-aar",
-   "statement": "Kommunen skriver at det er krevende å få folk til hjemmetjenesten og til helgestillinger.",
+   "statement": "Kommunen skriver at det er krevende å få folk til hjemmetjenesten, og til helgestillinger i et bofellesskap.",
    "quotes": [
     "Rekruttering er krevjande, og tenesta har måtta leige inn eksterne vikarar.",
     "rekruttering til helgestillingar er framleis utfordrande"
