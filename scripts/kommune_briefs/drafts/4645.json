@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "formannskapets framlegg til budsjett for 2027 og økonomiplan 2027–2030",
@@ -17,7 +17,7 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "Kommunestyret skulle behandle budsjettet for 2027 den 16. desember 2026. Vi har ikke fått lest vedtaket. Teksten bygger på formannskapets forslag fra 24. november.",
+   "text": "Kommunestyret skulle behandle budsjettet for 2027 den 16. desember 2026. Vi har ikke fått lest vedtaket. Teksten bygger på formannskapets forslag, som ble lagt ut 24. november.",
    "facts": [
     "mote"
    ]
@@ -35,7 +35,7 @@
   },
   {
    "kind": "analyse",
-   "text": "I 2027 bør dere avklare hva dere gjør hvis pengene fra Havbruksfondet blir mindre enn ventet. Avklar også hvordan omsorgen kan flyttes til hjemmet, og hvilket tilbud barna på Atløy og i Gjelsvik skal ha.",
+   "text": "I 2027 bør dere avklare hva dere gjør hvis pengene fra Havbruksfondet blir mindre enn ventet. Avklar også hvordan omsorgen kan flyttes til hjemmet, og hvilket fritidstilbud barna på Atløy og i Gjelsvik skal ha.",
    "facts": [
     "havb",
     "plass",
@@ -52,7 +52,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Budsjettforslaget kutter om lag ti årsverk, omtrent likt fordelt mellom barnehage og skole. Kommunen skriver at den heller ikke klarer å tilby fritidstilbud hele onsdagen på Atløy og i Gjelsvik fra høsten.",
+    "text": "Budsjettforslaget kutter om lag ti årsverk, omtrent likt fordelt mellom barnehage og skole. Kommunen begrunner det med færre barn og elever. Den skriver også at den fra høsten 2027 ikke klarer å tilby fritidstilbud hele onsdagen i Gjelsvik og på Atløy. På Atløy kan onsdagstilbudet falle helt bort.",
     "facts": [
      "oppv",
      "onsdag"
@@ -60,7 +60,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Budsjettet har ikke rom for uforutsette tiltak. Avklar hva dere gjør hvis et barn trenger mer hjelp.",
+    "text": "Budsjettet for oppvekst har ikke rom for uforutsette tiltak. Avklar hva dere gjør hvis et barn trenger mer hjelp.",
     "facts": [
      "stramt",
      "oppv"
@@ -102,7 +102,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Askvoll hadde {pop:all:2026} innbyggere i 2026. Se svaret sammen med deres egen strategi for helse og omsorg.",
+    "text": "Askvoll hadde {pop:all:2026} innbyggere i 2026. Se svaret sammen med deres eget forslag til strategi for helse og omsorg.",
     "facts": [
      "pop:all:2026",
      "nou12",
@@ -116,16 +116,17 @@
   {
    "title": "Den nye bufferen hviler på usikre penger",
    "kind": "analyse",
-   "text": "Planen har store overskudd i 2028 og 2030. I de samme årene venter kommunen utbetalinger fra Havbruksfondet som er større enn hele overskuddet. Kommunen skriver at prognosen er veldig usikker. I 2027 viser planen et lite minus. Fondet var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet.",
+   "text": "Planen har store overskudd i 2028 og 2030. I de samme årene venter kommunen utbetalinger fra Havbruksfondet som er større enn hele overskuddet. Kommunen skriver at prognosen er veldig usikker. I 2027 viser planen et lite minus, mens kommunestyrets mål er minst null. Disposisjonsfondet var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet.",
    "facts": [
     "res",
     "havb",
+    "mal",
     "key:free_reserve:2025",
     "land:free_reserve:2025"
    ]
   },
   {
-   "title": "Mange plasser, men få å ansette",
+   "title": "Mange institusjonsplasser, men for få fast ansatte",
    "kind": "analyse",
    "text": "Andelen på 80 år og eldre som bor på institusjon, var i 2025 høyere enn i landet og høyere enn i 2024. SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. I samme tid venter SSB {diff:19-66:2026:2030} færre i alderen 19 til 66 år. Kommunen skriver at den mangler fast personell i helse og omsorg.",
    "facts": [
@@ -137,9 +138,9 @@
    ]
   },
   {
-   "title": "Innbyggerne betaler mye for vann som lekker ut",
+   "title": "Høyt vanngebyr og mye vann som lekker ut",
    "kind": "analyse",
-   "text": "I 2025 lakk en større andel av vannet ut enn i landet, og vanngebyret var høyere. En mindre andel av ledningene ble fornyet. Kommunen skriver at mange anlegg er gamle, og at den vil arbeide mer med vanntapet i 2027.",
+   "text": "I 2025 lakk en større andel av vannet ut enn i landet, og vanngebyret var høyere. En mindre andel av ledningene ble fornyet enn i landet. Kommunen skriver at mange anlegg er gamle, og at den vil arbeide mer med vanntapet i 2027.",
    "facts": [
     "lekk",
     "vanngebyr",
@@ -155,7 +156,7 @@
    "when": "Før budsjettet for 2028",
    "why": {
     "kind": "analyse",
-    "text": "Kommunen venter ikke å nå målet for fondet før i 2030. Kommunestyret har vedtatt at netto lånegjeld ikke skal øke. Tabellen i forslaget viser likevel at den langsiktige gjelden øker hvert år.",
+    "text": "Kommunen venter ikke å nå målet for fondet før i 2030. Kommunestyret har vedtatt at netto lånegjeld ikke skal øke. I tabellen øker den langsiktige gjelden hvert år. Avklar om det bryter med vedtaket.",
     "facts": [
      "fmal",
      "gjeld",
@@ -167,11 +168,12 @@
      "field": "Økonomi",
      "title": "Bestem på forhånd hvilke lån og tiltak som skal vente",
      "gives": "Kan gi ro om driften og bremse gjelden.",
-     "costs": "Slitte anlegg kan bli stående lenger.",
+     "costs": "Slitte anlegg kan bli stående lenger. Kommunen skriver alt at forsvarlig veidrift blir svært krevende i 2027.",
      "facts": [
       "havb",
       "slitt",
-      "gjeld"
+      "gjeld",
+      "veg"
      ]
     },
     {
@@ -210,15 +212,6 @@
      ]
     },
     {
-     "field": "Bolig",
-     "title": "Legg til rette for flere boliger nær tjenestene",
-     "gives": "Kan gjøre at flere klarer seg lenger uten plass på institusjon.",
-     "costs": "Det tar tid å bygge, og noen må ta risikoen.",
-     "facts": [
-      "bolig"
-     ]
-    },
-    {
      "field": "Arbeid",
      "title": "Styrk hjemmetjenesten før plassene tas bort",
      "gives": "Kan gi tryggere overgang for brukere og pårørende.",
@@ -232,23 +225,21 @@
    ]
   },
   {
-   "title": "Hvilket tilbud skal barna på Atløy og i Gjelsvik ha?",
+   "title": "Hvilket fritidstilbud skal barna på Atløy og i Gjelsvik ha?",
    "when": "Før høsten 2027",
    "why": {
     "kind": "analyse",
-    "text": "Formannskapet ba om en ny utredning av en mulig nedlegging av fritidstilbudet på Atløy. SSB venter {pop:6-15:2030} barn fra 6 til 15 år i Askvoll i 2030, mot {pop:6-15:2026} i 2026.",
+    "text": "Formannskapet ba om en ny utredning av en mulig nedlegging av fritidstilbudet på Atløy.",
     "facts": [
      "atloy",
-     "onsdag",
-     "pop:6-15:2030",
-     "pop:6-15:2026"
+     "onsdag"
     ]
    },
    "options": [
     {
      "field": "Frivillighet",
      "title": "Lag et onsdagstilbud sammen med lag og foreldre",
-     "gives": "Kan gi barna et sted å være når kommunen ikke har nok ansatte.",
+     "gives": "Kan gi barna et sted å være når kommunen ikke har tilbud hele dagen.",
      "costs": "Tilbudet blir sårbart hvis noen få ildsjeler slutter.",
      "facts": [
       "onsdag",
@@ -256,12 +247,13 @@
      ]
     },
     {
-     "field": "Samferdsel",
-     "title": "Planlegg barnehage og skole på nytt til brua er ferdig",
-     "gives": "Kan gi bedre bruk av plasser og ansatte på begge sider.",
-     "costs": "Noen familier får lengre vei.",
+     "field": "Økonomi",
+     "title": "Betal for full åpningstid",
+     "gives": "Kan gi familiene et tilbud hele onsdagen.",
+     "costs": "Under tre hundre tusen kroner i året, som må tas fra noe annet.",
      "facts": [
-      "bru"
+      "fullt",
+      "onsdag"
      ]
     }
    ]
@@ -269,6 +261,7 @@
  ],
  "unsure": [
   "Vi fant ikke kommunestyrets vedtak fra 16. desember 2026 på kommunens nyhetssider. Forslaget kan være endret.",
+  "Forslaget bygger på statsbudsjettforslaget fra oktober. Stortingets senere endringer er ikke med.",
   "Vi vet ikke om en ny ordning for ledelse av brannvesenet er på plass.",
   "Statsforvalterens side om Askvoll er stengt for programmer."
  ],
@@ -334,9 +327,10 @@
   },
   "oppv": {
    "source": "opp",
-   "statement": "Budsjettforslaget kutter om lag ti årsverk fra august 2027, omtrent likt fordelt mellom barnehage og skole.",
+   "statement": "Budsjettforslaget kutter om lag ti årsverk fra august 2027, omtrent likt fordelt mellom barnehage og skole. Kommunen begrunner det med færre barn og elever.",
    "quotes": [
-    "Budsjettframlegget inneber ein reduksjon på omlag 10 årsverk frå august 2027, omlag likt fordelt mellom barnehage og skule."
+    "Budsjettframlegget inneber ein reduksjon på omlag 10 årsverk frå august 2027, omlag likt fordelt mellom barnehage og skule.",
+    "På grunn av nedgang i barne- og elevtal vert aktiviteten 2. halvår vesentleg lågare."
    ]
   },
   "stramt": {
@@ -348,9 +342,10 @@
   },
   "onsdag": {
    "source": "opp",
-   "statement": "Kommunen skriver at den fra høsten 2027 ikke klarer å tilby fritidstilbud hele onsdagen på Atløy og i Gjelsvik.",
+   "statement": "Kommunen skriver at den fra høsten 2027 ikke klarer å tilby fritidstilbud hele onsdagen på Atløy og i Gjelsvik. På Atløy kan det bli ikke noe onsdagstilbud.",
    "quotes": [
-    "Frå hausten 2027 greier vi derimot ikkje å tilby heildags fritidstilbod (8 timar) onsdagar på Atløy og i Gjelsvik, dette til tross for at vi gjer framlegg om å auke betalingssatsane på SFO og fritidstilbodet med 15%."
+    "Frå hausten 2027 greier vi derimot ikkje å tilby heildags fritidstilbod (8 timar) onsdagar på Atløy og i Gjelsvik, dette til tross for at vi gjer framlegg om å auke betalingssatsane på SFO og fritidstilbodet med 15%.",
+    "På desse stadene må vi prioritere tilbod før/etter skuletid, og ha eit redusert eller ikkje noko onsdagstilbod i det heile (sistnemnde på Atløy)."
    ]
   },
   "atloy": {
@@ -358,13 +353,6 @@
    "statement": "Formannskapet ba om en ny utredning av en mulig nedlegging av fritidstilbudet på Atløy.",
    "quotes": [
     "Formannskapet ber om ytterlegare utgreiing om eventuell nedlegging av fritidstilbod på Atløy"
-   ]
-  },
-  "bru": {
-   "source": "opp",
-   "statement": "Kommunen vil bruke plassene i Askvoll, Holmedal og Atløy bedre sammen når brua til Atløy er på plass.",
-   "quotes": [
-    "Viktig å få til god kapasitetsutnytting mellom einingane i Askvoll, Holmedal og Atløy (når brua er på plass)"
    ]
   },
   "tjue": {
@@ -403,14 +391,6 @@
     "Positive ved bruk av medisindispensarar er mykje mindre tilsyn til brukar for å hjelpe med medisinar, og her jobbar vi heile tida med å få ut enda fleire dispensera."
    ]
   },
-  "bolig": {
-   "source": "hel",
-   "statement": "Kommunen ser behov for flere boliger nær tjenestene. Den skriver at det kan lette trykket på hjemmetjenesten og institusjonene.",
-   "quotes": [
-    "Det vil bli auka behov for bustadar nær tenestene og sørvisfunksjonar.",
-    "Ein bustadpolitikk med dette fokuset vil redusere trykket på både heimetenester og institusjonsplassar, og vere kostnadssparande."
-   ]
-  },
   "strat": {
    "source": "str",
    "statement": "En strategi for helse og omsorg var på høring til 11. desember 2026. Den sier at behovet for folk og penger blir større enn det kommunen har, hvis tjenestene utvikles som i dag.",
@@ -438,6 +418,21 @@
    "statement": "Kommunen skriver at driften av vann og avløp er utfordrende fordi mange anlegg er gamle og utstyret er slitt.",
    "quotes": [
     "For områda knytt til vatn, og avlaup er drifta utfordrande då det er mykje gamle anlegg, med nedslitt utstyr."
+   ]
+  },
+  "veg": {
+   "source": "tek",
+   "statement": "Kommunen skriver at det blir svært krevende å få til forsvarlig veidrift i 2027 og senere, og at driften trolig må ned enda mer.",
+   "quotes": [
+    "Det vert særs utfordrande å få til ei forsvarleg vegdrift i 2027 og frametter. Ein vert truleg nødt til å redusere driftsnivået ytterlegare for å få budsjetta til å gå i balanse."
+   ]
+  },
+  "fullt": {
+   "source": "opp",
+   "statement": "Penger til full åpningstid i SFO og fritidstilbud er ikke prioritert i forslaget. Beløpet er under tre hundre tusen kroner i året.",
+   "quotes": [
+    "Ikkje prioriterte tiltak Beløp i 1000 Prioritet Endringskode Økonomiplan 2027 Økonomiplan 2028 Økonomiplan 2029 Økonomiplan 2030",
+    "211/213 - Midlar til å ha full opningstid i SFO og fritidstilbod Lenke åpnes i Sprettoppvindu 1 Nytt tiltak 125 270 270 270"
    ]
   }
  },

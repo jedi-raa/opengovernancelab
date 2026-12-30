@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "formannskapets forslag til budsjett for 2027 og økonomiplan 2027–2030",
@@ -8,7 +8,7 @@
  "written_on": "2026-12-30",
  "headline": {
   "kind": "analyse",
-  "text": "Nytt helsebygg er med på å løfte gjelden i Luster over kommunens eget tak fra 2029.",
+  "text": "Med nytt helsebygg beregner Luster at gjelden går klart over kommunens eget tak fra 2029.",
   "facts": [
    "gjeld",
    "bygg"
@@ -33,12 +33,13 @@
   },
   {
    "kind": "analyse",
-   "text": "I februar 2027 kommer det endelige investeringsvedtaket om bygget. Før det bør dere vite hvilke innsparinger som skal betale for det. Dere bør også avklare hva de gamle omsorgssentrene skal brukes til, og hva dere vil kreve av et mulig datasenter.",
+   "text": "Det endelige investeringsvedtaket om bygget er planlagt til februar 2027. Før det bør dere vite hvilke innsparinger som skal betale for det. Dere bør også avklare hva de gamle omsorgssentrene skal brukes til, og hvilken rolle kommunen skal ha i et mulig datasenter.",
    "facts": [
     "feb",
     "spar",
     "tomme",
-    "data"
+    "data",
+    "eier"
    ]
   }
  ],
@@ -59,9 +60,10 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Kontrakten er også planlagt til februar 2027. Etter det blir det trolig vanskeligere å endre størrelse og pris.",
+    "text": "Kontrakten er også planlagt til februar 2027. Forprosjektet skal lages etter at den er skrevet. Avklar om dere i februar sier ja til å utvikle prosjektet eller til å bygge.",
     "facts": [
      "kontr",
+     "fase",
      "feb"
     ]
    }
@@ -81,7 +83,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Bruk tiden før en eventuell etablering til å avklare hva kommunen vil kreve.",
+    "text": "Avklar hva kommunen vil kreve før en eventuell etablering.",
     "facts": [
      "plan",
      "data"
@@ -103,7 +105,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Luster hadde {pop:all:2026} innbyggere i 2026. Høringsfristen kommer i samme måned som vedtaket om bygget. Vurder hva forslaget kan bety for det dere bygger.",
+    "text": "Luster hadde {pop:all:2026} innbyggere i 2026. Høringsfristen kommer i samme måned som vedtaket om bygget er planlagt. Vurder hva forslaget kan bety for det dere bygger.",
     "facts": [
      "pop:all:2026",
      "nou12",
@@ -117,29 +119,30 @@
   {
    "title": "Fondet vokser mens overskuddet krymper",
    "kind": "analyse",
-   "text": "Disposisjonsfondet er beregnet til å øke gjennom hele perioden, mens netto driftsresultat faller under kommunens eget mål. Gjelden per innbygger er beregnet til mer enn det dobbelte av taket i 2030. Et stort fond kan dekke et dårlig år, men løser ikke at faste utgifter øker.",
+   "text": "Disposisjonsfondet er beregnet til å øke gjennom hele perioden, mens netto driftsresultat er beregnet til å falle under kommunens eget mål fra 2029. I mai 2026 rådet kommunedirektøren til å bruke hundre millioner kroner av fondet på bygget. Planen har like mye fra salg av finansielle eiendeler i 2029. Avklar om det er de samme pengene.",
    "facts": [
     "fond",
     "mal2",
-    "hode"
+    "fondbruk",
+    "salg"
    ]
   },
   {
    "title": "Bygget forutsetter innsparing mens behovene øker",
    "kind": "analyse",
-   "text": "Beregningen for bygget forutsetter at driften spares med mer enn femten millioner kroner. Samtidig skriver kommunen at yngre med store behov trenger mer hjelp. SSB venter {pop:80+:2040} innbyggere på 80 år og eldre i 2040, mot {pop:80+:2026} i 2026. Omsorg tok i 2025 en større del av driften enn i landet.",
+   "text": "Beregningen for bygget forutsetter at driften spares med mer enn femten millioner kroner i året. I forslaget har omsorg likevel samme beløp hvert år til og med 2030. Kommunen skriver også at yngre med store behov trenger mer hjelp. SSB venter {pop:80+:2040} innbyggere på 80 år og eldre i 2040, mot {pop:80+:2026} i 2026.",
    "facts": [
     "spar",
+    "flat",
     "yngre",
     "pop:80+:2040",
-    "pop:80+:2026",
-    "omsorgandel"
+    "pop:80+:2026"
    ]
   },
   {
    "title": "Tre store saker møtes i Gaupne",
    "kind": "analyse",
-   "text": "Helse- og omsorgssenter, mulig datasenter og mulig felles renseanlegg er omtalt i hvert sitt kapittel. De gjelder samme sted. Varme fra et datasenter kan bli brukt i helsebygget, men det krever at sakene planlegges sammen.",
+   "text": "Helse- og omsorgssenter, mulig datasenter og mulig felles renseanlegg ligger an til å komme i Gaupne. Varme fra et datasenter kan kanskje brukes i helsebygget, men da må sakene planlegges sammen.",
    "facts": [
     "bygg",
     "data",
@@ -152,14 +155,13 @@
  "decisions": [
   {
    "title": "Hva må være på plass før dere sier ja til bygget?",
-   "when": "Februar 2027",
+   "when": "Før vedtaket som er planlagt til februar 2027",
    "why": {
     "kind": "analyse",
-    "text": "Kommunen skriver selv at økonomien kommer i ubalanse hvis innsparingen ikke blir gjennomført. Gjelden er beregnet til å gå klart over taket fra 2029, og store investeringer i avløp ventes i tillegg.",
+    "text": "Kommunen skriver selv at økonomien kommer i ubalanse hvis innsparingen ikke blir gjennomført. Gjelden per innbygger er beregnet til mer enn det dobbelte av kommunens tak i 2030.",
     "facts": [
      "spar",
-     "gjeld",
-     "kloakk"
+     "hode"
     ]
    },
    "options": [
@@ -176,11 +178,11 @@
     },
     {
      "field": "Finans",
-     "title": "Bruk mer av fondet på bygget, eller betal ned lån tidlig",
-     "gives": "Kan gi lavere renter og avdrag fra 2030.",
+     "title": "Bruk en del av fondet på bygget, eller betal ned lån tidlig",
+     "gives": "Kan gi lavere renter og avdrag.",
      "costs": "Dere får mindre å gå på hvis inntektene fra kraft svikter.",
      "facts": [
-      "fond",
+      "fondbruk",
       "ned",
       "kraft"
      ]
@@ -188,7 +190,7 @@
     {
      "field": "Teknologi",
      "title": "Ta i bruk mer trygghetsutstyr hjemme før bygget åpner",
-     "gives": "Kan gi flere mulighet til å bo hjemme lenger, og gi erfaring før innflytting.",
+     "gives": "Kan gi flere mulighet til å bo hjemme lenger.",
      "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
      "facts": [
       "vtek",
@@ -202,9 +204,10 @@
    "when": "I god tid før 2030",
    "why": {
     "kind": "analyse",
-    "text": "Luster omsorgssenter og Helsesenteret skal tømmes i 2030, og Hafslo trolig i 2031. Tomme bygg koster penger, og stedene kan miste arbeidsplasser og et møtested.",
+    "text": "Luster omsorgssenter og Helsesenteret skal tømmes i 2030, og Hafslo trolig i 2031. Arbeidet med ny bruk ligger i prosjektet BuLust.",
     "facts": [
-     "tomme"
+     "tomme",
+     "bulust"
     ]
    },
    "options": [
@@ -231,14 +234,14 @@
    ]
   },
   {
-   "title": "Hva vil dere kreve av et datasenter?",
+   "title": "Hvilken rolle skal kommunen ha i et datasenter?",
    "when": "Før en eventuell avtale",
    "why": {
     "kind": "analyse",
-    "text": "Planen for området er vedtatt. Kommunen har søkt om penger til å bruke overskuddsvarme i helsebygget, men det er ikke avgjort at det blir et datasenter.",
+    "text": "Luster er med og eier selskapet som arbeider for et datasenter, og kommunestyret har vedtatt planen for området. Hold rollene fra hverandre. Kommunen omtaler etableringen som mulig.",
     "facts": [
+     "eier",
      "plan",
-     "varme",
      "data"
     ]
    },
@@ -257,9 +260,9 @@
      "field": "Arbeid",
      "title": "Be om forpliktelser om lærlinger og lokale arbeidsplasser",
      "gives": "Kan gi unge en grunn til å bli eller flytte hjem.",
-     "costs": "For mange krav kan få utbyggeren til å velge et annet sted.",
+     "costs": "For mange krav kan gjøre at det ikke blir noe av prosjektet.",
      "facts": [
-      "data",
+      "eier",
       "plan"
      ]
     }
@@ -268,8 +271,8 @@
  ],
  "unsure": [
   "Vi fant ikke kommunestyrets vedtak fra 17. desember 2026 på kommunens nyhetssider. Forslaget kan være endret.",
-  "Kommunens tekst og tabell er ikke helt like om gjelden. Teksten sier at den går litt over taket alt i 2028, mens tabellen viser at den er rett under.",
-  "Vi har ikke lest tilbudene på bygget. Prisen kan bli en annen enn i forslaget.",
+  "Forslaget bygger på statsbudsjettforslaget fra oktober. Stortingets senere endringer er ikke med.",
+  "Kommunens tekst sier at gjelden går litt over taket alt i 2028. Tabellen viser at den er rett under.",
   "Statsforvalterens side om Luster er stengt for programmer."
  ],
  "own_facts": {
@@ -361,8 +364,9 @@
   },
   "spar": {
    "source": "sak",
-   "statement": "Beregningen for bygget forutsetter at driften spares med mer enn femten millioner kroner. Kommunen skriver at anslaget er usikkert, og at økonomien kommer i ubalanse hvis innsparingen ikke blir gjennomført.",
+   "statement": "Beregningen for bygget forutsetter at driften spares med mer enn femten millioner kroner i året. Kommunen skriver at anslaget er usikkert, og at økonomien kommer i ubalanse hvis innsparingen ikke blir gjennomført.",
    "quotes": [
+    "Samla sett gjev dette ei årleg forbetring på om lag 19,2 mill. (15,7 pluss 3,5).",
     "Det er i mediumalternativet føresett innsparing i drifta på\n        15,7 mill. Mange faktorar verkar inn på drifta, og det vil vere usikkerheit knytt til slike\n        estimat. Manglande gjennomføring av innsparing vil gje økonomisk ubalanse."
    ]
   },
@@ -413,7 +417,7 @@
   },
   "varme": {
    "source": "kli",
-   "statement": "Kommunen har søkt Enova om penger til å bruke overskuddsvarme fra datasenter i det nye helse- og omsorgssenteret.",
+   "statement": "Kommunen har søkt Enova om penger til et prosjekt for å bruke overskuddsvarme fra datasenter. Det nye helse- og omsorgssenteret er planlagt med vannbåren varme.",
    "quotes": [
     "Det vert lagt til grunn vassboren varme i nytt helse- og omsorgssenter og det er søkt om midlar frå Enova til eit innovasjonsprosjekt for å bruke overskotsvarme frå datasenter."
    ]
@@ -424,6 +428,45 @@
    "quotes": [
     "samlokalisering av nytt felles reinseanlegg i Gaupne.",
     "Nye krav vil uansett føre med seg store kommunale investeringar på avlaupssida framover."
+   ]
+  },
+  "eier": {
+   "source": "folk",
+   "statement": "Sogn Utvikling arbeider med å få et datasenter i Gaupne. Selskapet er etablert av Sognekraft og eierkommunene, og Luster er en av dem.",
+   "quotes": [
+    "Sogn Utvikling – Gaupne Datapark",
+    "Etablert av Sognekraft og eigarkommunane",
+    "Luster, Vik og Sogndal"
+   ]
+  },
+  "salg": {
+   "source": "ved",
+   "statement": "Planen har ført opp hundre millioner kroner fra salg av finansielle eiendeler i 2029.",
+   "quotes": [
+    "Beløp i 1000 Rekneskap 2025 Rev. budsjett 2026 Øk.plan 2027 Øk.plan 2028 Øk.plan 2029 Øk.plan 2030",
+    "Sal av finansielle anleggsmiddel 0 0 0 0 -100 000 0"
+   ]
+  },
+  "fondbruk": {
+   "source": "sak",
+   "statement": "Kommunedirektøren rådet i saken fra mai 2026 til å bruke hundre millioner kroner av disposisjonsfondet på bygget.",
+   "quotes": [
+    "Kommunedirektøren si tilråding er difor at det vert brukt 100 mill. frå disposisjonsfondet til finansiering av nytt helse- og omsorgssenter."
+   ]
+  },
+  "flat": {
+   "source": "ved",
+   "statement": "Omsorg har samme beløp hvert år fra 2027 til 2030 i forslaget.",
+   "quotes": [
+    "Beløp i 1000 Rekneskap 2025 Rev. budsjett 2026 Øk.plan 2027 Øk.plan 2028 Øk.plan 2029 Øk.plan 2030",
+    "Omsorg 204 682 210 512 220 761 220 761 220 761 220 761"
+   ]
+  },
+  "fase": {
+   "source": "pro",
+   "statement": "Kontrakten for bygget har to faser. I den første lages forprosjektet, som skal gi grunnlag for å avgjøre om prosjektet gjennomføres.",
+   "quotes": [
+    "Anskaffinga omfattar ein samspelsentreprise i to fasar. Fase 1 omfattar utvikling av eit forprosjekt fram til eit avgjerdsgrunnlag for gjennomføring av prosjektet."
    ]
   }
  },
@@ -492,6 +535,12 @@
    "publisher": "Luster kommune",
    "title": "Reguleringsplan for Gaupnegrandane",
    "url": "https://www.luster.kommune.no/nyheiter/reguleringsplan.13622.aspx",
+   "read_on": "2026-12-30"
+  },
+  "folk": {
+   "publisher": "Sogn Utvikling, hos Luster kommune",
+   "title": "Gaupne Datapark, presentasjon på folkemøte 19. oktober 2026",
+   "url": "https://www.luster.kommune.no/_f/p1/i0a8f3081-9b08-4fae-ba0b-ee45ec37e652/folkemote-19102026-presentasjon-1.pdf",
    "read_on": "2026-12-30"
   }
  }

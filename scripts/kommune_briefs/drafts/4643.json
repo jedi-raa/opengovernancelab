@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "formannskapets innstilling til budsjett for 2027 og økonomiplan 2027–2030",
@@ -8,7 +8,7 @@
  "written_on": "2026-12-30",
  "headline": {
   "kind": "analyse",
-  "text": "Med ny sjukeheim i planen går gjelden i Årdal over kommunens egen grense fra 2029.",
+  "text": "Med ny sjukeheim i planen beregner Årdal at gjelden går over kommunens eget måltall fra 2029.",
   "facts": [
    "sjuk",
    "gjeld"
@@ -17,7 +17,7 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "Kommunestyret hadde budsjettet for 2027 til behandling 17. desember 2026. Vi har ikke fått lest vedtaket. Teksten bygger på det formannskapet sluttet seg til 26. november.",
+   "text": "Budsjettet for 2027 sto på saklisten til kommunestyret 17. desember 2026. Vi har ikke fått lest vedtaket. Teksten bygger på det formannskapet sluttet seg til 26. november.",
    "facts": [
     "mote",
     "innst"
@@ -35,11 +35,10 @@
   },
   {
    "kind": "analyse",
-   "text": "I 2027 bør dere avklare hvordan sjukeheimen skal betales, hvilke skoler og barnehager dere skal ha, og hva omstillingspengene skal føre til.",
+   "text": "I 2027 bør dere avklare hvordan sjukeheimen skal betales, og hvilke skoler og barnehager dere skal ha.",
    "facts": [
     "sjuk",
-    "utgr",
-    "omst"
+    "utgr"
    ]
   }
  ],
@@ -74,7 +73,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Barnevernet går inn i et vertskommunesamarbeid i Sogn ved nyttår. NAV skal følge 1. juli 2027, og budsjettforslaget har Årdal som vertskommune.",
+    "text": "Barnevernet går inn i et vertskommunesamarbeid i Sogn 1. januar 2027. NAV skal følge 1. juli 2027, og budsjettforslaget har Årdal som vertskommune.",
     "facts": [
      "barnev",
      "nav"
@@ -117,9 +116,11 @@
   {
    "title": "Kraftpengene kommer før regningen",
    "kind": "analyse",
-   "text": "Forslaget setter av mye til fondet i 2027 og nesten ingenting i 2030. I samme tid øker netto utgifter til renter og avdrag til over det dobbelte. Kommunen venter også mindre utbytte og kraftinntekter etter 2027. Fondet var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet.",
+   "text": "Kommunen venter ekstraordinære inntekter fra kraft og utbytte i 2027, og mindre senere i perioden. Forslaget setter av mye til disposisjonsfondet i 2027 og nesten ingenting i 2030, fordi mer av overskuddet da går til investeringer. Kommunen beregner at fondet når måltallet i 2027 og holder seg over det. Kommunen venter at netto utgifter til renter og avdrag, der utbytte er trukket fra, blir mer enn dobbelt så høye i 2030 som i 2027. Fondet var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet.",
    "facts": [
     "fond",
+    "egen",
+    "fondmal",
     "finans",
     "ekstra",
     "key:free_reserve:2025",
@@ -138,7 +139,7 @@
    ]
   },
   {
-   "title": "Budsjettforslaget beskriver et næringsliv fra før omstillingen",
+   "title": "Næringskapitlet i budsjettforslaget er skrevet før omstillingen",
    "kind": "analyse",
    "text": "Årdal får omstillingspenger etter tapte arbeidsplasser, blant annet på grunn av en konkurs. Næringskapitlet i budsjettforslaget venter likevel vekst i industrien, og omtaler 2022 som noe som skal komme.",
    "facts": [
@@ -153,7 +154,7 @@
    "when": "Før byggingen settes i gang",
    "why": {
     "kind": "analyse",
-    "text": "Kommunen beregner at gjelden passerer dens eget måltall i 2029. Renseanlegg, brannstasjon og Årdalshallen er også nevnt som store behov, men er ikke med i forslaget.",
+    "text": "Kommunen beregner at gjelden passerer dens eget måltall i 2029. Den nevner også store behov framover for renseanlegg, brannstasjon og Årdalshallen. Ingen andre større investeringer enn sjukeheimen er med i forslaget.",
     "facts": [
      "gjeld",
      "andre"
@@ -162,13 +163,14 @@
    "options": [
     {
      "field": "Økonomi",
-     "title": "Sett av en fast del av kraftpengene til bygget",
+     "title": "Sett av mer av kraftpengene til bygget enn planen gjør",
      "gives": "Lånet kan bli mindre, og kraftpengene går ikke inn i driften.",
      "costs": "Disposisjonsfondet vokser saktere, og det skal også dekke uventede tap.",
      "facts": [
       "drift",
       "ekstra",
-      "fond"
+      "fond",
+      "egen"
      ]
     },
     {
@@ -198,7 +200,7 @@
    "when": "Når utredningen kommer i 2027",
    "why": {
     "kind": "analyse",
-    "text": "Innsparing på skolestruktur er ført opp fra 2029, før utredningen er behandlet. SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026.",
+    "text": "Forslaget fører opp innsparing på skolestruktur fra 2029. Utredningen skal først behandles i 2027. SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026.",
     "facts": [
      "spar",
      "utgr",
@@ -231,53 +233,21 @@
      "field": "Arbeid",
      "title": "Bruk nedgangen i barnetall til flere faste voksne i barnehagene",
      "gives": "Kan gi mindre bruk av vikarer og et mer stabilt tilbud.",
-     "costs": "Innsparingen i barnehagene blir mindre enn planlagt.",
+     "costs": "Innsparingen i barnehagene blir mindre enn forslaget regner med.",
      "facts": [
       "ped",
-      "haug"
-     ]
-    }
-   ]
-  },
-  {
-   "title": "Hva skal omstillingspengene føre til?",
-   "when": "2027",
-   "why": {
-    "kind": "analyse",
-    "text": "Tilskuddet er tidsbegrenset. Avklar hva som skal være annerledes når det er slutt.",
-    "facts": [
-     "omst"
-    ]
-   },
-   "options": [
-    {
-     "field": "Næring",
-     "title": "Velg få mål for nye arbeidsplasser, og mål dem hvert år",
-     "gives": "Kan gjøre det lettere å stanse det som ikke virker.",
-     "costs": "Noen gode forslag får ikke støtte.",
-     "facts": [
-      "omst",
-      "gammel"
-     ]
-    },
-    {
-     "field": "Kompetanse",
-     "title": "Bruk en del av pengene på å lære opp voksne til yrker kommunen mangler folk i",
-     "gives": "Kan hjelpe både dem som har mistet jobben, og helsetjenesten.",
-     "costs": "Opplæring tar tid, og noen ønsker ikke å bytte yrke.",
-     "facts": [
-      "omst",
-      "folk"
+      "haug",
+      "bhg"
      ]
     }
    ]
   }
  ],
  "unsure": [
-  "Saken om budsjettet ligger i en møteportal som vi ikke leser med program. Kommunestyret kan ha endret forslaget.",
+  "Saken om budsjettet ligger i en møteportal som vi ikke leser med program. Kommunestyret kan ha endret forslaget. Vi har heller ikke lest handlingsplanen for omstillingen, som sto på samme saksliste.",
+  "Forslaget bygger på statsbudsjettforslaget fra oktober. Stortingets senere endringer er ikke med.",
   "Tabellene var ikke oppdatert med formannskapets to endringer. Én av dem gir mer lån i 2027.",
-  "Vi har ikke lest forstudien om sjukeheimen, og vet ikke hvor mange plasser den regner med.",
-  "Statsforvalterens side om Årdal er stengt for programmer."
+  "Vi har ikke lest forstudien om sjukeheimen, og vet ikke hvor mange plasser den regner med. Statsforvalterens side om Årdal er stengt for programmer."
  ],
  "own_facts": {
   "mote": {
@@ -313,7 +283,7 @@
   },
   "sjukar": {
    "source": "ved",
-   "statement": "I forslaget er det lite penger til sjukeheimen i 2027. De store beløpene kommer i 2029 og 2030.",
+   "statement": "I forslaget er det lite penger til sjukeheimen i 2027. De største beløpene kommer i 2029 og 2030.",
    "quotes": [
     "Beløp i 1000\n | Rev. budsjett 2026 | Øk.plan 2027 | Øk.plan 2028 | Øk.plan 2029 | Øk.plan 2030",
     "ÅRDAL SJUKEHEIM NY | 0 | 3 000 | 62 000 | 150 000 | 150 000"
@@ -336,7 +306,7 @@
   },
   "andre": {
    "source": "hov",
-   "statement": "Kommunen skriver at det også kommer store behov for renseanlegg og brannstasjon på Årdalstangen og for Årdalshallen. De er ikke med i forslaget.",
+   "statement": "Kommunen skriver at det også kommer store behov for renseanlegg og brannstasjon på Årdalstangen og for Årdalshallen. Ingen andre større investeringer enn sjukeheimen er med i forslaget.",
    "quotes": [
     "Det ligg ikkje andre større investeringar innan sektorområda i budsjettframlegget. Andre store investeringsbehov som kjem framover er reinseanlegg på Årdalstangen, brannstasjon på Årdalstangen, Årdalshallen og diverse investeringar på sektorområda."
    ]
@@ -469,6 +439,30 @@
    "statement": "Kommunestyret vedtok våren 2026 at barnevernet skal gå inn i et vertskommunesamarbeid i Sogn fra 1. januar 2027.",
    "quotes": [
     "Kommunestyret vedtok våren 2026 at barnevernet frå 1. januar 2027 skal inngå i eit nytt vertskommunesamarbeid for barnevernteneste i Sogn."
+   ]
+  },
+  "egen": {
+   "source": "hov",
+   "statement": "Forslaget dekker en tidel av investeringene med penger fra driften. Kommunen skriver at den lave avsetningen til disposisjonsfondet i 2029 og 2030 kommer av dette.",
+   "quotes": [
+    "Den låge avsettinga i 2029 og 2030 følgjer av at det er lagt inn overføring til investering, i stadenfor at heile overskotet er overført til disposisjonsfond.",
+    "Samla er det lagt inn overføring frå drift til investering som tilsvarer 10 prosent av investeringar i varige driftsmidlar."
+   ]
+  },
+  "fondmal": {
+   "source": "utv",
+   "statement": "Kommunen beregner at disposisjonsfondet når måltallet i 2027 og holder seg over det til og med 2030.",
+   "quotes": [
+    "Framskrivinga syner, føresett avsetting i 2026 i tråd med budsjett, at kommunen når måltal for disposisjonsfond i 2027.",
+    "Årdal 7,3 % 6,2 % 3,8 % 6,2 % 8,1 % 12,7 % 15,1 % 15,9 % 16,0 % Handlingsregel 10,0 % 10,0 % 10,0 % 10,0 % 10,0 % 10,0 % 10,0 % 10,0 % 10,0 %"
+   ]
+  },
+  "bhg": {
+   "source": "opp",
+   "statement": "Budsjettforslaget har ført opp innsparing på barnehagestruktur fra 2027, og mer fra 2028.",
+   "quotes": [
+    "Beskriving tiltak Tiltak Økonomiplan 2027 Økonomiplan 2028 Økonomiplan 2029 Økonomiplan 2030",
+    "Barnehagestruktur Lenke åpnes i sprettoppvindu -1 350 -3 500 -4 000 -4 000"
    ]
   }
  },

@@ -1,0 +1,508 @@
+{
+ "state": "unread",
+ "rests_on": "older",
+ "council_unread": {
+  "read": "kommunestyrets budsjett for 2026 og økonomiplan 2026–2029",
+  "dated": "2025-12-18"
+ },
+ "written_on": "2026-12-30",
+ "headline": {
+  "kind": "analyse",
+  "text": "Bremanger planlegger ny ungdomsskole, høyere gjeld enn eget mål og minus fra 2028.",
+  "facts": [
+   "skole",
+   "gjeldmal",
+   "minus"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Vi har ikke funnet noe budsjett for 2027 på kommunens sider. Teksten bygger på økonomiplanen kommunestyret vedtok i desember 2025. Vedtaket for 2027 kan ha endret den.",
+   "facts": [
+    "vedtatt"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Det var {key:net_operating_result:2025} prosent av inntektene i 2025. Planen har et lite pluss i 2027 og minus i 2028 og 2029.",
+   "facts": [
+    "key:net_operating_result:2025",
+    "minus"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "I 2027 bør dere avklare hvor mye som skal bygges i Svelgen, hvordan små skoler skal drives med færre elever, og hva kraftutbyggingen i Ålfoten skal gi kommunen.",
+   "facts": [
+    "opsjon",
+    "elever",
+    "kraft"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Ny ungdomsskole i Svelgen",
+   "when": "Mest i 2027, etter planen",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Planen har over hundre millioner kroner til ny ungdomsskole og arbeid på barneskolen. Det meste er ført opp i 2027. Kommunestyret skal fastsette den endelige kostnadsrammen når pristilbudene er klare.",
+    "facts": [
+     "skole",
+     "opsjon"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Prisen avgjør om dere også har råd til full oppgradering av barneskolen. Planen gir alt høyere gjeld enn kommunens eget mål.",
+    "facts": [
+     "opsjon",
+     "gjeldmal"
+    ]
+   }
+  },
+  {
+   "title": "Stor kraftutbygging i Ålfoten",
+   "when": "Fra tidlig i 2027 til slutten av 2030",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kraftselskapet SFE skal bygge Bredvatn kraftverk i Ålfoten. Det er selskapets største investering. SFE bygger også et annet kraftverk der.",
+    "facts": [
+     "kraft",
+     "kraft2"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Avklar tidlig hva utbyggingen betyr for boliger, veier og lokale bedrifter.",
+    "facts": [
+     "kraft",
+     "kraft2"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Et utvalg anbefaler at legevakt flyttes til spesialisthelsetjenesten. Det mener også at små kommuner må slå seg sammen hvis kommunene fortsatt skal ha helse- og omsorgstjenestene.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Bremanger hadde {pop:all:2026} innbyggere i 2026. Kommunen skriver at den må planlegge for å erstatte fire fastleger de neste ti årene. Ta det med i svaret.",
+    "facts": [
+     "pop:all:2026",
+     "nou12",
+     "nou-frist",
+     "fastlege"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Planen regner med stabilt folketall, SSB venter nedgang",
+   "kind": "analyse",
+   "text": "Økonomiplanen legger til grunn at folketallet holder seg. SSB venter {pop:all:2030} innbyggere i 2030, mot {pop:all:2026} i 2026. Kommunen skriver selv at den må vente mindre rammetilskudd hvis prognosene slår til. Da kan minuset bli større enn planen viser.",
+   "facts": [
+    "stabilt",
+    "pop:all:2030",
+    "pop:all:2026",
+    "ramme",
+    "minus"
+   ]
+  },
+  {
+   "title": "Fondet er stort, men ikke alt er penger dere kan bruke",
+   "kind": "analyse",
+   "text": "Disposisjonsfondet var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Nær halvparten av fondet planen venter i 2029, kommer av at tidligere tap på finansavtaler er blitt mindre i regnskapet. Fondet betaler også rekrutteringstiltakene.",
+   "facts": [
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "derivat",
+    "pakke"
+   ]
+  },
+  {
+   "title": "Den minste skolen mister elever der to kraftverk skal bygges",
+   "kind": "analyse",
+   "text": "Kommunens prognose viser at elevtallet i Ålfoten går ned med over en tredel på fem år. Samtidig skal SFE bygge to kraftverk der. Vi vet ikke om noen av dem som skal bygge, vil flytte dit.",
+   "facts": [
+    "elever",
+    "kraft",
+    "kraft2"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvor mye skal bygges i Svelgen?",
+   "when": "Når pristilbudene er klare",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunestyret ønsket også full oppgradering av barneskolen, hvis det lar seg gjøre. Kommunen venter færre elever i Svelgen fram til 2030.",
+    "facts": [
+     "opsjon",
+     "svelgen"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skole",
+     "title": "Bygg rom som kan brukes til flere formål når elevtallet går ned",
+     "gives": "Kan gi et mindre bygg og lavere driftsutgifter.",
+     "costs": "Kan bli trangt hvis flere flytter til, og fag kan måtte dele rom.",
+     "facts": [
+      "svelgen",
+      "skole"
+     ]
+    },
+    {
+     "field": "Kultur",
+     "title": "Legg kulturskolen inn i den nye ungdomsskolen",
+     "gives": "Kan spare et eget bygg og gi elevene et tilbud i samme hus.",
+     "costs": "Mindre plass til skolen. Bibliotek og frivilligsentral trenger fortsatt en løsning.",
+     "facts": [
+      "kultur",
+      "opsjon"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Ta full oppgradering av barneskolen i et eget steg senere",
+     "gives": "Kan holde lånet nede til dere vet mer om inntektene.",
+     "costs": "Arbeidet kan bli dyrere samlet, og elevene får byggearbeid i to perioder.",
+     "facts": [
+      "opsjon",
+      "gjeldmal"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal de minste skolene drives?",
+   "when": "Før skoleåret 2027/2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen skriver at kostnaden per elev er vesentlig høyere på de minste skolene, og venter færre elever de neste årene.",
+    "facts": [
+     "smaa",
+     "ned"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "La skolene dele undervisning på skjerm i fag med få elever",
+     "gives": "Kan gi flere fag og større fagmiljø uten at elevene må reise hver dag.",
+     "costs": "Krever utstyr og en voksen i rommet. De yngste kan få mindre utbytte.",
+     "facts": [
+      "smaa",
+      "elever"
+     ]
+    },
+    {
+     "field": "Skole",
+     "title": "Flytt de eldste elevene på de minste skolene til en større skole",
+     "gives": "Kan gi flere jevngamle og færre små klasser.",
+     "costs": "Lengre skolevei, og en liten skole blir enda mindre.",
+     "facts": [
+      "elever",
+      "smaa"
+     ]
+    },
+    {
+     "field": "Nærmiljø",
+     "title": "Behold skolene, og bruk ledige rom til andre tjenester",
+     "gives": "Kan gi bygda et møtested og spare andre bygg.",
+     "costs": "Kostnaden per elev er fortsatt høy, og pengene må tas fra noe annet.",
+     "facts": [
+      "smaa",
+      "tomme"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal kraftutbyggingen gi kommunen?",
+   "when": "Før byggingen tar til i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen har lagt Davik helsehus og Langeneset barnehage ut for salg, med budfrist 8. januar 2027. Utbyggingen varer til slutten av 2030.",
+    "facts": [
+     "davik",
+     "langeneset",
+     "kraft"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bolig",
+     "title": "Undersøk om et av byggene kan bli boliger før det selges",
+     "gives": "Kan gi plass til folk som kommer for å jobbe.",
+     "costs": "Ombygging koster, og kommunen må drive bygget lenger. Et salg gir penger nå.",
+     "facts": [
+      "davik",
+      "langeneset",
+      "kraft"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "Avtal lærlingplasser og lokale oppdrag med utbyggeren",
+     "gives": "Kan gi unge fagbrev og bedrifter mer å gjøre.",
+     "costs": "Kommunen kan ikke kreve alt den ønsker, og kan selv miste ansatte.",
+     "facts": [
+      "kraft",
+      "kraft2"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Møtepapirene om budsjettet for 2027 ligger i en portal vi ikke leser med program.",
+  "Vi har ikke funnet en rapport om økonomien i 2026, og vet ikke om årets budsjett holdt.",
+  "Kommunestyret ville ha nye tall for skolen, biblioteket og bassenget på Hauge i 2026. Vi vet ikke hva de viste.",
+  "Prospektene for de to byggene som er til salgs, er bilder uten tekst, og er ikke lest."
+ ],
+ "own_facts": {
+  "vedtatt": {
+   "source": "nett",
+   "statement": "Kommunestyret vedtok budsjettet for 2026 og økonomiplanen for 2026–2029 i desember 2025.",
+   "quotes": [
+    "Bremanger kommunestyre vedtok den 18.12.2025, sak KST-052/25, Budsjett 2026 – økonomiplan 2026-2029."
+   ]
+  },
+  "minus": {
+   "source": "ved",
+   "statement": "I økonomiplanen er netto driftsresultat et lite pluss i 2027 og minus i 2028 og 2029.",
+   "quotes": [
+    "Beløp i 1000\n | Rekneskap 2024 | Opph. budsjett 2025 | Øk.plan 2026 | Øk.plan 2027 | Øk.plan 2028 | Øk.plan 2029",
+    "Netto driftsresultat | -35 949 | 279 | -13 887 | -3 069 | 3 396 | 7 076"
+   ]
+  },
+  "gjeldmal": {
+   "source": "utv",
+   "statement": "Kommunens mål er en netto lånegjeld som er høyst tre firedeler av driftsinntektene. I planen er den høyere både i 2026 og i 2029, og den øker.",
+   "quotes": [
+    "Indikatornavn | Målsetting | Økonomiplan 2026 | Økonomiplan 2029",
+    "Netto lånegjeld i % av brutto driftsinntekter | 75,0 % | 92,3 % | 111,2 %"
+   ]
+  },
+  "skole": {
+   "source": "opp",
+   "statement": "Økonomiplanen har over hundre millioner kroner til Svelgen oppvekst fra 2026 til 2028, og mest i 2027. Det gjelder ny ungdomsskole og oppgradering på barneskolen.",
+   "quotes": [
+    "Investeringsprosjekter | Økonomiplan 2026 | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Sum Økonomiplan 2026-29",
+    "Svelgen oppvekstLenke åpnes i sprettoppvindu | 10 000 | 68 000 | 30 000 | 0 | 108 000",
+    "Gjeld bygging av ny ungdomsskule, kopling mot barneskulen, oppgradering av arbeidsplassar for tilsette på barneskulen og naudsynte oppgraderinga ved barneskulen."
+   ]
+  },
+  "opsjon": {
+   "source": "verb",
+   "statement": "Kommunestyret ønsket en full oppgradering av barneskolen sammen med ny ungdomsskole, hvis det lar seg gjøre. Den endelige kostnadsrammen skal fastsettes når pristilbudene er klare.",
+   "quotes": [
+    "Kommunestyret har eit sterkt ønskje om at det skal la seg gjere med ei full oppgradering av barneskulebygget samtidig som ein byggjer ny ungdomsskule.",
+    "Endeleg vedtak om omfang av oppgraderingar på barneskulebygget vert å kome attende til når pristilbod føreligg og kommunestyret skal fastsetje endeleg kostnadsramme for prosjektet."
+   ]
+  },
+  "kultur": {
+   "source": "verb",
+   "statement": "Kommunestyret ville undersøke om kulturskolen kan legges til den nye ungdomsskolen, og kartlegge andre løsninger for bibliotek og frivilligsentral.",
+   "quotes": [
+    "eit alternativ der kontor og øvingsrom til kulturskulen vert lagt til det planlagde, nye ungdomsskulebygget.",
+    "Kommunestyret ber om at det parallelt vert kartlagt alternative løysingar for bibliotek og kontorplassar til frivilligsentralen"
+   ]
+  },
+  "elever": {
+   "source": "opp",
+   "statement": "Kommunens prognose viser at elevtallet i Ålfoten går ned med over en tredel på fem år. Ålfoten er den minste av de fem skolene.",
+   "quotes": [
+    "Ålfoten | 18\n | 18\n | 16\n | 14\n | 12\n | 10",
+    "Dersom ein ser utviklinga i høve barnetalet i Bremanger kommune frå skuleåret 2025/26 og fram til 2030/31 ser vi ein klar tendens i høve elevtalsnedgang."
+   ]
+  },
+  "svelgen": {
+   "source": "opp",
+   "statement": "Kommunens prognose viser færre elever i Svelgen for hvert skoleår fram til 2030.",
+   "quotes": [
+    "Svelgen | 120\n | 113\n | 112\n | 109\n | 106\n | 103"
+   ]
+  },
+  "ned": {
+   "source": "opp",
+   "statement": "Kommunens prognose er at elevtallet går ned med rundt en sjudel på fem år.",
+   "quotes": [
+    "På fem år seier prognosen at elevtalet vil bli redusert med 51 elevar, ein reduksjon på om lag 15 %."
+   ]
+  },
+  "smaa": {
+   "source": "opp",
+   "statement": "Kommunen skriver at kostnaden per elev er vesentlig høyere på de minste skolene.",
+   "quotes": [
+    "vil kostnad pr. elev variere frå den største skulen til dei minste, der elevkostnaden er vesentleg høgare på dei minste skulane."
+   ]
+  },
+  "stabilt": {
+   "source": "folk",
+   "statement": "Økonomiplanen legger til grunn et stabilt folketall.",
+   "quotes": [
+    "I økonomiplanperioden har vi lagt til grunn eit stabilt folketal."
+   ]
+  },
+  "ramme": {
+   "source": "kdir",
+   "statement": "Kommunedirektøren skriver at overføringene fra staten går ned hvis folketallsprognosene slår til, og at dagens drift da ikke er bærekraftig over tid.",
+   "quotes": [
+    "Om prognosen slår til, vil overføringane frå staten blir redusert og dagens organisering og drift vil ikkje vere berekraftig over tid."
+   ]
+  },
+  "derivat": {
+   "source": "stat",
+   "statement": "Nær halvparten av fondet planen venter ved utgangen av 2029, kommer av mindre bokførte tap på avtaler i Danske Bank. Kommunen skriver at det ikke er penger den kan bruke (likviditet).",
+   "quotes": [
+    "eit akkumulert disposisjonsfond ved utgangen av økonomiplanperioden på omlag 125 millionar kroner (22,4 %). Av dette vil omlag 60 millionar kroner komme frå reduksjon i tidlegare førte tap på derivatavtalane i Danske Bank. Det siste er reint rekneskapsmessige føringar og ikkje likviditet."
+   ]
+  },
+  "pakke": {
+   "source": "kdir",
+   "statement": "Tiltakene for å rekruttere innbyggere og ansatte betales fra disposisjonsfondet.",
+   "quotes": [
+    "Tiltaka er retta mot rekruttering til kommunen generelt og mot potensielle søkjarar til kommunale stillingar spesielt. Tiltaka vert finansiert ved bruk av disposisjonsfond."
+   ]
+  },
+  "fastlege": {
+   "source": "hel",
+   "statement": "Kommunen skriver at den de neste ti årene må planlegge å erstatte fire fastleger.",
+   "quotes": [
+    "Dei neste 10 åra må vi planlegge å erstatte fire fastlegar."
+   ]
+  },
+  "tomme": {
+   "source": "verb",
+   "statement": "Kommunestyret ba om en plan for kommunale bygg som står tomme eller er lite i bruk.",
+   "quotes": [
+    "Kommunestyret ber administrasjonen utarbeide ein plan for etterbruk av kommunale bygg som i dag står tomme eller er lite i bruk, som til dømes Helsehuset på Davik og Kolset skule."
+   ]
+  },
+  "davik": {
+   "source": "dav",
+   "statement": "Kommunen har lagt Davik helsehus ut for salg. Budfristen er 8. januar 2027.",
+   "quotes": [
+    "Bremanger kommune legg med dette ut eigedomen Davik helsehus for sal.",
+    "Interessentar blir bedne om å sende skrifteleg bod innan 8. januar 2027"
+   ]
+  },
+  "langeneset": {
+   "source": "lan",
+   "statement": "Kommunen har lagt Langeneset barnehage ut for salg. Budfristen er 8. januar 2027.",
+   "quotes": [
+    "Bremanger kommune legg med dette Langeneset barnehage med del av eigedomen ut for sal.",
+    "Interessentar blir bedne om å sende skrifteleg bod innan 8. januar 2027"
+   ]
+  },
+  "kraft": {
+   "source": "sfe",
+   "statement": "SFE opplyste 11. desember 2026 at selskapet skal bygge Bredvatn kraftverk i Ålfoten. Det er selskapets største investering. Arbeidet starter tidlig i 2027, og kraftverket skal være klart mot slutten av 2030.",
+   "quotes": [
+    "SFE skal byggje Bredvatn kraftverk i Ålfoten i Bremanger kommune.",
+    "blir dette den største investeringa i\nselskapet si historie.",
+    "Anleggsarbeidet startar opp tidleg i 2027, med ferdigstilling og idriftsetjing mot slutten av 2030."
+   ]
+  },
+  "kraft2": {
+   "source": "sfe",
+   "statement": "SFE bygger også Nye Øksenelvane kraftverk i Ålfoten i samme periode.",
+   "quotes": [
+    "Utbygginga kjem samtidig som SFE bygger Nye Øksenelvane kraftverk, også det i Ålfoten."
+   ]
+  }
+ },
+ "own_sources": {
+  "nett": {
+   "publisher": "Bremanger kommune",
+   "title": "Budsjett 2026 og økonomiplan 2026–2029, kommunens omtale",
+   "url": "https://www.bremanger.kommune.no/tenester/planar-og-hoyringar/planar/okonomiplanar/budsjett-2026-og-okonomiplan-2026-2029.6596.aspx",
+   "read_on": "2026-12-30"
+  },
+  "ved": {
+   "publisher": "Bremanger kommune",
+   "title": "Budsjett 2026 og økonomiplan 2026–2029, vedtatt i desember 2025: vedtaket og tabellene",
+   "url": "https://pub.framsikt.net/2026/bremanger/bm-2026-fsk_sitt_framlegg#/generic/summary/budprp",
+   "read_on": "2026-12-30"
+  },
+  "utv": {
+   "publisher": "Bremanger kommune",
+   "title": "Budsjett 2026 og økonomiplan 2026–2029, vedtatt i desember 2025: økonomisk utvikling",
+   "url": "https://pub.framsikt.net/2026/bremanger/bm-2026-fsk_sitt_framlegg#/generic/summary/prfrev",
+   "read_on": "2026-12-30"
+  },
+  "opp": {
+   "publisher": "Bremanger kommune",
+   "title": "Budsjett 2026 og økonomiplan 2026–2029, vedtatt i desember 2025: oppvekst, kultur og fritid",
+   "url": "https://pub.framsikt.net/2026/bremanger/bm-2026-fsk_sitt_framlegg#/budsa/orgstructuremain/4",
+   "read_on": "2026-12-30"
+  },
+  "hel": {
+   "publisher": "Bremanger kommune",
+   "title": "Budsjett 2026 og økonomiplan 2026–2029, vedtatt i desember 2025: helse og omsorg",
+   "url": "https://pub.framsikt.net/2026/bremanger/bm-2026-fsk_sitt_framlegg#/budsa/orgstructuremain/5",
+   "read_on": "2026-12-30"
+  },
+  "verb": {
+   "publisher": "Bremanger kommune",
+   "title": "Budsjett 2026 og økonomiplan 2026–2029, vedtatt i desember 2025: kommunestyrets tillegg",
+   "url": "https://pub.framsikt.net/2026/bremanger/bm-2026-fsk_sitt_framlegg#/generic/summary/finplanassignmentsummary",
+   "read_on": "2026-12-30"
+  },
+  "folk": {
+   "publisher": "Bremanger kommune",
+   "title": "Budsjett 2026 og økonomiplan 2026–2029, vedtatt i desember 2025: utvikling i befolkningen",
+   "url": "https://pub.framsikt.net/2026/bremanger/bm-2026-fsk_sitt_framlegg#/generic/summary/popstat",
+   "read_on": "2026-12-30"
+  },
+  "kdir": {
+   "publisher": "Bremanger kommune",
+   "title": "Budsjett 2026 og økonomiplan 2026–2029, vedtatt i desember 2025: kommunedirektørens vurderinger",
+   "url": "https://pub.framsikt.net/2026/bremanger/bm-2026-fsk_sitt_framlegg#/generic/summary/9607efb5-6410-4aa2-baff-0f05d03e4a3d-cn",
+   "read_on": "2026-12-30"
+  },
+  "stat": {
+   "publisher": "Bremanger kommune",
+   "title": "Budsjett 2026 og økonomiplan 2026–2029, vedtatt i desember 2025: status og hovedtrekk",
+   "url": "https://pub.framsikt.net/2026/bremanger/bm-2026-fsk_sitt_framlegg#/generic/summary/e5f7d604-80c2-4e5c-80e9-ddfb60348374-cn",
+   "read_on": "2026-12-30"
+  },
+  "dav": {
+   "publisher": "Bremanger kommune",
+   "title": "Davik helsehus ute for salg",
+   "url": "https://www.bremanger.kommune.no/aktuelt-i-kommunen/davik-helsehus-ute-for-sal.7224.aspx",
+   "read_on": "2026-12-30"
+  },
+  "lan": {
+   "publisher": "Bremanger kommune",
+   "title": "Langeneset barnehage ute for salg",
+   "url": "https://www.bremanger.kommune.no/aktuelt-i-kommunen/langeneset-barnehage-ute-for-sal.7232.aspx",
+   "read_on": "2026-12-30"
+  },
+  "sfe": {
+   "publisher": "SFE AS",
+   "title": "SFE med ny milliardinvestering i Ålfoten, pressemelding 11. desember 2026",
+   "url": "https://live.euronext.com/sites/default/files/company_press_releases/attachments_oslo/2026/12/11/688722_Bredvatn%20kraftverk_Pressemelding%20SFE.pdf",
+   "read_on": "2026-12-30"
+  }
+ }
+}
