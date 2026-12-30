@@ -121,6 +121,8 @@ NOT_NAMED = {
     ("ministry_audit", "ministries_from"): "which part of the text named the ministry; the caveat on the page says it in words",
     ("ministry_audit", "grades_of"): "the page shows the part that is about its own ministry, as own_grades",
     ("link_status", "names_the_form"): "a sign for a person to look at, and not a dead link; the page claims nothing from it",
+    ("form_link_cause", "link_id"): "the key that ties a cause to its row of form_link; the answer carries the cause on the row as not_found (issue #1273)",
+    ("form_link", "regulation_with_the_same_number"): "the page names that regulation from not_found, whose act_id and act_title are the same (issue #1273)",
 }
 
 
