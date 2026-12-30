@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "kommunedirektørens forslag til budsjett for 2027 og økonomiplan for 2027–2030",
@@ -28,7 +28,7 @@
   },
   {
    "kind": "fakta",
-   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Kommunedirektøren ventet minus i 2028 og 2030. Planen nådde heller ikke kommunens egne mål for lånegjeld og disposisjonsfond, som er sparepengene.",
+   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Kommunedirektøren ventet minus i 2028 og 2030. Sparepengene, disposisjonsfondet, nådde heller ikke kommunens mål for andel av inntektene.",
    "facts": [
     "a-minus",
     "a-mal"
@@ -54,10 +54,11 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kommunedirektøren foreslo å øke satsen for eiendomsskatt fra 2026 til 2027. Gebyrene for vann og avløp var også ventet å øke.",
+    "text": "Kommunedirektøren foreslo å øke satsen for eiendomsskatt fra 2026 til 2027. Det følger tidligere vedtak. Gebyrene for vann og avløp var også ventet å øke.",
     "facts": [
      "a-skatt",
-     "a-gebyr"
+     "a-gebyr",
+     "a-opptrapp"
     ]
    },
    "here": {
@@ -93,7 +94,7 @@
    }
   },
   {
-   "title": "Kuttene i skolen kan vokse fram til 2029",
+   "title": "Skolen kan få et generelt kutt som vokser til 2029",
    "when": "2027 til 2029",
    "status": "foreslått",
    "until": null,
@@ -106,7 +107,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Forslaget sier ikke i raden hva det generelle kuttet skal ramme. Be om å få se følgene for hver skole.",
+    "text": "Be om å få se følgene for hver skole.",
     "facts": [
      "a-skole"
     ]
@@ -115,9 +116,9 @@
  ],
  "patterns": [
   {
-   "title": "Færre elever gir ikke like mye lavere utgifter",
+   "title": "Færre elever gir ikke like mange færre klasser",
    "kind": "analyse",
-   "text": "SSB venter {diff:6-15:2026:2030} færre barn fra 6 til 15 år i 2030 enn i 2026. Kommunen skriver at det gir færre barn i hver klasse, men i liten grad færre klasser. Samtidig øker antallet elever med særskilt behov. Kuttene kan derfor gå ut over hjelpen i klasserommet.",
+   "text": "SSB venter {diff:6-15:2026:2030} færre barn fra 6 til 15 år i 2030 enn i 2026. Kommunen skriver at færre elever gir færre barn i hver klasse, men i liten grad færre klasser. Samtidig øker antallet elever med særskilt behov. Kuttene kan derfor gå ut over hjelpen i klasserommet.",
    "facts": [
     "diff:6-15:2026:2030",
     "a-klasser",
@@ -126,21 +127,22 @@
    ]
   },
   {
-   "title": "Mange flere eldre før de nye plassene er klare",
+   "title": "SSB venter mange flere eldre, og nye plasser tar tid",
    "kind": "analyse",
-   "text": "SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. Kommunen har utsatt heldøgns plasser i Kleppevegen til slutten av 2027. Den nye fløyen ved Kleppestø sykehjem er på idéstadiet. I mellomtiden må mer av hjelpen gis hjemme, og kommunen skriver at det er utfordrende å få nok helsepersonell.",
+   "text": "SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. Kommunen har utsatt heldøgns plasser i Kleppevegen til slutten av 2027. Den nye fløyen ved Kleppestø sykehjem var på idéstadiet i forslaget. Neste fase sto på sakslisten 10. desember 2026. Kommunen skriver at det er utfordrende å få nok helsepersonell.",
    "facts": [
     "pop:80+:2026",
     "pop:80+:2030",
     "a-klepp21",
     "a-floy",
-    "a-folk"
+    "a-folk",
+    "a-fase"
    ]
   },
   {
-   "title": "Lange køer kan gjøre beredskapen svakere",
+   "title": "Køene bør med når risikoen vurderes på nytt",
    "kind": "analyse",
-   "text": "Kommunen venter lange køer ved Storavatnet så lenge arbeidet med Sotrasambandet pågår. Askøy svarte selv i 2026 at beredskapsplanen ikke har en evakueringsplan. Den samlede analysen av risiko skal behandles politisk i 2027. Da kan dere se veien, utrykning og evakuering samlet.",
+   "text": "Kommunen venter lange køer ved Storavatnet så lenge arbeidet med Sotrasambandet pågår. Askøy svarte selv i 2026 at beredskapsplanen ikke har en evakueringsplan. Den samlede analysen av risiko skal legges fram for politisk behandling i 2027. Da kan dere se veien, utrykning og evakuering samlet.",
    "facts": [
     "a-ko",
     "dsb-ku-evacuation",
@@ -166,8 +168,8 @@
     {
      "field": "Økonomi",
      "title": "Sett det halve tilskuddet på disposisjonsfondet",
-     "gives": "Kan gi en buffer når kommunen er ventet å gå i minus i 2028.",
-     "costs": "Skolen og andre må ta de foreslåtte kuttene i 2027.",
+     "gives": "Kan gi en buffer når planen går i minus i 2028.",
+     "costs": "Skolen kan måtte ta det foreslåtte kuttet i 2027.",
      "facts": [
       "a-vert",
       "st",
@@ -202,7 +204,7 @@
    "when": "Før økonomiplanen for 2028–2031",
    "why": {
     "kind": "analyse",
-    "text": "For hver innbygger 80 år og eldre er det {per80:2026} innbyggere fra 19 til 66 år i 2026. SSB venter {per80:2030} i 2030. Planen har penger til drift av nye institusjonsplasser først i 2030.",
+    "text": "For hver innbygger 80 år og eldre er det {per80:2026} innbyggere fra 19 til 66 år i 2026. SSB venter {per80:2030} i 2030. Kommunedirektørens plan har penger til drift av plassene i Kleppevegen fra 2027, og til flere institusjonsplasser i 2030.",
     "facts": [
      "per80:2026",
      "per80:2030",
@@ -214,10 +216,12 @@
      "field": "Bygg",
      "title": "Gjør planen for ny fløy ved Kleppestø sykehjem klar, med tall for driften",
      "gives": "Kan gi flere plasser som kommunen selv styrer.",
-     "costs": "Kan gi mer gjeld, i en plan som alt ligger over kommunens mål.",
+     "costs": "Kan gi mer gjeld. Gjelden var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet.",
      "facts": [
       "a-floy",
-      "a-mal"
+      "key:net_loan_debt:2025",
+      "land:net_loan_debt:2025",
+      "a-fase"
      ]
     },
     {
@@ -242,7 +246,7 @@
   }
  ],
  "unsure": [
-  "Vi har ikke funnet hva kommunestyret vedtok 10. desember 2026. Protokollen ligger i en innsynsportal vi ikke leser. Satser, kutt og byggeplaner kan være endret.",
+  "Vi har ikke funnet hva kommunestyret vedtok 10. desember 2026, om budsjettet eller om Kleppestø sykehjem. Protokollen ligger i en innsynsportal vi ikke leser. Satser, kutt og byggeplaner kan være endret.",
   "Vi har ikke sett et beløp for vertskommunetilskuddet til Askøy i 2027 etter budsjettavtalen.",
   "Vi vet ikke om kjøpet av plasser fra ideelle organisasjoner er lyst ut."
  ],
@@ -285,10 +289,9 @@
   },
   "a-mal": {
    "source": "utv",
-   "statement": "Kommunedirektørens plan når ikke kommunens mål for lånegjeld og disposisjonsfond, verken i 2027 eller 2030.",
+   "statement": "I kommunedirektørens plan er disposisjonsfondet lavere enn kommunens mål for andel av driftsinntektene, både i 2027 og 2030.",
    "quotes": [
     "Indikatornavn | Målsetting | Økonomiplan 2027 | Økonomiplan 2030",
-    "Netto lånegjeld i % av brutto driftsinntekter | 145,0 % | 148,5 % | 153,1 %",
     "Disposisjonsfond i % av brutto driftsinntekter | 6,5 % | 4,2 % | 3,3 %"
    ]
   },
@@ -362,7 +365,7 @@
   },
   "a-floy": {
    "source": "inv",
-   "statement": "En ny fløy ved Kleppestø sykehjem er på idéstadiet. Kommunedirektøren la inn byggestart i 2030, men skrev at den kan bli skjøvet på.",
+   "statement": "En ny fløy ved Kleppestø sykehjem var på idéstadiet i kommunedirektørens forslag. Byggestart var lagt til 2030, men kunne bli skjøvet på.",
    "quotes": [
     "Prosjektet er i idéfasen.",
     "Av dette er 175 mill. kr lagt inn i økonomiplanperioden 2027–2030, med byggestart i 2030 og midler til planlegging før dette.",
@@ -378,10 +381,11 @@
   },
   "a-plass30": {
    "source": "helse",
-   "statement": "Kommunedirektørens plan har penger til drift av nye institusjonsplasser først i 2030.",
+   "statement": "Kommunedirektørens plan har penger til drift av nye heldøgnsplasser i Kleppevegen fra 2027, og til nye institusjonsplasser i 2030.",
    "quotes": [
     "Beskrivelse tiltak | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
-    "Nye institusjonsplasser på Askøy Lenke åpnes i sprettoppvindu | 0 | 0 | 0 | 26 000"
+    "Nye institusjonsplasser på Askøy Lenke åpnes i sprettoppvindu | 0 | 0 | 0 | 26 000",
+    "Drift av nye heldøgnsplasser i Kleppevegen 21Lenke åpnes i sprettoppvindu | 3 500 | 25 000 | 25 000 | 25 000"
    ]
   },
   "a-digital": {
@@ -413,6 +417,20 @@
    "quotes": [
     "Arbeidet med å oppdatere den helhetlige risiko- og sårbarhetsanalysen til Askøy kommune er i gang.",
     "Arbeidet avsluttes med utarbeidelse av en rapport som blir lagt frem for politisk behandling i 2027."
+   ]
+  },
+  "a-opptrapp": {
+   "source": "innl",
+   "statement": "Kommunedirektøren skriver at økningen i eiendomsskatten følger tidligere vedtak.",
+   "quotes": [
+    "Skattesatsen for eiendomsskatt følger tidligere vedtak, med opptrapping til 3 promille fra 2027 og videre framover."
+   ]
+  },
+  "a-fase": {
+   "source": "mote",
+   "statement": "Neste fase i utbyggingen av Kleppestø sykehjem sto på sakslisten til kommunestyret 10. desember 2026.",
+   "quotes": [
+    "Kleppestø sykehjem: neste fase i prosjektet med å bygge ut sykehjemmet"
    ]
   }
  },

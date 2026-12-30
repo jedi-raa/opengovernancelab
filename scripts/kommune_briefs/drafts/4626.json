@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "council",
  "written_on": "2026-12-30",
  "generated_by": {
@@ -8,13 +8,14 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Øygarden bygger ny skole og nytt sykehjem med mer gjeld. Barn og unge kan få kuttene.",
+  "text": "Øygarden skal bygge skoler og sykehjem med mer gjeld. Flere kutt for barn er tatt bort i 2027.",
   "facts": [
+   "o-fjell",
    "o-skole",
-   "o-arlig",
    "o-hjem",
    "o-gjeld",
-   "o-spar"
+   "o-vedtak",
+   "o-ett"
   ]
  },
  "summary": [
@@ -27,22 +28,24 @@
   },
   {
    "kind": "fakta",
-   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Kommunedirektørens plan lå under kommunens egen handlingsregel i alle årene. Sparepengene, disposisjonsfondet, var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet.",
+   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. I det vedtatte budsjettet for 2027 er det under kommunens egen handlingsregel. Kommunedirektørens plan lå under i alle årene til 2030. Sparepengene, disposisjonsfondet, var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet.",
    "facts": [
     "o-mal",
     "key:free_reserve:2025",
-    "land:free_reserve:2025"
+    "land:free_reserve:2025",
+    "o-res",
+    "o-regel"
    ]
   },
   {
    "kind": "analyse",
-   "text": "Dere må avklare hvor pengene skal komme fra i 2028, og hvem som skal gi omsorg når det blir flere eldre.",
+   "text": "Dere må avklare hvordan endringene i oppvekst skal betales fra 2028, og hvem som skal gi omsorg. SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030.",
    "facts": [
     "o-ett",
-    "o-spar",
     "pop:80+:2026",
     "pop:80+:2030",
-    "o-folk"
+    "o-folk",
+    "o-vedtak"
    ]
   }
  ],
@@ -54,7 +57,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kommunestyret økte rammen for skole og flerbrukshall med mer enn halvparten. Kommunedirektøren hadde tidligere vurdert at skolen burde utsettes.",
+    "text": "Kommunestyret økte rammen for skole og flerbrukshall med mer enn halvparten. Kommunedirektøren hadde tidligere vurdert at skolen burde utsettes, men tilrådde økningen i oktober 2026.",
     "facts": [
      "o-skole",
      "o-utsett"
@@ -62,7 +65,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Lånet gir faste utgifter hvert år. Kommunestyret vil se innsparinger sammen med årsbudsjettene, så regningen er ikke fordelt.",
+    "text": "Lånet gir faste utgifter hvert år. Kommunestyret vil se innsparinger sammen med årsbudsjettene.",
     "facts": [
      "o-arlig",
      "o-skole"
@@ -70,20 +73,20 @@
    }
   },
   {
-   "title": "Nye omsorgsboliger og nytt sykehjem på Straume",
+   "title": "Nye omsorgsboliger og nytt sykehjem",
    "when": "2029 og 2030",
    "status": "pågår",
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Omsorgsboligene er planlagt ferdig i 2029. Sykehjemmet er planlagt åpnet i 2030.",
+    "text": "Omsorgsboligene er planlagt ferdig i 2029. Sykehjemmet på Straume er planlagt åpnet i 2030.",
     "facts": [
      "o-hjem"
     ]
    },
    "here": {
     "kind": "analyse",
-    "text": "Kommunedirektørens plan har penger til å drive nye heldøgns plasser først i 2030. Åpner noe tidligere, må dere finne penger da.",
+    "text": "Kommunedirektørens plan har penger til flere plasser på Hidlamyra fra 2028, og til drift av nye heldøgns plasser i 2030. Omsorgsboligene er planlagt ferdige året før. Avklar hvem som betaler driften da.",
     "facts": [
      "o-drift",
      "o-hjem"
@@ -105,17 +108,16 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Dere bør be om en vurdering som ser ambulanser og trafikk under byggingen samlet.",
+    "text": "Kommunen peker selv på at byggingen av Sotrasambandet gjør framkommelighet og responstid usikker.",
     "facts": [
-     "o-amb",
-     "o-sotra"
+     "o-respons"
     ]
    }
   }
  ],
  "patterns": [
   {
-   "title": "Inntekter som svinger, skal betale faste utgifter",
+   "title": "Budsjettet bygger på inntekter som svinger",
    "kind": "analyse",
    "text": "Kommunen fikk mindre enn halvparten av det den ventet fra Havbruksfondet i 2026. Kommunedirektørens plan regnet med mer fra fondet i 2028 og 2030. Kommunestyret økte også anslagene for skatt og utbytte fra Eviny i 2027. Kommunedirektøren ventet lavere utbytte fra 2028.",
    "facts": [
@@ -128,17 +130,18 @@
   {
    "title": "Byggeplanene er store, og deler av pengene er ikke sikret",
    "kind": "analyse",
-   "text": "Kommunedirektøren kaller investeringene i overkant ambisiøse. Planen regner med salg av eiendom og aksjer som ennå skal behandles politisk. Kommunestyret hevet rammen for skolen i Skålvika i november 2026.",
+   "text": "Kommunedirektøren kaller investeringene i overkant ambisiøse. Planen regner med salg av eiendom og aksjer som ennå skal behandles politisk. Nye Fjell ungdomsskole er alt under bygging. Kommunestyret hevet også rammen for skolen i Skålvika i november 2026.",
    "facts": [
     "o-ambisjon",
     "o-salg",
-    "o-skole"
+    "o-skole",
+    "o-fjell"
    ]
   },
   {
-   "title": "Behovet i omsorgen vokser raskere enn tilgangen på folk",
+   "title": "SSB venter mange flere eldre, og det er vanskelig å få fagfolk",
    "kind": "analyse",
-   "text": "SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030 og {pop:80+:2040} i 2040. En mindre andel av dem enn i landet bor på institusjon eller får hjemmetjenester. Kommunen har vansker med å få helsepersonell, og sykefraværet i helse og velferd økte litt i 2026.",
+   "text": "SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030 og {pop:80+:2040} i 2040. I 2025 var andelen i denne gruppen som bodde på institusjon eller fikk hjemmetjenester, lavere enn i landet. Kommunen har vansker med å få helsepersonell, og sykefraværet i helse og velferd var litt høyere fra januar til september 2026 enn i samme periode i 2025.",
    "facts": [
     "pop:80+:2026",
     "pop:80+:2030",
@@ -152,14 +155,15 @@
  ],
  "decisions": [
   {
-   "title": "Hvor skal pengene komme fra i 2028?",
+   "title": "Hvordan skal tilbudet til barn og unge betales fra 2028?",
    "when": "Før budsjettet for 2028",
    "why": {
     "kind": "analyse",
-    "text": "Endringene fra kommunestyret står uten beløp for 2028 til 2030. I kommunedirektørens forslag vokste kuttene i oppvekst hvert år.",
+    "text": "I kommunedirektørens forslag vokste kuttene i oppvekst hvert år. Kommunestyret tok bort flere av dem i 2027, men endringene står uten beløp for 2028 til 2030.",
     "facts": [
      "o-ett",
-     "o-spar"
+     "o-spar",
+     "o-vedtak"
     ]
    },
    "options": [
@@ -167,14 +171,15 @@
      "field": "Økonomi",
      "title": "Utred eiendomsskatt på næring, og vis hva den kan skjerme",
      "gives": "Kan gi faste inntekter og mindre kutt for barn og unge.",
-     "costs": "Bedrifter får høyere utgifter. Det har så langt ikke vært ønsket politisk.",
+     "costs": "Bedrifter får høyere utgifter. Kommunestyret har før vedtatt å ikke innføre den.",
      "facts": [
-      "o-skatt"
+      "o-skatt",
+      "o-nei"
      ]
     },
     {
      "field": "Bygg",
-     "title": "Lag en ny rekkefølge for byggene, med et tak for gjelden",
+     "title": "Lag en ny rekkefølge for byggene, så gjelden vokser saktere",
      "gives": "Kan gi lavere renter og mer rom til drift.",
      "costs": "Noen må vente lenger på nye bygg, og et prosjekt kan bli dyrere av å vente.",
      "facts": [
@@ -186,7 +191,7 @@
      "field": "Oppvekst",
      "title": "Se på hvor mange skoler og barnehager dere trenger, før neste kutt",
      "gives": "Kan gi færre kutt i hjelpen til hvert barn. SSB venter {diff:6-15:2026:2030} færre barn fra 6 til 15 år i 2030 enn i 2026.",
-     "costs": "Noen barn får lengre vei, og lokalsamfunn kan miste et samlingssted.",
+     "costs": "Noen barn kan få lengre vei, og lokalsamfunn kan miste et samlingssted.",
      "facts": [
       "o-struktur",
       "diff:6-15:2026:2030"
@@ -230,7 +235,7 @@
      "field": "Frivillighet",
      "title": "Inngå avtaler med lag om besøksvenner og følge",
      "gives": "Kan gi mindre ensomhet.",
-     "costs": "Frivillige kan ikke erstatte ansatte. Noen må lede og følge opp.",
+     "costs": "Frivillige skal komme i tillegg til de vanlige tjenestene. Noen må lede og følge opp.",
      "facts": [
       "o-frivillig"
      ]
@@ -300,9 +305,10 @@
   },
   "o-utsett": {
    "source": "skole0",
-   "statement": "Kommunedirektøren hadde tidligere vurdert at skolen burde utsettes. Grunnene var økonomien, elevtallet og kapasiteten ved andre skoler i området.",
+   "statement": "Kommunedirektøren hadde tidligere vurdert at skolen burde utsettes, på grunn av økonomien, elevtallet og kapasiteten ved andre skoler i området. I oktober 2026 tilrådde kommunedirektøren likevel å øke rammen.",
    "quotes": [
-    "Kommunedirektøren har tidlegare vurdert at bygginga av ny skule på Skålevik bør utsetjast. Bakgrunnen er det avgrensa handlingsrommet til kommunen, elevtalsgrunnlaget på vestsida og kapasiteten ved andre skular i området."
+    "Kommunedirektøren har tidlegare vurdert at bygginga av ny skule på Skålevik bør utsetjast. Bakgrunnen er det avgrensa handlingsrommet til kommunen, elevtalsgrunnlaget på vestsida og kapasiteten ved andre skular i området.",
+    "Kommunedirektøren tilrår å auka den samla investeringsramma for ny skule på Skålvika, inkludert fleirbrukshall, frå 200 til 330 millionar kroner inklusive meirverdiavgift (2027-kroner)."
    ]
   },
   "o-arlig": {
@@ -321,7 +327,7 @@
   },
   "o-gjeld": {
    "source": "inv",
-   "statement": "Kommunedirektøren venter at lånegjelden øker gjennom planperioden.",
+   "statement": "Kommunedirektøren venter at lånegjelden er høyere ved slutten av 2030 enn ved starten av 2027.",
    "quotes": [
     "I økonomiplanperioden 2027-2030 vil vi ha ei slik utvikling i lånegjelda med dei investeringane som ligg inne i denne planen:",
     "Saldo 31.12 | 3 068 468 | 3 312 968 | 3 549 968 | 3 543 968 | 3 751 968"
@@ -376,10 +382,11 @@
   },
   "o-drift": {
    "source": "helse",
-   "statement": "Kommunedirektørens plan har penger til å drive nye heldøgns omsorgsplasser først i 2030.",
+   "statement": "Kommunedirektørens plan har penger til drift av nye heldøgns omsorgsplasser i 2030, og til flere heldøgns plasser på Hidlamyra fra 2028.",
    "quotes": [
     "Beskriving tiltak | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
-    "Drift nye heildøgns omsorgsplassarLenke åpnes i sprettoppvindu | 0 | 0 | 0 | 35 000"
+    "Drift nye heildøgns omsorgsplassarLenke åpnes i sprettoppvindu | 0 | 0 | 0 | 35 000",
+    "Opptrapping heildøgns omsorgsplassar, HidlamyraLenke åpnes i sprettoppvindu | 0 | 6 500 | 6 500 | 6 500"
    ]
   },
   "o-folk": {
@@ -391,7 +398,7 @@
   },
   "o-plan": {
    "source": "helse",
-   "statement": "En sentral bemanningsplanlegger skal hjelpe enhetene å bruke personalet bedre.",
+   "statement": "Kommunedirektøren foreslo en sentral bemanningsplanlegger som skal hjelpe enhetene å bruke personalet bedre.",
    "quotes": [
     "Sentral bemanningsplanleggjar skal bidra til betre planlegging av personalressursar og bidra til betre nytte av personell innan og mellom einingar."
    ]
@@ -436,10 +443,45 @@
   },
   "o-sotra": {
    "source": "sotra",
-   "statement": "Sotrasambandet skulle åpne i juni 2027. Datoen er flyttet flere ganger, og i desember 2026 fantes det ingen ny dato.",
+   "statement": "Sotrasambandet skulle åpne i juni 2027. Det ble først utsatt til fjerde kvartal 2027. I september 2026 falt også den datoen bort, og i desember 2026 fantes det ingen ny.",
    "quotes": [
     "Sotrasambandet etter planen skulle opna 1. juni 2027 og at i januar i år vart opninga utsett til fjerde kvartal 2027.",
     "I september kom meldinga om at heller ikkje denne datoen heldt, og at det ikkje var sett ein ny dato."
+   ]
+  },
+  "o-fjell": {
+   "source": "inv",
+   "statement": "Byggingen av nye Fjell ungdomsskole er vedtatt og i gang.",
+   "quotes": [
+    "Det er vedtatt og starta opp bygging av ny ungdomsskule på Bildøy som skal erstatta dagens bygg. Det er sett av totalt kr 504 mill i økonomiplanen til bygging av ny skule."
+   ]
+  },
+  "o-res": {
+   "source": "vedtak",
+   "statement": "Det vedtatte budsjettet for 2027 har et netto driftsresultat under kommunens handlingsregel.",
+   "quotes": [
+    "netto driftsresultat: 50,2 millionar kroner (1,2 prosent av driftsinntektene)"
+   ]
+  },
+  "o-regel": {
+   "source": "mal",
+   "statement": "Kommunens handlingsregel sier hvor stort netto driftsresultat skal være, regnet som andel av driftsinntektene.",
+   "quotes": [
+    "Netto driftsresultat 1,75 % av brutto driftsinntekter"
+   ]
+  },
+  "o-nei": {
+   "source": "tall",
+   "statement": "Kommunestyret har tidligere vedtatt at kommunen ikke skulle innføre eiendomsskatt på næringsvirksomhet.",
+   "quotes": [
+    "I KS-sak 096/25 vedtok kommunestyret at Øygarden kommune ikkje skulle innføra eigedomsskatt på næringsverksemd."
+   ]
+  },
+  "o-respons": {
+   "source": "amb",
+   "statement": "Kommunen viser til at byggingen av Sotrasambandet gjør framkommelighet og responstid usikker.",
+   "quotes": [
+    "Han viser til at ein no står midt i ei omfattande utbygging av Sotrasambandet med stor uvisse knytt til framkomst og responstid."
    ]
   }
  },

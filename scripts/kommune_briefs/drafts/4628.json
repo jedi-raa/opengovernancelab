@@ -1,0 +1,509 @@
+{
+ "state": "unread",
+ "rests_on": "council",
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Kraftsalg gir pluss i 2027. Fra 2028 viser planen minus og gjeld over egen grense.",
+  "facts": [
+   "v-kraft",
+   "v-resultat",
+   "v-gjeld"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret vedtok budsjettet for 2027 den 17. desember 2026. Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Budsjettet viser pluss i 2027. Kommunen venter minus hvert år fra 2028 til 2030.",
+   "facts": [
+    "v-vedtak",
+    "v-resultat"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Planen bruker nesten seksti millioner kroner av disposisjonsfondet, altså sparepengene, fra 2028 til 2030. Fondet var på {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet.",
+   "facts": [
+    "v-fond",
+    "key:free_reserve:2025",
+    "land:free_reserve:2025"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere har altså en buffer, men den er ikke en varig inntekt. Våren 2027 må dere ta stilling til hvilke utgifter som skal ned, og hva færre elever og flere eldre, som SSB venter, skal bety for tilbudet.",
+   "facts": [
+    "key:free_reserve:2025",
+    "v-omstilling",
+    "pop:6-15:2026",
+    "pop:6-15:2030",
+    "pop:80+:2026",
+    "pop:80+:2030"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Forslag til varige innsparinger",
+   "when": "Våren 2027",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Et omstillingsprosjekt skal finne tiltak som kan senke de årlige driftskostnadene med førti millioner kroner. Målet er tretti millioner innen 2031. Hoveddelen skal legges fram for kommunestyret våren 2027.",
+    "facts": [
+     "v-omstilling"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunestyret har vedtatt at ingen skal sies opp på grunn av omstillingen. Da må kutt i bemanningen skje på andre måter, og det kan ta tid.",
+    "facts": [
+     "v-oppseiing"
+    ]
+   }
+  },
+  {
+   "title": "Distriktstilskuddet faller bort",
+   "when": "2027",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen skriver at distriktstilskuddet faller bort i 2027. Den får kompensasjon, men den blir gradvis lavere.",
+    "facts": [
+     "v-distrikt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Budsjettet bygger på regjeringens forslag til statsbudsjett. Kommunestyret har bedt om en sak om hva det endelige statsbudsjettet betyr for dere, også gratis SFO på fjerde trinn.",
+    "facts": [
+     "v-framlegg",
+     "v-stat"
+    ]
+   }
+  },
+  {
+   "title": "Bygging av anleggstunneler for ny vei og jernbane",
+   "when": "Fra 2027",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Den første tunnelkontrakten mellom Arna og Stanghelle er signert. Statens vegvesen planlegger byggestart for anleggstunnelene i 2027 og åpning av vei og bane i 2039.",
+    "facts": [
+     "v-tunnel"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunen må kjøpe mer hjelp utenfra til oppfølgingen. Den venter ekstra kostnader i hele perioden.",
+    "facts": [
+     "v-fas"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Utvalget bak NOU 2026: 12 mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg. Det anbefaler også å flytte legevakten til spesialisthelsetjenesten.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Avklar om dere vil svare, og hva dere mener om begge deler. Vaksdal har {pop:all:2026} innbyggere.",
+    "facts": [
+     "nou12",
+     "nou-frist",
+     "pop:all:2026"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Gjelden vokser forbi kommunens egen grense",
+   "kind": "analyse",
+   "text": "I 2025 var netto lånegjeld {key:net_loan_debt:2025} prosent av inntektene, lavere enn landets {land:net_loan_debt:2025}. Planen viser gjeld over kommunens egen grense fra 2028. I de samme årene viser den minus i driften.",
+   "facts": [
+    "key:net_loan_debt:2025",
+    "land:net_loan_debt:2025",
+    "v-gjeld",
+    "v-resultat"
+   ]
+  },
+  {
+   "title": "Mye areal, færre elever og nye bygg",
+   "kind": "analyse",
+   "text": "Kommunen skriver at den driver mer areal enn nødvendig. SSB venter {pop:6-15:2040} barn fra 6 til 15 år i 2040, mot {pop:6-15:2026} i 2026. Samtidig planlegger kommunen ny barnehage på Dale og oppveksttun på Stanghelle. Tallet på barn i barnehagealder venter SSB at øker litt.",
+   "facts": [
+    "v-areal",
+    "pop:6-15:2040",
+    "pop:6-15:2026",
+    "v-bygg",
+    "pop:1-5:2026",
+    "pop:1-5:2040"
+   ]
+  },
+  {
+   "title": "Mer vann lekker ut enn i landet, og rørene fornyes saktere",
+   "kind": "analyse",
+   "text": "Andelen vann som lekker ut, var høyere enn i landet i 2025. Andelen vannledninger som ble fornyet, var lavere. Kommunens egen hovedplan viser at fornyingen må gå raskere.",
+   "facts": [
+    "lekk",
+    "vannror",
+    "v-va"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvor skal de varige innsparingene komme fra?",
+   "when": "Våren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Planen dekker minus i driften med sparepenger. Inntektene fra kraft svinger, og kommunen regner med mye lavere kraftinntekter fra 2028.",
+    "facts": [
+     "v-resultat",
+     "v-fond",
+     "v-kraft"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Samle tjenester i færre bygg",
+     "gives": "Kan senke utgiftene til drift og vedlikehold.",
+     "costs": "Noen bygder kan miste et møtested, og flytting koster penger først.",
+     "facts": [
+      "v-areal"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Velg noen arbeidsoppgaver der Veten, kommunens KI-assistent, skal spare tid",
+     "gives": "Kan frigjøre tid i administrasjonen uten oppsigelser.",
+     "costs": "Gevinsten er usikker. Ansatte må få opplæring og kontrollere svarene.",
+     "facts": [
+      "v-ki",
+      "v-oppseiing"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Sett et tak for hvor mye av fondet driften kan bruke hvert år",
+     "gives": "Kan verne bufferen og gjøre det tydelig når tiltak må virke.",
+     "costs": "Kan tvinge fram raskere kutt i tjenestene.",
+     "facts": [
+      "v-fond",
+      "v-omstilling"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal fem skoler drives med færre elever?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen venter at alle skolene i løpet av få år har flere trinn i samme gruppe. Den skriver at det krever en annen måte å undervise på.",
+    "facts": [
+     "v-skole"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skole",
+     "title": "Behold skolene, og gi lærerne opplæring i å undervise flere trinn sammen",
+     "gives": "Kan bevare skolen i bygda og gjøre undervisningen bedre tilpasset.",
+     "costs": "Bygg og drift koster fortsatt, og fagmiljøene kan bli små.",
+     "facts": [
+      "v-skole",
+      "v-areal"
+     ]
+    },
+    {
+     "field": "Struktur",
+     "title": "Utred å samle noen trinn på færre skoler",
+     "gives": "Kan gi større grupper og lavere utgifter til bygg.",
+     "costs": "Noen barn kan få lengre skolevei, og anleggsarbeidet mellom Arna og Stanghelle må regnes med.",
+     "facts": [
+      "v-skole",
+      "v-areal",
+      "v-tunnel"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal flere eldre få hjelp?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "SSB venter {pop:80+:2040} innbyggere på 80 år og eldre i 2040, mot {pop:80+:2026} i 2026. Kommunen skriver at det blir stadig vanskeligere å få tak i helsepersonell.",
+    "facts": [
+     "pop:80+:2040",
+     "pop:80+:2026",
+     "v-folk"
+    ]
+   },
+   "options": [
+    {
+     "field": "Arbeidsliv",
+     "title": "Fordel oppgavene på nytt mellom fagfolk og andre ansatte",
+     "gives": "Kan gi fagfolkene mer tid til oppgaver som krever fagkompetanse.",
+     "costs": "Krever opplæring og klare grenser for ansvar.",
+     "facts": [
+      "v-oppgaver",
+      "v-folk"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Bruk byttet av journalsystem til å ta bort dobbeltarbeid",
+     "gives": "Kan gi mer tid til pasientene når systemet er på plass.",
+     "costs": "Byttet krever mye tid av de ansatte i 2027.",
+     "facts": [
+      "v-journal"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har lest kommunens digitale budsjett med vedtaket, men ikke møteprotokollen eller vedleggene. Tabellene kan mangle noe av det kommunestyret la til.",
+  "Tabellen over gjeld har ikke egen overskrift i teksten vi leste. Vi forstår den ut fra tallene for tidligere år.",
+  "Vi vet ikke hvilke innsparinger omstillingsprosjektet vil foreslå."
+ ],
+ "own_facts": {
+  "v-vedtak": {
+   "source": "k-vedtak",
+   "statement": "Kommunestyret vedtok 17. desember 2026 kommunedirektørens budsjettforslag med endringer fra Sp, Ap og SV.",
+   "quotes": [
+    "Kommunestyret godkjenner kommunedirektøren sitt framlegg til vedtak, med dei endringane i årsbudsjett 2027 og økonomiplan 2027–2030 som går fram av vedlagde budsjettframlegg frå SP, AP og SV."
+   ]
+  },
+  "v-oppseiing": {
+   "source": "k-vedtak",
+   "statement": "Kommunestyret har vedtatt at ingen skal sies opp som følge av omstilling. Nedbemanning skal først løses med frivillige avtaler, annet arbeid i kommunen eller videreutdanning.",
+   "quotes": [
+    "Ingen skal seiast opp som følgje av omstillingsprosessar. Eventuell nedbemanning skal først løysast gjennom frivillige avtalar, omplassering til anna arbeid i kommunen eller omskulering – vidareutdanning."
+   ]
+  },
+  "v-oppgaver": {
+   "source": "k-vedtak",
+   "statement": "Kommunestyret har bedt om en sak om hvilke oppgaver i helse og meistring som krever fagkompetanse, og om oppgaver kan fordeles annerledes.",
+   "quotes": [
+    "Kommunestyret ber administrasjonen om å legge fram ei sak om arbeidsoppgåver, kompetansekrav og oppgåvedeling innan eininga helse og meistring."
+   ]
+  },
+  "v-stat": {
+   "source": "k-vedtak",
+   "statement": "Kommunestyret har bedt om en sak til første møte i FPØ i 2027 om hva statsbudsjettet betyr for kommunen, også gratis SFO på fjerde trinn.",
+   "quotes": [
+    "Kommunestyret ber kommunedirektør legge fram politisk sak til første møte i FPØ 2027 om verknadene for Vaksdal kommune etter vedtak om statsbudsjett 2027 inkludert gratis 12 timar SFO for 4. klasse frå august 2027."
+   ]
+  },
+  "v-resultat": {
+   "source": "k-innl",
+   "statement": "Budsjettet viser positivt netto driftsresultat i 2027. For 2028–2030 er det ventet negative resultater og økende bruk av disposisjonsfondet.",
+   "quotes": [
+    "Budsjettet viser eit positivt netto driftsresultat i 2027, men i perioden 2028-2030 er det venta negative resultat og aukande bruk av disposisjonsfond."
+   ]
+  },
+  "v-omstilling": {
+   "source": "k-innl",
+   "statement": "Omstillingsprosjektet skal finne tiltak som kan senke de varige driftskostnadene med førti millioner kroner. Målet er tretti millioner innen 2031. Hovedvekten skal legges fram våren 2027.",
+   "quotes": [
+    "Prosjektet skal finne framlegg til tiltak som kan redusere dei varige driftskostnadene med 40 millionar kroner. Målet er å redusere kostnadene med 30 millionar kroner innan 2031. Hovudvekta av tiltaka skal leggjast fram for kommunestyret våren 2027 og innarbeidast i budsjett og økonomiplan for 2028–2031."
+   ]
+  },
+  "v-kraft": {
+   "source": "k-utv",
+   "statement": "Budsjettet for 2027 har betydelige inntekter fra salg av konsesjonskraft. For 2028–2030 regner planen med mye lavere inntekter, og de er ikke nok til å finansiere driften.",
+   "quotes": [
+    "I budsjett for 2027 er det budsjettert med betydelege inntekter frå sal av konsesjonskraft, men i åra 2028-2030 legg vi til grunn eit inntektsnivå som er betydeleg lavare. Inntektene er lagt opp til eit nivå som er relativt høgt samanlikna med oppnådde priser over tid, men dette er ikkje tilstrekkeleg til å finansiere drifta."
+   ]
+  },
+  "v-gjeld": {
+   "source": "k-utv",
+   "statement": "Tabellen over netto gjeld i økonomiplanen viser at gjelden går over kommunens egen grense fra 2028.",
+   "quotes": [
+    "Netto gjeld viser kor stor del av investeringane som er lånefinansierte.",
+    "Tabell | KOSTRA 2022 | KOSTRA 2023 | KOSTRA 2024 | KOSTRA 2025 | Budsjett 2026 | Økplan 2027 | Økplan 2028 | Økplan 2029 | Økplan 2030\nVaksdal | 114,4 % | 66,1 % | 83,9 % | 77,6 % | 80,6 % | 81,9 % | 95,6 % | 101,0 % | 105,6 %\nHandlingsregel | 90,0 % | 90,0 % | 90,0 % | 90,0 % | 90,0 % | 90,0 % | 90,0 % | 90,0 % | 90,0 %"
+   ]
+  },
+  "v-fond": {
+   "source": "k-hov",
+   "statement": "Fra 2028 til 2030 bruker økonomiplanen nesten seksti millioner kroner av disposisjonsfondet.",
+   "quotes": [
+    "Frå 2028 til 2030 vert det dermed nytta omlag 59 millionar kroner av disposisjonsfondet."
+   ]
+  },
+  "v-distrikt": {
+   "source": "k-hov",
+   "statement": "Distriktstilskuddet faller bort for Vaksdal i 2027. Kommunen får kompensasjon gjennom inntektsgarantiordningen, og den blir gradvis lavere.",
+   "quotes": [
+    "I 2027 fell distriktstilskotet bort for Vaksdal kommune, noko som fører til at kommunen vert kompensert gjennom inntektsgarantiordninga (INGAR). INGAR vert gradvis redusert over tid og er hovudårsaka til at rammetilskotet vert redusert framover."
+   ]
+  },
+  "v-framlegg": {
+   "source": "k-status",
+   "statement": "Kommunen regnet de frie inntektene for 2027 ut fra forslaget til statsbudsjett.",
+   "quotes": [
+    "I framlegget til statsbudsjett for 2027 er dei frie inntektene til Vaksdal kommune rekna til 371,0 millionar kroner."
+   ]
+  },
+  "v-skole": {
+   "source": "k-opp",
+   "statement": "Kommunen venter omtrent tretti nye elever i året på fem skoler. Den venter at alle skolene i løpet av få år har flere trinn i samme gruppe.",
+   "quotes": [
+    "Skulane vil frå 2027 og åra framover få om lag 30 nye elevar kvart år fordelt på fem skular. Det betyr at gruppestorleiken på den enkelte skule blir mindre, og alle skulane vil i løpet av få år bli drifta med samanslåtte klassar, til dømes 1.–4. trinn i same gruppe.",
+    "Denne organiseringa krev at læraren tilpassar opplæringa til mange fleire nivå og nyttar ein annan type pedagogikk enn i fulldelte skular, der kvart trinn har sin eigen klasse og lærar."
+   ]
+  },
+  "v-folk": {
+   "source": "k-helse",
+   "statement": "Kommunen skriver at det blir stadig vanskeligere å rekruttere helsepersonell med formell kompetanse.",
+   "quotes": [
+    "Det vert stadig meir utfordrande å rekruttera helsepersonell med formell kompetanse."
+   ]
+  },
+  "v-journal": {
+   "source": "k-helse",
+   "statement": "Kommunen skal bytte journalsystem i pleie og omsorg i løpet av 2027, sammen med flere andre kommuner. Den venter at personellbesparende teknologi blir nødvendig.",
+   "quotes": [
+    "Kommunen skal òg, saman med fleire andre kommunar, byte ut pasientjournalsystemet i pleie- og omsorgstenestene i løpet av 2027.",
+    "Innføring av personellbesparande teknologi blir òg nødvendig for å møte aukande behov og avgrensa tilgang på arbeidskraft."
+   ]
+  },
+  "v-areal": {
+   "source": "k-dis",
+   "statement": "Kommunen skriver at skoler og barnehager er bygd for langt flere elever enn i dag, og at den driver mer areal enn nødvendig.",
+   "quotes": [
+    "Skular og barnehagar er bygde for langt større elevtal enn vi har idag. Dermed driftar kommunen meir areal enn nødvendig.",
+    "Berekraftig vedlikehald av kommunale bygg vil krevje at kommunen reduserer og effektivisere bygningsmassen."
+   ]
+  },
+  "v-va": {
+   "source": "k-dis",
+   "statement": "Hovedplanen for vann og avløp viser behov for raskere fornying av det som finnes.",
+   "quotes": [
+    "Den viser behov for raskare fornyingstakt av eksisterande infrastruktur, betre overvasshandtering og auka krav til reinsing av avløp."
+   ]
+  },
+  "v-fas": {
+   "source": "k-dis",
+   "statement": "Kommunen må kjøpe mer hjelp utenfra på grunn av vei- og baneprosjektet, og det gir ekstra kostnader i hele perioden.",
+   "quotes": [
+    "Dette medfører utvida kjøp av ekstern kompetanse og kapasitet som supplerer våre lokale ressursar. Det vil påføre kommunen ekstra kostnader gjennom heile perioden."
+   ]
+  },
+  "v-bygg": {
+   "source": "k-inv",
+   "statement": "Økonomiplanen har ny barnehage på Dale med byggestart i 2027, ombygging av Helsehuset på Dale og prosjektering av oppveksttun på Stanghelle.",
+   "quotes": [
+    "Ny barnehage på Dale er budsjettert etter vedtatt kostnadsramme med byggestart i 2027. Investeringa vert finansiert med avsette fondsmidlar og lånemidlar.",
+    "Ombygging og opprusting av Helsehuset på Dale ligg inne med investeringar i samsvar med førebels kalkyle.",
+    "Oppveksttun på Stanghelle vert finansiert med midlar avsett til oppgradering kommunale bygg, erstatning frå FAS og eventuelle nye investeringsmidlar seinare i perioden. Prosjektering er planlagt å starte i 2027."
+   ]
+  },
+  "v-ki": {
+   "source": "k-ki",
+   "statement": "Vaksdal tok i juni 2026 i bruk KI-assistenten Veten sammen med fjorten andre kommuner. De ansatte får opplæring.",
+   "quotes": [
+    "Vaksdal er ein av 15 kommunar på Vestlandet som no tek i bruk den eigenutvikla KI-plattforma Veten.",
+    "I samband med innføringa av Veten får tilsette opplæring i trygg, rett og god bruk av kunstig intelligens."
+   ]
+  },
+  "v-tunnel": {
+   "source": "fas",
+   "statement": "Den første tunnelkontrakten er signert. Etter planen starter byggingen av anleggstunneler i 2027 og av vei- og jernbanetunneler i 2029. Åpningen er satt til 2039.",
+   "quotes": [
+    "2027 Bygging av anleggstunnelar, fjellsjaktar, riggområder og midlertidige kryss startar",
+    "2029 Bygging av veg- og jernbanetunneler startar\n 2039 Ny E16 og dobbeltspor på jernbane mellom Arna–Stanghelle opnar for trafikk",
+    "Første tunnelkontrakt i Fellesprosjektet Arna–Stanghelle er signert"
+   ]
+  }
+ },
+ "own_sources": {
+  "k-vedtak": {
+   "publisher": "Vaksdal kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunestyrets vedtak 17. desember 2026",
+   "url": "https://pub.framsikt.net/2027/vaksdal/bm-2027-aarsbudsjett_2027_-_okonomiplan_2027-2030#/generic/summary/d40af742-5535-4df8-be29-215d2291dd15-cn",
+   "read_on": "2026-12-30"
+  },
+  "k-innl": {
+   "publisher": "Vaksdal kommune",
+   "title": "Årsbudsjett 2027 og økonomiplan 2027–2030, innledning fra kommunedirektøren",
+   "url": "https://pub.framsikt.net/2027/vaksdal/bm-2027-aarsbudsjett_2027_-_okonomiplan_2027-2030#/generic/summary/fce5998d-8855-4f5f-b357-6cb807ee80a8-cn",
+   "read_on": "2026-12-30"
+  },
+  "k-utv": {
+   "publisher": "Vaksdal kommune",
+   "title": "Årsbudsjett 2027 og økonomiplan 2027–2030, økonomisk utvikling i planperioden",
+   "url": "https://pub.framsikt.net/2027/vaksdal/bm-2027-aarsbudsjett_2027_-_okonomiplan_2027-2030#/generic/summary/prfrev",
+   "read_on": "2026-12-30"
+  },
+  "k-hov": {
+   "publisher": "Vaksdal kommune",
+   "title": "Årsbudsjett 2027 og økonomiplan 2027–2030, hovedtall",
+   "url": "https://pub.framsikt.net/2027/vaksdal/bm-2027-aarsbudsjett_2027_-_okonomiplan_2027-2030#/generic/summary/budsum",
+   "read_on": "2026-12-30"
+  },
+  "k-status": {
+   "publisher": "Vaksdal kommune",
+   "title": "Årsbudsjett 2027 og økonomiplan 2027–2030, status og rammevilkår",
+   "url": "https://pub.framsikt.net/2027/vaksdal/bm-2027-aarsbudsjett_2027_-_okonomiplan_2027-2030#/generic/summary/intro",
+   "read_on": "2026-12-30"
+  },
+  "k-opp": {
+   "publisher": "Vaksdal kommune",
+   "title": "Årsbudsjett 2027 og økonomiplan 2027–2030, oppvekst og kultur",
+   "url": "https://pub.framsikt.net/2027/vaksdal/bm-2027-aarsbudsjett_2027_-_okonomiplan_2027-2030#/budsa/orgstructuremain/20",
+   "read_on": "2026-12-30"
+  },
+  "k-helse": {
+   "publisher": "Vaksdal kommune",
+   "title": "Årsbudsjett 2027 og økonomiplan 2027–2030, helse og meistring",
+   "url": "https://pub.framsikt.net/2027/vaksdal/bm-2027-aarsbudsjett_2027_-_okonomiplan_2027-2030#/budsa/orgstructuremain/40",
+   "read_on": "2026-12-30"
+  },
+  "k-dis": {
+   "publisher": "Vaksdal kommune",
+   "title": "Årsbudsjett 2027 og økonomiplan 2027–2030, digitalisering, innovasjon og samfunn",
+   "url": "https://pub.framsikt.net/2027/vaksdal/bm-2027-aarsbudsjett_2027_-_okonomiplan_2027-2030#/budsa/orgstructuremain/50",
+   "read_on": "2026-12-30"
+  },
+  "k-inv": {
+   "publisher": "Vaksdal kommune",
+   "title": "Årsbudsjett 2027 og økonomiplan 2027–2030, investeringer",
+   "url": "https://pub.framsikt.net/2027/vaksdal/bm-2027-aarsbudsjett_2027_-_okonomiplan_2027-2030#/generic/summary/investmentplan",
+   "read_on": "2026-12-30"
+  },
+  "k-ki": {
+   "publisher": "Vaksdal kommune",
+   "title": "Vaksdal kommune tek i bruk ny KI-assistent",
+   "url": "https://www.vaksdal.kommune.no/nyhet/acb0d5da-5601-442e-add2-5a77865900b9",
+   "read_on": "2026-12-30"
+  },
+  "fas": {
+   "publisher": "Statens vegvesen",
+   "title": "Fellesprosjektet Arna–Stanghelle",
+   "url": "https://www.vegvesen.no/vegprosjekter/europaveg/e16banearnastanghelle/",
+   "read_on": "2026-12-30"
+  }
+ }
+}

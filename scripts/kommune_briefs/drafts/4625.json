@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "council",
  "written_on": "2026-12-30",
  "generated_by": {
@@ -8,7 +8,7 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Storebø skole skal bygges raskere. Samtidig får de to største skolene nye kutt i 2027.",
+  "text": "Byggingen av Storebø skole er flyttet fram. Samtidig får de to største skolene nye kutt i 2027.",
   "facts": [
    "a-skole",
    "a-kutt"
@@ -17,10 +17,11 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "Kommunestyret vedtok enstemmig budsjettet 14. desember 2026. Planen bruker av sparepengene, disposisjonsfondet, i 2027, 2028 og 2029.",
+   "text": "Kommunestyret vedtok enstemmig budsjettet 14. desember 2026. Planen bruker av sparepengene, disposisjonsfondet, i 2027, 2028 og 2029. Kommunedirektøren hadde foreslått å spare i 2027 og 2028.",
    "facts": [
     "a-vedtak",
-    "a-fond"
+    "a-fond",
+    "a-spare"
    ]
   },
   {
@@ -33,7 +34,7 @@
   },
   {
    "kind": "analyse",
-   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. I 2027 er det budsjettert lavere enn kommunestyrets eget mål. I 2027 og 2028 skal penger fra driften betale investeringer.",
+   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. I 2027 er det budsjettert lavere enn kommunestyrets eget mål. I 2027 og 2028 går penger fra driften til investeringer.",
    "facts": [
     "a-resultat",
     "a-mal",
@@ -73,7 +74,7 @@
    }
   },
   {
-   "title": "Vann og avløp må få bedre planer og rutiner",
+   "title": "Kommunestyret vil ha en handlingsplan for vann og avløp",
    "when": "Handlingsplan innen 15. mars 2027",
    "status": "vedtatt",
    "until": null,
@@ -86,7 +87,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Revisjonen undersøkte ikke kvaliteten på drikkevannet. Rapporten sier altså ikke noe om den.",
+    "text": "Revisjonen undersøkte ikke kvaliteten på drikkevannet.",
     "facts": [
      "a-ikkevann"
     ]
@@ -107,7 +108,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Austevoll har {pop:all:2026} innbyggere og leter etter en løsning for fastlege i Bekkjarvik. Avklar om dere vil svare.",
+    "text": "Austevoll har {pop:all:2026} innbyggere og har ikke funnet en løsning for ny fastlegeliste i Bekkjarvik. Avklar om dere vil svare.",
     "facts": [
      "pop:all:2026",
      "a-lege",
@@ -120,7 +121,7 @@
   {
    "title": "Planen regner med inntekter som er usikre",
    "kind": "analyse",
-   "text": "Kommunedirektøren la til grunn høyere skatt enn statsbudsjettet. Kommunestyret økte i tillegg andre generelle inntekter i 2028 og 2030. Havbruksfondet har vært en viktig inntekt, og Kontali venter lavere utbetalinger enn før. Blir inntektene lavere, kan fondet måtte dekke mer. Det var {key:free_reserve:2025} prosent av inntektene i 2025.",
+   "text": "Kommunedirektøren la til grunn høyere skatt enn forslaget til statsbudsjett. Kommunestyret økte i tillegg andre generelle inntekter i 2028 og 2030. Havbruksfondet har vært en viktig inntekt, og Kontali venter lavere utbetalinger enn tidligere lagt til grunn. Blir inntektene lavere, kan fondet måtte dekke mer. Det var {key:free_reserve:2025} prosent av inntektene i 2025.",
    "facts": [
     "key:free_reserve:2025",
     "a-skatt",
@@ -130,25 +131,27 @@
    ]
   },
   {
-   "title": "Flere eldre, men ikke mer penger til helse i 2027",
+   "title": "SSB venter flere eldre, og rammen til helse er nesten lik i 2027",
    "kind": "analyse",
-   "text": "SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030 og {pop:80+:2040} i 2040. Rammen til helse og velferd er litt lavere i 2027 enn i det opprinnelige budsjettet for 2026. En ny helsefagarbeider i hjemmetjenesten kom ikke med.",
+   "text": "SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030 og {pop:80+:2040} i 2040. Rammen til helse og velferd er nesten den samme i 2027 som i det opprinnelige budsjettet for 2026. Fra 2028 øker den. En ny helsefagarbeider i hjemmetjenesten kom ikke med.",
    "facts": [
     "pop:80+:2026",
     "pop:80+:2030",
     "pop:80+:2040",
     "a-helse",
-    "a-uten"
+    "a-uten",
+    "a-helse2"
    ]
   },
   {
-   "title": "Beredskapen har flere svake punkter samtidig",
+   "title": "Slokkevann, vannforsyning og risiko bør ses samlet",
    "kind": "analyse",
-   "text": "Kommunen svarer selv at den samlede risikoanalysen er fra 2021 eller tidligere. Revisjonen fant mangler i planene for vann og avløp. Kommunen har også for lite slokkevann i flere områder og én tankbil. En ny risikoanalyse bør se dette samlet.",
+   "text": "Kommunen svarer selv at den samlede risikoanalysen er fra 2021 eller tidligere. Revisjonen fant mangler i planene for vann og avløp. Kommunen har også vansker med å få nok slokkevann i flere områder, og har én tankbil. Brannordningen skal revideres våren 2027. En ny risikoanalyse bør se dette samlet.",
    "facts": [
     "dsb-ku-ros-year",
     "a-revisjon",
-    "a-slokk"
+    "a-slokk",
+    "a-brann"
    ]
   }
  ],
@@ -190,7 +193,7 @@
     {
      "field": "Skole",
      "title": "Avklar bemanningen før dere låser bygget",
-     "gives": "Kan gi et bygg som passer de voksne dere har råd til.",
+     "gives": "Kan gi et bygg som passer til bemanningen.",
      "costs": "Tar tid, og kommunestyret vil bygge så raskt som mulig.",
      "facts": [
       "a-kutt",
@@ -277,7 +280,7 @@
  "unsure": [
   "Vi har lest kommunens egen omtale av møtet og den vedtatte budsjettutgaven, ikke møteprotokollen. De fleste kapitlene har fortsatt kommunedirektørens tekst fra før vedtaket.",
   "Vi har ikke lest revisjonsrapporten om vann og avløp, bare kommunens omtale av den.",
-  "Planen sier ikke hvilke inntekter kommunestyret la til i 2028 og 2030. Vi vet heller ikke hvorfor rammen til helse og velferd er lavere i 2027. Noe kan skyldes at oppgaver er flyttet."
+  "Planen sier ikke hvilke inntekter kommunestyret la til i 2028 og 2030. To tabeller viser ulik utvikling for helse og velferd i 2027, og vi vet ikke hvorfor."
  ],
  "own_facts": {
   "a-vedtak": {
@@ -389,7 +392,7 @@
   },
   "a-helse": {
    "source": "vedtak",
-   "statement": "Rammen til helse og velferd er litt lavere i 2027 enn i det opprinnelige budsjettet for 2026.",
+   "statement": "I vedtakets tabell er rammen til helse og velferd litt lavere i 2027 enn i det opprinnelige budsjettet for 2026. Fra 2028 øker den.",
    "quotes": [
     "Beløp i 1000\n | Rekneskap 2025 | Opph. budsjett 2026 | Øk.plan 2027 | Øk.plan 2028 | Øk.plan 2029 | Øk.plan 2030",
     "Helse og velferd | 190 218 | 186 377 | 185 045 | 191 525 | 194 660 | 197 160"
@@ -471,6 +474,30 @@
    "statement": "Ny fastlegeliste i Bekkjarvik er lyst ut tre ganger uten løsning. Et legekontor der skal vurderes i et prosjekt om hele legetjenesten.",
    "quotes": [
     "Kommunestyret har vedtatt at eit legekontor i Bekkjarvik skal vurderast som del av eit prosjekt om korleis kommunen skal organisere legetenesta. Ei ny fastlegeliste i Bekkjarvik har blitt lyst ut tre gonger utan at kommunen har funne ei løysing."
+   ]
+  },
+  "a-helse2": {
+   "source": "helse",
+   "statement": "I sektorens egen tabell er rammen til helse og velferd litt høyere i 2027 enn i budsjettet for 2026, og den øker fra 2028.",
+   "quotes": [
+    "Budsjett 2026 Rev.budsjett 2026 Økonomiplan 2027 Økonomiplan 2028 Økonomiplan 2029 Økonomiplan 2030",
+    "Sum 169 484 167 411 170 145 176 625 179 760 182 260"
+   ]
+  },
+  "a-spare": {
+   "source": "vedtak",
+   "statement": "Kommunedirektøren foreslo å sette av penger på disposisjonsfondet i 2027 og 2028. Kommunestyret tok det ut.",
+   "quotes": [
+    "Tiltak (tal i heile 1000) 2027 2028 2029 2030",
+    "Avsetningar til disposisjonsfond -8 200 -39 302 0 -31 241",
+    "Avsetningar til disposisjonsfond 10 484 45 504 0 0 15 834 31 147"
+   ]
+  },
+  "a-brann": {
+   "source": "verbal",
+   "statement": "Kommunestyret ber om at brannordningen blir revidert våren 2027, og at en ny tankbil vurderes hvis mangelen på den fører til begrensninger på bygging i enkelte områder.",
+   "quotes": [
+    "Kommunestyret ber kommunedirektøren revidere kommunen si brannordninga våren 2027, og vurdere investering av tankbil i høve 1. tertial rapport 2027, dersom det viser seg at mangel på ekstra tankbil fører til restriksjonar på bygging i enkelte områder i Austevoll."
    ]
   }
  },

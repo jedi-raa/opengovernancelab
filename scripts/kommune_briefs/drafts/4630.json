@@ -1,0 +1,434 @@
+{
+ "state": "unread",
+ "rests_on": "older",
+ "council_unread": {
+  "read": "kommunens årsmelding for 2025 og nyheter på kommunens nettsted fra høsten 2026",
+  "dated": null
+ },
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Dere skal ta stilling til et stort sykehjemsprosjekt etter underskudd i 2023, 2024 og 2025.",
+  "facts": [
+   "o-tid",
+   "o-tun",
+   "key:net_operating_result:2023",
+   "key:net_operating_result:2024",
+   "key:net_operating_result:2025"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. I 2025 var det {key:net_operating_result:2025} prosent av inntektene i Osterøy, mot {land:net_operating_result:2025} prosent i landet.",
+   "facts": [
+    "key:net_operating_result:2025",
+    "land:net_operating_result:2025"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Hele disposisjonsfondet, altså sparepengene til drift, gikk med til å dekke underskuddet for 2024. Kommunedirektøren skrev at enda litt over seks millioner kroner måtte dekkes i 2026.",
+   "facts": [
+    "o-fond",
+    "o-sum"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Når arbeidet med Osterøytunet Omsorg+ er ferdig i januar 2027, må dere avgjøre om det skal bygges. Dere må også få driften i pluss og avklare hvordan skolene skal brukes.",
+   "facts": [
+    "o-tid",
+    "o-mal",
+    "o-skule"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Osterøytunet Omsorg+ kommer til politisk behandling",
+   "when": "Etter januar 2027",
+   "status": "uavklart",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Prosjektet er planlagt med åttiåtte nye beboerrom, legesenter, dagsenter og base for hjemmetjenesten. Byggingen kan starte i andre kvartal 2027 hvis kommunen vedtar det.",
+    "facts": [
+     "o-tun",
+     "o-tid"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Nye lån gir renter og avdrag som driften må betale, og driften gikk med underskudd i 2025.",
+    "facts": [
+     "o-tid",
+     "o-minus"
+    ]
+   }
+  },
+  {
+   "title": "Ny plan for bruken av skolene",
+   "when": "Drøftet i september 2026",
+   "status": "uavklart",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Høringen om skolebruksplanen sto på programmet for et folkemøte 22. september 2026.",
+    "facts": [
+     "o-skule"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "SSB venter {pop:6-15:2040} barn fra 6 til 15 år i 2040, mot {pop:6-15:2026} i 2026. Nedgangen fram til 2030 er liten, så dere kan ha tid til å vurdere flere løsninger.",
+    "facts": [
+     "pop:6-15:2040",
+     "pop:6-15:2026",
+     "pop:6-15:2030"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Utvalget bak NOU 2026: 12 mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg. Det anbefaler også å flytte legevakten til spesialisthelsetjenesten.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Osterøy har {pop:all:2026} innbyggere. Hvem som skal ha ansvaret for helse og omsorg, bør være med i vurderingen når dere avgjør byggesaken.",
+    "facts": [
+     "pop:all:2026",
+     "nou12",
+     "o-tun"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Lavere gjeld enn landet, men lite å tåle nye lån med",
+   "kind": "analyse",
+   "text": "Netto lånegjeld var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet. Men sparepengene var {key:free_reserve:2025} prosent, mot {land:free_reserve:2025} i landet, og driften gikk med underskudd.",
+   "facts": [
+    "key:net_loan_debt:2025",
+    "land:net_loan_debt:2025",
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "o-minus"
+   ]
+  },
+  {
+   "title": "Flere rom hjelper bare hvis det finnes folk til å arbeide der",
+   "kind": "analyse",
+   "text": "I 2026 er det {per80:2026} innbyggere fra 19 til 66 år for hver på 80 år og eldre. SSB venter {per80:2040} i 2040. Kommunedirektøren skriver at det om få år ikke er nok folk til ledige stillinger. Bemanningen kan bli vanskeligere enn byggingen.",
+   "facts": [
+    "per80:2026",
+    "per80:2040",
+    "o-folk",
+    "o-tun"
+   ]
+  },
+  {
+   "title": "Overforbruket lå utenfor helse og omsorg",
+   "kind": "analyse",
+   "text": "Omsorg tar en større del av pengene i Osterøy enn i landet. Likevel var det de tre andre sektorene som brukte mer enn budsjettet i 2025. Kutt bare i omsorgen treffer da ikke der budsjettene sprakk.",
+   "facts": [
+    "omsorgandel",
+    "o-sektor"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Skal dere bygge Osterøytunet Omsorg+?",
+   "when": "Etter januar 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "SSB venter {pop:80+:2040} innbyggere på 80 år og eldre i 2040, mot {pop:80+:2026} i 2026. Samtidig gikk driften med minus i 2023, 2024 og 2025.",
+    "facts": [
+     "pop:80+:2040",
+     "pop:80+:2026",
+     "key:net_operating_result:2023",
+     "key:net_operating_result:2024",
+     "key:net_operating_result:2025"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Si ja bare hvis renter, avdrag og bemanning er dekket i økonomiplanen",
+     "gives": "Kan hindre at bygget fører til kutt andre steder.",
+     "costs": "Prosjektet kan bli forsinket, og prisen kan øke.",
+     "facts": [
+      "o-tid",
+      "o-mal",
+      "o-folk"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Be om en utgave som bygges i flere trinn",
+     "gives": "Kan gi lavere lån i starten og tid til å se behovet.",
+     "costs": "Samlet pris kan bli høyere, og noen må vente lenger på plass.",
+     "facts": [
+      "o-tun",
+      "o-lan"
+     ]
+    },
+    {
+     "field": "Tjenester",
+     "title": "Styrk hjemmetjenesten og dagtilbudet først",
+     "gives": "Kan la flere bo hjemme lenger.",
+     "costs": "De som trenger hjelp hele døgnet, må fortsatt ha en plass.",
+     "facts": [
+      "o-folk",
+      "hjemme"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Prøv velferdsteknologien i dagens sykehjem før dere bygger",
+     "gives": "Kan vise hva som faktisk avlaster de ansatte.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "o-tek"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal driften gå i pluss?",
+   "when": "Første økonomirapport i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Heradsstyret har et mål om overskudd over tid. Kommunedirektøren skriver at kommunen driver mer enn den har penger til. Kommunen vil unngå å komme på ROBEK, statens liste over kommuner i økonomisk ubalanse.",
+    "facts": [
+     "o-mal",
+     "o-aktiv",
+     "o-robek"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Sett av penger fra Havbruksfondet i de gode årene",
+     "gives": "Kan bygge opp sparepenger uten nye kutt i de årene.",
+     "costs": "Inntekten svinger, og driften får mindre når pengene spares.",
+     "facts": [
+      "o-havbruk",
+      "o-fond"
+     ]
+    },
+    {
+     "field": "Organisering",
+     "title": "Velg noen få tiltak fra gjennomgangen med PwC og følg dem tett",
+     "gives": "Kan gi varig lavere utgifter.",
+     "costs": "Endringene er krevende for de ansatte, og det tar tid før de virker.",
+     "facts": [
+      "o-pwc",
+      "o-robek"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal skolene brukes fram mot 2040?",
+   "when": "Når skolebruksplanen skal behandles",
+   "why": {
+    "kind": "analyse",
+    "text": "SSB venter færre barn i skolealder fram mot 2040. Høringen om skolebruksplanen var tema på folkemøtet i september 2026.",
+    "facts": [
+     "pop:6-15:2026",
+     "pop:6-15:2040",
+     "o-skule"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skole",
+     "title": "Behold skolene og la dem dele lærere og fag",
+     "gives": "Kan holde skoleveien kort og fagmiljøet samlet.",
+     "costs": "Kommunen må fortsatt betale for byggene, og lærere må reise.",
+     "facts": [
+      "o-skule",
+      "o-folk"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Utred færre skolebygg, med skyss og kostnader regnet inn",
+     "gives": "Kan gi lavere utgifter til bygg og større fagmiljø.",
+     "costs": "Noen barn kan få lengre vei, og bygder kan miste et møtested.",
+     "facts": [
+      "o-skule",
+      "pop:6-15:2040"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Forslaget til budsjett for 2027 er lagt ut, men vi fant ingen adresse vi kunne lese det på. Vi har heller ikke funnet heradsstyrets vedtak. Teksten bygger på årsmeldingen for 2025, og mye kan være endret siden.",
+  "Vi har ikke lest skolebruksplanen. Vi vet ikke om den foreslår å legge ned en skole.",
+  "Vi har ikke funnet hva Osterøytunet Omsorg+ vil koste, eller hvor mye kommunen må låne.",
+  "Årsmeldingen sier at hele disposisjonsfondet ble brukt i 2024, mens SSB viser et lite fond. Vi vet ikke hva forskjellen skyldes."
+ ],
+ "own_facts": {
+  "o-minus": {
+   "source": "o-ok",
+   "statement": "Regnskapet for 2025 endte med et underskudd på nesten fire millioner kroner. Det må dekkes i 2026 eller 2027.",
+   "quotes": [
+    "Resultatet ende med eit underskot på 3,94 mill kr.",
+    "Underskotet på 3,9 mill må dekkast inn i løpet av 2026 eller 2027."
+   ]
+  },
+  "o-sum": {
+   "source": "o-inn",
+   "statement": "Kommunedirektøren skrev i årsmeldingen for 2025 at et samlet underskudd på litt over seks millioner kroner må dekkes i 2026.",
+   "quotes": [
+    "Vi har såleis eit underskot på omlag 6,3 mill kr som må dekkjast inn i 2026."
+   ]
+  },
+  "o-fond": {
+   "source": "o-ok",
+   "statement": "Kommunen brukte hele disposisjonsfondet på å dekke underskuddet for 2024. Det var likevel ikke nok.",
+   "quotes": [
+    "I rekneskapen for 2024 måtte vi bruke heile disposisjonsfondet for å dekke inn underskotet og 2,4 mill kr. av underskotet i 2024 ble ikkje dekka inn."
+   ]
+  },
+  "o-mal": {
+   "source": "o-ok",
+   "statement": "Heradsstyret vedtok i 2023 at netto driftsresultat over tid skal være på litt under to prosent av inntektene.",
+   "quotes": [
+    "Heradsstyret i Osterøy vedtok i 2023 at over tid skal vere eit positivt netto driftsresultat i % av brutto driftsinntekter på 1,75 %."
+   ]
+  },
+  "o-aktiv": {
+   "source": "o-inn",
+   "statement": "Kommunedirektøren skriver at kommunen driver mer enn den har penger til.",
+   "quotes": [
+    "Rekneskapsresultatet syner at vi har for høg aktivitet i høve midlar vi har til disposisjon."
+   ]
+  },
+  "o-sektor": {
+   "source": "o-ok",
+   "statement": "Tre av fire sektorer brukte mer enn budsjettet i 2025. Helse, omsorg og sosial brukte mindre enn budsjettet.",
+   "quotes": [
+    "3 av 4 sektorar greidde ikkje å halde budsjettet , mens Helse , omsorg og sosial (HOS) fekk eit mindreforbruk."
+   ]
+  },
+  "o-lan": {
+   "source": "o-ok",
+   "statement": "Kommunen tok opp nye lån på over åtti millioner kroner til investeringer i 2025.",
+   "quotes": [
+    "Det er tatt opp kr 81,5 mill i nye lån i 2025 til nye investeringar"
+   ]
+  },
+  "o-havbruk": {
+   "source": "o-ok",
+   "statement": "Inntektene fra Havbruksfondet er som hovedregel høye annethvert år. Kommunen ventet mer i 2026 enn i 2025.",
+   "quotes": [
+    "Inntektene frå havbruksfondet varierer frå år til år og hovudregelen er at inntektene er høge 2.kvart år. Det gjer at inntektene vil bli høgare i 2026"
+   ]
+  },
+  "o-folk": {
+   "source": "o-inn",
+   "statement": "Kommunedirektøren skriver at det om få år ikke er nok folk til å fylle ledige stillinger. Det er alt krevende å få tak i arbeidskraft.",
+   "quotes": [
+    "Om få år er det ikkje nok folk til å fylle ledige stillingar.",
+    "Det er og krevjande å få tak i den arbeidskrafta vi treng, noko som fører til press på tilsette, bruk av overtid og vikarar."
+   ]
+  },
+  "o-pwc": {
+   "source": "o-org",
+   "statement": "Kommunen gjennomgår organiseringen sammen med PwC. Arbeidet skulle fortsette i 2026.",
+   "quotes": [
+    "PwC-prosjektet vidareførast i 2026."
+   ]
+  },
+  "o-robek": {
+   "source": "o-org",
+   "statement": "Kommunen skriver at endringene er nødvendige for å kunne levere tjenester også i framtida og unngå ROBEK, som er statens liste over kommuner i økonomisk ubalanse.",
+   "quotes": [
+    "Endringane er krevjande for dei tilsette, men naudsynte for at kommunen skal kunne levere tenester også i framtida og unngå ROBEK."
+   ]
+  },
+  "o-tun": {
+   "source": "o-sk",
+   "statement": "Osterøytunet Omsorg+ er planlagt med åttiåtte nye beboerrom for personer med demens og døgnkontinuerlig omsorg. Planen har også legesenter, dagsenter og base for hjemmetjenesten.",
+   "quotes": [
+    "88 nye bebuarrom for personar med demens og heildøgns omsorg.",
+    "I tillegg skal det etablerast base for heimetenesta, legesenter og dagsenter."
+   ]
+  },
+  "o-tid": {
+   "source": "o-sk",
+   "statement": "Kommunen og Skanska skal utvikle prosjektet fram til januar 2027. Så skal det behandles politisk. Byggingen kan starte i andre kvartal 2027 hvis kommunen vedtar å gå videre.",
+   "quotes": [
+    "Samspelsfasen startar i oktober og varer til januar neste år.",
+    "Deretter skal prosjektet til politisk behandling. Dersom kommunen vedtek å gå vidare, kan byggjearbeidet starte i andre kvartal 2027."
+   ]
+  },
+  "o-tek": {
+   "source": "o-sk",
+   "statement": "Prosjektet har høye ambisjoner om robotteknologi og velferdsteknologi som skal støtte de ansatte.",
+   "quotes": [
+    "Prosjektet har òg høge ambisjonar om å ta i bruk robotteknologi og velferdsteknologi som skal støtte dei tilsette i drifta av sjukeheimen."
+   ]
+  },
+  "o-skule": {
+   "source": "o-fm",
+   "statement": "Kommunen inviterte til folkemøte 22. september 2026. Høringen om skolebruksplanen og framtidige behov i helsetjenestene sto på programmet.",
+   "quotes": [
+    "høyringa om skulebruksplanen",
+    "framtidige behov i helsetenestene",
+    "Tid: 22. september kl. 18.00"
+   ]
+  }
+ },
+ "own_sources": {
+  "o-inn": {
+   "publisher": "Osterøy kommune",
+   "title": "Årsmelding 2025, innledning fra kommunedirektøren",
+   "url": "https://pub.framsikt.net/2025/osterøy/mr-202512-aarsm2025#/generic/summary/d3728a50-eafe-46bc-a0cd-3ac08413d301-cn",
+   "read_on": "2026-12-30"
+  },
+  "o-org": {
+   "publisher": "Osterøy kommune",
+   "title": "Årsmelding 2025, slik er kommunen organisert",
+   "url": "https://pub.framsikt.net/2025/osterøy/mr-202512-aarsm2025#/generic/summary/0b4368f9-08e8-499c-a6a4-f5c5bb787be0-cn",
+   "read_on": "2026-12-30"
+  },
+  "o-ok": {
+   "publisher": "Osterøy kommune",
+   "title": "Årsmelding 2025, økonomien i 2025",
+   "url": "https://pub.framsikt.net/2025/osterøy/mr-202512-aarsm2025#/generic/summary/ed75a9e3-eb6d-4186-8f49-50e474f0eab2-cn",
+   "read_on": "2026-12-30"
+  },
+  "o-sk": {
+   "publisher": "Osterøy kommune",
+   "title": "Kontrakten med Skanska er signert",
+   "url": "https://www.osteroy.kommune.no/nyhet/e45d2a4c-b973-4712-bc2a-2f19a6f74769",
+   "read_on": "2026-12-30"
+  },
+  "o-fm": {
+   "publisher": "Osterøy kommune",
+   "title": "Korleis skal framtidige tenester på Osterøy sjå ut, og kor skal dei vera?",
+   "url": "https://www.osteroy.kommune.no/nyhet/18cea181-e8a1-411b-abf9-ec3048ac8ffc",
+   "read_on": "2026-12-30"
+  }
+ }
+}
