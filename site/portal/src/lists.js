@@ -132,6 +132,8 @@ async function everyRow(path, params) {
   for (let next = first.page && first.page.next_after; next; ) { const more = await api(path, { ...params, limit: 200, after: next }); first.data.push(...more.data); next = more.page && more.page.next_after; }
   return first;
 }
+// A form somebody should look at: a stated basis was not found, could not be looked up, or has a name and a code that lead to two acts. The page of the role and the workbench count by it.
+const toLookAt = r => !!(r.missing || r.unsure || r.clash);
 // What a form states as legal basis, by name as the register writes it: the names found in the data, and those not found.
 // `unsure` is those nobody can look up: the link has no number, or could not be read against a document at all. Nothing is called repealed.
 function formRows(forms, links) {
