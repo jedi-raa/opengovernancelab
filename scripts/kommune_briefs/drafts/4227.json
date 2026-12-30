@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "kommunedirektørens forslag til budsjett for 2027 og økonomiplan",
@@ -30,11 +30,12 @@
   },
   {
    "kind": "fakta",
-   "text": "Fondet er stort: {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet, etter SSBs tall. Forslaget bruker av det hvert år, mest i 2027.",
+   "text": "Fondet er stort: {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet, etter SSBs tall. Drøyt halvparten av fondet var frie penger ved inngangen til 2026, etter kommunens tall. Forslaget bruker av det hvert år, mest i 2027.",
    "facts": [
     "key:free_reserve:2025",
     "land:free_reserve:2025",
-    "k-fond"
+    "k-fond",
+    "k-fri"
    ]
   },
   {
@@ -49,7 +50,7 @@
  ],
  "changes": [
   {
-   "title": "Gjelden går over taket",
+   "title": "Forslaget tar gjelden over taket",
    "when": "2027",
    "status": "foreslått",
    "until": null,
@@ -63,10 +64,11 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Forslaget har nye lån på nær hundre og seksti millioner kroner i 2027. Kommunen skriver selv at mer av inntektene da bindes til renter og avdrag.",
+    "text": "Forslaget har nye lån på nær hundre og seksti millioner kroner i 2027. Kommunen skriver selv at mer av inntektene da bindes til renter og avdrag. Kommunestyrets føring er at økt gjeld skal dekkes med færre tjenester, mer effektiv drift eller høyere inntekter.",
     "facts": [
      "k-lan",
-     "k-bind"
+     "k-bind",
+     "k-foring"
     ]
    }
   },
@@ -85,11 +87,10 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Inntektene faller i et år der forslaget alt har minus. Se etter utgifter som kan ned når færre flyktninger trenger oppfølging.",
+    "text": "De sentrale inntektene øker likevel samlet i forslaget, blant annet fordi kommunen regner med mer fra konsesjonskraft. Se etter utgifter som kan ned hvis færre flyktninger trenger oppfølging.",
     "facts": [
-     "k-distrikt",
      "k-flykt",
-     "k-minus"
+     "k-innt"
     ]
    }
   },
@@ -139,20 +140,21 @@
  ],
  "patterns": [
   {
-   "title": "Planen lener seg på et utbytte som ikke er lovet",
+   "title": "Planen lener seg på mer utbytte enn selskapets prognose",
    "kind": "analyse",
    "text": "Kommunen regner med mer utbytte fra Å Energi fra 2028 enn selskapets egen prognose. Med samme utbytte som i 2027 ville minuset blitt rundt tjue millioner kroner hvert år fra 2028, etter vår utregning. Fondet på {key:free_reserve:2025} prosent av inntektene i 2025, etter SSBs tall, gir tid, men ikke en varig løsning.",
    "facts": [
     "k-utbytte",
     "k-utbtab",
     "k-minus",
-    "key:free_reserve:2025"
+    "key:free_reserve:2025",
+    "k-fond"
    ]
   },
   {
-   "title": "Skolebygg planlegges mens det blir færre barn",
+   "title": "Skolebygg planlegges mens SSB venter færre barn",
    "kind": "analyse",
-   "text": "SSB venter {pop:6-15:2040} barn fra 6 til 15 år i 2040, mot {pop:6-15:2026} i 2026. Femten millioner kroner er satt av til neste byggetrinn ved Liknes skole, men kommunen skriver at den ikke har råd til resten nå. Kommunedirektøren spør om dagens skoler passer til elevtallet framover.",
+   "text": "SSB venter {pop:6-15:2040} barn fra 6 til 15 år i 2040, mot {pop:6-15:2026} i 2026. Forslaget setter av femten millioner kroner til neste byggetrinn ved Liknes skole, men kommunen skriver at den ikke har råd til resten nå. Kommunedirektøren spør om dagens skoler passer til elevtallet framover.",
    "facts": [
     "pop:6-15:2026",
     "pop:6-15:2040",
@@ -211,7 +213,7 @@
    ]
   },
   {
-   "title": "Hvilke skoler skal kommunen ha når elevtallet synker?",
+   "title": "Hvilke skoler skal kommunen ha hvis elevtallet synker?",
    "when": "Før neste byggetrinn ved Liknes skole",
    "why": {
     "kind": "analyse",
@@ -321,10 +323,11 @@
   },
   "k-fond": {
    "source": "s-tal",
-   "statement": "Kommunedirektøren foreslo å bruke av fondet hvert år, mest i 2027. Det er ikke lagt opp til å bygge opp de frie fondene igjen.",
+   "statement": "Kommunedirektøren foreslo å bruke av fondet hvert år, mest i 2027. Det er ikke lagt opp til å bygge opp de frie fondene igjen. Kommunen skriver at fondet ikke over tid kan betale en drift som er dyrere enn inntektene.",
    "quotes": [
     "Fondsbruken er dermed klart størst i 2027 og reduseres betydelig utover i planperioden.",
-    "Utviklingen viser samtidig at de frie disposisjonsfondene reduseres hvert år, og at det ikke er lagt opp til oppbygging av disse fondene i perioden."
+    "Utviklingen viser samtidig at de frie disposisjonsfondene reduseres hvert år, og at det ikke er lagt opp til oppbygging av disse fondene i perioden.",
+    "kan ikke over tid finansiere et driftsnivå som er høyere enn kommunens løpende inntekter gir grunnlag for."
    ]
   },
   "k-lan": {
@@ -420,7 +423,7 @@
   },
   "k-liknes": {
    "source": "s-inv",
-   "statement": "Femten millioner kroner er satt av til byggetrinn to ved Liknes skole. Kommunen skriver at den ikke har råd til resten i denne perioden.",
+   "statement": "Forslaget setter av femten millioner kroner til byggetrinn to ved Liknes skole. Kommunen skriver at den ikke har råd til resten i denne perioden.",
    "quotes": [
     "Det er samtidig avsatt 15 mill. kr til et framtidig byggetrinn 2. Det er på nåværende tidspunkt ikke økonomisk handlingsrom til ytterligere finansiering av byggetrinn 2 i økonomiplanperioden."
    ]
@@ -469,6 +472,28 @@
    "quotes": [
     "Inkassoleverandøren Kapitalkontroll har varslet kommunen om et dataangrep mot deres SMS-leverandør Sveve AS. Angrepet skjedde 19. desember.",
     "De har enda ikke god nok oversikt til å stadfeste om personopplysninger til noen av våre innbyggere har kommet på avveie."
+   ]
+  },
+  "k-fri": {
+   "source": "s-okon",
+   "statement": "Ved inngangen til 2026 var drøyt halvparten av disposisjonsfondet frie midler. Resten var premieavvik og penger kommunestyret har bestemt bruken av.",
+   "quotes": [
+    "Ved inngangen til 2026 utgjør det samlede disposisjonsfondet 296,14 mill. kroner. Av dette utgjør 112,65 mill. kroner premieavvik, 24,39 mill. kroner politisk disponerte midler og 159,10 mill. kroner frie midler."
+   ]
+  },
+  "k-foring": {
+   "source": "s-maal",
+   "statement": "Kommunestyret har gitt føringer om at økt lånegjeld skal finansieres med mindre tjenestetilbud og mer effektiv drift, eller med høyere inntekter.",
+   "quotes": [
+    "Kommunestyret har gitt føringer ved en eventuell økning i lånegjeldsgrad de kommende årene. Det må da finansieres med en kombinasjon av reduksjon i tjenestetilbudet og effektivisering av kommunal tjenesteproduksjon, eller øke inntektene."
+   ]
+  },
+  "k-innt": {
+   "source": "s-tal",
+   "statement": "Kommunens sentrale inntekter øker samlet fra budsjettet for 2026 til 2027 i forslaget. Kommunen regner med mer fra konsesjonskraft.",
+   "quotes": [
+    "Kommunens sentrale inntekter øker samlet fra 735,458 mill. kr i opprinnelig budsjett 2026 til 761,766 mill. kr i 2027.",
+    "Flyktningtilskuddet reduseres fra 26,458 mill. kr til 19,0 mill. kr, mens inntektene fra konsesjonskraft øker fra 59,798 mill. kr til 71,601 mill. kr."
    ]
   }
  },
@@ -531,6 +556,12 @@
    "publisher": "Kvinesdal kommune",
    "title": "Datainnbrudd: vær oppmerksom på betalingsoppfordringer på SMS og e-post",
    "url": "https://www.kvinesdal.kommune.no/aktuelt/datainnbrudd-var-oppmerksom-pa-betalingsoppfordringer-pa-sms-og-e-post.5351.aspx",
+   "read_on": "2026-12-30"
+  },
+  "s-maal": {
+   "publisher": "Kvinesdal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: måltall og handlingsregler",
+   "url": "https://pub.framsikt.net/2027/kvinesdal/bm-2027-2027-2030#/generic/summary/introduction/848097db-3c16-4775-89d0-7ffd03dbb49a-cn",
    "read_on": "2026-12-30"
   }
  }

@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "council",
  "written_on": "2026-12-30",
  "generated_by": {
@@ -37,7 +37,7 @@
   },
   {
    "kind": "analyse",
-   "text": "Tre valg venter: hva som skal kuttes hvis utbyttet svikter, hvordan barneskolene skal drives fra 2029, og hvordan flere med demens skal få hjelp.",
+   "text": "Tre valg venter: hva dere gjør hvis utbyttet svikter, hvordan barneskolene skal drives fra 2029, og hvordan flere med demens skal få hjelp.",
    "facts": [
     "h-kartlegg",
     "h-utbytte",
@@ -54,14 +54,14 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kommunestyret vil ha en kartlegging av mulige kutt i driften. Den skal gjøres uansett hva dere venter i utbytte.",
+    "text": "Kommunestyret vil ha en kartlegging av mulige kutt i driften. Det skriver at kostnadene må ned uavhengig av hva dere venter i utbytte.",
     "facts": [
      "h-kartlegg"
     ]
    },
    "here": {
     "kind": "analyse",
-    "text": "Kommunedirektøren skriver at konkrete innsparinger ikke er lagt inn. Kommunestyret vil vente med kutt som skyldes lavere utbytte, til anslagene er sikrere. Et godt anslag for 2029 ventes sommeren 2027.",
+    "text": "Kommunedirektøren skriver at konkrete innsparinger ikke er lagt inn. Kommunestyret vil vente med kutt som skyldes lavere utbytte, til anslagene er sikrere. Kommunestyret venter et godt anslag for 2029 sommeren 2027.",
     "facts": [
      "h-ingenkutt",
      "h-utbytte"
@@ -69,13 +69,13 @@
    }
   },
   {
-   "title": "Elevtallet i to barneskoler tilsvarer snart én klasse",
+   "title": "To barneskoler får til sammen elever til én klasse per trinn",
    "when": "Fra høsten 2029",
    "status": "ventet",
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kommunen skriver at elevtallet på de to barneskolene samlet tilsvarer én klasse fra høsten 2029. Den bør da vurdere tiltak.",
+    "text": "Kommunen skriver at elevtallet på de to barneskolene samlet tilsvarer én klasse per trinn fra høsten 2029. Den bør da vurdere tiltak.",
     "facts": [
      "h-klasse"
     ]
@@ -148,9 +148,9 @@
    ]
   },
   {
-   "title": "Skoleutbygging og én klasse kommer samme år",
+   "title": "Skoleutbygging og én klasse per trinn kommer samme år",
    "kind": "analyse",
-   "text": "Tolv millioner kroner til Eiken skule står i planen for 2029. Samme høst tilsvarer elevtallet på de to barneskolene samlet én klasse. SSB venter {pop:6-15:2040} barn fra 6 til 15 år i 2040, mot {pop:6-15:2026} i 2026. Kommunedirektøren foreslo en ny gjennomgang av hva Eiken skule trenger.",
+   "text": "Tolv millioner kroner til Eiken skule står i planen for 2029. Samme høst tilsvarer elevtallet på de to barneskolene samlet én klasse per trinn, skriver kommunen. SSB venter {pop:6-15:2040} barn fra 6 til 15 år i 2040, mot {pop:6-15:2026} i 2026. Kommunedirektøren foreslo en ny gjennomgang av hva Eiken skule trenger.",
    "facts": [
     "pop:6-15:2026",
     "pop:6-15:2040",
@@ -160,15 +160,16 @@
    ]
   },
   {
-   "title": "Pengene går til lager og garderober, mens demensavdelingen blir for liten",
+   "title": "Lager og garderober får penger, mens demensarbeidet står på ønskelista",
    "kind": "analyse",
-   "text": "SSB venter {pop:80+:2040} innbyggere på 80 år og eldre i 2040, mot {pop:80+:2026} i 2026. Omsorgssenteret i Eiken får ti millioner kroner til blant annet lager og garderober i 2027. Kommunen skriver at demensavdelingen ikke får plass til alle med demens som trenger hjelp hele døgnet. Styrking av demensarbeidet står på ønskelista, ikke i rammen.",
+   "text": "SSB venter {pop:80+:2040} innbyggere på 80 år og eldre i 2040, mot {pop:80+:2026} i 2026. Omsorgssenteret i Eiken får ti millioner kroner til blant annet lager og garderober i 2027. Kommunen skriver at plassen er sprengt, og at Mattilsynet har påpekt matvarer på gulvet flere ganger. Kommunen skriver at demensavdelingen ikke får plass til alle med demens som trenger hjelp hele døgnet. Styrking av demensarbeidet står på ønskelista, ikke i rammen.",
    "facts": [
     "pop:80+:2026",
     "pop:80+:2040",
     "h-ebo",
     "h-demens",
-    "h-onske"
+    "h-onske",
+    "h-sprengt"
    ]
   }
  ],
@@ -189,7 +190,7 @@
      "field": "Økonomi",
      "title": "Bestem hvor mye utbytte driften kan bruke, og sett resten på fond",
      "gives": "Kan gjøre tjenestene mindre sårbare når kraftprisen faller.",
-     "costs": "Gir mindre penger til tjenestene med en gang, og kutt må komme tidligere.",
+     "costs": "Kan gi mindre penger til tjenestene med en gang, så kutt må komme tidligere.",
      "facts": [
       "h-28",
       "h-gulv"
@@ -329,7 +330,7 @@
   },
   "h-kartlegg": {
    "source": "s-vedtak",
-   "statement": "Kommunestyret ønsker at kommunedirektøren kartlegger mulige kutt i driften, uavhengig av forventet utbytte.",
+   "statement": "Kommunestyret ønsker at kommunedirektøren kartlegger mulige kutt i driften, og skriver at kostnadene må ned uavhengig av forventet utbytte.",
    "quotes": [
     "Kommunestyret ønsker at kommunedirektøren tar initiativ til å gjennomføre systematisk arbeid med kartlegging av mulige driftsreduksjoner.",
     "Kostnadsreduksjoner og effektivisering må gjennomføres uavhengig av forventninger til fremtidige utbytteinntekter."
@@ -345,7 +346,7 @@
   },
   "h-form": {
    "source": "s-form",
-   "statement": "Formannskapet foreslo i november 2026 å sette utbyttet i 2029 og 2030 til tjuetre millioner kroner i året.",
+   "statement": "Formannskapet foreslo å sette utbyttet i 2029 og 2030 til tjuetre millioner kroner i året.",
    "quotes": [
     "Budsjettert utbytte fra Å energi i 2029 og 2030,\n   reduseres derfor til 23.000.000,- pr. år."
    ]
@@ -373,9 +374,10 @@
   },
   "h-klasse": {
    "source": "s-skole",
-   "statement": "Kommunen skriver at elevtallet på de to barneskolene samlet tilsvarer én klasse fra høsten 2029, og at den bør vurdere tiltak fra da.",
+   "statement": "Kommunen skriver at elevtallet på de to barneskolene samlet tilsvarer én klasse fra høsten 2029, og at den bør vurdere tiltak fra da. Tabellen viser at det gjelder hvert trinn.",
    "quotes": [
-    "Fra høsten 2029 er samlet elevtall på begge barneskolene tilsvarende en klasse. Kommunen bør vurdere hvilke effektiviseringstiltak som skal iverksettes fra og med høsten 2029."
+    "Fra høsten 2029 er samlet elevtall på begge barneskolene tilsvarende en klasse. Kommunen bør vurdere hvilke effektiviseringstiltak som skal iverksettes fra og med høsten 2029.",
+    "1. klasse | 8 | 9 | 11 | 10 | 10 | 13 | 6 | 14 | 4 | 12"
    ]
   },
   "h-toskoler": {
@@ -442,7 +444,8 @@
    "source": "s-hjem",
    "statement": "Kommunen ønsker lengre åpningstid ved dagsenteret og mer tid til hukommelsesteamet. Det kan etter kommunens syn bidra til at flere kan bo hjemme.",
    "quotes": [
-    "Det er blant annet behov for å øke ressursen i hukommelsesteamet for å kunne følge opp personer med demens og deres pårørende bedre. Det er også et ønske om å utvide åpningstidene ved dagsenteret."
+    "Det er blant annet behov for å øke ressursen i hukommelsesteamet for å kunne følge opp personer med demens og deres pårørende bedre. Det er også et ønske om å utvide åpningstidene ved dagsenteret.",
+    "Et styrket og mer helhetlig tilbud til personer med demens kan bidra til økt trygghet og mestring, bedre støtte og avlastning for pårørende og til at flere kan bo hjemme lengst mulig."
    ]
   },
   "h-tekno": {
@@ -465,6 +468,14 @@
    "quotes": [
     "Inkassoleverandøren Kapitalkontroll har varslet kommunen om et dataangrep mot deres SMS-leverandør Sveve AS. Angrepet skjedde 19. desember.",
     "De har fortsatt ikke god nok oversikt til å bekrefte om personopplysningene til noen av innbyggerne våre har kommet på avveie."
+   ]
+  },
+  "h-sprengt": {
+   "source": "s-inv",
+   "statement": "Kommunen skriver at plassen til blant annet lager og garderober er sprengt, og at Mattilsynet flere ganger har påpekt at matvarer er stablet på gulvet.",
+   "quotes": [
+    "Konsekvensen er at kapasiteten på frys, lager, garderobe og avfallshandtering for EBO, HDO-boligene og hjemmeykepleien er sprengt, og ikke tilfredsstiller kravene.",
+    "Det er påpekt fra Mattilsynet flere ganger at matvarer er stablet på golv pga plassmangel og at dette ikke er ihht regelverket."
    ]
   }
  },

@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "council",
  "written_on": "2026-12-30",
  "generated_by": {
@@ -8,16 +8,17 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Gjelden er over kommunens eget tak før størrelsen på det store omsorgsprosjektet er avklart.",
+  "text": "Planen har gjeld over eget tak før størrelsen på det store omsorgsprosjektet er avklart.",
   "facts": [
    "k-gjeld",
-   "k-omsorg"
+   "k-omsorg",
+   "k-ord"
   ]
  },
  "summary": [
   {
    "kind": "fakta",
-   "text": "Kommunestyret vedtok budsjettet 3. desember 2026. Planen har pluss på netto driftsresultat alle fire år. Det er det som er igjen når drift, renter og avdrag er betalt. Uten øremerkede penger er plusset under kommunens eget mål.",
+   "text": "Kommunestyret vedtok budsjettet 3. desember 2026. Planen når kommunens eget mål for netto driftsresultat alle fire år. Det er det som er igjen når drift, renter og avdrag er betalt. Uten øremerkede penger er resultatet under målet.",
    "facts": [
     "k-lan",
     "k-pluss"
@@ -25,10 +26,11 @@
   },
   {
    "kind": "fakta",
-   "text": "Gjelden er over kommunens eget tak fra 2027 til 2030, og høyest i 2030. Disposisjonsfondet er under kommunens eget mål fram til 2030.",
+   "text": "Gjelden er i planen over kommunens eget tak fra 2027 til 2030, og høyest i 2030. Disposisjonsfondet er under kommunens eget mål til og med 2029.",
    "facts": [
     "k-gjeld",
-    "k-fond"
+    "k-fond",
+    "k-ord"
    ]
   },
   {
@@ -58,7 +60,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Rammen kan gå til alt fra løpebane til brannstasjon. Be om en rekkefølge før pengene brukes, for gjelden er alt over taket.",
+    "text": "Rammen kan gå til alt fra løpebane til brannstasjon. Be om en rekkefølge før pengene brukes, for planen har gjeld over taket.",
     "facts": [
      "k-bruk",
      "k-gjeld"
@@ -72,10 +74,11 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Skolen skal spare tre og en halv million kroner i 2028. Kommunestyret har satt kravet til ni og en halv million i 2030. Kommunen svarer at det ikke er regnet på hva kuttene blir.",
+    "text": "Skolen skal spare tre og en halv million kroner i 2028. Kommunestyret har satt kravet til ni og en halv million i 2030. Før vedtaket svarte kommunen at det ikke var regnet på hva kuttene blir.",
     "facts": [
      "k-skolekutt",
-     "k-ikkeregnet"
+     "k-ikkeregnet",
+     "k-svar"
     ]
    },
    "here": {
@@ -88,7 +91,7 @@
    }
   },
   {
-   "title": "Ny plan for Tonstad er på høring",
+   "title": "Endret plan for Tonstad er på høring",
    "when": "Høringsfrist 18. januar 2027",
    "status": "på høring",
    "until": "2027-01-18",
@@ -135,7 +138,7 @@
  ],
  "patterns": [
   {
-   "title": "Skolen sparer mest når elevtallet er på bunnen",
+   "title": "Sparekravet vokser mens kommunen venter færrest elever",
    "kind": "analyse",
    "text": "SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. I 2040 venter SSB {pop:6-15:2040}. Sparekravet er størst i 2030, mens kommunen selv regner med flere elever utover 2030-tallet. Et varig kutt kan da bli vanskelig å holde.",
    "facts": [
@@ -149,26 +152,27 @@
   {
    "title": "Det er penger til bygg, men ikke til drift for flere eldre",
    "kind": "analyse",
-   "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. I 2040 venter SSB {pop:80+:2040}. Planen har nær hundre og åtti millioner kroner til omsorgsprosjektet, men kommunen svarer at det ikke er lagt inn driftspenger for at det blir flere eldre.",
+   "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. I 2040 venter SSB {pop:80+:2040}. Planen har nær hundre og åtti millioner kroner til omsorgsprosjektet, men kommunen svarte før vedtaket at det ikke var lagt inn driftspenger for at det blir flere eldre.",
    "facts": [
     "pop:80+:2026",
     "pop:80+:2030",
     "pop:80+:2040",
     "k-omsorg",
-    "k-drift"
+    "k-drift",
+    "k-svar"
    ]
   },
   {
-   "title": "Kraftpengene er store, men fondet har krympet",
+   "title": "Aksjekjøp tok av fondet, men kraftfondet er stort",
    "kind": "analyse",
-   "text": "Kommunen skriver at kraften mer enn dobler inntektene. Fondet gikk likevel fra {key:free_reserve:2024} prosent av inntektene i 2024 til {key:free_reserve:2025} prosent i 2025, etter SSBs tall. Kommunen forklarer fallet under målet med kjøp av aksjer i Lyse Energi. Planen regner også med ekstra kraftinntekter bare fram til 2030, samme år som gjelden er høyest.",
+   "text": "Kommunen skriver at kraften mer enn dobler inntektene. Fondet gikk likevel fra {key:free_reserve:2024} prosent av inntektene i 2024 til {key:free_reserve:2025} prosent i 2025, etter SSBs tall. Kommunen skriver at fondet falt under målet etter kjøp av aksjer i Lyse Energi. Den venter samtidig at et eget kraftfond er over to ganger årlig inntekt i hele perioden. Planen fordeler ekstra inntekter fra konsesjonskraft på 2027 til 2030.",
    "facts": [
     "k-kiks",
     "k-kraft",
     "key:free_reserve:2024",
     "key:free_reserve:2025",
     "k-aksjer",
-    "k-gjeld"
+    "k-kraftfond"
    ]
   }
  ],
@@ -210,14 +214,15 @@
    ]
   },
   {
-   "title": "Hvordan skal skolen spare uten å stå uten plass når elevtallet øker?",
+   "title": "Hvordan skal skolen spare når kommunen venter flere elever igjen senere?",
    "when": "Før budsjettet for 2028",
    "why": {
     "kind": "analyse",
     "text": "Kommunen skriver at det er viktigere å tåle svingninger enn å planlegge for ett bestemt tall.",
     "facts": [
      "k-robust",
-     "k-skolekutt"
+     "k-skolekutt",
+     "k-bunn"
     ]
    },
    "options": [
@@ -234,7 +239,7 @@
     {
      "field": "Økonomi",
      "title": "Gjør kuttet midlertidig, og prøv det på nytt hvert år",
-     "gives": "Skolen kan beholde fagfolk den trenger når elevtallet øker.",
+     "gives": "Kan la skolen beholde fagfolk den trenger hvis elevtallet øker.",
      "costs": "Andre tjenester må dekke det skolen ikke sparer.",
      "facts": [
       "k-bunn",
@@ -248,7 +253,7 @@
    "when": "Første kvartal 2027",
    "why": {
     "kind": "analyse",
-    "text": "Hjemmetjenesten bruker mye mer enn budsjettet i 2026 og får ikke ansatt helsepersonell. Mobil helsehjelp avsluttes, og et forslag om helsebilen skal komme i første kvartal.",
+    "text": "Hjemmetjenesten bruker mye mer enn budsjettet i 2026 og har ikke fått ansatt helsepersonell til ledige stillinger. Mobil helsehjelp avsluttes, og et forslag om helsebilen skal komme i første kvartal.",
     "facts": [
      "k-over",
      "k-ansatt",
@@ -391,7 +396,7 @@
   },
   "k-drift": {
    "source": "s-svar",
-   "statement": "Kommunen svarer at det ikke er lagt inn penger til drift for at det blir flere eldre.",
+   "statement": "Kommunen svarte før vedtaket at det ikke var lagt inn penger til drift for at det blir flere eldre.",
    "quotes": [
     "Når det gjelder antall økte eldre er det ikke innarbeidet driftsmidler til det (ut over at det vil øke renter og avdrag)"
    ]
@@ -406,7 +411,7 @@
   },
   "k-ikkeregnet": {
    "source": "s-svar",
-   "statement": "På spørsmål om hva kuttene i skolen vil bli, svarer kommunen at det ikke er regnet på.",
+   "statement": "På spørsmål om hva kuttene i skolen vil bli, svarte kommunen før vedtaket at det ikke var regnet på.",
    "quotes": [
     "Er det allerede regnet på hva kuttene vil bli?",
     "Det er ikke gjort beregninger på dette. Som det står så er det ulike forhold en ønsker vurdert."
@@ -492,6 +497,28 @@
    "statement": "Forslaget følger opp krav om å utrede skredfare i næringsområdene.",
    "quotes": [
     "samt krav om utgreiing av skredfare og avklaring av avbøtande tiltak for områda N1-3P og F/K/I4."
+   ]
+  },
+  "k-ord": {
+   "source": "s-sam",
+   "statement": "Kommunen skriver at netto lånegjeld blir liggende over målet på åtti prosent i perioden, og at disposisjonsfondet stiger og er over målet i 2030.",
+   "quotes": [
+    "Netto lånegjelda vil bli liggende noe over målsettingen på 80 prosent i perioden.",
+    "vil stige utover i perioden og være over målsettingen i 2030."
+   ]
+  },
+  "k-svar": {
+   "source": "s-svar",
+   "statement": "Spørsmålene til kommunedirektørens budsjettforslag skulle besvares innen 6. november.",
+   "quotes": [
+    "Frist for å komme med spørsmål er satt til 2. november. Svarene publiserer her innen 6. november."
+   ]
+  },
+  "k-kraftfond": {
+   "source": "s-sam",
+   "statement": "Kommunen venter at kraftfondet er over målet på to ganger årlig inntekt i hele perioden.",
+   "quotes": [
+    "Kraftfondet ventes å ligge over målsettingen på 2 ganger årlig inntekt i hele perioden."
    ]
   }
  },
