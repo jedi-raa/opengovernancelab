@@ -131,6 +131,11 @@ function through(r, skip) {
     })
   );
 }
+/* Under a ministry filter, the bills the data gives no ministry: the filter cannot show them, so the table says how many (issue #1313) */
+function noDepBills() {
+  const n = S.dep === "" ? 0 : A.rows.filter((r) => r.bill && r.dep < 0 && through(r, { role: "dep" })).length;
+  return n ? nf(n) + " lovforslag har ikke noe departement i dataene, så de vises ikke når du velger departement. " : "";
+}
 const valW = (c, v) => (c.t === "day" ? say(v).replace(/^(\d+\. \S{3})\S*/, "$1") : nf(v, Math.abs(v) < 10 ? 1 : 0)),
   fWords = (c, f) =>
     f.in
@@ -770,6 +775,8 @@ function table() {
     kws = I.map((i) => A.cols[i]).filter((c) => c.ki === 1 && c.kw),
     prs = I.map((i) => A.cols[i]).filter((c) => prOn(c, T) && !(c.ki && c.kw)),
     air = !A.mark && T.some((r) => r.ai);
+  $("nodep").textContent = noDepBills();
+  $("nodep").hidden = !$("nodep").textContent;
   $("kin").hidden = !(kis.length || prs.length || air || own.length || kws.length);
   $("kin").replaceChildren(
     ...(kis.length || air
