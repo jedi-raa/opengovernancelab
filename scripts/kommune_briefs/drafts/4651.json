@@ -1,0 +1,493 @@
+{
+ "state": "unread",
+ "rests_on": "council",
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Stryn sparer i oppvekst mens planen fører gjelden langt over kommunens eget tak.",
+  "facts": [
+   "kutt",
+   "gjeldmaal",
+   "gjeld"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret vedtok budsjettet for 2027 den 10. desember 2026. Kommunen regner med å bruke om lag to millioner kroner av disposisjonsfondet i 2027. Fra 2028 viser planen små overskudd.",
+   "facts": [
+    "vedtak",
+    "fond"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Fondet er i planen rundt halvparten av kommunens eget mål fram til 2030. Gjelden stiger hvert år og er større enn ett års inntekter i 2030.",
+   "facts": [
+    "fondmaal",
+    "gjeld"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "I 2027 bør dere avgjøre tre ting: hvilke skoler og barnehager dere skal ha, hvor mye dere kan bygge, og hva en cruiseavgift skal gå til.",
+   "facts": [
+    "rapport",
+    "gjeldmaal",
+    "omsorg",
+    "cruise"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Oppvekst skal spare fra høsten 2027",
+   "when": "Fra høsten 2027, med full virkning fra 2028",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Lønnsutgiftene skal ned med over tre millioner kroner i 2027 og dobbelt så mye per år fra 2028.",
+    "facts": [
+     "kutt",
+     "vedtak"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Færre elever er en del av grunnen. SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026.",
+    "facts": [
+     "kutt",
+     "pop:6-15:2030",
+     "pop:6-15:2026"
+    ]
+   }
+  },
+  {
+   "title": "En rapport om skoler og barnehager er på vei",
+   "when": "31. januar 2027",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Rapporten skal se på bygg, plass og organisering. Kommunen har sju grunnskoler, og fire av dem har færre enn seksti elever.",
+    "facts": [
+     "rapport",
+     "skoler"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Rapporten kan føre til en debatt om de minste skolene. Vi har ikke funnet et forslag om å legge ned noen av dem.",
+    "facts": [
+     "rapport",
+     "skoler"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Utvalget bak NOU 2026: 12 mener at små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Stryn har {pop:all:2026} innbyggere i 2026. Et høringssvar kan si hva avstandene betyr for tjenestene her.",
+    "facts": [
+     "pop:all:2026",
+     "nou12",
+     "nou-frist"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "kind": "analyse",
+   "text": "Kommunestyret vil vite om skolene har nok ansatte til å forebygge vold og trusler. Det samme budsjettet kutter lønn i oppvekst fra høsten 2027. Kommer svaret etter at skoleåret er planlagt, kan kuttet være gjort før behovet er kjent.",
+   "facts": [
+    "trygg",
+    "kutt",
+    "vedtak"
+   ],
+   "title": "Kuttet kan komme før svaret om trygge skoler"
+  },
+  {
+   "kind": "analyse",
+   "text": "Planen regner med lavere rente og hundre millioner kroner fra salg av eiendommer. Svikter ett av dem, kan det bli mindre til tjenester eller mer å låne. SSB viser at reserven var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet.",
+   "facts": [
+    "rente",
+    "salg",
+    "key:free_reserve:2025",
+    "land:free_reserve:2025"
+   ],
+   "title": "Planen tåler lite hvis renten eller salgene svikter"
+  },
+  {
+   "kind": "analyse",
+   "text": "Kommunen er utsatt for flom og skred. Den svarte selv i 2026 at den ikke har øvd på å nå innbyggerne når strøm og nett er borte lenge. Brannstasjonene i Olden og Utvik får nødstrøm. Aggregat til informasjonspunkter og nødstrøm til kulturhuset står på ønskelistene i planen.",
+   "facts": [
+    "flom",
+    "dsb-ku-outage-exercise",
+    "brannstrom",
+    "strom"
+   ],
+   "title": "Beredskapen mangler øvelse og noe av nødstrømmen"
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvilke skoler og barnehager skal kommunen ha?",
+   "when": "Når rapporten er klar, fra februar 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Innsparingen starter høsten 2027, og rapporten kommer 31. januar. Det gir kort tid til å se tall, bygg og trygghet sammen.",
+    "facts": [
+     "kutt",
+     "rapport",
+     "trygg"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skole",
+     "title": "Behold skolene og la små skoler dele lærere",
+     "gives": "Kan gi barna kort vei og la bygdene beholde en møteplass.",
+     "costs": "Lærerne må reise mer, og innsparingen kan bli mindre.",
+     "facts": [
+      "skoler",
+      "kutt"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "Samle noen små skoler eller barnehager",
+     "gives": "Kan gjøre det lettere å få fagfolk og bruke byggene bedre.",
+     "costs": "Noen barn får lengre vei, og bygder kan bli mindre attraktive.",
+     "facts": [
+      "skoler",
+      "rekrutt",
+      "rapport"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvor mye av Omsorg 2045 skal bygges, og når?",
+   "when": "Før byggingen starter i 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Omsorg 2045 øker lånebehovet når gjelden alt er over taket. SSB venter {pop:80+:2040} innbyggere på 80 år og eldre i 2040, mot {pop:80+:2026} i 2026.",
+    "facts": [
+     "omsorg",
+     "gjeld",
+     "gjeldmaal",
+     "pop:80+:2040",
+     "pop:80+:2026"
+    ]
+   },
+   "options": [
+    {
+     "field": "Eiendom",
+     "title": "Bruk listen over eiendommer til å selge før dere låner",
+     "gives": "Kan gi mindre lån og færre bygg å holde ved like.",
+     "costs": "Prisen er usikker, og lag og bygder kan miste lokaler.",
+     "facts": [
+      "liste",
+      "salg"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "La flere få digitalt tilsyn og alarmer hjemme før dere fastsetter antall plasser",
+     "gives": "Kan gjøre at flere bor hjemme lenger.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "tekno",
+      "tilsyn"
+     ]
+    },
+    {
+     "field": "Planlegging",
+     "title": "Del byggingen i trinn, med ny avgjørelse før hvert trinn",
+     "gives": "Dere kan stoppe hvis renten eller salgene svikter.",
+     "costs": "Det kan ta lengre tid og koste mer til sammen.",
+     "facts": [
+      "omsorg",
+      "rente",
+      "salg"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal en cruiseavgift gå til?",
+   "when": "Innen utgangen av 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunestyret vil ha en plan og en lokal forskrift. Etaten skriver at noen områder har for liten kapasitet til turistene.",
+    "facts": [
+     "cruise",
+     "turist"
+    ]
+   },
+   "options": [
+    {
+     "field": "Reiseliv",
+     "title": "Toaletter og søppelhåndtering i områder med mange turister",
+     "gives": "Kan gjøre det bedre for både innbyggere og gjester.",
+     "costs": "Driften må betales hvert år, også når færre skip kommer.",
+     "facts": [
+      "turist",
+      "cruise"
+     ]
+    },
+    {
+     "field": "Natur",
+     "title": "Stier som tåler mange mennesker",
+     "gives": "Kan gi mindre slitasje og tryggere turer.",
+     "costs": "Det tar tid, og grunneierne må være med.",
+     "facts": [
+      "turist",
+      "cruise"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har lest kommunens egen gjengivelse av vedtaket, ikke protokollen fra møtet.",
+  "Noen kapitler i planen har fortsatt kommunedirektørens tekst fra før vedtaket. Der tekst og tall er ulike, har vi brukt vedtaket og tallene.",
+  "Kommunen har lagt inn et forsiktig anslag for økt statlig tilskudd etter budsjettforliket. Det endelige beløpet var ikke klart da planen ble skrevet."
+ ],
+ "own_facts": {
+  "vedtak": {
+   "source": "side",
+   "statement": "Kommunestyret vedtok 10. desember 2026 driftsbudsjettet for 2027 slik kommunedirektøren hadde foreslått, med noen endringer. Lånerammen til egne investeringer ble satt ned.",
+   "quotes": [
+    "Driftsbudsjettet for 2027 blir vedteke i samsvar med kommunedirektøren sitt framlegg i «Løyvingsoversikt drift etter §5-4 første ledd» («1A Løyvingsoversikt – drift»)",
+    "Som følgje av kommunestyret sitt vedtak om endringar i investeringane er behovet for låneopptak i 2027 justert tilsvarande frå inntil 66,8 MNOK til inntil 58,5 MNOK."
+   ]
+  },
+  "fond": {
+   "source": "ved",
+   "statement": "Etter vedtaket regner kommunen med å bruke om lag to millioner kroner av disposisjonsfondet i 2027. Fra 2028 viser planen små overskudd.",
+   "quotes": [
+    "Dette inneber at kommunestyrevedtaket, inkludert oppjusterte forventa frie inntekter i 2027, vil redusere bruken av disposisjonsfond i 2027 til i underkant av MNOK 2,0. For åra 2028 - 2030 viser økonomiplanen, med dei endringane og justeringane som er føretekne, positive netto driftsresultat - og overføring til disposisjonsfondet."
+   ]
+  },
+  "fondmaal": {
+   "source": "utv",
+   "statement": "Planen viser et disposisjonsfond på rundt halvparten av kommunens eget mål i alle årene fram til 2030.",
+   "quotes": [
+    "Tabell | KOSTRA 2022 | KOSTRA 2023 | KOSTRA 2024 | KOSTRA 2025 | Budsjett 2026 | Økplan 2027 | Økplan 2028 | Økplan 2029 | Økplan 2030\nStryn | 7,4 % | 7,3 % | 5,3 % | 5,1 % | 5,1 % | 4,6 % | 4,7 % | 4,8 % | 5,0 %\nHandlingsregel | 10,0 %"
+   ]
+  },
+  "gjeldmaal": {
+   "source": "plan",
+   "statement": "Kommunen har et eget tak for netto lånegjeld. Kommunedirektøren skriver at investeringene i planen vil føre gjelden langt over taket.",
+   "quotes": [
+    "Når det gjeld det politisk vedteke måltalet på samla netto lånegjeld (max 80% av brutto driftsinntekter), er det openbart at investeringsnivået i økonomiplanperioden inneber at vi langt vil overskride dette."
+   ]
+  },
+  "gjeld": {
+   "source": "inv",
+   "statement": "Planen viser at gjelden målt mot inntektene stiger hvert år fra 2027 til 2030. I 2030 er den større enn ett års inntekter.",
+   "quotes": [
+    "Tabell | KOSTRA 2022 | KOSTRA 2023 | KOSTRA 2024 | KOSTRA 2025 | Budsjett 2026 | Økplan 2027 | Økplan 2028 | Økplan 2029 | Økplan 2030\nStryn | 81,2 % | 79,8 % | 83,1 % | 81,4 % | 89,3 % | 90,0 % | 97,2 % | 101,9 % | 108,1 %\nHandlingsregel | 80,0 %"
+   ]
+  },
+  "rente": {
+   "source": "utv",
+   "statement": "Planen bygger på at renten går ned. Blir den ikke lavere, regner kommunen med mer enn tretten millioner kroner ekstra i renter fra 2027 til 2030.",
+   "quotes": [
+    "Dersom rentenivået held seg på 5,5% i heile økonomiplanperioden, vil rentebelastninga bli MNOK 13,5 høgare i perioden 2027 - 2030."
+   ]
+  },
+  "salg": {
+   "source": "ved",
+   "statement": "Planen regner med hundre millioner kroner fra salg av eiendommer i perioden.",
+   "quotes": [
+    "er det i investeringsbudsjettet lagt opp til å eigenfinansiere MNOK 100 ved sal av eigedomar i planperioden."
+   ]
+  },
+  "liste": {
+   "source": "side",
+   "statement": "Kommunestyret ba om en liste innen 1. april 2027 over alle kommunale eiendommer, med bruk, tilstand og hva som kan selges.",
+   "quotes": [
+    "Kommunestyret ber kommunedirektøren legge fram ei komplett liste over alle kommunale eigedommar, innen 1.04.27, kva eigedommane blir brukt til, teknisk tilstand, og kva som kan avhendast."
+   ]
+  },
+  "kutt": {
+   "source": "opp",
+   "statement": "Budsjettet har en innsparing i oppvekst på over tre millioner kroner fra høsten 2027. Fra 2028 er den dobbelt så stor per år. Planen begrunner den blant annet med færre elever.",
+   "quotes": [
+    "Beskriving tiltak | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Sum Omstilling og effektivisering | -3 300 | -6 600 | -6 600 | -6 600",
+    "Dette betyr at vi i økonomiplanen synleggjer ein reduksjon i samla lønskostnad på MNOK 3,3 i 2027 og MNOK 6,6 frå og med 2028."
+   ]
+  },
+  "trygg": {
+   "source": "side",
+   "statement": "Kommunestyret ba kommunedirektøren kartlegge vold og trusler i skolene, vurdere om bemanningen er stor nok og legge fram en sak med tiltak.",
+   "quotes": [
+    "1. Kartleggje omfanget av vald, truslar og alvorlege hendingar i kommunen sine skular, både retta mot tilsette og mellom elevar.",
+    "3. Vurdere om skulane har tilstrekkeleg bemanning, kompetanse og ressursar til å førebyggje og handtere utfordrande situasjonar.",
+    "6. Leggje fram ei sak for politisk behandling med forslag til konkrete tiltak og eventuelle økonomiske konsekvensar."
+   ]
+  },
+  "rapport": {
+   "source": "opp",
+   "statement": "En rapport om framtidige barnehager og skoler skal være ferdig 31. januar 2027. Den skal se på bygg, plass og organisering.",
+   "quotes": [
+    "der utarbeiding av ein rapport for barnehage- og skulebruksplan skal ligge føre 31.januar 2027.",
+    "Rapporten skal gi eit betre kunnskapsgrunnlag for å vurdere kapasitet, bygningsmasse, organisering og framtidige behov i oppvekstsektoren."
+   ]
+  },
+  "skoler": {
+   "source": "opp",
+   "statement": "Kommunen har sju grunnskoler. Fire av dem har færre enn seksti elever.",
+   "quotes": [
+    "Kommunen har desentralisert skulestruktur med sju grunnskular og svært ulikt elevtal.",
+    "Nordsida skule (36 elevar), Oppstryn skule (24 elevar) og Loen skule (54 elevar) er 1-7 kl. organisert som oppvekstsenter saman med barnehage og SFO.",
+    "Vikane skule er barneskule 1 -7 kl. (45 elevar)."
+   ]
+  },
+  "rekrutt": {
+   "source": "opp",
+   "statement": "Etaten skriver at det våren 2026 var særlig vanskelig å få barnehagelærere til de minste enhetene.",
+   "quotes": [
+    "Tilsetjingsprosessen våren 2026 viste at det var særleg krevjande å rekruttere kvalifiserte barnehagelærarar, ikkje minst til dei minste einingane."
+   ]
+  },
+  "omsorg": {
+   "source": "ved",
+   "statement": "Planen har penger til å prosjektere Omsorg 2045 i 2027. Byggingen er lagt inn fra 2028, og det meste av pengene kommer i 2030.",
+   "quotes": [
+    " | Opph. budsjett 2026 | Rev. budsjett 2026 | Øk.plan 2027 | Øk.plan 2028 | Øk.plan 2029 | Øk.plan 2030",
+    "Omsorg 2045 - prosjektering | 4 375 | 2 375 | 17 000 | 0 | 0 | 0\nOmsorg 2045 | 0 | 0 | 0 | 46 000 | 54 000 | 147 000"
+   ]
+  },
+  "tekno": {
+   "source": "hel",
+   "statement": "Budsjettet har penger til en halv stilling mer til ergoterapi og velferdsteknologi.",
+   "quotes": [
+    "Beskriving tiltak | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Styrking av ressursar innan ergoterapi og velferdsteknologi samla 50% stillingsauke"
+   ]
+  },
+  "tilsyn": {
+   "source": "hel",
+   "statement": "Kommunen bruker i økende grad trygghetsalarmer, digitalt tilsyn, sensorer og medisindispensere.",
+   "quotes": [
+    "Velferdsteknologi er ein sentral del av framtidas helse- og omsorgstenester. Stryn kommune nyttar i aukande grad løysingar som: \ndigitale tryggleiksalarmar"
+   ]
+  },
+  "flom": {
+   "source": "inn",
+   "statement": "Kommunedirektøren skriver at kommunen er utsatt for flom og skred.",
+   "quotes": [
+    "Stryn kommune er utsett for flaum og skred."
+   ]
+  },
+  "strom": {
+   "source": "sam",
+   "statement": "Strømaggregat til informasjonspunkter og nødstrøm til kulturhuset står på listene over ønskede tiltak og investeringer.",
+   "quotes": [
+    "Agregat og tilrettelegging på informasjonspunkt rundt i kommunen",
+    "Naudstraum til kulturhuset som EPS senter"
+   ]
+  },
+  "brannstrom": {
+   "source": "ved",
+   "statement": "Planen har penger til nødstrøm til brannstasjonene i Olden og Utvik i 2027.",
+   "quotes": [
+    " | Opph. budsjett 2026 | Rev. budsjett 2026 | Øk.plan 2027 | Øk.plan 2028 | Øk.plan 2029 | Øk.plan 2030",
+    "Naudstraum til brannstasjonane i Olden og Utvik | 0 | 0 | 288 | 0 | 0 | 0"
+   ]
+  },
+  "cruise": {
+   "source": "side",
+   "statement": "Kommunestyret ba om en plan for å bruke inntekter fra en cruiseavgift. Målet er en lokal forskrift innen utgangen av 2027, som gjelder fra sesongen 2028.",
+   "quotes": [
+    "Kommunestyret bed kommunedirektøren utarbeide ein plan for bruken av inntektene frå avgifta i samsvar med § 2, med mål om å vedta kommunal forskrift etter §3 innan 31.12.2027. Målsettinga er at kommunal forskrift om cruiseavgift for Stryn kommune skal gjelde frå og med cruisesesongen 2028"
+   ]
+  },
+  "turist": {
+   "source": "sam",
+   "statement": "Etaten skriver at kommunen har for liten kapasitet til turistene i noen områder. Det gjelder toaletter, søppel, villcamping og veier. Stier blir også slitt.",
+   "quotes": [
+    "Kapasitet i høve handtering av tal turistar til kommunen, og spesielt i visse pressområder. Dette gjeld toalettkapasitet, søppelhandtering, villcamping og infrastruktur.",
+    "Utfordringar med slitasje av stiar, som ikkje er tilrettelagt for store folkemengder."
+   ]
+  }
+ },
+ "own_sources": {
+  "side": {
+   "publisher": "Stryn kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunestyrets vedtak 10. desember 2026, gjengitt av kommunen selv",
+   "url": "https://www.stryn.kommune.no/tenester/andre-tenester/okonomi/budsjett/",
+   "read_on": "2026-12-30"
+  },
+  "ved": {
+   "publisher": "Stryn kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, utgaven etter kommunestyrets vedtak: vedtaket og tallene",
+   "url": "https://pub.framsikt.net/2027/stryn/bm-2027-kommunestyret_sitt_vedtak_2027-2030#/generic/summary/budprp",
+   "read_on": "2026-12-30"
+  },
+  "plan": {
+   "publisher": "Stryn kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, utgaven etter kommunestyrets vedtak: plangrunnlaget",
+   "url": "https://pub.framsikt.net/2027/stryn/bm-2027-kommunestyret_sitt_vedtak_2027-2030#/generic/summary/introgoaltarget",
+   "read_on": "2026-12-30"
+  },
+  "utv": {
+   "publisher": "Stryn kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, utgaven etter kommunestyrets vedtak: økonomisk utvikling",
+   "url": "https://pub.framsikt.net/2027/stryn/bm-2027-kommunestyret_sitt_vedtak_2027-2030#/generic/summary/prfrev",
+   "read_on": "2026-12-30"
+  },
+  "inv": {
+   "publisher": "Stryn kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, utgaven etter kommunestyrets vedtak: investeringene",
+   "url": "https://pub.framsikt.net/2027/stryn/bm-2027-kommunestyret_sitt_vedtak_2027-2030#/generic/summary/investmentplan",
+   "read_on": "2026-12-30"
+  },
+  "inn": {
+   "publisher": "Stryn kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, utgaven etter kommunestyrets vedtak: kommunedirektørens innledning",
+   "url": "https://pub.framsikt.net/2027/stryn/bm-2027-kommunestyret_sitt_vedtak_2027-2030#/generic/summary/60bb3e7d-7026-40b9-adc5-cdb2b700f71f-cn",
+   "read_on": "2026-12-30"
+  },
+  "opp": {
+   "publisher": "Stryn kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, utgaven etter kommunestyrets vedtak: oppvekst",
+   "url": "https://pub.framsikt.net/2027/stryn/bm-2027-kommunestyret_sitt_vedtak_2027-2030#/budsa/orgstructuremain/2",
+   "read_on": "2026-12-30"
+  },
+  "hel": {
+   "publisher": "Stryn kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, utgaven etter kommunestyrets vedtak: helse og sosial",
+   "url": "https://pub.framsikt.net/2027/stryn/bm-2027-kommunestyret_sitt_vedtak_2027-2030#/budsa/orgstructuremain/3",
+   "read_on": "2026-12-30"
+  },
+  "sam": {
+   "publisher": "Stryn kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, utgaven etter kommunestyrets vedtak: samfunnsutvikling",
+   "url": "https://pub.framsikt.net/2027/stryn/bm-2027-kommunestyret_sitt_vedtak_2027-2030#/budsa/orgstructuremain/4",
+   "read_on": "2026-12-30"
+  }
+ }
+}

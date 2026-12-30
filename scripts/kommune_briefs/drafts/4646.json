@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "formannskapets innstilling til budsjett for 2027 og handlingsprogram 2027–2030",
@@ -25,10 +25,11 @@
   },
   {
    "kind": "fakta",
-   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Det var {key:net_operating_result:2025} prosent av inntektene i 2025. Forslaget har minus fram til og med 2029.",
+   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Det var {key:net_operating_result:2025} prosent av inntektene i 2025. Forslaget har minus fram til og med 2029. Det bruker om lag halve fondet i 2027.",
    "facts": [
     "key:net_operating_result:2025",
-    "minus"
+    "minus",
+    "halv"
    ]
   },
   {
@@ -65,10 +66,9 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Forslaget regner med litt over tre millioner kroner i årlig innsparing fra 2028. Kommunen skriver at det alt er trangt i enkelte klasserom på ungdomstrinnet på Dingemoen.",
+    "text": "Forslaget regner med litt over én million kroner i innsparing i 2027 og litt over tre millioner i året fra 2028.",
     "facts": [
-     "spar",
-     "trangt"
+     "spar"
     ]
    }
   },
@@ -88,11 +88,12 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Kommunen skriver selv at utgiftene kan flytte seg til hjemmetjenesten. SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026.",
+    "text": "Kommunen skriver at utgiftene kan flytte seg til hjemmetjenesten, og at et kutt vil gjøre det vanskelig å dekke behovet for lovpålagte tjenester til barn og unge. SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026.",
     "facts": [
      "flytt",
      "pop:80+:2030",
-     "pop:80+:2026"
+     "pop:80+:2026",
+     "unge"
     ]
    }
   },
@@ -111,7 +112,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Fjaler hadde {pop:all:2026} innbyggere i 2026. Avklar hva dere vil svare.",
+    "text": "Fjaler hadde {pop:all:2026} innbyggere i 2026.",
     "facts": [
      "pop:all:2026",
      "nou12",
@@ -124,7 +125,7 @@
   {
    "title": "Skolen i Flekke stenger mens barnehagen har venteliste",
    "kind": "analyse",
-   "text": "Kommunen skriver at det er stor vekst i tallet på barn som hører til Flekke barnehage, og at flere står på venteliste. I hele kommunen venter SSB {pop:1-5:2030} barn fra 1 til 5 år i 2030, mot {pop:1-5:2026} i 2026.",
+   "text": "Kommunen skriver at det er stor vekst i tallet på barn som hører til Flekke barnehage, og at flere står på venteliste. Noen av dem har tilbud i Dale. I hele kommunen venter SSB {pop:1-5:2030} barn fra 1 til 5 år i 2030, mot {pop:1-5:2026} i 2026.",
    "facts": [
     "vente",
     "flekke",
@@ -133,9 +134,9 @@
    ]
   },
   {
-   "title": "Boligene som skal avlaste omsorgen, kommer etter at fondet er brukt",
+   "title": "Omsorgsboligene skal bygges etter at fondet er nesten tomt",
    "kind": "analyse",
-   "text": "Kommunen arbeider med en forstudie av nye omsorgsboliger med døgnbemanning. Byggestart er satt til 2031. Da må kommunen enten bryte sin egen regel om lån eller finne annen kapital. Netto lånegjeld var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet.",
+   "text": "Kommunen arbeider med en forstudie av nye omsorgsboliger med døgnbemanning. Byggestart er satt til 2031. Kommunen skriver at den må bryte sin egen regel om lån eller finne annen kapital. Netto lånegjeld var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet.",
    "facts": [
     "forstudie",
     "bolig",
@@ -145,10 +146,11 @@
    ]
   },
   {
-   "title": "Planen tåler lite hvis noe svikter",
+   "title": "Planen trenger både innsparinger og usikre havbrukspenger",
    "kind": "analyse",
-   "text": "Kommunen skriver at innsparingene som ble vedtatt for 2026, ikke er gjennomført eller ikke har hatt varig virkning. Forslaget regner også med havbrukspenger som svinger mye fra år til år. Driften gikk i minus i 2023 og 2025.",
+   "text": "Kommunen skriver at den ikke klarte å gjennomføre alle innsparingene som ble vedtatt for 2026. Forslaget regner med havbrukspenger som svinger mye fra år til år. Netto driftsresultat var under null i 2023 og 2025.",
    "facts": [
+    "tomtavh",
     "ikkegjort",
     "havbruk",
     "key:net_operating_result:2023",
@@ -162,10 +164,11 @@
    "when": "Våren 2027",
    "why": {
     "kind": "analyse",
-    "text": "Kommunen skriver at stans i ansettelser og innkjøp ikke løser noe på sikt. En gjennomgang av hele organisasjonen skal gjøres i 2027, men virkningen er ventet først mot slutten av planen.",
+    "text": "Kommunen skriver at stans i ansettelser og innkjøp ikke løser noe på sikt. Den skal gå gjennom organisasjonen i 2027, men regner med virkningen først mot slutten av planen.",
     "facts": [
      "stopp",
-     "orgeval"
+     "orgeval",
+     "tomt"
     ]
    },
    "options": [
@@ -173,7 +176,7 @@
      "field": "Organisasjon",
      "title": "Sett en frist og et sparemål for gjennomgangen av organisasjonen",
      "gives": "Kan gi lavere utgifter tidligere enn planlagt.",
-     "costs": "Raske valg gir mindre tid til å høre ansatte, og færre ledere kan få mer å gjøre.",
+     "costs": "Raske valg gir mindre tid til å høre ansatte.",
      "facts": [
       "orgeval",
       "stopp"
@@ -182,11 +185,12 @@
     {
      "field": "Økonomi",
      "title": "Øk eiendomsskatten mer enn foreslått i noen år",
-     "gives": "Kan gi faste inntekter og gjøre at fondet varer lenger.",
-     "costs": "Innbyggerne betaler mer. Kommunen har selv advart mot at samlede avgifter blir for høye.",
+     "gives": "Kan gi mer inntekt og gjøre at fondet varer lenger.",
+     "costs": "Innbyggerne betaler mer. Kommunen skriver at de samlede avgiftene ikke må bli for høye.",
      "facts": [
       "skatt",
-      "tomt"
+      "tomt",
+      "sats"
      ]
     },
     {
@@ -209,7 +213,8 @@
     "text": "Kommunen skriver at den kan få mindre kapasitet til å gi døgntilbud til dem som trenger det. En del av den planlagte styrkingen hjemme er også foreslått tatt bort.",
     "facts": [
      "flytt",
-     "hjemme"
+     "hjemme",
+     "rom"
     ]
    },
    "options": [
@@ -228,7 +233,7 @@
      "field": "Teknologi",
      "title": "Bruk medisindispensere og digital oppfølging der de kan erstatte besøk",
      "gives": "Kan frigjøre tid til dem som trenger tett oppfølging.",
-     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler. Forslaget kutter også i lisenser til slikt utstyr.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler. Forslaget har mer penger til slikt utstyr, men kutter i lisenser.",
      "facts": [
       "tek",
       "lisens"
@@ -237,8 +242,8 @@
     {
      "field": "Bolig",
      "title": "Undersøk om andre kan bygge og eie omsorgsboligene",
-     "gives": "Kan gi boliger før 2031 uten at kommunen låner alt selv.",
-     "costs": "Husleie og avtaler binder kommunen lenge, og den styrer mindre selv.",
+     "gives": "Kan gi boliger uten at kommunen låner alt selv.",
+     "costs": "Husleie og avtaler kan binde kommunen lenge.",
      "facts": [
       "bolig",
       "forstudie"
@@ -273,7 +278,7 @@
      "field": "Nærmiljø",
      "title": "La lag og innbyggere drive en del av bygget",
      "gives": "Bygda kan beholde et møtested når skolen er borte.",
-     "costs": "Noen må ta ansvar for drift og sikkerhet, og kommunen kan bli sittende med store reparasjoner.",
+     "costs": "Noen må ta ansvar for drift og sikkerhet, og bygget trenger mye vedlikehold.",
      "facts": [
       "flekke",
       "byggflekke"
@@ -340,16 +345,9 @@
     "Endring av skulestrukturLenke åpnes i sprettoppvindu | -1 335 | -3 204 | -3 204 | -3 204"
    ]
   },
-  "trangt": {
-   "source": "opp",
-   "statement": "Dingemoen skule har noen store årskull på ungdomstrinnet, og det blir trangt i enkelte klasserom.",
-   "quotes": [
-    "Dingemoen har nokre store årskull på ungdomstrinna. Det vert trangt i enkelte klasserom i ungdomsavdelinga, men skulen har til no klart å løyse det."
-   ]
-  },
   "vente": {
    "source": "opp",
-   "statement": "Kommunen skriver at det er stor vekst i tallet på barn som hører til Flekke barnehage. Flere står på venteliste.",
+   "statement": "Kommunen skriver at det er stor vekst i tallet på barn som hører til Flekke barnehage. Flere står på venteliste, og noen av dem har tilbud i Dale.",
    "quotes": [
     "Det er stor vekst i tal barn som “soknar” til Flekke barnehage. Fleire er i år på venteliste, der nokre har tilbod i Dale, medan andre ventar med barnehage."
    ]
@@ -435,7 +433,7 @@
   },
   "ikkegjort": {
    "source": "sam",
-   "statement": "Kommunen skriver at innsparingene som ble vedtatt i 2026, ikke er gjennomført eller ikke har hatt varig virkning.",
+   "statement": "Kommunen skriver at den ikke klarte å gjennomføre alle innsparingene som ble vedtatt for 2026.",
    "quotes": [
     "at salderingane som vart vedtekne i 2026 ikkje er gjennomført eller har hatt varig effekt. Vi klarte rett og slett ikkje å iverksetje alle tiltak"
    ]
@@ -474,6 +472,35 @@
    "statement": "Etter ny taksering i 2025 kan kommunen ta inn mer eiendomsskatt. Kommunen mener den ikke bør ta ut alt de første årene, så samlede avgifter ikke blir for høye.",
    "quotes": [
     "Dette har ført til auka inntektespotensiale og vil vere med på å gje auka handlingsrom i åra framover, men vi bør ikkje ta ut heile potensialet dei første åra. Vi må vere ansvarlege og sikre at det totale avgiftstrykket på innbyggarane i Fjaler ikkje blir for høgt."
+   ]
+  },
+  "halv": {
+   "source": "hov",
+   "statement": "Forslaget bruker om lag halvparten av disposisjonsfondet i 2027.",
+   "quotes": [
+    "Disposisjonsfond per 31.12.2027",
+    "8361 | Disposisjonsfond | 24 917 | 0 | -12 397 | 12 520"
+   ]
+  },
+  "sats": {
+   "source": "ved",
+   "statement": "Forslaget øker satsen for eiendomsskatt på boliger og fritidseiendommer.",
+   "quotes": [
+    "For bustad og fritiseigedomar med sjølvstendige bustaddeler vert skattesatsen auka frå 1,6 promille til 1,8 promille"
+   ]
+  },
+  "unge": {
+   "source": "hel",
+   "statement": "Kommunen skriver at et kutt i det meldte behovet for tjenester til barn og unge vil gi omfattende utfordringer med å dekke behovet for lovpålagte tjenester.",
+   "quotes": [
+    "Tek vekk 400 000 kr. av det innmeldte behovet for 2027 for dekking av lovpålagte tenester til barn og unge. Det vil føre til omfattande utfordringar med å imøtekomme behovet for lovpålagte tenester til barn og unge med særskilte behov."
+   ]
+  },
+  "tomtavh": {
+   "source": "hov",
+   "statement": "Kommunen skriver at den kan sette av penger til fondet i 2030 bare hvis innsparingene i planen blir gjennomført.",
+   "quotes": [
+    "Siste år i planperioden set vi av kr 4,1 mill til fondet, men det er avhengig av at vi klarer å gjennomføre dei innsparings- og omstillingstiltaka som ligg til grunn i planen."
    ]
   }
  },
@@ -530,6 +557,12 @@
    "publisher": "Fjaler kommune",
    "title": "Budsjett og handlingsprogram 2027–2030, formannskapets innstilling: teknisk",
    "url": "https://pub.framsikt.net/2027/fjaler/bm-2027-budsjett_og_handlingsprogram_2027-2030#/budsa/orgstructuremain/60",
+   "read_on": "2026-12-30"
+  },
+  "ved": {
+   "publisher": "Fjaler kommune",
+   "title": "Budsjett og handlingsprogram 2027–2030, formannskapets innstilling: forslag til vedtak",
+   "url": "https://pub.framsikt.net/2027/fjaler/bm-2027-budsjett_og_handlingsprogram_2027-2030#/generic/summary/budprp",
    "read_on": "2026-12-30"
   }
  }

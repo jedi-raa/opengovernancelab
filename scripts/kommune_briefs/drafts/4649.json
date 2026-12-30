@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "older",
  "council_unread": {
   "read": "kommunestyrets budsjett for 2026 og handlingsprogram 2026–2029",
@@ -8,17 +8,17 @@
  "written_on": "2026-12-30",
  "headline": {
   "kind": "analyse",
-  "text": "Stad skal velge skolestruktur mens sparepengene krymper og skipstunnelen starter.",
+  "text": "Stad skal velge skolestruktur mens skipstunnelen starter og planen har minus i driften.",
   "facts": [
    "skole",
-   "fond",
+   "minus",
    "tunnel"
   ]
  },
  "summary": [
   {
    "kind": "fakta",
-   "text": "Kommunestyret behandlet budsjettet for 2027 den 11. desember 2026. Kommunens omtale sier ikke hva som ble vedtatt. Derfor bygger vi på planen fra desember 2025. Rammene for 2027 er videreført fra den.",
+   "text": "Kommunestyret behandlet budsjettet for 2027 den 11. desember 2026. Kommunens omtale sier ikke hva som ble vedtatt. Derfor bygger vi på planen fra desember 2025. Driftsrammene derfra ble videreført tidligere i 2026.",
    "facts": [
     "behandlet",
     "rammer"
@@ -26,22 +26,24 @@
   },
   {
    "kind": "fakta",
-   "text": "Kommunen kom ut av ROBEK, statens liste over kommuner i økonomisk ubalanse, i mars 2026. Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Det var {key:net_operating_result:2025} prosent av inntektene i 2025, mot {land:net_operating_result:2025} i landet.",
+   "text": "Kommunen kom ut av ROBEK, statens liste over kommuner i økonomisk ubalanse, i mars 2026. Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Det var {key:net_operating_result:2025} prosent av inntektene i 2025, mot {land:net_operating_result:2025} i landet. Planen har likevel minus i 2027.",
    "facts": [
     "robek",
     "key:net_operating_result:2025",
-    "land:net_operating_result:2025"
+    "land:net_operating_result:2025",
+    "minus"
    ]
   },
   {
    "kind": "analyse",
-   "text": "Våren 2027 må dere velge skolestruktur. Dere bør også avklare hvordan flere eldre skal få hjelp innenfor lavere rammer, og hva kommunen selv skal bruke på skipstunnelen.",
+   "text": "Våren 2027 skal dere etter planen velge skolestruktur. Avklar også hvordan flere eldre skal få hjelp innenfor lavere rammer, og hva kommunen skal betale rundt skipstunnelen.",
    "facts": [
     "skole",
     "mars",
     "helse",
     "pop:80+:2030",
-    "tunnel"
+    "tunnel",
+    "berstad"
    ]
   }
  ],
@@ -60,11 +62,10 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "SSB venter {pop:6-15:2030} innbyggere fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. Endelig avgjørelse var planlagt i mars 2027.",
+    "text": "SSB venter {pop:6-15:2030} innbyggere fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026.",
     "facts": [
      "pop:6-15:2030",
-     "pop:6-15:2026",
-     "mars"
+     "pop:6-15:2026"
     ]
    }
   },
@@ -75,7 +76,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kystverket har skrevet kontrakt med AF Gruppen. Samarbeidet er ventet å vare i fem til seks år. Kommunestyret vedtok planendringer og en utbyggingsavtale for Lesto og Kjøde 11. desember 2026.",
+    "text": "Kystverket har skrevet kontrakt med AF Gruppen. Kystverket regner med fem til seks års samarbeid. Kommunestyret vedtok planendringer og en utbyggingsavtale for Lesto og Kjøde 11. desember 2026.",
     "facts": [
      "tunnel",
      "lesto"
@@ -83,22 +84,20 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Staten bygger tunnelen, men kommunen får utgifter til vann og næringsområder rundt den.",
+    "text": "Etter utkastet til avtale med Kystverket må kommunen betale en del av nytt vannverk på Berstad.",
     "facts": [
-     "tunnel",
-     "berstad",
-     "lesto"
+     "berstad"
     ]
    }
   },
   {
    "title": "Nytt renseanlegg på Nordfjordeid",
-   "when": "Bygging fra 2027, etter planen",
+   "when": "Fra 2027, etter planen fra 2025",
    "status": "ventet",
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Planen er å bygge i 2027 og 2028. Kommunestyret ba om å skyve en del av utgiften ett år. Nye EU-regler gir strengere rensekrav.",
+    "text": "Planen fra desember 2025 var å bygge i 2027 og 2028. Kommunestyret ba om å skyve en del av utgiften ett år. Nye EU-regler gir strengere rensekrav.",
     "facts": [
      "rense",
      "skyv",
@@ -107,10 +106,10 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Andelen innbyggere på anlegg som oppfyller rensekravet, er lavere enn i landet. En utsettelse løser ikke det.",
+    "text": "Andelen innbyggere på anlegg som oppfyller rensekravet, er lavere enn i landet. Kommunen skriver at fristen for de nye kravene foreløpig er oppgitt til 2036.",
     "facts": [
      "rens",
-     "skyv"
+     "frist"
     ]
    }
   },
@@ -129,7 +128,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Stad hadde {pop:all:2026} innbyggere i 2026 og har legevakt sammen med andre kommuner. Vurder hva forslaget betyr for den.",
+    "text": "Stad hadde {pop:all:2026} innbyggere i 2026 og har legevakt sammen med andre kommuner.",
     "facts": [
      "pop:all:2026",
      "nou12",
@@ -151,7 +150,7 @@
    ]
   },
   {
-   "title": "Fondet dekker minus, men er nesten tomt i 2029 etter planen",
+   "title": "Planen fra 2025 tømmer nesten fondet innen 2029",
    "kind": "analyse",
    "text": "Planen bruker nesten hele disposisjonsfondet innen utgangen av 2029. Regnskapet for 2025 ble bedre enn ventet, og fondet var {key:free_reserve:2025} prosent av inntektene, mot {land:free_reserve:2025} i landet. Det kan gi mer tid.",
    "facts": [
@@ -200,7 +199,7 @@
      "field": "Nærmiljø",
      "title": "Samle skole og barnehage på Stårheim og Flatraket",
      "gives": "Kan spare drift og ledelse, og begge bygdene beholder tilbudet.",
-     "costs": "Kan spare mindre. Rommene må passe for små barn.",
+     "costs": "Kan spare mindre.",
      "facts": [
       "skole"
      ]
@@ -221,7 +220,7 @@
    "when": "Når tiltaksplanen skal vedtas, etter planen i mars 2027",
    "why": {
     "kind": "analyse",
-    "text": "Rammen går ned mens tallet på eldre går opp. Kommunen vil at flest mulig skal bo hjemme lengst mulig.",
+    "text": "Planen senker rammen, mens SSB venter flere eldre. Kommunen vil at flest mulig skal bo hjemme lengst mulig.",
     "facts": [
      "tiltak",
      "helse",
@@ -261,11 +260,11 @@
    ]
   },
   {
-   "title": "Hva skal kommunen selv bruke på skipstunnelen?",
+   "title": "Hvordan kan Stad få nytte av skipstunnelen uten å betale for mye?",
    "when": "Før nye avtaler og lån vedtas i 2027",
    "why": {
     "kind": "analyse",
-    "text": "Lån til vann og avløp øker gjelden. Etter utkastet til avtale må kommunen betale en del av nytt vannverk på Berstad.",
+    "text": "Kommunen skriver at lån til vann og avløp øker gjelden. Etter utkastet til avtale må kommunen betale en del av nytt vannverk på Berstad.",
     "facts": [
      "gjeld",
      "berstad"
@@ -275,7 +274,7 @@
     {
      "field": "Økonomi",
      "title": "Sett et tak for kommunens egen andel før dere sier ja til mer",
-     "gives": "Kan verne skole og omsorg mot overskridelser.",
+     "gives": "Kan verne gebyrer og økonomi mot overskridelser.",
      "costs": "Kan gi færre næringsområder klare når tunnelen åpner.",
      "facts": [
       "gjeld",
@@ -296,7 +295,7 @@
      "field": "Reiseliv",
      "title": "Lag planen som kreves for å innføre cruiseavgift",
      "gives": "Kan gi inntekter til fellesgoder som gjester bruker.",
-     "costs": "Næringslivet skal høres, og departementet må godkjenne planen.",
+     "costs": "Gjelder kommuner med særlig stor belastning, og departementet må godkjenne planen.",
      "facts": [
       "cruise"
      ]
@@ -375,7 +374,7 @@
   },
   "cruise": {
    "source": "des",
-   "statement": "Nye regler fra 1. januar 2027 lar kommuner med stor belastning fra reiselivet innføre cruiseavgift. Kommunen må først lage en plan, og departementet må godkjenne den.",
+   "statement": "Nye regler fra 1. januar 2027 lar kommuner med særlig stor belastning fra reiselivet innføre cruiseavgift. Kommunen må først lage en plan, og departementet må godkjenne den.",
    "quotes": [
     "Den nye nasjonale forskrifta om kommunal cruiseavgift trer i kraft 1. januar 2027.",
     "Før kommunen kan innføre avgifta, må kommunen utarbeide ein plan som skildrar utfordringane som kjem av mange besøkande. Næringslivet skal få høve til å kome med innspel, og planen må godkjennast av departementet."
@@ -472,10 +471,26 @@
   },
   "berstad": {
    "source": "inv",
-   "statement": "Etter utkastet til avtale betaler Kystverket det meste av nytt vannverk på Berstad, og kommunen resten. Kommunestyret må godkjenne avtalen.",
+   "statement": "Etter utkastet til avtale betaler Kystverket det meste av nytt vannverk på Berstad, og kommunen resten. Det meste av kommunens del føres på vann og avløp. Kommunestyret må godkjenne avtalen.",
    "quotes": [
     "Utkast til utbyggingsavtalen skal godkjennast av kommunestyret.",
-    "I utkast til utbyggingsavtale vil Kystverket ta omlag 60% av utbyggingskostnadane, medan Stad kommune må dekke omlag 40%."
+    "I utkast til utbyggingsavtale vil Kystverket ta omlag 60% av utbyggingskostnadane, medan Stad kommune må dekke omlag 40%.",
+    "Av Stad kommune sine 40% kan 89% kostnadsførast på Vatn- (55%) og avlaup (34%), medan 11% må førast på eiga prosjekt og finansierast av kommunen."
+   ]
+  },
+  "minus": {
+   "source": "utv",
+   "statement": "Planen fra desember 2025 har minus i netto driftsresultat i 2026, 2027 og 2028, og et lite pluss i 2029.",
+   "quotes": [
+    "Samandrag hovudoversikt (1000 kr) | 2026",
+    "Netto driftsresultat i % av brt. driftsinntekt | -3,10 % | -2,64 % | -0,04 % | 0,05 %"
+   ]
+  },
+  "frist": {
+   "source": "inv",
+   "statement": "Kommunen skriver at det nye EU-direktivet gir strengere krav til anlegget på Nordfjordeid, og at det foreløpig er sagt at fristen blir 2036.",
+   "quotes": [
+    "Det er foreløpig sagt at kommunar vil få frist fram til 2036 til å innføre sekundær reinsing."
    ]
   }
  },

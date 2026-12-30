@@ -1,5 +1,5 @@
 {
- "state": "judged",
+ "state": "read",
  "rests_on": "proposal",
  "council_unread": {
   "read": "formannskapets framlegg til budsjett for 2027 og økonomiplan 2027–2030",
@@ -60,7 +60,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Budsjettet for oppvekst har ikke rom for uforutsette tiltak. Avklar hva dere gjør hvis et barn trenger mer hjelp.",
+    "text": "Budsjettet for oppvekst har ikke rom for uforutsette og ressurskrevende tiltak. Avklar hva dere gjør hvis et barn trenger mer hjelp.",
     "facts": [
      "stramt",
      "oppv"
@@ -116,7 +116,7 @@
   {
    "title": "Den nye bufferen hviler på usikre penger",
    "kind": "analyse",
-   "text": "Planen har store overskudd i 2028 og 2030. I de samme årene venter kommunen utbetalinger fra Havbruksfondet som er større enn hele overskuddet. Kommunen skriver at prognosen er veldig usikker. I 2027 viser planen et lite minus, mens kommunestyrets mål er minst null. Disposisjonsfondet var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet.",
+   "text": "Planen har store overskudd i 2028 og 2030. I de samme årene venter kommunen utbetalinger fra Havbruksfondet som er større enn hele overskuddet. Kommunen kaller prognosen veldig usikker. I 2027 viser planen et lite minus, mens kommunestyrets mål er minst null. Etter SSBs tall var disposisjonsfondet {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet.",
    "facts": [
     "res",
     "havb",
@@ -134,7 +134,8 @@
     "pop:80+:2030",
     "pop:80+:2026",
     "diff:19-66:2026:2030",
-    "folk"
+    "folk",
+    "plass"
    ]
   },
   {

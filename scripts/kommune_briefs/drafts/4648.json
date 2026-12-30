@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "older",
  "council_unread": {
   "read": "kommunestyrets budsjett for 2026 og økonomiplan 2026–2029",
@@ -25,10 +25,11 @@
   },
   {
    "kind": "fakta",
-   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Det var {key:net_operating_result:2025} prosent av inntektene i 2025. Planen har et lite pluss i 2027 og minus i 2028 og 2029.",
+   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Det var {key:net_operating_result:2025} prosent av inntektene i 2025. Planen har et lite pluss i 2027 og minus i 2028 og 2029. Planen legger også opp til å fjerne eiendomsskatten på boliger og fritidsboliger fra 2027.",
    "facts": [
     "key:net_operating_result:2025",
-    "minus"
+    "minus",
+    "skatt"
    ]
   },
   {
@@ -49,7 +50,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Planen har over hundre millioner kroner til ny ungdomsskole og arbeid på barneskolen. Det meste er ført opp i 2027. Kommunestyret skal fastsette den endelige kostnadsrammen når pristilbudene er klare.",
+    "text": "Planen har over hundre millioner kroner til ny ungdomsskole og arbeid på barneskolen. Det meste er ført opp i 2027. Kommunestyret ville fastsette den endelige kostnadsrammen når pristilbudene var klare.",
     "facts": [
      "skole",
      "opsjon"
@@ -57,9 +58,8 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Prisen avgjør om dere også har råd til full oppgradering av barneskolen. Planen gir alt høyere gjeld enn kommunens eget mål.",
+    "text": "Planen gir alt høyere gjeld enn kommunens eget mål.",
     "facts": [
-     "opsjon",
      "gjeldmal"
     ]
    }
@@ -71,7 +71,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kraftselskapet SFE skal bygge Bredvatn kraftverk i Ålfoten. Det er selskapets største investering. SFE bygger også et annet kraftverk der.",
+    "text": "Kraftselskapet SFE skal bygge Bredvatn kraftverk i Ålfoten. SFE bygger også et annet kraftverk der.",
     "facts": [
      "kraft",
      "kraft2"
@@ -127,7 +127,7 @@
   {
    "title": "Fondet er stort, men ikke alt er penger dere kan bruke",
    "kind": "analyse",
-   "text": "Disposisjonsfondet var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Nær halvparten av fondet planen venter i 2029, kommer av at tidligere tap på finansavtaler er blitt mindre i regnskapet. Fondet betaler også rekrutteringstiltakene.",
+   "text": "Disposisjonsfondet var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Nær halvparten av fondet planen venter i 2029, kommer etter planen av at tidligere bokførte tap på finansavtaler blir mindre. Fondet betaler også rekrutteringstiltakene.",
    "facts": [
     "key:free_reserve:2025",
     "land:free_reserve:2025",
@@ -136,7 +136,7 @@
    ]
   },
   {
-   "title": "Den minste skolen mister elever der to kraftverk skal bygges",
+   "title": "Kommunen venter færre elever i Ålfoten, der to kraftverk skal bygges",
    "kind": "analyse",
    "text": "Kommunens prognose viser at elevtallet i Ålfoten går ned med over en tredel på fem år. Samtidig skal SFE bygge to kraftverk der. Vi vet ikke om noen av dem som skal bygge, vil flytte dit.",
    "facts": [
@@ -173,7 +173,7 @@
      "field": "Kultur",
      "title": "Legg kulturskolen inn i den nye ungdomsskolen",
      "gives": "Kan spare et eget bygg og gi elevene et tilbud i samme hus.",
-     "costs": "Mindre plass til skolen. Bibliotek og frivilligsentral trenger fortsatt en løsning.",
+     "costs": "Kan gi mindre plass til skolen. Bibliotek og frivilligsentral trenger fortsatt en løsning.",
      "facts": [
       "kultur",
       "opsjon"
@@ -207,7 +207,7 @@
      "field": "Teknologi",
      "title": "La skolene dele undervisning på skjerm i fag med få elever",
      "gives": "Kan gi flere fag og større fagmiljø uten at elevene må reise hver dag.",
-     "costs": "Krever utstyr og en voksen i rommet. De yngste kan få mindre utbytte.",
+     "costs": "Krever utstyr og en voksen i rommet.",
      "facts": [
       "smaa",
       "elever"
@@ -240,7 +240,7 @@
    "when": "Før byggingen tar til i 2027",
    "why": {
     "kind": "analyse",
-    "text": "Kommunen har lagt Davik helsehus og Langeneset barnehage ut for salg, med budfrist 8. januar 2027. Utbyggingen varer til slutten av 2030.",
+    "text": "Kommunen har lagt Davik helsehus og Langeneset barnehage ut for salg, med budfrist 8. januar 2027. Bredvatn kraftverk skal etter SFEs plan være ferdig mot slutten av 2030.",
     "facts": [
      "davik",
      "langeneset",
@@ -252,7 +252,7 @@
      "field": "Bolig",
      "title": "Undersøk om et av byggene kan bli boliger før det selges",
      "gives": "Kan gi plass til folk som kommer for å jobbe.",
-     "costs": "Ombygging koster, og kommunen må drive bygget lenger. Et salg gir penger nå.",
+     "costs": "Ombygging koster, og kommunen må drive bygget lenger.",
      "facts": [
       "davik",
       "langeneset",
@@ -274,8 +274,8 @@
  ],
  "unsure": [
   "Møtepapirene om budsjettet for 2027 ligger i en portal vi ikke leser med program.",
-  "Vi har ikke funnet en rapport om økonomien i 2026, og vet ikke om årets budsjett holdt.",
-  "Kommunestyret ville ha nye tall for skolen, biblioteket og bassenget på Hauge i 2026. Vi vet ikke hva de viste.",
+  "Vi har ikke funnet en rapport om økonomien i 2026, og vet ikke om budsjettet for 2026 holdt.",
+  "Kommunestyret ville ha nye tall for skolen, biblioteket og bassenget på Hauge i 2026. Vi vet ikke hva de viste. Vi vet heller ikke om pristilbudene i Svelgen har kommet.",
   "Prospektene for de to byggene som er til salgs, er bilder uten tekst, og er ikke lest."
  ],
  "own_facts": {
@@ -372,7 +372,7 @@
   },
   "derivat": {
    "source": "stat",
-   "statement": "Nær halvparten av fondet planen venter ved utgangen av 2029, kommer av mindre bokførte tap på avtaler i Danske Bank. Kommunen skriver at det ikke er penger den kan bruke (likviditet).",
+   "statement": "Nær halvparten av fondet planen venter ved utgangen av 2029, kommer etter planen av mindre bokførte tap på avtaler i Danske Bank. Kommunen skriver at det ikke er penger den kan bruke (likviditet).",
    "quotes": [
     "eit akkumulert disposisjonsfond ved utgangen av økonomiplanperioden på omlag 125 millionar kroner (22,4 %). Av dette vil omlag 60 millionar kroner komme frå reduksjon i tidlegare førte tap på derivatavtalane i Danske Bank. Det siste er reint rekneskapsmessige føringar og ikkje likviditet."
    ]
@@ -428,6 +428,13 @@
    "statement": "SFE bygger også Nye Øksenelvane kraftverk i Ålfoten i samme periode.",
    "quotes": [
     "Utbygginga kjem samtidig som SFE bygger Nye Øksenelvane kraftverk, også det i Ålfoten."
+   ]
+  },
+  "skatt": {
+   "source": "nett",
+   "statement": "Økonomiplanen legger opp til å fjerne eiendomsskatten på boliger og fritidsboliger fra 2027.",
+   "quotes": [
+    "Frå 2027 er det lagt opp til å fjerne eigedomsskatt på bustader og fritidsbustader."
    ]
   }
  },
