@@ -1,0 +1,484 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "formannskapets innstilling til årsbudsjett for 2027 og utkastet til økonomiplan",
+  "dated": "2026-11-26"
+ },
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Endelig valg om nye skoler kommer rundt kommunevalget. Planen bryter egen gjeldsgrense.",
+  "facts": [
+   "r-vedtak2",
+   "valg",
+   "r-gjeld"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Ringebu planlegger ny skole i Ringebu og på Fåvang. Utkastet til økonomiplan hadde over en halv milliard kroner til skolebygg. Endelig vedtak om bygging og pris er ventet sommeren eller høsten 2027.",
+   "facts": [
+    "r-skoler",
+    "r-skolekr",
+    "r-vedtak2"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Innstillingen fra formannskapet viser lån på over sju hundre millioner kroner fra 2027 til 2029, medregnet lån til vann og avløp. Den sier at kommunens egen grense for gjeld ikke holdes i planperioden.",
+   "facts": [
+    "r-lan",
+    "r-selvkost",
+    "r-gjeld"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere har tre valg foran dere: hvor store og dyre skolene skal være, hva som skal vike for renter og avdrag, og hvordan omsorgen skal møte flere eldre.",
+   "facts": [
+    "r-skolekr",
+    "r-areal",
+    "r-rente",
+    "r-eldre"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Nye skoler i Ringebu og på Fåvang",
+   "when": "Endelig vedtak sommeren eller høsten 2027",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret har vedtatt å bygge en skole i Ringebu, med barnetrinn og ungdomstrinn, og en barneskole på Fåvang. Kommunen sikter mot at de er ferdige i 2029.",
+    "facts": [
+     "r-skoler",
+     "r-ferdig"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Formannskapet skrev at det er usikkert hva skolene vil koste i alt. Valgdagen er 13. september 2027, så vedtaket kan komme tett på valget.",
+    "facts": [
+     "r-usikker",
+     "valg",
+     "r-vedtak2"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-03",
+   "fact": {
+    "kind": "fakta",
+    "text": "Et utvalg mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse- og omsorgstjenestene. Det anbefaler også å flytte legevakt til spesialisthelsetjenesten.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Ringebu har {pop:all:2026} innbyggere. Dere bør avklare hva dere vil svare før fristen.",
+    "facts": [
+     "pop:all:2026",
+     "nou12",
+     "nou-frist"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Elevtallet er ventet å gå opp og så ned",
+   "kind": "analyse",
+   "text": "SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. I 2040 venter SSB {pop:6-15:2040}. Kommunen skrev i september at behovet for areal i stor grad er regnet ut fra dagens elevtall og behov.",
+   "facts": [
+    "pop:6-15:2030",
+    "pop:6-15:2026",
+    "pop:6-15:2040",
+    "r-areal"
+   ]
+  },
+  {
+   "title": "Renter og avdrag vokser, rammene til eldre flater ut",
+   "kind": "analyse",
+   "text": "I utkastet til økonomiplan øker renter og avdrag med rundt fjorten millioner kroner fra 2027 til 2029. Rammene til Linåkertunet og hjemmetjenestene øker i 2027, men er omtrent like store i 2030 som i 2027. SSB venter samtidig {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026.",
+   "facts": [
+    "r-rente",
+    "r-eldre",
+    "pop:80+:2030",
+    "pop:80+:2026"
+   ]
+  },
+  {
+   "title": "Vann blir dyrere mens fornyingen får pause",
+   "kind": "analyse",
+   "text": "Budsjettforslaget har en markant økning i vanngebyret i 2027. Samtidig legges det opp til pause i arbeidet med de eldre ledningene, hovedsakelig for å hente inn et underskudd. I 2025 lakk det mindre vann enn i landet, og en større andel av vannledningene ble fornyet.",
+   "facts": [
+    "r-vann",
+    "r-pause",
+    "lekk",
+    "vannror"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvor store skal skolene være, og hva kan de koste?",
+   "when": "Før endelig vedtak sommeren eller høsten 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Skolebygg sto med over en halv milliard kroner i utkastet til økonomiplan. Kommunens egen grense for gjeld er ventet brutt.",
+    "facts": [
+     "r-skolekr",
+     "r-gjeld"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Sett en øvre pris, og bygg rom som kan brukes til flere ting",
+     "gives": "Kan holde gjelden nede og gjøre det lettere å bruke plassen når elevtallet endrer seg.",
+     "costs": "Skolene kan få mindre plass enn de ansatte ønsker, og det kan bli trangt rundt 2030.",
+     "facts": [
+      "r-areal",
+      "pop:6-15:2030",
+      "pop:6-15:2040"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "La elevene lære å svømme på Fron Badeland",
+     "gives": "Kan spare bygging av et nytt basseng, som ble anslått til litt over femti millioner kroner.",
+     "costs": "Administrasjonen mente at dette var dårligere enn et nytt basseng. Elevene må kjøres, og det tar tid fra undervisningen.",
+     "facts": [
+      "r-basseng"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal vike for renter og avdrag?",
+   "when": "Før økonomiplanen vedtas høsten 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Utkastet til økonomiplan bruker av disposisjonsfondet, altså sparepengene, for å gå i balanse. Beløpet er over fem millioner kroner i 2028 og nær sju i 2029 og 2030. Kommunedirektøren skrev at små kutt overalt ikke lenger er nok.",
+    "facts": [
+     "r-fond",
+     "r-ost"
+    ]
+   },
+   "options": [
+    {
+     "field": "Samarbeid",
+     "title": "Slå sammen flere tjenester med nabokommunene",
+     "gives": "Kan gi større fagmiljøer. Dere er allerede med i en utredning av samarbeid om rus og psykisk helse i Midt-Gudbrandsdalen.",
+     "costs": "Dere kan få mindre direkte styring, og noen kan få lengre vei.",
+     "facts": [
+      "r-rus"
+     ]
+    },
+    {
+     "field": "Inntekter",
+     "title": "Senk bunnfradraget i eiendomsskatten",
+     "gives": "Kan gi inntekter hvert år. Formannskapet foreslo å holde satser og fradrag uendret i 2027.",
+     "costs": "Boligeiere og hytteeiere får høyere skatt, også de med billige boliger.",
+     "facts": [
+      "r-skatt"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal omsorgen møte flere eldre?",
+   "when": "I løpet av 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "For hver innbygger på 80 år og eldre er det {per80:2026} innbyggere fra 19 til 66 år i 2026. SSB venter {per80:2040} i 2040. Kommunen skriver at den er avhengig av å få tak i flere sykepleiere og helsefagarbeidere.",
+    "facts": [
+     "per80:2026",
+     "per80:2040",
+     "r-rekr"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Bruk det nye journalsystemet til å prøve varsling og digitalt tilsyn hjemme",
+     "gives": "Kan gi færre unødige turer og la flere bo hjemme lenger. Nytt system kommer etter planen i mai 2027.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler. Innføringen krever tid fra de ansatte.",
+     "facts": [
+      "r-journal"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "La stuevakter ta måltider og rydding også på Ringebu omsorgssenter",
+     "gives": "Kan gi helsepersonell mer tid til pleie.",
+     "costs": "Tiltaket var ikke prioritert i utkastet til økonomiplan, så pengene må tas fra noe annet.",
+     "facts": [
+      "r-stue"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke lest kommunestyrets vedtak om budsjettet. Innstillingen var ute til ettersyn til 15. desember 2026, og endringer etter det er ikke med her.",
+  "Økonomiplanen ble vedtatt 3. november 2026. Vi har lest utkastet fra oktober, og vet ikke hva kommunestyret bestemte om svømmebasseng.",
+  "Vi vet ikke hvor stor del av lånene fra 2028 som gjelder vann og avløp. De lånene skal betales med gebyrer."
+ ],
+ "own_facts": {
+  "r-skoler": {
+   "source": "r-forny",
+   "statement": "Kommunestyret har vedtatt å bygge en barneskole på Fåvang og en skole med barnetrinn og ungdomstrinn i Ringebu.",
+   "quotes": [
+    "Kommunestyret vedtok i KOM-075/24 å bygge en 1.-7.skole på Fåvang og en 1.-10.skole på Ringebu."
+   ]
+  },
+  "r-ferdig": {
+   "source": "r-nytt",
+   "statement": "Kommunen har som mål at de nye skolene er ferdige i 2029.",
+   "quotes": [
+    "Ringebu kommune planlegger bygging av ny 1-10-skole i Ringebu og ny 1-7-skole på Fåvang, med mål om ferdigstillelse i 2029."
+   ]
+  },
+  "r-skolekr": {
+   "source": "r-logg",
+   "statement": "Utkastet til økonomiplan har til sammen over en halv milliard kroner til skolebygg.",
+   "quotes": [
+    "H515 - Skolebygg: Oppjustert etter siste kostnadsoverslag fra Hent - totalt kr 550 mill. kr."
+   ]
+  },
+  "r-vedtak2": {
+   "source": "r-status",
+   "statement": "Endelig vedtak om bygging og målpris skal etter planen gjøres sommeren eller høsten 2027.",
+   "quotes": [
+    "Endelig vedtak om bygging og målpris skal fremdeles gjøres sommeren/høsten 2027."
+   ]
+  },
+  "r-usikker": {
+   "source": "r-forord",
+   "statement": "Innstillingen sier at det er usikkert hva de nye skolene vil koste i alt.",
+   "quotes": [
+    "Prosjektering og arbeid knyttet til bygging av nye skoler pågår for fullt i 2027, men det er på dette tidspunktet usikkerhet rundt totalkostnad og hvor stor del av kostnaden som vil påløpe allerede i 2027."
+   ]
+  },
+  "r-gjeld": {
+   "source": "r-regler",
+   "statement": "Kommunens egen regel er at korrigert lånegjeld skal være høyst sytti prosent av inntektene. Regelen holdes ikke i planperioden.",
+   "quotes": [
+    "Handlingsregel nr 2: Korrigert lånegjeld, brutto lånegjeld fratrukket selvkostområder, selvfinansierende tiltak og videreutlån, skal utgjøre maksimalt 70 % av brutto driftsinntekter.",
+    "Handlingsregelen overholdes ikke i økonomiplanperioden."
+   ]
+  },
+  "r-lan": {
+   "source": "r-inv",
+   "statement": "Innstillingen har lån på over sju hundre millioner kroner til investeringer fra 2027 til 2029.",
+   "quotes": [
+    "Oversikt Investering og finansiering\nBeløp i 1000\n | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Bruk av lån | -307 373 | -282 657 | -129 554 | -23 170"
+   ]
+  },
+  "r-selvkost": {
+   "source": "r-forord",
+   "statement": "En del av lånene i 2027 gjelder vann og avløp.",
+   "quotes": [
+    "Investeringsbudsjettet innebærer et låneopptak til investeringer på kr 307.373.083, hvorav kr 126.480.000 gjelder selvkostområder (vann/avløp)."
+   ]
+  },
+  "r-rente": {
+   "source": "r-hoved",
+   "statement": "I utkastet til økonomiplan øker renter og avdrag med rundt fjorten millioner kroner fra 2027 til 2029.",
+   "quotes": [
+    "Oversikt Drift\nBeløp i 1000\n | Regnskap 2025 | Rev. bud. i fjor 2026 | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Renteutgifter | 36 169 | 34 300 | 34 300 | 36 300 | 40 300 | 40 300\nAvdrag på lån | 34 144 | 31 172 | 36 223 | 40 223 | 44 223 | 44 223"
+   ]
+  },
+  "r-eldre": {
+   "source": "r-hoved",
+   "statement": "I utkastet til økonomiplan øker rammene til Linåkertunet og hjemmetjenestene fra 2026 til 2027, men de er omtrent like store i 2030 som i 2027.",
+   "quotes": [
+    "Oversikt Drift\nBeløp i 1000\n | Regnskap 2025 | Rev. bud. i fjor 2026 | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Linåkertunet | 49 168 | 43 650 | 50 740 | 50 740 | 50 740 | 50 740\nHjemmetjenester | 60 341 | 61 756 | 63 446 | 63 428 | 63 394 | 63 394"
+   ]
+  },
+  "r-fond": {
+   "source": "r-hoved",
+   "statement": "Utkastet til økonomiplan går i balanse ved å bruke av disposisjonsfondet: over fem millioner kroner i 2028 og nær sju millioner i hvert av årene 2029 og 2030.",
+   "quotes": [
+    "Oversikt Drift\nBeløp i 1000\n | Regnskap 2025 | Rev. bud. i fjor 2026 | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Saldering økonomiplan mot disposisjonsfond | 0 | 0 | -678 | -5 275 | -6 905 | -6 905"
+   ]
+  },
+  "r-ost": {
+   "source": "r-pforord",
+   "statement": "Kommunedirektøren skrev at små kutt overalt ikke lenger er nok, og at det må ses på større grep.",
+   "quotes": [
+    "Det er ikke lengre er tilstrekkelig med ”ostehøvelkutt” for å balansere de økonomiske utfordringene. Det må ses på større strukturelle grep."
+   ]
+  },
+  "r-areal": {
+   "source": "r-status",
+   "statement": "Kommunen skrev i september 2026 at arealbehovet ikke ser ut til å stemme med det som først var antatt. Avviket skyldes i stor grad at dagens elevtall og behov legges til grunn. Arealet påvirker kostnadene.",
+   "quotes": [
+    "Antatt arealbehov som WSP har lagt til grunn, ser ikke ut til å\nsamsvare med det arealbehov vi har kommet frem til. Avvik\nskyldes i stor grad at vi legger dagens elevtall og behov til grunn.",
+    "Arealbehovet påvirker kostnadene!"
+   ]
+  },
+  "r-basseng": {
+   "source": "r-nytt",
+   "statement": "Administrasjonen anslo et nytt opplæringsbasseng til litt over femti millioner kroner, og vurderte svømming på Fron Badeland som en mindre gunstig løsning.",
+   "quotes": [
+    "Alternativene med rehabilitering av eksisterende basseng eller svømmeundervisning ved Fron Badeland vurderes som mindre gunstige. Kostnaden er anslått til 53 millioner kroner, med forventet spillemiddeltilskudd på rundt 6 millioner."
+   ]
+  },
+  "r-vann": {
+   "source": "r-va",
+   "statement": "Innstillingen har en markant økning i gebyret for vann i 2027.",
+   "quotes": [
+    "For 2027 er det nødvendig med en markant økning i gebyret for vann, imens avløp, saksbehandling og septikrenovasjon har med moderat økning."
+   ]
+  },
+  "r-pause": {
+   "source": "r-va",
+   "statement": "Det legges opp til pause i arbeidet med det eldre ledningsnettet i 2027, hovedsakelig for å hente inn et underskudd.",
+   "quotes": [
+    "For 2027 legges det opp til en pause i rehabilitering av kommunens eldre VA-nett, hovedsaklig for å hente inn igjen underskudd i selvkostregnskapet."
+   ]
+  },
+  "r-rus": {
+   "source": "r-mestring",
+   "statement": "Ringebu er med i en utredning av samarbeid om rus og psykisk helse i Midt-Gudbrandsdalen.",
+   "quotes": [
+    "Ringebu kommune er med i et interkommunalt utredningsarbeid i forhold til samarbeid innen Rus og psykisk helse i Midt-Gudbrandsdalen."
+   ]
+  },
+  "r-skatt": {
+   "source": "r-intro",
+   "statement": "Innstillingen har ingen endring i bunnfradrag eller satser for eiendomsskatt i 2027. Skatten gjelder boliger og fritidseiendommer.",
+   "quotes": [
+    "Det foreslås ikke endring i bunnfradrag eller satsene for eiendomsskatt i 2027.",
+    "For boliger og fritidseiendommer ble skatteinntektene på kr 41.631.000 (sats 4,0 ‰, bunnfradrag kr 100.000) mot kr 40.525.000 i 2024."
+   ]
+  },
+  "r-rekr": {
+   "source": "r-hjemme",
+   "statement": "Kommunen skriver at den er avhengig av å få tak i flere sykepleiere og helsefagarbeidere.",
+   "quotes": [
+    "Dette gjør at Ringebu har kompetente ansatte til å møte morgendagens behov, men kommunen er avhengig av å tiltrekke seg flere sykepleiere og helsefagarbeidere framover."
+   ]
+  },
+  "r-journal": {
+   "source": "r-mestring",
+   "statement": "Store deler av helse og omsorg skal over på nytt journalsystem i mai 2027. Det vil kreve mye arbeid.",
+   "quotes": [
+    "Store deler av Helse og omsorg skal over i nytt pasientjournal system i mai 2027. Dette vil medføre mye arbeid, men også mange muligheter framover."
+   ]
+  },
+  "r-stue": {
+   "source": "r-phjemme",
+   "statement": "Stuevakter på kveldstid ved Ringebu omsorgssenter er ikke prioritert i utkastet til økonomiplan. Hjemmetjenesten mener at de kan gi helsepersonell mer tid til pleie.",
+   "quotes": [
+    "Behovet for økt grunnbemanning i hjemmetjenesten i Ringebu og etablering av stuevakter på kveldstid ved Ringebu omsorgssenter er foreløpig ikke prioritert i økonomiplanen.",
+    "Stuevaktene kan utføre praktiske oppgaver som servering av måltider, oppvask og annen tilrettelegging, slik at helsepersonell får frigjort tid til pleie- og omsorgsoppgaver som krever fagkompetanse."
+   ]
+  }
+ },
+ "own_sources": {
+  "r-forord": {
+   "publisher": "Ringebu kommune",
+   "title": "Årsbudsjett 2027, formannskapets innstilling 26. november 2026, forord",
+   "url": "https://pub.framsikt.net/2027/ringebu/bm-2027-budsjett#/generic/summary/a5e6e158-b43c-44fe-826e-fc85f230bbba-cn",
+   "read_on": "2026-12-30"
+  },
+  "r-forny": {
+   "publisher": "Ringebu kommune",
+   "title": "Årsbudsjett 2027, formannskapets innstilling 26. november 2026, kommunalt fornyingsarbeid",
+   "url": "https://pub.framsikt.net/2027/ringebu/bm-2027-budsjett#/generic/summary/d6454440-3cc2-4c88-9926-db653d107f90-cn",
+   "read_on": "2026-12-30"
+  },
+  "r-intro": {
+   "publisher": "Ringebu kommune",
+   "title": "Årsbudsjett 2027, formannskapets innstilling 26. november 2026, status og rammebetingelser",
+   "url": "https://pub.framsikt.net/2027/ringebu/bm-2027-budsjett#/generic/summary/intro",
+   "read_on": "2026-12-30"
+  },
+  "r-regler": {
+   "publisher": "Ringebu kommune",
+   "title": "Årsbudsjett 2027, formannskapets innstilling 26. november 2026, handlingsregler og måltall",
+   "url": "https://pub.framsikt.net/2027/ringebu/bm-2027-budsjett#/generic/summary/f80fbf02-9304-4f1c-b481-57bcc487d16c-cn",
+   "read_on": "2026-12-30"
+  },
+  "r-inv": {
+   "publisher": "Ringebu kommune",
+   "title": "Årsbudsjett 2027, formannskapets innstilling 26. november 2026, investeringer",
+   "url": "https://pub.framsikt.net/2027/ringebu/bm-2027-budsjett#/generic/summary/investmentplan",
+   "read_on": "2026-12-30"
+  },
+  "r-mestring": {
+   "publisher": "Ringebu kommune",
+   "title": "Årsbudsjett 2027, formannskapets innstilling 26. november 2026, helse og mestring",
+   "url": "https://pub.framsikt.net/2027/ringebu/bm-2027-budsjett#/generic/orgstructuremain/3/30",
+   "read_on": "2026-12-30"
+  },
+  "r-hjemme": {
+   "publisher": "Ringebu kommune",
+   "title": "Årsbudsjett 2027, formannskapets innstilling 26. november 2026, hjemmetjenester",
+   "url": "https://pub.framsikt.net/2027/ringebu/bm-2027-budsjett#/generic/orgstructuremain/3/33",
+   "read_on": "2026-12-30"
+  },
+  "r-va": {
+   "publisher": "Ringebu kommune",
+   "title": "Årsbudsjett 2027, formannskapets innstilling 26. november 2026, selvkostområder",
+   "url": "https://pub.framsikt.net/2027/ringebu/bm-2027-budsjett#/generic/orgstructuremain/4/45",
+   "read_on": "2026-12-30"
+  },
+  "r-pforord": {
+   "publisher": "Ringebu kommune",
+   "title": "Økonomiplan 2027–2030, kommunedirektørens skisse til formannskapet 22. oktober 2026, forord",
+   "url": "https://pub.framsikt.net/2027/ringebu/bm-2027-okonomiplan_2027-2030#/generic/summary/4818aeeb-4c97-4cfc-b3fd-b16d66e273d0-cn",
+   "read_on": "2026-12-30"
+  },
+  "r-hoved": {
+   "publisher": "Ringebu kommune",
+   "title": "Økonomiplan 2027–2030, kommunedirektørens skisse til formannskapet 22. oktober 2026, hovedtallene",
+   "url": "https://pub.framsikt.net/2027/ringebu/bm-2027-okonomiplan_2027-2030#/generic/summary/budsum",
+   "read_on": "2026-12-30"
+  },
+  "r-logg": {
+   "publisher": "Ringebu kommune",
+   "title": "Økonomiplan 2027–2030, kommunedirektørens skisse til formannskapet 22. oktober 2026, endringslogg for investeringer",
+   "url": "https://pub.framsikt.net/2027/ringebu/bm-2027-okonomiplan_2027-2030#/generic/summary/970f1e2a-85fe-4a9b-b638-11f2480e25a0-cn",
+   "read_on": "2026-12-30"
+  },
+  "r-phjemme": {
+   "publisher": "Ringebu kommune",
+   "title": "Økonomiplan 2027–2030, kommunedirektørens skisse til formannskapet 22. oktober 2026, hjemmetjenester",
+   "url": "https://pub.framsikt.net/2027/ringebu/bm-2027-okonomiplan_2027-2030#/generic/orgstructuremain/3/33",
+   "read_on": "2026-12-30"
+  },
+  "r-nytt": {
+   "publisher": "Ringebu kommune",
+   "title": "Oppdateringer om skoleutbyggingen i Ringebu kommune, 16. oktober 2026",
+   "url": "https://www.ringebu.kommune.no/aktuelt/siste-nytt/oppdateringer-om-skoleutbyggingen-i-ringebu-kommune.125754.aspx",
+   "read_on": "2026-12-30"
+  },
+  "r-status": {
+   "publisher": "Ringebu kommune",
+   "title": "Skoleutbygging i Ringebu kommune, status per 10. september 2026",
+   "url": "https://www.ringebu.kommune.no/_f/p26/i7576e5f6-15f5-4208-b65a-a4a9228c6591/10092026-f-skapsmote-og-kommunestyremote.pdf",
+   "read_on": "2026-12-30"
+  }
+ }
+}

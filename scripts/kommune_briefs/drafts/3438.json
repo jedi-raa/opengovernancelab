@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "formannskapets innstilling til budsjett for 2027 og økonomiplan",
@@ -12,7 +12,7 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Gjelden er langt over egen handlingsregel. Nå skal dere også bygge én felles barnehage.",
+  "text": "Gjelden er langt over egen handlingsregel, og nå planlegger dere én felles barnehage.",
   "facts": [
    "s-gjeld",
    "s-bhgv"
@@ -21,7 +21,7 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "Kommunestyret vedtok budsjettet 10. desember 2026. Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Formannskapet foreslo et resultat på om lag null i 2027, 2028 og 2029.",
+   "text": "Kommunestyret vedtok budsjettet 10. desember 2026, men vi har bare lest forslaget: formannskapets innstilling fra november. Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Formannskapet foreslo et resultat på om lag null i 2027, 2028 og 2029.",
    "facts": [
     "s-vedtak",
     "s-res"
@@ -29,7 +29,7 @@
   },
   {
    "kind": "fakta",
-   "text": "Netto lånegjeld var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {key:net_loan_debt:2023} i 2023. Handlingsregelen i budsjettet er sytti prosent. Kommunen venter at gjelden øker hvert år til 2030.",
+   "text": "Netto lånegjeld var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {key:net_loan_debt:2023} i 2023. Handlingsregelen er sytti prosent. I innstillingen øker gjelden hvert år og er nær det dobbelte av regelen i 2030.",
    "facts": [
     "key:net_loan_debt:2025",
     "key:net_loan_debt:2023",
@@ -48,7 +48,7 @@
  ],
  "changes": [
   {
-   "title": "Barnehagene skal samles på Midtbygda",
+   "title": "Én felles barnehage planlegges på Midtbygda",
    "when": "Innspill til planen innen 10. februar 2027",
    "status": "vedtatt",
    "until": null,
@@ -72,12 +72,12 @@
   },
   {
    "title": "Nye boliger trenger flere ansatte",
-   "when": "Bygging i 2027, bemanning fra 2028",
+   "when": "Penger til bygging i 2027, bemanning fra 2028",
    "status": "foreslått",
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kommunen planlegger fire til fem boliger på Listadhaugen for yngre med nedsatt funksjonsevne. Innstillingen har over sytten millioner kroner til dem i 2027.",
+    "text": "Kommunen planlegger fire til fem boliger på Listadhaugen for yngre med nedsatt funksjonsevne. Innstillingen har over sytten millioner kroner til dem i 2027. Et mulig tilskudd fra Husbanken er ikke regnet med.",
     "facts": [
      "s-bolig",
      "s-boligkr"
@@ -85,7 +85,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Den største regningen kan komme etterpå. Bemanning i nye boliger er ført opp med over fire millioner kroner i året fra 2028.",
+    "text": "Bemanning i nye boliger er i innstillingen ført opp med over fire millioner kroner i året fra 2028.",
     "facts": [
      "s-boligbem",
      "s-boligkr"
@@ -107,20 +107,21 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Sør-Fron har {pop:all:2026} innbyggere. Dere bør avklare hva dere vil svare før fristen.",
+    "text": "Sør-Fron har {pop:all:2026} innbyggere. Rådet gjelder også omsorgen, der innstillingen viser et økende behov for penger.",
     "facts": [
      "pop:all:2026",
      "nou12",
-     "nou-frist"
+     "nou-frist",
+     "s-ks"
     ]
    }
   }
  ],
  "patterns": [
   {
-   "title": "Oppvekst får mindre, men behovene øker",
+   "title": "Oppvekst får mindre i innstillingen, men behovene øker",
    "kind": "analyse",
-   "text": "Innstillingen senker rammen til oppvekst med over seks millioner kroner fra 2027 til 2030. SSB venter også færre barn fra 6 til 15 år, {pop:6-15:2030} i 2030 mot {pop:6-15:2026} i 2026. Samtidig skrev kommunedirektøren at flere yngre trenger hjelp enn kommunen hadde forutsett. To og en halv million kroner til enkeltvedtak i skolen skulle tas fra disposisjonsfondet.",
+   "text": "Innstillingen senker rammen til oppvekst med over seks millioner kroner fra 2027 til 2030. SSB venter også færre barn fra 6 til 15 år, {pop:6-15:2030} i 2030 mot {pop:6-15:2026} i 2026. Samtidig skrev kommunedirektøren at yngre har økende og sammensatte behov, og at kommunen ikke hadde forutsett det fullt ut. To og en halv million kroner til enkeltvedtak i skolen skulle tas fra disposisjonsfondet.",
    "facts": [
     "s-opphelse",
     "pop:6-15:2030",
@@ -132,7 +133,7 @@
   {
    "title": "Nye tiltak skulle betales med usikre kraftpenger",
    "kind": "analyse",
-   "text": "Formannskapet foreslo nye tiltak for om lag en og en halv million kroner og ville øke den ventede kraftinntekten like mye. Kommunen hadde da ingen avtale om fast pris. Driftsresultatet var {key:net_operating_result:2025} prosent i 2025, så det er lite å gå på.",
+   "text": "Formannskapet foreslo nye tiltak for om lag en og en halv million kroner og ville øke den ventede kraftinntekten like mye. Kommunen hadde da ingen avtale om fast pris. Driftsresultatet var {key:net_operating_result:2025} prosent i 2025.",
    "facts": [
     "s-tillegg",
     "s-kraft",
@@ -140,7 +141,7 @@
    ]
   },
   {
-   "title": "Rensekravet nås for færre, og gebyrene øker",
+   "title": "Rensekravet nås for en mindre andel, og forslaget øker gebyrene",
    "kind": "analyse",
    "text": "Andelen innbyggere på anlegg som oppfyller rensekravet, falt fra 2024 til 2025 og er lavere enn i landet. Kommunen skriver at vann som lekker inn på nettet, kan gi problemer med kravene ved Frya renseanlegg. Budsjettforslaget hadde tolv prosent høyere gebyr for avløp i 2027.",
    "facts": [
@@ -153,10 +154,10 @@
  "decisions": [
   {
    "title": "Hva kan den nye barnehagen koste?",
-   "when": "Våren 2027",
+   "when": "Mens reguleringsplanen lages i 2027",
    "why": {
     "kind": "analyse",
-    "text": "Gjelden er allerede over handlingsregelen, og barnehagen er den største nye investeringen i innstillingen. Det meste av pengene kommer i 2030.",
+    "text": "Gjelden er allerede over handlingsregelen. Innstillingen har nær hundre millioner kroner til barnehagen, og det meste kommer i 2030.",
     "facts": [
      "s-gjeld",
      "s-bhgkr"
@@ -201,7 +202,7 @@
      "field": "Samarbeid",
      "title": "Løs flere oppgaver sammen med nabokommunene",
      "gives": "Kan gi større fagmiljøer og færre dobbelte oppgaver.",
-     "costs": "Dere får mindre direkte styring, og noen må reise lenger.",
+     "costs": "Dere kan få mindre direkte styring, og noen kan måtte reise lenger.",
      "facts": [
       "s-samarb"
      ]
@@ -209,19 +210,20 @@
     {
      "field": "Skole",
      "title": "Tilpass gruppene i skolen til færre elever",
-     "gives": "Kan gi penger til omsorg uten å ta av fondet.",
-     "costs": "Flere elever kan måtte undervises på tvers av trinn. Elever som trenger hjelp, må fortsatt få den.",
+     "gives": "Kan gi penger til omsorg.",
+     "costs": "Innstillingen regner alt med lavere lønnsutgifter på grunn av elevtallet, så det er mindre igjen å hente. Flere elever kan måtte undervises på tvers av trinn. Elever som trenger hjelp, må fortsatt få den.",
      "facts": [
       "pop:6-15:2030",
       "pop:6-15:2026",
-      "s-opphelse"
+      "s-opphelse",
+      "s-elevtall"
      ]
     },
     {
      "field": "Eiendom",
      "title": "Bruk færre kommunale bygg",
      "gives": "Kan gi lavere utgifter til strøm og vedlikehold.",
-     "costs": "Noen tjenester må flytte, og flyttingen koster penger.",
+     "costs": "Noen tjenester kan måtte flytte, og flytting koster penger.",
      "facts": [
       "s-senter"
      ]
@@ -266,8 +268,8 @@
  ],
  "unsure": [
   "Vi har ikke lest kommunestyrets vedtak. Kommunens side om budsjettet viser fortsatt til formannskapets innstilling. Endringer i møtet er ikke med her.",
-  "Kommunen regner gjeld og resultat på sin egen måte. Tallene er litt andre enn SSBs for 2025.",
-  "Vi vet ikke hvorfor andelen som oppfyller rensekravet, falt så mye fra 2024 til 2025."
+  "Innstillingens tall for gjeld og resultat i 2025 er litt andre enn SSBs.",
+  "Vi vet ikke hvorfor andelen som oppfyller rensekravet, falt fra 2024 til 2025."
  ],
  "own_facts": {
   "s-vedtak": {
@@ -370,7 +372,7 @@
   },
   "s-uforutsett": {
    "source": "s-intro",
-   "statement": "Kommunedirektøren skrev at flere yngre trenger tjenester innen helse og opplæring, og at kommunen ikke hadde forutsett det fullt ut.",
+   "statement": "Kommunedirektøren skrev at yngre har økende og sammensatte behov for tjenester innen helse og opplæring, og at kommunen ikke hadde forutsett det fullt ut.",
    "quotes": [
     "Kommunen opplever nå økende og sammensatte behov for tjenester til yngre både innen helse og opplæring, og dette har vi ikke forutsett fullt ut."
    ]
@@ -391,9 +393,10 @@
   },
   "s-bolig": {
    "source": "s-inv",
-   "statement": "Kommunen planlegger fire til fem nye boliger på Listadhaugen for yngre med nedsatt funksjonsevne.",
+   "statement": "Kommunen planlegger fire til fem nye boliger på Listadhaugen for yngre med nedsatt funksjonsevne. Et mulig tilskudd fra Husbanken er ikke regnet med.",
    "quotes": [
-    "Midlene skal brukes til å bygge fire-fem nye boliger til yngre med nedsatt funksjonsevne i forlengelsen av boligene på Listadhaugen."
+    "Midlene skal brukes til å bygge fire-fem nye boliger til yngre med nedsatt funksjonsevne i forlengelsen av boligene på Listadhaugen.",
+    "På grunn av tidlig fase i prosjekteringen er tilskuddet foreløpig ikke tatt inn i økonomiplan, tilskuddet vil redusere kommunens låneopptak tilsvarende."
    ]
   },
   "s-boligkr": {
@@ -447,6 +450,14 @@
    "quotes": [
     "De sentrale partene er enige om at langvakter kan være et viktig grep for stabil bemanning, økt stillingsstørrelse og flere heltidsstillinger.",
     "Langvakter er frivillig for den enkelte arbeidstaker"
+   ]
+  },
+  "s-elevtall": {
+   "source": "s-oppv",
+   "statement": "Innstillingen regner med lavere lønnsutgifter hvert år fra 2027 til 2030 som følge av utviklingen i elevtallet.",
+   "quotes": [
+    "Beskrivelse tiltak | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Endring i lønnskostnader som følge av utvikling i elevtallLenke åpnes i sprettoppvindu | -1 771 | -2 698 | -2 698 | -2 698"
    ]
   }
  },
@@ -515,6 +526,12 @@
    "publisher": "Sør-Fron kommune",
    "title": "Varsel om oppstart, detaljregulering av barnehage på Midtbygda",
    "url": "https://www.sor-fron.kommune.no/tjenester/planer-og-kunngjoringer/kunngjoringer-og-horinger/varsel-om-oppstart-detaljregulering-av-barnehage-pa-midtbygda.36562.aspx",
+   "read_on": "2026-12-30"
+  },
+  "s-oppv": {
+   "publisher": "Sør-Fron kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, formannskapets innstilling, oppvekst",
+   "url": "https://pub.framsikt.net/2027/sor-fron/bm-2027-bud_okplan_2027_2030_fsk_instilling#/budsa/orgstructuremain/47",
    "read_on": "2026-12-30"
   }
  }

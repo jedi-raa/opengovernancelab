@@ -1,0 +1,527 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "formannskapets innstilling og kommunedirektørens presentasjon av budsjettforslaget",
+  "dated": "2026-12-01"
+ },
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Færre plasser på helsehuset er foreslått, mens SSB venter flere eldre.",
+  "facts": [
+   "o-plass",
+   "pop:80+:2026",
+   "pop:80+:2030"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunedirektøren foreslo innsparinger på rundt sytten millioner kroner i 2027. Forslaget kutter plasser på Øyer helsehus, legger ned seniorsenteret og flytter Granrudmoen barnehage. Ingen skulle sies opp.",
+   "facts": [
+    "o-spar",
+    "o-plass",
+    "o-senter",
+    "o-bhg",
+    "o-oppsig"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret skulle vedta budsjettet 10. desember 2026. Formannskapet ba samtidig om en ny investeringsplan med lavere lån.",
+   "facts": [
+    "o-ks",
+    "o-lavlan"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere har to valg foran dere: hvordan omsorgen skal møte flere eldre, og hva som skal bygges først når planene kommer i mars 2027.",
+   "facts": [
+    "o-plass",
+    "pop:80+:2030",
+    "o-mars"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Granrudmoen barnehage kan bli flyttet",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen overtok Granrudmoen barnehage i august 2026. I oktober foreslo kommunedirektøren å flytte den til Vidarheim. Det skulle spare nær halvannen million kroner i 2027 og over tre millioner i året fra 2028.",
+    "facts": [
+     "o-overtok",
+     "o-bhg"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "SSB venter {pop:1-5:2030} barn fra 1 til 5 år i 2030, mot {pop:1-5:2026} i 2026. Foreldrene ba kommunestyret vente til mulighetsstudien for oppvekst er ferdig.",
+    "facts": [
+     "pop:1-5:2030",
+     "pop:1-5:2026",
+     "o-foreldre"
+    ]
+   }
+  },
+  {
+   "title": "Ny bru på Tretten",
+   "when": "Planarbeidet pågår",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret valgte i september 2026 å plassere den nye brua tett oppstrøms dagens bru. Den midlertidige brua kan brukes i inntil ti år fra 2023.",
+    "facts": [
+     "o-bruvalg",
+     "o-bru"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Elva er vernet på stedet, og det må gis dispensasjon før reguleringsplanen kan vedtas. Dere har sagt nei til løsninger uten bru i byggetiden.",
+    "facts": [
+     "o-vern",
+     "o-bruvalg"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-03",
+   "fact": {
+    "kind": "fakta",
+    "text": "Et utvalg mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse- og omsorgstjenestene. Det anbefaler også å flytte legevakt til spesialisthelsetjenesten.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Øyer har {pop:all:2026} innbyggere. Dere bør avklare hva dere vil svare før fristen.",
+    "facts": [
+     "pop:all:2026",
+     "nou12",
+     "nou-frist"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Kutt i plasser når flere blir gamle",
+   "kind": "analyse",
+   "text": "Forslaget sparer to og en halv million kroner på færre plasser ved helsehuset i 2027, og fem millioner i året fra 2028. SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. I 2025 bodde en større andel av dem på institusjon enn i landet. Det kan tale for mer hjelp hjemme, men også der trengs det folk.",
+   "facts": [
+    "o-plass",
+    "pop:80+:2030",
+    "pop:80+:2026",
+    "inst"
+   ]
+  },
+  {
+   "title": "Kommunen vil vokse, men avløpet bremser",
+   "kind": "analyse",
+   "text": "Forslaget har tretten millioner kroner mer til Trodalen boligfelt i 2027. Samtidig skriver kommunen at manglende kapasitet for avløp er en av grunnene til at arbeidet med private planer har gått ned. I 2025 var andelen innbyggere på anlegg som ikke oppfyller rensekravet, høyere enn i landet.",
+   "facts": [
+    "o-trodal",
+    "o-avlop",
+    "ikkerens"
+   ]
+  },
+  {
+   "title": "Ny ledelse skal gjennomføre krevende tiltak",
+   "kind": "analyse",
+   "text": "Kommunen søker ny kommunedirektør, og kommunestyret skulle velge en midlertidig leder fra 1. januar 2027. Den nye ledelsen må følge opp tiltak som budsjettforslaget selv kaller krevende.",
+   "facts": [
+    "o-leder",
+    "o-konst",
+    "o-krev"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan skal omsorgen møte flere eldre?",
+   "when": "Før plassene på helsehuset kuttes videre i 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "For hver innbygger på 80 år og eldre er det {per80:2026} innbyggere fra 19 til 66 år i 2026. SSB venter {per80:2040} i 2040. Færre plasser kan gjøre at flere må få hjelp hjemme.",
+    "facts": [
+     "per80:2026",
+     "per80:2040",
+     "o-plass"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Ta med det digitale tilsynet fra helsehuset hjem til flere",
+     "gives": "Kan gi roligere netter og færre unødige besøk. Helsehuset planla i 2026 et slikt system.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "o-tilsyn"
+     ]
+    },
+    {
+     "field": "Forebygging",
+     "title": "Behold seniorsenteret som et fast møtested",
+     "gives": "Kan motvirke ensomhet. Innsparingen var foreslått til litt over hundre tusen kroner i året.",
+     "costs": "Pengene må tas fra noe annet. Vi har ikke tall for hvor mye senteret demper behovet for omsorg.",
+     "facts": [
+      "o-senter",
+      "o-seniorbrev"
+     ]
+    },
+    {
+     "field": "Omsorg",
+     "title": "Kutt plasser først når hjelpen hjemme er bygget ut",
+     "gives": "Kan gi en tryggere overgang for dem som trenger mye hjelp.",
+     "costs": "Innsparingen kommer senere, og andre tiltak må dekke den.",
+     "facts": [
+      "o-plass",
+      "o-erstatt"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal bygges først?",
+   "when": "Når planene legges fram i mars 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren foreslo å utsette bygg til barnehage, skole og omsorg til temaplanene og mulighetsstudien er behandlet. Innstillingen har lån til investeringer på rundt hundre millioner kroner i 2027, og formannskapet ba om lavere lån i planperioden.",
+    "facts": [
+     "o-utsatt",
+     "o-mars",
+     "o-lavlan",
+     "o-lan"
+    ]
+   },
+   "options": [
+    {
+     "field": "Eiendom",
+     "title": "Samle barnehage, skole og kultur i færre bygg",
+     "gives": "Kan gi lavere drift og lavere lån over tid.",
+     "costs": "Noen barn får lengre vei, og et nærtilbud kan forsvinne.",
+     "facts": [
+      "o-studie",
+      "o-lavlan"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Sett et tak for nye lån før dere velger bygg",
+     "gives": "Kan holde renter og avdrag nede.",
+     "costs": "Nødvendige bygg kan bli utsatt og dyrere.",
+     "facts": [
+      "o-lavlan"
+     ]
+    },
+    {
+     "field": "Inntekter",
+     "title": "Bruk nye takster i eiendomsskatten til å betale for noe av det",
+     "gives": "Kan gi mer penger hvert år. Takstene for 2027 er fra 2018.",
+     "costs": "Mange eiere kan få høyere skatt. Det hjelper ikke i 2027.",
+     "facts": [
+      "o-takst",
+      "o-retakst"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke lest kommunestyrets vedtak. Kommunens sider viser fortsatt formannskapets innstilling, så vi vet ikke om kuttene i helsehus, barnehage og seniorsenter ble vedtatt.",
+  "Sakspapirene ligger i en møteportal som vi ikke leser. Tallene for tiltakene er fra kommunedirektørens presentasjon i oktober 2026.",
+  "Vi vet ikke hvor mange plasser på helsehuset forslaget gjelder."
+ ],
+ "own_facts": {
+  "o-spar": {
+   "source": "o-pres",
+   "statement": "Kommunedirektøren foreslo innsparinger på rundt sytten millioner kroner i 2027, og nye tiltak på rundt sju millioner.",
+   "quotes": [
+    "Totalt                                             17161         7256\n*tall i tusen og korrigert for interne\nfordelinger"
+   ]
+  },
+  "o-plass": {
+   "source": "o-pres",
+   "statement": "Kommunedirektøren foreslo å redusere plasser ved Øyer helsehus. Det skulle spare drøyt to og en halv million kroner i 2027 og fem millioner i året fra 2028.",
+   "quotes": [
+    "Tiltak - innsparing                             2027    2028    2029     2030\nFelles legekontor                                -800   -1000    -1000      -1000",
+    "Redusere plasser ved ØHH                        -2600   -5000    -5000      -5000"
+   ]
+  },
+  "o-senter": {
+   "source": "o-pres",
+   "statement": "Kommunedirektøren foreslo å legge ned seniorsenteret. Det skulle spare litt over hundre tusen kroner i året.",
+   "quotes": [
+    "Tiltak - innsparing                                     2027     2028     2029      2030\nAvvikle seniorsenter                                      -116     -116      -116           -116"
+   ]
+  },
+  "o-bhg": {
+   "source": "o-pres",
+   "statement": "Kommunedirektøren foreslo å flytte Granrudmoen barnehage til Vidarheim. Det skulle spare nær halvannen million kroner i 2027 og over tre millioner i året fra 2028.",
+   "quotes": [
+    "Tiltak - innsparing                                     2027     2028     2029      2030\nAvvikle seniorsenter                                      -116     -116      -116           -116\nGranrudmoen barnehage flyttes til Vidarheim              -1450    -3300     -3300          -3300"
+   ]
+  },
+  "o-oppsig": {
+   "source": "o-pres",
+   "statement": "Budsjettforslaget hadde ingen oppsigelser.",
+   "quotes": [
+    "Budsjettforslaget inneholder ingen forslag som\ninnebærer oppsigelse fra kommunen."
+   ]
+  },
+  "o-ks": {
+   "source": "o-hoering",
+   "statement": "Kommunestyret skulle behandle økonomiplanen og budsjettet 10. desember 2026.",
+   "quotes": [
+    "Kommunestyret skal behandle saken og vedta økonomiplan og årsbudsjett 10. desember."
+   ]
+  },
+  "o-lavlan": {
+   "source": "o-inn",
+   "statement": "Formannskapet foreslo at kommunestyret ber om en ny investeringsplan som gir lavere lån i planperioden.",
+   "quotes": [
+    "Kommunestyret ber kommunedirektøren legge fram en revidert investeringsplan med\nsikte på å redusere låneopptaket i økonomiplanperioden."
+   ]
+  },
+  "o-lan": {
+   "source": "o-inn",
+   "statement": "Innstillingen har lån til investeringer på rundt hundre millioner kroner i 2027.",
+   "quotes": [
+    "Kommunestyret godkjenner låneopptak til investeringer på inntil 101 103 000 kroner i\n2027."
+   ]
+  },
+  "o-mars": {
+   "source": "o-pres",
+   "statement": "Temaplanene og mulighetsstudien for oppvekst skal etter planen legges fram for kommunestyret i mars 2027.",
+   "quotes": [
+    "Alle temaplaner og mulighetsstudiet planlegges framlagt for kommunestyret i mars 2027."
+   ]
+  },
+  "o-utsatt": {
+   "source": "o-pres",
+   "statement": "Kommunedirektøren foreslo å utsette investeringer i barnehage, skole og omsorg til temaplaner er behandlet.",
+   "quotes": [
+    "Det gjelder investeringer innen barnehage, skole og omsorg.\nDisse blir foreslått utsatt til etter at temaplaner for helse og mestring, oppvekst og kultur,\nidrett og fritid er behandlet i kommunestyret."
+   ]
+  },
+  "o-overtok": {
+   "source": "o-nokkel",
+   "statement": "Kommunen overtok Granrudmoen barnehage i august 2026. Den var foreldreeid før det.",
+   "quotes": [
+    "Mandag 3. august ble den formelle overtakelsen av Granrudmoen barnehage signert.",
+    "Granrudmoen barnehage har fram til nå vært foreldreeid."
+   ]
+  },
+  "o-foreldre": {
+   "source": "o-brev",
+   "statement": "Foreldrene i barnehagen ba kommunestyret vente med endringer til mulighetsstudien for oppvekst er ferdig.",
+   "quotes": [
+    "Avventer konklusjon på igangsatt mulighetsstudie for oppvekst før det iverksettes nye\nendringer i kommunens barnehagestruktur."
+   ]
+  },
+  "o-bruvalg": {
+   "source": "o-plan",
+   "statement": "Kommunestyret valgte i september 2026 å plassere ny bru på Tretten tett oppstrøms dagens bru. Det vil ikke gå videre med løsninger uten bru i byggetiden.",
+   "quotes": [
+    "Alternativ 1 (tett oppstrøms dagens bru) fastsettes som plassering for ny bru.",
+    "Kommunestyret i Øyer kommune finner det uaktuelt å gå videre med alternativer uten bruforbindelse i anleggsfasen."
+   ]
+  },
+  "o-bru": {
+   "source": "o-brusak",
+   "statement": "Den midlertidige brua på Tretten åpnet i 2023 og kan brukes i inntil ti år.",
+   "quotes": [
+    "Den midlertidige brua som brukes i dag åpnet sommeren 2023 og kan brukes i inntil ti år."
+   ]
+  },
+  "o-vern": {
+   "source": "o-brusak",
+   "statement": "Trettenstryka er vernet. Det må gis dispensasjon før reguleringsplanen for ny bru kan vedtas.",
+   "quotes": [
+    "Fordi området er vernet, må dispensasjonen være på plass før reguleringsplanen for ny bru kan vedtas."
+   ]
+  },
+  "o-trodal": {
+   "source": "o-pres",
+   "statement": "Forslaget har tretten millioner kroner mer til Trodalen boligfelt i 2027.",
+   "quotes": [
+    "Nye investeringer 2027\nTiltak                                                                       Beløp (x1000)",
+    "Trodalen boligfelt (økning)                                                       13100"
+   ]
+  },
+  "o-avlop": {
+   "source": "o-pres",
+   "statement": "Kommunen skriver at det er mindre arbeid med private planer og oppmåling, blant annet på grunn av manglende kapasitet for avløp.",
+   "quotes": [
+    "Private reguleringsplaner og oppmåling har hatt sterk nedgang i aktivitet 2026 bl.a. som følge\nav manglende kapasitet innen avløp, og i påvente av KDP Øyer Sør."
+   ]
+  },
+  "o-leder": {
+   "source": "o-lederside",
+   "statement": "Kommunen søker ny kommunedirektør. Søknadsfristen var 30. desember 2026.",
+   "quotes": [
+    "Øyer kommune søker en engasjert og visjonær kommunedirektør til å lede og videreutvikle kommunen.",
+    "Søknadsfristen er 30. desember."
+   ]
+  },
+  "o-konst": {
+   "source": "o-saker",
+   "statement": "Kommunestyret skulle 10. desember 2026 behandle hvem som er kommunedirektør midlertidig fra 1. januar 2027.",
+   "quotes": [
+    "Konstituering av kommunedirektør fra 01.01.2027"
+   ]
+  },
+  "o-krev": {
+   "source": "o-pres",
+   "statement": "Budsjettforslaget kaller tiltakene krevende.",
+   "quotes": [
+    "Det er foreslått krevende driftstiltak"
+   ]
+  },
+  "o-erstatt": {
+   "source": "o-forslag",
+   "statement": "Kommunedirektøren skrev at tiltak som ikke blir vedtatt, må erstattes av andre for at kommunens egne regler skal holdes.",
+   "quotes": [
+    "for å opprettholde handlingsreglene må de erstattes av andre tiltak om de forkastes."
+   ]
+  },
+  "o-tilsyn": {
+   "source": "o-romm",
+   "statement": "Øyer helsehus planla i 2026 å ta i bruk et digitalt tilsynssystem.",
+   "quotes": [
+    "Øyer helsehuset planlegger oppstart med Sensio RoomMate. Dette er et digitalt tilsynssystem som brukes i helse- og omsorgstjenesten"
+   ]
+  },
+  "o-seniorbrev": {
+   "source": "o-sbrev",
+   "statement": "Styret ved seniorsenteret skriver at senteret motvirker utenforskap og ensomhet.",
+   "quotes": [
+    "Noe av det fineste med senteret vårt er at det fjerner utenforskap og ensomhet som det er mye\nav."
+   ]
+  },
+  "o-studie": {
+   "source": "o-verbal",
+   "statement": "Kommunestyret ba i desember 2025 om flere alternativer for bygg i oppvekst, også samlokalisering.",
+   "quotes": [
+    "Kommunestyret mener investeringene skal ses i sammenheng med demografiske endringer, alternativer når det gjelder lokalisering og / eller samlokalisering.",
+    "Dette inkluderer oppvekstsenter, kultur, SFO og møteplass, for å ivareta en helhetlig plan for oppvekst."
+   ]
+  },
+  "o-takst": {
+   "source": "o-inn",
+   "statement": "Innstillingen bruker takster fra 2018 for eiendomsskatten i 2027.",
+   "quotes": [
+    "For skatteåret 2027 benyttes\neiendomsskattetakstene med virkning fra 2018"
+   ]
+  },
+  "o-retakst": {
+   "source": "o-utf",
+   "statement": "Kommunen skrev i planen fra desember 2025 at nye takster kan gjelde fra 2028.",
+   "quotes": [
+    "Øyer kommune står foran mulig retaksering av eiendomsskattegrunnlaget i 2026/2027 (med virkning fra 2028)."
+   ]
+  }
+ },
+ "own_sources": {
+  "o-pres": {
+   "publisher": "Øyer kommune",
+   "title": "Budsjett og økonomiplan 2027–2030, kommunedirektørens forslag, presentasjon for kommunestyret 29. oktober 2026",
+   "url": "https://oyer.kommune.no/_f/p3/i0e8dfcec-17ea-487c-b648-42ac7312b3b0/20261029-budsjett-og-okonomiplan-2027-2030-presentasjon-kommunestyret.pdf",
+   "read_on": "2026-12-30"
+  },
+  "o-forslag": {
+   "publisher": "Øyer kommune",
+   "title": "Kommunedirektørens forslag til budsjett og økonomiplan 2027–2030, nyhetssak",
+   "url": "https://oyer.kommune.no/nyheter/kommunedirektorens-forslag-til-budsjett-og-okonomiplan-2027-2030.30020.aspx",
+   "read_on": "2026-12-30"
+  },
+  "o-inn": {
+   "publisher": "Øyer kommune",
+   "title": "Økonomiplan 2027–2030 og budsjett 2027, formannskapets innstilling 1. desember 2026",
+   "url": "https://oyer.kommune.no/_f/p3/i5537ccab-54ac-4f01-8c40-9daf040d76fd/okonomiplan-2027-2030-budsjett-2027-formannskapets-innstilling-01122026.pdf",
+   "read_on": "2026-12-30"
+  },
+  "o-hoering": {
+   "publisher": "Øyer kommune",
+   "title": "Formannskapets innstilling: Økonomiplan 2027–2030 og årsbudsjett 2027, side om høringen",
+   "url": "https://oyer.kommune.no/politikk-innsyn-og-planer/horinger-og-kunngjoringer/avsluttede-horinger/formannskapets-innstilling-okonomiplan-2027-2030-og-arsbudsjett-2027.19261.aspx",
+   "read_on": "2026-12-30"
+  },
+  "o-nokkel": {
+   "publisher": "Øyer kommune",
+   "title": "Nøklene er overlevert, nå er Granrudmoen barnehage kommunal",
+   "url": "https://oyer.kommune.no/nyheter/noklene-er-overlevert-na-er-granrudmoen-barnehage-kommunal.28179.aspx",
+   "read_on": "2026-12-30"
+  },
+  "o-brev": {
+   "publisher": "Foreldre i Granrudmoen barnehage, publisert av Øyer kommune",
+   "title": "Høringsinnspill til kommunalt budsjett for 2027, 23. november 2026",
+   "url": "https://oyer.kommune.no/_f/p3/i8013e9fe-26c6-4e3d-aeaa-54cfa8c98234/horingsinnspill-kommunalt-budsjett-for-2027-oyer-kommune_20261123.pdf",
+   "read_on": "2026-12-30"
+  },
+  "o-sbrev": {
+   "publisher": "Øyer seniorsenter, publisert av Øyer kommune",
+   "title": "Høringsinnspill til budsjett 2027, 22. november 2026",
+   "url": "https://oyer.kommune.no/_f/p3/i47d6cf94-6484-4a5c-9cf8-5a17a1bd17e9/horingsinnspill-budsjett-2027-seniorsenteret.pdf",
+   "read_on": "2026-12-30"
+  },
+  "o-plan": {
+   "publisher": "Øyer kommune",
+   "title": "Planprogram for Tretten bru fastsatt",
+   "url": "https://oyer.kommune.no/nyheter/planprogram-for-tretten-bru-fastsatt.29576.aspx",
+   "read_on": "2026-12-30"
+  },
+  "o-brusak": {
+   "publisher": "Øyer kommune",
+   "title": "Ny Tretten bru: status og veien videre",
+   "url": "https://oyer.kommune.no/nyheter/ny-tretten-bru-status-og-veien-videre.29425.aspx",
+   "read_on": "2026-12-30"
+  },
+  "o-lederside": {
+   "publisher": "Øyer kommune",
+   "title": "Vi søker ny kommunedirektør",
+   "url": "https://oyer.kommune.no/nyheter/vi-soker-ny-kommunedirektor.21189.aspx",
+   "read_on": "2026-12-30"
+  },
+  "o-saker": {
+   "publisher": "Øyer kommune",
+   "title": "Dette tas opp i kommunestyret 10. desember 2026",
+   "url": "https://www.oyer.kommune.no/nyheter/dette-tas-opp-i-kommunestyret.22416.aspx",
+   "read_on": "2026-12-30"
+  },
+  "o-romm": {
+   "publisher": "Øyer kommune",
+   "title": "Ny velferdsteknologi gir tryggere og roligere netter på Øyer helsehus",
+   "url": "https://oyer.kommune.no/nyheter/ny-velferdsteknologi-gir-tryggere-og-roligere-netter-pa-oyer-helsehus.25181.aspx",
+   "read_on": "2026-12-30"
+  },
+  "o-verbal": {
+   "publisher": "Øyer kommune",
+   "title": "Årsbudsjett 2026 og økonomiplan 2026–2029, verbalvedtak",
+   "url": "https://pub.framsikt.net/2026/oyer/bm-2026-bud26#/generic/summary/finplanassignmentsummary",
+   "read_on": "2026-12-30"
+  },
+  "o-utf": {
+   "publisher": "Øyer kommune",
+   "title": "Årsbudsjett 2026 og økonomiplan 2026–2029, utfordringsbildet",
+   "url": "https://pub.framsikt.net/2026/oyer/bm-2026-bud26#/generic/summary/ee5c8dc1-85b5-412e-b9f7-30065f6e8884-cn",
+   "read_on": "2026-12-30"
+  }
+ }
+}

@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "older",
  "council_unread": {
   "read": "budsjettet for 2026 og økonomiplanen kommunestyret vedtok sammen med det",
@@ -12,7 +12,7 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Omsorgsbygg og flomsikring på Otta er planlagt samtidig. Gjelden nærmer seg deres eget tak.",
+  "text": "Planen fra 2025 har både omsorgsbygg og flomsikring i 2028, og gjeld nær eget tak",
   "facts": [
    "l-omsorgnaar",
    "l-flomkr",
@@ -37,7 +37,7 @@
   },
   {
    "kind": "analyse",
-   "text": "Dere har tre valg foran dere: hva omsorgsbygget kan koste, hvordan dere møter flomfaren, og hvilke bygg dere skal beholde.",
+   "text": "Tre valg ligger foran dere: hva omsorgsbygget kan koste, hvordan dere møter flomfaren, og hvilke bygg dere skal beholde.",
    "facts": [
     "l-omsorg",
     "l-flom",
@@ -49,11 +49,11 @@
   {
    "title": "Flomsikringen av Otta blir trolig utsatt",
    "when": "Oppstart ett til to år senere",
-   "status": "foreslått",
+   "status": "ventet",
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Flomsikringen er beregnet til over en milliard kroner og skal inn i statens prosjektmodell. Kommunen skriver at det er usikkert hvem som skal betale distriktsandelen og nye anlegg for overvann.",
+    "text": "Flomsikringen var i november 2025 beregnet til over en milliard kroner og skulle inn i statens prosjektmodell. Kommunen skrev at det var usikkert hvem som skal betale distriktsandelen og nye anlegg for overvann.",
     "facts": [
      "l-flom",
      "l-flombetal"
@@ -61,7 +61,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Boligene på den gamle skoletomta må vente på prosjekteringen. Utsettelsen kan også forsinke utviklingen av sentrum.",
+    "text": "Boligene på den gamle skoletomta må vente på prosjekteringen.",
     "facts": [
      "l-tomt",
      "l-flom"
@@ -83,7 +83,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Det er allerede stort press på institusjonsplassene.",
+    "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Kommunen skrev i 2025 at presset på institusjonsplassene er stort.",
     "facts": [
      "pop:80+:2030",
      "pop:80+:2026",
@@ -106,7 +106,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Sel har {pop:all:2026} innbyggere. Dere bør avklare hva dere vil svare før dere låser et stort omsorgsbygg.",
+    "text": "Sel har {pop:all:2026} innbyggere. Rådet gjelder også omsorgstjenestene, som dere planlegger et stort bygg for.",
     "facts": [
      "pop:all:2026",
      "nou12",
@@ -118,7 +118,7 @@
  ],
  "patterns": [
   {
-   "title": "Storflommen i Otta er beregnet større enn før",
+   "title": "Storflommen i elva Otta er beregnet større enn før",
    "kind": "analyse",
    "text": "NVE beregnet flommene på nytt i 2026. En storflom som i snitt ventes hvert to hundrede år, er større i elva Otta enn i beregningen fra 2015. Kommunen har ansvar for reguleringsplanen for flomsikringen. Samtidig svarer Sel at beredskapskontakten i liten grad er med på risikoanalyser til slike planer.",
    "facts": [
@@ -128,7 +128,7 @@
    ]
   },
   {
-   "title": "Mye vann lekker ut, men få rør fornyes",
+   "title": "Høyere lekkasje enn i landet, men lavere fornyelse av rør",
    "kind": "analyse",
    "text": "I Sel lekker en større andel av vannet ut enn i landet, og andelen økte fra 2024 til 2025. Likevel er andelen vannledninger som fornyes, lavere enn i landet. Planen har store investeringer i vann og avløp fram til 2028, men langt mindre i 2029.",
    "facts": [
@@ -140,7 +140,7 @@
   {
    "title": "Færre barn, men for mange bygg å holde ved like",
    "kind": "analyse",
-   "text": "SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. Kommunen har flere kvadratmeter bygg per innbygger enn landet og klarer ikke å holde dem godt nok ved like. Kommunestyret vedtok likevel å drive Sel barnehage videre ut planperioden.",
+   "text": "SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. Kommunen skrev i 2025 at den har flere kvadratmeter bygg per innbygger enn landet, og for lite vedlikehold. Kommunestyret vedtok i desember 2025 likevel å drive Sel barnehage ut planperioden.",
    "facts": [
     "pop:6-15:2030",
     "pop:6-15:2026",
@@ -156,7 +156,7 @@
    "when": "Når forprosjektet er klart",
    "why": {
     "kind": "analyse",
-    "text": "Bygget er den største investeringen i planen og kommer når gjelden er nær taket. For hver innbygger på 80 år og eldre er det {per80:2026} innbyggere fra 19 til 66 år i 2026. I 2040 venter SSB {per80:2040}.",
+    "text": "Planen har over tre hundre millioner kroner til bygget, og i 2028 er gjelden nær taket. For hver innbygger på 80 år og eldre er det {per80:2026} innbyggere fra 19 til 66 år i 2026. I 2040 venter SSB {per80:2040}.",
     "facts": [
      "l-omsorg",
      "l-tak",
@@ -169,7 +169,7 @@
      "field": "Bygg",
      "title": "Samle døgntjenester og sykehjem i Otta sentrum",
      "gives": "Kan gi bedre bruk av de ansatte og flere til å dele på vaktene.",
-     "costs": "Lånene blir store, og noen beboere og pårørende får lengre vei.",
+     "costs": "Lånene kan bli store, og noen beboere og pårørende kan få lengre vei.",
      "facts": [
       "l-omsorg",
       "l-milliard"
@@ -189,7 +189,7 @@
      "field": "Arbeid",
      "title": "Få flere hele stillinger før dere bygger",
      "gives": "Kan gi færre ledige helgevakter og mer faste ansatte.",
-     "costs": "Flere må jobbe i helgene, og nye turnuser tar tid å bli enige om.",
+     "costs": "Flere kan måtte jobbe i helgene, og nye turnuser kan ta tid.",
      "facts": [
       "l-rekr"
      ]
@@ -201,7 +201,7 @@
    "when": "I løpet av 2027",
    "why": {
     "kind": "analyse",
-    "text": "Sikringen kan være år unna, og budsjettet hadde ingen reserve til flom. Sels samlede risikoanalyse er fra 2021 eller tidligere. DSB anbefaler ny hvert fjerde år.",
+    "text": "Sikringen kan være år unna, og budsjettet for 2026 hadde ingen reserve til flom. Sels samlede risikoanalyse er fra 2021 eller tidligere. DSB anbefaler ny hvert fjerde år.",
     "facts": [
      "l-flom",
      "l-reserve",
@@ -213,7 +213,7 @@
      "field": "Beredskap",
      "title": "Lag ny risikoanalyse med NVEs nye tall",
      "gives": "Kan gi bedre planer for varsling og evakuering.",
-     "costs": "Arbeidet tar tid fra ansatte som også skal planlegge sikringen.",
+     "costs": "Arbeidet kan ta tid fra ansatte som også skal planlegge sikringen.",
      "facts": [
       "l-nvef",
       "dsb-ku-ros-year"
@@ -223,7 +223,7 @@
      "field": "Økonomi",
      "title": "Sett av en del av fondet til flom",
      "gives": "Kan gi penger raskt når noe skjer.",
-     "costs": "Det blir mindre igjen til drift og andre tiltak.",
+     "costs": "Det blir mindre til andre tiltak.",
      "facts": [
       "l-reserve",
       "key:free_reserve:2025"
@@ -243,10 +243,10 @@
   },
   {
    "title": "Hvilke bygg skal dere beholde?",
-   "when": "Før neste økonomiplan",
+   "when": "I løpet av 2027",
    "why": {
     "kind": "analyse",
-    "text": "Kommunen mener den må ha vesentlig færre bygg. Resultatet i planen er langt lavere i 2029 enn i 2026.",
+    "text": "Kommunen skrev i 2025 at den må ha vesentlig færre bygg. Resultatet i planen er langt lavere i 2029 enn i 2026.",
     "facts": [
      "l-vedl",
      "l-res"
@@ -257,7 +257,7 @@
      "field": "Oppvekst",
      "title": "Samle skole og barnehage i Heidal i færre bygg",
      "gives": "Kan gi lavere utgifter og bedre lokaler for barna.",
-     "costs": "Ombygging koster penger, og barn og ansatte må flytte underveis.",
+     "costs": "Ombygging koster penger, og barn og ansatte kan måtte flytte underveis.",
      "facts": [
       "l-heidal"
      ]
@@ -266,7 +266,7 @@
      "field": "Lokalsamfunn",
      "title": "Behold bygda sine tilbud, men del lokalene med andre",
      "gives": "Kan gi liv i bygdene og flere om utgiftene.",
-     "costs": "Dere sparer mindre enn ved å selge.",
+     "costs": "Dere kan spare mindre enn ved å selge.",
      "facts": [
       "l-sambruk",
       "l-bhg"
@@ -276,9 +276,9 @@
   }
  ],
  "unsure": [
-  "Vi fant ikke budsjettet for 2027. Kommunens budsjettside viser bare planen fra desember 2025. Tall og vedtak kan være endret siden.",
-  "Kommunens gjeldstall gjelder bare gjeld den betaler renter for. SSBs tall for netto lånegjeld er regnet på en annen måte.",
-  "Prisen på flomsikringen og på omsorgsbygget kan endre seg."
+  "Vi fant ikke budsjettet for 2027. Møteplanen hadde vedtaket 14. desember 2026, men budsjettsiden viser planen fra desember 2025. Tall kan være endret siden.",
+  "Kommunens og SSBs tall for gjeld er regnet på ulike måter.",
+  "Kommunen skrev i desember 2025 at SSBs framskriving ga for høye folketall, fordi kommunen hadde hatt to asylmottak."
  ],
  "own_facts": {
   "l-res": {
@@ -330,7 +330,7 @@
   },
   "l-rekr": {
    "source": "l-plan",
-   "statement": "Sel Sjukeheim har store utfordringer med rekruttering. Lederne arbeider med heltid og færre ledige helgevakter.",
+   "statement": "Sel Sjukeheim har store utfordringer med rekruttering. Lederne har vært på kurs om turnus med heltid og færre ledige helgevakter.",
    "quotes": [
     "For tjenesten er det stor utfordring med rekruttering.",
     "Dette setter søkelys på\nturnusordninger med heltid og løsninger som reduserer utfordringen med små stillingsbrøker\nog ledige helgevakter."

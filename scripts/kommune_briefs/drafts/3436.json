@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "older",
  "council_unread": {
   "read": "økonomiplanen for 2027 til 2030, som kommunestyret vedtok før budsjettet",
@@ -12,7 +12,7 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Kommunen venter mer enn doblet gjeld fra 2027 til 2030, og underskudd i driften i 2030.",
+  "text": "Planen mer enn dobler gjelden utenom selvkost og startlån til 2030, og driften går i minus",
   "facts": [
    "n-gjeld",
    "n-res"
@@ -30,7 +30,7 @@
   },
   {
    "kind": "fakta",
-   "text": "Kommunen venter at driftsresultatet faller hvert år og er under null i 2030. Gjelden uten selvkost og startlån er da nær det dobbelte av kommunestyrets eget måltall. Disposisjonsfondet, som er sparepengene, går fra nær tre hundre til litt over hundre millioner kroner.",
+   "text": "Kommunen venter at driftsresultatet faller hvert år og er under null i 2030. Gjelden uten selvkost og startlån er da nær det dobbelte av kommunestyrets eget måltall. Disposisjonsfondet, som er sparepengene, går fra nær tre hundre til litt over hundre millioner kroner, men er fortsatt over måltallet.",
    "facts": [
     "n-res",
     "n-gjeld",
@@ -40,11 +40,11 @@
   },
   {
    "kind": "analyse",
-   "text": "Tre valg kommer nå: hva Nye Sundheim skal koste, hva dere gjør hvis innsparingene lar vente på seg, og hvor mange barnehageplasser dere trenger.",
+   "text": "Tre valg ligger foran dere: hva Nye Sundheim skal koste, hvordan dere kommer gjennom årene før innsparingene, og hvor mange barnehageplasser dere trenger.",
    "facts": [
     "n-forpro",
-    "n-avvik",
-    "n-bhg"
+    "n-bhg",
+    "n-senere"
    ]
   }
  ],
@@ -64,7 +64,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Forprosjektet er tiden for å styre kostnaden. I august 2026 kalte kommunen sitt eget anslag svært grovt.",
+    "text": "Forprosjektet skal detaljere både funksjoner og kostnader. I august 2026 kalte kommunen sitt eget anslag svært grovt.",
     "facts": [
      "n-forpro",
      "n-grovt"
@@ -109,7 +109,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Nord-Fron har {pop:all:2026} innbyggere. Kommunen utreder også mer samarbeid med Sør-Fron og Ringebu.",
+    "text": "Nord-Fron har {pop:all:2026} innbyggere. Kommunen utreder samarbeid med Sør-Fron og Ringebu.",
     "facts": [
      "pop:all:2026",
      "nou12",
@@ -131,9 +131,9 @@
    ]
   },
   {
-   "title": "Helse bruker for mye før veksten kommer",
+   "title": "Helse ventet merforbruk, og SSB venter flere eldre",
    "kind": "analyse",
-   "text": "I 2026 ventet kommunen et vesentlig merforbruk i sektor helse. Planen gir drøyt én million kroner mer til bemanning i 2027 og nær åtte millioner i 2030. SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026.",
+   "text": "I 2026 ventet kommunen et vesentlig merforbruk i sektor helse, men tallet var usikkert. Planen gir drøyt én million kroner mer til bemanning i 2027 enn forrige plan, og nær åtte millioner mer i 2030. SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026.",
    "facts": [
     "n-merforbruk",
     "n-bemann",
@@ -142,12 +142,11 @@
    ]
   },
   {
-   "title": "Rensingen er svakere, og pengene kommer sent",
+   "title": "Rensekravet nås for en mindre andel, og Kvam får penger fra 2029",
    "kind": "analyse",
-   "text": "Andelen innbyggere på anlegg som oppfyller rensekravet, falt fra 2024 til 2025 og er lavere enn i landet. Årsgebyret for avløp er høyere enn i landet. Penger til Kvam renseanlegg kommer først i 2029 og 2030.",
+   "text": "Andelen innbyggere på anlegg som oppfyller rensekravet, falt fra 2024 til 2025 og er lavere enn i landet. Planen har penger til Kvam renseanlegg fra 2029. Kildene sier ikke om Kvam er et av anleggene som ikke oppfyller kravet.",
    "facts": [
     "rens",
-    "gebyr",
     "n-invrens"
    ]
   }
@@ -197,15 +196,15 @@
    ]
   },
   {
-   "title": "Hva gjør dere hvis innsparingene kommer senere enn gjelden?",
+   "title": "Hvordan kommer dere gjennom årene før innsparingene?",
    "when": "Ved neste økonomiplan",
    "why": {
     "kind": "analyse",
-    "text": "Kommunen skriver at investeringene skal gi lavere driftskostnader på lengre sikt. I 2030 er resultatet under null, og fondet er mer enn halvert fra starten av 2027.",
+    "text": "Kommunedirektøren skrev at de større innsparingene kommer etter 2030. I 2030 er resultatet under null, og fondet er mer enn halvert fra starten av 2027.",
     "facts": [
-     "n-avvik",
      "n-res",
-     "n-fond"
+     "n-fond",
+     "n-senere"
     ]
    },
    "options": [
@@ -233,7 +232,7 @@
      "field": "Samarbeid",
      "title": "Del flere fagmiljøer med Sør-Fron og Ringebu",
      "gives": "Kan gi mindre sårbare tjenester og bedre bruk av ansatte.",
-     "costs": "Dere får mindre direkte styring, og noen må reise lenger.",
+     "costs": "Dere kan få mindre direkte styring, og noen kan måtte reise lenger.",
      "facts": [
       "n-samarb"
      ]
@@ -245,7 +244,7 @@
    "when": "2027",
    "why": {
     "kind": "analyse",
-    "text": "Barnehagene får mindre penger fra 2027, og planen sier at strukturen bør utredes. SSB venter {pop:1-5:2030} barn fra 1 til 5 år i 2030, mot {pop:1-5:2026} i 2026, men {pop:1-5:2040} i 2040.",
+    "text": "Barnehagene får mindre penger fra 2027 enn i forrige plan, og planen sier at strukturen bør utredes. SSB venter {pop:1-5:2030} barn fra 1 til 5 år i 2030, mot {pop:1-5:2026} i 2026, men {pop:1-5:2040} i 2040.",
     "facts": [
      "n-bhgkutt",
      "n-bhg",
@@ -281,7 +280,7 @@
  "unsure": [
   "Vi har ikke funnet kommunestyrets vedtak om årsbudsjettet for 2027, og ikke lest vedtaket om Nye Sundheim fra høsten 2026.",
   "Planen bygger på statens tall fra juni 2026. Endringene skal opp som egen sak på første møte i kommunestyret i 2027.",
-  "Kommunedirektøren foreslo i september 2026 å utrede om Skåbu skole skal inn i den nye skolen på Vinstra. Vi finner ikke utredningen i den vedtatte planen, og vet ikke hvorfor."
+  "Kommunedirektøren foreslo i september 2026 å utrede om Skåbu skole skal inn i den nye skolen på Vinstra. Vi finner ikke utredningen i den vedtatte planen."
  ],
  "own_facts": {
   "n-vedtak": {
@@ -308,10 +307,11 @@
   },
   "n-fond": {
    "source": "n-hoved",
-   "statement": "Disposisjonsfondet går i planen fra nær tre hundre millioner kroner ved starten av 2027 til litt over hundre millioner ved slutten av 2030.",
+   "statement": "Disposisjonsfondet går i planen fra nær tre hundre millioner kroner ved starten av 2027 til litt over hundre millioner ved slutten av 2030. Det er fortsatt mer enn ti prosent av inntektene.",
    "quotes": [
     "Saldo per 1.1.* | 290 110\n | 276 256\n | 239 980\n | 177 057",
-    "Estimert saldo per 31.12 | 276 256\n | 239 980\n | 177 057\n | 107 739"
+    "Estimert saldo per 31.12 | 276 256\n | 239 980\n | 177 057\n | 107 739",
+    "Disposisjonsfond i prosent \nav brutto driftsinntekter | 33 %\n | 29 %\n | 22 %\n | 13 %"
    ]
   },
   "n-maltall": {
@@ -320,14 +320,6 @@
    "quotes": [
     "Korrigert lånegjeld i prosent av brutto driftsinntekter: 75 %.",
     "Disposisjonsfond i prosent av brutto driftsinntekter: 10 %."
-   ]
-  },
-  "n-avvik": {
-   "source": "n-mal",
-   "statement": "Kommunen skriver at nøkkeltallene vil avvike fra måltallene mens de store investeringene pågår, og at investeringene skal gi lavere driftskostnader senere.",
-   "quotes": [
-    "I denne perioden vil nøkkeltallene avvike fra de overordna måltallene.",
-    "Det avgjørende er derfor også hvordan investeringene påvirker kommunens økonomi på lengre sikt, med reduserte driftskostnader som følge av investeringer i ny struktur."
    ]
   },
   "n-kraft": {
@@ -356,8 +348,9 @@
   },
   "n-bemann": {
    "source": "n-hoved",
-   "statement": "Planen styrker bemanningen i helse med drøyt én million kroner i 2027, økende til nær åtte millioner i 2030.",
+   "statement": "Planen gir drøyt én million kroner mer til bemanning i helse i 2027 enn forrige økonomiplan, og nær åtte millioner mer i 2030.",
    "quotes": [
+    "I forslaget er følgende endringer fra forrige økonomiplan innarbeidet på i driftsbudsjettet til sektorene i økonomiplanperioden (tall i 1000) :",
     "| 2027 | 2028 | 2029 | 2030 | \nReduksjon i administrative stillinger | -2 500 | -5 000 | -5 000 | -5 000",
     "Bemanning iht sektorplan helse | 1 320 | 3 140 | 4 960 | 7 690"
    ]
@@ -367,7 +360,8 @@
    "statement": "Investeringsplanen har nær åtte hundre millioner kroner til bygg for eldreomsorg fra 2027 til 2030, før momskompensasjon og tilskudd. Det meste kommer i 2028 og 2029.",
    "quotes": [
     "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30",
-    "Bygg eldreomsorg - institusjon (jmf. sektorplan helse)Lenke åpnes i Sprettoppvindu | 63 000 | 331 000 | 331 000 | 63 000 | 788 000"
+    "Bygg eldreomsorg - institusjon (jmf. sektorplan helse)Lenke åpnes i Sprettoppvindu | 63 000 | 331 000 | 331 000 | 63 000 | 788 000",
+    "Kompensasjon for merverdiavgift | -33 954 | -73 914 | -111 628 | -76 298"
    ]
   },
   "n-invskole": {
@@ -380,7 +374,7 @@
   },
   "n-invrens": {
    "source": "n-inv",
-   "statement": "Planen har penger til Kvam renseanlegg først i 2029 og 2030, og mest i 2030.",
+   "statement": "Planen har penger til Kvam renseanlegg fra 2029, og mer i 2030 enn i 2029.",
    "quotes": [
     "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30",
     "Kvam renseanleggLenke åpnes i Sprettoppvindu | 0 | 0 | 5 000 | 40 000 | 45 000"
@@ -388,7 +382,7 @@
   },
   "n-forpro": {
    "source": "n-sund",
-   "statement": "Kommunens tidslinje har forprosjekt for Nye Sundheim våren 2027 og detaljprosjektering høsten 2027. Forprosjektet skal gi grunnlag for endelig beslutning.",
+   "statement": "Kommunens tidslinje har forprosjekt for Nye Sundheim våren 2027 og detaljprosjektering høsten 2027. Forprosjektet skal gi grunnlag for endelig beslutning. Det skal detaljere funksjoner, kostnader og gjennomføring.",
    "quotes": [
     "Vår 2027: Forprosjekt\nDetaljering av løysinga: funksjonar, kostnader og gjennomføring.\nGir eit solid grunnlag for endeleg beslutning.",
     "Haust 2027: Detaljprosjektering og førebuing bygging"
@@ -425,14 +419,14 @@
   },
   "n-bhg": {
    "source": "n-oppv",
-   "statement": "Planen sier at barnehagestrukturen bør utredes, fordi barnetallet faller.",
+   "statement": "Planen sier at barnehagestrukturen bør utredes i lys av befolkningsutviklingen og antall plasser.",
    "quotes": [
     "Det bør settes i gang en utredning som belyser fremtidens barnehagestruktur i Nord-Fron sett i lys av demografisk utvikling og antall plasser i barnehagene."
    ]
   },
   "n-bhgkutt": {
    "source": "n-hoved",
-   "statement": "Barnehagene får én million kroner mindre i 2027 og litt mer enn det i året fra 2028.",
+   "statement": "Barnehagene får én million kroner mindre i 2027 enn i forrige økonomiplan, og litt over én million mindre i året fra 2028.",
    "quotes": [
     "I forslaget er følgende endringer fra forrige økonomiplan innarbeidet på i driftsbudsjettet til sektorene i økonomiplanperioden (tall i 1000) :",
     "Barnehage | -1 000 | -1 300 | -1 300 | -1 300"
@@ -466,6 +460,14 @@
    "statement": "Kommunedirektøren skrev i september 2026 at det ikke er rom for å sette av kraftpenger i 2030, fordi de går til renter og avdrag.",
    "quotes": [
     "I 2030 er det ikkje rom for tilsvarande avsetjingar, då midlane blir nytta til å finansiere renter og avdrag."
+   ]
+  },
+  "n-senere": {
+   "source": "n-kd",
+   "statement": "Kommunedirektøren skrev i september 2026 at de større innsparingene i driften kommer etter planperioden, og at kommunen bruker sparepenger det siste året.",
+   "quotes": [
+    "Dei større innsparingane i drifta kjem difor etter planperioden.",
+    "Det siste året brukar kommunen difor av oppsparte midlar for å kome i balanse, fram til driftskostnadene er reduserte som følgje av investeringane."
    ]
   }
  },
