@@ -91,3 +91,38 @@ drawTree();
 console.log(JSON.stringify([...drawn]));""")
     assert done.returncode == 0, done.stderr[-700:]
     assert {"Lov", "Forskrift"} <= set(json.loads(done.stdout))
+
+
+def test_the_changed_part_of_a_tile_is_told_by_a_line_and_words_and_not_by_being_light_or_dark():
+    """Issue #1318: in the light theme the changed part is the darker one, and the text said the light one, so the picture told the opposite."""
+    code = _file("flere-valg.js")
+    drawn = code[code.index("function drawTree()"): code.index("function drawLines()")]
+    said = re.findall(r'"(Flaten er[^"]*)"', drawn)
+    assert len(said) >= 4 and not [x for x in said if re.search(r"\b(lyse?|mørke?)\b", x)] and "Flaten er antall. Delen under streken er endret så langt i perioden. Trykk for å gå inn." in said
+    assert "A.notime || A.yearly\n          ? \"Flaten er antall. Trykk" in drawn, "no line is spoken of where none is drawn"
+    if not shutil.which("node"):
+        pytest.skip("no node")
+    part = code[code.index("const changedPart = "): code.index("function drawTree()")]
+    done = run_node(f"const nf = String; {part} console.log(JSON.stringify([changedPart(Array(241), Array(369)), changedPart([], Array(4))]));", timeout=30)
+    assert done.returncode == 0, done.stderr[-500:]
+    (some, none) = json.loads(done.stdout)
+    assert some == {"s": 241 / 369, "sw": "241 endret"} and none == {"s": 0, "sw": ""}
+    assert drawn.index("const edge = (from) => {") < drawn.index("edge(x + 2);\n      continue;") < drawn.index("edge(at < yy + 5") < drawn.index("g.fillText(b.o.sw, "), "also a tile too small for words has its line"
+
+
+def test_the_front_page_keeps_its_picture_after_a_reload_and_a_new_visit_starts_with_the_first_one():
+    """Issue #1295: the comment said that a reload keeps the picture, and Tvillingen went back to the pyramid."""
+    if not shutil.which("node"):
+        pytest.skip("no node")
+    code = _file("tilstand.js")
+    same = code[code.index("const sameVisit = "): code.index("function open(id, clean)")]
+    choose = code[code.index("  let k = clean || lands ? null : was;"): code.index("  open.seen = 1;", code.index("  let k = clean"))]
+    done = run_node("""let type, performance = { getEntriesByType: () => (type ? [{ type }] : []) };
+""" + same + """
+const at = (id, how, seen, lands) => { type = how; const A = { id }, clean = false, was = { view: "Flater", q: "barn", cols: ["Navn"], loop: true }, open = { seen };
+""" + choose + """
+  return [k.view ?? null, k.q ?? null, k.cols ?? null]; };
+console.log(JSON.stringify([at("tvillingen", "reload"), at("tvillingen", "back_forward"), at("tvillingen", "navigate"), at("tvillingen", ""), at("tvillingen", "reload", 1, 1), at("lover", "navigate")]));""", timeout=30)
+    assert done.returncode == 0, done.stderr[-800:]
+    kept, first = ["Flater", "barn", ["Navn"]], [None, None, ["Navn"]]
+    assert json.loads(done.stdout) == [kept, kept, first, first, [None, None, None], kept], "one who comes from another surface lands on the first picture too, and the other surfaces keep theirs"

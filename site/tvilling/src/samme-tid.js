@@ -520,7 +520,9 @@ async function buildMin(c) {
               ? ". " +
                 nf(b.length) +
                 " til står ikke bak en kommunal tjeneste" +
-                ((n) => (n ? ". " + (n === b.length ? "Alle" : nf(n)) + " av dem kan ha plikter for kommuner." : "."))(b.filter((d) => KOM.duty[d]).length)
+                ((n) => (n ? ". " + (n === b.length ? "Alle" : nf(n)) + " av dem kan ha plikter for kommuner." : "."))(
+                  b.filter((d) => KOM.duty[d]).length,
+                )
               : ".")
           );
         },
@@ -1584,6 +1586,64 @@ function navMark() {
         b.removeAttribute("title");
       }
     });
+  navFit();
+}
+/* To a surface: to the part of it the reader had last */
+function navGo(w) {
+  const ids = NAV.find((n) => n[0] === w)[1],
+    last = (store.last || {})[w];
+  location.hash = w === "Forvaltningen" && depOne() ? depOne().id : ids.includes(last) ? last : ids[0];
+}
+/* Where the row of surfaces is wider than its place (a phone, a tablet), «Meny» and the surface the reader is on stand for it (issue #1327). It is measured, for the names are longer in English and with a kommune or a filter in them. */
+function navFit() {
+  const t = $("top"),
+    m = $("mny");
+  if (!m) return;
+  t.classList.remove("few");
+  t.classList.toggle("few", t.scrollWidth > t.clientWidth + 1);
+  if (!t.classList.contains("few") && $("navm").matches(":popover-open")) $("navm").hidePopover();
+}
+function menuFill() {
+  const p = $("navm");
+  p.replaceChildren(
+    ...NAV.map(([w]) => {
+      const on = $("top").querySelector(`[data-u="${w}"]`).hasAttribute("aria-current"),
+        b = el(
+          "button",
+          {
+            type: "button",
+            onclick: () => {
+              p.hidePopover();
+              $("mny").focus();
+              if (!on) navGo(w);
+            },
+          },
+          w,
+        );
+      if (on) b.setAttribute("aria-current", "page");
+      return b;
+    }),
+    el(
+      "button",
+      {
+        type: "button",
+        class: "day",
+        onclick: () => {
+          p.hidePopover();
+          $("mny").focus();
+          $("dn").click();
+        },
+      },
+      $("dn").title,
+    ),
+  );
+}
+function menuPlace() {
+  const p = $("navm"),
+    r = $("mny").getBoundingClientRect();
+  p.style.left = clamp(r.left, 8, Math.max(8, innerWidth - p.offsetWidth - 8)) + "px";
+  p.style.top = r.bottom + 8 + "px";
+  (p.querySelector("[aria-current]") || p.firstChild).focus();
 }
 let fq = "",
   popN = 0;

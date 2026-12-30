@@ -8,6 +8,7 @@ const ICO = {
     sort: '<path d="M8 6v12M8 18l-3-3M8 18l3-3M16 18V6M16 6l-3 3M16 6l3 3"/>',
     up: '<path d="M12 19V5M12 5l-5 5M12 5l5 5"/>',
     down: '<path d="M12 5v14M12 19l-5-5M12 19l5-5"/>',
+    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
     filter: '<path d="M4 6h16M7 12h10M10 18h4"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
     x: '<path d="M6 6l12 12M18 6 6 18"/>',
@@ -119,7 +120,7 @@ const wordsOf = (c, r) => (c.multi ? c.vs(r) : [wordOf(c, r)]),
 function through(r, skip) {
   return (
     (!A.ok || A.ok(r)) &&
-    whoOk(r) &&
+    whoOk(r, skip?.who) &&
     fltOk(r) &&
     (!S.city || r.level !== "b" || r.fylke === S.city) &&
     (skip?.role === "kind" || (r.kk || [r.kind]).some((k) => S.kinds.has(k))) &&
@@ -130,6 +131,11 @@ function through(r, skip) {
       return !c || c === skip || passes(c, f, r);
     })
   );
+}
+/* Under a ministry filter, the bills the data gives no ministry: the filter cannot show them, so the table says how many (issue #1313) */
+function noDepBills() {
+  const n = S.dep === "" ? 0 : A.rows.filter((r) => r.bill && r.dep < 0 && through(r, { role: "dep" })).length;
+  return n ? nf(n) + " lovforslag har ikke noe departement i dataene, så de vises ikke når du velger departement. " : "";
 }
 const valW = (c, v) => (c.t === "day" ? say(v).replace(/^(\d+\. \S{3})\S*/, "$1") : nf(v, Math.abs(v) < 10 ? 1 : 0)),
   fWords = (c, f) =>
@@ -147,7 +153,7 @@ const valW = (c, v) => (c.t === "day" ? say(v).replace(/^(\d+\. \S{3})\S*/, "$1"
               ? "fra " + valW(c, f.min)
               : "til " + valW(c, f.max);
 function clearAll() {
-  PK = null;
+  PK = PKW = null;
   S.cf = {};
   S.kinds = new Set(A.kinds.map((_, i) => i));
   S.dep = S.area = S.q = S.only = "";
@@ -286,6 +292,7 @@ function pills() {
   $("fl").replaceChildren(
     ...fltPills(),
     ...whoPills(),
+    ...whoLeftLine(),
     ...(pkNow()?.ids
       ? [
           el(
@@ -590,6 +597,11 @@ function table() {
   }
   table.id = A.id;
   roles();
+  // A choice in the picture that came with a shared or saved view is made when its table is there (issue #1323)
+  if (PKW) {
+    if (PKW.a !== A.id) PKW = null;
+    else if (pkPut(PKW.p)) return;
+  }
   if (PK && !pkNow()) {
     PK = null;
     pills();
@@ -786,6 +798,8 @@ function table() {
     kws = I.map((i) => A.cols[i]).filter((c) => c.ki === 1 && c.kw),
     prs = I.map((i) => A.cols[i]).filter((c) => prOn(c, T) && !(c.ki && c.kw)),
     air = !A.mark && T.some((r) => r.ai);
+  $("nodep").textContent = noDepBills();
+  $("nodep").hidden = !$("nodep").textContent;
   $("kin").hidden = !(kis.length || prs.length || air || own.length || kws.length);
   $("kin").replaceChildren(
     ...(kis.length || air

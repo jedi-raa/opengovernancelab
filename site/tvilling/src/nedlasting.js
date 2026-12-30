@@ -411,7 +411,8 @@ async function pack() {
       return T.length && T.join() !== lawN2(a) ? [[a, T]] : [];
     }),
     st = el("p", { role: "status", class: "soft" }),
-    name = slug(surfN(A.id) + " " + autoName()).slice(0, 60),
+    // Rows ticked by hand are named as such: the search now may not be the one they were found by (issue #1323)
+    name = checked.size ? slug(surfN(A.id)).slice(0, 48) + "-" + n + (n === 1 ? "-valgt" : "-valgte") : slug(surfN(A.id) + " " + autoName()).slice(0, 60),
     on = { text: direct.size > 0, under: under.size > 0, notes: direct.size > 0 },
     out1 = new Set(),
     bad = new Set(),
@@ -678,7 +679,11 @@ async function pack() {
         el("h2", {}, nf(n) + (n === 1 ? " rad" : " rader") + " fra " + surfN(A.id)),
         el("button", { type: "button", class: "btn", onclick: () => $("dlg").close() }, "Lukk"),
       ),
-      filterW().length ? el("p", { class: "soft" }, filterW().join(" · ")) : null,
+      checked.size
+        ? el("p", { class: "soft" }, nf(n) + " valgt for hånd")
+        : filterW().length
+          ? el("p", { class: "soft" }, filterW().join(" · "))
+          : null,
       body,
       meter,
       list,

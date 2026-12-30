@@ -2484,12 +2484,6 @@ td .kib {
   }
 }
 @media (max-width: 760px) {
-  #top .tr {
-    position: sticky;
-    right: -14px;
-    padding: 0 10px 0 6px;
-    background: light-dark(#1f2f44, #0d1c34);
-  }
   #top .tr span {
     display: none;
   }
@@ -2872,6 +2866,14 @@ td .kiw,
   margin: 0;
   padding: 3px 14px 4px;
   border-top: 1px solid var(--line);
+}
+/* The bills a ministry filter leaves out for want of a ministry (issue #1313) */
+#nodep {
+  flex: none;
+  margin: 0;
+  padding: 6px 14px 4px;
+  font-size: var(--t1);
+  line-height: 1.35;
 }
 #kin .kim {
   display: inline-block;
