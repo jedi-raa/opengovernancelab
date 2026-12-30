@@ -143,4 +143,5 @@ def test_both_portals_read_the_same_word_lists():
 def test_an_empty_table_offers_the_portals_search_and_the_list_is_marked_as_ai():
     table = (SRC / "tabell.js").read_text("utf-8")
     assert 'out(P + "search/alt/" + encodeURIComponent(S.q), "Søk etter «" + S.q + "» i hele portalen")' in table
-    assert "med en liste over hverdagsord laget av KI i desember 2026. Ikke validert." in table
+    assert '" til rader som heter noe annet, med en liste over hverdagsord laget av KI i " +' in table
+    assert 'new Date(WORD_LISTS.written_on).toLocaleDateString("nb-NO", { month: "long", year: "numeric" }) +' in table

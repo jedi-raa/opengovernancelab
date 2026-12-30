@@ -820,7 +820,9 @@ function table() {
           kim(),
           " Søket koblet " +
             said.map((w) => "«" + w + "»").join(" og ") +
-            " til rader som heter noe annet, med en liste over hverdagsord laget av KI i desember 2026. Ikke validert.",
+            " til rader som heter noe annet, med en liste over hverdagsord laget av KI i " +
+            new Date(WORD_LISTS.written_on).toLocaleDateString("nb-NO", { month: "long", year: "numeric" }) +
+            ". Ikke validert.",
         ]
       : []),
   );
