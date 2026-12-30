@@ -1,0 +1,521 @@
+{
+ "state": "unread",
+ "rests_on": "council",
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Storebø skole skal bygges raskere. Samtidig får de to største skolene nye kutt i 2027.",
+  "facts": [
+   "a-skole",
+   "a-kutt"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret vedtok enstemmig budsjettet 14. desember 2026. Planen bruker av sparepengene, disposisjonsfondet, i 2027, 2028 og 2029.",
+   "facts": [
+    "a-vedtak",
+    "a-fond"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Fondet var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet.",
+   "facts": [
+    "key:free_reserve:2025",
+    "land:free_reserve:2025"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. I 2027 er det budsjettert lavere enn kommunestyrets eget mål. I 2027 og 2028 skal penger fra driften betale investeringer.",
+   "facts": [
+    "a-resultat",
+    "a-mal",
+    "a-overforing"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere må avklare hvor stor skolen skal bli, hva helse og velferd skal prioritere, og hvordan vann og avløp skal styres.",
+   "facts": [
+    "a-ramme",
+    "a-strategi",
+    "a-revisjon"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Storebø skole flyttes fram",
+   "when": "2027 og 2028",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret vil bygge så raskt som mulig. En tilrettelagt avdeling skal være klar til skolestart i august 2027.",
+    "facts": [
+     "a-skole",
+     "a-ta"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Omfang og kostnad er ikke avklart. Beløpet i planen kan endre seg.",
+    "facts": [
+     "a-ramme"
+    ]
+   }
+  },
+  {
+   "title": "Vann og avløp må få bedre planer og rutiner",
+   "when": "Handlingsplan innen 15. mars 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Revisjonen fant mangler i kommunens planer og rutiner for blant annet risiko, tilsyn og beredskap. Kommunestyret vil også ha en sak om organiseringen innen juni 2027.",
+    "facts": [
+     "a-revisjon"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Revisjonen undersøkte ikke kvaliteten på drikkevannet. Rapporten sier altså ikke noe om den.",
+    "facts": [
+     "a-ikkevann"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Et utvalg anbefaler å flytte legevakten til spesialisthelsetjenesten. Det mener også at små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Austevoll har {pop:all:2026} innbyggere og leter etter en løsning for fastlege i Bekkjarvik. Avklar om dere vil svare.",
+    "facts": [
+     "pop:all:2026",
+     "a-lege",
+     "nou-frist"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Planen regner med inntekter som er usikre",
+   "kind": "analyse",
+   "text": "Kommunedirektøren la til grunn høyere skatt enn statsbudsjettet. Kommunestyret økte i tillegg andre generelle inntekter i 2028 og 2030. Havbruksfondet har vært en viktig inntekt, og Kontali venter lavere utbetalinger enn før. Blir inntektene lavere, kan fondet måtte dekke mer. Det var {key:free_reserve:2025} prosent av inntektene i 2025.",
+   "facts": [
+    "key:free_reserve:2025",
+    "a-skatt",
+    "a-andre",
+    "a-hav",
+    "a-fond"
+   ]
+  },
+  {
+   "title": "Flere eldre, men ikke mer penger til helse i 2027",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030 og {pop:80+:2040} i 2040. Rammen til helse og velferd er litt lavere i 2027 enn i det opprinnelige budsjettet for 2026. En ny helsefagarbeider i hjemmetjenesten kom ikke med.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "pop:80+:2040",
+    "a-helse",
+    "a-uten"
+   ]
+  },
+  {
+   "title": "Beredskapen har flere svake punkter samtidig",
+   "kind": "analyse",
+   "text": "Kommunen svarer selv at den samlede risikoanalysen er fra 2021 eller tidligere. Revisjonen fant mangler i planene for vann og avløp. Kommunen har også for lite slokkevann i flere områder og én tankbil. En ny risikoanalyse bør se dette samlet.",
+   "facts": [
+    "dsb-ku-ros-year",
+    "a-revisjon",
+    "a-slokk"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvor stor skal Storebø skole bli?",
+   "when": "Når mulighetsstudien er klar",
+   "why": {
+    "kind": "analyse",
+    "text": "Skolen mangler plass. SSB venter samtidig at tallet på barn fra 6 til 15 år går fra {pop:6-15:2026} i 2026 til {pop:6-15:2040} i 2040.",
+    "facts": [
+     "a-plass",
+     "a-ramme",
+     "pop:6-15:2026",
+     "pop:6-15:2040"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Bygg i trinn, og bruk byggene dere har først",
+     "gives": "Kan gi plass raskt og unngå at noe bygges to ganger.",
+     "costs": "Elevene kan få byggeplass i flere år, og flere trinn kan bli dyrere samlet.",
+     "facts": [
+      "a-dobbel",
+      "a-ta"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Sett et tak for hvor mye av fondet skolen kan bruke",
+     "gives": "Kan holde penger igjen hvis inntektene svikter.",
+     "costs": "Et tak kan gi en mindre skole eller mer lån.",
+     "facts": [
+      "a-fond",
+      "a-hav"
+     ]
+    },
+    {
+     "field": "Skole",
+     "title": "Avklar bemanningen før dere låser bygget",
+     "gives": "Kan gi et bygg som passer de voksne dere har råd til.",
+     "costs": "Tar tid, og kommunestyret vil bygge så raskt som mulig.",
+     "facts": [
+      "a-kutt",
+      "a-skole"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal helse og velferd prioritere?",
+   "when": "Våren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Strategiplanen er planlagt ferdig våren 2027. For hver innbygger 80 år og eldre er det {per80:2026} innbyggere fra 19 til 66 år i 2026. SSB venter {per80:2040} i 2040.",
+    "facts": [
+     "a-strategi",
+     "per80:2026",
+     "per80:2040"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Sett av faste penger til velferdsteknologi hjemme",
+     "gives": "Kan gi tryggere hverdag hjemme og færre reiser for ansatte.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler. Nytt journalsystem tar også tid i 2027.",
+     "facts": [
+      "a-tekn",
+      "a-journal"
+     ]
+    },
+    {
+     "field": "Bolig",
+     "title": "Selg de tomme omsorgsboligene, og bruk pengene på bedre egnede",
+     "gives": "Kan gi boliger som passer dem som trenger mer hjelp.",
+     "costs": "Husbanken kan kreve tilskudd tilbake, og prisen er usikker.",
+     "facts": [
+      "a-tomme"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "Prøv medleverturnus der de ansatte ønsker det",
+     "gives": "Kan gi lavere sykefravær og flere søkere.",
+     "costs": "Lange vakter kan være slitsomme, og ordningen må utredes først.",
+     "facts": [
+      "a-turnus"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvem skal ha hvilket ansvar for vann og avløp?",
+   "when": "Innen juni 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunestyret har bedt om en sak om dagens organisering.",
+    "facts": [
+     "a-revisjon"
+    ]
+   },
+   "options": [
+    {
+     "field": "Styring",
+     "title": "Behold dagens organisering, men med klare krav og fast tilsyn",
+     "gives": "Kan rette manglene uten en stor omlegging.",
+     "costs": "Kommunen må ha folk og kunnskap til å følge opp.",
+     "facts": [
+      "a-revisjon"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Utred om en annen organisering gir bedre kontroll",
+     "gives": "Kan gi ett tydelig ansvar og sterkere fagmiljø.",
+     "costs": "Kan ta lang tid og påvirke gebyrene. Austevoll vatn og avløp skal få uttale seg.",
+     "facts": [
+      "a-revisjon"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har lest kommunens egen omtale av møtet og den vedtatte budsjettutgaven, ikke møteprotokollen. De fleste kapitlene har fortsatt kommunedirektørens tekst fra før vedtaket.",
+  "Vi har ikke lest revisjonsrapporten om vann og avløp, bare kommunens omtale av den.",
+  "Planen sier ikke hvilke inntekter kommunestyret la til i 2028 og 2030. Vi vet heller ikke hvorfor rammen til helse og velferd er lavere i 2027. Noe kan skyldes at oppgaver er flyttet."
+ ],
+ "own_facts": {
+  "a-vedtak": {
+   "source": "moete",
+   "statement": "Kommunestyret vedtok enstemmig budsjettet for 2027 og planen for 2027–2030 i møtet 14. desember 2026.",
+   "quotes": [
+    "Kommunestyret har einstemmig vedtatt budsjettet for 2027 og handlings- og økonomiplanen for 2027–2030.",
+    "Kommunestyremøtet fann stad måndag 14. desember 2026 klokka 14.30 til 18.05 i kommunestyresalen."
+   ]
+  },
+  "a-fond": {
+   "source": "vedtak",
+   "statement": "Den vedtatte planen bruker av disposisjonsfondet i 2027, 2028 og 2029. Det er mest i 2028.",
+   "quotes": [
+    "Beløp i 1000\n | Rekneskap 2025 | Opph. budsjett 2026 | Øk.plan 2027 | Øk.plan 2028 | Øk.plan 2029 | Øk.plan 2030",
+    "Bruk av disposisjonsfond | 0 | 0 | -12 760 | -28 023 | -2 075 | 0"
+   ]
+  },
+  "a-overforing": {
+   "source": "vedtak",
+   "statement": "I 2027 og 2028 går penger fra driften til investeringer. Kommunestyret la inn dette i kommunedirektørens forslag.",
+   "quotes": [
+    "2. Austevoll kommunestyre vedtar kommunedirektøren si innstilling til investerings- og finansieringsbudsjett i Handlings- og økonomiplan 2027 – 2030 med følgande endringar:",
+    "Overføring frå drift | -19 600\n | -44 800\n | 0\n | 0"
+   ]
+  },
+  "a-mal": {
+   "source": "vedtak",
+   "statement": "Kommunestyret har satt et mål for netto driftsresultat, regnet som andel av driftsinntektene.",
+   "quotes": [
+    "a. Netto driftsresultat - 1,75 % av driftsinntekter"
+   ]
+  },
+  "a-resultat": {
+   "source": "vedtak",
+   "statement": "Det budsjetterte driftsresultatet i 2027 er under kommunestyrets mål, også når det regnes bare av de generelle inntektene. Det er høyere i resten av planen.",
+   "quotes": [
+    "Beløp i 1000\n | Rekneskap 2025 | Opph. budsjett 2026 | Øk.plan 2027 | Øk.plan 2028 | Øk.plan 2029 | Øk.plan 2030",
+    "Sum generelle driftsinntekter | -547 493 | -583 422 | -575 431 | -603 653 | -614 849 | -639 078",
+    "Netto driftsresultat | -11 286 | -44 277 | -5 014 | -14 948 | -11 930 | -29 318"
+   ]
+  },
+  "a-kutt": {
+   "source": "oppv",
+   "statement": "Alle skolene kuttet i 2026, og de to største får nye reduksjoner i 2027. Kommunen nærmer seg en grense for hvor lav bemanningen kan være.",
+   "quotes": [
+    "Alle skulane har gjennomført kutt inneverande år, og dei to største skulane får ytterlegare reduksjonar i 2027.",
+    "Kommunen nærmar seg likevel ei grense for kor låg bemanning skulane kan ha."
+   ]
+  },
+  "a-plass": {
+   "source": "oppv",
+   "statement": "Storebø skole mangler plass.",
+   "quotes": [
+    "Storebø skule har framleis utfordringar med plassmangel."
+   ]
+  },
+  "a-skole": {
+   "source": "inv",
+   "statement": "Kommunestyret flyttet byggingen av Storebø skole fram, så raskt som mulig. Pengene står nå i 2027 og 2028.",
+   "quotes": [
+    "Kommunestyret ynskjer å prioritere Storebø skule, og vedtar å flytte prosjekt Storebø skule fram - Bygging så raskt som mogleg",
+    "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30",
+    "Storebø skule 2026Lenke åpnes i Sprettoppvindu | 20 000 | 30 000 | 0 | 0 | 50 000"
+   ]
+  },
+  "a-ramme": {
+   "source": "inv",
+   "statement": "Omfang og kostnad for Storebø skole er ikke avklart. Det skal skje i en mulighetsstudie.",
+   "quotes": [
+    "Endeleg omfang og kostnadsramme må avklarast gjennom det vidare arbeidet med moglegheitsstudien."
+   ]
+  },
+  "a-dobbel": {
+   "source": "inv",
+   "statement": "Arbeidene til den tilrettelagte avdelingen må samordnes med resten av skolen, så kommunen unngår å betale for det samme to ganger.",
+   "quotes": [
+    "Tiltaka som blir gjennomførte i samband med etableringa av TA-avdelinga, skal samordnast med den langsiktige utviklinga av skulen, slik at ein unngår unødvendige dobbeltinvesteringar og sikrar god utnytting av eksisterande bygningsmasse."
+   ]
+  },
+  "a-ta": {
+   "source": "inv",
+   "statement": "En tilrettelagt avdeling for fire elever skal være klar til skolestart i august 2027.",
+   "quotes": [
+    "Austevoll kommune skal etablere eit tilrettelagt opplæringstilbod for fire elevar ved Storebø skule innan skulestart august 2027."
+   ]
+  },
+  "a-hav": {
+   "source": "hovud",
+   "statement": "Havbruksfondet har vært en viktig del av inntektene. Analyseselskapet Kontali peker på lavere utbetalinger enn før lagt til grunn.",
+   "quotes": [
+    "Utbetalingane frå Havbruksfondet har dei siste åra vore ein viktig del av kommunen sitt inntektsgrunnlag. Nye prognosar frå Kontali peikar likevel på lågare utbetalingar i åra framover enn det som tidlegare har vore lagt til grunn."
+   ]
+  },
+  "a-skatt": {
+   "source": "hovud",
+   "statement": "Kommunedirektøren la til grunn høyere frie inntekter enn prognosene i statsbudsjettet, mest på grunn av skatten.",
+   "quotes": [
+    "Dette er om lag 4,8 mill. kroner høgare enn nivået som følgjer av dei sentrale prognosane i framlegget til statsbudsjett. \nAvviket skuldast i hovudsak vurderinga av skatteinntektene."
+   ]
+  },
+  "a-andre": {
+   "source": "vedtak",
+   "statement": "Kommunestyret økte posten for andre generelle driftsinntekter i 2028 og 2030, sammenlignet med kommunedirektørens forslag.",
+   "quotes": [
+    "1. Austevoll kommunestyre vedtar kommunedirektøren si innstilling til budsjett for 2027 i Handlings- og økonomiplan 2027 – 2030 med følgande endringar:",
+    "Andre generelle driftsinntekter | 0\n | 20 000\n | \n | 30 000"
+   ]
+  },
+  "a-helse": {
+   "source": "vedtak",
+   "statement": "Rammen til helse og velferd er litt lavere i 2027 enn i det opprinnelige budsjettet for 2026.",
+   "quotes": [
+    "Beløp i 1000\n | Rekneskap 2025 | Opph. budsjett 2026 | Øk.plan 2027 | Øk.plan 2028 | Øk.plan 2029 | Øk.plan 2030",
+    "Helse og velferd | 190 218 | 186 377 | 185 045 | 191 525 | 194 660 | 197 160"
+   ]
+  },
+  "a-uten": {
+   "source": "helse",
+   "statement": "En ny helsefagarbeider i hjemmetjenesten står blant tiltakene som ikke er lagt inn i budsjettet.",
+   "quotes": [
+    "Tiltak som ikkje er lagt inn i budsjettet\nBeløp i 1000\n | Endringskode | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Helsefagarbeider innen heimetenestenLenke åpnes i Sprettoppvindu | Nye tiltak | 757 | 757 | 757 | 757"
+   ]
+  },
+  "a-strategi": {
+   "source": "helse",
+   "statement": "En strategiplan for helse og velferd er planlagt ferdig våren 2027. Den skal vise hva som må prioriteres når behovet i eldreomsorgen øker.",
+   "quotes": [
+    "Sektoren starta hausten 2026 arbeidet med ein strategiplan for helse og velferd som byggjer på samfunnsdelen i kommuneplanen. Arbeidet er planlagt sluttført våren 2027.",
+    "Strategiplanen skal bidra til å belyse nødvendige satsingsområde og prioriteringar for å møte dei aukande behova innan eldreomsorg, men òg arbeidet med førebygging og samskaping."
+   ]
+  },
+  "a-tekn": {
+   "source": "helse",
+   "statement": "Kommunen satser på velferdsteknologi og skriver at det fortsatt må settes av penger til det.",
+   "quotes": [
+    "Satsinga på auka bruk av velferdsteknologi er ein kontinuerleg prosess som skal gi gevinstar både i bruken av personell og i innteninga. Det må framleis setjast av midlar til satsinga på velferdsteknologi."
+   ]
+  },
+  "a-journal": {
+   "source": "helse",
+   "statement": "Nytt journalsystem i siste halvår 2027 vil kreve mye arbeid av ledere og sykepleiere.",
+   "quotes": [
+    "I siste halvår av 2027 ligg det føre eit omfattande arbeid med innføring av eit nytt elektronisk journalsystem. Dette vil krevje mykje arbeid frå leiarar, fagleiarar og sjukepleiarar."
+   ]
+  },
+  "a-tomme": {
+   "source": "verbal",
+   "statement": "Flere omsorgsboliger på Storebø Brygge har stått tomme lenge. Kommunestyret vil ha vurdert om de bør selges, og om pengene kan gå til mer egnede boliger. Husbanken kan kreve tilskudd tilbake.",
+   "quotes": [
+    "Kommunen har fleire omsorgsbustadar som over lengre tid har stått ledig på Storebø Brygge",
+    "vurdere om desse leilegheitene bør vurderast seld og kor ein eventuell salsgevinst kan brukast som delfinansiering til omsorgsbustader som er betre egna",
+    "Dette inkluderer då å opprette dialog med Husbanken i høve evt. tilbakebetaling av tilskot og endra lånevilkår"
+   ]
+  },
+  "a-turnus": {
+   "source": "verbal",
+   "statement": "Kommunestyret ber om en utredning av medleverturnus i miljøarbeidertjenesten, for om mulig å få ned sykefraværet og gjøre jobbene mer attraktive.",
+   "quotes": [
+    "Vi ber kommunedirektøren utgreie om og korleis vi kan organisere ein medleverturnus i miljøarbeidertenesta for potensielt få ned sjukefråver, og auka attraktviteten for søkjarar."
+   ]
+  },
+  "a-revisjon": {
+   "source": "moete",
+   "statement": "En revisjonsrapport peker på mangler i kommunens planer og rutiner for vann og avløp. Kommunestyret vil ha handlingsplan innen 15. mars 2027 og en sak om organiseringen innen juni 2027.",
+   "quotes": [
+    "Revisjonen peikar på manglar i kommunen sine planar og rutinar, mellom anna for risikovurdering, tilsyn og beredskap.",
+    "Kommunestyret ber kommunedirektøren følge opp anbefalingane og legge fram ein handlingsplan for kontrollutvalet innan 15. mars 2027.",
+    "skal kommunedirektøren også legge fram ei sak om dagens organisering innan juni 2027, og Austevoll vatn og avløp skal få uttale seg."
+   ]
+  },
+  "a-ikkevann": {
+   "source": "moete",
+   "statement": "Revisjonen undersøkte ikke rutinene til Austevoll vatn og avløp eller kvaliteten på drikkevannet.",
+   "quotes": [
+    "Revisjonen har ikkje undersøkt rutinane til Austevoll vatn og avløp eller kvaliteten på drikkevatnet."
+   ]
+  },
+  "a-slokk": {
+   "source": "inv",
+   "statement": "Kommunen har problemer med å få nok slokkevann i flere områder, og brannvesenet har én tankbil. En ny er lagt inn i 2029.",
+   "quotes": [
+    "Austevoll kommune har utfordringar med tilgang til tilstrekkeleg sløkkevatn i fleire område.",
+    "Brannvesenet har i dag berre éin tankbil, noko som gjer beredskapen sårbar.",
+    "Det er lagt inn ei investering i ny tankbil i 2029."
+   ]
+  },
+  "a-lege": {
+   "source": "moete",
+   "statement": "Ny fastlegeliste i Bekkjarvik er lyst ut tre ganger uten løsning. Et legekontor der skal vurderes i et prosjekt om hele legetjenesten.",
+   "quotes": [
+    "Kommunestyret har vedtatt at eit legekontor i Bekkjarvik skal vurderast som del av eit prosjekt om korleis kommunen skal organisere legetenesta. Ei ny fastlegeliste i Bekkjarvik har blitt lyst ut tre gonger utan at kommunen har funne ei løysing."
+   ]
+  }
+ },
+ "own_sources": {
+  "moete": {
+   "publisher": "Austevoll kommune",
+   "title": "Budsjett 2027 vedtatt, kommunens egen omtale av kommunestyremøtet 14. desember 2026",
+   "url": "https://www.austevoll.kommune.no/nyhet/df80586e-0e57-475e-a0b6-5ab8a31b26b4",
+   "read_on": "2026-12-30"
+  },
+  "vedtak": {
+   "publisher": "Austevoll kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunestyrets vedtak 14. desember 2026",
+   "url": "https://pub.framsikt.net/2027/austevoll/bm-2027-vedtattbudsjett2027#/generic/summary/budprp",
+   "read_on": "2026-12-30"
+  },
+  "verbal": {
+   "publisher": "Austevoll kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, verbalvedtak",
+   "url": "https://pub.framsikt.net/2027/austevoll/bm-2027-vedtattbudsjett2027#/generic/summary/finplanassignmentsummary",
+   "read_on": "2026-12-30"
+  },
+  "inv": {
+   "publisher": "Austevoll kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, investeringer",
+   "url": "https://pub.framsikt.net/2027/austevoll/bm-2027-vedtattbudsjett2027#/generic/summary/investmentplan",
+   "read_on": "2026-12-30"
+  },
+  "hovud": {
+   "publisher": "Austevoll kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, hovedtall",
+   "url": "https://pub.framsikt.net/2027/austevoll/bm-2027-vedtattbudsjett2027#/generic/summary/budsum",
+   "read_on": "2026-12-30"
+  },
+  "oppv": {
+   "publisher": "Austevoll kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, oppvekst",
+   "url": "https://pub.framsikt.net/2027/austevoll/bm-2027-vedtattbudsjett2027#/budsa/orgstructuremain/2",
+   "read_on": "2026-12-30"
+  },
+  "helse": {
+   "publisher": "Austevoll kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, helse og velferd",
+   "url": "https://pub.framsikt.net/2027/austevoll/bm-2027-vedtattbudsjett2027#/budsa/orgstructuremain/3",
+   "read_on": "2026-12-30"
+  }
+ }
+}

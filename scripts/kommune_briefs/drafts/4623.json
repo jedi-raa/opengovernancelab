@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "older",
  "council_unread": {
   "read": "kommunestyrets budsjett for 2026 med økonomiplan 2026–2029, og hovedplanen for vann og avløp som var på høring",
@@ -41,12 +41,13 @@
   },
   {
    "kind": "analyse",
-   "text": "Dere må velge hvilke prosjekter som skal komme først, hvor mange barnehager dere trenger, og hvordan flere eldre skal få hjelp.",
+   "text": "Dere må velge hvilke prosjekter som skal komme først, hvor mange barnehager dere trenger, og hvordan dere skal hjelpe flere eldre, som SSB venter.",
    "facts": [
     "s-hall",
     "s-brann",
     "s-reserve",
     "s-barn",
+    "pop:80+:2026",
     "pop:80+:2030"
    ]
   }
@@ -77,25 +78,26 @@
   },
   {
    "title": "Reservevann til Tysse og Ådland",
-   "when": "Innen 2028, etter pålegget slik planen fra 2025 omtaler det",
+   "when": "Uavklart frist",
    "status": "uavklart",
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Mattilsynet har gitt pålegg om reservevann. I oktober 2026 var løsningen ikke valgt. Vannverket forsyner over halvparten av innbyggerne.",
+    "text": "Planen fra 2025 sier at Mattilsynet har pålagt et ferdig anlegg innen 2028. Utkastet til hovedplan fra 2026 sier at kravet fra 2022 gjaldt en plan, og at behovet fortsatt vurderes. Vannverket forsyner over halvparten av innbyggerne.",
     "facts": [
      "s-reserve",
-     "s-uavklart",
+     "s-krav",
      "s-myra"
     ]
    },
    "here": {
     "kind": "analyse",
-    "text": "Tiden er knapp hvis fristen fortsatt gjelder. En dyr løsning kan gi høyere vanngebyr. Gebyret var alt høyere enn i landet i 2025.",
+    "text": "Avklar med Mattilsynet hva kravet er, og når det gjelder. En svært dyr løsning kan gi høyere vanngebyr. Gebyret var alt høyere enn i landet i 2025.",
     "facts": [
      "s-reserve",
      "s-gebyr",
-     "vanngebyr"
+     "vanngebyr",
+     "s-krav"
     ]
    }
   },
@@ -122,7 +124,7 @@
  ],
  "patterns": [
   {
-   "title": "Gjelden er lav nå, men planen løfter den",
+   "title": "Gjelden var lavere enn i landet, men planen løfter den",
    "kind": "analyse",
    "text": "SSB viser netto lånegjeld på {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet. Planen fra 2025 har mye mer gjeld i 2029 enn kommunens eget mål. Kommunen skriver selv at investeringene gir høyere utgifter til renter og avdrag.",
    "facts": [
@@ -133,9 +135,9 @@
    ]
   },
   {
-   "title": "Vannplanen er dyrere enn pengene som er satt av",
+   "title": "Utkastet til vannplan er dyrere enn pengene som er satt av",
    "kind": "analyse",
-   "text": "Hovedplanen anslår årlige investeringer i 2027 og 2028 som er mer enn tre ganger så store som potten til vann- og avløpsprosjekter i økonomiplanen. Reservevann er ikke med i anslaget. Planen beskriver også urenset avløp i Indre Tysse i strid med forurensningsforskriften.",
+   "text": "Utkastet til hovedplan har et grovt anslag for årlige investeringer i 2027 og 2028. Det er mer enn tre ganger så mye som potten til vann- og avløpsprosjekter i økonomiplanen. Reservevann er ikke med i anslaget. Utkastet beskriver også direkteutslipp av avløp i Indre Tysse, i strid med forurensningsforskriften.",
    "facts": [
     "s-anslag",
     "s-pott",
@@ -144,9 +146,9 @@
    ]
   },
   {
-   "title": "Flere eldre, men rammen til omsorg øker ikke etter 2026",
+   "title": "SSB venter flere eldre, men omsorgen får samme beløp",
    "kind": "analyse",
-   "text": "SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. SSB venter også at tallet på barn fra 1 til 5 år går fra {pop:1-5:2026} til {pop:1-5:2030}. Rådmannen skrev i 2025 at mer skulle flyttes til omsorg. I tabellen er rammen til helse og omsorg likevel litt lavere i 2029 enn i 2026.",
+   "text": "SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. SSB venter også at tallet på barn fra 1 til 5 år går fra {pop:1-5:2026} til {pop:1-5:2030}. Rådmannen skrev i 2025 at mer skulle flyttes til omsorg. I tabellen er beløpene til sykehjemmet og hjemmetjenestene likevel de samme fra 2026 til 2029.",
    "facts": [
     "pop:80+:2026",
     "pop:80+:2030",
@@ -163,7 +165,7 @@
    "when": "Når økonomiplanen behandles neste gang",
    "why": {
     "kind": "analyse",
-    "text": "Idrettshall, brannstasjon og reservevann er store prosjekter i samme plan. Reservevann er pålagt, og vannplanen krever mer enn planen har satt av.",
+    "text": "Idrettshall, brannstasjon og reservevann er store prosjekter i samme plan. Utkastet til vannplan krever mer enn økonomiplanen har satt av.",
     "facts": [
      "s-hall",
      "s-brann",
@@ -176,8 +178,8 @@
     {
      "field": "Beredskap",
      "title": "Sett reservevann og avløp først",
-     "gives": "Kan gi tryggere vann og mindre urenset avløp.",
-     "costs": "Andre prosjekter må vente, og gebyrene kan øke.",
+     "gives": "Kan gi sikrere vannforsyning og mindre direkteutslipp.",
+     "costs": "Andre prosjekter kan måtte vente, og gebyrene kan øke.",
      "facts": [
       "s-reserve",
       "s-gebyr",
@@ -196,9 +198,9 @@
     },
     {
      "field": "Idrett",
-     "title": "Velg en enklere hall, eller del den med flere",
+     "title": "Del hallen og utgiftene med flere",
      "gives": "Kan gi et tilbud til flere for mindre lån.",
-     "costs": "Hallen kan dekke færre behov, og avtaler med andre tar tid.",
+     "costs": "Avtaler med andre kan ta tid, og byggingen kan alt være i gang.",
      "facts": [
       "s-hall"
      ]
@@ -210,7 +212,7 @@
    "when": "Før barnehageåret 2027/2028",
    "why": {
     "kind": "analyse",
-    "text": "Kommunen venter færre barn og skrev i 2025 at to barnehager får ledig plass. En sak om barnehagestruktur skulle opp høsten 2025.",
+    "text": "Kommunen skrev i 2025 at den ventet færre barn, og at to barnehager får ledig plass. En sak om barnehagestruktur skulle opp høsten 2025.",
     "facts": [
      "s-barn",
      "s-struktur"
@@ -221,7 +223,7 @@
      "field": "Bygg",
      "title": "Samle barna i færre bygg",
      "gives": "Kan gi lavere utgifter til drift og vedlikehold.",
-     "costs": "Noen familier får lengre vei, og det blir mindre å gå på hvis barnetallet øker.",
+     "costs": "Noen familier kan få lengre vei, og det blir mindre å gå på hvis barnetallet øker.",
      "facts": [
       "s-barn",
       "s-struktur"
@@ -231,7 +233,7 @@
      "field": "Arbeid",
      "title": "Behold byggene, og gi ansatte faste vikarjobber på tvers",
      "gives": "Kan ta vare på erfarne ansatte og gi færre løse vikarer.",
-     "costs": "Tomme rom koster fortsatt penger, og ansatte må bytte arbeidssted.",
+     "costs": "Tomme rom koster fortsatt penger, og ansatte kan måtte bytte arbeidssted.",
      "facts": [
       "s-vikar",
       "s-barn"
@@ -244,7 +246,7 @@
    "when": "2027",
    "why": {
     "kind": "analyse",
-    "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, og {pop:80+:2040} i 2040. Kommunen skriver at det er vanskelig å få tak i og beholde fagfolk.",
+    "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, og {pop:80+:2040} i 2040. Kommunen skrev i 2025 at det er vanskelig å få tak i og beholde fagfolk.",
     "facts": [
      "pop:80+:2030",
      "pop:80+:2040",
@@ -275,7 +277,7 @@
   }
  ],
  "unsure": [
-  "Vi har ikke funnet budsjettet for 2027 på kommunens nettsider. Teksten bygger på planen fra desember 2025. Beløp, rekkefølge og frister kan være endret.",
+  "Vi har ikke funnet budsjettet for 2027 på kommunens nettsider. Teksten bygger på planen fra desember 2025. Beløp, rekkefølge og frister kan være endret, og vi vet ikke hvor langt idrettshallen og brannstasjonen er kommet.",
   "Vi vet ikke om saken om barnehagestruktur er avgjort. Er den det, gjelder valgene hvordan vedtaket følges opp.",
   "Kommunens møteportal er ikke lest, og helse- og omsorgsplanen lot seg ikke lese som tekst. Høringen om vannplanen gikk ut 17. desember 2026, og vi kjenner ikke svarene."
  ],
@@ -304,14 +306,16 @@
   },
   "s-brann": {
    "source": "inv",
-   "statement": "Kommunen har vedtatt å bygge ny brannstasjon på Tjoraklumpen.",
+   "statement": "Kommunen har vedtatt å bygge ny brannstasjon på Tjoraklumpen. Planen har penger til den i 2026 og 2027.",
    "quotes": [
-    "Vedtak som er kome tilsier at det skal byggjaast ny stasjon på Tjoraklumpen."
+    "Vedtak som er kome tilsier at det skal byggjaast ny stasjon på Tjoraklumpen.",
+    "Investeringsprosjekter | Økonomiplan 2026 | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Sum 2026-29",
+    "Ny brannstasjon TjoraklumpenLenke åpnes i Sprettoppvindu | 10 000 | 30 000 | 0 | 0 | 40 000"
    ]
   },
   "s-reserve": {
    "source": "inv",
-   "statement": "Mattilsynet har gitt pålegg om et ferdig anlegg for reservevann innen 2028. Planen har penger til anlegget i 2027 og 2028.",
+   "statement": "Planen fra desember 2025 sier at Mattilsynet har gitt pålegg om et ferdig anlegg for reservevann innen 2028, og at det viktigste er å ha en løsning og komme i gang. Den har penger til anlegget i 2027 og 2028.",
    "quotes": [
     "Mattilsynet har gjeve pålegg om at ein må ferdig eit anlegg innan 2028. Siste signal er at det viktigaste er at ein har klar ei løysing og byrja på denne.",
     "Investeringsprosjekter | Økonomiplan 2026 | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Sum 2026-29",
@@ -349,7 +353,7 @@
   },
   "s-anslag": {
    "source": "va",
-   "statement": "Hovedplanen anslår at vann og avløp i snitt trenger over ti millioner kroner i året i investeringer i 2027–2028.",
+   "statement": "Utkastet til hovedplan anslår, svært grovt, at vann og avløp i snitt trenger over ti millioner kroner i året i investeringer i 2027–2028.",
    "quotes": [
     "Summen for dei årlege investeringane er basert på svært overordna kostnadsestimat.",
     "2027-    2029-    2032-    Etter",
@@ -380,9 +384,11 @@
   },
   "s-ramme": {
    "source": "helse",
-   "statement": "Rammen til helse og omsorg er litt lavere i 2029 enn i 2026 i planen fra desember 2025.",
+   "statement": "Beløpene til sykehjemmet Samnangerheimen og til hjemmetjenestene er de samme hvert år fra 2026 til 2029 i planen fra desember 2025.",
    "quotes": [
-    "| Rekneskap 2024 | Budsjett 2025 | Økonomiplan 2026 | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 Kommunalsjef helse og omsorg | 96 688 | 101 911 | 106 997 | 106 497 | 105 497 | 104 997"
+    "| Rekneskap 2024 | Budsjett 2025 | Økonomiplan 2026 | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029",
+    "Samnangerheimen | 24 570 | 28 183 | 30 368 | 30 368 | 30 368 | 30 368",
+    "Heimetenester | 16 833 | 16 042 | 17 193 | 17 193 | 17 193 | 17 193"
    ]
   },
   "s-flytte": {
@@ -433,6 +439,14 @@
    "statement": "Kommunen var i 2025 i gang med å innføre et team for hverdagsrehabilitering.",
    "quotes": [
     "er i gang med implementera kvardagsrehabiliteringsteam der det er fokus på å komma raskt tilbake til funksjonsnivået som brukar hadde før sjukdom eller ulykke."
+   ]
+  },
+  "s-krav": {
+   "source": "va",
+   "statement": "Utkastet til hovedplan sier at Mattilsynet i 2022 krevde en plan for reservevann til Tysse-Ådland. Behovet for reservevann vurderes fortsatt.",
+   "quotes": [
+    "Mattilsynet stilte i 2022 krav til Samnanger kommune om å utarbeide ein plan for etablering av reservevassløysing for Tysse-Ådland.",
+    "for tida vurderast behovet for reservevassforsyning i ein eigen ROS-analyse."
    ]
   }
  },

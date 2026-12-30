@@ -1,0 +1,481 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "kommunedirektørens forslag til budsjett for 2027 og økonomiplan for 2027–2030",
+  "dated": null
+ },
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "fakta",
+  "text": "Forslaget for Askøy øker eiendomsskatten. Likevel går planen i minus i 2028 og 2030.",
+  "facts": [
+   "a-skatt",
+   "a-minus"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret behandlet budsjettet 10. desember 2026. Vi har ikke funnet hva det vedtok, og bygger på kommunedirektørens forslag.",
+   "facts": [
+    "a-mote"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Kommunedirektøren ventet minus i 2028 og 2030. Planen nådde heller ikke kommunens egne mål for lånegjeld og disposisjonsfond, som er sparepengene.",
+   "facts": [
+    "a-minus",
+    "a-mal"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Askøy kan likevel få mer fra staten enn forslaget regnet med i 2027. Dere må velge om pengene skal spares eller dempe kutt, og hvilke omsorgsplasser som skal komme først.",
+   "facts": [
+    "a-vert",
+    "st",
+    "a-skole",
+    "a-floy",
+    "a-ideell"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Kommunedirektøren foreslo høyere eiendomsskatt og ventet høyere gebyrer",
+   "when": "Fra 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo å øke satsen for eiendomsskatt fra 2026 til 2027. Gebyrene for vann og avløp var også ventet å øke.",
+    "facts": [
+     "a-skatt",
+     "a-gebyr"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Husholdningene kan få begge økningene samtidig. Likevel ventet kommunedirektøren samlet minus fram til 2030.",
+    "facts": [
+     "a-skatt",
+     "a-gebyr",
+     "a-sum"
+    ]
+   }
+  },
+  {
+   "title": "Vertskommunetilskuddet blir halvert, ikke borte, i 2027",
+   "when": "2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren regnet med å miste hele tilskuddet. Etter budsjettavtalen på Stortinget får kommuner som var foreslått kuttet helt, halvert tilskudd i 2027.",
+    "facts": [
+     "a-vert",
+     "st"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Det kan gi Askøy penger som ikke sto i forslaget. Bruk dem ikke til faste utgifter før dere vet hva som kommer i 2028.",
+    "facts": [
+     "a-vert",
+     "st"
+    ]
+   }
+  },
+  {
+   "title": "Kuttene i skolen kan vokse fram til 2029",
+   "when": "2027 til 2029",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo et generelt kutt som vokser. Det kommer i tillegg til kutt fordi det blir færre elever.",
+    "facts": [
+     "a-skole"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Forslaget sier ikke i raden hva det generelle kuttet skal ramme. Be om å få se følgene for hver skole.",
+    "facts": [
+     "a-skole"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Færre elever gir ikke like mye lavere utgifter",
+   "kind": "analyse",
+   "text": "SSB venter {diff:6-15:2026:2030} færre barn fra 6 til 15 år i 2030 enn i 2026. Kommunen skriver at det gir færre barn i hver klasse, men i liten grad færre klasser. Samtidig øker antallet elever med særskilt behov. Kuttene kan derfor gå ut over hjelpen i klasserommet.",
+   "facts": [
+    "diff:6-15:2026:2030",
+    "a-klasser",
+    "a-behov",
+    "a-skole"
+   ]
+  },
+  {
+   "title": "Mange flere eldre før de nye plassene er klare",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. Kommunen har utsatt heldøgns plasser i Kleppevegen til slutten av 2027. Den nye fløyen ved Kleppestø sykehjem er på idéstadiet. I mellomtiden må mer av hjelpen gis hjemme, og kommunen skriver at det er utfordrende å få nok helsepersonell.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "a-klepp21",
+    "a-floy",
+    "a-folk"
+   ]
+  },
+  {
+   "title": "Lange køer kan gjøre beredskapen svakere",
+   "kind": "analyse",
+   "text": "Kommunen venter lange køer ved Storavatnet så lenge arbeidet med Sotrasambandet pågår. Askøy svarte selv i 2026 at beredskapsplanen ikke har en evakueringsplan. Den samlede analysen av risiko skal behandles politisk i 2027. Da kan dere se veien, utrykning og evakuering samlet.",
+   "facts": [
+    "a-ko",
+    "dsb-ku-evacuation",
+    "a-ros"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Skal dere spare pengene fra staten eller dempe kutt?",
+   "when": "Når kommunen vet beløpet, i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Gjelden var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet. Kommunedirektørens plan forutsetter nye kutt fra 2028. Den regner også med høyere utbytte i 2027 enn i årene etter.",
+    "facts": [
+     "key:net_loan_debt:2025",
+     "land:net_loan_debt:2025",
+     "a-kutt28",
+     "a-eviny"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Sett det halve tilskuddet på disposisjonsfondet",
+     "gives": "Kan gi en buffer når kommunen er ventet å gå i minus i 2028.",
+     "costs": "Skolen og andre må ta de foreslåtte kuttene i 2027.",
+     "facts": [
+      "a-vert",
+      "st",
+      "a-minus",
+      "a-skole"
+     ]
+    },
+    {
+     "field": "Oppvekst",
+     "title": "Bruk pengene til å utsette det generelle kuttet i skolen ett år",
+     "gives": "Kan gi skolene tid til å planlegge.",
+     "costs": "Pengene er ikke sikret i 2028. Da kan kuttet komme på nytt.",
+     "facts": [
+      "a-vert",
+      "st",
+      "a-skole"
+     ]
+    },
+    {
+     "field": "Skole",
+     "title": "Slå sammen små klasser på tvers av trinn",
+     "gives": "Kan gi lavere utgifter uten å legge ned skoler.",
+     "costs": "Lærerne må planlegge for flere trinn, og foreldre kan være imot.",
+     "facts": [
+      "a-sla"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvilke omsorgsplasser skal komme først?",
+   "when": "Før økonomiplanen for 2028–2031",
+   "why": {
+    "kind": "analyse",
+    "text": "For hver innbygger 80 år og eldre er det {per80:2026} innbyggere fra 19 til 66 år i 2026. SSB venter {per80:2030} i 2030. Planen har penger til drift av nye institusjonsplasser først i 2030.",
+    "facts": [
+     "per80:2026",
+     "per80:2030",
+     "a-plass30"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Gjør planen for ny fløy ved Kleppestø sykehjem klar, med tall for driften",
+     "gives": "Kan gi flere plasser som kommunen selv styrer.",
+     "costs": "Kan gi mer gjeld, i en plan som alt ligger over kommunens mål.",
+     "facts": [
+      "a-floy",
+      "a-mal"
+     ]
+    },
+    {
+     "field": "Anskaffelse",
+     "title": "Kjøp plasser fra ideelle organisasjoner",
+     "gives": "Kan gi plasser uten at kommunen bygger alt selv.",
+     "costs": "Kan binde kommunen til faste utgifter i mange år.",
+     "facts": [
+      "a-ideell"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Mål hva digital hjemmesykepleie gir før den utvides",
+     "gives": "Kan gi mer tid til dem som trenger besøk.",
+     "costs": "Utgiften vokser i forslaget. Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "a-digital"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke funnet hva kommunestyret vedtok 10. desember 2026. Protokollen ligger i en innsynsportal vi ikke leser. Satser, kutt og byggeplaner kan være endret.",
+  "Vi har ikke sett et beløp for vertskommunetilskuddet til Askøy i 2027 etter budsjettavtalen.",
+  "Vi vet ikke om kjøpet av plasser fra ideelle organisasjoner er lyst ut."
+ ],
+ "own_facts": {
+  "a-mote": {
+   "source": "mote",
+   "statement": "Kommunestyret behandlet budsjettet for 2027 og økonomiplanen 10. desember 2026.",
+   "quotes": [
+    "Torsdag 10. desember behandlet kommunestyret budsjettet for 2027 og økonomiplanen for 2027–2030."
+   ]
+  },
+  "a-skatt": {
+   "source": "inn",
+   "statement": "Eiendomsskatten kom tilbake i 2025. Kommunedirektøren foreslo å øke satsen fra 2026 til 2027.",
+   "quotes": [
+    "Eiendomsskatt på alle faste eiendommer ble gjeninnført i 2025, med en skattesats på 1 promille. For 2026 er satsen til 2 promille, og fra 2027 er det lagt til grunn i forslaget til budsjett at satsen justeres opp til 3 promille."
+   ]
+  },
+  "a-gebyr": {
+   "source": "utv",
+   "statement": "Kommunedirektøren ventet at gebyrene for vann og avløp samlet øker fra 2026 til 2027, og mer fram til 2030.",
+   "quotes": [
+    "Denne tabellen viser altså at vi får en samlet gebyr økning fra 2026 innen vann og avløp på 16,5% og at en i 2030 vil ha en samlet gebyr økning på 30,2%."
+   ]
+  },
+  "a-minus": {
+   "source": "utv",
+   "statement": "I kommunedirektørens plan er driftsresultatet positivt i 2027 og 2029, og negativt i 2028 og 2030.",
+   "quotes": [
+    " | Budsjett 2026 | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Netto resultat i prosent av sum inntekter | 0,4 % | 0,5 % | -0,5 % | 0,1 % | -0,4 %"
+   ]
+  },
+  "a-sum": {
+   "source": "utv",
+   "statement": "Kommunedirektøren ventet et samlet minus for 2027 til 2030, som dekkes av disposisjonsfondet.",
+   "quotes": [
+    "I økonomiplanen for 2027-2030 venter vi i sum et negativt resultat, og bruk av disp.fondet med til sammen 6 mill. kr."
+   ]
+  },
+  "a-mal": {
+   "source": "utv",
+   "statement": "Kommunedirektørens plan når ikke kommunens mål for lånegjeld og disposisjonsfond, verken i 2027 eller 2030.",
+   "quotes": [
+    "Indikatornavn | Målsetting | Økonomiplan 2027 | Økonomiplan 2030",
+    "Netto lånegjeld i % av brutto driftsinntekter | 145,0 % | 148,5 % | 153,1 %",
+    "Disposisjonsfond i % av brutto driftsinntekter | 6,5 % | 4,2 % | 3,3 %"
+   ]
+  },
+  "a-kutt28": {
+   "source": "utv",
+   "statement": "Kommunedirektørens plan forutsetter nye kutt fra 2028, når renter og avdrag tar mer.",
+   "quotes": [
+    "Samtidig forutsetter økonomiplanen nye kostnadsreduksjoner fra 2028 når finansutgiftene slår tyngre inn."
+   ]
+  },
+  "a-vert": {
+   "source": "inn",
+   "statement": "Kommunedirektøren regnet med å miste hele vertskommunetilskuddet i 2027. Askøy fikk flere titalls millioner i 2026.",
+   "quotes": [
+    "Askøy kommune mottok i 2026 kr. 25,9 millioner kr. i vertskommunetilskudd.",
+    "Blir forslaget vedtatt som beskrevet vil Askøy kommune miste hele tilskuddet fra 2027.",
+    "Vertskommunetilskudd | -32 717 | -25 969 | 0 | 0 | 0 | 0"
+   ]
+  },
+  "st": {
+   "source": "st",
+   "statement": "Etter budsjettavtalen på Stortinget får kommunene som var foreslått kuttet helt, halvert tilskuddet i 2027.",
+   "quotes": [
+    "viser til budsjettavtalen der kuttet i vertskommunetilskuddet delvis reverseres, ved at de kommunene som har blitt foreslått kuttet helt i 2027, får halvert sitt tilskudd i 2027."
+   ]
+  },
+  "a-eviny": {
+   "source": "inn",
+   "statement": "Kommunedirektøren regnet med høyere utbytte i 2027 enn i årene etter.",
+   "quotes": [
+    "Utbytter | -36 051 | -27 000 | -52 000 | -30 000 | -30 000 | -30 000",
+    "Fra 2028 er det lagt til grunn årlige utbytteinntekter på til sammen 30 mill. kr."
+   ]
+  },
+  "a-skole": {
+   "source": "skole",
+   "statement": "Kommunedirektøren foreslo et generelt kutt i skolen som vokser fra 2027 til 2029. Det kommer i tillegg til kutt fordi det blir færre elever.",
+   "quotes": [
+    "Beskrivelse tiltak | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Generelt innsparingstiltakLenke åpnes i sprettoppvindu | -9 450 | -20 450 | -30 450 | -30 450",
+    "Elevtalls-/demografiendringLenke åpnes i sprettoppvindu | -8 898 | -15 852 | -22 579 | -28 177"
+   ]
+  },
+  "a-klasser": {
+   "source": "skole",
+   "statement": "Kommunen skriver at færre elever gir færre barn i hver klasse, men i liten grad færre klasser.",
+   "quotes": [
+    "Som konsekvens av elevtallsnedgangen vil det bli færre elever i klassene, men i liten grad redusert klassetall."
+   ]
+  },
+  "a-behov": {
+   "source": "skole",
+   "statement": "Kommunen skriver at antallet elever med særskilt behov øker, mens elevtallet synker.",
+   "quotes": [
+    "Hovedutfordringen til sektor skole er synkende elevtall som medfører reduserte økonomiske rammer, samtidig som antall elever med særskilt behov øker."
+   ]
+  },
+  "a-sla": {
+   "source": "skole",
+   "statement": "Kommunen skriver at skoler med små klasser alternativt må slå sammen klasser på tvers av trinn.",
+   "quotes": [
+    "Alternativt må skoler med små klasser slå sammen klasser på tvers av trinn."
+   ]
+  },
+  "a-klepp21": {
+   "source": "helse",
+   "statement": "Oppstarten av heldøgns omsorgsplasser i Kleppevegen er utsatt til slutten av desember 2027.",
+   "quotes": [
+    "I økonomiplanen er etablering og oppstart drift i Kleppevegen 21- nå Søre Myrane 11 - utsatt til ultimo desember 2027."
+   ]
+  },
+  "a-floy": {
+   "source": "inv",
+   "statement": "En ny fløy ved Kleppestø sykehjem er på idéstadiet. Kommunedirektøren la inn byggestart i 2030, men skrev at den kan bli skjøvet på.",
+   "quotes": [
+    "Prosjektet er i idéfasen.",
+    "Av dette er 175 mill. kr lagt inn i økonomiplanperioden 2027–2030, med byggestart i 2030 og midler til planlegging før dette.",
+    "det kan derfor bli behov for å skyve oppstart til senere på 2030-tallet."
+   ]
+  },
+  "a-ideell": {
+   "source": "helse",
+   "statement": "Kommunen forbereder å kjøpe institusjonsplasser fra private ideelle organisasjoner.",
+   "quotes": [
+    "Det arbeides med kravspesifikasjon for en anskaffelse av 60-100 institusjonsplasser for privat ideelle organisasjoner som planlegges kunngjort i løpet av oktober 2026."
+   ]
+  },
+  "a-plass30": {
+   "source": "helse",
+   "statement": "Kommunedirektørens plan har penger til drift av nye institusjonsplasser først i 2030.",
+   "quotes": [
+    "Beskrivelse tiltak | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Nye institusjonsplasser på Askøy Lenke åpnes i sprettoppvindu | 0 | 0 | 0 | 26 000"
+   ]
+  },
+  "a-digital": {
+   "source": "helse",
+   "statement": "Kommunedirektøren foreslo en base for digital hjemmesykepleie med oppstart i 2027. Utgiften vokser hvert år til 2030.",
+   "quotes": [
+    "Det planlegges etablering av digital hjemmesykepleiebase.med oppstart i løpet av 2027",
+    "Beskrivelse tiltak | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Digital Hjemmesykepleie-baseLenke åpnes i sprettoppvindu | 2 500 | 5 000 | 8 000 | 10 000"
+   ]
+  },
+  "a-folk": {
+   "source": "helse",
+   "statement": "Kommunen skriver at det er utfordrende å rekruttere nok helsepersonell.",
+   "quotes": [
+    "I tillegg står vi i utfordringer med å kunne rekruttere nødvendig helsepersonell."
+   ]
+  },
+  "a-ko": {
+   "source": "ko",
+   "statement": "Kommunen skriver at det må ventes lange køer forbi Storavatnet så lenge arbeidet med Sotrasambandet pågår.",
+   "quotes": [
+    "Også etter 11. desember bør du regne med lange køer forbi Storavatnet. Det vil vare lenge, så lenge arbeidet med Sotrasambandet pågår, må vi forvente."
+   ]
+  },
+  "a-ros": {
+   "source": "samf",
+   "statement": "Kommunen oppdaterer sin samlede analyse av risiko og sårbarhet. Den skal behandles politisk i 2027.",
+   "quotes": [
+    "Arbeidet med å oppdatere den helhetlige risiko- og sårbarhetsanalysen til Askøy kommune er i gang.",
+    "Arbeidet avsluttes med utarbeidelse av en rapport som blir lagt frem for politisk behandling i 2027."
+   ]
+  }
+ },
+ "own_sources": {
+  "innl": {
+   "publisher": "Askøy kommune",
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030, innledning",
+   "url": "https://pub.framsikt.net/2027/ask%C3%B8y/bm-2027-ohp_2027_2030_askoy#/generic/summary/ff6638f8-7353-453a-b9a8-b45f9e815f90-cn",
+   "read_on": "2026-12-30"
+  },
+  "inn": {
+   "publisher": "Askøy kommune",
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030, sentrale inntekter og utgifter",
+   "url": "https://pub.framsikt.net/2027/ask%C3%B8y/bm-2027-ohp_2027_2030_askoy#/generic/summary/budsum",
+   "read_on": "2026-12-30"
+  },
+  "utv": {
+   "publisher": "Askøy kommune",
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030, økonomisk utvikling",
+   "url": "https://pub.framsikt.net/2027/ask%C3%B8y/bm-2027-ohp_2027_2030_askoy#/generic/summary/prfrev",
+   "read_on": "2026-12-30"
+  },
+  "inv": {
+   "publisher": "Askøy kommune",
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030, investeringer",
+   "url": "https://pub.framsikt.net/2027/ask%C3%B8y/bm-2027-ohp_2027_2030_askoy#/generic/summary/investmentplan",
+   "read_on": "2026-12-30"
+  },
+  "helse": {
+   "publisher": "Askøy kommune",
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030, helse og omsorg",
+   "url": "https://pub.framsikt.net/2027/ask%C3%B8y/bm-2027-ohp_2027_2030_askoy#/budsa/orgstructuremain/37",
+   "read_on": "2026-12-30"
+  },
+  "skole": {
+   "publisher": "Askøy kommune",
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030, skole",
+   "url": "https://pub.framsikt.net/2027/ask%C3%B8y/bm-2027-ohp_2027_2030_askoy#/budsa/orgstructuremain/21",
+   "read_on": "2026-12-30"
+  },
+  "samf": {
+   "publisher": "Askøy kommune",
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030, samfunn og beredskap",
+   "url": "https://pub.framsikt.net/2027/ask%C3%B8y/bm-2027-ohp_2027_2030_askoy#/budsa/orgstructuremain/31",
+   "read_on": "2026-12-30"
+  },
+  "mote": {
+   "publisher": "Askøy kommune",
+   "title": "Om kommunestyremøtet 10. desember 2026",
+   "url": "https://www.askoy.kommune.no/aktuelt/direkte-kommunestyremote-10-desember-2026",
+   "read_on": "2026-12-30"
+  },
+  "ko": {
+   "publisher": "Askøy kommune",
+   "title": "Stengte felt og mer kø ved Storavatnet, desember 2026",
+   "url": "https://www.askoy.kommune.no/aktuelt/forventer-mye-mer-ko-av-og-pakjoringsfelt-ved-storavatnet-stenger",
+   "read_on": "2026-12-30"
+  },
+  "st": {
+   "publisher": "Stortinget",
+   "title": "Innst. 11 S (2026–2027) om helse- og omsorgsbudsjettet for 2027",
+   "url": "https://www.stortinget.no/globalassets/pdf/innstillinger/stortinget/2026-2027/inns-202627-011s.pdf",
+   "read_on": "2026-12-30"
+  }
+ }
+}

@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "council",
  "written_on": "2026-12-30",
  "generated_by": {
@@ -36,7 +36,7 @@
   },
   {
    "kind": "fakta",
-   "text": "Rådmannen ventet et driftsresultat under heradets eget mål i 2030. Gjelden holder seg så vidt under heradets egen grense.",
+   "text": "Rådmannen ventet et driftsresultat under heradets eget mål i 2030, og en gjeld så vidt under heradets egen grense.",
    "facts": [
     "k-mal",
     "k-gjeld"
@@ -44,11 +44,12 @@
   },
   {
    "kind": "analyse",
-   "text": "Dere må velge hva de nye kuttene skal være, og hvordan flere eldre skal få hjelp med færre ansatte.",
+   "text": "Dere må velge hva de nye kuttene skal være, og hvordan omsorgen skal klare seg med færre ansatte når SSB venter flere eldre.",
    "facts": [
     "k-nytt",
     "k-omsorg",
-    "k-behov"
+    "pop:80+:2026",
+    "pop:80+:2040"
    ]
   }
  ],
@@ -60,10 +61,12 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Pleie og omsorg skal kutte stillinger i 2027. Rådmannen skriver at det skjer med ny turnus fra midten av mars, og at mer må tas fra 2029.",
+    "text": "Pleie og omsorg skal kutte stillinger i 2027. Rådmannen skriver at det skjer med ny turnus fra midten av mars, og at mer må tas fra 2029. Kravet er satt noe ned fra før, og brukerne skal betale mer.",
     "facts": [
      "k-omsorg",
-     "k-turnus"
+     "k-turnus",
+     "k-lettet",
+     "k-betaling"
     ]
    },
    "here": {
@@ -76,13 +79,13 @@
    }
   },
   {
-   "title": "Tilskuddet til tidligere vertskommuner halveres",
+   "title": "Halvt vertskommunetilskudd til dem som sto til å miste alt",
    "when": "2027",
    "status": "vedtatt",
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Regjeringen foreslo å fjerne tilskuddet. Etter budsjettavtalen på Stortinget får kommuner som sto til å miste alt, halvparten i 2027.",
+    "text": "Regjeringens forslag ville tatt hele tilskuddet fra Kvam. Etter budsjettavtalen på Stortinget får kommuner som sto til å miste alt, halvparten i 2027.",
     "facts": [
      "k-vert",
      "k-halv"
@@ -98,7 +101,7 @@
    }
   },
   {
-   "title": "Eiendomsskatten ventes å øke for boliger og hytter",
+   "title": "Bunnfradraget i eiendomsskatten skal ned og så bort",
    "when": "2028 og 2030",
    "status": "vedtatt",
    "until": null,
@@ -158,7 +161,7 @@
    ]
   },
   {
-   "title": "Omsorgen skal ned mens behovet ventes å øke",
+   "title": "Færre ansatte i omsorgen, men SSB venter flere eldre",
    "kind": "analyse",
    "text": "SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2040} i 2040. Verktøyet Omsorg 2050 viser om lag halvparten flere mottakere av heldøgns omsorg i 2040, hvis behovet er som i dag. Veksten blir mindre hvis folk holder seg friske lenger.",
    "facts": [
@@ -169,9 +172,9 @@
    ]
   },
   {
-   "title": "Avløp trenger både penger og folk",
+   "title": "Krav til avløpet, men for få timer til prosjektene",
    "kind": "analyse",
-   "text": "SSB viser at en større andel enn i landet er knyttet til anlegg der rensekravet ikke er oppfylt. Heradet skal også følge opp et pålegg fra statsforvalteren. Rådmannen skriver at det mangler flere tusen arbeidstimer i 2027 for de viktigste prosjektene, og ba om to nye prosjektledere.",
+   "text": "SSB viser at en større andel av innbyggerne enn i landet hørte til anlegg der rensekravet ikke var oppfylt i 2025. Heradet skal også følge opp et pålegg fra statsforvalteren. Rådmannen anslår at det mangler flere tusen arbeidstimer i 2027 for de viktigste prosjektene, og ba om to nye prosjektledere.",
    "facts": [
     "ikkerens",
     "k-palegg",
@@ -185,7 +188,7 @@
    "when": "I løpet av 2027",
    "why": {
     "kind": "analyse",
-    "text": "Rådmannen foreslo å ta tilbake tidligere kutt og erstatte dem med et nytt program fra 2028. Innhold og fordeling skal avklares i 2027.",
+    "text": "Rådmannen foreslo å ta tilbake eller redusere noen tidligere kutt, og erstatte dem med et nytt program fra 2028. Innhold og fordeling skal det arbeides videre med i 2027.",
     "facts": [
      "k-nytt"
     ]
@@ -194,8 +197,8 @@
     {
      "field": "Økonomi",
      "title": "Sett et tak for hvor mye kraftpenger driften kan bruke",
-     "gives": "Kan gjøre tjenestene mindre sårbare når prisene faller, og gi mer til fondet.",
-     "costs": "Kuttene må komme raskere, og noen tjenester får mindre.",
+     "gives": "Kan gjøre tjenestene mindre sårbare hvis prisene faller, og gi mer til fondet.",
+     "costs": "Kuttene kan måtte komme raskere, og noen tjenester kan få mindre.",
      "facts": [
       "k-avhengig",
       "k-pris"
@@ -214,7 +217,7 @@
      "field": "Bygg",
      "title": "Samle barna i færre barnehager i sentrum",
      "gives": "Kan gi lavere utgifter til bygg. Flere barnehager har ledig plass.",
-     "costs": "Noen får lengre vei. Rådmannen skriver at slike prosesser er krevende og kan gi liten økonomisk effekt.",
+     "costs": "Noen kan få lengre vei. Rådmannen skriver at slike prosesser er krevende og kan gi liten økonomisk effekt.",
      "facts": [
       "k-ledig",
       "k-sentrum"
@@ -223,7 +226,7 @@
    ]
   },
   {
-   "title": "Hvordan skal flere eldre få hjelp med færre ansatte?",
+   "title": "Hvordan skal omsorgen klare seg med færre ansatte?",
    "when": "Når planen for helse og omsorg vedtas",
    "why": {
     "kind": "analyse",
@@ -248,7 +251,7 @@
      "field": "Forebygging",
      "title": "Bruk mer på trening og tilrettelegging hjemme",
      "gives": "Kan utsette behovet for heldøgns plass.",
-     "costs": "Virkningen kommer sent og er usikker. Pengene må tas fra noe annet.",
+     "costs": "Virkningen kan komme sent og er usikker. Pengene må tas fra noe annet.",
      "facts": [
       "k-behov",
       "k-heime"
@@ -269,8 +272,8 @@
  ],
  "unsure": [
   "Vi har lest heradets egen melding om vedtaket og budsjettutgaven som er merket «politisk vedtak», ikke møteprotokollen. De fleste kapitlene har fortsatt rådmannens tekst fra før vedtaket.",
-  "Heradsstyret la inn en ventet økning i rammetilskuddet. Resten av tallene bygger på statsbudsjettet slik det ble foreslått i oktober 2026.",
-  "Tallene fra Omsorg 2050 er et hjelpemiddel for planlegging, ikke en fasit. Vi har lest kunnskapsgrunnlaget, men ikke hele planforslaget for helse og omsorg."
+  "Rådmannens tall bygger på statsbudsjettet slik det ble foreslått i oktober 2026. Heradsstyret la til en ventet økning i rammetilskuddet.",
+  "Vi har lest kunnskapsgrunnlaget, men ikke hele planforslaget for helse og omsorg."
  ],
  "own_facts": {
   "k-dato": {
@@ -347,7 +350,7 @@
   },
   "k-gjeld": {
    "source": "maltal",
-   "statement": "Gjelden holder seg så vidt innenfor heradets egen grense. Flere investeringer må da betales på andre måter enn med lån, eller andre prosjekter må vike.",
+   "statement": "Rådmannen skriver at gjelden holder seg så vidt innenfor heradets egen grense. Flere investeringer må da betales på andre måter enn med lån, eller andre prosjekter må vike.",
    "quotes": [
     "Grafen syner at kommunen klarer å halda seg så vidt innanfor nøkkeltalet. Eit slik måltal inneber at om kommunen ynskjer å gjera ytterlagare investeringar, må dei finansierast på andre måtar enn lån eller andre prosjekt må vika eller skyvast i tid."
    ]
@@ -370,7 +373,7 @@
   },
   "k-nytt": {
    "source": "spar",
-   "statement": "Rådmannen foreslo et nytt innsparingsprogram fra 2028 i stedet for tidligere kutt. Fordeling og innhold skal arbeides fram i 2027.",
+   "statement": "Rådmannen foreslo å ta tilbake eller redusere noen tidligere kutt og sette et nytt innsparingsprogram fra 2028 i stedet. Fordeling og innhold skal arbeides fram i 2027.",
    "quotes": [
     "Rådmann foreslår å reversere eller redusere enkelte av dei tidlegare vedtekne krava. Reduksjonen vert erstatta med eit nytt innsparingsprogram frå 2028.",
     "Det nye innsparingsprogrammet er førebels fordelt på dei største tenestene, men fordeling og innhald må arbeidast vidare med i 2027."
@@ -471,6 +474,20 @@
    "statement": "Heradet skriver at det må vurdere hvordan KI kan gjøre arbeidet mer effektivt og frigjøre tid.",
    "quotes": [
     "Kommunen må difor aktivt vurdera korleis kunstig intelligens kan takast i bruk for å effektivisera arbeidsprosessar og frigjera kapasitet til oppgåver som krev menneskeleg innsikt."
+   ]
+  },
+  "k-lettet": {
+   "source": "spar",
+   "statement": "Rådmannen satte kravet om nedbemanning i pleie og omsorg noe ned, fordi det var for høyt.",
+   "quotes": [
+    "Nivået på innsparingskravet er vurdert til å vere for høgt ut frå erfaringane så langt. Kravet er derfor noko redusert."
+   ]
+  },
+  "k-betaling": {
+   "source": "pleie",
+   "statement": "Rådmannen la opp til at brukerne betaler mer for pleie og omsorg fra 2027.",
+   "quotes": [
+    "Rådmannen legg på bakgrunn av dette opp til ei auke i brukarbetaling frå og med budsjettet i 2027 for denne økonomiplanperioden."
    ]
   }
  },

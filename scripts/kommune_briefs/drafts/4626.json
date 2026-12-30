@@ -1,0 +1,532 @@
+{
+ "state": "unread",
+ "rests_on": "council",
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Øygarden bygger ny skole og nytt sykehjem med mer gjeld. Barn og unge kan få kuttene.",
+  "facts": [
+   "o-skole",
+   "o-arlig",
+   "o-hjem",
+   "o-gjeld",
+   "o-spar"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret vedtok budsjettet 10. desember 2026. Åpningstiden i barnehagene og ferie-SFO beholdes, i motsetning til i kommunedirektørens forslag.",
+   "facts": [
+    "o-vedtak"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Kommunedirektørens plan lå under kommunens egen handlingsregel i alle årene. Sparepengene, disposisjonsfondet, var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet.",
+   "facts": [
+    "o-mal",
+    "key:free_reserve:2025",
+    "land:free_reserve:2025"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere må avklare hvor pengene skal komme fra i 2028, og hvem som skal gi omsorg når det blir flere eldre.",
+   "facts": [
+    "o-ett",
+    "o-spar",
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "o-folk"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Ny skole i Skålvika blir dyrere",
+   "when": "Vedtatt 5. november 2026",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret økte rammen for skole og flerbrukshall med mer enn halvparten. Kommunedirektøren hadde tidligere vurdert at skolen burde utsettes.",
+    "facts": [
+     "o-skole",
+     "o-utsett"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Lånet gir faste utgifter hvert år. Kommunestyret vil se innsparinger sammen med årsbudsjettene, så regningen er ikke fordelt.",
+    "facts": [
+     "o-arlig",
+     "o-skole"
+    ]
+   }
+  },
+  {
+   "title": "Nye omsorgsboliger og nytt sykehjem på Straume",
+   "when": "2029 og 2030",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Omsorgsboligene er planlagt ferdig i 2029. Sykehjemmet er planlagt åpnet i 2030.",
+    "facts": [
+     "o-hjem"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunedirektørens plan har penger til å drive nye heldøgns plasser først i 2030. Åpner noe tidligere, må dere finne penger da.",
+    "facts": [
+     "o-drift",
+     "o-hjem"
+    ]
+   }
+  },
+  {
+   "title": "En ambulanse mindre på kveld og natt",
+   "when": "Vedtatt av Helse Bergen i desember 2026",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Helse Bergen vil ta bort den ene av to ambulanser på kveld og natt. Kommunen ber om at det ikke skjer. Sotrasambandet hadde samtidig ingen ny åpningsdato.",
+    "facts": [
+     "o-amb",
+     "o-sotra"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Dere bør be om en vurdering som ser ambulanser og trafikk under byggingen samlet.",
+    "facts": [
+     "o-amb",
+     "o-sotra"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Inntekter som svinger, skal betale faste utgifter",
+   "kind": "analyse",
+   "text": "Kommunen fikk mindre enn halvparten av det den ventet fra Havbruksfondet i 2026. Kommunedirektørens plan regnet med mer fra fondet i 2028 og 2030. Kommunestyret økte også anslagene for skatt og utbytte fra Eviny i 2027. Kommunedirektøren ventet lavere utbytte fra 2028.",
+   "facts": [
+    "o-hav",
+    "o-hav2",
+    "o-betaler",
+    "o-eviny"
+   ]
+  },
+  {
+   "title": "Byggeplanene er store, og deler av pengene er ikke sikret",
+   "kind": "analyse",
+   "text": "Kommunedirektøren kaller investeringene i overkant ambisiøse. Planen regner med salg av eiendom og aksjer som ennå skal behandles politisk. Kommunestyret hevet rammen for skolen i Skålvika i november 2026.",
+   "facts": [
+    "o-ambisjon",
+    "o-salg",
+    "o-skole"
+   ]
+  },
+  {
+   "title": "Behovet i omsorgen vokser raskere enn tilgangen på folk",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på innbyggere 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030 og {pop:80+:2040} i 2040. En mindre andel av dem enn i landet bor på institusjon eller får hjemmetjenester. Kommunen har vansker med å få helsepersonell, og sykefraværet i helse og velferd økte litt i 2026.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "pop:80+:2040",
+    "inst",
+    "hjemme",
+    "o-folk",
+    "o-syk"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvor skal pengene komme fra i 2028?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Endringene fra kommunestyret står uten beløp for 2028 til 2030. I kommunedirektørens forslag vokste kuttene i oppvekst hvert år.",
+    "facts": [
+     "o-ett",
+     "o-spar"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Utred eiendomsskatt på næring, og vis hva den kan skjerme",
+     "gives": "Kan gi faste inntekter og mindre kutt for barn og unge.",
+     "costs": "Bedrifter får høyere utgifter. Det har så langt ikke vært ønsket politisk.",
+     "facts": [
+      "o-skatt"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Lag en ny rekkefølge for byggene, med et tak for gjelden",
+     "gives": "Kan gi lavere renter og mer rom til drift.",
+     "costs": "Noen må vente lenger på nye bygg, og et prosjekt kan bli dyrere av å vente.",
+     "facts": [
+      "o-ambisjon",
+      "o-gjeld"
+     ]
+    },
+    {
+     "field": "Oppvekst",
+     "title": "Se på hvor mange skoler og barnehager dere trenger, før neste kutt",
+     "gives": "Kan gi færre kutt i hjelpen til hvert barn. SSB venter {diff:6-15:2026:2030} færre barn fra 6 til 15 år i 2030 enn i 2026.",
+     "costs": "Noen barn får lengre vei, og lokalsamfunn kan miste et samlingssted.",
+     "facts": [
+      "o-struktur",
+      "diff:6-15:2026:2030"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvem skal gi omsorg til flere eldre?",
+   "when": "I 2027, før byggene er klare",
+   "why": {
+    "kind": "analyse",
+    "text": "For hver innbygger 80 år og eldre er det {per80:2026} innbyggere fra 19 til 66 år i 2026. SSB venter {per80:2030} i 2030.",
+    "facts": [
+     "per80:2026",
+     "per80:2030"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Tilby digital hjemmesykepleie til flere som ønsker det",
+     "gives": "Kan spare kjøretid og gi mer tid til dem som trenger besøk.",
+     "costs": "Samtykke og personvern må avklares først. Det passer ikke for alle.",
+     "facts": [
+      "o-digital",
+      "o-kjor"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "Bruk bemanningsplanleggeren til å gi færre vikarer og mer faste vakter",
+     "gives": "Kan gi bedre bruk av folk dere alt har, og kanskje lavere sykefravær.",
+     "costs": "Ansatte kan måtte jobbe flere steder.",
+     "facts": [
+      "o-plan",
+      "o-syk"
+     ]
+    },
+    {
+     "field": "Frivillighet",
+     "title": "Inngå avtaler med lag om besøksvenner og følge",
+     "gives": "Kan gi mindre ensomhet.",
+     "costs": "Frivillige kan ikke erstatte ansatte. Noen må lede og følge opp.",
+     "facts": [
+      "o-frivillig"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har lest kommunens egen melding om vedtaket og endringene som ble vedtatt, ikke møteprotokollen. Resten av tallene er fra kommunedirektørens forslag i november 2026.",
+  "Vi har ikke lest saken fra Helse Bergen, bare kommunens omtale. Vi vet ikke om vedtaket er endret etter 18. desember 2026.",
+  "Kommunedirektøren ventet i november at fondet ville nå kommunens mål i 2026. Vi vet ikke om det fortsatt gjelder etter den lave utbetalingen fra Havbruksfondet."
+ ],
+ "own_facts": {
+  "o-vedtak": {
+   "source": "vedtak",
+   "statement": "Kommunestyret styrket flere poster i oppvekst, sammenlignet med kommunedirektørens forslag. Blant annet beholdes åpningstiden i barnehagene og ferie-SFO.",
+   "quotes": [
+    "I forhold til innstillinga frå kommunedirektøren har fleirtalskoalisjonen styrkt ei rekkje postar innan Oppvekst. Døme på dette er å behalda opningstida i barnehagane og ferie-SFO.",
+    "Publisert 10.12.2026 17.22"
+   ]
+  },
+  "o-betaler": {
+   "source": "vedtak",
+   "statement": "Endringene betales med mer utbytte fra Eviny, høyere skatteanslag og mindre penger til formannskapets disposisjon.",
+   "quotes": [
+    "vert finansiert med auka utbyte frå Eviny (fem millionar kroner), auka skatteanslag (2,9 millionar kroner) og ved å redusera disposisjonskontoen til formannskapet med fem millionar kroner."
+   ]
+  },
+  "o-ett": {
+   "source": "endring",
+   "statement": "Kommunestyrets endringer står med ett beløp for hvert tiltak, uten beløp for 2028 til 2030.",
+   "quotes": [
+    "Konto / avdeling /prosjekt                    Inntekt       Utgift",
+    "Behalde ferie-SFO                                              1 000"
+   ]
+  },
+  "o-mal": {
+   "source": "mal",
+   "statement": "Kommunedirektøren la fram en plan der driftsresultatet er under kommunens egen handlingsregel i alle årene.",
+   "quotes": [
+    "Netto driftsresultat er under handlingsregelen i heile økonomiplanperioden."
+   ]
+  },
+  "o-spar": {
+   "source": "oppv",
+   "statement": "Kommunedirektørens innsparinger i oppvekst vokste hvert år fra 2027 til 2030.",
+   "quotes": [
+    "Beskriving tiltak | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Sum Omstilling/ effektivisering | -11 770 | -26 050 | -35 650 | -41 900"
+   ]
+  },
+  "o-struktur": {
+   "source": "oppv",
+   "statement": "Kommunedirektørens forslag hadde innsparing i 2030 på endret struktur for barnehager, skoler og helsestasjon.",
+   "quotes": [
+    "Beskriving tiltak | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Strukturtiltak i barnehage, skule og helsestasjonLenke åpnes i sprettoppvindu | 0 | 0 | 0 | -3 000"
+   ]
+  },
+  "o-skole": {
+   "source": "skole",
+   "statement": "Kommunestyret økte 5. november 2026 rammen for ny skole i Skålvika med mer enn halvparten. Innsparinger skal ses sammen med årsbudsjettene.",
+   "quotes": [
+    "Med 28 røyster vedtok kommunestyret å auka den samla investeringsramma for ny skule på Skålvika, inkludert fleirbrukshall, frå 200 til 330 millionar kroner inklusive meirverdiavgift (2027-kroner). Kommunestyret vil sjå innsparingstiltak i samanheng med behandling av årsbudsjetta.",
+    "Publisert 05.11.2026 20.48"
+   ]
+  },
+  "o-utsett": {
+   "source": "skole0",
+   "statement": "Kommunedirektøren hadde tidligere vurdert at skolen burde utsettes. Grunnene var økonomien, elevtallet og kapasiteten ved andre skoler i området.",
+   "quotes": [
+    "Kommunedirektøren har tidlegare vurdert at bygginga av ny skule på Skålevik bør utsetjast. Bakgrunnen er det avgrensa handlingsrommet til kommunen, elevtalsgrunnlaget på vestsida og kapasiteten ved andre skular i området."
+   ]
+  },
+  "o-arlig": {
+   "source": "skole0",
+   "statement": "Skolen er beregnet å gi høyere årlige utgifter til renter og avdrag. Kommunedirektøren viste hva en like stor innsparing vil bety for oppvekst.",
+   "quotes": [
+    "Dei årlege finansutgiftene er berekna til om lag 19 millionar kroner når investeringa er gjennomført. I saka er det synleggjort korleis ei årleg innsparing på om lag 19 millionar kroner vil slå ut for tenestene innan kommunalsjefområdet Oppvekst."
+   ]
+  },
+  "o-ambisjon": {
+   "source": "inv",
+   "statement": "Kommunedirektøren skriver at investeringene er i overkant ambisiøse for økonomien, og at de gir store driftsutgifter senere.",
+   "quotes": [
+    "Dette er i overkant ambisiøst slik den økonomiske løfteevna er i dag, og har store driftskonsekvensar i åra framover."
+   ]
+  },
+  "o-gjeld": {
+   "source": "inv",
+   "statement": "Kommunedirektøren venter at lånegjelden øker gjennom planperioden.",
+   "quotes": [
+    "I økonomiplanperioden 2027-2030 vil vi ha ei slik utvikling i lånegjelda med dei investeringane som ligg inne i denne planen:",
+    "Saldo 31.12 | 3 068 468 | 3 312 968 | 3 549 968 | 3 543 968 | 3 751 968"
+   ]
+  },
+  "o-salg": {
+   "source": "inv",
+   "statement": "Planen regner med salg av eiendom i 2028 og aksjer i 2029. Salgene skal behandles politisk i egne saker.",
+   "quotes": [
+    "For sal av eigedom og sal av aksjar vil det koma eigne saker til politisk behandling.",
+    "Salg av varige driftsmidler | 0 | -150,0 | 0 | 0",
+    "Salg av finansielle anleggsmidler | 0 | 0 | -235,0 | 0"
+   ]
+  },
+  "o-hav": {
+   "source": "hav",
+   "statement": "Øygarden fikk mindre enn halvparten av det kommunen hadde budsjettert fra Havbruksfondet i 2026.",
+   "quotes": [
+    "Øygarden får 24,3 millionar kroner. Dette er 34 millionar kroner mindre enn budsjettert."
+   ]
+  },
+  "o-hav2": {
+   "source": "tall",
+   "statement": "Kommunedirektørens plan har mer penger fra Havbruksfondet i 2028 og 2030 enn i 2027 og 2029.",
+   "quotes": [
+    "Havbruksfond | 32 416 | 10 335 | 42 169 | 18 617 | 57 627 | 13 538 | 58 800 | 17 400 | 48 100 | 20 200 | 62 800",
+    "B-2026 | B-2027 | B-2028 | B-2029 | B-2030"
+   ]
+  },
+  "o-eviny": {
+   "source": "tall",
+   "statement": "Kommunedirektøren regnet med et høyt utbytte fra Eviny i 2027 på grunn av et ekstraordinært godt resultat i 2026, og et lavere utbytte fra 2028.",
+   "quotes": [
+    "Dette er basert på selskapet sitt ekstraordinære gode resultatestimat for 2026",
+    "Utbytte frå Eviny AS | 61,0\n | 44,8 | 35,8 | 37,8 | 69,0 | 36,0 | 36,0 | 36,0"
+   ]
+  },
+  "o-skatt": {
+   "source": "mal",
+   "statement": "Kommunedirektøren skriver at spørsmålet om mer eiendomsskatt kan vurderes på nytt. Det har så langt ikke vært ønsket administrativt eller politisk.",
+   "quotes": [
+    "Å innføra eigedomsskatt på næringsverksemd og bustader/ fritidsbustader har så langt ikkje vore ei ønskjeleg løysing, verken administrativt eller politisk.",
+    "Sett i lys av konsekvesane ytterlegare innsparingar kan få for tenestetilbodet, kan spørsmålet om eigedomsskatt likevel vurderast på nytt."
+   ]
+  },
+  "o-hjem": {
+   "source": "helse",
+   "statement": "Nye omsorgsboliger er planlagt ferdig i 2029, og et nytt sykehjem på Straume er planlagt åpnet i 2030.",
+   "quotes": [
+    "mellom anna gjennom arbeid med 40 nye omsorgsbustader planlagd ferdig i 2029, førebuing av teneste-, drifts- og bemanningsmodellar for ny sjukeheim på Straume med planlagd oppstart i 2030"
+   ]
+  },
+  "o-drift": {
+   "source": "helse",
+   "statement": "Kommunedirektørens plan har penger til å drive nye heldøgns omsorgsplasser først i 2030.",
+   "quotes": [
+    "Beskriving tiltak | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Drift nye heildøgns omsorgsplassarLenke åpnes i sprettoppvindu | 0 | 0 | 0 | 35 000"
+   ]
+  },
+  "o-folk": {
+   "source": "helse",
+   "statement": "Kommunen skriver at det er vanskelig å få helsepersonell.",
+   "quotes": [
+    "Strammare økonomiske rammer og vanskar med tilgang på helsepersonell forsterkar utfordringane."
+   ]
+  },
+  "o-plan": {
+   "source": "helse",
+   "statement": "En sentral bemanningsplanlegger skal hjelpe enhetene å bruke personalet bedre.",
+   "quotes": [
+    "Sentral bemanningsplanleggjar skal bidra til betre planlegging av personalressursar og bidra til betre nytte av personell innan og mellom einingar."
+   ]
+  },
+  "o-syk": {
+   "source": "syk",
+   "statement": "Sykefraværet i helse og velferd var litt høyere i januar til september 2026 enn i samme periode i 2025.",
+   "quotes": [
+    "Sjukefråværet i Helse og velferd er rapportert til 12,16 % hittil i år, mot 11,91 % på same tidspunkt i 2025."
+   ]
+  },
+  "o-kjor": {
+   "source": "dig",
+   "statement": "En ansatt i hjemmesykepleien sier at den digitale løsningen sparer kjøretid.",
+   "quotes": [
+    "Med digital heimesjukepleie sparer ein tid til køyring."
+   ]
+  },
+  "o-digital": {
+   "source": "dig",
+   "statement": "Øygarden startet med digital hjemmesykepleie i september 2026. Det er frivillig, og en ansatt sier at det ikke passer for alle.",
+   "quotes": [
+    "I midten av september starta Øygarden opp med dette tilbodet.",
+    "digital heimesjukepleie er eit tilbod og dermed ei frivillig ordning.",
+    "Dette passar ikkje for alle."
+   ]
+  },
+  "o-frivillig": {
+   "source": "endring",
+   "statement": "Kommunestyret ba kommunedirektøren invitere lag og foreninger til samarbeid om besøksvenner og følgetjenester. Frivillige skal komme i tillegg til de vanlige tjenestene.",
+   "quotes": [
+    "Kommunestyret ber kommunedirektøren om å invitera lokale lag, foreiningar, trus- og livssynssamfunn og\nenkeltpersonar til eit strukturert samarbeid om besøksvenner, følgjetenester og sosiale aktivitetar for\nheimebuande og på institusjon.",
+    "Frivillig innsats skal vera eit supplement til ordinære kommunale tenester."
+   ]
+  },
+  "o-amb": {
+   "source": "amb",
+   "statement": "Helse Bergen har vedtatt å ta bort den ene av to ambulanser i Øygarden på kveld og natt. Kommunen ber om at vedtaket ikke blir gjennomført.",
+   "quotes": [
+    "Føretaket kan ikkje setja i verk vedtaket om å ta vekk den eine av dei to ambulansane på kvelds- og nattid før konsekvensane er tilstrekkeleg utgreidde"
+   ]
+  },
+  "o-sotra": {
+   "source": "sotra",
+   "statement": "Sotrasambandet skulle åpne i juni 2027. Datoen er flyttet flere ganger, og i desember 2026 fantes det ingen ny dato.",
+   "quotes": [
+    "Sotrasambandet etter planen skulle opna 1. juni 2027 og at i januar i år vart opninga utsett til fjerde kvartal 2027.",
+    "I september kom meldinga om at heller ikkje denne datoen heldt, og at det ikkje var sett ein ny dato."
+   ]
+  }
+ },
+ "own_sources": {
+  "vedtak": {
+   "publisher": "Øygarden kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030 vedtatt 10. desember 2026, kommunens egen melding",
+   "url": "https://www.oygarden.kommune.no/aktuelt/da-er-budsjettet-vedteke.95734.aspx",
+   "read_on": "2026-12-30"
+  },
+  "endring": {
+   "publisher": "Øygarden kommune",
+   "title": "Endringene i budsjett 2027 og økonomiplan 2027–2030 som flertallet la fram, vedtatt 10. desember 2026",
+   "url": "https://www.oygarden.kommune.no/_f/p1/ibda5825b-e341-4075-9df4-22607b06ba0b/261210-heile-fleirtaletbudsjettforslag_2027_fr_h_frp_v_krf_sl_tv_pp_lagt_fram_i_kommunestyret_3097069_1_a_2819804.pdf",
+   "read_on": "2026-12-30"
+  },
+  "mal": {
+   "publisher": "Øygarden kommune",
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030, økonomisk utvikling",
+   "url": "https://pub.framsikt.net/2027/oygarden/bm-2027-okonomiplan_2027#/generic/summary/prfrev",
+   "read_on": "2026-12-30"
+  },
+  "inv": {
+   "publisher": "Øygarden kommune",
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030, investeringer",
+   "url": "https://pub.framsikt.net/2027/oygarden/bm-2027-okonomiplan_2027#/generic/summary/investmentplan",
+   "read_on": "2026-12-30"
+  },
+  "tall": {
+   "publisher": "Øygarden kommune",
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030, hovedtall",
+   "url": "https://pub.framsikt.net/2027/oygarden/bm-2027-okonomiplan_2027#/generic/summary/budsum",
+   "read_on": "2026-12-30"
+  },
+  "helse": {
+   "publisher": "Øygarden kommune",
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030, helse og velferd",
+   "url": "https://pub.framsikt.net/2027/oygarden/bm-2027-okonomiplan_2027#/budsa/orgstructuremain/30",
+   "read_on": "2026-12-30"
+  },
+  "oppv": {
+   "publisher": "Øygarden kommune",
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030, oppvekst",
+   "url": "https://pub.framsikt.net/2027/oygarden/bm-2027-okonomiplan_2027#/budsa/orgstructuremain/40",
+   "read_on": "2026-12-30"
+  },
+  "skole": {
+   "publisher": "Øygarden kommune",
+   "title": "Øker rammen for ny skole og hall på vestsiden, kommunestyret 5. november 2026",
+   "url": "https://www.oygarden.kommune.no/aktuelt/aukar-ramma-for-ny-skule-og-hall-pa-vestsida-til-330-millionar.95112.aspx",
+   "read_on": "2026-12-30"
+  },
+  "skole0": {
+   "publisher": "Øygarden kommune",
+   "title": "Kommunedirektørens forslag om ny skole og hall på vestsiden",
+   "url": "https://www.oygarden.kommune.no/aktuelt/foreslar-a-auka-ramma-for-ny-skule-og-hall-pa-vestsida-til-330-millionar.94947.aspx",
+   "read_on": "2026-12-30"
+  },
+  "hav": {
+   "publisher": "Øygarden kommune",
+   "title": "Utbetalingen fra Havbruksfondet i 2026",
+   "url": "https://www.oygarden.kommune.no/aktuelt/oygarden-far-24-3-millionar-fra-havbruksfondet.95693.aspx",
+   "read_on": "2026-12-30"
+  },
+  "amb": {
+   "publisher": "Øygarden kommune",
+   "title": "Kommunens svar på vedtaket om ambulanser i Øygarden",
+   "url": "https://www.oygarden.kommune.no/aktuelt/aksepterer-ikkje-redusert-ambulanseberedskap.95937.aspx",
+   "read_on": "2026-12-30"
+  },
+  "sotra": {
+   "publisher": "Øygarden kommune",
+   "title": "Krever åpningsdato for Sotrasambandet",
+   "url": "https://www.oygarden.kommune.no/aktuelt/krev-opningsdato-for-sotrasambandet.95657.aspx",
+   "read_on": "2026-12-30"
+  },
+  "dig": {
+   "publisher": "Øygarden kommune",
+   "title": "Digital hjemmesykepleie i Øygarden",
+   "url": "https://www.oygarden.kommune.no/aktuelt/anders-er-glad-for-digital-heimesjukepleie.95375.aspx",
+   "read_on": "2026-12-30"
+  },
+  "syk": {
+   "publisher": "Øygarden kommune",
+   "title": "Kvartalsrapport for 3. kvartal 2026, sykefravær",
+   "url": "https://pub.framsikt.net/2026/oygarden/mr-202609-kvartalsrapport_3_2026#/generic/summary/fb072cf0-bdfe-47dc-8b08-666b8ada86e1-cn",
+   "read_on": "2026-12-30"
+  }
+ }
+}

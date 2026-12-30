@@ -1,9 +1,9 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
-  "read": "kommunedirektørens budsjettframlegg og formannskapets innstilling til budsjett og økonomiplan",
-  "dated": "2026-12-03"
+  "read": "kommunedirektørens budsjettframlegg og budsjettet fra flertallet i formannskapet",
+  "dated": null
  },
  "written_on": "2026-12-30",
  "generated_by": {
@@ -12,46 +12,50 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Budsjettforslaget for 2027 bruker av et pensjonsfond som kan være nesten tomt i 2030.",
+  "text": "Budsjettforslaget bruker av et pensjonsfond som nesten tømmes til 2030 uten ny avkastning.",
   "facts": [
    "b-premie",
-   "b-saldo",
-   "b-innst"
+   "b-saldo"
   ]
  },
  "summary": [
   {
    "kind": "fakta",
-   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Det var {key:net_operating_result:2025} prosent i 2025, etter {key:net_operating_result:2024} prosent i 2024. Landet lå på {land:net_operating_result:2025} prosent.",
+   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Det var {key:net_operating_result:2025} prosent i 2025, etter {key:net_operating_result:2024} i 2024. Landet lå på {land:net_operating_result:2025}. Resultatet i 2025 var i stor grad påvirket av enkeltposter, skriver kommunedirektøren. Forslaget ligger under kommunens eget mål hvert år til 2030.",
    "facts": [
     "key:net_operating_result:2025",
     "key:net_operating_result:2024",
-    "land:net_operating_result:2025"
+    "land:net_operating_result:2025",
+    "b-enkelt",
+    "b-mal"
    ]
   },
   {
    "kind": "fakta",
-   "text": "Kommunedirektøren foreslo å bruke mer av premiefondet enn planlagt. Det er penger som kan betale pensjonspremie. Formannskapets innstilling har samme bruk i 2027. Kommunedirektøren regner med at fondet er nesten tomt ved utgangen av 2030, før ny avkastning.",
+   "text": "Kommunedirektøren foreslo å bruke mer av premiefondet enn planlagt. Det er penger som kan betale pensjonspremie. Flertallet i formannskapet har samme bruk i 2027 i sitt budsjett. Kommunedirektøren regner med at fondet er nesten tomt ved utgangen av 2030, før ny avkastning.",
    "facts": [
     "b-premie",
     "b-saldo",
-    "b-innst"
+    "b-innst",
+    "b-varig",
+    "b-flertall"
    ]
   },
   {
    "kind": "fakta",
-   "text": "Pleie og omsorg fikk mer penger i forslaget, fordi behovet øker og sparingen tar lengre tid enn planlagt.",
+   "text": "Kommunedirektøren foreslo mer penger til pleie og omsorg. Begrunnelsen er at behovet øker, og at de største gevinstene av omstillingen ikke er hentet ut.",
    "facts": [
     "b-omsorg"
    ]
   },
   {
    "kind": "analyse",
-   "text": "Dere må velge hvordan driften skal klare seg uten fondet, hvor barna skal gå på skole og i barnehage, og hvordan flere eldre skal få hjelp.",
+   "text": "Dere må velge hvordan driften skal klare seg med mindre fra fondet, hvor barna skal gå på skole og i barnehage, og hvordan dere skal hjelpe flere eldre, som SSB venter.",
    "facts": [
     "b-saldo",
     "o-struktur",
-    "pop:80+:2030"
+    "pop:80+:2030",
+    "pop:80+:2026"
    ]
   }
  ],
@@ -71,7 +75,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Pengene kan brukes én gang. Uten nok avkastning må dere finne andre penger eller lavere utgifter etter 2030.",
+    "text": "Uten nok avkastning må dere finne andre penger eller lavere utgifter etter 2030.",
     "facts": [
      "b-saldo",
      "b-varig"
@@ -92,7 +96,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "SSB venter {diff:6-15:2026:2030} færre barn i grunnskolealder fra 2026 til 2030, men {diff:1-5:2026:2030} flere i barnehagealder. Færre elever gir ikke like mye lavere utgifter.",
+    "text": "SSB venter {diff:6-15:2026:2030} færre barn i grunnskolealder fra 2026 til 2030, men {diff:1-5:2026:2030} flere i barnehagealder. Kommunen skriver at færre elever ikke automatisk gir tilsvarende lavere utgifter.",
     "facts": [
      "diff:6-15:2026:2030",
      "diff:1-5:2026:2030",
@@ -115,7 +119,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Bjørnafjorden og Samnanger deler legevakt. Avklar hva en flytting vil bety for reisevei, vakter og fastleger, og om dere vil svare.",
+    "text": "Bjørnafjorden og Samnanger deler legevakt. Avklar hva en flytting kan bety for reisevei og vakter, og om dere vil svare.",
     "facts": [
      "l-legevakt",
      "nou12"
@@ -135,7 +139,7 @@
    ]
   },
   {
-   "title": "Gjelden øker igjen mens renten er høy",
+   "title": "Forslaget gir mer gjeld mens renten er høy",
    "kind": "analyse",
    "text": "Netto renter tok {key:net_interest:2025} prosent av inntektene i 2025, mot {land:net_interest:2025} i landet. Kommunedirektøren venter at lånegjelden vokser hvert år fram til 2030, blant annet for å bygge barnehage. Renten er også satt høyere enn i forrige plan.",
    "facts": [
@@ -147,9 +151,9 @@
    ]
   },
   {
-   "title": "Penger til vann, men planen venter",
+   "title": "Vannledningene fornyes ikke i takt med landet",
    "kind": "analyse",
-   "text": "Andelen vannledninger som ble fornyet, var null i 2025, ifølge SSB. Forslaget har penger til vannprosjekter hvert år. Arbeidet med å oppdatere hovedplanen er satt på vent på grunn av kapasiteten.",
+   "text": "Andelen vannledninger som ble fornyet, var null i 2025, ifølge SSB. Forslaget har penger til vannprosjekter hvert år. Arbeidet med å oppdatere hovedplanen er satt på vent på grunn av kapasiteten, og skal tas opp igjen i 2027.",
    "facts": [
     "vannror",
     "i-vann",
@@ -159,14 +163,15 @@
  ],
  "decisions": [
   {
-   "title": "Hvordan skal driften klare seg uten pensjonsfondet?",
+   "title": "Hvordan skal driften klare seg med mindre fra pensjonsfondet?",
    "when": "Budsjettet for 2028",
    "why": {
     "kind": "analyse",
-    "text": "Kommunedirektøren regner med at fondet er nesten tomt i 2030, før ny avkastning. Formannskapets innstilling har ikke eiendomsskatt.",
+    "text": "I kommunedirektørens beregning er fondet nesten tomt i 2030 uten ny avkastning. Flertallet i formannskapet har ikke eiendomsskatt i sitt budsjett.",
     "facts": [
      "b-saldo",
-     "p-skatt"
+     "p-skatt",
+     "b-flertall"
     ]
    },
    "options": [
@@ -207,7 +212,7 @@
      "field": "Skole",
      "title": "Samle elevene på færre skoler",
      "gives": "Kan gi større fagmiljø og lavere utgifter per elev.",
-     "costs": "Noen barn får lengre skolevei, og bygda mister et møtested.",
+     "costs": "Noen barn kan få lengre skolevei, og bygder kan miste et møtested.",
      "facts": [
       "o-minst",
       "o-elev"
@@ -217,20 +222,10 @@
      "field": "Lokalsamfunn",
      "title": "Behold små skoler, og la skole og barnehage dele bygg og ansatte",
      "gives": "Kan bevare tilbudet i bygdene og gi ansatte større stillinger.",
-     "costs": "Utgiftene per barn kan fortsatt bli høye, og få elever gir et sårbart fagmiljø.",
+     "costs": "Utgiftene per barn kan fortsatt bli høye, og få elever kan gi et sårbart fagmiljø.",
      "facts": [
       "o-minst",
       "o-elev"
-     ]
-    },
-    {
-     "field": "Bygg",
-     "title": "Bygg barnehagen i trinn",
-     "gives": "Kan passe lånet til hvor mange barn som faktisk kommer.",
-     "costs": "Kan bli dyrere samlet, og barna får en lengre byggetid.",
-     "facts": [
-      "i-barnehage",
-      "b-barnehagelan"
      ]
     }
    ]
@@ -240,7 +235,7 @@
    "when": "2027",
    "why": {
     "kind": "analyse",
-    "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Kommunen har vansker med å få tak i fagfolk.",
+    "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Kommunen skriver at enheter på Fusa-siden har store vansker med å rekruttere.",
     "facts": [
      "pop:80+:2030",
      "pop:80+:2026",
@@ -261,10 +256,11 @@
      "field": "Bolig",
      "title": "Lag omsorgsboliger i gamle Os sjukeheim",
      "gives": "Kan gi et tilbud mellom eget hjem og sykehjem.",
-     "costs": "Krever lån når gjelden alt øker. Formannskapets innstilling ber først om et konsept.",
+     "costs": "Kan kreve lån når gjelden alt øker. Flertallet i formannskapet ber først om et konsept.",
      "facts": [
       "p-os",
-      "b-gjeld"
+      "b-gjeld",
+      "b-flertall"
      ]
     },
     {
@@ -281,9 +277,9 @@
   }
  ],
  "unsure": [
-  "Kommunestyret skulle vedta budsjettet 17. desember 2026. Vi har ikke funnet vedtaket på kommunens nettsider. Teksten bygger på forslaget og innstillingen, og beløp kan være endret.",
-  "Vi har ikke funnet forslaget om skoler og barnehager. Vi vet derfor ikke hvilke steder det gjelder, eller om det er sendt på høring.",
-  "Beregningen av pensjonsfondet tar ikke med ny avkastning. De siste årene har fondet fått tilført mer enn det som ble brukt."
+  "Kommunestyret skulle vedta budsjettet 17. desember 2026. Vi har ikke funnet vedtaket på kommunens nettsider. Beløp kan være endret. Vi har trolig lest den oppdaterte av to utgaver av flertallets budsjett.",
+  "Vi har ikke funnet forslaget om skoler og barnehager. Vi vet ikke hvilke steder det gjelder, eller om det er sendt på høring.",
+  "Kommunedirektøren skriver at pensjonsfondet har fått tilført mer enn det som ble brukt, særlig de to siste årene før forslaget."
  ],
  "own_facts": {
   "b-premie": {
@@ -304,14 +300,15 @@
   },
   "b-varig": {
    "source": "status",
-   "statement": "Kommunedirektøren skriver at utgiftene bør dekkes av ordinære, varige inntekter.",
+   "statement": "Kommunedirektøren skriver at utgiftene bør dekkes av ordinære, varige inntekter. Premiefondet ligger hos pensjonsleverandørene og kan brukes når kommunen betaler pensjonspremie.",
    "quotes": [
-    "Likevel bør kommunen ha som mål at utgiftene skal dekkast av ordinære, varige inntekter."
+    "Likevel bør kommunen ha som mål at utgiftene skal dekkast av ordinære, varige inntekter.",
+    "Dette er fond som ligg hos pensjonsleverandørane, men som kommunen kan nytte i samband med betaling av pensjonspremie."
    ]
   },
   "b-innst": {
    "source": "fsk",
-   "statement": "Formannskapets innstilling bygger på budsjettet fra FrP, H, KrF, INP og en uavhengig. Det bruker like mye av premiefondet i 2027 som kommunedirektøren foreslo.",
+   "statement": "Budsjettet fra FrP, H, KrF, INP og en uavhengig bruker like mye av premiefondet i 2027 som kommunedirektøren foreslo.",
    "quotes": [
     "Bruk av premiefond på 65,3 mill kr i tråd med kommunedirektøren sitt framlegg"
    ]
@@ -387,6 +384,7 @@
    "source": "helse",
    "statement": "Enhetene på Fusa-siden har store vansker med å rekruttere, også etter egne tiltak.",
    "quotes": [
+    "er det etablert ei prøveordning med rekrutteringstiltak særleg retta mot fast tilsette og nytilsette ved einingar med rekrutteringsutfordringar på Fusa-sida frå 1.7.",
     "Til trass for tiltaka, opplever einingane framleis store rekrutteringsutfordringar."
    ]
   },
@@ -430,21 +428,21 @@
   },
   "p-skatt": {
    "source": "fsk",
-   "statement": "Budsjettet som ble formannskapets innstilling, har ikke eiendomsskatt.",
+   "statement": "Budsjettet fra flertallet i formannskapet har ikke eiendomsskatt.",
    "quotes": [
     "Eit brutto driftsbudsjett på vel 2,82 milliardar kroner i 2027 gjer rom for gode tenester til innbyggjarane i Bjørnafjorden, og det utan eigedomsskatt."
    ]
   },
   "p-salg": {
    "source": "fsk",
-   "statement": "Budsjettet som ble formannskapets innstilling, vil fortsatt selge bygninger kommunen ikke trenger til egne tjenester.",
+   "statement": "Budsjettet fra flertallet i formannskapet vil fortsatt selge bygninger kommunen ikke trenger til egne tjenester.",
    "quotes": [
     "Det er framleis eit mål om å selja eigedom og bygningar som kommunen ikkje skal nytta i eigen tenesteproduksjon"
    ]
   },
   "p-os": {
    "source": "fsk",
-   "statement": "Budsjettet som ble formannskapets innstilling, ber om et nytt konsept i 2027 for å sette i stand gamle Os sjukeheim. Omsorgsboliger skal stå sentralt.",
+   "statement": "Budsjettet fra flertallet i formannskapet ber om et nytt konsept i 2027 for å sette i stand gamle Os sjukeheim. Omsorgsboliger skal stå sentralt.",
    "quotes": [
     "ber om at det i 2027 vert utarbeida eit oppdatert konsept for rehabilitering av gamle Os sjukeheim. Hovudfokus skal liggja på Omsorg+ / omsorgsbustader på ulike trinn i bustadtrappa."
    ]
@@ -454,6 +452,29 @@
    "statement": "Samnanger og Bjørnafjorden har felles legevakt.",
    "quotes": [
     "Legevakta er ei interkommunal legevaktteneste for kommunane Samnanger og Bjørnafjorden."
+   ]
+  },
+  "b-enkelt": {
+   "source": "status",
+   "statement": "Kommunedirektøren skriver at resultatet for 2025 i stor grad er påvirket av enkeltposter, og ikke alene viser at økonomien er varig bedre.",
+   "quotes": [
+    "Resultatet er i stor grad påverka av enkeltpostar og gir ikkje åleine grunnlag for å konkludere med at den økonomiske situasjonen er varig betra."
+   ]
+  },
+  "b-mal": {
+   "source": "status",
+   "statement": "Netto driftsresultat i forslaget er lavere enn kommunens eget mål hvert år i 2027–2030.",
+   "quotes": [
+    "Tabellen viser kommunen sine finansielle måltal for økonomiplan perioden FINANSIELLE MÅLTAL ØKONOMIPLAN 2027 - 2030 | År 2027 | År 2028 | År 2029 | År 2030 | Mål",
+    "Korrigert netto driftsresultat i % av driftsinntekter | 1,1 % | 1,4 % | 1,4 % | 1,4 % | 1,5%"
+   ]
+  },
+  "b-flertall": {
+   "source": "side",
+   "statement": "Budsjettet fra FrP, H, KrF, INP og en uavhengig fikk flertall i formannskapet 3. desember 2026.",
+   "quotes": [
+    "Behandling i formannskapet 3. desember 2026:",
+    "Budsjettframlegget frå FrP, H, KrF, INP og U fekk såleis fleirtal og blir formannskapet si innstilling til kommunestyret i saka."
    ]
   }
  },
@@ -490,7 +511,7 @@
   },
   "fsk": {
    "publisher": "Bjørnafjorden kommune",
-   "title": "Budsjett 2027 fra FrP, H, KrF, INP og uavhengig, formannskapets innstilling",
+   "title": "Budsjett 2027 fra FrP, H, KrF, INP og uavhengig, flertallet i formannskapet",
    "url": "https://www.bjornafjorden.kommune.no/_f/p1/i62306ae2-68be-42ce-a538-7c4589c48d11/budsjett-2027-frphkrfinpuavh-161227.pdf",
    "read_on": "2026-12-30"
   },
@@ -498,6 +519,12 @@
    "publisher": "Samnanger kommune",
    "title": "Bjørnafjorden og Samnanger legevakt",
    "url": "https://www.samnanger.kommune.no/artikkel/bjoernafjorden-og-samnanger-legevakt",
+   "read_on": "2026-12-30"
+  },
+  "side": {
+   "publisher": "Bjørnafjorden kommune",
+   "title": "Budsjett og økonomiplan, behandlingen i formannskapet 3. desember 2026",
+   "url": "https://bjornafjorden.kommune.no/politikk-og-organisasjon/okonomi-og-rapportering/budsjett-og-okonomiplan/",
    "read_on": "2026-12-30"
   }
  }
