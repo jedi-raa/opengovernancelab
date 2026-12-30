@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT / "scripts" / "kommune_briefs"))
 import asking  # noqa: E402
 import brief  # noqa: E402
 import national_facts  # noqa: E402
+from ogl_publish.kommunebrief import saving_words  # noqa: E402
 
 DRAFTS = sorted((ROOT / "scripts" / "kommune_briefs" / "drafts").glob("*.json"))
 
@@ -87,6 +88,23 @@ def test_every_draft_that_has_been_judged_says_what_it_rests_on():
         draft = json.loads(path.read_text("utf-8"))
         if draft["state"] != "unread":
             assert (draft["rests_on"] == "council") is (draft.get("council_unread") is None), path.stem
+
+
+def test_no_summary_on_the_portal_calls_a_lower_figure_a_saving():   # AGENTS.md rule 5, issue #1445
+    lines = [line for line in map(json.loads, brief.LINES.read_text("utf-8").splitlines()) if line["kind"] == "kommune_brief"]
+    assert lines and not {line["region_code"]: said for line in lines if (said := saving_words(line))}
+
+
+@pytest.mark.parametrize("text", ["Innsparingen blir større.", "Sparekravet øker.", "Skolen skal spare.", "Planen gir en besparelse.", "All sparing er strøket.", "Dere sparer tid."])
+def test_the_word_for_a_saving_is_a_fault_outside_a_quote_and_not_inside_one(text):
+    assert "never called a saving" in said_of(text)[0]
+    assert "never called a saving" not in said_of(f"Kommunen kaller det «{text}»")[0]
+
+
+def test_a_saving_is_looked_for_in_a_facts_statement_and_not_in_the_sources_words_or_a_banks_name():
+    facts = {"x": {"statement": "Innsparingen øker.", "quotes": ["spare penger"]}}
+    assert saving_words({"facts": facts}) == ["Innsparingen: Innsparingen øker."]
+    assert not saving_words({"facts": {"x": {"statement": "SpareBank 1 gir utbytte av oppsparte midler.", "passages": ["innsparing"]}}})
 
 
 def test_a_kommune_in_robek_is_told_so():

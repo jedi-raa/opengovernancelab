@@ -42,7 +42,7 @@ sys.path[:0] = [str(ROOT / "core" / "publish"), str(ROOT / "core" / "ontology"),
 import asking  # noqa: E402
 import framsikt  # noqa: E402
 from ogl_publish.decisionsheet import LONGEST_PASSAGE, PASSAGES, SHORTEST_PASSAGE, are_passages  # noqa: E402
-from ogl_publish.kommunebrief import Figures, check, fact_ids, fingerprint  # noqa: E402
+from ogl_publish.kommunebrief import Figures, check, fact_ids, fingerprint, saving_words  # noqa: E402
 
 SITE = os.environ.get("OGL_SITE", "https://forvaltningstvilling.no")
 WORK = Path(os.environ.get("OGL_WORK") or Path(tempfile.gettempdir()) / "kommune-briefs")
@@ -456,6 +456,9 @@ def author_faults(draft: Mapping[str, Any], robek: Mapping[str, Any]) -> tuple[l
         faults.append('council_unread is missing: {"read": "what was read in its place, in words", "dated": "2026-11-24" or null}, or read and dated both null when no budget was read')
     elif rests != "council" and (draft["council_unread"].get("read") is None) != (rests == "none"):
         faults.append('council_unread: read is null when, and only when, rests_on is "none"')
+    ours = {k: draft[k] for k in ("headline", "summary", "changes", "patterns", "decisions", "unsure")}
+    faults += [f"a lower figure is never called a saving; say «kutt» or «reduksjon», or quote the source inside «»: {s}"
+               for s in saving_words({**ours, "facts": draft["own_facts"], "council_unread": draft.get("council_unread")})]
     everything = " ".join(t for _, _, t, _ in said)
     if robek.get("listed") and "ROBEK" not in everything:
         faults.append("the kommune is in ROBEK and the text does not say so: name the fact robek")

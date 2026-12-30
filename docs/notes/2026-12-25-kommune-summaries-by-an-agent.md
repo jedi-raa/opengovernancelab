@@ -106,7 +106,7 @@ No proposal is told as decided.
 
 ### Words
 
-Plain bokmål, "dere", short sentences, no jargon, no dash as punctuation. "Netto driftsresultat" is explained the first time ("det som er igjen når drift, renter og avdrag er betalt"). The headline is true of this kommune and hardly of any other. The finished summaries in `core/publish/drafts/model_drafts.jsonl` for 5001 and 4647 are the examples to follow.
+Plain bokmål, "dere", short sentences, no jargon, no dash as punctuation. "Netto driftsresultat" is explained the first time ("det som er igjen når drift, renter og avdrag er betalt"). **A lower figure is never called a saving** (AGENTS.md rule 5): write «kutt», «reduksjon», «lavere ramme» or «mindre penger til …», also in a fact's `statement`. The kommune's own word («innsparing») may stand only inside «», where the fact's link leads to it. `check` and a test find the word. The headline is true of this kommune and hardly of any other. The finished summaries in `core/publish/drafts/model_drafts.jsonl` for 5001 and 4647 are the examples to follow.
 
 ## 4. The faults that were found, so look for these
 
