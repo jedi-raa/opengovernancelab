@@ -1,16 +1,15 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "council",
  "written_on": "2026-12-30",
  "headline": {
   "kind": "analyse",
-  "text": "Reservene gir dere tid til å legge om. I 2027 må skoler, omsorg og bygg få en varig løsning.",
+  "text": "Reserven gir dere tid til å legge om. Sykehjemsplasser går ut, og skolene skal gjennomgås.",
   "facts": [
    "q-fond",
    "q-tid",
-   "q-sak",
    "q-sorb",
-   "q-invplan"
+   "q-sak"
   ]
  },
  "summary": [
@@ -24,26 +23,26 @@
   },
   {
    "kind": "fakta",
-   "text": "Om lag syttifem millioner kroner hentes fra disposisjonsfondet, kommunens reserve, i 2027. Målet er at omstillingen skal gå over lengre tid.",
+   "text": "Om lag syttifem millioner kroner hentes fra disposisjonsfondet, kommunens reserve, i 2027. Målet er at omstillingen skal gå over lengre tid. Flertallet beholdt bunnfradraget i eiendomsskatten. Skatten gir da nesten seksten millioner kroner mindre i året enn kommunedirektøren foreslo.",
    "facts": [
     "q-fond",
-    "q-tid"
+    "q-tid",
+    "q-bunn"
    ]
   },
   {
    "kind": "analyse",
-   "text": "Femten sykehjemsplasser går ut, og alle skolene skal gjennomgås. Dere må velge før reserven er brukt ned. Kommunedirektøren ventet at den er under kommunens mål i 2029.",
+   "text": "Reserven krymper mens dere legger om. I forslaget sitt ventet kommunedirektøren at den er under kommunens mål i 2029.",
    "facts": [
-    "q-sorb",
-    "q-sak",
-    "q-dfond"
+    "q-dfond",
+    "q-fond"
    ]
   }
  ],
  "changes": [
   {
    "title": "Femten sykehjemsplasser i Sørbyen legges ned",
-   "when": "2027",
+   "when": "I budsjettet for 2027",
    "status": "vedtatt",
    "until": null,
    "fact": {
@@ -78,7 +77,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Det er vurdert å spare om lag en million kroner i 2028. Kommunedirektøren regnet med om lag fem millioner i året ved nedlegging. Forskjellen må dekkes et annet sted.",
+    "text": "Felles ledelse er vurdert å spare om lag en million kroner i 2028. Kommunedirektøren regnet med om lag fem millioner i året ved nedlegging.",
     "facts": [
      "q-lspar",
      "q-lned"
@@ -109,9 +108,9 @@
  ],
  "patterns": [
   {
-   "title": "Færre plasser mens flere blir gamle",
+   "title": "Færre sykehjemsplasser mens SSB venter flere eldre",
    "kind": "analyse",
-   "text": "SSB venter {diff:80+:2026:2030} flere innbyggere på 80 år og eldre i 2030. Andelen i den alderen som bor på institusjon, var lavere enn i landet i 2025. Nå går femten plasser til ut, og et nytt omsorgssenter i sentrum skyves ut i tid.",
+   "text": "SSB venter {diff:80+:2026:2030} flere innbyggere på 80 år og eldre i 2030. Andelen i den alderen som bor på institusjon, var lavere enn i landet i 2025. Nå går femten plasser til ut, og et nytt omsorgssenter i sentrum skyves ut i tid. Flertallet viser til svar det har fått om kapasitet og behov.",
    "facts": [
     "diff:80+:2026:2030",
     "inst",
@@ -120,9 +119,9 @@
    ]
   },
   {
-   "title": "Færre elever, men kostbare skolebygg",
+   "title": "SSB venter færre elever, men skolebygg koster",
    "kind": "analyse",
-   "text": "SSB venter {diff:6-15:2026:2030} færre barn i alderen seks til femten år i 2030. Kommunedirektøren skriver at flere bygg trenger vedlikehold. Samtidig er det foreslått sju hundre og femti millioner kroner til ny ungdomsskole i Hunndalen. Gjennomgangen av skolene bør se elevtall, vedlikehold og nybygg samlet.",
+   "text": "SSB venter {diff:6-15:2026:2030} færre barn i alderen seks til femten år i 2030. Kommunedirektøren skriver at flere bygg trenger vedlikehold. Kommunedirektørens forslag hadde også sju hundre og femti millioner kroner til ny ungdomsskole i Hunndalen. Gjennomgangen av skolene bør se elevtall, vedlikehold og nybygg samlet.",
    "facts": [
     "diff:6-15:2026:2030",
     "q-vedl",
@@ -133,7 +132,7 @@
   {
    "title": "Gjelden har to regninger",
    "kind": "analyse",
-   "text": "Kommunedirektøren regnet med gjeld på over hundre og sytti prosent av driftsinntektene i 2030. Målet er under åtti. Om lag førtito prosent av gjelden kan gjelde tjenester som gebyrene betaler. Resten konkurrerer med skole og omsorg. Det flertallet utsetter på Rambekk, gjelder gebyrdelen.",
+   "text": "Kommunedirektøren regnet med gjeld på over hundre og sytti prosent av driftsinntektene i 2030. Målet er under åtti. Om lag førtito prosent av gjelden kan gjelde tjenester som gebyrene betaler. Renter og avdrag på resten tar av de samme pengene som skole og omsorg. Det flertallet utsetter på Rambekk, gjelder gebyrdelen.",
    "facts": [
     "q-gjeld",
     "q-selvk",
@@ -144,11 +143,11 @@
  ],
  "decisions": [
   {
-   "title": "Hvordan skal skolene se ut når elevtallet faller?",
+   "title": "Hvordan skal skolene se ut hvis elevtallet faller?",
    "when": "Tidlig i 2027",
    "why": {
     "kind": "analyse",
-    "text": "Kommunestyret har bestilt en gjennomgang av alle skolene. Kommunedirektørens forslag regnet med å spare fem millioner kroner i året fra 2029 på færre enheter i sentrumsområdet.",
+    "text": "Kommunestyret har bestilt en gjennomgang av alle skolene. Kommunedirektørens forslag regnet med å spare fem millioner kroner i året fra 2029 på færre barnehager eller skoler i sentrumsområdet.",
     "facts": [
      "q-sak",
      "q-sent"
@@ -159,7 +158,7 @@
      "field": "Skolestruktur",
      "title": "Samle elever på færre skoler",
      "gives": "Kan gi større fagmiljøer og færre bygg å vedlikeholde.",
-     "costs": "Noen får lengre skolevei, og bygda eller bydelen mister en møteplass.",
+     "costs": "Noen kan få lengre skolevei, og bygda eller bydelen kan miste en møteplass.",
      "facts": [
       "q-sak",
       "q-vedl"
@@ -168,7 +167,7 @@
     {
      "field": "Ledelse",
      "title": "Behold skolene, men del ledelse og lærere",
-     "gives": "Elevene kan bli der de bor.",
+     "gives": "Elevene kan fortsatt gå på skole der de bor.",
      "costs": "Sparer mindre, og byggene må fortsatt vedlikeholdes.",
      "facts": [
       "q-lund",
@@ -183,7 +182,7 @@
    "when": "Før plassene stenges i 2027",
    "why": {
     "kind": "analyse",
-    "text": "Hjemmetjenesten får ingen styrking i 2027. Høsten 2027 skal sektoren også innføre ny pasientjournal.",
+    "text": "Flertallets nye penger til årsverk i hjemmetjenesten kommer først i 2028. Høsten 2027 skal sektoren også innføre ny pasientjournal.",
     "facts": [
      "q-styrk",
      "q-sensor"
@@ -226,7 +225,7 @@
    "when": "Når investeringsplanen revideres",
    "why": {
     "kind": "analyse",
-    "text": "Kommunestyret har bedt om en plan som prioriterer mellom prosjektene. Gjelden er foreslått å bli over det dobbelte av målet i 2030.",
+    "text": "Kommunestyret har bedt om en plan som prioriterer mellom prosjektene. Kommunedirektøren ventet med sitt forslag at gjelden blir over det dobbelte av målet i 2030.",
     "facts": [
      "q-invplan",
      "q-gjeld"
@@ -342,7 +341,7 @@
   },
   "q-sent": {
    "source": "g-opp",
-   "statement": "Kommunedirektørens forslag regner med fem millioner kroner i året fra 2029 på færre enheter for barnehage og skole i sentrumsområdet.",
+   "statement": "Kommunedirektørens forslag regner med å spare fem millioner kroner i året fra 2029 på færre enheter for barnehage og skole i sentrumsområdet.",
    "quotes": [
     "Beskrivelse tiltak | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
     "Oppvekst - redusere antall enheter barnehager /skole i sentrumsområdetLenke åpnes i sprettoppvindu | 0 | 0 | -5 000 | -5 000"
@@ -425,16 +424,26 @@
   },
   "q-selvk": {
    "source": "g-utv",
-   "statement": "Om lag førtito prosent av gjelden kan gjelde vann, avløp og andre tjenester som gebyrene betaler.",
+   "statement": "Kommunedirektøren skriver at om lag førtito prosent av gjelden kan gjelde vann, avløp og andre tjenester som gebyrene betaler. Resten belaster kommunens frie inntekter.",
    "quotes": [
-    "Av netto lånegjeld kan selvkostandelen utgjøre om lag 42 prosent."
+    "Av netto lånegjeld kan selvkostandelen utgjøre om lag 42 prosent.",
+    "Det er særlig viktig å begrense veksten i den delen av gjelden hvor renter og avdrag må dekkes av kommunens frie inntekter."
    ]
   },
   "q-oms": {
    "source": "g-ps",
-   "statement": "Flertallet skyver pengene til et nytt helse- og omsorgssenter i sentrum lenger ut i tid.",
+   "statement": "Flertallet skyver pengene til et nytt helse- og omsorgssenter i sentrum lenger ut i tid. Det viser til svar det har fått om kapasitet og behov.",
    "quotes": [
     "Vi har også forskjøvet de midlene som er avsatt til et nytt helse og omsorsgssenter ut i investeringsplanen i tråd med hva vi har fått til svar om kapasitet og fremtidig behov for institusjonsplasser i sentrum."
+   ]
+  },
+  "q-bunn": {
+   "source": "g-ps",
+   "statement": "Flertallet beholder bunnfradraget i eiendomsskatten. Inntekten fra skatten er nesten seksten millioner kroner lavere i året enn i kommunedirektørens forslag.",
+   "quotes": [
+    "Samarbeidspartiene har også funnet rom til å beholde bunnfradraget på eiendomsskatt.",
+    "Innstilling\tEndring\tMitt forslag\tInnstilling\tEndring\tMitt forslag\tInnstilling\tEndring\tMitt forslag\tInnstilling\tEndring\tMitt forslag",
+    "Eiendomsskatt\t-137 000\t15 800\t-121 200\t-138 000\t15 800\t-122 200\t-162 000\t15 800\t-146 200\t-162 000\t15 800\t-146 200"
    ]
   }
  },

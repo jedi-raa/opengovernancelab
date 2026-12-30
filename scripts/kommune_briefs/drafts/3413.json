@@ -1,0 +1,451 @@
+{
+ "state": "unread",
+ "rests_on": "none",
+ "council_unread": {
+  "read": null,
+  "dated": null
+ },
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Driften har gått i minus tre år på rad. Nå kan Stange bli vertskommune for ny legevakt.",
+  "facts": [
+   "key:net_operating_result:2023",
+   "key:net_operating_result:2024",
+   "key:net_operating_result:2025",
+   "g-vert",
+   "g-vakt"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, var {key:net_operating_result:2023} prosent av inntektene i 2023, {key:net_operating_result:2024} i 2024 og {key:net_operating_result:2025} i 2025. Landet hadde {land:net_operating_result:2025} prosent i 2025.",
+   "facts": [
+    "key:net_operating_result:2023",
+    "key:net_operating_result:2024",
+    "key:net_operating_result:2025",
+    "land:net_operating_result:2025"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Reserven krymper. Disposisjonsfondet, kommunens sparepenger, gikk fra {key:free_reserve:2023} prosent av inntektene i 2023 til {key:free_reserve:2025} i 2025. Det er fortsatt mer enn landets {land:free_reserve:2025}.",
+   "facts": [
+    "key:free_reserve:2023",
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "key:net_operating_result:2023",
+    "key:net_operating_result:2024",
+    "key:net_operating_result:2025"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "SSB venter {diff:80+:2026:2030} flere innbyggere på 80 år og eldre i 2030, og {diff:6-15:2026:2030} færre barn fra 6 til 15 år. Behovet kan flytte seg fra skole til omsorg.",
+   "facts": [
+    "diff:80+:2026:2030",
+    "diff:6-15:2026:2030"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Stange kan få ansvaret for legevakta",
+   "when": "Byggestart satt til første halvår 2027",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Hedmarken legevakt skal leie et nybygg på Åkershagan. Det pågår en prosess for å flytte vertskommunerollen fra Hamar til Stange.",
+    "facts": [
+     "g-vakt",
+     "g-vert"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Ringsaker skriver at fast lønn til legene er betydelig dyrere enn før, og at budsjettene har vært vanskelige å holde. Bli enige om hvem som dekker overforbruk før dere tar over.",
+    "facts": [
+     "g-lonn",
+     "g-vert"
+    ]
+   }
+  },
+  {
+   "title": "To tog i timen til Hamar kommer senere",
+   "when": "Prognosen peker på 2032",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Bane NORs prognose for å bli ferdig med dobbeltsporet peker på 2032. Forsinkelsen gjelder strekningen nord for Ottestad. Samferdselsministeren skrev i mars 2026 at annen bygging gjennom Stange gikk som planlagt.",
+    "facts": [
+     "g-tog"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Stange har satset på Tangen som knutepunkt for kollektivtrafikk. Se om planene der tåler at flere tog lar vente på seg.",
+    "facts": [
+     "g-tangen",
+     "g-togi"
+    ]
+   }
+  },
+  {
+   "title": "Avløpet kan bli dyrere",
+   "when": "Fra rundt 2029 eller 2030",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren i Hamar venter krav om nitrogenrensing hos Hias, og skriver at investeringene kan påvirke gebyrene i Hamar betydelig. Stange er også med i Hias.",
+    "facts": [
+     "g-nitro",
+     "g-hias"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Gebyrene for vann og avløp i Stange var høyere enn i landet i 2025. Be Hias om et anslag for Stange, så innbyggerne får vite det i tide.",
+    "facts": [
+     "gebyr",
+     "vanngebyr",
+     "g-hias",
+     "g-nitro"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Gjelden er langt over grensen kommunen satte",
+   "kind": "analyse",
+   "text": "Kommunens egen grense var litt over halvparten av driftsinntektene. SSB viser {key:net_loan_debt:2025} prosent i 2025. Netto renter tok {key:net_interest:2025} prosent av inntektene, mot {land:net_interest:2025} i landet. Grensen er fra en eldre plan. Avklar om den fortsatt gjelder.",
+   "facts": [
+    "g-maal",
+    "key:net_loan_debt:2025",
+    "key:net_interest:2025",
+    "land:net_interest:2025"
+   ]
+  },
+  {
+   "title": "Beredskap er lite med når store områder planlegges",
+   "kind": "analyse",
+   "text": "Kommunen svarer selv at beredskapskontakten i liten grad er med på risikoanalyser til reguleringsplaner. Samtidig planlegges Sørli industriområde, der Statsforvalteren peker på støy og stor endring i trafikken.",
+   "facts": [
+    "dsb-ku-zoning-ros",
+    "g-sorli",
+    "g-trafikk"
+   ]
+  },
+  {
+   "title": "Flere eldre kan gi mer bruk for teknologi, men mange kjenner ikke reglene",
+   "kind": "analyse",
+   "text": "For hver innbygger på 80 år og eldre er det {per80:2026} innbyggere fra 19 til 66 år i 2026. SSB venter {per80:2030} i 2030. Revisjonen fant i 2025 at en betydelig andel av de ansatte ikke kjente reglene for digital sikkerhet.",
+   "facts": [
+    "per80:2026",
+    "per80:2030",
+    "g-dig"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan får dere pluss i driften uten å tømme reserven?",
+   "when": "I 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Driften har gått i minus tre år på rad. I 2024 skrev revisjonen at planen da ville tappe fondet til langt under kommunens eget mål i 2027. Ved utgangen av 2025 var det {key:free_reserve:2025} prosent, fortsatt over målet.",
+    "facts": [
+     "key:net_operating_result:2023",
+     "key:net_operating_result:2024",
+     "key:net_operating_result:2025",
+     "g-fond",
+     "key:free_reserve:2025"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Sett et gulv for fondet, og en plan for å nå pluss",
+     "gives": "Gjør det klart når kutt må komme, og hvor mye som kan brukes før det.",
+     "costs": "Noen tiltak må tas tidligere, og tjenester kan bli dårligere.",
+     "facts": [
+      "g-fond",
+      "key:free_reserve:2025"
+     ]
+    },
+    {
+     "field": "Omprioritering",
+     "title": "La penger følge barnetallet, og flytt dem til omsorg",
+     "gives": "Omsorg kan få mer uten at budsjettet vokser.",
+     "costs": "Skolene får mindre, også der tallet på klasser er det samme.",
+     "facts": [
+      "diff:6-15:2026:2030",
+      "diff:80+:2026:2030"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Bruk digitalt tilsyn og varsling der det kan spare besøk",
+     "gives": "Kan gi trygghet hjemme og færre faste runder om natta.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler. Ansatte trenger opplæring.",
+     "facts": [
+      "g-dig",
+      "g-dpia",
+      "hjemme"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvilke vilkår skal dere stille for å bli vertskommune for legevakta?",
+   "when": "Før dere tar over",
+   "why": {
+    "kind": "analyse",
+    "text": "Et utvalg anbefaler å flytte ansvaret for legevakt til spesialisthelsetjenesten. Høringsfristen er 2. februar 2027. Stange kan altså overta en oppgave som senere flyttes.",
+    "facts": [
+     "nou12",
+     "nou-frist",
+     "g-vert"
+    ]
+   },
+   "options": [
+    {
+     "field": "Avtale",
+     "title": "Avtal på forhånd hvordan overforbruk og utgang skal deles",
+     "gives": "Kan hindre at Stange står alene med regningen hvis kostnadene øker eller ansvaret flyttes.",
+     "costs": "Forhandlingene tar tid og kan forsinke bygget.",
+     "facts": [
+      "g-lonn",
+      "nou12"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "Gå gjennom vaktplaner og lønn sammen med de andre kommunene",
+     "gives": "Kan gi lavere utgifter og en vakt som er lettere å bemanne.",
+     "costs": "Endringer må avtales med legene, og det kan bli vanskeligere å rekruttere.",
+     "facts": [
+      "g-lonn"
+     ]
+    },
+    {
+     "field": "Organisering",
+     "title": "La Hamar være vertskommune til staten har bestemt seg",
+     "gives": "Stange slipper å bygge opp noe som kan bli flyttet.",
+     "costs": "Hamar må være enig, og legevakta ligger da i en annen kommune enn verten.",
+     "facts": [
+      "g-vert",
+      "nou12"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva må være på plass før Sørli bygges ut?",
+   "when": "Når planforslaget behandles",
+   "why": {
+    "kind": "analyse",
+    "text": "Området kan gi mange arbeidsplasser, men også støy og trafikk.",
+    "facts": [
+     "g-trafikk",
+     "g-sorli"
+    ]
+   },
+   "options": [
+    {
+     "field": "Beredskap",
+     "title": "Ta beredskapskontakten med fra start",
+     "gives": "Farer kan bli oppdaget mens planen ennå er lett å endre.",
+     "costs": "Det tar tid fra andre oppgaver.",
+     "facts": [
+      "dsb-ku-zoning-ros",
+      "g-sorli"
+     ]
+    },
+    {
+     "field": "Trafikk",
+     "title": "Krev at veien er klar før bedriftene åpner",
+     "gives": "Kan skåne boligene for gjennomkjøring.",
+     "costs": "Utbyggingen kan bli dyrere og komme senere.",
+     "facts": [
+      "g-trafikk"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kommunens nettsider er stengt for programmer. Vi har ikke lest budsjettet for 2027 eller kommunestyrets vedtak.",
+  "Målene for gjeld og fond er hentet fra revisjonens vurdering i 2024. De kan være endret siden.",
+  "Vi har ikke funnet om avtalen om nytt legevaktbygg er inngått, eller om planforslaget for Sørli er levert."
+ ],
+ "own_facts": {
+  "g-vakt": {
+   "source": "s-ring",
+   "statement": "Hedmarken legevakt skal leie nybygg på Åkershagan i Stange. Byggestart er satt til første halvår 2027.",
+   "quotes": [
+    "Målet er å inngå en avtale før jul og byggestart er satt til første halvår 2027.",
+    "Kommunestyret vedtok i k.sak 104/2024 at Hedmarken interkommunale legevakt skal leie nye lokaler i Drengestua på Åkershagen i Stange kommune."
+   ]
+  },
+  "g-lonn": {
+   "source": "s-ring",
+   "statement": "Ringsaker skriver at fast lønn til legevaktslegene er betydelig dyrere enn før, og at det har vært vanskelig å drive innenfor budsjettene.",
+   "quotes": [
+    "Erfaringene så langt viser imidlertid at fastlønn som lønnsmodell er betydelig dyrere enn tidligere ordninger basert på honorar og stykkprisfinansiering.",
+    "Det har vist seg vanskelig å drifte legevaktene i henhold til vedtatte budsjetter, og man kan derfor ikke utelukke at nye behov oppstår også i 2027."
+   ]
+  },
+  "g-vert": {
+   "source": "s-ham",
+   "statement": "Det pågår en prosess for å flytte vertskommunerollen for legevakta fra Hamar til Stange.",
+   "quotes": [
+    "Det pågår en prosess for å overføre vertskommunerollen til Stange kommune i forbindelse med etablering av en ny, felles og permanent legevakt lokalisert i Stange."
+   ]
+  },
+  "g-nitro": {
+   "source": "s-inv",
+   "statement": "Kommunedirektøren i Hamar venter krav om nitrogenrensing fra rundt 2029 eller 2030. Hias skal gjøre investeringene, og de kan påvirke gebyrene i Hamar betydelig.",
+   "quotes": [
+    "det vil være behov for å tilpasse kommunens investeringsnivå innenfor VA i lys av de forventede investeringsbehov som vil følge av krav til nitrogenrensing fra rundt 2029/2030. Dette er investeringer som vil gjennomføres av HIAS og dermed ikke treffe Hamar kommunes investeringsportefølje. Men investeringene er pr. i dag anslått til å ligge på et nivå som vil kunne påvirke gebyrutviklingen til innbyggerne i Hamar kommune betydelig."
+   ]
+  },
+  "g-hias": {
+   "source": "s-hias",
+   "statement": "Hias er felles for Hamar, Ringsaker, Stange og Løten.",
+   "quotes": [
+    "felles kommunedelplan for vann og avløp 2014-2023 som har vært et strategisk og sentralt plandokument for vann- og avløpssektoren for Hias IKS og eierkommunene Hamar, Ringsaker, Stange og Løten"
+   ]
+  },
+  "g-tog": {
+   "source": "s-tog",
+   "statement": "Samferdselsministeren skrev i mars 2026 at Bane NORs prognose for å bli ferdig med dobbeltsporet peker på 2032. Forsinkelsen gjelder strekningen nord for Ottestad.",
+   "quotes": [
+    "I januar 2026 ble jeg og departementet orientert om at Bane NOR har landet på en oppdatert prognose for ferdigstilling av dobbeltsporutbyggingen, som dessverre peker på 2032.",
+    "Forsinkelsen er knyttet til bygging av nytt dobbeltspor nord for Ottestad, nærmere bestemt over Åkersvika. Øvrig byggeaktivitet gjennom Stange kommune går som planlagt."
+   ]
+  },
+  "g-togi": {
+   "source": "s-tog",
+   "statement": "To tog i timen til Hamar, mot ett i dag, er forsinket.",
+   "quotes": [
+    "Realiseringen av tilbudsforbedringen på Indre InterCity til Hamar fra ett til to tog i timen i grunnrute, er som representanten sier forsinket."
+   ]
+  },
+  "g-tangen": {
+   "source": "s-tan",
+   "statement": "Stange skrev i 2024 at kommunen satser på Tangen som knutepunkt for kollektivtrafikk.",
+   "quotes": [
+    "satsningsområder, herunder en målrettet satsning på Tangen som kollektivknutepunkt"
+   ]
+  },
+  "g-maal": {
+   "source": "s-rov",
+   "statement": "Kommunens egen grense for netto lånegjeld var litt over halvparten av driftsinntektene. Målet var vedtatt for 2021 til 2024. Revisjonen skrev i 2024 at gjelden ville ligge langt over i 2027.",
+   "quotes": [
+    "Kommunestyret har vedtatt følgende finansielle måltall for økonomiplanperioden 2021-2024:",
+    "Gjeldsgraden, målt som netto lånegjeld i prosent av brutto driftsinntekter, skal ikke overskride 55 %, men vil anslagsvis ligge rundt 98 % i 2027."
+   ]
+  },
+  "g-fond": {
+   "source": "s-rov",
+   "statement": "Kommunens mål var et disposisjonsfond på minst femten prosent av driftsinntektene. Revisjonen skrev i 2024 at planen da ville tappe det til langt under målet i 2027.",
+   "quotes": [
+    "Kommunen har som mål at disposisjonsfond skal utgjøre minimum 15 % av brutto driftsinntekter. Dette vil være redusert til i underkant av 6 % i 2027."
+   ]
+  },
+  "g-dig": {
+   "source": "s-dig",
+   "statement": "Revisjonen fant i 2025 at en betydelig andel av de ansatte ikke kjente kommunens regler for digital sikkerhet.",
+   "quotes": [
+    "Samtidig er det en betydelig andel av de ansatte som ikke er kjent med virksomhetens regler for digital sikkerhet."
+   ]
+  },
+  "g-dpia": {
+   "source": "s-dig",
+   "statement": "Revisjonen fant at kommunen ikke i tilstrekkelig grad vurderte risiko for personvernet.",
+   "quotes": [
+    "Undersøkelsen viser også at kommunen ikke i tilstrekkelig grad har etablert praksis som sørger for tilfredsstillende gjennomføring av risikovurderinger på personvernområdet (DPIA)"
+   ]
+  },
+  "g-sorli": {
+   "source": "s-sor",
+   "statement": "Stange arbeider med en plan for Sørli industriområde. Planforslaget skulle leveres i løpet av 2026.",
+   "quotes": [
+    "Kommunen fikk planinitiativ for Sørli næringsområde i 2024. Planprogram ble fastsatt i mars,2025. Et planforslag skal leveres i løpet av 2026."
+   ]
+  },
+  "g-trafikk": {
+   "source": "s-sor",
+   "statement": "Statsforvalteren sa i mars 2026 at mange hundre arbeidsplasser på Sørli vil endre trafikken mye, og at støy er vanskelig å vurdere før man vet hvilke bedrifter som kommer.",
+   "quotes": [
+    "900 arbeidsplassen vil medføre en stor endring i",
+    "Det er vanskelig å få til en støyvurdering, når en ikke vet hvilke"
+   ]
+  }
+ },
+ "own_sources": {
+  "s-ring": {
+   "publisher": "Ringsaker kommune",
+   "title": "Budsjett 2027, kapittel Legetjenester",
+   "url": "https://pub.framsikt.net/2027/ringsaker/bm-2027-budsjett_2027#/budsa/orgstructuremain/53",
+   "read_on": "2026-12-30"
+  },
+  "s-ham": {
+   "publisher": "Hamar kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kapittel Helse og mestring",
+   "url": "https://pub.framsikt.net/2027/hamar/bm-2027-hop_2027-2030#/budsa/orgstructuremain/7",
+   "read_on": "2026-12-30"
+  },
+  "s-inv": {
+   "publisher": "Hamar kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kapittel Investeringer",
+   "url": "https://pub.framsikt.net/2027/hamar/bm-2027-hop_2027-2030#/generic/summary/cb3521df-5715-42db-aa18-76e0c017de9d-cn",
+   "read_on": "2026-12-30"
+  },
+  "s-tog": {
+   "publisher": "Stortinget",
+   "title": "Skriftlig spørsmål om dobbeltsporet mot Hamar, besvart av samferdselsministeren 24. mars 2026",
+   "url": "https://stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qnid=119350",
+   "read_on": "2026-12-30"
+  },
+  "s-rov": {
+   "publisher": "Revisjon Øst IKS",
+   "title": "Risiko- og vesentlighetsvurderinger, Stange kommune 2024",
+   "url": "https://vikus.no/wp-content/uploads/2025/09/Risiko-og-vesentlighetsvurderinger-ROV-2024.pdf",
+   "read_on": "2026-12-30"
+  },
+  "s-dig": {
+   "publisher": "Revisjon Øst IKS",
+   "title": "Forvaltningsrevisjon 2025: Digital sikkerhetskultur og personvern i Stange kommune",
+   "url": "https://revisjon-ost.no/1294-2/",
+   "read_on": "2026-12-30"
+  },
+  "s-sor": {
+   "publisher": "Innlandet fylkeskommune",
+   "title": "Referat fra regionalt planforum 25. mars 2026, detaljregulering for Sørli industriområde",
+   "url": "https://innlandetfylke.no/regionalt-planforum/_f/p31/i0a9b963f-e224-4442-bbc8-3ab0d4b98e5c/2026-03-25-referat-stange-kommune-detaljregulering-sorli-industriomrade.pdf",
+   "read_on": "2026-12-30"
+  },
+  "s-tan": {
+   "publisher": "Stange kommune",
+   "title": "Høringssvar til Innlandsstrategien 15. mai 2024, hos Innlandet fylkeskommune",
+   "url": "https://innlandetfylke.no/_f/id7d4cec1-7181-42b6-a1b9-8ac45ced0c42/stange-kommune.pdf",
+   "read_on": "2026-12-30"
+  },
+  "s-hias": {
+   "publisher": "Revisjon Øst IKS",
+   "title": "Forvaltningsrevisjon 2025: Hias IKS",
+   "url": "https://revisjon-ost.no/1382-2/",
+   "read_on": "2026-12-30"
+  }
+ }
+}

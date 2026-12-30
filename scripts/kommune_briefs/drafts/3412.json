@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "none",
  "council_unread": {
   "read": null,
@@ -8,7 +8,7 @@
  "written_on": "2026-12-30",
  "headline": {
   "kind": "analyse",
-  "text": "Løten planlegger én barneskole for hele kommunen, mens SSB venter færre skolebarn",
+  "text": "I november 2025 planla Løten én barneskole for hele kommunen. SSB venter færre skolebarn.",
   "facts": [
    "p-slaa",
    "diff:6-15:2026:2030"
@@ -17,7 +17,7 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "Kommunen skal bygge ny barneskole, flerbrukshall og svømmehall i Skøienhagan. Barneskolen skal erstatte alle barneskolene i Løten. Senere skal ungdomsskolen bygges ny.",
+   "text": "I november 2025 skrev kommunen at den skulle bygge ny barneskole, flerbrukshall og svømmehall i Skøienhagan. Planen da var at skolen skulle erstatte alle barneskolene i Løten, og at ungdomsskolen skulle bygges ny senere. Vi vet ikke hva som er bestemt siden november 2025.",
    "facts": [
     "p-660",
     "p-ved",
@@ -26,7 +26,7 @@
   },
   {
    "kind": "analyse",
-   "text": "Løten hadde lavere gjeld og større reserve enn landet i 2025. Netto lånegjeld var {key:net_loan_debt:2025} prosent av driftsinntektene, mot {land:net_loan_debt:2025} i landet. Disposisjonsfondet, kommunens reserve, var {key:free_reserve:2025} prosent, mot {land:free_reserve:2025}. Store skolebygg kan endre begge deler.",
+   "text": "Løten hadde lavere gjeld og større reserve enn landet i 2025. Netto lånegjeld var {key:net_loan_debt:2025} prosent av driftsinntektene, mot {land:net_loan_debt:2025} i landet. Disposisjonsfondet, kommunens reserve, var {key:free_reserve:2025} prosent, mot {land:free_reserve:2025}. Skolebyggene som var planlagt i november 2025, kan endre begge deler.",
    "facts": [
     "key:net_loan_debt:2025",
     "land:net_loan_debt:2025",
@@ -37,7 +37,7 @@
   },
   {
    "kind": "analyse",
-   "text": "SSB venter {diff:80+:2026:2030} flere innbyggere på 80 år og eldre i 2030. Skolebygg og omsorg bør ses i samme regnestykke.",
+   "text": "SSB venter {diff:80+:2026:2030} flere innbyggere på 80 år og eldre i 2030. Skoleplanene fra november 2025 og behovet for omsorg bør ses i samme regnestykke.",
    "facts": [
     "diff:80+:2026:2030",
     "p-660"
@@ -46,13 +46,13 @@
  ],
  "changes": [
   {
-   "title": "Barneskolene samles i Skøienhagan",
-   "when": "Åpningsår er ikke funnet",
+   "title": "Skøienhagan er valgt som tomt for ny barneskole",
+   "when": "Vedtatt før november 2025",
    "status": "vedtatt",
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Plasseringen er vedtatt. Mange elever vil ha krav på skoleskyss fordi de får mer enn fire kilometer til skolen.",
+    "text": "I november 2025 skrev kommunen at plasseringen er vedtatt. Et notat fra samme måned sier at mange elever vil ha krav på skoleskyss, fordi de får mer enn fire kilometer til den nye skolen.",
     "facts": [
      "p-ved",
      "p-skyss"
@@ -60,7 +60,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Små barn kan få lengre dager med buss. Bygdene trenger svar på hva de gamle skolene skal brukes til. Det var ikke avklart i november 2025.",
+    "text": "Etter planen fra november 2025 må mange små barn reise med buss eller bil. Det var da ikke avklart hva de gamle skolene skulle brukes til. Vi vet ikke om det er avklart siden november 2025.",
     "facts": [
      "p-skyss",
      "p-etter"
@@ -83,7 +83,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Ringsaker skriver at fast lønn til legene er blitt betydelig dyrere. Løten er med i det samme samarbeidet og bør få vite hva egen andel blir.",
+    "text": "Ringsaker skriver at fast lønn til legene er betydelig dyrere enn ordningene før. Løten er med i det samme samarbeidet og bør få vite hva egen andel blir.",
     "facts": [
      "p-lonn",
      "p-delt"
@@ -115,9 +115,9 @@
  ],
  "patterns": [
   {
-   "title": "Skolene planlegges større enn barnetallet",
+   "title": "Skolene var i november 2025 planlagt større enn barnetallet",
    "kind": "analyse",
-   "text": "De to skolene er dimensjonert for til sammen godt over ni hundre elever. I 2026 var det {pop:6-15:2026} barn i alderen seks til femten år i Løten, og SSB venter {pop:6-15:2040} i 2040. Plassen kan være en trygg reserve, men den koster også å varme opp, vaske og betale for.",
+   "text": "I november 2025 var de to skolene dimensjonert for til sammen godt over ni hundre elever. I 2026 var det {pop:6-15:2026} barn i alderen seks til femten år i Løten, og SSB venter {pop:6-15:2040} i 2040. Ekstra plass kan være en trygg reserve, men den koster også å varme opp, vaske og betale for.",
    "facts": [
     "p-660",
     "pop:6-15:2026",
@@ -127,7 +127,7 @@
   {
    "title": "Legevakta får nytt bygg mens ansvaret kan flyttes",
    "kind": "analyse",
-   "text": "Byggestart er satt til første halvår 2027. Samtidig er det på høring å flytte ansvaret for legevakt til spesialisthelsetjenesten. En lang leieavtale bør si hva som skjer om ansvaret flyttes.",
+   "text": "Byggestart er satt til første halvår 2027. Samtidig er det på høring å flytte ansvaret for legevakt til spesialisthelsetjenesten. Er leieavtalen ikke inngått, bør den si hva som skjer om ansvaret flyttes.",
    "facts": [
     "p-vakt",
     "nou12",
@@ -135,9 +135,9 @@
    ]
   },
   {
-   "title": "Vannet lekker, og avløpsrørene fornyes ikke",
+   "title": "Vannet lekker, og avløpsrør ble ikke fornyet i 2025",
    "kind": "analyse",
-   "text": "Andelen vann som lekker ut, var høyere enn i landet i 2025. Andelen av avløpsnettet som ble fornyet, var null. Gebyrene for vann og avløp var høyere enn i landet. Skal rør skiftes, bør det samkjøres med gravingen i Skøienhagan.",
+   "text": "Andelen vann som lekker ut, var høyere enn i landet i 2025. Andelen av avløpsnettet som ble fornyet, var null. Gebyrene for vann og avløp var høyere enn i landet. Skal rør skiftes, bør det samkjøres med byggingen som i november 2025 var planlagt i Skøienhagan.",
    "facts": [
     "lekk",
     "ror",
@@ -149,11 +149,11 @@
  ],
  "decisions": [
   {
-   "title": "Hvor stor skal den nye barneskolen være?",
-   "when": "Før byggekontrakt",
+   "title": "Passer skoleplanene fra november 2025 fortsatt?",
+   "when": "Hvis byggingen ikke er avtalt",
    "why": {
     "kind": "analyse",
-    "text": "Barneskolen er dimensjonert for over seks hundre elever. SSB venter {diff:6-15:2026:2030} færre barn i alderen seks til femten år i 2030.",
+    "text": "I november 2025 var barneskolen dimensjonert for over seks hundre elever. SSB venter {diff:6-15:2026:2030} færre barn i alderen seks til femten år i 2030. Vi vet ikke om størrelsen er endret siden november 2025.",
     "facts": [
      "p-660",
      "diff:6-15:2026:2030"
@@ -164,7 +164,7 @@
      "field": "Bygg",
      "title": "Bygg mindre, og gjør det lett å bygge på",
      "gives": "Kan gi lavere lån og mindre areal å drive.",
-     "costs": "Tegningene må endres, og det kan bli trangt om flere flytter hit.",
+     "costs": "Planene må endres, og det kan bli trangt om flere flytter hit.",
      "facts": [
       "p-660",
       "diff:6-15:2026:2030"
@@ -192,11 +192,11 @@
    ]
   },
   {
-   "title": "Hvordan får dere rom til omsorg ved siden av skolen?",
+   "title": "Hvordan får dere rom til mer omsorg?",
    "when": "I økonomiplanen",
    "why": {
     "kind": "analyse",
-    "text": "SSB venter {diff:80+:2026:2040} flere innbyggere på 80 år og eldre i 2040. Etter SSBs framskriving trengs {omsorg:add:2040} mer i året til omsorg hvis hver av dem får samme beløp som i dag. Det er et regnestykke, ikke en prognose.",
+    "text": "SSB venter {diff:80+:2026:2040} flere innbyggere på 80 år og eldre i 2040. Med dagens beløp til hver av dem og SSBs framskriving har vi regnet ut {omsorg:add:2040} mer i året til omsorg. Det er et regnestykke, ikke en prognose.",
     "facts": [
      "diff:80+:2026:2040",
      "omsorg:add:2040"
@@ -215,8 +215,8 @@
     },
     {
      "field": "Etterbruk",
-     "title": "Undersøk om en gammel skole kan bli omsorgsboliger",
-     "gives": "Kan gi boliger i bygda og bruk av et tomt bygg.",
+     "title": "Undersøk om en gammel skole kan bli omsorgsboliger, hvis bruken ikke er bestemt siden november 2025",
+     "gives": "Kan gi boliger i bygda og bruk av et bygg som ellers kan bli tomt.",
      "costs": "Ombygging kan bli dyr, og kommunen får ikke salgsinntekt.",
      "facts": [
       "p-etter",
@@ -227,7 +227,7 @@
      "field": "Omprioritering",
      "title": "Flytt penger når barnetallet går ned",
      "gives": "Omsorg kan få mer uten at budsjettet vokser.",
-     "costs": "Skolen får mindre, samtidig som den nye skolen skal betales.",
+     "costs": "Skolen får mindre, samtidig som skolen fra planene i november 2025 skal betales hvis den bygges.",
      "facts": [
       "diff:6-15:2026:2030",
       "p-660"
@@ -244,30 +244,30 @@
  "own_facts": {
   "p-660": {
    "source": "o-ref",
-   "statement": "Løten skal bygge ny barneskole for over seks hundre elever, flerbrukshall og svømmehall. Senere kommer en ungdomsskole for over tre hundre elever.",
+   "statement": "I november 2025 skulle Løten bygge ny barneskole for over seks hundre elever, flerbrukshall og svømmehall. Senere skulle det komme en ungdomsskole for over tre hundre elever.",
    "quotes": [
-    "Barneskolen dimensjoneres for 660 elever.",
+    "Bakgrunnen for planforslaget er at Løten kommune skal bygge ny barneskole, flerbrukshall og svømmehall. Barneskolen dimensjoneres for 660 elever.",
     "Ungdomsskolen dimensjoneres for 315 elever.",
     "Løten kommune skal etterhvert også bygge ny ungdomsskole."
    ]
   },
   "p-ved": {
    "source": "o-inn",
-   "statement": "Den nye barneskolen er vedtatt plassert i Skøienhagan.",
+   "statement": "I november 2025 skrev kommunen at den nye barneskolen er vedtatt plassert i Skøienhagan.",
    "quotes": [
-    "Ny barneskole er vedtatt plassert i"
+    "Løten kommune skal bygge ny barneskole, ungdomsskole, idrettshall og svømmehall for hele Løten. Ny barneskole er vedtatt plassert i Skøienhagan."
    ]
   },
   "p-slaa": {
    "source": "o-not",
-   "statement": "Den nye barneskolen slår sammen alle barneskolene i kommunen.",
+   "statement": "I november 2025 var planen at den nye barneskolen skulle slå sammen alle barneskolene i kommunen.",
    "quotes": [
     "Kort fortalt skal det innenfor planområdet planlegges for ny barneskole som slår sammen alle nåværende barneskoler i Løten kommune"
    ]
   },
   "p-skyss": {
    "source": "o-not",
-   "statement": "Mange av elevene vil ha krav på skoleskyss fordi den nye skolen ligger mer enn fire kilometer unna. Det gir flere skolebusser.",
+   "statement": "Et notat fra november 2025 sier at mange av elevene vil ha krav på skoleskyss fordi den nye skolen ligger mer enn fire kilometer unna. Det gir flere skolebusser.",
    "quotes": [
     "Mange av elevene i barneskolen vil ha krav på skoleskyss som følge av avstand til ny skole på mer enn 4 km. Dette vil medføre flere skolebusser, og at mange små barn vil måtte reise med buss eller kjøres med privatbil til skolen."
    ]

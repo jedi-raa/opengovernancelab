@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "forslaget til handlings- og økonomiplan som formannskapet la ut på høring høsten 2026",
@@ -8,7 +8,7 @@
  "written_on": "2026-12-30",
  "headline": {
   "kind": "analyse",
-  "text": "I vår kommer saken om helsehus til over en milliard. Gjelden er alt langt over målet.",
+  "text": "Våren 2027 kommer saken om helsehus til over en milliard. Gjelden er alt langt over målet.",
   "facts": [
    "f-forpro",
    "f-hus",
@@ -18,7 +18,7 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "Budsjettforslaget gir et netto driftsresultat under kommunens mål til og med 2029. Det er det som er igjen når drift, renter og avdrag er betalt. Innsparingene er på om lag femtisju millioner kroner i 2027.",
+   "text": "Budsjettforslaget gir et netto driftsresultat under kommunens mål til og med 2029. Det er det som er igjen når drift, renter og avdrag er betalt. Innsparingene er på om lag femtisju millioner kroner i 2027 og over hundre millioner i 2030.",
    "facts": [
     "f-res",
     "f-spar"
@@ -26,15 +26,16 @@
   },
   {
    "kind": "fakta",
-   "text": "Per andre tertial 2026 ventet kommunen et merforbruk i tjenestene på over trettisju millioner kroner i 2026. Det er ikke regnet med i tallene for reservene i planen.",
+   "text": "Per andre tertial 2026 ventet kommunen et merforbruk i tjenestene på over trettisju millioner kroner i 2026. De frie inntektene ble ventet over tjue millioner under budsjettet. Merforbruket er ikke regnet med i tallene for reservene i planen.",
    "facts": [
     "f-merf",
+    "f-svikt",
     "f-ikkemed"
    ]
   },
   {
    "kind": "analyse",
-   "text": "Tre valg henger sammen: hvor stort helsehuset skal være, hva som skal skje med ungdomsskolene, og hvor de nye barnehageplassene skal komme.",
+   "text": "Helsehus, ungdomsskoler og ny barnehage trekker på den samme økonomien. De bør vurderes samlet.",
    "facts": [
     "f-forpro",
     "f-hus",
@@ -114,7 +115,7 @@
   {
    "title": "Plasser må også ha folk",
    "kind": "analyse",
-   "text": "SSB venter {diff:80+:2026:2040} flere innbyggere på 80 år og eldre i 2040. Forprosjektet for helsehuset gjelder to hundre nye plasser. Forslaget setter av om lag seksti millioner kroner til bemanning i 2030. Kommunens egen langtidsplan advarer mot å bygge kapasitet det ikke går an å bemanne.",
+   "text": "SSB venter {diff:80+:2026:2040} flere innbyggere på 80 år og eldre i 2040. Forprosjektet for helsehuset gjelder to hundre nye plasser. Forslaget setter av om lag seksti millioner kroner til bemanning i 2030. Kommunens egen langtidsplan sier at faren øker for å bygge kapasitet det ikke går an å bemanne.",
    "facts": [
     "diff:80+:2026:2040",
     "f-forpro",
@@ -123,22 +124,24 @@
    ]
   },
   {
-   "title": "Dere sparer på det som skal utsette sykehjem",
+   "title": "Dere sparer på noe av det som skal utsette sykehjem",
    "kind": "analyse",
-   "text": "Kommunen skriver at lavterskeltilbud og dagaktivitet er særlig viktige for å utsette behovet for sykehjemsplass. I samme forslag spares det på lavterskeltilbud. SSB venter {diff:80+:2026:2030} flere innbyggere på 80 år og eldre i 2030. Øker behovet for plasser, kan innsparingen bli dyr.",
+   "text": "Kommunen skriver at lavterskeltilbud og dagaktivitet er særlig viktige for å utsette behovet for sykehjemsplass. I samme forslag spares det på lavterskeltilbud, mens hjemmetjenestene får styrket grunnbemanning fra 2027. SSB venter {diff:80+:2026:2030} flere innbyggere på 80 år og eldre i 2030. Øker behovet for plasser, kan innsparingen bli dyr.",
    "facts": [
     "f-utsett",
     "f-aktiv",
+    "f-hjem",
     "diff:80+:2026:2030"
    ]
   },
   {
-   "title": "Skolekuttene hviler på en sak til",
+   "title": "Nye kutt er lagt inn før tiltakene er navngitt",
    "kind": "analyse",
-   "text": "Forslaget kutter grunnskolens ramme med strukturendringer: femten millioner kroner i 2028 og over trettiåtte millioner i 2030. Langtidsplanen regner samtidig en ny ungdomsskolestruktur til over fire hundre millioner kroner. SSB venter {diff:6-15:2026:2040} flere barn i alderen seks til femten år i 2040. Kapasitet som tas bort nå, kan mangle senere.",
+   "text": "Kommunen skriver at alle sektorene må finne nye tiltak i struktur eller tilbud. Grunnskolens ramme kuttes med strukturendringer: femten millioner kroner i 2028 og over trettiåtte millioner i 2030. SSB venter {diff:6-15:2026:2030} færre barn i alderen seks til femten år i 2030, men {diff:6-15:2026:2040} flere i 2040. Skoleplass som tas bort, kan mangle senere.",
    "facts": [
+    "f-struk",
     "f-skole",
-    "f-ungd",
+    "diff:6-15:2026:2030",
     "diff:6-15:2026:2040"
    ]
   }
@@ -149,10 +152,11 @@
    "when": "Mars eller april 2027",
    "why": {
     "kind": "analyse",
-    "text": "Saken om forprosjektet kommer da. Kommunens langtidsplan regnet med et underskudd som vokser til over tre hundre millioner kroner. Høye investeringer er hovedgrunnen.",
+    "text": "Saken om forprosjektet kommer da. I langtidsplanen fra juni 2026 ventet kommunen et underskudd som vokser til over tre hundre millioner kroner i 2033. Høye investeringer er hovedgrunnen.",
     "facts": [
      "f-forpro",
-     "f-ubal"
+     "f-ubal",
+     "f-ldip"
     ]
    },
    "options": [
@@ -160,7 +164,7 @@
      "field": "Bygg",
      "title": "Bygg første trinn, og avgjør det andre senere",
      "gives": "Kan gi nye plasser og tid til å se om de lar seg bemanne.",
-     "costs": "Byggingen kan bli dyrere samlet, og plassene i trinn to kommer senere.",
+     "costs": "Byggingen kan bli dyrere samlet, og plassene i trinn to kan komme senere.",
      "facts": [
       "f-hus",
       "f-tom"
@@ -238,7 +242,7 @@
  "unsure": [
   "Vi har ikke funnet kommunestyrets vedtak om budsjettet for 2027. Vedtaket kan ha endret tallene og tiltakene her.",
   "Forslaget bygger på statsbudsjettet slik det ble lagt fram i oktober 2026. Stortinget endret rammetilskuddet etterpå.",
-  "Vi vet ikke hvilke skoler strukturendringene gjelder. Rammetabellen for grunnskolen sier det ikke."
+  "Vi vet ikke hvilke skoler strukturendringene gjelder. Kommunestyret behandlet en sak om ungdomsskolene i juni 2026, og vi har ikke funnet hva det bestemte."
  ],
  "own_facts": {
   "f-gjeld": {
@@ -288,7 +292,7 @@
   },
   "f-hus": {
    "source": "l-inv",
-   "statement": "Forslaget setter av over godt over en milliard kroner til nytt helsehus i Industrigata i 2027–2030, fordelt på to byggetrinn.",
+   "statement": "Forslaget setter av godt over en milliard kroner til nytt helsehus i Industrigata i 2027–2030, fordelt på to byggetrinn.",
    "quotes": [
     "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30",
     "Nytt helsehus - Industrigata - Byggetrinn 1Lenke åpnes i Sprettoppvindu | 50 000 | 350 000 | 460 000 | 15 000 | 875 000",
@@ -411,9 +415,40 @@
   },
   "f-ubal": {
    "source": "l-ldrift",
-   "statement": "Kommunens langsiktige plan viser et underskudd på om lag nitti millioner kroner i 2027 som vokser til over tre hundre millioner. Hovedgrunnen er rente- og avdragsutgifter som følger av høye investeringer.",
+   "statement": "Kommunens langsiktige plan viser et underskudd som vokser til over tre hundre millioner kroner i 2033. Hovedgrunnen er rente- og avdragsutgifter som følger av høye investeringer.",
    "quotes": [
-    "Underskuddet øker fra om lag 90 millioner kroner i 2027 til over 314 millioner kroner de nærmeste årene i perioden. Underskuddet er i hovedsak drevet av sterk vekst i netto finanskostnader som følge av høyt investeringsnivå."
+    "Kommunens totale oversikt over driftsøkonomien i LDIP viser en ubalanse i 2027 på ca 90 millioner kroner. Denne ubalansen vokser til ca 314 millioner kroner i 2033.",
+    "Underskuddet er i hovedsak drevet av sterk vekst i netto finanskostnader som følge av høyt investeringsnivå."
+   ]
+  },
+  "f-svikt": {
+   "source": "l-sent",
+   "statement": "Per andre tertial 2026 ventet kommunen at de frie disponible inntektene i 2026 blir over tjue millioner kroner lavere enn i det reviderte budsjettet.",
+   "quotes": [
+    "Rev. bud hiå. 2026 | Regnskap hiå. 2026 | Avvik i kr hiå. | Rev. bud. 2026 | Prognose | Ønsket justering",
+    "Sum Frie disponible inntekter | -1 754 224 | -1 686 146 | -68 078 | -2 546 100 | -2 522 100 | 0"
+   ]
+  },
+  "f-hjem": {
+   "source": "l-helse",
+   "statement": "Forslaget styrker grunnbemanningen i hjemmetjenestene fra 2027.",
+   "quotes": [
+    "Det er innarbeidet en styrking av grunnbemanningen i hjemmetjenestene fra 2027 og i årene framover."
+   ]
+  },
+  "f-struk": {
+   "source": "l-drift",
+   "statement": "Strukturgrep er nye krav i planperioden. Alle sektorene må finne nye tiltak i struktur eller tjenestetilbud.",
+   "quotes": [
+    "Strukturgrep er nye krav til ytterligere effektivisering som må gjøres ut fra struktur og reduksjon av tjenestetilbud.",
+    "Alle sektorene må bidra med nye tiltak de neste årene i økonomiplanperioden for å finne rom for strukturendringer eller reduksjon i tjenestetilbud."
+   ]
+  },
+  "f-ldip": {
+   "source": "l-ford",
+   "statement": "Kommunestyret vedtok den langsiktige planen i juni 2026.",
+   "quotes": [
+    "Kommunestyret vedtok i juni 2026 Langsiktig drifts- og investeringsplan 2027–2046."
    ]
   }
  },
@@ -494,6 +529,18 @@
    "publisher": "Lillehammer kommune",
    "title": "Langsiktig drifts- og investeringsplan 2027–2046, kapittel Utvikling av kommunen",
    "url": "https://pub.framsikt.net/2027/lillehammer/bm-2027-ldip_2027-2046#/generic/summary/5f6b3731-4be9-477f-a272-a9dc089b49ba-cn",
+   "read_on": "2026-12-30"
+  },
+  "l-sent": {
+   "publisher": "Lillehammer kommune",
+   "title": "Rapport per andre tertial 2026, sentrale inntekter og finans",
+   "url": "https://pub.framsikt.net/2026/lillehammer/mr-202608-2_tertial_2026#/generic/summary/8b0364fd-4b17-46b6-a4c7-c3df38b3a086-cn",
+   "read_on": "2026-12-30"
+  },
+  "l-ford": {
+   "publisher": "Lillehammer kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, forslag på høring, kommunedirektørens forord",
+   "url": "https://pub.framsikt.net/2027/lillehammer/bm-2027-hop_27#/generic/summary/introduction/4f874873-0532-4dfe-90f9-306827aa87a9-cn",
    "read_on": "2026-12-30"
   }
  }

@@ -1,0 +1,465 @@
+{
+ "state": "unread",
+ "rests_on": "none",
+ "council_unread": {
+  "read": null,
+  "dated": null
+ },
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Sør-Odal går mot pluss i 2026. Nå må dere velge hvilke bygg kommunen har råd til å eie.",
+  "facts": [
+   "v-2026",
+   "v-etter",
+   "v-kjop"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret behandlet budsjettet for 2027 den 17. desember 2026, og det er vedtatt. Kommunedirektøren sa dagen etter at 2026 ligger an til et mindreforbruk.",
+   "facts": [
+    "v-bud",
+    "v-2026"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Det snudde i løpet av året. I mai ventet kommunen et stort merforbruk. Helse og mestring hadde fortsatt det største merforbruket i oktober, så plusset løser ikke alt.",
+   "facts": [
+    "v-mai",
+    "v-2026",
+    "v-helse"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "SSB venter {diff:80+:2026:2030} flere innbyggere på 80 år og eldre i 2030, og {diff:6-15:2026:2030} færre barn fra 6 til 15 år. Behovet kan flytte seg fra skole til omsorg.",
+   "facts": [
+    "diff:80+:2026:2030",
+    "diff:6-15:2026:2030"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Høyere eiendomsskatt for næring",
+   "when": "2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kontrollutvalgets protokoll sier at eiendomsskatten for næring går opp fra seks og en halv til sju promille. Den viser til budsjettmøtet i kommunestyret 17. desember 2026.",
+    "facts": [
+     "v-skatt",
+     "v-bud"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Bedriftene bør få vite hva økningen betyr for dem, og hva pengene skal brukes til.",
+    "facts": [
+     "v-skatt"
+    ]
+   }
+  },
+  {
+   "title": "Skarnes videregående skole legges ned",
+   "when": "Fag flyttes helst til skolestart i 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Fylkestinget har vedtatt å legge ned skolen. Bygg- og anleggsfag flyttes ikke før nye lokaler er klare i Kongsvinger, helst til skolestart i 2027.",
+    "facts": [
+     "v-vgs",
+     "v-flytt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Skarnes kan bli stående med et stort tomt bygg. Kommunen vurderte i oktober å kjøpe det.",
+    "facts": [
+     "v-kjop",
+     "v-vgs"
+    ]
+   }
+  },
+  {
+   "title": "Nytt pasientsystem krever tid fra helse",
+   "when": "Første halvår 2027",
+   "status": "pågår",
+   "until": "2027-07-01",
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren sier at innføringen vil kreve mye ressurser, og at noen oppgaver må nedprioriteres i det neste halvåret.",
+    "facts": [
+     "v-pas"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Det kommer samtidig med svært høyt sykefravær i helse og mestring. Bestem tidlig hva som kan vente.",
+    "facts": [
+     "v-pas",
+     "v-syk"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-03",
+   "fact": {
+    "kind": "fakta",
+    "text": "Et utvalg mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse- og omsorgstjenestene. Det anbefaler også å flytte legevakt til spesialisthelsetjenesten.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Sør-Odal har {pop:all:2026} innbyggere og deler legevakt med fire andre kommuner. Et svar bør si hva dere mener om begge deler.",
+    "facts": [
+     "pop:all:2026",
+     "v-lv",
+     "nou12"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Reserven ser større ut hos SSB enn hos kommunen",
+   "kind": "analyse",
+   "text": "SSB viser et disposisjonsfond, altså sparepenger, på {key:free_reserve:2025} prosent av inntektene i 2025. Kommunen oppga et netto fond på under tretti millioner kroner. Etter kommunens egne tall er det noen få prosent. Vi vet ikke hva kommunen har trukket fra.",
+   "facts": [
+    "key:free_reserve:2025",
+    "v-fond"
+   ]
+  },
+  {
+   "title": "Vedlikeholdet henger etter både over og under bakken",
+   "kind": "analyse",
+   "text": "Byggene har et stort etterslep. Andelen vann som lekker ut, var høyere enn i landet i 2025, og tallet for fornyede vannledninger var null. Kommunen sier selv at utsatt vedlikehold gir høyere kostnader senere.",
+   "facts": [
+    "v-etter",
+    "v-dyrt",
+    "lekk",
+    "vannror"
+   ]
+  },
+  {
+   "title": "Helse går over budsjettet før de eldste blir flere",
+   "kind": "analyse",
+   "text": "Helse og mestring har hatt det største merforbruket og svært høyt sykefravær. For hver innbygger på 80 år og eldre er det {per80:2026} innbyggere fra 19 til 66 år i 2026. SSB venter {per80:2030} i 2030.",
+   "facts": [
+    "v-helse",
+    "v-syk",
+    "per80:2026",
+    "per80:2030"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Skal kommunen kjøpe Skarnes videregående skole?",
+   "when": "Før skolen stenger",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen trenger en bedre brannstasjon, og lokalene til helse er svært dårlige. Men skolen er et veldig stort bygg, og behovene er alt større enn pengene.",
+    "facts": [
+     "v-kjop",
+     "v-brann",
+     "v-etter"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Kjøp, men bare hvis flere tjenester flytter inn og gamle bygg selges",
+     "gives": "Kan samle tjenester og gi færre bygg å vedlikeholde.",
+     "costs": "Ombygging kan bli dyr, og driften av et stort bygg varer i mange år.",
+     "facts": [
+      "v-kjop",
+      "v-etter"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Lei en del, og la fylkeskommunen eller andre eie bygget",
+     "gives": "Kommunen kan få plass uten å ta hele risikoen.",
+     "costs": "Kommunen bestemmer mindre, og leien må betales hvert år.",
+     "facts": [
+      "v-kjop"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "La være å kjøpe, og bruk pengene på bygg dere alt eier",
+     "gives": "Kan ta igjen noe av etterslepet.",
+     "costs": "Et stort bygg på Skarnes kan bli stående tomt.",
+     "facts": [
+      "v-etter",
+      "v-dyrt"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan får dere helse og mestring innenfor budsjettet?",
+   "when": "I 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Helse og mestring lå over budsjettet i oktober, selv om kommunen samlet går mot pluss. Rus og psykiatri bruker mye mer, og det mangler boliger.",
+    "facts": [
+     "v-helse",
+     "v-2026",
+     "v-rus"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bolig",
+     "title": "Samle boliger og ansatte for rus og psykiatri",
+     "gives": "Kan gi tryggere oppfølging og mindre kjøring.",
+     "costs": "Boligene koster penger først, og naboer må tas med tidlig.",
+     "facts": [
+      "v-rus"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "Sett av folk til å få ned sykefraværet der det er høyest",
+     "gives": "Kan gi færre vikarer og mer kjente ansatte.",
+     "costs": "Virkningen er usikker, og det tar tid fra ledere som alt har mye å gjøre.",
+     "facts": [
+      "v-syk",
+      "v-pas"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Bruk digitalt tilsyn hjemme når pasientsystemet er på plass",
+     "gives": "Kan spare noen besøk og gi trygghet om natta.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler. Manglene revisjonen fant, bør lukkes før det.",
+     "facts": [
+      "v-pas",
+      "v-dig",
+      "diff:80+:2026:2030"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal vedlikeholdes først: rør eller bygg?",
+   "when": "Ved neste økonomiplan",
+   "why": {
+    "kind": "analyse",
+    "text": "Byggene har et stort etterslep, og rørene lekker mer enn i landet. Begge deler bør få en rekkefølge.",
+    "facts": [
+     "v-etter",
+     "lekk",
+     "vannror"
+    ]
+   },
+   "options": [
+    {
+     "field": "Vann",
+     "title": "Finn de verste lekkasjene, og skift de ledningene først",
+     "gives": "Kan gi mindre vann som går tapt.",
+     "costs": "Gebyret kan øke, og graving stenger veier.",
+     "facts": [
+      "lekk",
+      "vannror"
+     ]
+    },
+    {
+     "field": "Eiendom",
+     "title": "Lag en liste over bygg som skal beholdes, selges eller rives",
+     "gives": "Kan gi mer penger til hvert bygg dere beholder.",
+     "costs": "Noen lag og grender kan miste lokalene sine.",
+     "facts": [
+      "v-etter",
+      "v-dyrt"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kommunens nettsider er stengt for programmer. Vi har ikke lest det vedtatte budsjettet, bare hva kontrollutvalgets protokoll sier om det.",
+  "Vi har ikke funnet om kommunen har bestemt seg for å kjøpe skolen, eller hva som ble vedtatt om brannstasjonen.",
+  "Sør-Odal søkte om å bytte til Akershus fylke. Vi har ikke lest departementets svar."
+ ],
+ "own_facts": {
+  "v-bud": {
+   "source": "r-des",
+   "statement": "Budsjettet for 2027 ble behandlet i kommunestyret 17. desember 2026. Kommunedirektøren sa dagen etter at det er vedtatt.",
+   "quotes": [
+    "Budsjett vedtatt for 2027.",
+    "Kommunestyret 17.12: Budsjettmøte:"
+   ]
+  },
+  "v-skatt": {
+   "source": "r-des",
+   "statement": "Protokollen sier at eiendomsskatten for næring går opp fra seks og en halv til sju promille.",
+   "quotes": [
+    "Eiendomsskatt næring – fra 6,5 til 7 promille"
+   ]
+  },
+  "v-2026": {
+   "source": "r-des",
+   "statement": "Kommunedirektøren sa i desember 2026 at regnskapet ser bra ut, med et samlet mindreforbruk og trolig høyere inntekter enn budsjettert.",
+   "quotes": [
+    "Regnskap 2026: ser bra ut, mange enheter klarer sine budsjett, og samlet sett ligger det an til et mindreforbruk. I tillegg ser inntektene ut til å bli større enn budsjettert."
+   ]
+  },
+  "v-mai": {
+   "source": "r-mai",
+   "statement": "I mai 2026 ventet kommunen et stort merforbruk, og sa at tjenester måtte reduseres.",
+   "quotes": [
+    "Forventet merforbruk på 20 MNOK",
+    "Må redusere tjenester."
+   ]
+  },
+  "v-fond": {
+   "source": "r-mai",
+   "statement": "Kommunen oppga i mai 2026 et netto disposisjonsfond på under tretti millioner kroner. Driftsresultatet i 2025 på rundt femten millioner var under to prosent.",
+   "quotes": [
+    "Resultat 2025 netto driftsresultat 15,1 MNOK (1,7 %) og nær opp til vedtatt måltall.",
+    "Netto disposisjonsfond er nå 26,2 MNOK"
+   ]
+  },
+  "v-helse": {
+   "source": "r-okt",
+   "statement": "Helse og mestring hadde fortsatt det største merforbruket da kommunedirektøren orienterte i oktober 2026.",
+   "quotes": [
+    "Helse og mestring har fortsatt det største merforbruket"
+   ]
+  },
+  "v-syk": {
+   "source": "r-des",
+   "statement": "Kommunedirektøren sa i desember 2026 at sykefraværet er svært høyt i helse og mestring.",
+   "quotes": [
+    "Svært høyt fravær innen helse og mestring."
+   ]
+  },
+  "v-rus": {
+   "source": "r-des",
+   "statement": "Varaordføreren sa i desember 2026 at rus og psykiatri bruker mye mer ressurser, at det mangler boliger til gruppen, og at enheten er spredt.",
+   "quotes": [
+    "Stor økning på ressursbruk til rus og psykiatri",
+    "Boligmangel innen denne gruppen",
+    "Enheten er spredt på ulike steder i kommunen"
+   ]
+  },
+  "v-pas": {
+   "source": "r-des",
+   "statement": "Et nytt pasientsystem skal innføres. Kommunedirektøren sa i desember 2026 at noen oppgaver må nedprioriteres i det neste halvåret.",
+   "quotes": [
+    "Innføring av nytt pasientsystem helse – vil kreve mye ressurser og noen oppgaver må nedprioriteres i det neste halvåret."
+   ]
+  },
+  "v-dig": {
+   "source": "r-des",
+   "statement": "Kommunen sa i desember 2026 at ikke alle manglene revisjonen fant i digital sikkerhet og personvern, er dokumentert lukket.",
+   "quotes": [
+    "God struktur er etablert, men alle revisjonens mangler er ikke dokumentert lukket ennå"
+   ]
+  },
+  "v-vgs": {
+   "source": "r-vgs",
+   "statement": "Fylkestinget har vedtatt å legge ned Skarnes videregående skole.",
+   "quotes": [
+    "Det betyr at disse skolene og skolestedene legges ned:",
+    "Skarnes videregående skole"
+   ]
+  },
+  "v-flytt": {
+   "source": "r-vgs",
+   "statement": "Bygg- og anleggsfag skal ikke flyttes fra Skarnes før nye lokaler er klare i Kongsvinger, helst til skolestart i 2027.",
+   "quotes": [
+    "flyttes ikke fra Skarnes vgs. før nye fasiliteter er bygget og operative ved Sentrum vgs., fortrinnsvis innen skolestart 2027/28."
+   ]
+  },
+  "v-kjop": {
+   "source": "r-okt",
+   "statement": "Kommunen vurderte i oktober 2026 å kjøpe skolen. Brannstasjon og lokaler til helse ble nevnt, og også driftskostnadene i et veldig stort bygg.",
+   "quotes": [
+    "Kjøp av Skarnes videregående skole, stort areal",
+    "lokasjoner for helse: svært dårlig pr. i dag",
+    "veldig stort bygg; driftskostnader"
+   ]
+  },
+  "v-brann": {
+   "source": "r-okt",
+   "statement": "Kommunen trenger å pusse opp brannstasjonen eller bygge ny.",
+   "quotes": [
+    "Behov for rehabilitering eller nybygg for ny brannstasjon – politisk behandling i oktober"
+   ]
+  },
+  "v-etter": {
+   "source": "r-okt",
+   "statement": "Kommunen har et stort etterslep på vedlikehold av byggene sine, og behovene er større enn de økonomiske rammene.",
+   "quotes": [
+    "Stort vedlikeholdsetterslep.",
+    "Behovene i bygningsmassen er større enn de økonomiske rammene."
+   ]
+  },
+  "v-dyrt": {
+   "source": "r-okt",
+   "statement": "Kommunen sier at utsatt vedlikehold gir høyere kostnader senere.",
+   "quotes": [
+    "Utsatt vedlikehold medfører høyere kostnader senere."
+   ]
+  },
+  "v-lv": {
+   "source": "r-lv",
+   "statement": "Sør-Odal deler legevakt med Kongsvinger, Eidskog, Grue og Nord-Odal. Den drives av Kongsvinger.",
+   "quotes": [
+    "Avtalen regulerer delegert ansvar og myndighet til Kongsvinger kommune som vertskommune ved drift av Glåmdal interkommunal legevakt ved Sykehuset innlandet Kongsvinger.",
+    "Sør-Odal kommune org nr:964 947 716"
+   ]
+  }
+ },
+ "own_sources": {
+  "r-des": {
+   "publisher": "Sør-Odal kontrollutvalg",
+   "title": "Møteprotokoll 18. desember 2026, med kommunedirektørens og varaordførerens orienteringer",
+   "url": "https://www.konsek-ost.no/download/moteprotokoll-18-12-26/?wpdmdl=6058",
+   "read_on": "2026-12-30"
+  },
+  "r-okt": {
+   "publisher": "Sør-Odal kontrollutvalg",
+   "title": "Møteprotokoll 5. oktober 2026",
+   "url": "https://www.konsek-ost.no/download/moteprotokoll-05-10/?wpdmdl=5989",
+   "read_on": "2026-12-30"
+  },
+  "r-mai": {
+   "publisher": "Sør-Odal kontrollutvalg",
+   "title": "Møteprotokoll 11. mai 2026",
+   "url": "https://www.konsek-ost.no/download/moteprotokoll-11-05-26/?wpdmdl=5860",
+   "read_on": "2026-12-30"
+  },
+  "r-vgs": {
+   "publisher": "Innlandet fylkeskommune",
+   "title": "Skolesaken er ferdigbehandlet, nyhet om fylkestingets vedtak om videregående skoler",
+   "url": "https://innlandetfylke.no/tjenester/skole-og-utdanning/opplaring-i-skole/vare-skoler/ny-skole-og-tilbudsstruktur/nyheter/skolesaken-er-ferdigbehandlet.56734.aspx",
+   "read_on": "2026-12-30"
+  },
+  "r-lv": {
+   "publisher": "Kongsvinger kommune",
+   "title": "Samarbeidsavtale for Glåmdal interkommunal legevakt",
+   "url": "https://www.kongsvinger.kommune.no/getfile.php/13118713-1742296017/Kongsvinger%20kommune/Meny/Politikk,%20administrasjon%20og%20%C3%B8konomi/Eierskapsmelding/Legevakt%20Samarbeidsavtale(298189).pdf",
+   "read_on": "2026-12-30"
+  }
+ }
+}
