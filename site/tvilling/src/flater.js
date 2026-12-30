@@ -783,6 +783,7 @@ function surfaces() {
       title: "Hvilke tjenester gir det offentlige, og hvilke regler bygger de på?",
       about: "Tidslinjen viser når reglene bak en tjeneste ble endret. En tjeneste lyser når minst én av reglene er endret i perioden.",
       src: "Tjenestene er foreslått av KI fra lover, offentlige nettsider og Regel-IDE.",
+      go: ["Hvilke tjenester kan bygges fra det vi har?", P + "build-basis"], // issue #1421
       rows: svRows,
       kinds: LEV.map((l) => [LN[l], LC[l]]),
       kindLabel: "Hvem gir tjenesten",
