@@ -120,7 +120,7 @@ const wordsOf = (c, r) => (c.multi ? c.vs(r) : [wordOf(c, r)]),
 function through(r, skip) {
   return (
     (!A.ok || A.ok(r)) &&
-    whoOk(r) &&
+    whoOk(r, skip?.who) &&
     fltOk(r) &&
     (!S.city || r.level !== "b" || r.fylke === S.city) &&
     (skip?.role === "kind" || (r.kk || [r.kind]).some((k) => S.kinds.has(k))) &&
@@ -292,6 +292,7 @@ function pills() {
   $("fl").replaceChildren(
     ...fltPills(),
     ...whoPills(),
+    ...whoLeftLine(),
     ...(pkNow()?.ids
       ? [
           el(
