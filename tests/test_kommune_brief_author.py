@@ -163,6 +163,15 @@ def test_the_facts_per_kommune_say_what_the_sources_numbers_say():
                                                              "Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Ja.")
 
 
+def test_a_fact_without_a_proof_is_a_fault_before_the_draft_is_added(monkeypatch):
+    """The build stops on such a fact (issue #669), so the author hears of it first. The climate facts are given without one today."""
+    monkeypatch.setattr(brief, "draft_of", lambda code: a_draft())
+    monkeypatch.setattr(brief, "line_of", lambda *a: ({"facts": {"climate-temperature": {"source": "s", "statement": "Det blir varmere."}}}, []))
+    monkeypatch.setattr(brief, "live", lambda code: {})
+    monkeypatch.setattr(brief, "check", lambda *a: (None, []))
+    assert "fact_without_proof: climate-temperature" in brief.judge("1151", None, {})[1]
+
+
 def test_a_summary_no_third_reader_has_seen_is_not_added(monkeypatch, capsys):
     monkeypatch.setattr(brief, "draft_of", lambda code: a_draft())
     monkeypatch.setattr(brief, "judge", lambda *a: ({}, [], []))

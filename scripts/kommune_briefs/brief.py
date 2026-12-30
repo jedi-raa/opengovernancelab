@@ -42,7 +42,7 @@ sys.path[:0] = [str(ROOT / "core" / "publish"), str(ROOT / "core" / "ontology"),
 import asking  # noqa: E402
 import framsikt  # noqa: E402
 from ogl_publish.decisionsheet import LONGEST_PASSAGE, PASSAGES, SHORTEST_PASSAGE, are_passages  # noqa: E402
-from ogl_publish.kommunebrief import Figures, check, fact_ids, fingerprint  # noqa: E402
+from ogl_publish.kommunebrief import Figures, check, fact_ids, fingerprint, proof_faults  # noqa: E402
 
 SITE = os.environ.get("OGL_SITE", "https://forvaltningstvilling.no")
 WORK = Path(os.environ.get("OGL_WORK") or Path(tempfile.gettempdir()) / "kommune-briefs")
@@ -474,7 +474,7 @@ def judge(code: str, figures: Figures, everything: Mapping[str, Any]) -> tuple[d
     line, faults = line_of(draft, code, figures, everything)
     more, look = author_faults(draft, live(code).get("robek") or {})
     _, reasons = check(line, figures)
-    return line, faults + more + reasons, look
+    return line, faults + more + reasons + [r for r in proof_faults(line) if r not in reasons], look
 
 
 def neighbours_in(draft: Mapping[str, Any]) -> list[str]:
