@@ -1,0 +1,592 @@
+{
+ "state": "unread",
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "rådmannens forslag, som formannskapet innstilte på",
+  "dated": "2026-11-17"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Forslaget bruker av sparepengene hvert år til 2030. Kommunen trenger flere heldøgnsplasser.",
+  "facts": [
+   "fond",
+   "plasser"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret vedtok budsjettet 9. desember 2026. Vi har ikke lest vedtaket. Vi bygger på rådmannens forslag, som formannskapet vedtok som sin innstilling 17. november.",
+   "facts": [
+    "vedtatt"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Det var {key:net_operating_result:2025} prosent av inntektene i 2025, mot {land:net_operating_result:2025} i landet. Sparepengene i disposisjonsfondet var {key:free_reserve:2025} prosent, mot {land:free_reserve:2025}.",
+   "facts": [
+    "key:net_operating_result:2025",
+    "land:net_operating_result:2025",
+    "key:free_reserve:2025",
+    "land:free_reserve:2025"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Rådmannen skriver at driften må ned. Etter forslaget når dere ikke kommunestyrets eget mål for resultatet i noen av årene til 2030. Fondet er ventet å falle til rødt nivå, det laveste på kommunens egen skala, i 2028.",
+   "facts": [
+    "ikkebk",
+    "maal",
+    "fond"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Sem barneskole åpner",
+   "when": "August 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Heddal barneskole og Tinnesmoen skole blir til Sem barneskole. Tallet på grunnskoler går fra sju til seks.",
+    "facts": [
+     "sem",
+     "sju"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Forslaget regner med større innsparing i skolen hvert år fram til 2029. Rådmannen vil flytte penger til omsorgen.",
+    "facts": [
+     "skolespar",
+     "flytte"
+    ]
+   }
+  },
+  {
+   "title": "Flyktningmottaket stenger",
+   "when": "28. februar 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Mottaket er besluttet nedlagt. Rådmannen venter at dette gir lavere inntekter i 2028. Det er ikke regnet inn i planen.",
+    "facts": [
+     "mottak"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Tilskuddet for flyktninger er også ventet å falle hvert år til 2030. Forslaget bygger på at kommunen ikke bosetter flyktninger fra 2027.",
+    "facts": [
+     "integr",
+     "ingenbos"
+    ]
+   }
+  },
+  {
+   "title": "Krav om å fjerne nitrogen fra avløpet",
+   "when": "Fra slutten av 2030",
+   "status": "uavklart",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Statsforvalteren varslet kravet for Ramsflog renseanlegg i oktober 2025. Kommunen har klaget.",
+    "facts": [
+     "nitro"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Forslaget bruker prisanslaget fra 2025. Rådmannen mener det trolig er for lavt. Økte renter og avdrag skal dekkes med høyere avløpsgebyr, og gebyret var høyere enn i landet i 2025.",
+    "facts": [
+     "nitropris",
+     "lavt",
+     "nitrogebyr",
+     "gebyr"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Innsparingen på Sætre kan komme senere enn planen sier",
+   "kind": "analyse",
+   "text": "Forslaget regner med å spare på å slå sammen Sætre og Tveiten skoler fra 2028. Samtidig er det satt av penger til bygget også i 2029. Den første konkurransen om byggingen ble avlyst på grunn av liten konkurranse og høy pris. En ny var ventet tidlig i 2027.",
+   "facts": [
+    "saetre-spar",
+    "saetre-bygg",
+    "saetre-anbud"
+   ]
+  },
+  {
+   "title": "Renten tar mer enn to tiltak rådmannen helst ville hatt",
+   "kind": "analyse",
+   "text": "Ventede renteutgifter for 2027 er mye høyere enn i planen fra året før. Økningen er større enn det bedre bemanning på Grosvold og et eget sykepleierteam i hjemmetjenesten ville kostet til sammen. Rådmannen fant ikke rom for dem, men kalte dem første prioritet.",
+   "facts": [
+    "rente",
+    "prio"
+   ]
+  },
+  {
+   "title": "Eldre trenger pengene før skolene har spart dem",
+   "kind": "analyse",
+   "text": "SSB venter {diff:80+:2026:2030} flere på 80 år og eldre i 2030 enn i 2026, og {diff:6-15:2026:2030} færre barn fra 6 til 15 år. Rådmannen vil flytte penger fra barnehage og skole til omsorg, men skriver at innsparingen kommer noe senere enn behovet øker.",
+   "facts": [
+    "diff:80+:2026:2030",
+    "diff:6-15:2026:2030",
+    "flytte"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Skal inntektene opp, eller tjenestene ned?",
+   "when": "2027, når utredningene kommer",
+   "why": {
+    "kind": "analyse",
+    "text": "Rådmannen nevner fire veier: høyere inntekter, lavere kvalitet, mindre forebygging eller ny struktur med samarbeid eller sammenslåing. Forslaget hadde flere utredninger i 2027.",
+    "facts": [
+     "veier",
+     "utred"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skatt",
+     "title": "Øk eiendomsskatten i små steg",
+     "gives": "Kan gi faste inntekter som kommunen styrer selv.",
+     "costs": "Innbyggere og bedrifter betaler mer. Et lite steg dekker en liten del av avstanden til målet.",
+     "facts": [
+      "eskatt",
+      "maal"
+     ]
+    },
+    {
+     "field": "Eierskap",
+     "title": "Be om høyere utbytte fra Notodden Energi",
+     "gives": "Kan dekke tjenester uten høyere skatt. Rådmannen mener utbyttet er svært lavt mot verdiene.",
+     "costs": "Krever ny eierstrategi. Selskapet får mindre til egne formål.",
+     "facts": [
+      "utbytte"
+     ]
+    },
+    {
+     "field": "Struktur",
+     "title": "Utred sammenslåing med nabokommuner",
+     "gives": "Kan gi større fagmiljøer og lavere utgifter til administrasjon.",
+     "costs": "Tar lang tid. Noen kan få lengre vei til tjenester og folkevalgte.",
+     "facts": [
+      "veier",
+      "nabo"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvor skal flere få hjelp hele døgnet?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen regner med å trenge flere titalls nye heldøgnsplasser innen 2040. Forslaget har penger til en utredning i 2027, og en større sum først i 2030. For hver innbygger på 80 år og eldre er det {per80:2026} fra 19 til 66 år i 2026. SSB venter {per80:2040} i 2040.",
+    "facts": [
+     "plasser",
+     "byggpenger",
+     "per80:2026",
+     "per80:2040"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Utvid sykehjemmet på Haugmotun i trinn",
+     "gives": "Kan gi et samlet fagmiljø og plasser når behovet kommer.",
+     "costs": "Arealet er begrenset, og nye lån gir høyere utgifter i driften.",
+     "facts": [
+      "haugmotun",
+      "laan"
+     ]
+    },
+    {
+     "field": "Bolig",
+     "title": "Samle små botilbud i større enheter",
+     "gives": "Kan gi sterkere fagmiljøer og lavere kostnad per bruker.",
+     "costs": "Beboere må kanskje flytte.",
+     "facts": [
+      "smaa"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Gi velferdsteknologien egne driftspenger",
+     "gives": "Kan gjøre at flere bor trygt hjemme lenger, og at ansatte kjører mindre.",
+     "costs": "Forslaget har ikke egne driftspenger til dette. Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "veltek"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva kommer først hvis dere får mer å bruke?",
+   "when": "Når budsjettet endres i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Rådmannen ville bruke ekstra penger på omsorg først. Samtidig advarer rådmannen mot å svekke fondet vesentlig, og elevene presterer lavere enn landet.",
+    "facts": [
+     "prio",
+     "advar",
+     "lese"
+    ]
+   },
+   "options": [
+    {
+     "field": "Helse",
+     "title": "Start sykepleierteamet i hjemmetjenesten",
+     "gives": "Kan gi tryggere hjelp til dem som er sykest hjemme.",
+     "costs": "Er en fast utgift hvert år, og sykepleiere er vanskelige å få tak i.",
+     "facts": [
+      "prio",
+      "folk"
+     ]
+    },
+    {
+     "field": "Skole",
+     "title": "Styrk opplæringen i lesing",
+     "gives": "Kan hjelpe elevene i andre fag også.",
+     "costs": "Virkningen kommer sent, og omsorgen må vente.",
+     "facts": [
+      "lese",
+      "prio"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke lest kommunestyrets vedtak fra 9. desember 2026. Skatt, tiltak og bygg kan være endret.",
+  "Forslaget ble laget før Stortinget vedtok statsbudsjettet. Tilskuddet fra staten kan være endret.",
+  "Vi vet ikke om klagen på nitrogenkravet er avgjort, eller hva anlegget vil koste."
+ ],
+ "own_facts": {
+  "vedtatt": {
+   "source": "pros",
+   "statement": "Kommunestyret vedtok budsjettet 9. desember 2026. Formannskapet vedtok rådmannens forslag som sin innstilling 17. november 2026.",
+   "quotes": [
+    "Det endelige budsjettet ble vedtatt av kommunestyret 9. desember 2026.",
+    "I formannskapets møte 17. november 2026 ble rådmannens forslag til handlings- og økonomiplan 2027-2030 og budsjett 2027 vedtatt. Vedtaket utgjør formannskapets innstilling til kommunestyret."
+   ]
+  },
+  "fond": {
+   "source": "utv",
+   "statement": "Forslaget bruker av disposisjonsfondet hvert år fra 2027 til 2030. Fondet er ventet å komme på rødt nivå, det laveste på kommunens skala, i 2028.",
+   "quotes": [
+    "For å opprettholde planlagt egenfinansiering av kommunens investeringer fra økonomiplan 2027-29, må det hvert år i økonomiplanperioden 2027-30 brukes av disposisjonsfond.",
+    "Netto driftsresultat ligger på rødt nivå hele kommende økonomiplanperiode, mens bruk av disposisjonsfond både i revidert driftsbudsjett 2026 og i hvert av årene i økonomiplanperioden 2027-30 bringer kommunens disposisjonsfond ned på rødt nivå i 2028."
+   ]
+  },
+  "maal": {
+   "source": "pres",
+   "statement": "Kommunestyrets mål er delt i rødt, gult og grønt nivå. Netto driftsresultat ligger på rødt nivå, under målet, alle årene i forslaget.",
+   "quotes": [
+    "Netto driftsresultat er på rødt nivå alle år i økonomiplanperioden.",
+    "< 1,25 % 1,25 %-1,75% > 1,75 %"
+   ]
+  },
+  "ikkebk": {
+   "source": "innl",
+   "statement": "Rådmannen skriver at kommunens driftsutgifter må reduseres.",
+   "quotes": [
+    "Kommunens utgifter overstiger de inntekter kommunen disponerer. Kommunens driftsutgifter må derfor reduseres."
+   ]
+  },
+  "advar": {
+   "source": "innl",
+   "statement": "Rådmannen advarer mot å svekke disposisjonsfondet vesentlig.",
+   "quotes": [
+    "Rådmannen vil advare mot å svekke disposisjonsfondet vesentlig."
+   ]
+  },
+  "plasser": {
+   "source": "svar",
+   "statement": "Kommunen trenger flere heldøgnsplasser og regner med å trenge flere titalls nye innen 2040.",
+   "quotes": [
+    "Notodden kommune trenger flere og å beholde de heldøgnsplasser som er innenfor somatikk og psykiatri. Innen 2040 regnes det med minimum 70 nye plasser."
+   ]
+  },
+  "sem": {
+   "source": "svar",
+   "statement": "Heddal barneskole og Tinnesmoen skole slås sammen fra august 2027. Sem barneskole er i rute til høsten 2027.",
+   "quotes": [
+    "Fra august 2027 blir det økonomisk effekt av sammaneslåingen av Heddal barneskole og Tinnesmoen skole. Sem barneskole er pr dato i rute til åpning høsten 2027."
+   ]
+  },
+  "sju": {
+   "source": "oppv",
+   "statement": "Tallet på grunnskoler går fra sju til seks når Sem barneskole starter i 2027.",
+   "quotes": [
+    "Fra skolestart 2027 etableres Sem barneskole, og antall grunnskoler går ned fra 7 til 6."
+   ]
+  },
+  "skolespar": {
+   "source": "oppv",
+   "statement": "Forslaget regner med større innsparing fra ny skolestruktur hvert år til 2029.",
+   "quotes": [
+    "Beskrivelse tiltak | Tiltak | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Endret skolestruktur (total innsparing 16 mill. kr. f.o.m. 2028)Lenke åpnes i sprettoppvindu |  | -4 250 | -10 650 | -14 750 | -14 750"
+   ]
+  },
+  "flytte": {
+   "source": "innl",
+   "statement": "Rådmannen vil flytte penger fra barnehage og skole til helse og omsorg. Innsparingen kommer noe senere enn behovene øker.",
+   "quotes": [
+    "I økonomiplanperioden er det behov for å overføre midler fra barnehage og skole over til helse og omsorg. Det er en forutsetning for driften til helse og omsorg.",
+    "Skolestrukturvedtaket har vært en avgjørende faktor for utviklingen, men dessverre kommer innsparingene i driften noe senere enn behovene øker i helse og omsorg."
+   ]
+  },
+  "mottak": {
+   "source": "innl",
+   "statement": "Flyktningmottaket er besluttet nedlagt og stenges 28. februar. Rådmannen venter inntektssvikt i 2028 som ikke er regnet inn i planen.",
+   "quotes": [
+    "Hero flyktningmottak er besluttet nedlagt og vil stenges 28. februar. Siden flere av beboerne er registret bosatt i Notodden vil dette medføre en ytterligere inntektssvikt for kommunen i 2028, som ikke er innarbeidet i planen."
+   ]
+  },
+  "integr": {
+   "source": "hoved",
+   "statement": "Integreringstilskuddet er ventet å falle hvert år fra 2027 til 2030.",
+   "quotes": [
+    "| Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 Rammetilskudd",
+    "Integreringstilskudd flyktninger | -29 728 | -15 455 | -7 492 | -4 352"
+   ]
+  },
+  "ingenbos": {
+   "source": "hoved",
+   "statement": "Beregningen bygger på at ingen flyktninger bosettes i 2027 til 2030.",
+   "quotes": [
+    "bosetting av 20 flyktninger i 2026 og deretter ingen bosettinger i økonomiplanperioden 2027-30."
+   ]
+  },
+  "nitro": {
+   "source": "inv",
+   "statement": "Statsforvalteren varslet i oktober 2025 pålegg om nitrogenrensing ved Ramsflog fra 31. desember 2030. Kommunen har klaget.",
+   "quotes": [
+    "I oktober 2025 varslet Statsforvalteren pålegg om nitrogenrensing ved Ramsflog renseanlegg. I første omgang stilles det krav om 70% nitrogenrensing fra 31.12.2030, men med 80% rensegrad allerede fra 31.12.2031.",
+    "Notodden kommune har klaget på pålegget"
+   ]
+  },
+  "nitropris": {
+   "source": "inv",
+   "statement": "Forslaget holder fast ved prisanslaget fra utredningen i 2025.",
+   "quotes": [
+    "Inntil det foreligger et oppdatert kostnadsoverslag for byggefasen har rådmannen valgt å holde fast ved anslaget fra utredningen i 2025, og fordelt denne kostnaden over tre år."
+   ]
+  },
+  "lavt": {
+   "source": "innl",
+   "statement": "Rådmannen skriver at rammen for nitrogenrensing etter all sannsynlighet er for lav.",
+   "quotes": [
+    "Til denne investeringen er det knyttet stor usikkerhet til den oppgitte rammen. Den er etter all sannsynlighet vurdert for lavt."
+   ]
+  },
+  "nitrogebyr": {
+   "source": "pres",
+   "statement": "Økte avdrag og renter for nitrogenrensing skal dekkes med økte avløpsgebyrer.",
+   "quotes": [
+    "Økte avdrag og renter som følge av investeringen i nitrogenrenseanlegg vil bli finansiert ved økte avløpsgebyrer."
+   ]
+  },
+  "saetre-spar": {
+   "source": "svar",
+   "statement": "Innsparingen ved å slå sammen Sætre og Tveiten er lagt inn i 2028. Den kan bli utsatt hvis byggingen ikke er ferdig.",
+   "quotes": [
+    "Økonomisk effekt av sammenslåingen Sætre og Tveiten er lagt inn i økonomiplanen i 2028. Dersom byggearbeidene ikke er ferdige til høsten 2028, vil det kunne bli en utsatt økonomisk effekt."
+   ]
+  },
+  "saetre-bygg": {
+   "source": "inv",
+   "statement": "Forslaget har penger til skolebygget på Sætre i 2027, 2028 og 2029.",
+   "quotes": [
+    "Investeringsprosjekter | Samlede prosjektbeløp Tidligere bevilget | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30",
+    "Barneskole og ungdomsskole på Sætre - byggLenke åpnes i Sprettoppvindu | 0 | 37 900 | 59 900 | 47 200 | 0 | 145 000"
+   ]
+  },
+  "saetre-anbud": {
+   "source": "inv",
+   "statement": "Konkurransen om byggingen på Sætre ble avlyst på grunn av liten konkurranse og høy pris. Ny utlysning var ventet tidlig i 2027.",
+   "quotes": [
+    "Før sommeren 2026 ble entreprisen for ombygg/påbygg av skoleanleggene på Sætre lyst ut, men konkurransen ble avlyst pga. liten konkurranse og høy pris.",
+    "mens hovedentreprisen forventes å være klar for utlysning tidlig i 2027."
+   ]
+  },
+  "rente": {
+   "source": "pres",
+   "statement": "Kommunen venter rundt tolv millioner kroner mer i renter i 2027 enn i planen fra året før. En del kan dekkes av gebyrer for vann og avløp.",
+   "quotes": [
+    "Kommunens renter på investeringsgjeld øker med om lag 12 mill. kr. fra økonomiplan 2027 til budsjett 2027. 3-4 millioner av økningen kan forventes dekket av VA-gebyrene."
+   ]
+  },
+  "prio": {
+   "source": "innl",
+   "statement": "Rådmannen fant ikke rom for mer bemanning på Grosvold og et sykepleierteam i hjemmetjenesten, men kaller dem første prioritet hvis det blir mer å bruke.",
+   "quotes": [
+    "Rådmannen har ikke funnet rom til spesielt to tiltak innen helse og omsorg som rådmannen klart mener er første prioritet ved bruk av disposisjonsfond eller gjennom økt handlingsrom som resultat av forhandlinger om statsbudsjettet.",
+    "Det ene tiltaket er styrket bemanning på Grosvold på 2,8 millioner. Det andre er etablering av sykepleierteam inne hjemmebaserte tjenester på 5 millioner kroner."
+   ]
+  },
+  "veier": {
+   "source": "innl",
+   "statement": "Rådmannen nevner fire veier: øke inntektene, redusere kvaliteten, redusere forebyggingen eller endre struktur.",
+   "quotes": [
+    "øke inntektene redusere tjenestekvalitet redusere aktivitetene i det forebyggende arbeidet eller endre struktur gjennom økt samarbeid eller kommunesammenslåing"
+   ]
+  },
+  "utred": {
+   "source": "innl",
+   "statement": "Rådmannen vil utrede flere områder som grunnlag for lavere driftsutgifter, og høyere inntekter som alternativ.",
+   "quotes": [
+    "Siden driften ikke er bærekraftig vil rådmannen utrede flere områder som vil gi beslutningsgrunnlag for reduksjoner i driftsutgifter.",
+    "Rådmannen anbefaler også at kommunen utreder muligheter for å øke inntektene som et handlingsalternativ."
+   ]
+  },
+  "eskatt": {
+   "source": "hoved",
+   "statement": "En liten økning i skattesatsen for boliger gir om lag en million kroner, og litt mindre for næring og kraftanlegg.",
+   "quotes": [
+    "En økning av skattepromillen for boliger og fritidsboliger fra 3,5 ‰ til 3,6 ‰ vil gi en økt eiendomsskatteinntekt på om lag 1,1 mill. kr. En økning av skattepromillen for næring og kraftanlegg mm. fra 6,4 ‰ til 6,5 ‰ vil gi en økt eiendomsskatteinntekt på om lag 0,6 mill. kr.."
+   ]
+  },
+  "utbytte": {
+   "source": "hoved",
+   "statement": "Rådmannen mener utbyttet fra Notodden Energi Holding er svært lavt mot verdiene. Høyere utbytte krever endringer i eierstrategien.",
+   "quotes": [
+    "Rådmannen vurderer at dagens utbytte fra Notodden Energi Holding AS er svært lavt sett opp imot verdiene i selskapet.",
+    "For at et høyere utbytte skal være realistisk og gjennomførbart må det blant annet åpnes opp for omstrukturering i selskapets eierstrategi."
+   ]
+  },
+  "nabo": {
+   "source": "utf",
+   "statement": "Kommunen mener den har et godt grunnlag for å vurdere sammenslåing med nabokommunene.",
+   "quotes": [
+    "Det gir kommunen et godt grunnlag for å vurdere sammenslåing med nabokommunene som i stor grad vil effektivisere driften og derav i større grad kunne opprettholde kvalitet og lovpålagte tjenestetilbud."
+   ]
+  },
+  "byggpenger": {
+   "source": "inv",
+   "statement": "Forslaget har penger til en utredning av bygg i helse og omsorg i 2027 og en større sum i 2030, men ikke i 2028 og 2029.",
+   "quotes": [
+    "Investeringsprosjekter | Samlede prosjektbeløp Tidligere bevilget | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30",
+    "Handlingsrom for nybygg og ombygging innen helse og omsorgLenke åpnes i Sprettoppvindu | 0 | 2 000 | 0 | 0 | 30 000 | 32 000"
+   ]
+  },
+  "haugmotun": {
+   "source": "inv",
+   "statement": "Kommunen mener Haugmotun er best egnet for et samlet sykehjem, men arealet er begrenset.",
+   "quotes": [
+    "Haugmotun er det mest hensiktsmessige området for videre utvikling av et samlet sykehjemstilbud, både av hensyn til rekruttering, fagmiljø, fleksibilitet og rasjonell drift. Samtidig er arealressursene begrensede"
+   ]
+  },
+  "laan": {
+   "source": "innl",
+   "statement": "Rådmannen skriver at større lån gir høyere finanskostnader og mindre rom i driften.",
+   "quotes": [
+    "En økning av låneopptaket vil ytterligere øke finanskostnader, som direkte svekker kommunens handlingsrom i driften av tjenestene."
+   ]
+  },
+  "smaa": {
+   "source": "ho",
+   "statement": "Kommunen skriver at små boliger og bofellesskap kan koste mye per bruker og gjøre fagmiljøene sårbare.",
+   "quotes": [
+    "Små boliger og bofellesskap kan medføre høye kostnader per bruker, samtidig som det kan være krevende å etablere og opprettholde robuste fagmiljøer."
+   ]
+  },
+  "veltek": {
+   "source": "ho",
+   "statement": "Drift av velferdsteknologi står på listen over ønskede tiltak, ikke i rammen.",
+   "quotes": [
+    "Ønskede tiltak Beløp i 1000 | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 Drift av velferdsteknologiLenke åpnes i Sprettoppvindu | 2 000 | 2 000 | 2 000 | 2 000"
+   ]
+  },
+  "folk": {
+   "source": "ho",
+   "statement": "Kommunen skriver at mangel på helsepersonell allerede er en av de største utfordringene.",
+   "quotes": [
+    "Mangel på helsepersonell er allerede en av de største utfordringene i sektoren."
+   ]
+  },
+  "lese": {
+   "source": "oppv",
+   "statement": "Elevene i Notodden presterer lavere enn landet. Lesing og skriving er prioritert.",
+   "quotes": [
+    "Elever i Notodden presterer lavere enn nasjonen. I arbeidet med å bedre elevenes læringsutbytte er økte lese og skriveferdigheter prioritert."
+   ]
+  }
+ },
+ "own_sources": {
+  "pros": {
+   "publisher": "Notodden kommune",
+   "title": "Budsjettprosess 2027, kommunens egen side",
+   "url": "https://www.notodden.kommune.no/artikkel/budsjett",
+   "read_on": "2026-12-30"
+  },
+  "utv": {
+   "publisher": "Notodden kommune",
+   "title": "Rådmannens forslag til handlings- og økonomiplan 2027–2030 og budsjett 2027: økonomisk utvikling",
+   "url": "https://pub.framsikt.net/2027/notodden/bm-2027-hop27#/generic/summary/prfrev",
+   "read_on": "2026-12-30"
+  },
+  "innl": {
+   "publisher": "Notodden kommune",
+   "title": "Rådmannens forslag til handlings- og økonomiplan 2027–2030 og budsjett 2027: rådmannens innledning",
+   "url": "https://pub.framsikt.net/2027/notodden/bm-2027-hop27#/generic/summary/introduction/d881f319-b8c2-4ef7-9960-0d570e4b98fb-cn",
+   "read_on": "2026-12-30"
+  },
+  "hoved": {
+   "publisher": "Notodden kommune",
+   "title": "Rådmannens forslag til handlings- og økonomiplan 2027–2030 og budsjett 2027: hovedtallene",
+   "url": "https://pub.framsikt.net/2027/notodden/bm-2027-hop27#/generic/summary/budsum",
+   "read_on": "2026-12-30"
+  },
+  "inv": {
+   "publisher": "Notodden kommune",
+   "title": "Rådmannens forslag til handlings- og økonomiplan 2027–2030 og budsjett 2027: investeringer",
+   "url": "https://pub.framsikt.net/2027/notodden/bm-2027-hop27#/generic/summary/investmentplan",
+   "read_on": "2026-12-30"
+  },
+  "utf": {
+   "publisher": "Notodden kommune",
+   "title": "Rådmannens forslag til handlings- og økonomiplan 2027–2030 og budsjett 2027: utfordringsbildet",
+   "url": "https://pub.framsikt.net/2027/notodden/bm-2027-hop27#/generic/summary/6ff337aa-5864-4ab3-aed2-691062a5cd89-cn",
+   "read_on": "2026-12-30"
+  },
+  "oppv": {
+   "publisher": "Notodden kommune",
+   "title": "Rådmannens forslag til handlings- og økonomiplan 2027–2030 og budsjett 2027: oppvekst",
+   "url": "https://pub.framsikt.net/2027/notodden/bm-2027-hop27#/budsa/orgstructuremain/2",
+   "read_on": "2026-12-30"
+  },
+  "ho": {
+   "publisher": "Notodden kommune",
+   "title": "Rådmannens forslag til handlings- og økonomiplan 2027–2030 og budsjett 2027: helse og omsorg",
+   "url": "https://pub.framsikt.net/2027/notodden/bm-2027-hop27#/budsa/orgstructuremain/4",
+   "read_on": "2026-12-30"
+  },
+  "pres": {
+   "publisher": "Notodden kommune",
+   "title": "Rådmannens presentasjon av budsjettforslaget, 5. november 2026",
+   "url": "https://aimblob.blob.core.windows.net/aimfiles/2fab16b2-2731-4729-aca1-5f9a893cb1d2.pdf",
+   "read_on": "2026-12-30"
+  },
+  "svar": {
+   "publisher": "Notodden kommune",
+   "title": "Spørsmål og svar til rådmannens budsjettforslag, 16. november 2026",
+   "url": "https://aimblob.blob.core.windows.net/aimfiles/42e447c2-2b10-4a73-a148-c921880a431c.pdf",
+   "read_on": "2026-12-30"
+  }
+ }
+}
