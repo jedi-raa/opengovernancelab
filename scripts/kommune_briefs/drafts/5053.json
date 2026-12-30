@@ -1,18 +1,17 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "written_on": "2026-12-30",
  "council_unread": {
-  "read": "kommunedirektørens presentasjon av budsjett og økonomiplan",
+  "read": "kommunedirektørens forslag til budsjett og økonomiplan",
   "dated": "2026-10-28"
  },
  "headline": {
   "kind": "analyse",
-  "text": "Kommunedirektøren foreslo budsjett med minus hvert år, mens SSB venter flere på 80 år og eldre.",
+  "text": "Kommunedirektøren venter at reserven krymper kraftig, og vil ha større grep i 2027.",
   "facts": [
-   "k-res",
-   "pop:80+:2026",
-   "pop:80+:2030"
+   "k-fond",
+   "k-grep"
   ]
  },
  "summary": [
@@ -25,15 +24,22 @@
   },
   {
    "kind": "fakta",
-   "text": "Kommunens eget mål er et overskudd på to prosent av inntektene. Kommunedirektøren venter at målene blir krevende å nå, også etter 2030.",
+   "text": "Kommunens eget mål er et overskudd på to prosent av inntektene. Kommunedirektøren skriver at kuttene i forslaget ikke er nok, og at det trengs større grep allerede i 2027.",
    "facts": [
     "k-maal",
-    "k-krevende"
+    "k-grep"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Reserven var nær hundre millioner kroner ved inngangen til 2026. Kommunedirektøren venter om lag trettifem millioner ved utgangen av 2030. Det er under halvparten av kommunestyrets mål.",
+   "facts": [
+    "k-fond"
    ]
   },
   {
    "kind": "analyse",
-   "text": "Presset kommer fra flere kanter samtidig. Renteutgiftene øker, tilskuddet etter sammenslåingen med Mosvik trappes ned, og SSB venter flere på 80 år og eldre.",
+   "text": "Renteutgiftene øker, tilskuddet etter sammenslåingen med Mosvik trappes ned, og SSB venter flere på 80 år og eldre.",
    "facts": [
     "k-rente",
     "k-inndeling",
@@ -50,7 +56,7 @@
    "until": "2031-12-31",
    "fact": {
     "kind": "fakta",
-    "text": "Inderøy har fått et ekstra tilskudd siden sammenslåingen med Mosvik i 2012. Kommunen venter nær fem millioner kroner mindre i 2027, og nær tjue millioner mindre i 2030.",
+    "text": "Inderøy har fått et ekstra tilskudd siden sammenslåingen med Mosvik i 2012. Det trappes ned fra 2027, og kommunen venter et tap på nær tjue millioner kroner i 2030.",
     "facts": [
      "k-inndeling"
     ]
@@ -71,15 +77,14 @@
    "until": "2028-12-31",
    "fact": {
     "kind": "fakta",
-    "text": "Kommunedirektøren foreslo mer eiendomsskatt i 2027 og enda mer i 2028. Strateginotatet legger opp til en sats på tre og en halv promille for bolig og fritidsbolig i 2028.",
+    "text": "Kommunedirektøren foreslo å øke satsen for eiendomsskatt med en halv promille i 2027 og en halv promille til i 2028.",
     "facts": [
-     "k-skatt",
      "k-promille"
     ]
    },
    "here": {
     "kind": "analyse",
-    "text": "Det gir nær åtte millioner kroner mer i 2028 enn i budsjettet for 2026. Likevel viser forslaget minus.",
+    "text": "Forslaget har nær åtte millioner kroner mer i eiendomsskatt i 2028 enn budsjettet for 2026, men viser likevel minus.",
     "facts": [
      "k-skatt",
      "k-res"
@@ -87,23 +92,23 @@
    }
   },
   {
-   "title": "Reservevann fra Verdal og Steinkjer",
-   "when": "Fra januar 2027",
-   "status": "ventet",
+   "title": "Vann og avløp blir om lag en firedel dyrere",
+   "when": "2027",
+   "status": "foreslått",
    "until": "2027-12-31",
    "fact": {
     "kind": "fakta",
-    "text": "Kommunen venter å ha full reserve av drikkevann fra januar 2027, med vann fra Verdal og Steinkjer.",
+    "text": "Forslaget øker gebyrene med om lag en firedel samlet fra 2026 til 2027. Vann øker mest.",
     "facts": [
-     "k-vann"
+     "k-vagebyr"
     ]
    },
    "here": {
     "kind": "analyse",
-    "text": "Tørre somre har gitt restriksjoner på vannbruken. Kommunen venter at det nye vannet løser dette. Gebyrene for vann og avløp øker fra 2026 til 2027.",
+    "text": "Kostnadene for vann øker mest på grunn av investeringer. Tørre somre har gitt restriksjoner på vannbruken, og kommunen venter at vann fra Steinkjer og Verdal løser dette.",
     "facts": [
-     "k-knapp",
-     "k-vagebyr"
+     "k-kapital",
+     "k-knapp"
     ]
    }
   }
@@ -112,19 +117,17 @@
   {
    "title": "Gjelden er over kommunens egen grense",
    "kind": "analyse",
-   "text": "Kommunen vil at gjelden den selv betaler renter på, over tid ikke skal være mer enn åtti prosent av inntektene. Strateginotatet viser over nitti prosent. Forslaget har over tjue millioner kroner mer i renteutgifter i 2027 enn budsjettet for 2026. SSB viser at reserven i 2025 var {key:free_reserve:2025} prosent av inntektene, mot {land:free_reserve:2025} i landet.",
+   "text": "Kommunen vil at gjelden den selv bærer rentene for, over tid ikke skal være mer enn åtti prosent av inntektene. Den var over nitti prosent i 2025, og kommunen anslår over hundre prosent i 2030. Forslaget har over tjue millioner kroner mer i renteutgifter i 2027 enn budsjettet for 2026.",
    "facts": [
     "k-maal",
     "k-gjeld",
-    "k-rente",
-    "key:free_reserve:2025",
-    "land:free_reserve:2025"
+    "k-rente"
    ]
   },
   {
-   "title": "Omsorgen får mindre fra 2028, mens flere blir gamle",
+   "title": "Mindre til omsorg i 2028, mens SSB venter flere eldre",
    "kind": "analyse",
-   "text": "Forslaget gir helse og omsorg mer penger i 2027, men om lag ti millioner kroner mindre i 2028 enn i 2027. Det er likevel mer enn i 2026. SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. I 2025 brukte helse og omsorg tjue millioner kroner mer enn budsjettet.",
+   "text": "Forslaget gir helse og omsorg mer penger i 2027, men om lag ti millioner kroner mindre i 2028 enn i 2027. Det er mer enn i 2026. SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. I 2025 brukte helse og omsorg tjue millioner kroner mer enn budsjettet.",
    "facts": [
     "k-hramme",
     "pop:80+:2026",
@@ -133,7 +136,7 @@
    ]
   },
   {
-   "title": "Avløpet henger etter før nye krav kommer",
+   "title": "Avløpet må bli bedre før nye krav kommer",
    "kind": "analyse",
    "text": "I 2025 bodde en lavere andel enn i landet på anlegg der rensekravet er oppfylt. Avløpsgebyret var høyere enn i landet. Kommunen skriver at nye regler vil kreve bedre rensing på Straumen og Røra, og at tillatelser mangler eller er utgått for nesten alle kommunale utslipp.",
    "facts": [
@@ -150,11 +153,10 @@
    "when": "Når arbeidet starter i 2027",
    "why": {
     "kind": "analyse",
-    "text": "Kommunedirektøren foreslo en gjennomgang og en strategi for økonomien. Sparetiltakene i forslaget gir ikke pluss i noen av årene.",
+    "text": "Kommunedirektøren foreslo en gjennomgang og en strategi for økonomien, og skriver at kuttene ikke er nok til å gi overskudd.",
     "facts": [
      "k-baerekraft",
-     "k-res",
-     "k-hdo-spar"
+     "k-grep"
     ]
    },
    "options": [
@@ -162,7 +164,7 @@
      "field": "Bygg",
      "title": "Velg hvilke bygg kommunen skal beholde, og hvilke den skal kvitte seg med",
      "gives": "Kan frigjøre penger til vedlikehold av de andre byggene.",
-     "costs": "Noen grender kan miste et møtested, og brukere kan få lengre vei.",
+     "costs": "Brukere kan få lengre vei.",
      "facts": [
       "k-bygg"
      ]
@@ -171,7 +173,7 @@
      "field": "Investering",
      "title": "Ta de store byggeprosjektene i en ny rekkefølge",
      "gives": "Kan dempe veksten i renter og avdrag.",
-     "costs": "Skoler og barnehager må vente lenger, og prisene kan stige. Kontrakten for Sakshaug skole er alt signert.",
+     "costs": "Skoler og barnehager kan måtte vente, og prisene kan stige. Kontrakten for Sakshaug skole er alt signert.",
      "facts": [
       "k-invest",
       "k-saks",
@@ -180,36 +182,37 @@
      ]
     },
     {
-     "field": "Inntekter",
-     "title": "Se på eiendomsskatten på nytt når boligene er taksert",
-     "gives": "Kan gi et riktigere grunnlag for hva hver enkelt betaler.",
-     "costs": "Takseringen koster penger, og noen kan få høyere skatt.",
+     "field": "Samferdsel",
+     "title": "Velg hvilke veier kommunen fortsatt skal drive",
+     "gives": "Kan gi lavere utgifter til brøyting og vedlikehold.",
+     "costs": "De som bor langs veiene, må organisere driften selv. Forslaget gjelder om lag halvparten av de kommunale veiene.",
      "facts": [
-      "k-takst",
-      "k-promille"
+      "k-veier"
      ]
     }
    ]
   },
   {
-   "title": "Hvordan skal heldøgns omsorg samles?",
-   "when": "Når planen for helse og omsorg behandles",
+   "title": "Skal omsorgen ved MOAS og Inderøyheimen samles?",
+   "when": "2027",
    "why": {
     "kind": "analyse",
-    "text": "Årsberetningen for 2025 viser at Inderøyheimen og MOAS hadde mange rom som ikke var i bruk. Kommunedirektøren foreslo å spare fem millioner kroner på å samle tilbudet.",
+    "text": "Kommunedirektøren foreslo å slå sammen de to tilbudene og spare fem millioner kroner. Begge har ledige plasser. Det er alt vedtatt å starte en prosess for å samle dem.",
     "facts": [
-     "k-rom",
-     "k-hdo-spar"
+     "k-moas",
+     "k-hdo-spar",
+     "k-prosess"
     ]
    },
    "options": [
     {
      "field": "Organisering",
-     "title": "Samle tilbudet på færre steder",
+     "title": "Samle de to tilbudene på ett sted",
      "gives": "Kan gi mindre behov for bemanning og bedre bruk av fagfolk.",
      "costs": "Beboere må kanskje flytte, og pårørende kan få lengre vei.",
      "facts": [
       "k-samle",
+      "k-moas",
       "k-rom"
      ]
     },
@@ -236,13 +239,13 @@
   },
   {
    "title": "Hva skal gjøres med avløpet på Straumen og Røra?",
-   "when": "Før den nye avløpsforskriften er klar",
+   "when": "Før løsningen utredes i 2028",
    "why": {
     "kind": "analyse",
-    "text": "Kommunen har sett på både to anlegg og ett felles, uten en klar konklusjon. Strateginotatet anbefaler å vente med valget til forskriften er klar.",
+    "text": "Kommunen har sett på både to anlegg og ett felles, uten en klar konklusjon. Etter planen skal løsningen utredes i 2028, når ny avløpsforskrift er på plass.",
     "facts": [
      "k-studie",
-     "k-vent"
+     "k-2028"
     ]
    },
    "options": [
@@ -270,10 +273,9 @@
   }
  ],
  "unsure": [
-  "Vi har ikke funnet formannskapets innstilling eller kommunestyrets vedtak om budsjettet for 2027. Nyhetssiden til kommunen svarte ikke.",
-  "Vi har lest presentasjonen av forslaget, ikke hele budsjettdokumentet. Skattesatsen og gjelden er fra det eldre strateginotatet.",
-  "Presentasjonen viser reserven fra 2027 til 2030 i en figur. Vi har ikke kunnet lese tallene.",
-  "Tallene for rom i bruk gjelder 2025 og kan være endret."
+  "Vi har ikke funnet formannskapets innstilling eller kommunestyrets vedtak om budsjettet for 2027. Forslaget kan være endret.",
+  "Kommunedirektørens tekst sier ett sted at resultatet i 2027 er positivt. Tabellen og resten av teksten viser minus, og det har vi brukt.",
+  "Vi har ikke funnet når vannet fra Verdal er koblet til."
  ],
  "own_facts": {
   "k-res": {
@@ -290,13 +292,6 @@
     "Netto driftsresultat bør være 2 % av brutto driftsinntekter",
     "Disposisjonsfondet bør over tid utgjøre 10 % av brutto driftsinntekter",
     "Renteeksponert gjeld som belaster driftsøkonomien, skal over tid ikke utgjøre mer enn 80 % av brutto driftsinntekter"
-   ]
-  },
-  "k-krevende": {
-   "source": "k-pres",
-   "statement": "Kommunedirektøren skriver at det blir krevende å nå de økonomiske målene fra 2027 til 2030 og i årene etter.",
-   "quotes": [
-    "Det kommer til å bli krevende å oppnå økonomiske målsetningene i planperioden 2027 – 2030 og årene etter planperioden"
    ]
   },
   "k-rente": {
@@ -327,18 +322,11 @@
     "Eiendomsskatt -15 273 989,12 -15 970 168 -19 444 196 -23 713 629 -23 713 629 -23 713 629"
    ]
   },
-  "k-takst": {
-   "source": "k-pres",
-   "statement": "Forslaget har penger til ny taksering for eiendomsskatten.",
-   "quotes": [
-    "1 350 000 Re-takstering, eiendomsskatt"
-   ]
-  },
   "k-vagebyr": {
-   "source": "k-pres",
-   "statement": "Gebyrene for vann og avløp øker fra 2026 til 2027.",
+   "source": "k-veg",
+   "statement": "Forslaget øker gebyrene for vann og avløp med om lag en firedel samlet fra 2026 til 2027, og vann mest.",
    "quotes": [
-    "Vann og avløp økes fra 2026 til 2027"
+    "Fra 2026 til 2027 foreslås en samlet gebyrøkning på rundt 25,9%, hvor vann øker mest i prosent med 27,0 %."
    ]
   },
   "k-hramme": {
@@ -379,32 +367,25 @@
    ]
   },
   "k-gjeld": {
-   "source": "k-strat",
-   "statement": "Strateginotatet oppgir en gjeld med renterisiko på over nitti prosent av inntektene.",
+   "source": "k-inv",
+   "statement": "Gjelden kommunen selv bærer rentene for, var over nitti prosent av inntektene i 2025. Kommunen anslår at den er over hundre prosent i 2030.",
    "quotes": [
-    "Dette tilsvarer en gjeldsgrad (renteeksponert gjeld1) på 97,3 % (861,3 MNOK)"
+    "Ved årsregnskap 2025, utgjorde renteeksponert gjeld 96 % av driftsinntektene. Ved utgangen av 2030 anslås renteeksponert gjeld til om lag 860 mill. kroner, ca. 108 % av budsjetterte driftsinntekter."
    ]
   },
   "k-inndeling": {
    "source": "k-strat",
-   "statement": "Inderøy får et inndelingstilskudd etter sammenslåingen med Mosvik i 2012. Kommunen venter nær fem millioner kroner mindre i 2027 og nær tjue millioner mindre i 2030.",
+   "statement": "Inderøy får et inndelingstilskudd etter sammenslåingen med Mosvik i 2012. Det trappes ned fra 2027, og kommunen venter et tap på nær tjue millioner kroner i 2030.",
    "quotes": [
     "Ved kommunesammenslåing mellom Mosvik og Inderøy i 2012, fikk den nye kommunen tilført årlige ekstra inntekter i form av inndelingstilskudd. Inndelingstilskuddet varer i 15 år, og nedtrappes over 5 år",
     "I 2027 legger vi i økonomiplanen opp til at kommunen får ca. 4,8 mill. kroner i mindreinntekt. I 2030 vil inntektstapet øke til ca. 19,9 mill. kroner."
    ]
   },
   "k-promille": {
-   "source": "k-strat",
-   "statement": "Kommunedirektøren la opp til at satsen for bolig og fritidsbolig skal opp til tre og en halv promille i 2028.",
+   "source": "k-tall",
+   "statement": "Kommunedirektøren foreslo å øke satsen for eiendomsskatt med en halv promille i 2027 og en halv promille til i 2028.",
    "quotes": [
-    "I 2028 så økes eiendomsskatten videre opp til en promillesats på 3,5 på bolig og fritid."
-   ]
-  },
-  "k-vann": {
-   "source": "k-strat",
-   "statement": "Kommunen venter full reserve av drikkevann fra Verdal og Steinkjer fra januar 2027.",
-   "quotes": [
-    "Fra januar 2027 vil Inderøy ha tilgang på full reservevannsdekning med inntil 3.900 m3/d fra Verdal vannverk og 3-400 m3/d vann fra Steinkjer kommune."
+    "Skattesatsen økes med 0,5 promille i 2027 og ytterligere 0,5 promille i 2028."
    ]
   },
   "k-knapp": {
@@ -507,6 +488,59 @@
    "quotes": [
     "Sektoren opplever økende utfordringer med å rekruttere nødvendig fagkompetanse. Utlysning av stillinger gir ofte få kvalifiserte søkere"
    ]
+  },
+  "k-fond": {
+   "source": "k-tall",
+   "statement": "Reserven var nær hundre millioner kroner ved inngangen til 2026. Kommunedirektøren venter om lag trettifem millioner ved utgangen av 2030, rundt fire prosent av inntektene. Kommunestyrets mål er ti prosent.",
+   "quotes": [
+    "Kommunestyrets mål for disposisjonsfondet er 10 % av brutto driftsinntekter",
+    "Ved inngang til 2026 utgjorde disposisjonsfondet 96,2 mill. kroner.",
+    "Kommunedirektørens forutsetter en redusering på ca. 60 mill. kroner i planperioden, som vil si et disposisjonsfond på omlag 35 mill. kroner pr 31.12.2030. Dette innebærer prognose på et disposisjonsfond på rundt 4 % av brutto driftsinntekter."
+   ]
+  },
+  "k-grep": {
+   "source": "k-innl",
+   "statement": "Kommunedirektøren skriver at kuttene i forslaget ikke er nok, og at det trengs større grep allerede i 2027.",
+   "quotes": [
+    "Budsjettet legger opp til kuttforslag, men disse er ikke tilstrekkelige for å få driftsoverskudd. Det er nødvendig med større og strukturelle grep allerede i 2027."
+   ]
+  },
+  "k-kapital": {
+   "source": "k-veg",
+   "statement": "Kostnadene for vann øker mest på grunn av kapitalkostnader, altså det investeringene koster.",
+   "quotes": [
+    "Fra 2026 til 2027 forventes de totale kostnadene å øke med 38,4 %, hvorav kapitalkostnadene øker mest med omtrent 7,3 mill. kroner."
+   ]
+  },
+  "k-veier": {
+   "source": "k-veg",
+   "statement": "Kommunedirektøren foreslo at kommunen slutter å drive om lag halvparten av veiene sine når kontraktene går ut. De berørte skal få tid til å organisere driften selv.",
+   "quotes": [
+    "Det foreslås å nedklassifisere om lag halvparten av de kommunale vegene som driftes i dag.",
+    "Den kommunale driften av de aktuelle vegene opphører når kontraktsperioden utløper. Dette vil gi de berørte tid til å organisere seg i veglag og planlegge den framtidige driften og vedlikeholdet av vegene."
+   ]
+  },
+  "k-moas": {
+   "source": "k-hjem",
+   "statement": "Kommunedirektøren foreslo å slå sammen heldøgns omsorg ved MOAS og Inderøyheimen. Begge har ledige plasser.",
+   "quotes": [
+    "Kommunedirektøren foreslår å sammenslå tjenestene HDO MOAS og HDO Inderøyheimen",
+    "Begge tjenestene har samtidig ledig kapasitet."
+   ]
+  },
+  "k-prosess": {
+   "source": "k-ho",
+   "statement": "I behandlingen av tertialrapporten for august 2026 ble det vedtatt å starte en prosess for å samle de to tilbudene.",
+   "quotes": [
+    "I tertialrapport august 2026 ble det vedtatt at å igangsette en prosess i partssammarbeidet for å gjennomføre en samlokalisering av HDO Moas og HDO Inderøyheimen."
+   ]
+  },
+  "k-2028": {
+   "source": "k-plk",
+   "statement": "Avløpsløsningen for Straumen og Røra skal etter planen utredes i 2028, når ny avløpsforskrift er på plass.",
+   "quotes": [
+    "Utredes i 2028 etter at ny avløpsforskrift er på plass."
+   ]
   }
  },
  "own_sources": {
@@ -526,6 +560,48 @@
    "publisher": "Inderøy kommune",
    "title": "Årsberetning og årsregnskap 2025, lagt ut av Konsek",
    "url": "https://www.konsek.no/wp-content/uploads/2025/12/0006-Vedlegg-Arsberetning-og-arsregnskap-2025.pdf",
+   "read_on": "2026-12-30"
+  },
+  "k-innl": {
+   "publisher": "Inderøy kommune",
+   "title": "Økonomiplan 2027–2030, kommunedirektørens forslag 28. oktober 2026, innledning",
+   "url": "https://pub.framsikt.net/2027/inderoy/bm-2027-okonomiplan_2027-2030#/generic/summary/b701dfb7-646e-4437-9ea2-e277df460c96-cn",
+   "read_on": "2026-12-30"
+  },
+  "k-tall": {
+   "publisher": "Inderøy kommune",
+   "title": "Økonomiplan 2027–2030, kommunedirektørens forslag 28. oktober 2026, hovedtallene",
+   "url": "https://pub.framsikt.net/2027/inderoy/bm-2027-okonomiplan_2027-2030#/generic/summary/budsum",
+   "read_on": "2026-12-30"
+  },
+  "k-inv": {
+   "publisher": "Inderøy kommune",
+   "title": "Økonomiplan 2027–2030, kommunedirektørens forslag 28. oktober 2026, investeringer",
+   "url": "https://pub.framsikt.net/2027/inderoy/bm-2027-okonomiplan_2027-2030#/generic/summary/investmentplan",
+   "read_on": "2026-12-30"
+  },
+  "k-veg": {
+   "publisher": "Inderøy kommune",
+   "title": "Økonomiplan 2027–2030, kommunedirektørens forslag 28. oktober 2026, veg, vann og avløp",
+   "url": "https://pub.framsikt.net/2027/inderoy/bm-2027-okonomiplan_2027-2030#/generic/orgstructuremain/4/42",
+   "read_on": "2026-12-30"
+  },
+  "k-hjem": {
+   "publisher": "Inderøy kommune",
+   "title": "Økonomiplan 2027–2030, kommunedirektørens forslag 28. oktober 2026, hjemmetjenester",
+   "url": "https://pub.framsikt.net/2027/inderoy/bm-2027-okonomiplan_2027-2030#/generic/orgstructuremain/5/52",
+   "read_on": "2026-12-30"
+  },
+  "k-plk": {
+   "publisher": "Inderøy kommune",
+   "title": "Økonomiplan 2027–2030, kommunedirektørens forslag 28. oktober 2026, plan, landbruk og kommunalteknikk",
+   "url": "https://pub.framsikt.net/2027/inderoy/bm-2027-okonomiplan_2027-2030#/budsa/orgstructuremain/4",
+   "read_on": "2026-12-30"
+  },
+  "k-ho": {
+   "publisher": "Inderøy kommune",
+   "title": "Økonomiplan 2027–2030, kommunedirektørens forslag 28. oktober 2026, helse og omsorg",
+   "url": "https://pub.framsikt.net/2027/inderoy/bm-2027-okonomiplan_2027-2030#/budsa/orgstructuremain/5",
    "read_on": "2026-12-30"
   }
  }

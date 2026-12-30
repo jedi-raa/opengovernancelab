@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "formannskapets innstilling til budsjett og økonomiplan",
@@ -8,7 +8,7 @@
  "written_on": "2026-12-30",
  "headline": {
   "kind": "analyse",
-  "text": "Gjelden går over grensen dere selv har satt, men dere har også en stor reserve.",
+  "text": "Gjelden er over målet dere selv har satt, men dere har også en stor reserve.",
   "facts": [
    "f-gjeld-kom",
    "f-reserve"
@@ -25,7 +25,7 @@
   },
   {
    "kind": "fakta",
-   "text": "Kommunen fikk om lag tjue millioner kroner mindre fra Havbruksfondet i 2026 enn budsjettert. Fra 2027 til 2030 venter kommunen om lag førti millioner kroner mindre enn før antatt.",
+   "text": "Kommunen ventet i november 2026 om lag tjue millioner kroner mindre fra Havbruksfondet det året enn budsjettert. Fra 2027 til 2030 venter kommunen om lag førti millioner kroner mindre enn før antatt.",
    "facts": [
     "f-2026",
     "f-mindre"
@@ -44,7 +44,7 @@
  ],
  "changes": [
   {
-   "title": "Gjelden går over kommunens egen grense",
+   "title": "Gjelden er over kommunens eget mål",
    "when": "2027 til 2030",
    "status": "foreslått",
    "until": "2030-12-31",
@@ -59,15 +59,15 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Forslaget viser også at renteutgiftene øker hvert år til 2030. De kommer også i år med lite penger fra Havbruksfondet.",
+    "text": "Forslaget viser at renteutgiftene øker hvert år til 2030. Det har også ekstra avdrag på om lag førtiåtte millioner kroner.",
     "facts": [
      "f-rente",
-     "f-annethvert"
+     "f-avdrag"
     ]
    }
   },
   {
-   "title": "Skole og barnehage på Lauvsnes skal bygges ut",
+   "title": "Penger til skole og barnehage på Lauvsnes",
    "when": "2027 og 2028",
    "status": "foreslått",
    "until": "2028-12-31",
@@ -80,7 +80,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. Andre venter nedgang i folketallet. Bygget bør kunne brukes til flere formål.",
+    "text": "SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. Telemarksforskning venter en betydelig nedgang i hele folketallet, ifølge kommunen.",
     "facts": [
      "pop:6-15:2026",
      "pop:6-15:2030",
@@ -112,12 +112,12 @@
  ],
  "patterns": [
   {
-   "title": "Driften er blitt avhengig av penger som svinger",
+   "title": "Mer av driften betales med ekstraordinære inntekter",
    "kind": "analyse",
-   "text": "Kommunen skriver at en stadig større del av driften betales med ekstraordinære inntekter. Planen har penger fra salg av oppdrettstillatelser i 2028 og 2030, men ikke i 2027 og 2029. SSB viser at driftsresultatet gikk fra {key:net_operating_result:2024} prosent av inntektene i 2024 til {key:net_operating_result:2025} prosent i 2025. Kommunen forklarer minuset med bredbåndsutbygging.",
+   "text": "Kommunen skriver at en stadig større del av driften betales med ekstraordinære inntekter. Penger fra nye oppdrettstillatelser går i hovedsak til gjeld og reserve, og andre slike inntekter til drift. SSB viser at driftsresultatet gikk fra {key:net_operating_result:2024} prosent av inntektene i 2024 til {key:net_operating_result:2025} prosent i 2025. Kommunen forklarer minuset med bredbåndsutbygging.",
    "facts": [
     "f-ekstra",
-    "f-mtb",
+    "f-bruk",
     "key:net_operating_result:2024",
     "key:net_operating_result:2025",
     "f-bredband"
@@ -126,19 +126,20 @@
   {
    "title": "Stor reserve og høy gjeld på samme tid",
    "kind": "analyse",
-   "text": "SSB viser en reserve på {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Forslaget legger enda mer i reserven, mens gjelden ligger over kommunens eget mål. Kommunen skriver selv at noe av reserven kan brukes på gjeld eller investeringer.",
+   "text": "SSB viser en reserve på {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Forslaget øker reserven og betaler ekstra avdrag, men gjelden ligger likevel over kommunens eget mål. Kommunen skriver selv at reserven kan brukes på gjeld eller investeringer.",
    "facts": [
     "key:free_reserve:2025",
     "land:free_reserve:2025",
     "f-spare",
+    "f-avdrag",
     "f-gjeld-kom",
-    "f-vurder"
+    "f-reserve"
    ]
   },
   {
    "title": "To prognoser peker hver sin vei",
    "kind": "analyse",
-   "text": "SSB venter {pop:all:2030} innbyggere i 2030, mot {pop:all:2026} i 2026. Telemarksforskning venter en betydelig nedgang, ifølge kommunen. Folketallet falt det siste året fram til juli 2026. SSB venter også {diff:80+:2026:2040} flere på 80 år og eldre fram til 2040.",
+   "text": "SSB venter {pop:all:2030} innbyggere i 2030, mot {pop:all:2026} i 2026. Telemarksforskning venter en betydelig nedgang, ifølge kommunen. Fra juli 2025 til juli 2026 falt folketallet. SSB venter også {diff:80+:2026:2040} flere på 80 år og eldre fram til 2040.",
    "facts": [
     "pop:all:2026",
     "pop:all:2030",
@@ -154,10 +155,10 @@
    "when": "Før neste økonomiplan",
    "why": {
     "kind": "analyse",
-    "text": "Forslaget holder på reserven og øker lånene. Kommunen vil vurdere å bruke noe av den på investeringer for å få ned gjelden.",
+    "text": "Forslaget lar reserven vokse, mens gjelden er over målet. Kommunen vil vurdere å bruke noe av reserven på investeringer for å få ned gjelden.",
     "facts": [
      "f-spare",
-     "f-gjeld",
+     "f-gjeld-kom",
      "f-vurder"
     ]
    },
@@ -165,7 +166,7 @@
     {
      "field": "Økonomi",
      "title": "Bruk en fast del av reserven til å låne mindre",
-     "gives": "Kan gi lavere renteutgifter i år med lite penger fra havbruk.",
+     "gives": "Kan gi lavere renteutgifter.",
      "costs": "Mindre å gå på hvis inntektene svikter mer enn ventet.",
      "facts": [
       "f-vurder",
@@ -352,14 +353,6 @@
     "Dette har ført til at stadig større andel av driften blir finansiert over det som vi kan definere som ekstraordinære inntekter."
    ]
   },
-  "f-mtb": {
-   "source": "s-bud",
-   "statement": "Planen har penger fra salg av oppdrettstillatelser i 2028 og 2030, men ikke i 2027 og 2029.",
-   "quotes": [
-    "Salg av tillatelses - MTB, Havbruksfondet 0 26 700 0 30 000",
-    "B-2027 B-2028 B-2029 B-2030"
-   ]
-  },
   "f-bredband": {
    "source": "s-bud",
    "statement": "Kommunen forklarer det negative driftsresultatet i 2025 med store utgifter til bredbånd.",
@@ -492,6 +485,20 @@
    "statement": "Flatanger kjøper blant annet barnevern, NAV og IT gjennom samarbeid med Namsos.",
    "quotes": [
     "Budsjettet fra vertskommunesamarbeidet med Namsos kommune er lagt inn med til sammen kr. 16,8 mill. Dette innebærer en økning på deflator 3,8% på de fleste ordningene som IT-drift brukerstøtte, drift barnevern, lønningskontor, NAV administrasjon"
+   ]
+  },
+  "f-avdrag": {
+   "source": "s-innst",
+   "statement": "Planen har ekstra avdrag på om lag førtiåtte millioner kroner, og reserven øker likevel.",
+   "quotes": [
+    "det skal foretas ekstraordinære avdragsinnbetalinger utover krav til minsteavdrag på lånegjeld på i alt ca. kr. 48 mill. i perioden"
+   ]
+  },
+  "f-bruk": {
+   "source": "s-innst",
+   "statement": "Penger fra nye oppdrettstillatelser går i hovedsak til gjeld og reserve. Andre ekstraordinære inntekter går til drift.",
+   "quotes": [
+    "prognoserte utbetalinger fra havbruksfondet knyttet til vekst benyttes for å redusere lånegjeld gjennom innbetalinger av ekstraordinære avdrag, samt bygging av disposisjonsfond, mens øvrige ekstraordinære inntekter inkl. eiendomsskatteinntekter benyttes til driftsoppgaver"
    ]
   }
  },

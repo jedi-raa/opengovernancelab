@@ -1,0 +1,535 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "formannskapets innstilling til handlings- og økonomiplan",
+  "dated": "2026-11-26"
+ },
+ "written_on": "2026-12-30",
+ "headline": {
+  "kind": "analyse",
+  "text": "Formannskapet vil starte to skoleprosjekter i 2027, mens fondet bygges opp fra null.",
+  "facts": [
+   "i-stads",
+   "i-testm",
+   "i-tomt",
+   "i-fondmaal"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Fondet ble tømt i 2024, og kommunen fikk et underskudd å dekke inn. Det meste var dekket da regnskapet for 2025 var klart. Kommunedirektøren ventet å kunne sette av flere titalls millioner kroner til fondet i 2026.",
+   "facts": [
+    "i-tomt",
+    "i-fond26"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Formannskapets plan regner med at fondet når kommunens eget mål i 2030. Planen har også et netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, som er under målet i 2029 og 2030.",
+   "facts": [
+    "i-fondmaal",
+    "i-res"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} til {pop:80+:2030} i 2030. Kommunen skriver at minst tretti omsorgsboliger må på plass innen da.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "i-bolig"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Skolebygg flyttes fram i tid",
+   "when": "2027 til 2029",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Formannskapet vil begynne på Stadsbygd skole i 2027. Samme år vil det bygge om tidligere Leksvik videregående skole, som Testmann Minne skole skal flytte til.",
+    "facts": [
+     "i-stads",
+     "i-testm",
+     "i-testm2"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Lånene i 2027 blir større enn kommunedirektøren foreslo, og mindre i årene etter. Oppvekstsektoren skriver at det er usikkert hvor mye av flyttingen som kan gjøres i 2027.",
+    "facts": [
+     "i-laan",
+     "i-laankd",
+     "i-testm2"
+    ]
+   }
+  },
+  {
+   "title": "Mer eiendomsskatt",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo å øke eiendomsskatten så mye som loven tillater. Formannskapet regner med klart mer skatt enn i budsjettet for 2026.",
+    "facts": [
+     "i-skatt",
+     "i-skattsum"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Inntekten fra skatten er nesten dobbelt så stor i 2027 som i 2025. Den er den samme hvert år fra 2027 til 2030, så planen regner ikke med mer skatt etter 2027.",
+    "facts": [
+     "i-skattsum"
+    ]
+   }
+  },
+  {
+   "title": "Færre årsverk ute om natten",
+   "when": "Fra 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Helse og omsorg skal ha færre årsverk til miljøarbeid ute om natten. Noen vedtak skal få en sluttdato, og kommunen prøver ut mer velferdsteknologi.",
+    "facts": [
+     "i-natt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Sparingen skal vokse fram til 2029. Følg med på om brukerne får den hjelpen de trenger før neste trinn tas.",
+    "facts": [
+     "i-nattsum",
+     "i-natt"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Skoler bygges mens elevtallet faller",
+   "kind": "analyse",
+   "text": "Kommunen har beregnet nesten hundre færre elever i 2030 enn i 2026. Formannskapet vil begynne på Stadsbygd skole i 2027 og setter av over hundre millioner kroner fram til 2029. Bygget er nedslitt, så behovet er reelt, men størrelsen bør følge de små kullene.",
+   "facts": [
+    "i-elever",
+    "i-stads",
+    "i-stadstab",
+    "i-slitt"
+   ]
+  },
+  {
+   "title": "Boligene skal være klare i 2030, men planlegges i 2029",
+   "kind": "analyse",
+   "text": "SSB venter {diff:80+:2026:2030} flere innbyggere på 80 år og eldre i 2030 enn i 2026. Helse og omsorg skriver at minst tretti omsorgsboliger må på plass innen 2030. Investeringsplanen har penger til å prosjektere slike boliger i Rissa sentrum i 2029, og null på den linjen i 2027 og 2028. Boligene kan også bygges av private.",
+   "facts": [
+    "diff:80+:2026:2030",
+    "i-bolig",
+    "i-boligplan",
+    "i-boligpriv"
+   ]
+  },
+  {
+   "title": "Mange bygg og lite vedlikehold",
+   "kind": "analyse",
+   "text": "Kommunen har flere kvadratmeter per innbygger enn sammenlignbare kommuner. I 2025 satte den av under halvparten så mye til vedlikehold per kvadratmeter som snittet for dem i 2024. Netto lånegjeld var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet.",
+   "facts": [
+    "i-areal",
+    "i-vedl",
+    "key:net_loan_debt:2025",
+    "land:net_loan_debt:2025"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva skal vente hvis byggene blir dyrere?",
+   "when": "Før byggestart i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Fondet er fortsatt lite, og kommunedirektøren skriver at det må bygges opp før investeringene koster mer fra 2029. Samtidig vil formannskapet begynne på to skoleprosjekter i 2027.",
+    "facts": [
+     "i-renteplan",
+     "i-fondmaal",
+     "i-stads",
+     "i-testm"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Bestem rekkefølgen på byggene nå",
+     "gives": "Kan gi et roligere valg enn midt i et år som ikke går opp.",
+     "costs": "Noen steder får vite at de må vente.",
+     "facts": [
+      "i-laan",
+      "i-res"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Tegn Stadsbygd skole for færre elever",
+     "gives": "Kan gi lavere lån og drift.",
+     "costs": "Skolen kan bli trang hvis flere flytter til.",
+     "facts": [
+      "i-elever",
+      "i-stadstab"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Bruk målinger av strøm og bruk til å velge hvilke bygg dere selger",
+     "gives": "Kan vise hvilke bygg som står mye tomme eller koster mye.",
+     "costs": "Målerne koster, og noen må følge med på tallene.",
+     "facts": [
+      "i-energi",
+      "i-areal"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan får dere tretti nye omsorgsboliger innen 2030?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen skriver at boligene må på plass innen 2030. Kommunedirektøren mener at flere behov må løses med en annen organisering, ikke med flere ansatte.",
+    "facts": [
+     "i-bolig",
+     "i-bemann"
+    ]
+   },
+   "options": [
+    {
+     "field": "Samarbeid",
+     "title": "Inviter private til å bygge, og flytt prosjekteringen fram",
+     "gives": "Kan gi raskere start og mindre lån for kommunen.",
+     "costs": "Kommunen kan bli bundet til leie i mange år.",
+     "facts": [
+      "i-boligpriv",
+      "i-boligplan"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Bygg selv, og utsett et annet prosjekt",
+     "gives": "Kan gi kommunen mer styring med plassering og tid.",
+     "costs": "Et annet bygg må vente, og lånene er alt store.",
+     "facts": [
+      "i-boligpriv",
+      "i-laan"
+     ]
+    },
+    {
+     "field": "Helse",
+     "title": "Gjør om boliger dere eier, nær hjemmetjenesten",
+     "gives": "Kan gi noen boliger før nye bygg står klare.",
+     "costs": "De som bor der, må ha et annet sted å bo.",
+     "facts": [
+      "i-bolig",
+      "i-areal"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvor skal nye barnehageplasser i Rissa komme?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Barnehagene i Rissa sentrum er fulle. Kommunedirektøren vil se på et påbygg på Høgåsmyra, men formannskapet har tatt pengene ut av planen.",
+    "facts": [
+     "i-bhg",
+     "i-hogkd",
+     "i-hog"
+    ]
+   },
+   "options": [
+    {
+     "field": "Oppvekst",
+     "title": "Vent og se hva barnehagen i Hasselvika gjør",
+     "gives": "Kan hindre at dere bygger for stort.",
+     "costs": "Familier i sentrum kan få lengre vei imens.",
+     "facts": [
+      "i-hog",
+      "i-bhg"
+     ]
+    },
+    {
+     "field": "Areal",
+     "title": "Se på ledige rom i kommunens andre bygg",
+     "gives": "Kan gi plasser uten et stort påbygg.",
+     "costs": "Rommene må godkjennes og kan kreve ombygging.",
+     "facts": [
+      "i-areal",
+      "i-bhg"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kommunestyret skulle behandle budsjettet 11. desember 2026. Vi fant ikke vedtaket på kommunens budsjettside 30. desember.",
+  "Kommunedirektøren skriver ett sted at det ikke trengs nye lån i 2027. Tabellene viser lån, og dem har vi brukt.",
+  "Vi vet ikke om andre linjer i planen også gjelder omsorgsboliger, for eksempel tilleggsbygget for Sjølyst."
+ ],
+ "own_facts": {
+  "i-tomt": {
+   "source": "i-kd",
+   "statement": "Fondet ble tømt i 2024, og kommunen fikk et merforbruk som måtte dekkes inn i 2025 og 2026 for å unngå ROBEK. Det meste var dekket inn da regnskapet for 2025 var klart.",
+   "quotes": [
+    "Kommunens disposisjonsfond ble i 2024 fullstendig tømt og det ble i regnskapsavleggelsen til slutt ett merforbruk på 34,9 mill som kommunen må dekke inn i løpet av 2025 og 2026 for å unngå å havne på Robek.",
+    "Når regnskap for 2025 ble avlagt hadde man klart å ta inn nesten hele merforbruket. Det gjenstår 1,5 millioner kroner og dekke inn i løpet av 2026."
+   ]
+  },
+  "i-fond26": {
+   "source": "i-kd",
+   "statement": "Ved siste rapportering ventet kommunedirektøren å kunne sette av flere titalls millioner kroner til fondet i 2026.",
+   "quotes": [
+    "Ved siste rapportering viser det balanse i driften og avsetning til disposisjonsfond ser ut til å kunne bli ca 40 millioner kroner."
+   ]
+  },
+  "i-fondmaal": {
+   "source": "i-utv",
+   "statement": "Formannskapets plan regner med at disposisjonsfondet når kommunens mål på ti prosent i 2030.",
+   "quotes": [
+    "Indre Fosen | 3,3 % | 0,1 % | 0,0 % | 0,0 % | 3,5 % | 5,8 % | 8,0 % | 9,8 % | 11,4 %",
+    "Disposisjonsfond i % av brutto driftsinntekter | 10,0 % | 5,8 % | 11,4 %"
+   ]
+  },
+  "i-res": {
+   "source": "i-utv",
+   "statement": "Formannskapets plan har et netto driftsresultat over kommunens mål i 2027 og 2028, og under målet i 2029 og 2030.",
+   "quotes": [
+    "Indre Fosen | 1,2 % | -3,8 % | -2,9 % | 3,5 % | 3,2 % | 2,0 % | 1,9 % | 1,3 % | 1,3 %",
+    "Netto driftsresultat i % av brutto driftsinntekter | 1,8 % | 2,0 % | 1,3 %"
+   ]
+  },
+  "i-renteplan": {
+   "source": "i-innl",
+   "statement": "Kommunedirektøren skriver at fondet må bygges opp i de få årene før kostnadene ved investeringene øker i 2029.",
+   "quotes": [
+    "Vi må i disse få årene før investeringskostnadene øker (2029), sikre at vi får et tilstrekkelig fond."
+   ]
+  },
+  "i-skatt": {
+   "source": "i-kd",
+   "statement": "Kommunedirektøren foreslo å øke eiendomsskatten så mye som loven tillater.",
+   "quotes": [
+    "Vi har i år valgt å øke maksimalt på eiendomsskatt i henhold til muligheter innenfor lovverket."
+   ]
+  },
+  "i-skattsum": {
+   "source": "i-tab",
+   "statement": "Formannskapet regner med klart mer eiendomsskatt i 2027 enn i det reviderte budsjettet for 2026 og nesten dobbelt så mye som i 2025.",
+   "quotes": [
+    "| Regnskap 2025 | Rev. budsjett 2026 | Øk.plan 2027 | Øk.plan 2028 | Øk.plan 2029 | Øk.plan 2030",
+    "Eiendomsskatt | -23 731 | -34 862 | -43 725 | -43 725 | -43 725 | -43 725"
+   ]
+  },
+  "i-stads": {
+   "source": "i-pos",
+   "statement": "Formannskapets innstilling flytter byggestarten for Stadsbygd skole fram til 2027.",
+   "quotes": [
+    "Det er helt uaktuelt at en ikke kommer i gang med prosjektet i 27. Derfor er prosjektet flyttet frem slik at byggestart blir i 27 og går fortløpende til ferdigstillelse."
+   ]
+  },
+  "i-stadstab": {
+   "source": "i-tab",
+   "statement": "Formannskapet setter av penger til Stadsbygd skole i 2027, 2028 og 2029, til sammen over hundre millioner kroner.",
+   "quotes": [
+    "Stadsbygd skole | 0 | 0 | 20 000 | 40 000 | 60 000 | 0"
+   ]
+  },
+  "i-testm": {
+   "source": "i-pos",
+   "statement": "Formannskapet vil bygge om tidligere Leksvik videregående skole i 2027, og venter at bygget er klart tidlig i 2028.",
+   "quotes": [
+    "Leksvik VGS: Innvesteringen er flyttet frem til 2027 da dette er et sterkt prioritert tiltak. Det ligger en forventning til at bygget er ferdig ombygd tidlig 2028."
+   ]
+  },
+  "i-testm2": {
+   "source": "i-opp",
+   "statement": "Målet er at Testmann Minne skole flytter dit. Det er usikkert hvor mye kommunen rekker i 2027.",
+   "quotes": [
+    "Det er fortsatt usikkert hvor mye man klarer å gjøre i prosjektet i løpet av 2027, men målsetningen er å kunne flytte til bygningene etter Leksvik videregående skole så raskt som mulig."
+   ]
+  },
+  "i-laan": {
+   "source": "i-tab",
+   "statement": "Formannskapet regner med å bruke over hundre millioner kroner i lån til investeringer i 2027.",
+   "quotes": [
+    "Bruk av lån | -71 | -104 276 | -116 838 | -107 152 | -108 304 | -35 074"
+   ]
+  },
+  "i-laankd": {
+   "source": "i-kdtab",
+   "statement": "Kommunedirektøren foreslo mindre lån i 2027 enn formannskapet, og mer i årene etter.",
+   "quotes": [
+    "Bruk av lån | -71 | -100 776 | -89 898 | -130 202 | -138 816 | -63 324"
+   ]
+  },
+  "i-elever": {
+   "source": "i-opp",
+   "statement": "Kommunen har beregnet at de fem kommunale grunnskolene får nesten hundre færre elever fra høsten 2026 til høsten 2030. Den største nedgangen på ett år kommer høsten 2029.",
+   "quotes": [
+    "Det er en samlet reduksjon på 97 elever fra høsten 2026 til høsten 2030, tilsvarende 9,8 prosent. Den største årlige nedgangen kommer etter beregningen høsten 2029."
+   ]
+  },
+  "i-slitt": {
+   "source": "i-opp",
+   "statement": "Tre av de fem grunnskolene har nedslitte bygg. Utfordringene er størst ved Stadsbygd og Testmann Minne.",
+   "quotes": [
+    "Tre av disse, Stadsbygd, Testmann Minne og Vanvikan, har en nedslitt bygningsmasse. Utfordringene er særlig store ved Stadsbygd og Testmann Minne skole."
+   ]
+  },
+  "i-bhg": {
+   "source": "i-opp",
+   "statement": "Barnehagene i Rissa sentrum er fulle, mens det samlede barnetallet i kommunen går ned.",
+   "quotes": [
+    "Barnehagene i Rissa sentrum har ikke ledig kapasitet til å møte økt etterspørsel etter barnehageplasser.",
+    "Samtidig må den samlede barnehagestrukturen tilpasses et lavere barnetall."
+   ]
+  },
+  "i-hog": {
+   "source": "i-pos",
+   "statement": "Formannskapet har tatt penger til påbygg på Høgåsmyra barnehage ut av planen, og vil først se virkningen av en barnehage i Hasselvika.",
+   "quotes": [
+    "Påbygg Haugåsmyra barnehage: Det er ikke tatt vekk men må vurderes fjernet. Først må barnehage Hasselvika gjennomføres slik at en ser effekten av dette.",
+    "Påbygg Høgåsmyra\t0\t0\t0\t0\t750\t-750\t0\t21 500\t-21 500\t0"
+   ]
+  },
+  "i-hogkd": {
+   "source": "i-opp",
+   "statement": "Kommunedirektøren mener det er gode grunner til å se på et påbygg som samler Skogly og Høgåsmyra barnehager.",
+   "quotes": [
+    "Kommunedirektøren mener det derfor er gode grunner til å se på en samlokalisering av Skogly og Høgåsmyra barnehage med et påbygg"
+   ]
+  },
+  "i-natt": {
+   "source": "i-helse",
+   "statement": "Forslaget har færre årsverk til miljøarbeid ute om natten. Kommunen prøver ut mer velferdsteknologi, og vedtak skal få en sluttdato der det er faglig grunnlag for det.",
+   "quotes": [
+    "Vi går ned i årsverk i forbindelse med tjenesten miljøarbeid ute, på natt. Vi har fortsatt hjemmetjenesten og vi prøver ut velferdsteknologi i større grad enn tidligere.",
+    "I tillegg vil vedtak på tjenestene tidsavgrenses der det er faglig grunnlag, og skal evalueres jevnlig"
+   ]
+  },
+  "i-nattsum": {
+   "source": "i-helse",
+   "statement": "Sparingen om natten er størst fra 2029.",
+   "quotes": [
+    "Gjennomgang av ressurser og vedtak på natt.Lenke åpnes i sprettoppvindu |  | Innsparingstiltak | -1 500 | -4 500 | -5 500 | -5 500"
+   ]
+  },
+  "i-bolig": {
+   "source": "i-helse",
+   "statement": "Kommunen skriver at minst tretti omsorgsboliger må på plass innen 2030.",
+   "quotes": [
+    "Sikre nødvendig økning av omsorgsboliger i Rissa sentrum. Minst 30 omsorgsboliger må på plass innen 2030."
+   ]
+  },
+  "i-boligpriv": {
+   "source": "i-helse",
+   "statement": "Omsorgsboligene kan komme i privat eller kommunal regi.",
+   "quotes": [
+    "Etablering av omsorgsboliger, i privat og/ eller i kommunal regi, er et avgjørende tiltak for å kunne møte den demografiske utviklingen."
+   ]
+  },
+  "i-boligplan": {
+   "source": "i-tab",
+   "statement": "Investeringsplanen har penger til å prosjektere omsorgsboliger i Rissa sentrum i 2029, og null på den linjen i 2027 og 2028.",
+   "quotes": [
+    "Prosjektering omsorgsboliger Rissa sentrum, privat offentlig samarbeid | 0 | 2 500 | 0 | 0 | 1 000 | 0"
+   ]
+  },
+  "i-bemann": {
+   "source": "i-helse",
+   "statement": "Kommunedirektøren mener at flere behov må løses med en annen organisering, ikke med flere ansatte.",
+   "quotes": [
+    "Kommunedirektørens vurdering er at helse- og omsorgsplanen er for optimistisk med hensyn til mulighetene for å styrke tjenestene med nye ansatte utover dagens bemanning. Økte tjenestebehov hos innbyggerne må løses med en annen organisering av tjenestene."
+   ]
+  },
+  "i-vedl": {
+   "source": "i-samf",
+   "statement": "I 2025 satte kommunen av under halvparten så mye til vedlikehold per kvadratmeter som snittet i sammenlignbare kommuner i 2024.",
+   "quotes": [
+    "I budsjettet for 2025 ble det satt av om lag 35 kroner per kvadratmeter til vedlikehold av formålsbygg, mens gjennomsnittet i KOSTRA-gruppe 7 var 84,80 kroner i 2024."
+   ]
+  },
+  "i-areal": {
+   "source": "i-samf",
+   "statement": "Kommunen har flere kvadratmeter bygg per innbygger enn sammenlignbare kommuner.",
+   "quotes": [
+    "Formålsbygg utgjør cirka 71 400 kvadratmeter, tilsvarende 7,1 kvadratmeter per innbygger, mot 5,0 i KOSTRA-gruppe 7."
+   ]
+  },
+  "i-energi": {
+   "source": "i-tab",
+   "statement": "Formannskapet setter av penger til energiovervåking i alle store bygg i 2027.",
+   "quotes": [
+    "Energiovervåkning - alle store bygg | 0 | 1 000 | 500 |"
+   ]
+  }
+ },
+ "own_sources": {
+  "i-tab": {
+   "publisher": "Indre Fosen kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, formannskapets innstilling 26. november 2026, budsjettabellene",
+   "url": "https://pub.framsikt.net/2027/indrefosen/bm-2027-hop_fks#/generic/summary/budprp",
+   "read_on": "2026-12-30"
+  },
+  "i-utv": {
+   "publisher": "Indre Fosen kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, formannskapets innstilling 26. november 2026, økonomisk utvikling",
+   "url": "https://pub.framsikt.net/2027/indrefosen/bm-2027-hop_fks#/generic/summary/prfrev",
+   "read_on": "2026-12-30"
+  },
+  "i-innl": {
+   "publisher": "Indre Fosen kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, formannskapets innstilling 26. november 2026, kommunedirektørens innledning",
+   "url": "https://pub.framsikt.net/2027/indrefosen/bm-2027-hop_fks#/generic/summary/introduction/dd279224-5123-4a1b-8a55-7ec95b77cdd9-cn",
+   "read_on": "2026-12-30"
+  },
+  "i-opp": {
+   "publisher": "Indre Fosen kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, formannskapets innstilling 26. november 2026, oppvekst",
+   "url": "https://pub.framsikt.net/2027/indrefosen/bm-2027-hop_fks#/budsa/orgstructuremain/2",
+   "read_on": "2026-12-30"
+  },
+  "i-helse": {
+   "publisher": "Indre Fosen kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, formannskapets innstilling 26. november 2026, helse og omsorg",
+   "url": "https://pub.framsikt.net/2027/indrefosen/bm-2027-hop_fks#/budsa/orgstructuremain/3",
+   "read_on": "2026-12-30"
+  },
+  "i-samf": {
+   "publisher": "Indre Fosen kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, formannskapets innstilling 26. november 2026, samfunn",
+   "url": "https://pub.framsikt.net/2027/indrefosen/bm-2027-hop_fks#/budsa/orgstructuremain/4",
+   "read_on": "2026-12-30"
+  },
+  "i-kd": {
+   "publisher": "Indre Fosen kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag 30. oktober 2026, hovedtallene",
+   "url": "https://pub.framsikt.net/2027/indrefosen/bm-2027-hop_2027#/generic/summary/budsum",
+   "read_on": "2026-12-30"
+  },
+  "i-kdtab": {
+   "publisher": "Indre Fosen kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag 30. oktober 2026, budsjettabellene",
+   "url": "https://pub.framsikt.net/2027/indrefosen/bm-2027-hop_2027#/generic/summary/budprp",
+   "read_on": "2026-12-30"
+  },
+  "i-pos": {
+   "publisher": "Indre Fosen kommune",
+   "title": "Posisjonens forslag til handlings- og økonomiplan 2027–2030, som kommunen lenker til som formannskapets innstilling",
+   "url": "https://pub.framsikt.net/2027/indrefosen/ps-2027-posisjonens_forslag/#/polsim/politicalsimulation/",
+   "read_on": "2026-12-30"
+  }
+ }
+}

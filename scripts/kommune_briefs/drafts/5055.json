@@ -1,0 +1,503 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "formannskapets innstilling til budsjett og økonomiplan",
+  "dated": "2026-11-24"
+ },
+ "written_on": "2026-12-30",
+ "headline": {
+  "kind": "analyse",
+  "text": "Gjelden er ventet å gå langt over kommunens egen grense, og kommunedirektøren vil selge aksjer.",
+  "facts": [
+   "h-gjeld",
+   "h-aksjer"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunedirektøren venter at gjelden er over kommunens egen grense hvert år fra 2027 til 2030, og at den vokser. Formannskapet vil åpne for å låne godt over to hundre millioner kroner til investeringer i 2027.",
+   "facts": [
+    "h-gjeld",
+    "h-laan"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Formannskapet delte seg fire mot tre om budsjettet. Flertallet vil at et politisk utvalg skal se på framtidens helse- og omsorgstjenester fram til valget i 2027.",
+   "facts": [
+    "h-prot",
+    "h-utvalg"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} til {pop:80+:2030} i 2030. Samtidig skal Helse og mestring spare på bemanningen.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "h-beman"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Aksjer kan bli til penger i banken",
+   "when": "Fra 1. mars 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo å selge aksjene i TrønderEnergi Vekst Holding. Salget er anslått til godt over hundre millioner kroner. Målet er å erstatte et tilskudd som trappes ned fra 2035.",
+    "facts": [
+     "h-aksjer",
+     "h-inndel"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "I starten skal rentene brukes i driften. Da bygger de ikke opp noe som kan ta over når tilskuddet blir mindre.",
+    "facts": [
+     "h-inndel"
+    ]
+   }
+  },
+  {
+   "title": "En avdeling i trygdeboligene kan bli avviklet",
+   "when": "Innen 1. januar 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo å avvikle en avdeling i trygdeboligene, med ni omsorgsboliger, og flytte plassene til lokalene til HIPS-avdelingen. Én av to stillinger som kommunepsykolog var også foreslått kuttet.",
+    "facts": [
+     "h-trygde",
+     "h-psyk"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Plassene skal bestå, men driften i HIPS avvikles. Spør etter en oversikt over hvor brukerne fra begge stedene får hjelp.",
+    "facts": [
+     "h-trygde"
+    ]
+   }
+  },
+  {
+   "title": "Felles legevakt for hele kommunen",
+   "when": "Fra 1. januar 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Hele kommunen hører til Legevakt i Orkdalsregionen på kveld, natt, helg og helligdager fra 1. januar 2027. Et offentlig utvalg har foreslått å flytte ansvaret for legevakt til spesialisthelsetjenesten.",
+    "facts": [
+     "h-legev",
+     "nou12"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Det nye er at også tidligere Halsa hører til der. Forslaget fra utvalget er på høring til 2. februar 2027, og kan føre til en annen ordning.",
+    "facts": [
+     "h-legevhalsa",
+     "nou12",
+     "nou-frist"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Omsorgsboligene utredes to steder",
+   "kind": "analyse",
+   "text": "Kommunedirektøren vil ha et forprosjekt for heldøgns omsorgsboliger i 2027. Formannskapet vil at et utvalg først skal avklare behov, bemanning og kapasitet. Uten en felles plan kan dere tegne et bygg før dere vet hva det skal romme.",
+   "facts": [
+    "h-forpro",
+    "h-utvalg",
+    "h-forst"
+   ]
+  },
+  {
+   "title": "Folketallet hviler på bosetting",
+   "kind": "analyse",
+   "text": "Kommunedirektøren skriver at bosetting av flyktninger er den viktigste grunnen til at folketallet ikke har falt mer. SSB venter likevel {diff:all:2026:2030} færre innbyggere i 2030 enn i 2026. Budsjettet for introduksjonslønn lå langt under behovet, så forslaget setter av flere millioner kroner mer.",
+   "facts": [
+    "h-folk",
+    "diff:all:2026:2030",
+    "h-intro"
+   ]
+  },
+  {
+   "title": "Barnehagen er dyrere enn budsjettet viser",
+   "kind": "analyse",
+   "text": "Byggingen av SolHeim barnehage er i gang. Kommunestyret økte rammen i oktober 2026, og merutgiften skal lånes. Den ble ikke tatt inn i budsjettforslaget, så lånet kan bli større enn forslaget viser.",
+   "facts": [
+    "h-solstart",
+    "h-solramme"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan skal gjelden ned mot deres egen grense?",
+   "when": "Første halvår 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren skriver at renter og avdrag vil ta en større del av inntektene. Halve fondet var bundet opp i oktober 2026, så det er lite å gå på hvis renten stiger.",
+    "facts": [
+     "h-gjeldfolge",
+     "h-fond"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Bruk en del av aksjepengene til å betale ned lån",
+     "gives": "Kan gi lavere renter å betale hvert år.",
+     "costs": "Det blir mindre til å erstatte tilskuddet som trappes ned.",
+     "facts": [
+      "h-aksjer",
+      "h-inndel",
+      "h-gjeldvei"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Selg eller riv bygg dere ikke trenger",
+     "gives": "Kan frigjøre penger til tjenester.",
+     "costs": "Noen grender kan miste et møtested.",
+     "facts": [
+      "h-bygg"
+     ]
+    },
+    {
+     "field": "Investering",
+     "title": "Sett et tak for nye lån hvert år",
+     "gives": "Kan stanse veksten i gjelden.",
+     "costs": "Noen prosjekter må vente, og kan bli dyrere.",
+     "facts": [
+      "h-gjeldvei",
+      "h-laan"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal utvalget for HelseHeim svare på først?",
+   "when": "Før valget 13. september 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "SSB venter {per80:2040} innbyggere fra 19 til 66 år for hver på 80 år og eldre i 2040, mot {per80:2026} i 2026. Formannskapet vil avklare behovet før kommunestyret bestemmer hva som skal bygges.",
+    "facts": [
+     "per80:2026",
+     "per80:2040",
+     "h-forst",
+     "valg"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Regn ut hva trygghetsteknologi kan gjøre før antallet plasser settes",
+     "gives": "Kan gjøre at flere klarer seg lenger hjemme.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler. Penger til slik teknologi ble ikke prioritert.",
+     "facts": [
+      "h-tekn",
+      "h-forst"
+     ]
+    },
+    {
+     "field": "Helse",
+     "title": "La forprosjektet vente på utvalget",
+     "gives": "Kan hindre at dere tegner feil bygg.",
+     "costs": "Nye boliger kan komme senere.",
+     "facts": [
+      "h-forpro",
+      "h-utvalg"
+     ]
+    },
+    {
+     "field": "Folk",
+     "title": "Start med hvor mange ansatte dere kan få",
+     "gives": "Kan gi en plan som lar seg bemanne.",
+     "costs": "Svaret kan bli færre plasser enn innbyggerne ønsker.",
+     "facts": [
+      "h-forst",
+      "tf"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høring til 2. februar 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Utvalget bak NOU 2026: 12 mener at små kommuner må slå seg sammen hvis kommunene fortsatt skal ha helse- og omsorgstjenestene. Heim er selv slått sammen og får et tilskudd for det, som trappes ned fra 2035.",
+    "facts": [
+     "nou12",
+     "nou-frist",
+     "h-inndel"
+    ]
+   },
+   "options": [
+    {
+     "field": "Samfunn",
+     "title": "Svar med egne erfaringer fra sammenslåingen",
+     "gives": "Kan gi høringen kunnskap få andre har.",
+     "costs": "Tar tid tett på fristen.",
+     "facts": [
+      "nou-frist",
+      "h-inndel"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Vis hva dere får til sammen med naboene",
+     "gives": "Kan være et alternativ til sammenslåing.",
+     "costs": "Flere samarbeid kan gi mindre styring for kommunestyret.",
+     "facts": [
+      "h-legev",
+      "nou12"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kommunestyret skulle behandle budsjettet 10. desember 2026. Vi fant ikke vedtaket på kommunens åpne sider 30. desember. Forslagene kan være endret.",
+  "Formannskapets endringer nevner ikke aksjesalget, trygdeboligene eller psykologstillingen. Vi forstår det slik at de er med i innstillingen.",
+  "Kommunedirektøren skrev at barnehagen skulle være klar ved utgangen av 2027. En nyhet fra kommunen 22. desember sier våren 2028."
+ ],
+ "own_facts": {
+  "h-gjeld": {
+   "source": "h-stat",
+   "statement": "Kommunedirektøren venter at gjelden er over kommunens egen grense i alle årene 2027–2030, og at den vokser hvert år. Grensen er at gjelden ikke skal være større enn inntektene i ett år.",
+   "quotes": [
+    "Handlingsregelen legger til grunn at netto lånegjeld over tid ikke skal overstige 100 % av brutto driftsinntekter. Beregningene i økonomiplanen viser at kommunen ligger betydelig over dette nivået i hele planperioden.",
+    "Netto lånegjeld ifht. brutto driftsinnt. | 134,9 % | 145,0% | 150,6 % | 151,8 % |"
+   ]
+  },
+  "h-gjeldfolge": {
+   "source": "h-stat",
+   "statement": "Kommunedirektøren skriver at en større del av inntektene må gå til renter og avdrag i stedet for tjenester.",
+   "quotes": [
+    "Dette innebærer økt eksponering for renteendringer og at en større andel av kommunens inntekter må brukes til renter og avdrag fremfor tjenesteproduksjon."
+   ]
+  },
+  "h-gjeldvei": {
+   "source": "h-stat",
+   "statement": "Kommunedirektøren peker på tre måter å få gjelden ned på: færre investeringer, mer egen betaling eller bedre resultat i driften.",
+   "quotes": [
+    "Dersom kommunen på sikt skal bringe gjeldsgraden ned mot nivået i handlingsregelen, må investeringsnivået reduseres, investeringer i større grad egenfinansieres, eller lånegjelden bygges ned gjennom økt økonomisk handlefrihet i driften."
+   ]
+  },
+  "h-laan": {
+   "source": "h-prot",
+   "statement": "Formannskapets innstilling åpner for å låne godt over to hundre millioner kroner til investeringer i 2027.",
+   "quotes": [
+    "Kommunestyret vedtar å ta opp lån til investering i 2027 i samsvar med bevilgningsoversikt investering begrenset oppad til kr. 256 630 710,-"
+   ]
+  },
+  "h-prot": {
+   "source": "h-prot",
+   "statement": "Formannskapet innstilte på kommunedirektørens budsjett med endringer fra Ap, Frp og Halsalista. Det ble vedtatt med fire mot tre stemmer.",
+   "quotes": [
+    "slik det foreligger fra kommunedirektøren med tilrådde endringer fra AP/FrP/HA.",
+    "Forslaget ble vedtatt med 4 mot 3 stemmer."
+   ]
+  },
+  "h-fond": {
+   "source": "h-stat",
+   "statement": "Omtrent halvparten av disposisjonsfondet var i oktober 2026 bundet opp i vedtak. Uten den delen var fondet like stort som kommunens eget minstemål.",
+   "quotes": [
+    "Ved utgangen av 2025 hadde kommunen dermed 84,2 mill. kroner i disposisjonsfond, noe som utgjorde 9,7 % av driftsinntektene. Samtidig vet vi at ca 41,4 mill. av disposisjonsfondet pr. medio oktober 2026 er bundet opp i vedtak gjort av kommunestyret. Korrigerer en for dette i beregningen, viser nøkkeltallet 5 %.",
+    "Disposisjonsfond skal utgjøre minimum 5 % av brutto driftsinntekter"
+   ]
+  },
+  "h-aksjer": {
+   "source": "h-tall",
+   "statement": "Kommunedirektøren foreslo å selge aksjene i TrønderEnergi Vekst Holding og sette pengene i banken. Salget er anslått til godt over hundre millioner kroner, og er regnet med fra 1. mars 2027.",
+   "quotes": [
+    "Det foreslås å avhende kommunens aksjer i TrønderEnergi Vekst Holding AS med en anslått salgsverdi på 159 mill. kroner. Salgsprovenyet forutsettes plassert i bank på rentebetingelser tilsvarende NIBOR + 0,7 prosentpoeng. Tiltaket er beregnet med virkning fra 1. mars 2027."
+   ]
+  },
+  "h-inndel": {
+   "source": "h-komm",
+   "statement": "Kommunen får i 2027 flere titalls millioner kroner i tilskudd fordi den er slått sammen. Tilskuddet trappes ned fra 2035. Pengene fra aksjesalget skal i starten brukes i driften.",
+   "quotes": [
+    "Dette utgjør i 2027 over 31 mill kroner, og det vil være viktig å få kompensert dette med en inntekt som helt eller delvis erstatter dette. Selv om tiltaket pr i dag innebærer at inntektene fra plasseringen settes i drift",
+    "Inndelingstilskuddet trappes fra 2035 ned med 20% pr år"
+   ]
+  },
+  "h-solramme": {
+   "source": "h-opp",
+   "statement": "Kommunestyret økte rammen for SolHeim barnehage 29. oktober 2026. Merutgiften skal lånes, men ble ikke tatt inn i budsjettforslaget.",
+   "quotes": [
+    "Prosjektrammen for SolHeim barnehage økes med 13,749 mill. kroner inkl. mva, fra 141,251 mill. kroner til 155 mill. kroner inkl. mva.",
+    "Merutgiften finansieres ved låneopptak, som innarbeides i investeringsbudsjett for 2027 – 2028.",
+    "Det ble derfor ikke mulig å innarbeide rammeøkningen i investeringsbudsjettet."
+   ]
+  },
+  "h-solstart": {
+   "source": "h-sol",
+   "statement": "Byggingen av SolHeim barnehage er i gang. Den skal samle barnehagene Bakkely og Grøtnes.",
+   "quotes": [
+    "Nå er byggingen av SolHeim barnehage i gang!",
+    "SolHeim barnehage skal samle dagens kommunale barnehager Bakkely og Grøtnes i én ny, moderne barnehage på Kyrksæterøra."
+   ]
+  },
+  "h-trygde": {
+   "source": "h-helse",
+   "statement": "Kommunedirektøren foreslo å avvikle en avdeling i trygdeboligene, med ni omsorgsboliger, innen 1. januar 2027. Plassene skal flyttes til lokalene til HIPS-avdelingen, som avvikles.",
+   "quotes": [
+    "Trygdebolig 1 avvikles innen 1.januar 2027. Beboere og ansatte overføres til andre tjenester, i dialog med de ansatte selv og pårørende.",
+    "Da det ikke synes å være forsvarlig å redusere kommunens samlede kapasitet med 9 hele omsorgsboligplasser er det igangsatt en dialogprosess med ansatte og tillitsvalgte for å se om kapasiteten kan flyttes til dagens HIPS-avdeling.",
+    "Dette innebærer i praksis at dagens drift i HIPS avvikles"
+   ]
+  },
+  "h-beman": {
+   "source": "h-helse",
+   "statement": "Helse og mestring skal spare flere millioner kroner på nye bemanningsplaner i 2027, og mer i 2030.",
+   "quotes": [
+    "Tilpassede bemanningsplaner Helse og mestringLenke åpnes i sprettoppvindu |  | Helse, mestring og familie | -4 000 | -6 000 | -6 000 | -8 000"
+   ]
+  },
+  "h-psyk": {
+   "source": "h-helse",
+   "statement": "Kommunedirektøren foreslo å avvikle én av to stillinger som kommunepsykolog.",
+   "quotes": [
+    "Heim kommune har pr dags dato 2 kommunepsykolog. Det foreslås at 1 kommunepsykologstilling avvikles."
+   ]
+  },
+  "h-forpro": {
+   "source": "h-helse",
+   "statement": "Kommunedirektøren foreslo et forprosjekt for heldøgns omsorgsboliger i 2027, og skriver at behovet for slike plasser er svært stort.",
+   "quotes": [
+    "det er et svært stort behov for heldøgns omsorgsplasser i framtidens helsetjenester i Heim komune.",
+    "Det foreslås derfor et forprosjekt som skal kartlegge behov og løsninger for framtidig utbygging av heldøgns omsorgsboliger."
+   ]
+  },
+  "h-utvalg": {
+   "source": "h-flert",
+   "statement": "Formannskapet vil ha et politisk utvalg, HelseHeim, som skal vurdere behovet fram mot 2050 og arbeide fram til valget høsten 2027.",
+   "quotes": [
+    "Utvalget skal utarbeide en samlet behovsvurdering for kommunens helse- og omsorgstjenester",
+    "Utvalget jobber frem mot nytt valg høsten 2027."
+   ]
+  },
+  "h-forst": {
+   "source": "h-flert",
+   "statement": "Behov, bemanning og kapasitet skal være avklart før kommunestyret bestemmer investeringer og sted.",
+   "quotes": [
+    "Behov for tjenester, bemanning og kapasitet skal",
+    "avklares før kommunestyret tar stilling til investeringer og lokalisering."
+   ]
+  },
+  "h-tekn": {
+   "source": "h-helse",
+   "statement": "Et forslag om penger til helse- og velferdsteknologi står på listen over tiltak som ikke ble prioritert.",
+   "quotes": [
+    "Helse- og velferdsteknologiLenke åpnes i Sprettoppvindu | Nytt tiltak | 1 000 | 1 000 | 1 000 | 1 000"
+   ]
+  },
+  "h-folk": {
+   "source": "h-komm",
+   "statement": "Kommunedirektøren mener at færre innbyggere er den største utfordringen, og at bosetting av flyktninger er den viktigste grunnen til at folketallet ikke har falt mer.",
+   "quotes": [
+    "Dette er etter kommunedirektørens vurdering den største utfordringen Heim kommune har.",
+    "Samtidig er det ikke til å komme unna at bosetting også er en svært viktig grunn til at folketallet ikke er redusert mer de senere år, faktisk den aller viktigste."
+   ]
+  },
+  "h-intro": {
+   "source": "h-helse",
+   "statement": "Kommunedirektøren ville sette av flere millioner kroner mer til introduksjonslønn for flyktninger, fordi budsjettet lå langt under det virkelige behovet.",
+   "quotes": [
+    "Tallene som ligger som forutsetning for budsjett 2027 - 2030 er langt lavere enn realiteten tilsier.",
+    "Introduksjonslønn - tilpassning til beregnet behovLenke åpnes i sprettoppvindu |  | Helse, mestring og familie | 9 000 | 6 000 | 4 000 | 3 000"
+   ]
+  },
+  "h-bygg": {
+   "source": "h-komm",
+   "statement": "Kommunedirektøren vil ha færre kommunale bygg, og skriver at det koster stillinger i andre tjenester å beholde for mange kvadratmeter.",
+   "quotes": [
+    "Det må derfor jobbes godt med å redusere omfanget av kommuale bygg",
+    "Det koster stillinger i andre tjenester når kommunen velger å beholde flere kvadratmeter enn man må."
+   ]
+  },
+  "h-legev": {
+   "source": "h-lege",
+   "statement": "Fra 1. januar 2027 hører alle innbyggere til Legevakt i Orkdalsregionen på kveld, natt, helg og helligdager. På dagtid er det legevakt på begge legekontorene.",
+   "quotes": [
+    "Fra 1. januar 2027 vil alle innbyggere i Heim kommune være tilknyttet Legevakt i Orkdalsregionen (LIO) på kveld, natt, helg og helligdager.",
+    "På dagtid er det daglegevakt på begge legekontorene i kommunen; både på Heim legesenter, avdeling Kyrksæterøra, og Heim legesenter, avdeling Liabø."
+   ]
+  },
+  "h-legevhalsa": {
+   "source": "h-lege",
+   "statement": "Innbyggere fra tidligere Hemne og Snillfjord har hatt denne legevakten i flere år. Ordningen er ny for tidligere Halsa.",
+   "quotes": [
+    "Bosatte fra tidligere Hemne og Snillfjord kommuner har hatt dette som sin interkommunale legevakt i flere år.",
+    "Ny legevaktordning for områdene i tidligere Halsa kommune fra 1. januar 2027"
+   ]
+  }
+ },
+ "own_sources": {
+  "h-prot": {
+   "publisher": "Heim kommune",
+   "title": "Saksprotokoll, formannskapets innstilling 24. november 2026 til budsjett 2027 og økonomiplan 2027–2030",
+   "url": "https://www.heim.kommune.no/download/18.3e15f8551a1f8914c242b16/1795606585983/Saksprotokoll%20FS,%2024112026,%20Sak%20140_26,%20%C3%98konomiplan%202027%20-%202030_%C3%85rsbudsjett%202027.pdf",
+   "read_on": "2026-12-30"
+  },
+  "h-flert": {
+   "publisher": "Heim kommune",
+   "title": "Budsjettforslaget fra Ap, Frp og Halsalista 2027–2030, som formannskapet innstilte på 24. november 2026",
+   "url": "https://www.heim.kommune.no/download/18.3e15f8551a1f8914c242b13/1795606585553/26_01399-9%20Budsjettforslag%20AP,%20FRP,%20HA%20829010_1_1.pdf",
+   "read_on": "2026-12-30"
+  },
+  "h-komm": {
+   "publisher": "Heim kommune",
+   "title": "Budsjett- og økonomiplan 2027–2030, kommunedirektørens forslag november 2026, kommentarer",
+   "url": "https://pub.framsikt.net/2027/heim/bm-2027-bud_2027-2030#/generic/summary/b7b1ce49-b4f2-41db-8151-54970f521b29-cn",
+   "read_on": "2026-12-30"
+  },
+  "h-stat": {
+   "publisher": "Heim kommune",
+   "title": "Budsjett- og økonomiplan 2027–2030, kommunedirektørens forslag november 2026, måltall",
+   "url": "https://pub.framsikt.net/2027/heim/bm-2027-bud_2027-2030#/generic/summary/intro",
+   "read_on": "2026-12-30"
+  },
+  "h-tall": {
+   "publisher": "Heim kommune",
+   "title": "Budsjett- og økonomiplan 2027–2030, kommunedirektørens forslag november 2026, hovedtallene",
+   "url": "https://pub.framsikt.net/2027/heim/bm-2027-bud_2027-2030#/generic/summary/budsum",
+   "read_on": "2026-12-30"
+  },
+  "h-helse": {
+   "publisher": "Heim kommune",
+   "title": "Budsjett- og økonomiplan 2027–2030, kommunedirektørens forslag november 2026, helse, mestring og familie",
+   "url": "https://pub.framsikt.net/2027/heim/bm-2027-bud_2027-2030#/budsa/orgstructuremain/4",
+   "read_on": "2026-12-30"
+  },
+  "h-opp": {
+   "publisher": "Heim kommune",
+   "title": "Budsjett- og økonomiplan 2027–2030, kommunedirektørens forslag november 2026, oppvekst",
+   "url": "https://pub.framsikt.net/2027/heim/bm-2027-bud_2027-2030#/budsa/orgstructuremain/2",
+   "read_on": "2026-12-30"
+  },
+  "h-lege": {
+   "publisher": "Heim kommune",
+   "title": "Ny legevaktordning for områdene i tidligere Halsa kommune fra 1. januar 2027",
+   "url": "https://www.heim.kommune.no/nyhetsarkiv/nyheter-forside/2026-12-11-ny-legevaktordning-for-omradene-i-tidligere-halsa-kommune-fra-1.-januar-2027",
+   "read_on": "2026-12-30"
+  },
+  "h-sol": {
+   "publisher": "Heim kommune",
+   "title": "Små spadetak for store framtidsplaner, 22. desember 2026",
+   "url": "https://www.heim.kommune.no/nyhetsarkiv/nyheter-forside/2026-12-22-sma-spadetak-for-store-framtidsplaner",
+   "read_on": "2026-12-30"
+  }
+ }
+}

@@ -1,24 +1,24 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "council",
  "written_on": "2026-12-30",
  "headline": {
   "kind": "analyse",
-  "text": "Dere skal bygge helsehus med store lån mens reserven krymper. Kutt må finnes før sommeren.",
+  "text": "Dere skal bygge helsehus med store lån mens reserven krymper.",
   "facts": [
    "k-helsehus",
    "k-lan",
-   "k-fond",
-   "k-utvalg"
+   "k-fond"
   ]
  },
  "summary": [
   {
    "kind": "fakta",
-   "text": "Kommunestyrets budsjett for 2027 har et stort minus i netto driftsresultat. Det er det som er igjen når drift, renter og avdrag er betalt. Også 2029 går i minus.",
+   "text": "Kommunestyrets budsjett for 2027 har et stort minus i netto driftsresultat. Det er det som er igjen når drift, renter og avdrag er betalt. Ti millioner kroner av utgiftene er et ekstra avdrag på lån. Også 2029 går i minus.",
    "facts": [
     "k-res",
-    "k-vedtatt"
+    "k-vedtatt",
+    "k-ekstra"
    ]
   },
   {
@@ -31,7 +31,7 @@
   },
   {
    "kind": "analyse",
-   "text": "Valgene henger sammen. Helsehuset gir høyere renter og avdrag, og kommunedirektøren mener at omstillingen også vil bety færre årsverk.",
+   "text": "Helsehuset gir høyere renter og avdrag, og kommunedirektøren mener at omstillingen også vil bety færre årsverk.",
    "facts": [
     "k-rente",
     "k-avdrag",
@@ -55,8 +55,9 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Rammen er ikke endelig. En egen sak om rammen skal legges fram tidlig i 2027. Det er en anledning til å se bygg og drift samlet, før de store lånene tas opp.",
+    "text": "Kommunens prognose viser at gjelden går over kommunens eget tak på åtti prosent av inntektene i 2028, 2029 og 2030. Rammen for bygget er ikke endelig. En egen sak skal legges fram i første tertial 2027, før de store lånene tas opp.",
     "facts": [
+     "k-tak",
      "k-ramme",
      "k-lan"
     ]
@@ -96,7 +97,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "SSB venter {pop:all:2030} innbyggere i 2030, mot {pop:all:2026} i 2026. Går det andre veien, blir inntektene lavere enn planen bygger på.",
+    "text": "SSB venter {pop:all:2030} innbyggere i 2030, mot {pop:all:2026} i 2026. Går det andre veien, kan inntektene bli lavere enn planen bygger på.",
     "facts": [
      "pop:all:2026",
      "pop:all:2030",
@@ -110,7 +111,7 @@
   {
    "title": "Reserven kan bli liten når rentene er høyest",
    "kind": "analyse",
-   "text": "SSB viser en reserve på {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Kommunedirektørens forslag tok den fra om lag trettién til vel ni millioner kroner innen 2030. Det var før kommunestyret brukte mer av den på barnehagen. Renteutgiftene i planen er høyest i 2029.",
+   "text": "SSB viser en reserve på {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Kommunedirektørens forslag tok den fra om lag trettién til vel ni millioner kroner innen 2030. Det var før kommunestyret vedtok å bruke av den på barnehagen. Renteutgiftene i planen er høyest i 2029.",
    "facts": [
     "key:free_reserve:2025",
     "land:free_reserve:2025",
@@ -131,9 +132,9 @@
    ]
   },
   {
-   "title": "Bygget løser ikke mangelen på folk",
+   "title": "Nytt helsehus, men mangel på folk",
    "kind": "analyse",
-   "text": "Helse og omsorg har flere ubesatte stillinger, og ansatte jobber mye overtid. SSB venter {pop:80+:2040} innbyggere på 80 år og eldre i 2040, mot {pop:80+:2026} i 2026. Planen regner likevel med lavere utgifter til pleie og omsorg når helsehuset er i bruk. Kommunedirektøren kaller dette et anslag.",
+   "text": "Helse og omsorg har flere ubesatte stillinger, og fast ansatte jobber mye overtid. SSB venter {pop:80+:2040} innbyggere på 80 år og eldre i 2040, mot {pop:80+:2026} i 2026. Planen regner likevel med lavere utgifter til pleie og omsorg når helsehuset er i bruk. Kommunedirektøren kaller dette et anslag.",
    "facts": [
     "k-ubesatt",
     "pop:80+:2026",
@@ -145,10 +146,10 @@
  "decisions": [
   {
    "title": "Hvor stort og dyrt skal helsehuset bli?",
-   "when": "Når saken om rammen kommer tidlig i 2027",
+   "when": "Når saken om rammen kommer i første tertial 2027",
    "why": {
     "kind": "analyse",
-    "text": "Kommunedirektøren la til grunn tjue millioner kroner fra reserven til bygget. Blir økonomien svakere, må kommunestyret vurdere å låne mer i stedet.",
+    "text": "Kommunedirektøren la til grunn tjue millioner kroner fra reserven til bygget. Blir økonomien svakere, må kommunestyret vurdere å låne mer i stedet, skriver kommunedirektøren.",
     "facts": [
      "k-egen",
      "k-ramme"
@@ -202,9 +203,9 @@
    "options": [
     {
      "field": "Barnehage",
-     "title": "La bemanningen følge tallet på barn fra august 2027",
+     "title": "Gå ned til bemanningsnormen fra august 2027",
      "gives": "Kan gi lavere utgifter når barnetallet faller.",
-     "costs": "Mindre voksentid per barn, og kommunestyret har nettopp sagt nei til dette kuttet.",
+     "costs": "Mindre voksentid per barn. Kommunestyret sa nei til dette da budsjettet ble vedtatt.",
      "facts": [
       "k-barn",
       "k-bhg"
@@ -223,8 +224,8 @@
     {
      "field": "Investering",
      "title": "Utsett asfalteringen av kommunale veier",
-     "gives": "Kan gi mindre behov for penger i 2027. Planen har ti millioner kroner til dette.",
-     "costs": "Grusveier koster fortsatt vedlikehold, og trafikksikkerheten kan bli dårligere enn planlagt.",
+     "gives": "Kan gi lavere investeringer i 2027. Planen har ti millioner kroner til dette.",
+     "costs": "Grusveier koster fortsatt vedlikehold.",
      "facts": [
       "k-asfalt"
      ]
@@ -402,6 +403,7 @@
    "source": "k-innl",
    "statement": "Kommunedirektøren mener at Leka kan bestå som egen kommune, men at kommunen må bevise det.",
    "quotes": [
+    "Kommunedirektøren tar utgangspunkt i at sittende kommunestyre ønsker at Leka kommune skal bestå som selvstendig kommune. Dette mener også kommunedirektøren er mulig",
     "Men skal dette være mulig å forsvare de kommende årene så må Leka kommune bevise at det er mulig å styre en liten kommune både økonomisk, demokratisk og forvaltningsmessig forsvarlig."
    ]
   },
@@ -484,6 +486,22 @@
    "quotes": [
     "Asfaltering kommunale grusveier og plasserLenke åpnes i Sprettoppvindu | 10 000 | 0 | 0 | 0 | 10 000",
     "Asfaltering er et tiltak som skal fremme trafikksikkerhet og trivsel, samt at effekten kostnadsmessig skal være positiv gjennom reduserte driftskostnader"
+   ]
+  },
+  "k-ekstra": {
+   "source": "k-hoved",
+   "statement": "Ti millioner kroner av utgiftene i 2027 er et ekstra avdrag på lån, for å dempe belastningen fra helsehuset.",
+   "quotes": [
+    "Kommunen har også lagt inn et ekstraordinært avdrag på lån på 10 mill. kroner i 2027, for å redusere den totale lånebelastningen Leka helsehus medfører."
+   ]
+  },
+  "k-tak": {
+   "source": "k-status",
+   "statement": "Kommunen har vedtatt at netto lånegjeld skal være høyst åtti prosent av inntektene. Prognosen viser at taket brytes i 2028, 2029 og 2030, mest i 2029.",
+   "quotes": [
+    "Kommunens vedtatte måltall for netto lånegjeld er maksimalt 80 % av brutto driftsinntekter.",
+    "I 2028 øker andelen til 94 %, før den stiger videre til 148 % i 2029. I 2030 reduseres andelen til 90 %.",
+    "Utviklingen innebærer at måltallet på 80 % overskrides i 2028, 2029 og 2030."
    ]
   }
  },
