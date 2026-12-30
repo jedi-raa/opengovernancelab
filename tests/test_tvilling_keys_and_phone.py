@@ -63,7 +63,14 @@ def test_an_arrow_in_the_list_of_kommuner_opens_it_and_does_not_choose():
 const press = (key, more) => { let opened = 0, stopped = 0; askFirst({ key, ...more, target: { showPicker: () => opened++ }, preventDefault: () => stopped++ }); return [opened, stopped]; };
 console.log(JSON.stringify([press("ArrowDown"), press("ø"), press("Tab"), press("Enter"), press("a", { ctrlKey: true })]));""")
     assert got == [[1, 1], [1, 1], [0, 0], [0, 0], [0, 0]]
-    assert _file("kommune.js").count("onkeydown: askFirst") == 1 and _file("tilstand.js").count("onkeydown: askFirst") == 1
+    assert _file("kommune.js").count("onkeydown: askFirst") == 1
+
+
+def test_the_kommune_is_chosen_in_the_menu_and_not_once_more_beside_the_map():
+    """The owner on 30 December 2026: the main menu already has "Velg kommune"."""
+    assert "stedTree(p)" in _file("kart-filter.js"), "the menu has the list"
+    rail = _file("tilstand.js")
+    assert "Din kommune" not in rail and "lockTo(" not in rail
 
 
 def test_the_names_stay_when_a_table_is_moved_on_a_phone():
@@ -158,7 +165,7 @@ def test_on_a_small_window_every_surface_has_a_way_in_and_the_details_come_into_
 <nav id=navm popover></nav>""", "utf-8")
     code = """window.$ = (id) => document.getElementById(id); window.clamp = (v, a, b) => Math.min(b, Math.max(a, v)); window.NAV = NAMES.map((n) => [n, [n.toLowerCase()]]); window.navGo = (w) => (window.went = w);
 window.el = (t, a, ...k) => { const n = document.createElement(t); for (const x in a) x.startsWith("on") ? (n[x] = a[x]) : n.setAttribute(x, a[x]); n.append(...k); return n; };
-""".replace("NAMES", json.dumps(names)) + _part_of("samme-tid.js", "function navFit() {", 'let fq = "",') + _part_of("detaljer.js", "function seeDet() {", "\nfunction body(") + """
+""".replace("NAMES", json.dumps(names)) + _part_of("samme-tid.js", "function navFit() {", 'let fq = "";') + _part_of("detaljer.js", "function seeDet() {", "\nfunction body(") + """
 Object.assign(window, { navFit, menuFill, menuPlace, seeDet });""" + _part_of("om.js", '  $("navm").onbeforetoggle', "  // A press outside")
     said = _run("const PAGE = " + json.dumps(page.as_uri()) + ", NAMES = " + json.dumps(names) + ", CODE = " + json.dumps(code) + ";" + SMALL)
     for width in ("320", "390", "768"):

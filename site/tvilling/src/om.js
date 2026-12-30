@@ -1005,6 +1005,7 @@ function setDay() {
   if (lost) toast("Noe av innholdet kom ikke fram. Last siden på nytt.");
   else if (late) toast("Noe er fortsatt på vei. Det vises når det kommer.");
   addEventListener("hashchange", route);
+  overStart();
   new MutationObserver(() => {
     setDay();
     paint();

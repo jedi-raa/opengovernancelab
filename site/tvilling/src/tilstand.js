@@ -378,6 +378,7 @@ function open(id, clean) {
   $("app").classList.add("nodet");
   $("app").classList.remove("det");
   $("ttl").textContent = A.title;
+  document.title = titled();
   $("abt").textContent = A.about;
   // ``go``: one link to a page of the portal, in its own line, since the questions of a surface write over the one above (issue #1421)
   $("ago").replaceChildren(...(A.go ? [out(A.go[1], A.go[0])] : []));
@@ -420,10 +421,6 @@ function open(id, clean) {
   );
   navMark();
   !navKeep && $("navp").matches(":popover-open") && $("navp").hidePopover();
-  if (popN) {
-    popN = 0;
-    setTimeout(() => navPop($("top").querySelector("[aria-current]")), 350);
-  }
   qRail();
   rail();
   bar();
@@ -524,28 +521,6 @@ function rail() {
                 ),
               )
             : null,
-          A.id === "olje" || !A.measures
-            ? null
-            : opt(
-                "home",
-                "Din kommune",
-                el(
-                  "select",
-                  {
-                    class: "f",
-                    id: "home",
-                    onkeydown: askFirst,
-                    onchange: (e) => {
-                      lockTo(e.target.value.slice(1));
-                    },
-                  },
-                  el("option", { value: "" }, "Velg kommune"),
-                  KS.rows
-                    .filter((r) => r.level === "k")
-                    .sort((a, b) => a.name.localeCompare(b.name, "nb"))
-                    .map((r) => el("option", { value: r.id, selected: HOME === r.id ? "" : null }, r.name)),
-                ),
-              ),
           opt(
             "spot",
             "Finn et sted på kartet",
@@ -657,6 +632,11 @@ function narrow(jump) {
   hist();
   mark();
   wake(); // a picture that lay over the one before is taken away when the next is drawn
+}
+/* The play has stopped: the headline, the table, the line at the date and the details are all counted to the same day (issue #1299) */
+function settle() {
+  narrow();
+  if (sel && !osel) detail();
 }
 function sorted() {
   const c =
