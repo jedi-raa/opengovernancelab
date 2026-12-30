@@ -377,6 +377,25 @@ const WT2 = {
           "Om tjenesten",
           0,
           [
+            // Only where build_basis.json has has_basis: a basis AI wrote, which the portal shows whole (issue #1421)
+            t.bb
+              ? el(
+                  "div",
+                  { class: "aib in" },
+                  el(
+                    "div",
+                    { class: "aih" },
+                    kib("KI har skrevet grunnlaget fra lover, forskrifter og veiledere.", ...madeBy("win.json tj.bb", "22. desember 2026", OPUS)),
+                    el("h3", {}, "Grunnlag for å bygge løsningen"),
+                  ),
+                  el(
+                    "p",
+                    {},
+                    "Regler, data, saksgang og testtilfeller, slik at et team eller en KI-agent kan lage en prototype. ",
+                    out(P + "service-type/" + encodeURIComponent("service_type:" + t.id), "Se grunnlaget i portalen"),
+                  ),
+                )
+              : null,
             ...(t.txt.length
               ? t.txt.map((p) =>
                   el(
