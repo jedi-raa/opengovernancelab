@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "none",
  "council_unread": {
   "read": null,
@@ -12,7 +12,7 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Sør-Odal går mot pluss i 2026. Nå må dere velge hvilke bygg kommunen har råd til å eie.",
+  "text": "Regnskapet for 2026 ser bra ut. Nå må dere velge hvilke bygg kommunen har råd til å eie.",
   "facts": [
    "v-2026",
    "v-etter",
@@ -22,19 +22,21 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "Kommunestyret behandlet budsjettet for 2027 den 17. desember 2026, og det er vedtatt. Kommunedirektøren sa dagen etter at 2026 ligger an til et mindreforbruk.",
+   "text": "Budsjettet for 2027 er vedtatt. Kommunedirektøren sa i desember at kommunen ligger an til å bruke mindre enn budsjettert i 2026. I mai ventet kommunen et stort merforbruk.",
    "facts": [
     "v-bud",
-    "v-2026"
+    "v-2026",
+    "v-mai"
    ]
   },
   {
    "kind": "analyse",
-   "text": "Det snudde i løpet av året. I mai ventet kommunen et stort merforbruk. Helse og mestring hadde fortsatt det største merforbruket i oktober, så plusset løser ikke alt.",
+   "text": "Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, var {key:net_operating_result:2023} prosent av inntektene i 2023, {key:net_operating_result:2024} i 2024 og {key:net_operating_result:2025} i 2025. Kommunen sa at store engangsinntekter hjalp i 2025. Ett godt år viser ikke at driften er i balanse.",
    "facts": [
-    "v-mai",
-    "v-2026",
-    "v-helse"
+    "key:net_operating_result:2023",
+    "key:net_operating_result:2024",
+    "key:net_operating_result:2025",
+    "v-engang"
    ]
   },
   {
@@ -48,13 +50,13 @@
  ],
  "changes": [
   {
-   "title": "Høyere eiendomsskatt for næring",
+   "title": "Eiendomsskatten for næring kan gå opp",
    "when": "2027",
-   "status": "vedtatt",
+   "status": "uavklart",
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kontrollutvalgets protokoll sier at eiendomsskatten for næring går opp fra seks og en halv til sju promille. Den viser til budsjettmøtet i kommunestyret 17. desember 2026.",
+    "text": "I kontrollutvalgets protokoll står det én linje om eiendomsskatt for næring: fra seks og en halv til sju promille. Linjen står under budsjettmøtet i kommunestyret 17. desember 2026.",
     "facts": [
      "v-skatt",
      "v-bud"
@@ -62,23 +64,25 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Bedriftene bør få vite hva økningen betyr for dem, og hva pengene skal brukes til.",
+    "text": "Linjen sier ikke at økningen ble vedtatt, og vi har ikke lest vedtaket. Er den vedtatt, bør bedriftene få vite hva den betyr for dem.",
     "facts": [
-     "v-skatt"
+     "v-skatt",
+     "v-bud"
     ]
    }
   },
   {
    "title": "Skarnes videregående skole legges ned",
-   "when": "Fag flyttes helst til skolestart i 2027",
+   "when": "Byggfag flyttes helst til skolestart i 2027",
    "status": "vedtatt",
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Fylkestinget har vedtatt å legge ned skolen. Bygg- og anleggsfag flyttes ikke før nye lokaler er klare i Kongsvinger, helst til skolestart i 2027.",
+    "text": "Fylkestinget vedtok i oktober 2024 å legge ned skolen. Bygg- og anleggsfag flyttes ikke før nye lokaler er klare i Kongsvinger, helst til skolestart i 2027. Hva som skal skje med bygget, skal fylkestinget også behandle.",
     "facts": [
      "v-vgs",
-     "v-flytt"
+     "v-flytt",
+     "v-avh"
     ]
    },
    "here": {
@@ -139,7 +143,7 @@
   {
    "title": "Reserven ser større ut hos SSB enn hos kommunen",
    "kind": "analyse",
-   "text": "SSB viser et disposisjonsfond, altså sparepenger, på {key:free_reserve:2025} prosent av inntektene i 2025. Kommunen oppga et netto fond på under tretti millioner kroner. Etter kommunens egne tall er det noen få prosent. Vi vet ikke hva kommunen har trukket fra.",
+   "text": "SSB viser et disposisjonsfond, altså sparepenger, på {key:free_reserve:2025} prosent av inntektene i 2025. I mai oppga kommunen et netto fond på under tretti millioner kroner. Regnet av KI ut fra kommunens egne tall er det noen få prosent. Vi vet ikke hva kommunen har trukket fra.",
    "facts": [
     "key:free_reserve:2025",
     "v-fond"
@@ -148,7 +152,7 @@
   {
    "title": "Vedlikeholdet henger etter både over og under bakken",
    "kind": "analyse",
-   "text": "Byggene har et stort etterslep. Andelen vann som lekker ut, var høyere enn i landet i 2025, og tallet for fornyede vannledninger var null. Kommunen sier selv at utsatt vedlikehold gir høyere kostnader senere.",
+   "text": "Byggene har et stort etterslep. Andelen vann som lekker ut, var høyere enn i landet i 2025, men lavere enn året før. Tallet for fornyede vannledninger var null. Kommunen sier selv at utsatt vedlikehold av bygg gir høyere kostnader senere.",
    "facts": [
     "v-etter",
     "v-dyrt",
@@ -159,7 +163,7 @@
   {
    "title": "Helse går over budsjettet før de eldste blir flere",
    "kind": "analyse",
-   "text": "Helse og mestring har hatt det største merforbruket og svært høyt sykefravær. For hver innbygger på 80 år og eldre er det {per80:2026} innbyggere fra 19 til 66 år i 2026. SSB venter {per80:2030} i 2030.",
+   "text": "Helse og mestring hadde det største merforbruket i oktober og svært høyt sykefravær i desember. For hver innbygger på 80 år og eldre er det {per80:2026} innbyggere fra 19 til 66 år i 2026. SSB venter {per80:2030} i 2030.",
    "facts": [
     "v-helse",
     "v-syk",
@@ -174,7 +178,7 @@
    "when": "Før skolen stenger",
    "why": {
     "kind": "analyse",
-    "text": "Kommunen trenger en bedre brannstasjon, og lokalene til helse er svært dårlige. Men skolen er et veldig stort bygg, og behovene er alt større enn pengene.",
+    "text": "I oktober hadde kommunen behov for å pusse opp brannstasjonen eller bygge ny, og varaordføreren kalte lokalene til helse svært dårlige. Men skolen er et veldig stort bygg, og behovene er alt større enn pengene.",
     "facts": [
      "v-kjop",
      "v-brann",
@@ -218,10 +222,10 @@
    "when": "I 2027",
    "why": {
     "kind": "analyse",
-    "text": "Helse og mestring lå over budsjettet i oktober, selv om kommunen samlet går mot pluss. Rus og psykiatri bruker mye mer, og det mangler boliger.",
+    "text": "Helse og mestring lå over budsjettet i oktober, selv om kommunen samlet brukte mindre enn budsjettert. I desember sa varaordføreren at rus og psykiatri bruker mye mer enn før, og at det mangler boliger.",
     "facts": [
      "v-helse",
-     "v-2026",
+     "v-okt",
      "v-rus"
     ]
    },
@@ -239,7 +243,7 @@
      "field": "Arbeid",
      "title": "Sett av folk til å få ned sykefraværet der det er høyest",
      "gives": "Kan gi færre vikarer og mer kjente ansatte.",
-     "costs": "Virkningen er usikker, og det tar tid fra ledere som alt har mye å gjøre.",
+     "costs": "Virkningen er usikker, og det tar tid fra lederne.",
      "facts": [
       "v-syk",
       "v-pas"
@@ -257,47 +261,11 @@
      ]
     }
    ]
-  },
-  {
-   "title": "Hva skal vedlikeholdes først: rør eller bygg?",
-   "when": "Ved neste økonomiplan",
-   "why": {
-    "kind": "analyse",
-    "text": "Byggene har et stort etterslep, og rørene lekker mer enn i landet. Begge deler bør få en rekkefølge.",
-    "facts": [
-     "v-etter",
-     "lekk",
-     "vannror"
-    ]
-   },
-   "options": [
-    {
-     "field": "Vann",
-     "title": "Finn de verste lekkasjene, og skift de ledningene først",
-     "gives": "Kan gi mindre vann som går tapt.",
-     "costs": "Gebyret kan øke, og graving stenger veier.",
-     "facts": [
-      "lekk",
-      "vannror"
-     ]
-    },
-    {
-     "field": "Eiendom",
-     "title": "Lag en liste over bygg som skal beholdes, selges eller rives",
-     "gives": "Kan gi mer penger til hvert bygg dere beholder.",
-     "costs": "Noen lag og grender kan miste lokalene sine.",
-     "facts": [
-      "v-etter",
-      "v-dyrt"
-     ]
-    }
-   ]
   }
  ],
  "unsure": [
-  "Kommunens nettsider er stengt for programmer. Vi har ikke lest det vedtatte budsjettet, bare hva kontrollutvalgets protokoll sier om det.",
-  "Vi har ikke funnet om kommunen har bestemt seg for å kjøpe skolen, eller hva som ble vedtatt om brannstasjonen.",
-  "Sør-Odal søkte om å bytte til Akershus fylke. Vi har ikke lest departementets svar."
+  "Kommunens nettsider er stengt for programmer. Vi har ikke lest det vedtatte budsjettet, bare korte referater i kontrollutvalgets protokoller. Noe av det vi spør om, kan være avgjort der.",
+  "Vi har ikke funnet om kommunen har bestemt seg for å kjøpe skolen, eller hva som ble bestemt om brannstasjonen."
  ],
  "own_facts": {
   "v-bud": {
@@ -310,9 +278,9 @@
   },
   "v-skatt": {
    "source": "r-des",
-   "statement": "Protokollen sier at eiendomsskatten for næring går opp fra seks og en halv til sju promille.",
+   "statement": "Protokollen har én linje om at eiendomsskatten for næring går fra seks og en halv til sju promille. Den står under budsjettmøtet i kommunestyret 17. desember 2026.",
    "quotes": [
-    "Eiendomsskatt næring – fra 6,5 til 7 promille"
+    "Kommunestyret 17.12:\nBudsjettmøte:\nFelles budsjett – to politiske alternativer lagt frem\nEkstra midler – større politisk frihet\nEiendomsskatt næring – fra 6,5 til 7 promille"
    ]
   },
   "v-2026": {
@@ -377,10 +345,11 @@
   },
   "v-vgs": {
    "source": "r-vgs",
-   "statement": "Fylkestinget har vedtatt å legge ned Skarnes videregående skole.",
+   "statement": "Fylkestinget vedtok i oktober 2024 å legge ned Skarnes videregående skole.",
    "quotes": [
     "Det betyr at disse skolene og skolestedene legges ned:",
-    "Skarnes videregående skole"
+    "Skarnes videregående skole",
+    "Publisert 23.10.2024 14.33"
    ]
   },
   "v-flytt": {
@@ -427,6 +396,27 @@
    "quotes": [
     "Avtalen regulerer delegert ansvar og myndighet til Kongsvinger kommune som vertskommune ved drift av Glåmdal interkommunal legevakt ved Sykehuset innlandet Kongsvinger.",
     "Sør-Odal kommune org nr:964 947 716"
+   ]
+  },
+  "v-engang": {
+   "source": "r-mai",
+   "statement": "Kommunen sa i mai 2026 at enkelte store engangsinntekter gjorde at resultatet for 2025 ble så godt.",
+   "quotes": [
+    "Enkelte store engangsinntekter gjorde at kommunen fikk såpass godt resultat."
+   ]
+  },
+  "v-avh": {
+   "source": "r-vgs",
+   "statement": "Salg eller ny bruk av skolebygg etter nedleggingene skal legges fram for fylkestinget.",
+   "quotes": [
+    "Vedtak knyttet til avhending, vesentlige endringer eller ny bruk av bygg og investeringer som følge av strukturendringene legges frem for behandling i fylkestinget."
+   ]
+  },
+  "v-okt": {
+   "source": "r-okt",
+   "statement": "Kommunen brukte samlet mindre enn budsjettert da kommunedirektøren orienterte i oktober 2026.",
+   "quotes": [
+    "Samlet sett 7,78 MNOK mindreforbruk i forhold til budsjett"
    ]
   }
  },

@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "none",
  "council_unread": {
   "read": null,
@@ -31,16 +31,16 @@
   },
   {
    "kind": "analyse",
-   "text": "Reserven er liten. Disposisjonsfondet, kommunens sparepenger, var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Kommunen sa selv i mai at egenkapitalen er altfor liten.",
+   "text": "Reserven er liten, men skal vokse. Disposisjonsfondet, kommunens sparepenger, var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. I desember 2026 sa ordføreren at mer enn femten millioner kroner settes av til fondet.",
    "facts": [
     "key:free_reserve:2025",
     "land:free_reserve:2025",
-    "o-ek"
+    "o-avsett"
    ]
   },
   {
    "kind": "analyse",
-   "text": "SSB venter {diff:80+:2026:2030} flere innbyggere på 80 år og eldre i 2030. Samtidig sier kommunen at det er vanskelig å få tak i folk med riktig kompetanse.",
+   "text": "SSB venter {diff:80+:2026:2030} flere innbyggere på 80 år og eldre i 2030. I mai sa kommunen at det er vanskelig å få tak i folk med riktig kompetanse.",
    "facts": [
     "diff:80+:2026:2030",
     "o-folk"
@@ -55,14 +55,15 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "En mulighetsstudie av barnehage- og skolestruktur ble lagt fram muntlig for politikerne i september 2026.",
+    "text": "En mulighetsstudie av barnehage- og skolestruktur ble lagt fram muntlig for politikerne i september 2026. I november hadde kommunestyret en midlertidig utvidelse av barnehagetilbudet til behandling.",
     "facts": [
-     "o-stud"
+     "o-stud",
+     "o-bhg"
     ]
    },
    "here": {
     "kind": "analyse",
-    "text": "Ordføreren sier at fødselstallene øker. SSB venter {pop:1-5:2030} barn fra 1 til 5 år i 2030, mot {pop:1-5:2026} i 2026. Tallet på barn fra 6 til 15 år er ventet å gå fra {pop:6-15:2026} til {pop:6-15:2030}, etter samme framskriving. Barnehagene kan trenge plass mens skolene får ledige rom.",
+    "text": "Ordføreren sa i oktober at fødselstallene øker. SSB venter {pop:1-5:2030} barn fra 1 til 5 år i 2030, mot {pop:1-5:2026} i 2026. SSB venter også at tallet på barn fra 6 til 15 år går fra {pop:6-15:2026} til {pop:6-15:2030}. Barnehagene kan trenge plass mens skolene får ledige rom.",
     "facts": [
      "o-fodt",
      "pop:1-5:2026",
@@ -79,10 +80,10 @@
    "until": "2027-02-02",
    "fact": {
     "kind": "fakta",
-    "text": "Revisjonen fant at den helhetlige risikoanalysen er fra 2014, og at flere kommunalområder mangler egne beredskapsplaner. Kommunen arbeider med ny analyse og ny plan.",
+    "text": "Revisjonen fant at den helhetlige risikoanalysen er fra 2014, og at flere kommunalområder mangler egne beredskapsplaner. I oktober ble det sagt at nye planer skal være på plass i løpet av 2026.",
     "facts": [
      "o-ros",
-     "o-ny"
+     "o-iaar"
     ]
    },
    "here": {
@@ -90,6 +91,26 @@
     "text": "Kontrollutvalget foreslo å hente inn svar om oppfølgingen innen 1. februar 2027. Be om en liste over hva som er ferdig.",
     "facts": [
      "o-frist"
+    ]
+   }
+  },
+  {
+   "title": "Vindkraftverket kan bli større",
+   "when": "Dato for vedtak er ikke funnet",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "I november hadde kommunestyret et planinitiativ om fortetting og utvidelse av vindkraftverket på Songkjølen og Engerfjellet til behandling.",
+    "facts": [
+     "o-bhg"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Avklar hva kommunen skal kreve, og hva naturen og friluftslivet tåler.",
+    "facts": [
+     "o-bhg"
     ]
    }
   },
@@ -108,7 +129,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Nord-Odal har {pop:all:2026} innbyggere og deler legevakt med fire andre kommuner. Begge forslagene angår dere.",
+    "text": "Nord-Odal har {pop:all:2026} innbyggere og deler legevakt med fire andre kommuner. Begge forslagene kan få følger for dere.",
     "facts": [
      "pop:all:2026",
      "o-lv",
@@ -129,33 +150,23 @@
    ]
   },
   {
-   "title": "Mange eldre bor alene i enebolig, og omsorgen tar mye",
+   "title": "Mange eldre bor i enebolig, og omsorgen tar mye",
    "kind": "analyse",
-   "text": "Kommunedirektøren sier at veldig mange over 80 år bor i enebolig, og at en svært stor andel er enslige. Omsorg tok en større del av utgiftene enn i landet i 2025. Andelen på institusjon var lavere enn i landet. Lettstelte boliger kan bety like mye som sykehjemsplasser.",
+   "text": "Kommunedirektøren sa i mai at veldig mange over 80 år bor i enebolig, og at en svært stor andel er enslige. Omsorg tok en større del av utgiftene enn i landet i 2025. Se om kommunens behovsanalyse fra 2026 viser hva lettstelte boliger kan avlaste.",
    "facts": [
     "o-enslig",
     "omsorgandel",
-    "inst"
-   ]
-  },
-  {
-   "title": "Vannet lekker mens regningen øker",
-   "kind": "analyse",
-   "text": "Andelen vann som lekker ut, var høyere enn i landet i 2025, og gebyret for vann var også høyere. Varaordføreren varsler høyere regninger fra GIVAS og GIR.",
-   "facts": [
-    "lekk",
-    "vanngebyr",
-    "o-reg"
+    "o-stud"
    ]
   }
  ],
  "decisions": [
   {
-   "title": "Hva skal bygges først når gjelden nærmer seg grensen?",
+   "title": "Hva skal bygges først når gjelden trolig øker?",
    "when": "Før nye lån tas opp",
    "why": {
     "kind": "analyse",
-    "text": "I mai ventet kommunen at et større lån ville løfte gjelden til like under det den kaller kritisk grense. I desember sa kommunedirektøren at gjelden trolig øker fra 2028.",
+    "text": "I desember sa kommunedirektøren at gjelden trolig øker fra 2028. I mai ventet kommunen at et større lån ville løfte gjelden til like under det den kaller kritisk grense.",
     "facts": [
      "o-grense",
      "o-gjeld"
@@ -180,16 +191,6 @@
      "facts": [
       "o-bygg"
      ]
-    },
-    {
-     "field": "Økonomi",
-     "title": "Sett av mer til fondet før de store lånene",
-     "gives": "Kan gi en buffer hvis renten stiger eller noe blir dyrere.",
-     "costs": "Tjenestene får mindre nå, og byggene kommer senere.",
-     "facts": [
-      "o-ek",
-      "key:free_reserve:2025"
-     ]
     }
    ]
   },
@@ -198,7 +199,7 @@
    "when": "I 2027",
    "why": {
     "kind": "analyse",
-    "text": "Kommunedirektøren sier at det er vanskelig å få tak i folk med riktig kompetanse. Tallet på sysselsatte som bor i kommunen, er ventet å falle fram til 2050, mens behovet for ansatte er ventet å vokse.",
+    "text": "Kommunedirektøren sa i mai at det er vanskelig å få tak i folk med riktig kompetanse. Telemarksforsking venter at tallet på sysselsatte som bor i kommunen, faller fram til 2050, mens behovet for ansatte vokser.",
     "facts": [
      "o-folk",
      "tf"
@@ -242,7 +243,7 @@
    "when": "Innen 2. februar 2027",
    "why": {
     "kind": "analyse",
-    "text": "Utvalget knytter sammenslåing til at kommunene fortsatt skal ha helse- og omsorgstjenestene. Dere samarbeider alt tett med Sør-Odal.",
+    "text": "Utvalget knytter sammenslåing til at kommunene fortsatt skal ha helse- og omsorgstjenestene. Dere har alt vertskommunesamarbeid med Sør-Odal.",
     "facts": [
      "nou12",
      "nou-frist",
@@ -264,7 +265,7 @@
      "field": "Samarbeid",
      "title": "Svar at felles tjenester kan være nok",
      "gives": "Nord-Odal kan fortsatt styre skole og budsjett selv.",
-     "costs": "Mange avtaler er vanskelige å styre, og noen tjenester er fortsatt små.",
+     "costs": "Mange avtaler kan bli vanskelige å styre.",
      "facts": [
       "o-sam",
       "nou12"
@@ -274,9 +275,9 @@
   }
  ],
  "unsure": [
-  "Kommunens nettsider er stengt for programmer. Vi har ikke lest budsjettet for 2027 eller kommunestyrets vedtak.",
-  "Tallene for gjeld og egenkapital i kommunens egne mål kan være regnet på en annen måte enn hos SSB.",
-  "Hva mulighetsstudien foreslår for skoler og barnehager, har vi ikke funnet.",
+  "Kommunens nettsider er stengt for programmer. Vi har ikke lest budsjettet for 2027 eller kommunestyrets vedtak. Noe av det vi spør om, kan være avgjort der.",
+  "Hva mulighetsstudien foreslår, og hva kommunestyret bestemte om barnehage og vindkraft, har vi ikke funnet.",
+  "Gjeld og egenkapital i kommunens egne mål kan være regnet på en annen måte enn hos SSB.",
   "Opplysningene fra kontrollutvalget er korte referater av det som ble sagt i møtene."
  ],
  "own_facts": {
@@ -302,16 +303,9 @@
     "Lånegjeld – ligger an til et større låneopptak neste år. Da vil lånegjelden øke fra 78, 2 % til 89,6 % (vil fortsatt ligge innenfor kritisk grense på 90 %)."
    ]
   },
-  "o-ek": {
-   "source": "n-mai",
-   "statement": "Kommunen sa i mai 2026 at egenkapitalen er altfor liten, og at målet kanskje kan nås i 2029.",
-   "quotes": [
-    "Egenkapitalen vår er altfor liten – målet er 10 %, vi har 2,5 %. Målet kan kanskje nås i 2029."
-   ]
-  },
   "o-stud": {
    "source": "n-okt",
-   "statement": "En mulighetsstudie av barnehage- og skolestruktur ble lagt fram muntlig for politikerne i september 2026.",
+   "statement": "En mulighetsstudie av barnehage- og skolestruktur ble lagt fram muntlig for politikerne i september 2026. En behovsanalyse for boliger og institusjon fra 2026 var også oppe.",
    "quotes": [
     "Muntlig informasjon - mulighetsstudie barnehage- og skolestruktur, Behovsanalyse boliger og institusjon 2026"
    ]
@@ -336,13 +330,6 @@
    "quotes": [
     "Et sentralt funn er at kommunens helhetlige ROS-analyse er fra 2014 og dermed ikke oppdatert i tråd med kravene i sivilbeskyttelsesloven.",
     "Videre er kommunens beredskapsplanverk kun delvis samordnet internt, og flere kommunalområder mangler egne beredskapsplaner."
-   ]
-  },
-  "o-ny": {
-   "source": "n-ber",
-   "statement": "Kommunen arbeider med en ny risikoanalyse og en ny overordnet beredskapsplan.",
-   "quotes": [
-    "Herunder er kommunen i ferd med å utarbeide en ny helhetlig ROS-analyse og en ny overordnet beredskapsplan"
    ]
   },
   "o-frist": {
@@ -383,13 +370,6 @@
     "Masterplanen må på plass før vi kan si noe konkret om hva som skjer med Møllerbakken."
    ]
   },
-  "o-reg": {
-   "source": "n-sep",
-   "statement": "Varaordføreren sa i september 2026 at høyere regninger fra GIVAS og GIR vil komme, på grunn av oppgradering som nasjonale krav gjør nødvendig.",
-   "quotes": [
-    "Økte fakturaer fra GIVAS og GIR vil komme på grunn av oppgraderinger og renoveringer hjemlet i nasjonale krav."
-   ]
-  },
   "o-sam": {
    "source": "n-des",
    "statement": "Nord-Odal og Sør-Odal har samarbeidsavtaler der den ene er vertskommune for den andre. De var til behandling høsten 2026.",
@@ -404,6 +384,28 @@
     "Avtalen regulerer delegert ansvar og myndighet til Kongsvinger kommune som vertskommune ved drift av Glåmdal interkommunal legevakt ved Sykehuset innlandet Kongsvinger.",
     "Nord-Odal kommune org nr:964 950 768"
    ]
+  },
+  "o-avsett": {
+   "source": "n-des",
+   "statement": "Ordføreren sa i desember 2026 at mer enn femten millioner kroner settes av til disposisjonsfondet.",
+   "quotes": [
+    "Økonomi – om lag 18 MNOK avsettes på disposisjonskonto"
+   ]
+  },
+  "o-bhg": {
+   "source": "n-des",
+   "statement": "Kommunestyret hadde midlertidig utvidelse av barnehagetilbudet og et planinitiativ om fortetting og utvidelse av vindkraftverket på Songkjølen og Engerfjellet til behandling 18. november 2026.",
+   "quotes": [
+    "KS 18. november\nTilstandsrapport Odal Barneverntjeneste 2025, planinitiativ for fortetting og utvidelse\nav Songkjølen og Engerfjellet vindkraftverk, midlertidig utvidelse av\nbarnehagetilbudet"
+   ]
+  },
+  "o-iaar": {
+   "source": "n-okt",
+   "statement": "Kommunen arbeider med ny risikoanalyse og ny beredskapsplan. I oktober 2026 ble det sagt at dette skal være på plass i løpet av 2026.",
+   "quotes": [
+    "De er i ferd med å utarbeide en ny helhetlig ROS-\nanalyse og en ny overordnet beredskapsplan",
+    "Det er sagt at dette skal være på plass i løpet av 2026."
+   ]
   }
  },
  "own_sources": {
@@ -417,12 +419,6 @@
    "publisher": "Nord-Odal kontrollutvalg",
    "title": "Møteprotokoll 13. oktober 2026",
    "url": "https://www.konsek-ost.no/download/moteprotokoll-13-10-26/?wpdmdl=5998",
-   "read_on": "2026-12-30"
-  },
-  "n-sep": {
-   "publisher": "Nord-Odal kontrollutvalg",
-   "title": "Møteprotokoll 3. september 2026",
-   "url": "https://www.konsek-ost.no/download/moteprotokoll-03-09-26/?wpdmdl=5956",
    "read_on": "2026-12-30"
   },
   "n-mai": {

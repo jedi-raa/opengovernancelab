@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "none",
  "council_unread": {
   "read": null,
@@ -61,7 +61,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Hedmarken legevakt skal leie et nybygg på Åkershagan. Det pågår en prosess for å flytte vertskommunerollen fra Hamar til Stange.",
+    "text": "Hedmarken legevakt skal leie et nybygg på Åkershagan. Hamar skriver at det pågår en prosess for å flytte vertskommunerollen til Stange.",
     "facts": [
      "g-vakt",
      "g-vert"
@@ -83,9 +83,10 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Bane NORs prognose for å bli ferdig med dobbeltsporet peker på 2032. Forsinkelsen gjelder strekningen nord for Ottestad. Samferdselsministeren skrev i mars 2026 at annen bygging gjennom Stange gikk som planlagt.",
+    "text": "Bane NORs prognose for å bli ferdig med dobbeltsporet peker på 2032. Forsinkelsen gjelder nord for Ottestad. I august 2026 skrev samferdselsministeren at Bane NOR utreder andre løsninger.",
     "facts": [
-     "g-tog"
+     "g-tog",
+     "g-tog2"
     ]
    },
    "here": {
@@ -99,43 +100,42 @@
   },
   {
    "title": "Avløpet kan bli dyrere",
-   "when": "Fra rundt 2029 eller 2030",
+   "when": "Fra 2027, og rensekrav varslet innen utgangen av 2031",
    "status": "ventet",
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kommunedirektøren i Hamar venter krav om nitrogenrensing hos Hias, og skriver at investeringene kan påvirke gebyrene i Hamar betydelig. Stange er også med i Hias.",
+    "text": "Hias, som Stange er med i, foreslår å investere for over en milliard kroner i 2027–2030. Statsforvalteren har varslet krav om nitrogenrensing. Hias foreslår høyere pris for avløp hvert år til 2030. I forslaget er prisen for vann lavere i 2030 enn i 2026.",
     "facts": [
-     "g-nitro",
+     "g-invest",
+     "g-pris",
      "g-hias"
     ]
    },
    "here": {
     "kind": "analyse",
-    "text": "Gebyrene for vann og avløp i Stange var høyere enn i landet i 2025. Be Hias om et anslag for Stange, så innbyggerne får vite det i tide.",
+    "text": "Gebyrene for vann og avløp i Stange var høyere enn i landet i 2025. Be om et anslag for hva Hias' priser betyr for gebyrene i Stange.",
     "facts": [
      "gebyr",
      "vanngebyr",
-     "g-hias",
-     "g-nitro"
+     "g-pris"
     ]
    }
   }
  ],
  "patterns": [
   {
-   "title": "Gjelden er langt over grensen kommunen satte",
+   "title": "Gjelden er langt over grensen for 2021–2024",
    "kind": "analyse",
-   "text": "Kommunens egen grense var litt over halvparten av driftsinntektene. SSB viser {key:net_loan_debt:2025} prosent i 2025. Netto renter tok {key:net_interest:2025} prosent av inntektene, mot {land:net_interest:2025} i landet. Grensen er fra en eldre plan. Avklar om den fortsatt gjelder.",
+   "text": "Kommunestyrets grense for 2021–2024 var litt over halvparten av driftsinntektene. SSB viser {key:net_loan_debt:2025} prosent i 2025, mot {land:net_loan_debt:2025} i landet. Avklar hvilken grense som gjelder nå.",
    "facts": [
     "g-maal",
     "key:net_loan_debt:2025",
-    "key:net_interest:2025",
-    "land:net_interest:2025"
+    "land:net_loan_debt:2025"
    ]
   },
   {
-   "title": "Beredskap er lite med når store områder planlegges",
+   "title": "Beredskapskontakten er lite med i planene, svarer kommunen",
    "kind": "analyse",
    "text": "Kommunen svarer selv at beredskapskontakten i liten grad er med på risikoanalyser til reguleringsplaner. Samtidig planlegges Sørli industriområde, der Statsforvalteren peker på støy og stor endring i trafikken.",
    "facts": [
@@ -145,9 +145,9 @@
    ]
   },
   {
-   "title": "Flere eldre kan gi mer bruk for teknologi, men mange kjenner ikke reglene",
+   "title": "Flere eldre kan gi mer bruk for teknologi",
    "kind": "analyse",
-   "text": "For hver innbygger på 80 år og eldre er det {per80:2026} innbyggere fra 19 til 66 år i 2026. SSB venter {per80:2030} i 2030. Revisjonen fant i 2025 at en betydelig andel av de ansatte ikke kjente reglene for digital sikkerhet.",
+   "text": "For hver innbygger på 80 år og eldre er det {per80:2026} innbyggere fra 19 til 66 år i 2026. SSB venter {per80:2030} i 2030. Revisjonen fant i 2025 at sikkerhetskulturen stort sett var god, men at en betydelig andel av de ansatte ikke kjente reglene for digital sikkerhet.",
    "facts": [
     "per80:2026",
     "per80:2030",
@@ -161,11 +161,8 @@
    "when": "I 2027",
    "why": {
     "kind": "analyse",
-    "text": "Driften har gått i minus tre år på rad. I 2024 skrev revisjonen at planen da ville tappe fondet til langt under kommunens eget mål i 2027. Ved utgangen av 2025 var det {key:free_reserve:2025} prosent, fortsatt over målet.",
+    "text": "I 2024 skrev revisjonen at planen da ville tappe fondet til langt under kommunens mål i 2027. Ved utgangen av 2025 var det {key:free_reserve:2025} prosent, over målet fra den gang.",
     "facts": [
-     "key:net_operating_result:2023",
-     "key:net_operating_result:2024",
-     "key:net_operating_result:2025",
      "g-fond",
      "key:free_reserve:2025"
     ]
@@ -221,26 +218,17 @@
      "field": "Avtale",
      "title": "Avtal på forhånd hvordan overforbruk og utgang skal deles",
      "gives": "Kan hindre at Stange står alene med regningen hvis kostnadene øker eller ansvaret flyttes.",
-     "costs": "Forhandlingene tar tid og kan forsinke bygget.",
+     "costs": "Forhandlingene tar tid, og de andre kommunene må være enige.",
      "facts": [
       "g-lonn",
       "nou12"
      ]
     },
     {
-     "field": "Arbeid",
-     "title": "Gå gjennom vaktplaner og lønn sammen med de andre kommunene",
-     "gives": "Kan gi lavere utgifter og en vakt som er lettere å bemanne.",
-     "costs": "Endringer må avtales med legene, og det kan bli vanskeligere å rekruttere.",
-     "facts": [
-      "g-lonn"
-     ]
-    },
-    {
      "field": "Organisering",
      "title": "La Hamar være vertskommune til staten har bestemt seg",
-     "gives": "Stange slipper å bygge opp noe som kan bli flyttet.",
-     "costs": "Hamar må være enig, og legevakta ligger da i en annen kommune enn verten.",
+     "gives": "Stange kan slippe å bygge opp noe som senere flyttes.",
+     "costs": "Hamar må være enig, og arbeidet med å flytte rollen er alt i gang.",
      "facts": [
       "g-vert",
       "nou12"
@@ -262,8 +250,8 @@
    "options": [
     {
      "field": "Beredskap",
-     "title": "Ta beredskapskontakten med fra start",
-     "gives": "Farer kan bli oppdaget mens planen ennå er lett å endre.",
+     "title": "Ta beredskapskontakten med i planarbeidet nå",
+     "gives": "Farer kan bli oppdaget før planen vedtas.",
      "costs": "Det tar tid fra andre oppgaver.",
      "facts": [
       "dsb-ku-zoning-ros",
@@ -283,9 +271,10 @@
   }
  ],
  "unsure": [
-  "Kommunens nettsider er stengt for programmer. Vi har ikke lest budsjettet for 2027 eller kommunestyrets vedtak.",
+  "Kommunens nettsider er stengt for programmer. Vi har ikke lest budsjettet for 2027 eller kommunestyrets vedtak. Noe av det vi spør om, kan være avgjort der.",
   "Målene for gjeld og fond er hentet fra revisjonens vurdering i 2024. De kan være endret siden.",
-  "Vi har ikke funnet om avtalen om nytt legevaktbygg er inngått, eller om planforslaget for Sørli er levert."
+  "Vi har ikke funnet om avtalen om nytt legevaktbygg er inngått, om vertskommunen er bestemt, eller om planforslaget for Sørli er levert.",
+  "Prisene og investeringene er Hias' forslag slik Hamar gjengir det. Hias' eget vedtak har vi ikke lest."
  ],
  "own_facts": {
   "g-vakt": {
@@ -309,13 +298,6 @@
    "statement": "Det pågår en prosess for å flytte vertskommunerollen for legevakta fra Hamar til Stange.",
    "quotes": [
     "Det pågår en prosess for å overføre vertskommunerollen til Stange kommune i forbindelse med etablering av en ny, felles og permanent legevakt lokalisert i Stange."
-   ]
-  },
-  "g-nitro": {
-   "source": "s-inv",
-   "statement": "Kommunedirektøren i Hamar venter krav om nitrogenrensing fra rundt 2029 eller 2030. Hias skal gjøre investeringene, og de kan påvirke gebyrene i Hamar betydelig.",
-   "quotes": [
-    "det vil være behov for å tilpasse kommunens investeringsnivå innenfor VA i lys av de forventede investeringsbehov som vil følge av krav til nitrogenrensing fra rundt 2029/2030. Dette er investeringer som vil gjennomføres av HIAS og dermed ikke treffe Hamar kommunes investeringsportefølje. Men investeringene er pr. i dag anslått til å ligge på et nivå som vil kunne påvirke gebyrutviklingen til innbyggerne i Hamar kommune betydelig."
    ]
   },
   "g-hias": {
@@ -364,14 +346,15 @@
   },
   "g-dig": {
    "source": "s-dig",
-   "statement": "Revisjonen fant i 2025 at en betydelig andel av de ansatte ikke kjente kommunens regler for digital sikkerhet.",
+   "statement": "Revisjonen fant i 2025 at kommunen stort sett har en god digital sikkerhetskultur, men at en betydelig andel av de ansatte ikke kjente reglene for digital sikkerhet.",
    "quotes": [
+    "Undersøkelsen viser at Stange kommune alt overveiende har etablert en god sikkerhetskultur i organisasjonen, herunder internkontroll og avvikshåndtering.",
     "Samtidig er det en betydelig andel av de ansatte som ikke er kjent med virksomhetens regler for digital sikkerhet."
    ]
   },
   "g-dpia": {
    "source": "s-dig",
-   "statement": "Revisjonen fant at kommunen ikke i tilstrekkelig grad vurderte risiko for personvernet.",
+   "statement": "Revisjonen fant i 2025 at kommunen ikke i tilstrekkelig grad vurderte risiko for personvernet.",
    "quotes": [
     "Undersøkelsen viser også at kommunen ikke i tilstrekkelig grad har etablert praksis som sørger for tilfredsstillende gjennomføring av risikovurderinger på personvernområdet (DPIA)"
    ]
@@ -390,6 +373,29 @@
     "900 arbeidsplassen vil medføre en stor endring i",
     "Det er vanskelig å få til en støyvurdering, når en ikke vet hvilke"
    ]
+  },
+  "g-tog2": {
+   "source": "s-tog2",
+   "statement": "Samferdselsministeren skrev 17. august 2026 at Bane NOR er i gang med å utrede alternative løsninger for dobbeltsporet inn mot Hamar.",
+   "quotes": [
+    "Bane NOR er derfor i gang med å utrede alternative løsninger for gjennomføringen av prosjektet."
+   ]
+  },
+  "g-invest": {
+   "source": "s-selskap",
+   "statement": "Hias foreslår å investere for over en milliard kroner i planperioden 2027–2030. Statsforvalteren har varslet krav om nitrogenrensing innen utgangen av 2031.",
+   "quotes": [
+    "Forslaget legger til grunn investeringer i størrelsesorden nærmere1,2 mrd. kr i planperioden fordelt på myndighetspålagte investeringer, regional utvikling, vedlikehold av infrastruktur og lønnsomme prosjekter.",
+    "Statsforvalter har varslet at det vil komme krav om at nitrogenrensing skal være på plass innen 31.12.2031."
+   ]
+  },
+  "g-pris": {
+   "source": "s-selskap",
+   "statement": "Hias foreslår at prisen selskapet tar for avløp, øker hvert år fra 2026 til 2030. I forslaget er prisen for vann lavere i 2030 enn i 2026.",
+   "quotes": [
+    "Tabell priser for avløp HIAS IKS Avløp | 2026\n | 2027\n | 2028\n | 2029\n | 2030\n | \nAvløp (kr/m3) | 17,09\n | 17,97\n | 18,62\n | 19,56\n | 21,55",
+    "Tabell priser for vann HIAS IKS Vann | 2026\n | 2027\n | 2028\n | 2029\n | 2030\n | \nVann (kr/m3) | 14,60\n | 14,22\n | 13,88\n | 13,57\n | 13,63"
+   ]
   }
  },
  "own_sources": {
@@ -403,12 +409,6 @@
    "publisher": "Hamar kommune",
    "title": "Handlings- og økonomiplan 2027–2030, kapittel Helse og mestring",
    "url": "https://pub.framsikt.net/2027/hamar/bm-2027-hop_2027-2030#/budsa/orgstructuremain/7",
-   "read_on": "2026-12-30"
-  },
-  "s-inv": {
-   "publisher": "Hamar kommune",
-   "title": "Handlings- og økonomiplan 2027–2030, kapittel Investeringer",
-   "url": "https://pub.framsikt.net/2027/hamar/bm-2027-hop_2027-2030#/generic/summary/cb3521df-5715-42db-aa18-76e0c017de9d-cn",
    "read_on": "2026-12-30"
   },
   "s-tog": {
@@ -445,6 +445,18 @@
    "publisher": "Revisjon Øst IKS",
    "title": "Forvaltningsrevisjon 2025: Hias IKS",
    "url": "https://revisjon-ost.no/1382-2/",
+   "read_on": "2026-12-30"
+  },
+  "s-tog2": {
+   "publisher": "Stortinget",
+   "title": "Skriftlig spørsmål om dobbeltsporet til Hamar, besvart av samferdselsministeren 17. august 2026",
+   "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qnid=126952",
+   "read_on": "2026-12-30"
+  },
+  "s-selskap": {
+   "publisher": "Hamar kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kapittel Overføringer, selskaper og foretak",
+   "url": "https://pub.framsikt.net/2027/hamar/bm-2027-hop_2027-2030#/budsa/orgstructuremain/9",
    "read_on": "2026-12-30"
   }
  }

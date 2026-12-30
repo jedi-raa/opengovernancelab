@@ -1,0 +1,454 @@
+{
+ "state": "unread",
+ "rests_on": "none",
+ "council_unread": {
+  "read": null,
+  "dated": null
+ },
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Haslemoen skal vurderes på nytt. Imens må Våler velge om rør eller bygg skal fornyes først.",
+  "facts": [
+   "v-storting",
+   "v-plan",
+   "v-etter"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "I august 2026 styrte kommunen mot et lite pluss for året, uten røde lamper. Vi har ikke fått lest budsjettet for 2027.",
+   "facts": [
+    "v-2026"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Kommunen har hatt kloakk på avveie og E. coli, og har startet en ny hovedplan for avløp. Kontrollutvalget sier at byggene har et stort etterslep på vedlikehold.",
+   "facts": [
+    "v-kloakk",
+    "v-ecoli",
+    "v-plan",
+    "v-etter"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "SSB venter {diff:80+:2026:2030} flere innbyggere på 80 år og eldre i 2030, og {diff:6-15:2026:2030} færre barn fra 6 til 15 år. Behovet kan flytte seg fra skole til omsorg.",
+   "facts": [
+    "diff:80+:2026:2030",
+    "diff:6-15:2026:2030"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Haslemoen vurderes på nytt for Forsvaret",
+   "when": "Svaret er ikke kjent for oss",
+   "status": "uavklart",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Stortinget vedtok i mai 2026 at Haslemoen skal vurderes som en del av en langsiktig løsning for Forsvaret. Forsvarsbygg og forsvarsstaben var på befaring i juli.",
+    "facts": [
+     "v-storting",
+     "v-befaring"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunen er en av eierne. I april 2026 var leiren mottak for opp mot fem hundre ukrainske flyktninger. Ny bruk kan endre behovet for tjenester.",
+    "facts": [
+     "v-eier",
+     "v-mottak"
+    ]
+   }
+  },
+  {
+   "title": "Ny hovedplan for avløp",
+   "when": "Startet i 2026",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen kartlegger avløpsnettet som første del av en ny hovedplan. Et prosjekt for reservevann er også i gang.",
+    "facts": [
+     "v-plan",
+     "v-vann"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "SSBs tall for fornyet avløpsnett var null i 2025. Planen bør si hva som skal skiftes hvert år, og hva det gjør med gebyret.",
+    "facts": [
+     "ror",
+     "v-plan"
+    ]
+   }
+  },
+  {
+   "title": "Nytt journalsystem og digitalt tilsyn i helse",
+   "when": "I 2027",
+   "status": "pågår",
+   "until": "2028-01-01",
+   "fact": {
+    "kind": "fakta",
+    "text": "Helse får ny elektronisk pasientjournal i 2027. Kommunen har også signert avtale om digitalt tilsyn på sykehjem og i bofellesskap. Det var ventet på plass høsten 2026.",
+    "facts": [
+     "v-digital"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "To nye systemer tett på hverandre krever tid til opplæring. Bestem tidlig hva som kan vente.",
+    "facts": [
+     "v-digital"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-03",
+   "fact": {
+    "kind": "fakta",
+    "text": "Et utvalg mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse- og omsorgstjenestene. Det anbefaler også å flytte legevakt til spesialisthelsetjenesten.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Ordføreren sa i august 2026 at administrasjonen er liten og sårbar ved sykdom. Et svar bør si hvilke oppgaver dere kan løse alene, og hvilke dere vil dele.",
+    "facts": [
+     "v-sarbar",
+     "nou12"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Bedre rør etter Hans, men fortsatt store tap",
+   "kind": "analyse",
+   "text": "Prosjektet for vann og avløp etter uværet Hans er ferdig. SSBs tall for 2025 viser at en større andel av vannet lekker ut enn i landet. Andelen innbyggere på anlegg som ikke oppfyller rensekravet, var også høyere, og den økte fra 2024.",
+   "facts": [
+    "v-hans",
+    "lekk",
+    "ikkerens"
+   ]
+  },
+  {
+   "title": "Ett usikkert anslag var større enn hele overskuddet",
+   "kind": "analyse",
+   "text": "Regnskapet for 2025 viste et lite overskudd. Revisor fant at anslaget for tilskudd til ressurskrevende tjenester var klart høyere enn det endelige kravet, og at andre inntekter var ført for lavt. Reserven, disposisjonsfondet, var {key:free_reserve:2025} prosent av inntektene, mot {land:free_reserve:2025} i landet.",
+   "facts": [
+    "v-2025",
+    "v-anslag",
+    "v-lavt",
+    "key:free_reserve:2025",
+    "land:free_reserve:2025"
+   ]
+  },
+  {
+   "title": "Mye omsorg gis på institusjon, og få boliger ligger i sentrum",
+   "kind": "analyse",
+   "text": "En større andel på 80 år og eldre bor på institusjon enn i landet. Kommunen sier selv at den har altfor få sentrumsnære boliger.",
+   "facts": [
+    "inst",
+    "v-bolig"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva vil dere med Haslemoen, både ved ja og nei?",
+   "when": "I 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Forsvarets behov skal vurderes, og leiren har vært brukt som mottak. Dere bør være klare for begge utfall.",
+    "facts": [
+     "v-storting",
+     "v-mottak"
+    ]
+   },
+   "options": [
+    {
+     "field": "Forsvar",
+     "title": "Lag et felles tilbud om leie sammen med de andre eierne",
+     "gives": "Kan gi en fast leietaker og en klar rolle i forhandlingene.",
+     "costs": "Bruken kan bli låst i mange år, og andre planer må vike.",
+     "facts": [
+      "v-eier",
+      "v-leie"
+     ]
+    },
+    {
+     "field": "Næring",
+     "title": "Lag en plan for sivil bruk som kan starte ved et nei",
+     "gives": "Kan gi kortere tid med tomme bygg.",
+     "costs": "Planarbeidet kan være bortkastet hvis Forsvaret sier ja.",
+     "facts": [
+      "v-eier",
+      "v-storting"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal fornyes først, rør eller bygg?",
+   "when": "Når hovedplanen for avløp legges fram",
+   "why": {
+    "kind": "analyse",
+    "text": "Begge deler trenger arbeid. En rekkefølge bør si hva som haster, og hvem som betaler.",
+    "facts": [
+     "v-etter",
+     "v-kloakk",
+     "lekk"
+    ]
+   },
+   "options": [
+    {
+     "field": "Vann",
+     "title": "Ta stedene med kloakk i overvannet og de verste lekkasjene først",
+     "gives": "Kan gi renere badevann og mindre vann som går tapt.",
+     "costs": "Gebyrene kan øke, og huseiere kan få krav om å rette egne rør.",
+     "facts": [
+      "v-kloakk",
+      "lekk"
+     ]
+    },
+    {
+     "field": "Eiendom",
+     "title": "Lag en liste over bygg som skal beholdes, selges eller rives",
+     "gives": "Kan gi mer penger til hvert bygg dere beholder.",
+     "costs": "Lag og foreninger kan miste lokaler, og flere har bedt om mer plass.",
+     "facts": [
+      "v-etter",
+      "v-plass"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal flere eldre få hjelp?",
+   "when": "I 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} til {pop:80+:2030} i 2030. Sykefraværet er allerede nær ni prosent.",
+    "facts": [
+     "pop:80+:2026",
+     "pop:80+:2030",
+     "v-syk"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Mål om digitalt tilsyn sparer tid før dere utvider det til hjemmene",
+     "gives": "Kan gi færre faste runder om natta og roligere søvn.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "v-digital"
+     ]
+    },
+    {
+     "field": "Bolig",
+     "title": "Sett av tomter til små boliger nær sentrum",
+     "gives": "Kan gjøre det lettere å bo hjemme lenger.",
+     "costs": "Tomtene kan ikke brukes til annet, og det er usikkert hvor mange som vil flytte.",
+     "facts": [
+      "v-bolig"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kommunens nettsider er stengt for programmer. Vi har ikke lest budsjettet for 2027 og vet ikke om det kutter i skole eller omsorg. Protokollen fra kontrollutvalget 30. november kunne ikke lastes ned.",
+  "Kommunen sa i juni 2026 at beboere på Haslemoen ved en feil var tatt med i folketallet for første kvartal. Vi vet ikke om det påvirker SSBs tall her.",
+  "Vi har ikke lest hva regjeringen svarte Stortinget om Haslemoen."
+ ],
+ "own_facts": {
+  "v-storting": {
+   "source": "r-jun",
+   "statement": "Kontrollutvalgets protokoll sier at Stortinget i mai 2026 vedtok at Haslemoen skal vurderes som en del av en langsiktig løsning for Forsvaret.",
+   "quotes": [
+    "Nytt Stortingsvedtak om Haslemoen mai 2026 – Haslemoen skal vurderes som en del av en langsiktig løsning for Forsvaret."
+   ]
+  },
+  "v-befaring": {
+   "source": "r-aug",
+   "statement": "Forsvarsbygg og staben var på befaring på Haslemoen i juli 2026.",
+   "quotes": [
+    "Forsvarsbygg og staben befaring i juli, prosess og innlevering ultimo juli"
+   ]
+  },
+  "v-eier": {
+   "source": "r-inn",
+   "statement": "Haslemoen eies av Våler kommune, Haslemoen AS og Våler Skytterlag.",
+   "quotes": [
+    "Haslemoen eies av Våler kommune, Haslemoen AS og Våler Skytterlag."
+   ]
+  },
+  "v-leie": {
+   "source": "r-inn",
+   "statement": "Eierne opplyser at Forsvaret kan tilbys ulike avtaler, også leie av hele eller deler av leiren.",
+   "quotes": [
+    "Eierne opplyser at Forsvaret kan tilbys ulike alternative avtaler for bruk av Haslemoen, herunder leie for å dekke Forsvarets kortsiktige og langsiktige behov ved full eller delvis drift av leir eller andre finansieringsmodeller."
+   ]
+  },
+  "v-mottak": {
+   "source": "r-inn",
+   "statement": "Komiteen skrev i april 2026 at leiren brukes som mottak for opp mot fem hundre ukrainske flyktninger.",
+   "quotes": [
+    "leiren benyttes i dag til mottak av opp mot 500 ukrainske flyktninger, herav flere barnefamilier."
+   ]
+  },
+  "v-2026": {
+   "source": "r-aug",
+   "statement": "Kommunedirektøren sa i august 2026 at kommunen styrer etter budsjettet med et lite pluss, og at det ikke var røde lamper.",
+   "quotes": [
+    "Budsjett 2026 – vi styrer etter budsjett (med et lite pluss). Ingen røde lamper"
+   ]
+  },
+  "v-kloakk": {
+   "source": "r-aug",
+   "statement": "Ordføreren fortalte i august 2026 om et kloakkproblem ved badeplassen, der kloakk fra boliger går i overvannet.",
+   "quotes": [
+    "Kloakkproblem ved badeplassen. Kloakk går i overvann fra boliger ovenfor."
+   ]
+  },
+  "v-ecoli": {
+   "source": "r-sep",
+   "statement": "Kommunen arbeidet i september 2026 fortsatt med et problem med E. coli.",
+   "quotes": [
+    "Ecoli-problematikken: det jobbes med saken"
+   ]
+  },
+  "v-plan": {
+   "source": "r-sep",
+   "statement": "En hovedplan for avløp var i startfasen i september 2026, med kartlegging av avløpsnettet.",
+   "quotes": [
+    "Hovedplan avløp er i oppstartsfasen – kartlegging av kommunens avløpsnett"
+   ]
+  },
+  "v-vann": {
+   "source": "r-aug",
+   "statement": "Et prosjekt for reservevann var i gang i august 2026.",
+   "quotes": [
+    "Reserve-vannprosjekt i gang"
+   ]
+  },
+  "v-hans": {
+   "source": "r-aug",
+   "statement": "Prosjektet for vann og avløp etter uværet Hans, på om lag femti millioner kroner, er ferdig.",
+   "quotes": [
+    "Hans-prosjektet på om lag 50 MNOK er ferdigstilt"
+   ]
+  },
+  "v-etter": {
+   "source": "r-jan",
+   "statement": "Kontrollutvalget sa i januar 2026 at kommunen har et stort etterslep på vedlikehold av kommunale bygg.",
+   "quotes": [
+    "Kommunen har et stort etterslep på vedlikehold av kommunale bygg."
+   ]
+  },
+  "v-plass": {
+   "source": "r-aug",
+   "statement": "Frivilligsentralen og utlånssentralen BUA ber om mer plass.",
+   "quotes": [
+    "Både Frivilligsentralen og BUA etterspør mer plass."
+   ]
+  },
+  "v-digital": {
+   "source": "r-sep",
+   "statement": "Kommunen har signert avtale om digitalt tilsyn på sykehjem og i bofellesskap, ventet på plass høsten 2026. Ny elektronisk pasientjournal kommer i 2027.",
+   "quotes": [
+    "Signert avtale om digitalt tilsyn på sykehjem og bofellesskap – forventet installert i løpet av høsten. Ny elektronisk pasientjournal i 2027"
+   ]
+  },
+  "v-syk": {
+   "source": "r-sep",
+   "statement": "Sykefraværet i kommunen var nær ni prosent i august 2026, lavere enn året før.",
+   "quotes": [
+    "Sykefravær pr august 2025: 9,79 %",
+    "Sykefravær pr august 2026: 8,85 %"
+   ]
+  },
+  "v-sarbar": {
+   "source": "r-aug",
+   "statement": "Ordføreren sa i august 2026 at administrasjonen er liten og sårbar ved sykdom.",
+   "quotes": [
+    "Administrasjonen er liten og sårbar ved sykdom."
+   ]
+  },
+  "v-bolig": {
+   "source": "r-jun",
+   "statement": "Kommunedirektøren sa i juni 2026 at Våler har altfor få sentrumsnære boliger sammenlignet med andre kommuner.",
+   "quotes": [
+    "herunder bygging av sentrumsnære boliger. Våler har altfor få slike boliger sammenlignet med andre kommuner."
+   ]
+  },
+  "v-2025": {
+   "source": "r-jun",
+   "statement": "Regnskapet for 2025 viste et overskudd på under tre millioner kroner.",
+   "quotes": [
+    "Overskudd på 2,7 MNOK. Setter av om lag 5,7 MNOK på disposisjonsfondet."
+   ]
+  },
+  "v-anslag": {
+   "source": "r-jun",
+   "statement": "Revisor fant at anslaget for tilskudd til ressurskrevende tjenester i regnskapet for 2025 var nær åtte millioner kroner høyere enn det endelige kravet.",
+   "quotes": [
+    "Det estimerte beløpet for tilskudd til ressurskrevende tjenester var kr 7,9 mill. høyere enn det endelige kravet."
+   ]
+  },
+  "v-lavt": {
+   "source": "r-jun",
+   "statement": "Revisor fant at inntekten fra inntektsutjevning i 2025 var ført noen millioner kroner for lavt.",
+   "quotes": [
+    "inntektsutjevning fra 1. og 2. termin som tilhører 2025 er bokført i 2026. Netto for lav inntekt i 2025 er kr 3,5 mill."
+   ]
+  }
+ },
+ "own_sources": {
+  "r-jan": {
+   "publisher": "Konsek Øst IKS",
+   "title": "Protokoll, Våler kontrollutvalg 19. januar 2026",
+   "url": "https://www.konsek-ost.no/download/moteprotokoll-19-01-26/?wpdmdl=5762",
+   "read_on": "2026-12-30"
+  },
+  "r-jun": {
+   "publisher": "Konsek Øst IKS",
+   "title": "Protokoll, Våler kontrollutvalg 1. juni 2026",
+   "url": "https://www.konsek-ost.no/download/protokoll-01-06-26/?wpdmdl=5891",
+   "read_on": "2026-12-30"
+  },
+  "r-aug": {
+   "publisher": "Konsek Øst IKS",
+   "title": "Protokoll, Våler kontrollutvalg 24. august 2026",
+   "url": "https://www.konsek-ost.no/download/moteprotokoll-24-08-26/?wpdmdl=5938",
+   "read_on": "2026-12-30"
+  },
+  "r-sep": {
+   "publisher": "Konsek Øst IKS",
+   "title": "Protokoll, Våler kontrollutvalg 28. september 2026",
+   "url": "https://www.konsek-ost.no/download/moteprotokoll-28-09-26/?wpdmdl=5982",
+   "read_on": "2026-12-30"
+  },
+  "r-inn": {
+   "publisher": "Stortinget",
+   "title": "Innst. 210 S (2025–2026) om Haslemoen, avgitt 28. april 2026",
+   "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/2025-2026/inns-202526-210s/?all=true",
+   "read_on": "2026-12-30"
+  }
+ }
+}
