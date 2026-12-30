@@ -29,7 +29,7 @@ const dutyList = (() => {
   }
   // The sections that are not on the list, so that a reader sees what was left out (issue #1030). Those repealed are counted apart.
   function unlisted(sections, rows) {
-    const listed = new Set([...rows.program, ...rows.ai].map(r => r.id)), rest = sections.filter(s => !listed.has(s.id)), repealed = s => !!s.status && s.status !== "in_force";
+    const listed = new Set([...rows.program, ...rows.ai].map(r => r.id)), rest = sections.filter(s => !listed.has(s.id)), repealed = s => s.status === "repealed";
     return { open: rest.filter(s => !repealed(s)), repealed: rest.filter(repealed).length };
   }
   // What the reader has said: strings with a tab between, since a draft holds only strings. A row that is not in the law's list any more is kept apart, and never dropped without a word.
