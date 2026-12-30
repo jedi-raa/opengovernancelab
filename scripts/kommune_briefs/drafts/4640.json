@@ -1,0 +1,509 @@
+{
+ "state": "unread",
+ "rests_on": "older",
+ "council_unread": {
+  "read": "budsjettet for 2026 med økonomiplan, vedtatt av kommunestyret, og årsrapporten for 2025",
+  "dated": "2025-12-18"
+ },
+ "written_on": "2026-12-30",
+ "headline": {
+  "kind": "analyse",
+  "text": "Reserven i Sogndal krympet i 2025, og gjelden er planlagt å passere kommunens eget tak.",
+  "facts": [
+   "fond",
+   "tak"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret skulle behandle budsjettet for 2027 den 17. desember 2026. Vi har ikke fått lest hva det vedtok. Teksten bygger på planen fra desember 2025 og regnskapet for 2025.",
+   "facts": [
+    "moete",
+    "plan"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. I 2025 ble det et underskudd på over tjue millioner kroner. Kommunen skriver at målene om å spare på lønn og innkjøp ikke ble nådd.",
+   "facts": [
+    "res",
+    "ikkespart"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "I 2027 bør dere avklare hva dere gjør hvis innsparingene uteblir, hva omsorgen i Leikanger og Balestrand skal være, og hva som skal bygges etter Trudvang skule.",
+   "facts": [
+    "ikkespart",
+    "flytting",
+    "trudvang"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Nye Trudvang skule skal åpne",
+   "when": "Høsten 2027",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen skriver at nye Trudvang skule skal åpne dørene høsten 2027. Skolen er det største prosjektet i investeringsplanen fra desember 2025.",
+    "facts": [
+     "trudvang",
+     "invest"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Planen fra desember 2025 venter at renter og avdrag øker for hvert år fram til 2029 på grunn av investeringene. Det gir mindre til tjenester.",
+    "facts": [
+     "finans",
+     "trudvang"
+    ]
+   }
+  },
+  {
+   "title": "Korttidsplassene samles i Sogndal",
+   "when": "Startet i 2025, fortsatte i 2026",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen har begynt å flytte korttidsplasser til helse- og omsorgssenteret i Sogndal. Den arbeider med hvordan driften skal være i Leikanger og Balestrand etterpå.",
+    "facts": [
+     "flytting",
+     "samle"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "I 2025 vedtok kommunestyret å ikke endre den fysiske strukturen. Da må mer av innsparingen komme fra måten dere arbeider på.",
+    "facts": [
+     "nei",
+     "samle"
+    ]
+   }
+  },
+  {
+   "title": "Arealplanen er på høring for andre gang",
+   "when": "Høringsfrist 8. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-08",
+   "fact": {
+    "kind": "fakta",
+    "text": "Forslaget til arealdel av kommuneplanen er på ny høring. Fristen er 8. februar 2027.",
+    "facts": [
+     "areal"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "SSB venter {pop:all:2040} innbyggere i 2040, mot {pop:all:2026} i 2026. Vurder hvor de nye skal bo, og hva vei og vann koster der.",
+    "facts": [
+     "areal",
+     "pop:all:2040",
+     "pop:all:2026"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Planen startet med mer på fondet enn det som var der",
+   "kind": "analyse",
+   "text": "Planen fra desember 2025 regnet med over en firedel mer på disposisjonsfondet ved utgangen av 2025 enn regnskapet viste. Den skulle også bruke av fondet for å dekke underskudd i 2028 og 2029. SSB viser et fond på {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet.",
+   "facts": [
+    "fondplan",
+    "fond",
+    "bruk",
+    "key:free_reserve:2025",
+    "land:free_reserve:2025"
+   ]
+  },
+  {
+   "title": "Skole og omsorg brukte mer enn budsjettert samtidig",
+   "kind": "analyse",
+   "text": "Oppvekst og helse og omsorg brukte til sammen over førti millioner kroner mer enn budsjettert i 2025. I planen fra desember 2025 ble kravet til innsparing senket, men det skal likevel være på rundt femti millioner kroner i året. En del skal komme fra lavere sykefravær, som var om lag åtte prosent i både 2024 og 2025.",
+   "facts": [
+    "over",
+    "krav",
+    "syktiltak",
+    "syk"
+   ]
+  },
+  {
+   "title": "Mye vann lekker ut, og sommeren 2026 måtte folk spare på vannet",
+   "kind": "analyse",
+   "text": "Lekkasjen fra vannledningene var høyere enn i landet i 2025, og SSBs tall for fornyelse av ledninger var null. I juli 2026 var det vanningsrestriksjoner i Sogndal og Kaupanger. Vi vet ikke om lekkasjene var en årsak.",
+   "facts": [
+    "lekk",
+    "vannror",
+    "vatning"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva gjør dere hvis innsparingene uteblir også i 2027?",
+   "when": "Første økonomirapport i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen skrev at driften gikk i en urovekkende feil retning i 2025. Uten innsparingene viste planen fra desember 2025 at fondet kunne bli brukt opp innen 2029.",
+    "facts": [
+     "feil",
+     "tomt"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Sett en grense for fondet, og avtal på forhånd hva som skal kuttes når den nås",
+     "gives": "Kan gi et valg som er tatt i ro, før pengene er borte.",
+     "costs": "Noen tjenester får vite at de står på listen, også i et valgår.",
+     "facts": [
+      "fond",
+      "tomt",
+      "valg"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "Bruk erfaringene fra årsturnusen i Sogndal på de andre sykehjemmene",
+     "gives": "Kan gi færre vikarer. Senteret meldte om bedre sykefravær gjennom 2025.",
+     "costs": "Vi vet ikke om turnusen var årsaken, og ansatte må være med på å lage den.",
+     "facts": [
+      "turnus"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Mål hva medisindispensere og digital oppfølging hjemme sparer av tid",
+     "gives": "Kan vise hvor ansatte får frigjort tid, før dere kjøper mer.",
+     "costs": "Målingen tar tid. Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "tekno"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal omsorgen i Leikanger og Balestrand være?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Plassene dere frigjør nå, kan det bli bruk for.",
+    "facts": [
+     "pop:80+:2030",
+     "pop:80+:2026",
+     "flytting"
+    ]
+   },
+   "options": [
+    {
+     "field": "Omsorg",
+     "title": "Gjør rommene om til faste plasser for dem som bor i nærheten",
+     "gives": "Kan gi eldre et tilbud nær familien.",
+     "costs": "Krever bemanning døgnet rundt, og innsparingen blir mindre.",
+     "facts": [
+      "flytting",
+      "samle"
+     ]
+    },
+    {
+     "field": "Frivillighet",
+     "title": "La lag og foreninger bruke ledige rom sammen med beboerne",
+     "gives": "Kan gi mer aktivitet og mindre ensomhet.",
+     "costs": "Gir liten innsparing, og noen må ha ansvar for samarbeidet.",
+     "facts": [
+      "flytting",
+      "frivillig"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal bygges når Trudvang skule er ferdig?",
+   "when": "Før planen for 2028 til 2031",
+   "why": {
+    "kind": "analyse",
+    "text": "I planen fra desember 2025 skrev kommunen at nye lån må være lavere enn avdragene etter de store byggene hvis gjelden skal ned til målet innen ti år.",
+    "facts": [
+     "ned"
+    ]
+   },
+   "options": [
+    {
+     "field": "Investering",
+     "title": "Vedta et årlig tak for nye lån",
+     "gives": "Gjelden kan gå ned, og mer av inntektene kan gå til tjenester.",
+     "costs": "Vedlikehold og nye bygg må vente, og det kan bli dyrere senere.",
+     "facts": [
+      "ned",
+      "finans"
+     ]
+    },
+    {
+     "field": "Vann",
+     "title": "La lekkasjer gå foran nye anlegg i vannpengene",
+     "gives": "Kan gi mer vann i tørre perioder uten nye kilder.",
+     "costs": "Gebyrene kan øke, og gravingen stenger veier.",
+     "facts": [
+      "lekk",
+      "vannror",
+      "vannramme"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vedtaket om budsjettet for 2027 ligger i en møteportal som vi ikke leser med program. Kommunen hadde 30. desember 2026 ikke lagt budsjettet på sin egen budsjettside.",
+  "Det nye budsjettet kan ha endret innsparinger, lån og bruk av fondet.",
+  "Vi har ikke funnet hvordan regnskapet for 2026 ligger an."
+ ],
+ "own_facts": {
+  "moete": {
+   "source": "kunn",
+   "statement": "Formannskapets innstilling til budsjett for 2027 ble lagt ut på høring. Kommunestyret skulle behandle saken 17. desember 2026.",
+   "quotes": [
+    "Kommunestyret behandlar saka i sitt budsjettmøte 17. desember 2026."
+   ]
+  },
+  "plan": {
+   "source": "prot",
+   "statement": "Kommunestyret vedtok budsjettet for 2026 og økonomiplanen for 2026 til 2029 den 18. desember 2025.",
+   "quotes": [
+    "Kommunestyret si handsaming av sak 96/2025 i møte den 18.12.2025",
+    "Til slutt vart det samla budsjettet med vedtekne endringar samrøystes vedteke."
+   ]
+  },
+  "res": {
+   "source": "aar",
+   "statement": "Regnskapet for 2025 har et negativt netto driftsresultat på over tjue millioner kroner.",
+   "quotes": [
+    "Årsrekneskapen (kommunekassen) har eit negativt netto driftsresultat på 23,6 mill.\nkr."
+   ]
+  },
+  "ikkespart": {
+   "source": "aar",
+   "statement": "Kommunen skriver at målene om innsparing på lønn og innkjøp ikke ble nådd i 2025.",
+   "quotes": [
+    "Budsjettmål om innsparing på lønn og på innkjøp er\nikkje oppnådd."
+   ]
+  },
+  "feil": {
+   "source": "aar",
+   "statement": "Kommunen skriver at utviklingen i driftsøkonomien går i en urovekkende feil retning, med større avvik som må dekkes av disposisjonsfondet.",
+   "quotes": [
+    "Utviklinga av driftsøkonomien til Sogndal kommune går i ei urovekkjande feil retning,\nmed større avvik for driftsområda, som må dekkjast inn med bruk av\ndisposisjonsfond."
+   ]
+  },
+  "fond": {
+   "source": "aar",
+   "statement": "Disposisjonsfondet ble svekket fra over hundre og femti millioner kroner til under hundre og tretti millioner i 2025.",
+   "quotes": [
+    "Dette betyr at sum disposisjonsfond\ni 2025 er svekka frå 153 mill. kr til 126 mill. kr."
+   ]
+  },
+  "fondplan": {
+   "source": "bud",
+   "statement": "Økonomiplanen fra desember 2025 regnet med et disposisjonsfond på hundre og seksti millioner kroner etter det reviderte budsjettet for 2025.",
+   "quotes": [
+    "Disposisjonsfond* 152 883 154 816 160 078 176 427 176 535 169 557 153 336",
+    "*Frå 2026 er utgangspunktet revidert budsjett 2025"
+   ]
+  },
+  "bruk": {
+   "source": "bud",
+   "statement": "Økonomiplanen la opp til å bruke av disposisjonsfondet for å dekke underskudd i 2028 og 2029.",
+   "quotes": [
+    "I økonomiplanperioden er det lagt opp til følgjande bruk av disposisjonsfond, i tillegg\ntil 2,5 mill. kroner knytt til parkering, for å dekke underskot:"
+   ]
+  },
+  "tomt": {
+   "source": "bud",
+   "statement": "Økonomiplanen viste at disposisjonsfondet blir brukt opp i løpet av perioden 2026 til 2029 hvis innsparingene ikke gjennomføres.",
+   "quotes": [
+    "Framskrivinga viser at utan gjennomføring av tiltak for innsparingar blir\ndisposisjonsfonda brukt opp i løpet av økonomiplanperioden."
+   ]
+  },
+  "tak": {
+   "source": "bud",
+   "statement": "Økonomiplanen viste at gjelden passerer kommunens eget måltall fra 2026, også når lån til videre utlån er holdt utenfor.",
+   "quotes": [
+    "Framskrivinga syner at med investeringane som ligg føre i økonomiplan vil\ngjeldsgraden eks. formidlingslån overstige måltalet allereie frå 2026."
+   ]
+  },
+  "ned": {
+   "source": "bud",
+   "statement": "Kommunen skrev at nye lån må være lavere enn avdragene etter de store investeringene hvis gjelden skal ned til målet innen ti år.",
+   "quotes": [
+    "Dersom\ngjeldsgraden skal komma tilbake på mål i løpet av ein ti-årsperiode må låneopptak\nvera lågare enn avdrag etter dei store investeringane er gjennomført mot slutten av\nøkonomiplanperioden."
+   ]
+  },
+  "finans": {
+   "source": "bud",
+   "statement": "Økonomiplanen venter at netto utgifter til renter og avdrag øker hvert år fra 2026 til 2029 på grunn av investeringene.",
+   "quotes": [
+    "Netto finansutgifter\naukar til 137,3 mill. kroner i 2029. Auken gjeld rente- og avdragskostnader knytt til\nbudsjettert investeringsprogram.",
+    "Netto finansutgifter 79 200 96 279 108 557 126 010 137 290"
+   ]
+  },
+  "invest": {
+   "source": "bud",
+   "statement": "Nye Trudvang skule er ført med over en halv milliard kroner i investeringsplanen for 2026 til 2029, mer enn noe annet prosjekt.",
+   "quotes": [
+    "21 303 skule 150 000 000 200 000 000 250 000 000 108 500 000 - 558 500 000"
+   ]
+  },
+  "trudvang": {
+   "source": "tru",
+   "statement": "Kommunen skriver at nye Trudvang skule skal åpne for elever og ansatte høsten 2027.",
+   "quotes": [
+    "For hausten 2027 blir heilt spesiell, då etter mykje planlegging og bygging skal nye Trudvang skule endeleg opne dørene elevar og tilsette."
+   ]
+  },
+  "flytting": {
+   "source": "aar",
+   "statement": "Kommunen har startet et arbeid med å flytte korttidsplasser, som skulle fortsette i 2026. Den arbeider med hvordan driften skal være i Leikanger og Balestrand etterpå.",
+   "quotes": [
+    "Me har starta eit endringsarbeid knytt til flytting av\n korttidsplassar, og dette arbeidet vil halde fram i\n 2026.",
+    "Samstundes arbeider me med korleis organiseringa\n og drifta skal vere på Leikanger og i Balestrand etter\n at plassane er flytta."
+   ]
+  },
+  "samle": {
+   "source": "bud",
+   "statement": "Innsparingen på institusjon bygger på å samle korttidsplassene ved helse- og omsorgssenteret i Sogndal.",
+   "quotes": [
+    "Struktur institusjon: Beløpet er justert i tråd med ambisjonen om å oppnå\neffekt ved å samle korttidsplassar ved SHOS."
+   ]
+  },
+  "nei": {
+   "source": "bud",
+   "statement": "Kommunestyrets vedtak i 2025 innebar at den fysiske strukturen i helse og omsorg ikke skulle endres.",
+   "quotes": [
+    "Vedtaket innebar at det ikkje skulle gjerast endringar i den fysiske strukturen, noko\nsom endra dei økonomiske føresetnadene i budsjettet."
+   ]
+  },
+  "areal": {
+   "source": "kpa",
+   "statement": "Forslaget til arealdel av kommuneplanen er lagt ut på høring for andre gang, med frist 8. februar 2027.",
+   "quotes": [
+    "vedtak om å legge ut framlegg til kommuneplan, arealdelen (KPA) for Sogndal kommune til 2. gongs høyring/off. ettersyn.",
+    "Høyringsfrist er sett til 8. februar 2027."
+   ]
+  },
+  "over": {
+   "source": "aar",
+   "statement": "I 2025 brukte oppvekst over tjue millioner kroner mer enn budsjettert, og helse og omsorg nær tjue millioner mer.",
+   "quotes": [
+    "oppvekst på 23,5 mill. kr og helse og\nomsorg på 18,6 mill. kr."
+   ]
+  },
+  "krav": {
+   "source": "bud",
+   "statement": "Kravet til innsparing ble senket i planen fra desember 2025, til rundt femti millioner kroner i året fra 2026 til 2029.",
+   "quotes": [
+    "Sum innsparing 39 100 73 300 79 400 79 400 79 400",
+    "Sum innsparing\nA5/2025 48 900 53 900 53 900 53 900"
+   ]
+  },
+  "syktiltak": {
+   "source": "bud",
+   "statement": "Lavere sykefravær er ført opp med faste innsparinger i helse, oppvekst og samfunn hvert år.",
+   "quotes": [
+    "Redusere sjukefråvær Helse 5 500 5 500 5 500 5 500\nRedusere sjukefråvær Oppvekst 2 800 2 800 2 800 2 800\nRedusere sjukefråvær Samfunn 700 700 700 700"
+   ]
+  },
+  "syk": {
+   "source": "aar",
+   "statement": "Sykefraværet var om lag åtte prosent i 2024 og 2025. Kommunen har et politisk mål om fem og en halv prosent innen 2027.",
+   "quotes": [
+    "Totalt sjukefråvær for heile Sogndal kommune i 2025 er 8,08 %. (2024=8,07 %) .",
+    "I Sogndal kommune er det gjort eit politisk vedtak om mål på 5,5% sjukefråvær innan\n2027."
+   ]
+  },
+  "turnus": {
+   "source": "aar",
+   "statement": "Sogndal helse- og omsorgssenter innførte årsturnus i april 2025. Sykefraværet der utviklet seg positivt gjennom året.",
+   "quotes": [
+    "Sjukefråværet har utvikla seg\npositivt gjennom året. I april 2025 vart det innført årsturnus med moglegheit for\nlangvakter for dei som ønskjer det."
+   ]
+  },
+  "tekno": {
+   "source": "aar",
+   "statement": "Helse og omsorg har innført medisindispensere og fører videre et prosjekt om digital oppfølging hjemme.",
+   "quotes": [
+    "Innføring av multidosedispensar og vidareføring av\n prosjekt om digital heimeoppfølging (DHO)."
+   ]
+  },
+  "frivillig": {
+   "source": "bud",
+   "statement": "Helse og omsorg har et team som legger til rette for samarbeid mellom kommunen og frivilligheten.",
+   "quotes": [
+    "Team frivillig engasjement legg til rette for samarbeid mellom kommunen og\n frivilligheita."
+   ]
+  },
+  "vannramme": {
+   "source": "bud",
+   "statement": "Investeringsplanen har en fast ramme til vann hvert år fra 2026 til 2029.",
+   "quotes": [
+    "Vatn ramme-\n52 550 løyving 20 000 000 20 000 000 20 000 000 20 000 000 20 000 000 80 000 000"
+   ]
+  },
+  "vatning": {
+   "source": "nyh",
+   "statement": "Sogndal og Kaupanger hadde vanningsrestriksjoner i juli 2026. De ble opphevet 31. juli.",
+   "quotes": [
+    "Vatningsrestriksjonane for Sogndal og Kaupanger er no oppheva. Restriksjonane har bidrege til ein betydeleg reduksjon i vassforbruket, og situasjonen er no stabilisert.",
+    "Det er innført vatningsrestriksjonar for område knytt til Sogndal vassverk (Sogndal og Kaupanger) frå 17.07.2026"
+   ]
+  }
+ },
+ "own_sources": {
+  "kunn": {
+   "publisher": "Sogndal kommune",
+   "title": "Kunngjøring om budsjett for 2027 og økonomiplan 2027–2030, desember 2026",
+   "url": "https://www.sogndal.kommune.no/kunngjeringar/2026-12-03-arsbudsjett-2027-og-okonomiplan-2027-2030",
+   "read_on": "2026-12-30"
+  },
+  "prot": {
+   "publisher": "Sogndal kommune",
+   "title": "Saksprotokoll, kommunestyret 18. desember 2025 (budsjett 2026)",
+   "url": "https://www.sogndal.kommune.no/download/18.6ca8df519ddcb6b02d67da/1779175883628/Saksprotokoll%20kommunestyret%2018.%20desember%202025.pdf",
+   "read_on": "2026-12-30"
+  },
+  "bud": {
+   "publisher": "Sogndal kommune",
+   "title": "Årsbudsjett 2026 og økonomiplan 2026–2029, vedtatt 18. desember 2025",
+   "url": "https://www.sogndal.kommune.no/download/18.6ca8df519ddcb6b02d67d6/1779175831732/Budsjett%202026%20og%20%C3%B8konomiplan%202026%20-%202029.pdf",
+   "read_on": "2026-12-30"
+  },
+  "aar": {
+   "publisher": "Sogndal kommune",
+   "title": "Årsrapport 2025",
+   "url": "https://www.sogndal.kommune.no/download/18.4ecfc9cb1a273fd6a267d6/1797321181190/%C3%85rsrapport%202025%20(1).PDF",
+   "read_on": "2026-12-30"
+  },
+  "tru": {
+   "publisher": "Sogndal kommune",
+   "title": "Et innholdsrikt år på nye Trudvang skule, desember 2026",
+   "url": "https://www.sogndal.kommune.no/aktuelt/2026-12-18-fra-riving-til-tett-bygg--eit-innhaldsrikt-ar-pa-nye-trudvang-skule",
+   "read_on": "2026-12-30"
+  },
+  "kpa": {
+   "publisher": "Sogndal kommune",
+   "title": "Kunngjøring: kommuneplanens arealdel, andre høring, desember 2026",
+   "url": "https://www.sogndal.kommune.no/kunngjeringar/2026-12-16-kunngjering-kommuneplanen-arealdelen-til-2.-hoyring-off.ettersyn",
+   "read_on": "2026-12-30"
+  },
+  "nyh": {
+   "publisher": "Sogndal kommune",
+   "title": "Nyhetsarkivet til kommunen",
+   "url": "https://www.sogndal.kommune.no/nyhendearkiv",
+   "read_on": "2026-12-30"
+  }
+ }
+}

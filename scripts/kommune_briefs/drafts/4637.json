@@ -1,9 +1,9 @@
 {
- "state": "unread",
- "rests_on": "older",
+ "state": "judged",
+ "rests_on": "none",
  "council_unread": {
-  "read": "kommunens korte omtale av budsjettvedtaket, og årsmeldingen for det siste hele regnskapsåret",
-  "dated": "2026-12-18"
+  "read": null,
+  "dated": null
  },
  "written_on": "2026-12-30",
  "headline": {
@@ -48,18 +48,18 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Satellitten ved sykehjemmet hadde elleve pasienter de første åtte månedene i 2024. Kommunen skrev da at kostnaden ikke sto i forhold til nytten.",
+    "text": "Satellitten ved sykehjemmet hadde elleve pasienter de første åtte månedene i 2024. Budsjettet for 2025 sa at kostnaden ikke sto i forhold til nytten, men kommunestyret vedtok da å fortsette med penger fra reserven. I desember 2026 vedtok det å legge den ned.",
     "facts": [
      "vedtak",
      "satt",
-     "nytte"
+     "nytte",
+     "viderefort"
     ]
    },
    "here": {
     "kind": "analyse",
-    "text": "Få pasienter betyr ikke at tilbudet var uten verdi for dem som brukte det. Fortell innbyggerne når det stenger og hvor de skal henvende seg.",
+    "text": "Fortell innbyggerne når det stenger og hvor de skal henvende seg.",
     "facts": [
-     "satt",
      "vedtak"
     ]
    }
@@ -101,9 +101,8 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Dagens kommunestyre har vedtatt budsjettet for 2027. Lag en kort oversikt over økonomien før valget.",
+    "text": "Lag en kort oversikt over økonomien før valget.",
     "facts": [
-     "vedtak",
      "valg"
     ]
    }
@@ -111,7 +110,7 @@
  ],
  "patterns": [
   {
-   "title": "Gode år har skjult et for høyt utgiftsnivå",
+   "title": "Bedre enn budsjettert, men utgiftene er for høye",
    "kind": "analyse",
    "text": "Resultatet har vært bedre enn budsjettert tre år på rad. En del av hjelpen kom fra uvanlig høy avkastning på pensjonspengene, og alt overskuddet derfra er brukt. Kommuneplanen fra juni 2026 sier at driftsnivået har vært for høyt siden 2022, og at det ikke er rom for nye større investeringer før gjelden er lavere.",
    "facts": [
@@ -121,7 +120,7 @@
    ]
   },
   {
-   "title": "Flere eldre, og høyt sykefravær der de trenger hjelp",
+   "title": "Høyt sykefravær der de eldste trenger hjelp",
    "kind": "analyse",
    "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. I helse og omsorg var sykefraværet i 2025 klart høyere enn i kommunen samlet, selv om det hadde gått ned.",
    "facts": [
@@ -165,7 +164,7 @@
     {
      "field": "Pensjon",
      "title": "Spar framtidige overskudd på pensjonspengene",
-     "gives": "Kan dekke senere pensjonsregninger, slik kommunedirektøren har foreslått.",
+     "gives": "Kan dekke senere pensjonskostnader. Kommunedirektøren kaller det fornuftig.",
      "costs": "Driften får mindre å bruke når overskuddet spares.",
      "facts": [
       "pensjon",
@@ -197,8 +196,8 @@
    "options": [
     {
      "field": "Teknologi",
-     "title": "La hjemmetjenesten og sykehjemmet bruke video mot legevakten",
-     "gives": "Kan gi raskere hjelp. Kommunen har skrevet at utstyret kan brukes også uten satellitten.",
+     "title": "Bruk video mer i hjemmetjenesten og på sykehjemmet",
+     "gives": "Kan gi raskere hjelp. Budsjettet for 2025 sa at teknologien er etablert og kan brukes også uten satellitten.",
      "costs": "Ansatte må læres opp, og personvern og ansvar må avklares. Det hjelper ikke når nettet er nede.",
      "facts": [
       "video",
@@ -208,10 +207,11 @@
     {
      "field": "Bemanning",
      "title": "La sykepleierne gå inn i de vanlige vaktene",
-     "gives": "Kan gi mer hjelp på sykehjemmet og hjemme, og mindre bruk av vikarer.",
+     "gives": "Kan gi mer hjelp på sykehjemmet og hjemme, og mindre innleie.",
      "costs": "Noe av innsparingen forsvinner hvis stillingene beholdes.",
      "facts": [
-      "topp"
+      "topp",
+      "innleie"
      ]
     },
     {
@@ -230,10 +230,11 @@
    "when": "Når boligplanen kommer",
    "why": {
     "kind": "analyse",
-    "text": "Bedrifter melder om behov for folk, og prosjektet «Bygg og bu» kartlegger hvilke boliger som trengs. Samtidig brukte kommunen i 2025 mer tid på byggesaker med lang frist enn landet.",
+    "text": "Bedrifter melder om behov for folk, og «Bygg og bu» kartlegger boligbehovet. Samtidig kaller kommuneplanen boligmarkedet svakt, med lav etterspørsel. I 2025 brukte kommunen mer tid enn landet på byggesaker med lang frist.",
     "facts": [
      "bolig",
-     "byggtid12"
+     "byggtid12",
+     "marked"
     ]
    },
    "options": [
@@ -260,8 +261,8 @@
   }
  ],
  "unsure": [
-  "Vi har ikke lest selve budsjettet for 2027, og vet ikke hvilket resultat det har eller hvor mye reserve det bruker.",
-  "Møtepapirene ligger i en portal vi ikke leser. Der ligger også budsjettkontrollen for tredje kvartal 2026.",
+  "Vi har ikke lest budsjettet for 2027, men kommunens korte omtale av hva kommunestyret vedtok. Vi vet ikke hvor mye reserve det bruker.",
+  "Møtepapirene ligger i en portal vi ikke leser. Kommunestyret behandlet også budsjettkontrollen for tredje kvartal 2026, og den har vi heller ikke lest.",
   "Regnskapet for 2025 viser et udekket beløp på flere millioner kroner i investeringene. Vi har ikke funnet årsaken, eller om det er dekket siden.",
   "Vurderingen av legevaktsatellitten er fra budsjettet som ble laget høsten 2024. Bruken kan ha endret seg."
  ],
@@ -343,7 +344,7 @@
   },
   "nytte": {
    "source": "hel",
-   "statement": "I budsjettet for 2025 skrev kommunen at den ikke så det som mulig å drive legevaktsatellitten videre, og at kostnaden ikke sto i forhold til nytten.",
+   "statement": "Kapitlet om helse og omsorg i budsjettet for 2025 sa at det ikke var mulig å bruke penger på videre drift av legevaktsatellitten, og at kostnaden ikke sto i forhold til nytten.",
    "quotes": [
     "Fordi vi har ei velfungerande og forsvarleg legevakt ser vi ikkje at det er mogeleg å bruke ressursar på vidare drift av legevaktsatelitt. Kostnadane står ikkje i forhold til nytte."
    ]
@@ -393,6 +394,27 @@
     "Mellom tema som skal vurderast er ulike eigarformer, prøvebu-ordningar, leige til eige og andre modellar som kan gjere det enklare å etablere seg i bustadmarknaden.",
     "Kunnskapen frå gruppene skal samlast og danne grunnlaget for ein heilskapleg bustadplan for Hyllestad."
    ]
+  },
+  "viderefort": {
+   "source": "ved25",
+   "statement": "I budsjettet for 2025 vedtok kommunestyret å videreføre legevaktsatellitten og sykepleiere i stab, med to millioner kroner fra disposisjonsfondet.",
+   "quotes": [
+    "Vidareføring av legevaktsatelitt og sjukepleiar i stab - inndekking via disposisjonsfondet 2 millionar."
+   ]
+  },
+  "innleie": {
+   "source": "spm",
+   "statement": "Administrasjonen skrev høsten 2024 at legevaktsatellitten ga høyere kostnader og mer innleie for å holde den åpen.",
+   "quotes": [
+    "Dette vidarefører auka kostnader i drift og auka bruk av innleige for å halde legevaktsatelitten open."
+   ]
+  },
+  "marked": {
+   "source": "plan",
+   "statement": "Kommuneplanen kaller boligmarkedet svakt, med lav etterspørsel og få nybygg.",
+   "quotes": [
+    "Bustadmarknaden er svak med låg\netterspurnad, låg omsetnad, få nybygg\nog høg del einebustader."
+   ]
   }
  },
  "own_sources": {
@@ -430,6 +452,18 @@
    "publisher": "Hyllestad kommune",
    "title": "Hyllestad får 900.000 til å utvikle framtidas bustadtilbod, 16. september 2026",
    "url": "https://www.hyllestad.kommune.no/aktuelt/hyllestad-far-900-000-til-a-utvikle-framtidas-bustadtilbod.22798.aspx",
+   "read_on": "2026-12-30"
+  },
+  "ved25": {
+   "publisher": "Hyllestad kommune",
+   "title": "Budsjettvedtak, vedtatt budsjett 2025 og økonomiplan 2025–2028",
+   "url": "https://pub.framsikt.net/2025/hyllestad/bm-2025-vedteke_budsjett_og_okonomiplan_2025-2028#/generic/summary/budprp",
+   "read_on": "2026-12-30"
+  },
+  "spm": {
+   "publisher": "Hyllestad kommune",
+   "title": "Spørsmål fra politikere og svar fra administrasjonen, budsjett 2025",
+   "url": "https://pub.framsikt.net/2025/hyllestad/bm-2025-vedteke_budsjett_og_okonomiplan_2025-2028#/generic/summary/introduction/5fcfad1f-e8ff-473d-a246-b5b9cd5881bf-cn",
    "read_on": "2026-12-30"
   }
  },

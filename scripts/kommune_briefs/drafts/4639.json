@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "kommunedirektørens forslag til budsjett og økonomiplan, slik det ble lagt ut på høring",
@@ -12,13 +12,14 @@
   "facts": [
    "gjeld",
    "regning",
-   "kraft"
+   "kraft",
+   "uten"
   ]
  },
  "summary": [
   {
    "kind": "fakta",
-   "text": "Kommunestyret skulle behandle budsjettet for 2027 den 17. desember 2026. Kommunedirektøren foreslo investeringer uten nye lån. Pengene skulle tas fra driften og reserven, som er ventet å synke med flere titalls millioner kroner til 2030.",
+   "text": "Kommunestyret skulle behandle budsjettet for 2027 den 17. desember 2026. Kommunedirektøren foreslo investeringer uten nye lån. Pengene skulle tas fra driften og reserven. Kommunedirektøren venter at reserven synker med om lag en firedel til 2030.",
    "facts": [
     "horing",
     "fond"
@@ -26,7 +27,7 @@
   },
   {
    "kind": "fakta",
-   "text": "Gjelden ligger over kommunestyrets eget tak i alle årene i planen. Hva det nye helse- og omsorgssenteret til slutt koster, blir ikke klart før i første halvår av 2027.",
+   "text": "Gjelden ligger over kommunestyrets eget tak i alle årene i planen, men er ventet å gå ned. Hva det nye helse- og omsorgssenteret til slutt koster, blir ikke klart før i første halvår av 2027.",
    "facts": [
     "gjeld",
     "regning"
@@ -79,7 +80,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Flere må få hjelp hjemme eller i omsorgsbolig. Samtidig ligger det kutt i hjemmetjenesten i planen fra 2028. Se de to i sammenheng.",
+    "text": "Flere må få hjelp hjemme eller i omsorgsbolig. Samtidig ligger det kutt i hjemmetjenesten i planen fra 2028.",
     "facts": [
      "vri",
      "hjemkutt"
@@ -93,18 +94,18 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kommunen skriver at den må ha et anlegg med strengere rensing i Vik innen 2035. I 2027 vil den kartlegge plassering, størrelse og løsninger.",
+    "text": "Kommunen skriver at den må ha et anlegg med strengere rensing innen 2035. I 2027 vil den kartlegge løsninger.",
     "facts": [
      "rens35"
     ]
    },
    "here": {
     "kind": "analyse",
-    "text": "Vik mister også mer vann fra ledningene enn landet. Planlegg rør og rensing samlet, siden gjelden alt er høy.",
+    "text": "Vik mister også mer vann fra ledningene enn landet. Over halvparten av investeringene i planen går til vann og avløp. Planlegg rør og rensing samlet.",
     "facts": [
      "rens35",
      "lekk",
-     "gjeld"
+     "va"
     ]
    }
   },
@@ -123,7 +124,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Vik har {pop:all:2026} innbyggere og er eget legevaktdistrikt. Si hva det vil bety for dere at andre får ansvaret for legevakten.",
+    "text": "Vik har {pop:all:2026} innbyggere og er eget legevaktdistrikt. Si hva det betyr for dere at andre får legevakten.",
     "facts": [
      "pop:all:2026",
      "legevakt"
@@ -133,9 +134,9 @@
  ],
  "patterns": [
   {
-   "title": "Gode resultater skjuler et høyt utgiftsnivå",
+   "title": "Kraftpenger gir gode resultater, men pengebruken er for høy",
    "kind": "analyse",
-   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. I 2025 var det bedre enn i landet, ifølge SSB. Kommunedirektøren anslår likevel at driften hadde gått med stort underskudd hvert år uten kraftpengene, og kaller pengebruken altfor høy over tid.",
+   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. I 2025 var det bedre enn i landet, ifølge SSB. Kommunedirektøren anslår likevel at driften hadde gått med stort underskudd hvert år i planen uten kraftpengene, og at pengebruken er altfor høy til å fortsette over tid.",
    "facts": [
     "key:net_operating_result:2025",
     "land:net_operating_result:2025",
@@ -146,7 +147,7 @@
   {
    "title": "Kuttene ble vedtatt før barnehagen fikk flere søkere",
    "kind": "analyse",
-   "text": "Oppvekst klarer trolig ikke alle innsparingene i 2027, fordi behovene har økt. SSB venter {pop:1-5:2030} barn fra 1 til 5 år i 2030, mot {pop:1-5:2026} i 2026. Kommunen tror selv at økningen er et unntak.",
+   "text": "Sektoren skriver at den ikke vil klare alle innsparingene i 2027, fordi behovene har økt. SSB venter {pop:1-5:2030} barn fra 1 til 5 år i 2030, mot {pop:1-5:2026} i 2026. Kommunen tror at økningen mest sannsynlig er et unntak.",
    "facts": [
     "oppkutt",
     "unntak",
@@ -155,9 +156,9 @@
    ]
   },
   {
-   "title": "Flere eldre og færre som kan hjelpe dem",
+   "title": "SSB venter flere eldre og færre fra 19 til 66 år",
    "kind": "analyse",
-   "text": "SSB venter {pop:80+:2040} innbyggere på 80 år og eldre i 2040, mot {pop:80+:2026} i 2026. Tallet på dem fra 19 til 66 år venter SSB går ned med {diff:19-66:2026:2040}. Sektoren har nok fast ansatte nå, men mange nærmer seg pensjonsalder.",
+   "text": "SSB venter {pop:80+:2040} innbyggere på 80 år og eldre i 2040, mot {pop:80+:2026} i 2026. Tallet på dem fra 19 til 66 år venter SSB går ned med {diff:19-66:2026:2040}. Helse og velferd skriver at de har nok fast ansatte nå, men at mange nærmer seg pensjonsalder.",
    "facts": [
     "pop:80+:2040",
     "pop:80+:2026",
@@ -182,11 +183,12 @@
    "options": [
     {
      "field": "Økonomi",
-     "title": "Ta regningen fra reserven, og sett en nedre grense",
+     "title": "Ta regningen fra reserven, men hold den over målet",
      "gives": "Kan holde nye lån nede.",
-     "costs": "Reserven blir mindre når strømprisen eller utbyttet svikter.",
+     "costs": "Det blir mindre å falle tilbake på hvis strømprisen faller.",
      "facts": [
       "fond",
+      "fondmal",
       "kraft"
      ]
     },
@@ -194,16 +196,17 @@
      "field": "Investering",
      "title": "Utsett Vik aktivitetspark eller Kristianhus",
      "gives": "Kan frigjøre flere millioner kroner uten kutt i tjenester.",
-     "costs": "Idretten og reiselivet må vente, og prisen kan stige.",
+     "costs": "Kunstgresset er eldre enn forventet levetid, og prisen kan stige.",
      "facts": [
-      "prosjekt"
+      "prosjekt",
+      "gress"
      ]
     },
     {
      "field": "Gjeld",
      "title": "Bruk mer av kraftpengene i gode år til å betale ned lån",
      "gives": "Kan gi lavere renteutgifter senere.",
-     "costs": "Driften må klare seg med mindre med en gang.",
+     "costs": "Driften får mindre med en gang.",
      "facts": [
       "kraft",
       "gjeld"
@@ -225,8 +228,8 @@
    "options": [
     {
      "field": "Barnehage",
-     "title": "Ta ut kuttet i Feios til dere har sett ett år til",
-     "gives": "Kan gi foreldre og ansatte ro mens barnetallet er usikkert.",
+     "title": "Ta kuttet i Feios ut av 2027, og vurder det på nytt",
+     "gives": "Kan gi foreldre og ansatte ro. Kommunen skriver at kuttet ikke er realistisk i 2027.",
      "costs": "Pengene må spares et annet sted.",
      "facts": [
       "feios"
@@ -235,8 +238,8 @@
     {
      "field": "Struktur",
      "title": "Utred skoler og barnehager samlet",
-     "gives": "Kan vise hva hver løsning koster, også for familiene.",
-     "costs": "Kan skape uro i bygdene i et valgår, og gevinsten er usikker.",
+     "gives": "Kan vise hva hver løsning koster.",
+     "costs": "Kan skape uro i et valgår, og gevinsten er usikker.",
      "facts": [
       "struktur",
       "valg"
@@ -244,7 +247,7 @@
     },
     {
      "field": "Omfordeling",
-     "title": "Flytt penger til omsorg først når klassene faktisk blir færre",
+     "title": "Flytt penger til omsorg først når klassene blir færre",
      "gives": "Kan følge behovet. Kommunen venter én klasse per trinn på Flatbygdi skole fra høsten 2028.",
      "costs": "Omsorgen må vente på pengene.",
      "facts": [
@@ -259,7 +262,7 @@
    "when": "Når ny tjenestestandard skal vedtas",
    "why": {
     "kind": "analyse",
-    "text": "Kommunen skal lage nye kriterier for hvem som får hvilken hjelp. Det avgjør hvor lenge folk kan bo hjemme.",
+    "text": "Kommunen skal lage nye kriterier for hvem som får hvilken hjelp. De kan påvirke hvor lenge folk kan bo hjemme.",
     "facts": [
      "standard",
      "vri"
@@ -279,16 +282,16 @@
      "field": "Forebygging",
      "title": "Lag dagtilbud og trening for flere eldre",
      "gives": "Kan utsette behovet for hjelp.",
-     "costs": "Det koster før det eventuelt sparer noe.",
+     "costs": "Det koster før det kan spare noe.",
      "facts": [
       "dag"
      ]
     },
     {
      "field": "Bemanning",
-     "title": "Utsett kuttet i hjemmetjenesten til de nye boligene er i vanlig drift",
+     "title": "Utsett kuttet i hjemmetjenesten til behovet er kjent",
      "gives": "Kan gi tryggere hjelp mens tjenesten legges om.",
-     "costs": "Innsparingen kommer senere enn planlagt.",
+     "costs": "Innsparingen kommer senere.",
      "facts": [
       "hjemkutt"
      ]
@@ -298,8 +301,8 @@
  ],
  "unsure": [
   "Vi har ikke funnet hva kommunestyret bestemte 17. desember 2026. Møtepapirene ligger i en portal vi ikke leser.",
-  "Vi har heller ikke lest formannskapets behandling 3. desember 2026. Tallene kan være endret.",
-  "Vi har ikke funnet hva partene er uenige om i sluttoppgjøret, eller hvor mye det gjelder."
+  "Tallene kan være endret av formannskapet eller kommunestyret.",
+  "Vi har ikke funnet hvor stor sluttregningen kan bli."
  ],
  "own_facts": {
   "horing": {
@@ -312,7 +315,7 @@
   },
   "fond": {
    "source": "utv",
-   "statement": "Kommunedirektøren foreslo å betale investeringene uten nye lån, med penger fra driften og disposisjonsfondet. Fondet er ventet å falle med flere titalls millioner kroner i planperioden.",
+   "statement": "Kommunedirektøren foreslo å betale investeringene uten nye lån, med penger fra driften og disposisjonsfondet. Forslaget gjør fondet om lag en firedel mindre i løpet av planen.",
    "quotes": [
     "mindreforbruket frå drift må kommunen nytte til å finansiere investeringane for å sleppe å ta opp nye lån. Dette er likevel ikkje nok til å fullfinansiere dei planlagte investeringane, og kommunen må i tillegg nytte midlar frå disposisjonsfond. Disposisjonsfonda blir redusert frå om lag 115 millionar kroner ved innganen av økonomiplanperioden til om lag 87 millionar kroner ved utgangen av økonomiplanen."
    ]
@@ -369,9 +372,10 @@
   },
   "forhandling": {
    "source": "inv",
-   "statement": "Kommunen er i sluttforhandlinger med hovedentreprenøren. Kommunedirektøren foreslo fem millioner kroner til prosjektledelse og juridiske og tekniske rådgivere.",
+   "statement": "Kommunen er i sluttforhandlinger med hovedentreprenøren. Kommunedirektøren foreslo fem millioner kroner i 2027 til prosjektledelse og juridiske og tekniske rådgivere.",
    "quotes": [
-    "VHO-prosjektet er inne i sluttfasen med sluttforhandlingar med hovudentreprenøren. Kommunedirektøren tilrår å leggje inn kr. 5 millionar til prosjektleiing, juridiske rådgivarar og tekniske rådgivar."
+    "VHO-prosjektet er inne i sluttfasen med sluttforhandlingar med hovudentreprenøren. Kommunedirektøren tilrår å leggje inn kr. 5 millionar til prosjektleiing, juridiske rådgivarar og tekniske rådgivar.",
+    "Kommunedirektøren legg førebels inn utgifter til prosjektleiing og rådgiving på VHO-prosjektet i 2027"
    ]
   },
   "status": {
@@ -485,6 +489,22 @@
    "quotes": [
     "Innan 2035 må kommunen oppfylla krav til minimum sekundærreinsing, jamfør revidert avlaupsdirektiv.",
     "Kommunen vil i 2027 starte eit arbeid med å kartleggje aktuelle løysingar for framtidig avløpshandtering. Kartlegginga vil omfatte mogeleg plassering, storleik, kapasitet og omfang av nødvendige reinseanlegg"
+   ]
+  },
+  "va": {
+   "source": "inv",
+   "statement": "Over halvparten av investeringene i planen går til vann og avløp.",
+   "quotes": [
+    "Det samla investeringsbehovet for økonomiplanperioden er om lag 145 millionar kroner.",
+    "Investeringsprosjekter | Samla prosjektbeløp | Øyrem. fin. | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30",
+    "Utbetring VALenke åpnes i Sprettoppvindu | - | 21 800 | 8 600 | 14 000 | 36 250 | 80 650"
+   ]
+  },
+  "gress": {
+   "source": "inv",
+   "statement": "Kunstgresset ved Vik idrettspark er eldre enn forventet levetid.",
+   "quotes": [
+    "Kunstgrasdekket ved Vik idrettspark vart etablert i 2011 og har passert forventa levetid."
    ]
   }
  },

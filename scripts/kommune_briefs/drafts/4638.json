@@ -1,10 +1,10 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "council",
  "written_on": "2026-12-30",
  "headline": {
   "kind": "analyse",
-  "text": "Høyangers overskudd i 2027 hviler på uvanlig høye kraftinntekter, og nye kutt venter.",
+  "text": "Høyangers overskudd i 2027 hviler på høye kraftinntekter, og nye kutt venter.",
   "facts": [
    "kraft",
    "res",
@@ -14,7 +14,7 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "Kommunestyret vedtok budsjettet 10. desember 2026. Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Det er budsjettert med overskudd i 2027 og underskudd i 2028 og 2029.",
+   "text": "Kommunestyret vedtok budsjettet 10. desember 2026. Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Det er budsjettert med overskudd i 2027, underskudd i 2028 og 2029, og overskudd i 2030.",
    "facts": [
     "vedtak",
     "res"
@@ -26,7 +26,8 @@
    "facts": [
     "kraft",
     "kutt",
-    "kuttsam"
+    "kuttsam",
+    "kuttopp"
    ]
   },
   {
@@ -42,7 +43,7 @@
  ],
  "changes": [
   {
-   "title": "Kraftinntektene er ventet å falle",
+   "title": "Kommunen venter lavere kraftinntekter",
    "when": "Fra 2028",
    "status": "ventet",
    "until": null,
@@ -77,14 +78,14 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Blir plassene fylt, kan innsparingen glippe. Følg med på ventetiden hver måned.",
+    "text": "Blir plassene fylt, kan innsparingen glippe. Følg med på ventetiden.",
     "facts": [
      "plasser"
     ]
    }
   },
   {
-   "title": "Høyere vanngebyr og ny eiendomsskatt",
+   "title": "Høyere vanngebyr og nytt grunnlag for eiendomsskatt",
    "when": "Fra 2027",
    "status": "vedtatt",
    "until": null,
@@ -98,7 +99,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Samlet gir skatten en liten økning, men noen eiere kan få en klart høyere regning. Forklar skatt og gebyr samtidig.",
+    "text": "Med den foreslåtte satsen gir skatten samlet en liten økning. Forklar skatt og gebyr samtidig.",
     "facts": [
      "skatt",
      "vann"
@@ -132,14 +133,15 @@
   {
    "title": "Kutt som ikke ble gjennomført, er flyttet til 2027",
    "kind": "analyse",
-   "text": "Innsparinger uten faste tiltak i 2026 ble ikke gjennomført. I 2030 skal samfunn og oppvekst spare langt mer, men ny struktur for skoler og barnehager gir ikke grunnlag for å regne inn noe. Reserven var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet.",
+   "text": "Innsparinger uten faste tiltak i 2026 ble ikke gjennomført. I 2030 skal samfunn og oppvekst spare langt mer, men ny struktur for skoler og barnehager gir ikke grunnlag for å regne inn noe. Reserven var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Kommunen venter at den vokser i 2026 og 2027.",
    "facts": [
     "ikkekutt",
     "kuttsam",
     "kuttopp",
     "struktur",
     "key:free_reserve:2025",
-    "land:free_reserve:2025"
+    "land:free_reserve:2025",
+    "fond"
    ]
   },
   {
@@ -154,7 +156,7 @@
    ]
   },
   {
-   "title": "Flere eldre og færre i arbeidsfør alder",
+   "title": "SSB venter flere eldre og færre i arbeidsfør alder",
    "kind": "analyse",
    "text": "SSB venter {pop:80+:2040} innbyggere på 80 år og eldre i 2040, mot {pop:80+:2026} i 2026. Tallet på dem fra 19 til 66 år venter SSB går ned med {diff:19-66:2026:2040}. Helse og omsorg skal likevel spare mer for hvert år i planen.",
    "facts": [
@@ -171,8 +173,9 @@
    "when": "Før budsjettet for 2028",
    "why": {
     "kind": "analyse",
-    "text": "Kommunedirektøren vil gjøre kommunen mindre avhengig av kraft og havbruk. Reserven er ventet å bli brukt av i 2028 og 2029, og store behov for vedlikehold ligger utenfor planen.",
+    "text": "Kommunedirektøren regner at nær åtti millioner kroner ville manglet i driften i 2026 uten kraft og havbruk, og mener den må bli mindre avhengig av dem. Reserven er ventet å bli brukt av i 2028 og 2029, og store behov for vedlikehold ligger utenfor planen.",
     "facts": [
+     "mangler",
      "avhengig",
      "fond",
      "vedlikehold"
@@ -202,11 +205,11 @@
    ]
   },
   {
-   "title": "Hvordan skal omsorgen møte flere eldre med mindre penger?",
+   "title": "Hvordan skal omsorgen møte flere eldre og samtidig spare?",
    "when": "2027",
    "why": {
     "kind": "analyse",
-    "text": "Kommunen vil at flere skal bo hjemme lengst mulig. Da må hjemmetjenesten tåle at langtidsplasser står ledige.",
+    "text": "Kommunen vil at folk skal bo hjemme lengst mulig. Da må hjemmetjenesten tåle at langtidsplasser står ledige.",
     "facts": [
      "hjem",
      "plasser",
@@ -258,9 +261,9 @@
    "options": [
     {
      "field": "Oppvekst",
-     "title": "Lag oppvekstsenter der fagmiljøet er minst",
+     "title": "Lag oppvekstsenter på ett eller flere av stedene",
      "gives": "Kan gi tryggere overganger og bedre bruk av kompetansen.",
-     "costs": "Lederen får et bredere ansvar, og pengene som spares er få.",
+     "costs": "Lederen får et bredere ansvar, og kommunen venter begrenset innsparing.",
      "facts": [
       "senter"
      ]
@@ -280,9 +283,9 @@
  ],
  "unsure": [
   "Vi har lest kommunens gjengivelse av vedtaket i budsjettet på nett, ikke møteprotokollen.",
-  "Vi har ikke lest vedtaket fra juni 2026 om skoler og barnehager. Vi har lest budsjettets omtale.",
+  "Vi har ikke lest vedtaket fra juni 2026 om skoler og barnehager, men budsjettets omtale.",
   "Vi har ikke funnet hvilken promillesats kommunestyret endte på for boliger. Teksten bygger på kommunedirektørens forslag.",
-  "Kraftprisen fra 2028 er kommunens anslag. Den kan bli både høyere og lavere."
+  "Kraftprisen fra 2028 er kommunens anslag."
  ],
  "own_facts": {
   "vedtak": {
@@ -295,7 +298,7 @@
   },
   "res": {
    "source": "utv",
-   "statement": "Netto driftsresultat er budsjettert til et overskudd på femten millioner kroner i 2027. I 2028 og 2029 er det budsjettert med underskudd, og målet nås ikke.",
+   "statement": "Netto driftsresultat er budsjettert til et overskudd på femten millioner kroner i 2027. I 2028 og 2029 er det budsjettert med underskudd, og i 2030 med overskudd.",
    "quotes": [
     "Netto driftsresultat i 2027 er 15,373 mill.kr som utgjer 2% av driftsinntektene til kommunen. Resultata vidare i planperioden er svake og ein når ikkje måltalet om 1,75% i 2028 og 2029.",
     "Netto resultat i prosent av sum inntekter | -0,9 % | 2,0 % | -1,0 % | -0,3 % | 2,6 %"
@@ -303,7 +306,7 @@
   },
   "fond": {
    "source": "utv",
-   "statement": "Planen bruker av disposisjonsfondet i 2028 og 2029, etter at det er satt av penger i 2027.",
+   "statement": "Kommunen venter at disposisjonsfondet vokser i 2026 og 2027. Planen bruker av det i 2028 og 2029.",
    "quotes": [
     "Bruk | 0 | 0 | 8 519 | 3 525 | 0 |",
     "Avsetning | 13 542 | 13 385 | 0 | 0 | 16 482 |",
@@ -319,7 +322,7 @@
   },
   "kraft": {
    "source": "kra",
-   "statement": "Nettoinntekten fra konsesjonskraft og heimfallskraft er budsjettert til nær nitti millioner kroner i 2027 og om lag førti millioner hvert år fra 2028. I det opprinnelige budsjettet for 2026 var den under femti millioner.",
+   "statement": "Nettoinntekten fra konsesjonskraft og heimfallskraft er budsjettert til nær nitti millioner kroner i 2027 og om lag førti millioner hvert år fra 2028. For 2026 var den under femti millioner i det opprinnelige budsjettet og over sytti i det endrede.",
    "quotes": [
     " | Rekneskap 2025 | Budsjett 2026 | Rev.budsjett 2026 | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
     "Sum | -49 003 | -46 729 | -76 729 | -89 883 | -40 940 | -40 940 | -40 940",
@@ -328,9 +331,11 @@
   },
   "fastpris": {
    "source": "kra",
-   "statement": "Kommunen selger konsesjonskraften på ettårige kontrakter med fast pris.",
+   "statement": "Kommunen har solgt konsesjonskraften på ettårige kontrakter med fast pris, i begge prisområdene.",
    "quotes": [
-    "For å sikra føreseieleg inntekter frå kraftsalet, har solgt konsesjonskrafta på eittårige fastpriskontraktar."
+    "For å sikra føreseieleg inntekter frå kraftsalet, har solgt konsesjonskrafta på eittårige fastpriskontraktar.",
+    "Kommunen har solgt alt av konsesjonskrafta si i prisområde NO3, 69,585 GWh, til ein fastpris på 0,75 kr kWh.",
+    "I prisområdet NO5 har kommunen solgt heile konsesjonskraftmengden, 39,8 GWh, til ein fastpris på 1,05 kr kWh."
    ]
   },
   "kutt": {
@@ -481,6 +486,14 @@
    "quotes": [
     "Som eit resultat av prosjektet har open omsorg no publisert sine fyrste frivillige oppdrag i kommunen sin aktivitets- og frivilligkalender på Friskus.",
     "Når frivillige kan bidra med sosiale og praktiske aktivitetar hjå heimebuande, frigjer det meir tid for fagfolka til helsefaglege kjerneoppgåver"
+   ]
+  },
+  "mangler": {
+   "source": "dir",
+   "statement": "Kommunedirektøren regner at det ville mangle nær åtti millioner kroner for å få driften i 2026 i balanse uten de store inntektene fra kraft og havbruk. Regnestykket er en forenkling.",
+   "quotes": [
+    "Trekt i frå det vi avset til disposisjonsfond, 13,5 mill kr., så brukar vi 78,1 mill. kr. av desse inntektene våre rett inn i drifta vår. Sagt med andre ord, det er summen vi manglar til å gå i balanse i drifta vår, om vi ikkje hadde hatt så store inntekter frå kraft og havbruk.",
+    "Oppstillinga overfor er ei forenkling"
    ]
   }
  },
