@@ -24,11 +24,26 @@ const ARV = "l2019-06-14-21",
      Ten working days after the death fall on day 12 to 14, or later when there are public holidays (gravplassloven § 10). */
   dodDays = (s) =>
     [
-      ["Begravelse eller kremasjon", 10, s.day < 12 ? "Senest 10 virkedager etter dødsfallet" : "Fristen er i disse dager", GRV, "12", s.day < 15, "10"],
+      [
+        "Begravelse eller kremasjon",
+        10,
+        s.day < 12 ? "Senest 10 virkedager etter dødsfallet" : "Fristen er i disse dager",
+        GRV,
+        "12",
+        s.day < 15,
+        "10",
+      ],
       ["Urnen i jorden, hvis dere velger kremasjon", null, "Senest 6 måneder etter dødsfallet", GRV, "12", s.day < 183],
       ["Søke om gravferdsstønad og båretransport", null, "Innen 6 måneder", FTRL, "22-13", s.day < 183],
       ["Velge hvordan arven gjøres opp", 60, "60 dager", ARV, s.way === "uskifte" ? "96" : "117", true],
-      ["De som har penger til gode, må si fra", null, "6 uker etter kunngjøringen", ARV, "102", (s.way === "selv" || s.way === "uskifte") && s.debt === false],
+      [
+        "De som har penger til gode, må si fra",
+        null,
+        "6 uker etter kunngjøringen",
+        ARV,
+        "102",
+        (s.way === "selv" || s.way === "uskifte") && s.debt === false,
+      ],
     ].filter((d) => d[5]);
 function dodRules(s) {
   const pair = s.who !== "barn",
@@ -334,5 +349,6 @@ FULL.dod = {
     "En løsning der bank, tingrett, Nav, Skatteetaten og Kartverket er med.",
     "Barnepensjon og gravferdsstønad som starter uten søknad.",
   ],
-  how: "KI har laget prototypen og gjort vilkårene i loven om til spørsmål. Den dekker ikke alle unntak. Familien er tenkt, og ingenting blir sendt eller lagret. Snakk med tingretten før dere velger på ordentlig.",
+  how: "KI har laget prototypen og gjort vilkårene i loven om til spørsmål. Den dekker ikke alle unntak. Familien er tenkt, og ingenting blir sendt eller lagret.",
+  advice: "Snakk med tingretten før dere velger på ordentlig.",
 };

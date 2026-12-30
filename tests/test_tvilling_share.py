@@ -1,5 +1,5 @@
 """Issue #1301: a view shared from Min kommune shows that kommune to whoever opens it, and a link to ticked rows is never an empty table.
-Issue #1391: a view shared from a surface that is loaded late opens it in a fresh browser.
+Issue #1391: a view shared from a surface that is loaded late opens it in a fresh browser, and a life event chosen in the picture goes with it.
 
 The page's own functions are run in Node, with the rest of the page made as small as it can be."""
 
@@ -27,6 +27,10 @@ PARTS = "\n".join([
     _between(CODE, "async function share(o0, name, words, n) {", "async function route() {"),
     _between(CODE, "async function route() {", "/* ---- the menus ---- */"),
 ])
+ROOM = (SRC / "reise-rom.js").read_text("utf-8")
+EVENT = ROOM[ROOM.index("const evNow = () =>"):]
+EVENT = EVENT[: EVENT.index("viewNow.ev = ")]
+EVENT += _between(ROOM, "viewNow.ev = ", "\n") + "\n"
 
 # The page round the functions. The receiver's store is a fresh object, as in a browser that has chosen nothing or another kommune.
 FRAME = """
@@ -46,6 +50,10 @@ const surf = (id) => U.find((u) => u.id === id), surfN = (id) => PART[id] || id,
   open = (id) => { opened.push(id); A = surf(id) || { id: "tvillingen" }; }, location = { hash: "" }, history = { replaceState: (a, b, h) => (location.hash = h) },
   copy = async (text, done) => { copied.push(text); toast(done); };
 let toast = (...n) => said.push(n.map((x) => (typeof x === "string" ? x : x.k?.[0])).join(" | "));
+// The picture of Borgerreisen (reise-rom.js): which node is open, and the events of this build
+let LIV = [{ at: "fodt", w: "Blir født" }, { at: "doedsfall", w: "Dødsfall og arv" }], reise = true;
+const RV = { id: null, want: null }, isReise = () => reise;
+%s
 %s
 const linkOf = (text) => text.split("\\n").at(-1).split("#")[1];
 (async () => {
@@ -58,7 +66,7 @@ def _run(steps: str) -> list:
     if not shutil.which("node"):
         pytest.skip("node is not here")
     fkeys = _between(CODE, "FKEYS = ", ",\n").strip()[len("FKEYS = "):]
-    done = run_node(FRAME % (fkeys, PARTS, steps))
+    done = run_node(FRAME % (fkeys, PARTS, EVENT, steps))
     assert done.returncode == 0, done.stderr
     return json.loads(done.stdout)
 
@@ -219,3 +227,72 @@ def test_the_field_for_a_pasted_link_makes_the_surface_first_too():
     """The field «Lim inn lenken her» and the address both open a view; neither may check it before its surface is made."""
     calls = [CODE[i - 40: i] for i in range(len(CODE)) if CODE.startswith("await unpack64(", i)]
     assert len(calls) == 2 and all(c.endswith("await viewGate(") for c in calls), calls
+
+
+# Issue #1391, part 2: the life event chosen in the picture of Borgerreisen goes with the link, by its name in the build.
+EVENT_SENDER = """
+U = [{ id: "borgerreisen", kinds: [] }]; A = U[0]; snap = { kinds: [], money: 0 };
+const send = async (at, only) => {
+  RV.id = at == null ? null : "h" + LIV.findIndex((e) => e.at === at); copied = []; said = [];
+  await share(viewNow(only), "", [], only ? null : 40);
+  return { text: copied[0], code: linkOf(copied[0]) };
+};
+"""
+
+
+def test_the_chosen_event_is_in_the_link_and_named_in_the_text():
+    got = _run(EVENT_SENDER + """
+const none = await send(null), dod = await send("doedsfall"), filters = await send("doedsfall", 1);
+console.log(JSON.stringify({
+  same: none.code === dod.code, e: (await unpack64(dod.code)).e, first: dod.text.split("\\n")[0], plain: none.text.split("\\n")[0],
+  filters: (await unpack64(filters.code)).e ?? null,
+}));
+""")
+    assert not got["same"], "a link with «Dødsfall og arv» chosen is not the same as one without"
+    assert got["e"] == "doedsfall"
+    assert got["first"] == "borgerreisen: Dødsfall og arv" and got["plain"] == "borgerreisen", "the frame names a surface by its id"
+    assert got["filters"] is None, "«Del bare filtrene» does not carry the event"
+
+
+def test_only_an_event_in_the_picture_goes_with_the_link():
+    got = _run(EVENT_SENDER + """
+const out = [];
+reise = false; out.push((await unpack64((await send("doedsfall")).code)).e ?? null);
+reise = true; RV.id = "l12"; out.push(viewNow().e ?? null);   // a law the reader has ridden to is not an event
+console.log(JSON.stringify(out));
+""")
+    assert got == [None, None]
+
+
+def test_the_receiver_has_the_event_open_in_a_fresh_browser():
+    """The receiver's build may hold the events in another order: the link names the event, not its place."""
+    got = _run(EVENT_SENDER + """
+const { code } = await send("doedsfall");
+U = []; A = null; store = { s: {} }; said = []; RV.id = null; RV.want = null;
+LIV = [{ at: "bhg", w: "Begynner i barnehagen" }, { at: "fodt", w: "Blir født" }, { at: "doedsfall", w: "Dødsfall og arv" }];
+location.hash = "#" + code; await route(); await new Promise((r) => setTimeout(r, 0));
+const want = RV.want, hash = location.hash;
+A = { id: "tvillingen" }; const elsewhere = evTake();          // another surface's picture does not take it
+A = surf("borgerreisen"); const taken = evTake(), again = evTake();
+console.log(JSON.stringify({ want, hash, elsewhere, taken, again }));
+""")
+    assert got["hash"] == "borgerreisen"
+    assert got["want"] == "h2" and got["taken"] == "h2", "the picture rides to «Dødsfall og arv» in the receiver's build"
+    assert got["elsewhere"] is None and got["again"] is None, "it is taken once, and only by Borgerreisen"
+
+
+def test_an_event_that_is_not_in_this_build_is_left_out_and_the_view_still_opens():
+    got = _run(EVENT_SENDER + """
+const code = await pack64({ i: "borgerreisen", s: { q: "arv" }, e: "finnesikke" });
+U = []; A = null; store = { s: {} }; said = [];
+location.hash = "#" + code; await route(); await new Promise((r) => setTimeout(r, 0));
+console.log(JSON.stringify([RV.want, location.hash, store.s.borgerreisen.q]));
+""")
+    assert got == [None, "borgerreisen", "arv"]
+
+
+def test_the_picture_takes_the_event_when_it_is_drawn():
+    """reiseDraw rides to the event a link asked for, both when the picture is made for the surface and when it is already there."""
+    draw = ROOM[ROOM.index("function reiseDraw() {"): ROOM.index("const evNow = () =>")]
+    assert "const id = evTake() || (sel && nodeId(sel));" in draw
+    assert "} else if (RV.want)" in draw and draw.count("evTake()") == 2
