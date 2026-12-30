@@ -3,9 +3,12 @@ several as the filter, and the page is never left with both."""
 from __future__ import annotations
 
 import json
-import subprocess
+import shutil
 from pathlib import Path
 from typing import Any
+
+import pytest
+from node_script import run_node
 
 SRC = Path(__file__).resolve().parents[1] / "site" / "tvilling" / "src"
 
@@ -33,7 +36,9 @@ async function pickDo(C) { done.push(C.join()); }
 
 
 def _run(steps: str) -> Any:
-    done = subprocess.run(["node", "-e", CODE + "(async () => {" + steps + "})();"], capture_output=True, text=True, timeout=30)
+    if not shutil.which("node"):
+        pytest.skip("no node")
+    done = run_node(CODE + "(async () => {" + steps + "})();")
     assert done.returncode == 0, done.stderr
     return json.loads(done.stdout)
 
