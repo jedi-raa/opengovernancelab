@@ -291,6 +291,7 @@ function setWho(k, v) {
     return;
   }
   if (k === "place") {
+    S.hl = []; // the kommune the reader chooses stands out, not the one a link came with
     lockTo(v, 1);
     if (!v || A.id === "kommune") deskKey = "";
   }

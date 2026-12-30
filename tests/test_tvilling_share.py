@@ -31,7 +31,7 @@ PARTS = "\n".join([
 # The page round the functions. The receiver's store is a fresh object, as in a browser that has chosen nothing or another kommune.
 FRAME = """
 const KOMS = { "4227": "Kvinesdal", "5601": "Alta", "4228": "Sirdal" };
-const nf = (n) => String(n), MAXK = 100, FKEYS = %s, HOMEURL = "https://forvaltningstvilling.no/tvilling/",
+const isAna = () => false, nf = (n) => String(n), MAXK = 100, FKEYS = %s, HOMEURL = "https://forvaltningstvilling.no/tvilling/",
   komAt = (c) => Object.keys(KOMS).indexOf(c), nameOf = (C) => C.map((c) => KOMS[c]).join(" og "),
   PART = { min: "Min kommune" }, partOf = (id) => id, WK4 = [], NAV = [], FG = {}, orgAt = () => -1, el = (t, o, ...k) => ({ t, o, k }), $ = () => null;
 let A = null, S = { only: "" }, U = [], minAt = "", store = { s: {} }, CTX = {}, said = [], copied = [], made = [], opened = [], snap = {};

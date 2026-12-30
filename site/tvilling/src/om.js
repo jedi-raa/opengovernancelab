@@ -909,6 +909,7 @@ function setDay() {
       b2 = await getF("bydel2.json");
     } catch {}
     moreMeas(b2);
+    anaMeas();
     await addKrav();
     addBills();
     addWho();
