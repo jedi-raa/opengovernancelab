@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "kommunedirektørens forslag til årsbudsjett for 2027 og økonomiplan 2027–2030",
@@ -12,7 +12,7 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Steinkjer skal vurdere færre skoler mens sykehjemsplassene må bli flere og lånene vokser.",
+  "text": "Steinkjer skal vurdere færre skoler. Forslaget har flere sykehjemsplasser og mer lån.",
   "facts": [
    "skole",
    "avdeling",
@@ -29,10 +29,11 @@
   },
   {
    "kind": "fakta",
-   "text": "Høsten 2026 ventet kommunen et mulig merforbruk på over tjue millioner kroner det året. Fondet var mindre enn kommunens eget mål ved utgangen av 2025, og gjelden var over kommunens egen grense.",
+   "text": "Høsten 2026 ventet kommunen et mulig merforbruk på over tjue millioner kroner det året. Fondet var mindre enn kommunens eget mål ved utgangen av 2025, og gjelden var over kommunens egen grense. Kommunedirektøren foreslo innsparinger i oppvekst på over seksten millioner kroner i 2027 og rundt seksti millioner i 2030.",
    "facts": [
     "avvik",
-    "maal"
+    "maal",
+    "oppspar"
    ]
   },
   {
@@ -105,7 +106,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Follafoss kan miste barnehagen i samme periode som Folla skole vurderes. Se de to sakene sammen.",
+    "text": "Saken om barnehagen og saken om Folla skole ventes begge i 2027. Se de to sakene sammen.",
     "facts": [
      "bhg",
      "skole"
@@ -116,19 +117,20 @@
  "patterns": [
   {
    "kind": "analyse",
-   "text": "Avtalen med Betania er foreslått avsluttet 1. januar 2029. Den nye avdelingen skal komme fra 2029, men forslaget har fortsatt penger til ombyggingen det året. Blir den forsinket, kan plasser mangle en tid. SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026.",
+   "text": "Avtalen med Betania er foreslått avsluttet 1. januar 2029. Den nye avdelingen skal komme fra 2029, men forslaget har fortsatt penger til ombyggingen det året. Etaten vil bygge opp nye plasser i takt med at kjøpet avvikles. Blir avdelingen forsinket, kan plasser mangle en tid. SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026.",
    "facts": [
     "betania",
     "avdeling",
     "bygg29",
     "pop:80+:2030",
-    "pop:80+:2026"
+    "pop:80+:2026",
+    "betania2"
    ],
    "title": "Gamle plasser kan bli borte før de nye er klare"
   },
   {
    "kind": "analyse",
-   "text": "Etaten regner med fjorten flere sykehjemsplasser fra 2029. Men de åtte heldøgns omsorgsplassene ved Betania går også ut, og forslaget sparer på flere slike plasser fra 2028. Det er ikke avgjort hvilke. SSB regner at det er {per80:2030} innbyggere fra 19 til 66 år for hver på 80 år og eldre i 2030, mot {per80:2026} i 2026.",
+   "text": "Etaten regner med fjorten flere sykehjemsplasser fra 2029. Men de åtte heldøgns omsorgsplassene ved Betania går også ut, og forslaget sparer på flere slike plasser fra 2028. Det er ikke avgjort hvilke. Etter SSBs framskriving blir det {per80:2030} innbyggere fra 19 til 66 år for hver på 80 år og eldre i 2030, mot {per80:2026} i 2026.",
    "facts": [
     "avdeling",
     "betania2",
@@ -141,7 +143,7 @@
   },
   {
    "kind": "analyse",
-   "text": "Netto lån øker med flere hundre millioner kroner fram til 2030 i forslaget. Forslaget regner med renter og avdrag som er flere titalls millioner høyere i 2030 enn i 2027. Etter 2030 kommer et nytt sykehjem. SSB viser at reserven var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet.",
+   "text": "Netto lån øker med flere hundre millioner kroner fram til 2030 i forslaget. Forslaget regner med renter og avdrag som er flere titalls millioner høyere i 2030 enn i 2027. Etaten planlegger et nytt sykehjem etter 2030. SSB viser at reserven var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet.",
    "facts": [
     "laan",
     "rente",
@@ -149,7 +151,7 @@
     "key:free_reserve:2025",
     "land:free_reserve:2025"
    ],
-   "title": "Lånene vokser før det største bygget er i gang"
+   "title": "Lånene vokser før det nye sykehjemmet bygges"
   }
  ],
  "decisions": [
@@ -179,7 +181,7 @@
      "field": "Planlegging",
      "title": "Ta de to skolene inn i den samlede utredningen",
      "gives": "Kan gi ett samlet valg om barneskoler, ungdomsskoler og bygg.",
-     "costs": "Innsparingen kommer senere, og uroen varer lenger.",
+     "costs": "Innsparingen kan komme senere, og uroen kan vare lenger.",
      "facts": [
       "skoleut",
       "skole"
@@ -223,7 +225,7 @@
     },
     {
      "field": "Arbeid",
-     "title": "Bruk arbeidsmåten fra Egge sykehjem på flere enheter før dere kutter årsverk",
+     "title": "Bruk arbeidsmåten fra Egge sykehjem på flere enheter før dere kutter flere årsverk",
      "gives": "Kan gi lavere sykefravær og færre vikarer.",
      "costs": "Ledere må bruke mer tid på oppfølging, og innsparingen er ikke sikker.",
      "facts": [
@@ -248,7 +250,7 @@
     {
      "field": "Økonomi",
      "title": "Bruk NTE-utbyttet til fondet eller til å låne mindre",
-     "gives": "Kan gi lavere renter eller en større reserve.",
+     "gives": "Kan gi lavere utgifter til renter eller en større reserve.",
      "costs": "Beløpet er usikkert, og prosjekter som får slike penger, kan få mindre.",
      "facts": [
       "nte",
@@ -452,6 +454,14 @@
    "quotes": [
     "Stillingen finansieres gjennom bruk av NTE-utbytte - utviklingsfond med en årlig bruk lik 1,0 mill. kroner.",
     "Prosjektet finansieres gjennom bruk av NTE-utbytte - utviklingsfond med en årlig bruk lik 1,0 mill. kroner."
+   ]
+  },
+  "oppspar": {
+   "source": "opp",
+   "statement": "Forslaget har innsparinger i oppvekst på over seksten millioner kroner i 2027. I 2030 er de på rundt seksti millioner kroner.",
+   "quotes": [
+    "Beskrivelse tiltak | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Sum Innsparingstiltak | -16 322 | -28 920 | -44 470 | -60 320"
    ]
   }
  },

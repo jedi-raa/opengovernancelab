@@ -1,0 +1,536 @@
+{
+ "state": "unread",
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "kommunedirektørens forslag til handlings- og økonomiplan for 2027–2030",
+  "dated": "2026-11-02"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Namsos må spare før 2029 for å bygge helsehuset. Nye sparemål mangler ennå tiltak.",
+  "facts": [
+   "n-storst",
+   "n-vilkar",
+   "n-nyspar"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunedirektøren foreslo et budsjett for 2027 der netto driftsresultat er litt under null, og der sparepenger dekker underskuddet. Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Målet på to prosent nås først i 2030 i forslaget.",
+   "facts": [
+    "n-resultat",
+    "n-bruk"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Sparepengene er allerede tæret på. Kommunedirektøren ventet merforbruk i 2026, og at disposisjonsfondet ville være om lag halvparten av kommunens eget mål ved årets slutt. Gjelden er over kommunens eget måltall og øker i planen.",
+   "facts": [
+    "n-fond",
+    "n-gjeld"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} til {pop:80+:2030} i 2030. I samme tid går rammen for helse og omsorg ned i forslaget.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "n-ramme"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Nytt helsehus i sentrum",
+   "when": "Byggestart 2029, ferdig 2032 etter planen",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret har vedtatt å bygge nytt helsehus på Linjegodstomta. Kommunedirektøren anslår at huset kan øke de årlige utgiftene til renter og avdrag med nær femti millioner kroner.",
+    "facts": [
+     "n-tomt",
+     "n-kost"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren skriver at driften må ha kommet ned på et nivå kommunen kan bære før byggingen starter. Blir sparingen forsinket, må også investeringene forsinkes.",
+    "facts": [
+     "n-vilkar"
+    ]
+   }
+  },
+  {
+   "title": "Endret tildeling av omsorg",
+   "when": "2027 til 2030",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Endret tildeling av omsorgstjenester skal spare tjue millioner kroner i 2030. Innsparingen er lagt inn gradvis fra 2027.",
+    "facts": [
+     "n-tildeling"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren advarer om at kostnadene kan øke i overgangen. Kuttes det for tidlig, kan presset flyttes til hjemmetjenesten, pårørende, legevakt og sykehus.",
+    "facts": [
+     "n-flytt"
+    ]
+   }
+  },
+  {
+   "title": "Én ungdomsskole i sentrum",
+   "when": "Sak i februar 2027",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret vil ha en egen sak om å samle de to ungdomsskolene i sentrum ved å bygge om Namsos ungdomsskole. Et skisseprosjekt er planlagt våren 2027.",
+    "facts": [
+     "n-ungdom",
+     "n-to"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "I investeringstabellen står det penger til skisseprosjektet. Selve byggingen er ikke lagt inn i planen og kommer i tillegg.",
+    "facts": [
+     "n-skisse",
+     "n-tillegg"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Hjemmetjenesten vokser mens rammen skal ned",
+   "kind": "analyse",
+   "text": "Tallet på mottakere av hjemmesykepleie økte klart fra november 2025 til november 2026. SSB venter {diff:80+:2026:2030} flere innbyggere på 80 år og eldre i 2030. Forslaget har lavere ramme til helse og omsorg hvert år etter 2027.",
+   "facts": [
+    "n-hjemme",
+    "diff:80+:2026:2030",
+    "n-ramme"
+   ]
+  },
+  {
+   "title": "Færre elever gir ikke uten videre lavere skoleutgifter",
+   "kind": "analyse",
+   "text": "SSB venter {diff:6-15:2026:2030} færre innbyggere fra 6 til 15 år i 2030. Kommunestyret har valgt å beholde skolene. Kommunedirektøren mener at flere kutt på grunn av færre elever da ikke er forsvarlige, og at noe av sparingen må hentes andre steder.",
+   "facts": [
+    "diff:6-15:2026:2030",
+    "n-skole"
+   ]
+  },
+  {
+   "title": "To regninger møtes på 2030-tallet",
+   "kind": "analyse",
+   "text": "Helsehuset er ventet ferdig i 2032. Fra 2035 trappes tilskuddet etter kommunesammenslåingen ned. Ekstra nedbetaling av gjeld skulle forberede dette, men er ikke med i planen. SSB viser netto lånegjeld på {key:net_loan_debt:2025} prosent av inntektene i 2025.",
+   "facts": [
+    "n-kost",
+    "n-sammen",
+    "n-avdrag",
+    "key:net_loan_debt:2025"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva skal vike hvis sparingen blir forsinket?",
+   "when": "Første rapport i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Forslaget har nye sparemål fra 2028 uten ferdige tiltak. Noen eldre tiltak er tatt ut eller mangler innhold. Kommunedirektøren vil ha flere tiltak på plass før den første rapporten i 2027.",
+    "facts": [
+     "n-nyspar",
+     "n-uttatt",
+     "n-rapport"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Bestem hvilke økonomiske mål som må være nådd før byggestart",
+     "gives": "Kan gjøre valget om helsehuset klart i god tid.",
+     "costs": "Helsehuset kan bli forsinket, og et utsatt bygg kan bli dyrere.",
+     "facts": [
+      "n-vilkar",
+      "n-kost"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Be om en mindre eller trinnvis utgave av helsehuset",
+     "gives": "Kan gi lavere gjeld og mer rom til hjemmetjenesten.",
+     "costs": "Fagmiljøer kan bli delt lenger, og behovet øker.",
+     "facts": [
+      "n-gjeld",
+      "n-kost"
+     ]
+    },
+    {
+     "field": "Inntekter",
+     "title": "Utred eiendomsskatten, som kommunedirektøren nevner som mulig tema",
+     "gives": "Kan gi inntekter som ikke krever kutt i tjenester. ",
+     "costs": "Innbyggere og bedrifter betaler mer.",
+     "facts": [
+      "n-tema"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan kan flere bo hjemme uten at presset flyttes til andre?",
+   "when": "Før kuttene øker i 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Omstillingen bygger på at flere får hjelp hjemme. Kommunedirektøren skriver at tiltakene så langt ikke er nok til å nå hele sparekravet for helse og omsorg.",
+    "facts": [
+     "n-ikkenok",
+     "n-hjemmeveg"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Innfør digital medisinhåndtering og bedre ruteplanlegging først",
+     "gives": "Kan frigjøre tid til dem som trenger besøk.",
+     "costs": "Gevinsten kommer først når arbeidsmåtene endres. Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "n-tek"
+     ]
+    },
+    {
+     "field": "Organisering",
+     "title": "Bygg opp hjemmetjenesten før plasser og timer kuttes",
+     "gives": "Kan hindre at brukere blir stående uten et godt nok tilbud.",
+     "costs": "Kostnadene kan øke før gevinsten kommer.",
+     "facts": [
+      "n-flytt"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Del fagfolk og vakter med flere kommuner i Namdalen",
+     "gives": "Kan gi større fagmiljøer.",
+     "costs": "Krever avtaler, og andre kommuner får mer å si.",
+     "facts": [
+      "n-samarbeid"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvor lenge kan ungdomsskolene vente?",
+   "when": "Februar 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "SSB venter færre innbyggere i skolealder. Samtidig er byggingen av en felles ungdomsskole ikke med i økonomiplanen.",
+    "facts": [
+     "diff:6-15:2026:2030",
+     "n-tillegg"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skole",
+     "title": "Samle elevene midlertidig før ombyggingen",
+     "gives": "Kan gi større fagmiljø tidligere.",
+     "costs": "Kommunedirektøren mener midlertidige løsninger bør vare kortest mulig.",
+     "facts": [
+      "n-midl"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Sett skolen og helsehuset opp i samme regnestykke",
+     "gives": "Kan vise den samlede gjelden før kommunestyret velger.",
+     "costs": "Avklaringen om skolen kan ta lengre tid.",
+     "facts": [
+      "n-tillegg",
+      "n-gjeld"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke funnet kommunestyrets vedtak om budsjettet for 2027 eller teksten i formannskapets innstilling. Teksten bygger på kommunedirektørens forslag. Politikerne kan ha endret det.",
+  "Forslaget bygger på statsbudsjettet slik det var foreslått i oktober. Stortinget vedtok senere et noe høyere rammetilskudd.",
+  "Vi har ikke lest om kommunestyret har bestemt seg for ett barnehageopptak i året. Saken var ventet i desember 2026."
+ ],
+ "own_sources": {
+  "n-utv": {
+   "publisher": "Namsos kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag, økonomisk utvikling",
+   "url": "https://pub.framsikt.net/2027/nyenamsos/bm-2027-test#/generic/summary/prfrev",
+   "read_on": "2026-12-30"
+  },
+  "n-tall": {
+   "publisher": "Namsos kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag, hovedtallene",
+   "url": "https://pub.framsikt.net/2027/nyenamsos/bm-2027-test#/generic/summary/budsum",
+   "read_on": "2026-12-30"
+  },
+  "n-oms": {
+   "publisher": "Namsos kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag, omstilling",
+   "url": "https://pub.framsikt.net/2027/nyenamsos/bm-2027-test#/generic/summary/introduction/7a6e5234-4e53-4e91-bfa8-2ba0a23b6ea0-cn",
+   "read_on": "2026-12-30"
+  },
+  "n-pri": {
+   "publisher": "Namsos kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag, hovedprioriteringer",
+   "url": "https://pub.framsikt.net/2027/nyenamsos/bm-2027-test#/generic/summary/introduction/4a05cbad-bc61-4d43-a7da-44db6ec3432c-cn",
+   "read_on": "2026-12-30"
+  },
+  "n-inv": {
+   "publisher": "Namsos kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag, investeringer",
+   "url": "https://pub.framsikt.net/2027/nyenamsos/bm-2027-test#/generic/summary/investmentplan",
+   "read_on": "2026-12-30"
+  },
+  "n-hel": {
+   "publisher": "Namsos kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag, helse og omsorg",
+   "url": "https://pub.framsikt.net/2027/nyenamsos/bm-2027-test#/budsa/orgstructuremain/3",
+   "read_on": "2026-12-30"
+  },
+  "n-opp": {
+   "publisher": "Namsos kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag, oppvekst og opplæring",
+   "url": "https://pub.framsikt.net/2027/nyenamsos/bm-2027-test#/budsa/orgstructuremain/2",
+   "read_on": "2026-12-30"
+  },
+  "n-spm": {
+   "publisher": "Namsos kommune",
+   "title": "Spørsmål til kommunedirektøren til handlings- og økonomiplan 2027–2030",
+   "url": "https://namsos.kommune.no/budsjett-og-okonomiplan/sporsmal-til-kommunedirektoren-til-handlings-og-okonomiplan-2027-2030.39378.aspx",
+   "read_on": "2026-12-30"
+  }
+ },
+ "own_facts": {
+  "n-storst": {
+   "source": "n-pri",
+   "statement": "Nytt helsehus er den største investeringen Namsos kommune har stått for.",
+   "quotes": [
+    "Investeringen i nytt helsehus er den største investeringen i Namsos kommunes regi noensinne."
+   ]
+  },
+  "n-vilkar": {
+   "source": "n-inv",
+   "statement": "Kommunedirektøren skriver at driften må være på et bærekraftig nivå fram mot 2029 for at helsehuset skal kunne bygges som planlagt, og at forsinket omstilling må gi forsinkede investeringer.",
+   "quotes": [
+    "Fram mot 2029 må omstillingsprosessen ha kommet såpass langt at driften er på et bærekraftig nivå slik at det er forsvarlig å sette i gang bygging av nytt helsehus som planlagt.",
+    "Forsinkelser i effekten av omstilling må nødvendigvis medføre forsinkelser i planlagte investeringer."
+   ]
+  },
+  "n-nyspar": {
+   "source": "n-opp",
+   "statement": "Forslaget har nye innsparingsmål fra 2028 til 2030, og tiltakene for å nå dem er ikke konkretisert.",
+   "quotes": [
+    "Fra 2028 legges det derfor inn et ytterligere innsparingsmål på 10 mill. kroner, økende til 20 mill. kroner i 2029 og 30 mill. kroner i 2030.",
+    "Konkrete tiltak for å nå innsparingsmålene må utvikles og konkretiseres som en del av det videre omstillingsarbeidet."
+   ]
+  },
+  "n-resultat": {
+   "source": "n-utv",
+   "statement": "Budsjettert netto driftsresultat er litt under null i 2027 og når målet på to prosent i 2030.",
+   "quotes": [
+    "Budsjettert netto driftsresultat utgjør om lag -0,3 prosent av brutto driftsinntekter i 2027, før det øker til 0,3 prosent i 2028, 0,8 prosent i 2029 og 2,1 prosent i 2030.",
+    "Utviklingen viser at kommunen styrker sin økonomiske situasjon gjennom planperioden og oppnår den vedtatte handlingsregelen i siste år."
+   ]
+  },
+  "n-bruk": {
+   "source": "n-tall",
+   "statement": "Forslaget bruker disposisjonsfondet til å balansere driften i 2027 og 2028.",
+   "quotes": [
+    "Bruk av disposisjonsfond i 2027 og 2028 for å balansere driften."
+   ]
+  },
+  "n-fond": {
+   "source": "n-utv",
+   "statement": "Kommunedirektøren venter merforbruk i 2026 og et disposisjonsfond ved årets slutt på om lag halvparten av kommunens mål på over ti prosent.",
+   "quotes": [
+    "Regnskapsprognosen per 2. tertial 2026 viser imidlertid et forventet merforbruk som medfører ytterligere bruk av disposisjonsfondet på 22,8 millioner kroner.",
+    "Dette tilsvarer omtrent 5,2 % av driftsinntektene, som er betydelig under anbefalt nivå i handlingsregelen som hvor nivået skal være over 10 %."
+   ]
+  },
+  "n-gjeld": {
+   "source": "n-utv",
+   "statement": "Netto lånegjeld ligger over måltallet på åtti prosent av inntektene i hele planen og øker fram til 2030.",
+   "quotes": [
+    "Anbefalt måltall for netto lånegjeld er maksimalt 80 prosent av brutto driftsinntekter.",
+    "Målt som andel av brutto driftsinntekter utgjør netto lånegjeld 85,3 prosent i 2027, 85,8 prosent i 2028 og 89,5 prosent i 2029. I 2030 øker andelen til 101,7 prosent"
+   ]
+  },
+  "n-ramme": {
+   "source": "n-hel",
+   "statement": "Den foreslåtte rammen for helse og omsorg går ned hvert år fra 2027 til 2030.",
+   "quotes": [
+    "Beløp i 1000 Beskrivelse tiltak | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Ramme 2027-2030 | 525 671 | 519 388 | 516 488 | 505 088"
+   ]
+  },
+  "n-tomt": {
+   "source": "n-inv",
+   "statement": "Kommunestyret har vedtatt å bygge nytt helsehus på Linjegodstomta.",
+   "quotes": [
+    "Kommunestyret har i sak 44/26 vedtatt å bygge nytt helsehus på “Linjegodstomta”."
+   ]
+  },
+  "n-kost": {
+   "source": "n-utv",
+   "statement": "Kommunedirektøren anslår at helsehuset, som er ventet ferdig i 2032, kan øke de årlige kapitalkostnadene med nær femti millioner kroner.",
+   "quotes": [
+    "Ferdigstillelsen av nytt helsehus i 2032 vil få betydelige konsekvenser for kommunens framtidige kapitalkostnader.",
+    "Samlet innebærer dette at nytt helsehus kan øke kommunens årlige kapitalkostnader med nær 50 mill. kroner, bestående av både høyere minimumsavdrag og økte renteutgifter."
+   ]
+  },
+  "n-tildeling": {
+   "source": "n-hel",
+   "statement": "Endret tildeling av omsorgstjenester er vedtatt omstilling og skal gi full effekt på tjue millioner kroner i 2030, gradvis fra 2027.",
+   "quotes": [
+    "Vedtatt omstilling for helse og omsorg omfatter følgende hovedområder: Tildeling og forvaltning av omsorgstjenester: innsparing 20 millioner kroner",
+    "For å oppnå den samlede økonomiske effekten av omstillingen er innsparingseffekten nå lagt gradvis inn i økonomiplanen, med 2,3 millioner kroner i 2027, 5,8 millioner kroner i 2028, 11 millioner kroner i 2029 og full effekt på 20 millioner kroner i 2030."
+   ]
+  },
+  "n-flytt": {
+   "source": "n-hel",
+   "statement": "Kommunedirektøren skriver at kostnadene kan øke i overgangen, og at press kan flyttes til andre tjenester hvis kuttene kommer for tidlig.",
+   "quotes": [
+    "I overgangsfasen kan kostnadene derfor øke før gevinstene kan tas ut.",
+    "Hvis tjenesteomfanget reduseres for tidlig, kan press og kostnader flyttes til hjemmetjenester, pårørende, legevakt, sykehus eller institusjonsplasser."
+   ]
+  },
+  "n-ungdom": {
+   "source": "n-inv",
+   "statement": "Kommunestyret vil ha en egen sak om en ny felles ungdomsskole ved ombygging av Namsos ungdomsskole. Et skisseprosjekt er planlagt våren 2027.",
+   "quotes": [
+    "det skal fremmes en egen sak knyttet til ny sentrumsnær ungdomsskole i 2027 ved en ombygging av Namsos ungdomsskole som ny felles ungdomsskole.",
+    "Det planlegges gjennomføring av skisseprosjekt våren 2027 som beslutningsgrunnlag for investeringsbeslutning. Mandat for skisseprosjektet planlegges lagt fram for kommunestyret i februar 2027."
+   ]
+  },
+  "n-to": {
+   "source": "n-opp",
+   "statement": "Kommunestyret framskyndet i juni 2026 sammenslåingen av de to ungdomsskolene i sentrum. Tidsplanen er ventet i februar 2027.",
+   "quotes": [
+    "I vedtaket fra juni i år i kommunestyret ble tidligere vedtatt prosess om sammenslåing av de to ungdomsskolene i sentrum fremskyndet.",
+    "Endelig tidsplan vil presenteres i egen politisk sak i februar 2027."
+   ]
+  },
+  "n-skisse": {
+   "source": "n-inv",
+   "statement": "I investeringstabellen har felles ungdomsskole bare penger til skisseprosjekt, i 2027.",
+   "quotes": [
+    "Skisseprosjekt Namsos ungdomsskole som felles ungdomsskole i sentrumLenke åpnes i Sprettoppvindu | 4 000 | 0 | 0 | 0 | 4 000"
+   ]
+  },
+  "n-tillegg": {
+   "source": "n-oms",
+   "statement": "En ny ungdomsskole er ikke lagt inn i økonomiplanen og kommer i tillegg.",
+   "quotes": [
+    "Andre investeringer, som ny ungdomsskole, må innarbeides i økonomiplanen når grunnlaget er mer utredet, og kommer i tillegg."
+   ]
+  },
+  "n-hjemme": {
+   "source": "n-spm",
+   "statement": "Tallet på mottakere av hjemmesykepleie økte fra november 2025 til november 2026.",
+   "quotes": [
+    "Statistikken viser antall brukere på samme dato (18/11) de tre siste årene.",
+    "Mottakere av hjemmesykepleie i perioden 2024-2026Aldersgruppe | 2024 | 2025 | 2026 |",
+    "67-79 år | 103 | 98 | 110 | 80 – 89 år | 148 | 152 | 167 | 90 + år | 38 | 44 | 63 | Sum | 338 | 333 | 386 |"
+   ]
+  },
+  "n-skole": {
+   "source": "n-opp",
+   "statement": "Kommunestyret har beholdt skolestrukturen. Kommunedirektøren mener at flere kutt på grunn av færre elever ikke er forsvarlige med dagens skoler, og at deler av sparingen må hentes på andre områder.",
+   "quotes": [
+    "I begge sakene ble vedtaket at skolestrukturen opprettholdes som den er i dag. Ytterligere innsparingstiltak i grunnskole på grunn av nedgang i antall elever er ikke realistisk eller forsvarlig med dagens skolestruktur, og kan ikke anbefales. Det gjør også at deler av omstillingstiltakene på skole må hentes på andre områder."
+   ]
+  },
+  "n-sammen": {
+   "source": "n-utv",
+   "statement": "Inndelingstilskuddet etter kommunesammenslåingen trappes ned fra 2035 og faller bort fra 2040.",
+   "quotes": [
+    "Framover handler gevinstrealiseringen i hovedsak om å tilpasse kommunens drifts- og gjeldsnivå til et inntektsnivå som er bærekraftig også etter at inndelingstilskuddet trappes ned fra 2035 og faller bort fra 2040."
+   ]
+  },
+  "n-avdrag": {
+   "source": "n-utv",
+   "statement": "Gevinsten av sammenslåingen skulle brukes til ekstra nedbetaling av gjeld for å forberede lavere inntekter fra 2035. Ekstra avdrag er ikke med i planen.",
+   "quotes": [
+    "Målet ved kommunesammenslåingen var at økonomiske gevinster skulle brukes til ekstraordinær nedbetaling av gjeld.",
+    "I økonomiplanperioden er det ikke funnet rom for ekstraordinære avdrag i tråd med handlingsregel 1."
+   ]
+  },
+  "n-uttatt": {
+   "source": "n-oms",
+   "statement": "Noen tiltak i omstillingsplanen er tatt ut eller ikke konkretisert.",
+   "quotes": [
+    "Tiltak i omstillingsplan som a) er tatt ut eller b) ikke konkretisert ennå:"
+   ]
+  },
+  "n-rapport": {
+   "source": "n-oms",
+   "statement": "Kommunedirektøren vil ha flere tiltak for å nå balanse i 2027, og arbeidet må pågå fram til den første rapporteringen.",
+   "quotes": [
+    "ytterligere tiltak for å komme i økonomisk balanse i løpet av 2027. Dette arbeidet må pågå fram til første virksomhetsrapportering."
+   ]
+  },
+  "n-tema": {
+   "source": "n-oms",
+   "statement": "Eiendomsskatt står på kommunedirektørens liste over tiltak som kan vurderes med virkning fra 2028 til 2030.",
+   "quotes": [
+    "Tiltak som kan være mulig å vurdere og som kan gi effekt fra 2028-2030:",
+    "Vurderinger av selskapsstruktur og organisering av kommunale selskaper Eiendomsskatt"
+   ]
+  },
+  "n-ikkenok": {
+   "source": "n-hel",
+   "statement": "Tiltakene i gjennomføringsplanen er ikke nok til å nå hele innsparingskravet for helse og omsorg.",
+   "quotes": [
+    "Tiltakene i gjennomføringsplanen er ikke nok til å nå det samlede innsparingskravet for helse og omsorg."
+   ]
+  },
+  "n-hjemmeveg": {
+   "source": "n-hel",
+   "statement": "Kommunen vil at flere skal få støtte til å bo hjemme lenger.",
+   "quotes": [
+    "Flere skal derfor få støtte til å mestre hverdagen og bo trygt hjemme lenger."
+   ]
+  },
+  "n-tek": {
+   "source": "n-hel",
+   "statement": "Kommunedirektøren skriver at digital medisinhåndtering og annen teknologi kan frigjøre tid, men at gevinsten først kommer når arbeidsmåtene endres. Bedre verktøy for ruter skal gi mindre transport.",
+   "quotes": [
+    "Digital medisinhåndtering, digital oppfølging og trygghets- og mestringsteknologi kan gi innbyggerne større selvstendighet og frigjøre tid til dem som trenger personellbasert oppfølging. Gevinstene kommer likevel først når teknologien kombineres med endrede arbeidsprosesser, god opplæring og systematisk oppfølging.",
+    "Bedre verktøy for arbeidslister, rute- og bemanningsplanlegging skal redusere unødvendig transport"
+   ]
+  },
+  "n-samarbeid": {
+   "source": "n-pri",
+   "statement": "Namsos er vertskommune for flere tjenester i Namdalen, og det pågår samtaler om å utvide samarbeidet.",
+   "quotes": [
+    "Namsos kommune er vertskommune for flere av kommunene i Namdalen for mange interkommunale samarbeidsløsninger for ulike tjenester.",
+    "På flere områder pågår det diskusjoner om muligheter for å utvide disse samarbeidene til å dekke flere kommuner, og også om samarbeid på nye fagområder."
+   ]
+  },
+  "n-midl": {
+   "source": "n-opp",
+   "statement": "Kommunedirektørens foreløpige vurdering er at midlertidige løsninger i byggeperioden bør vare kortest mulig.",
+   "quotes": [
+    "Kommunedirektørens foreløpige vurdering er at hensyn til barnets beste, pedagogisk kvalitet, økonomi og arbeidsmiljøet for de ansatte tilsier at midlertidige løsninger for sammenslåing i byggeperioden bør bli av kortest mulig varighet."
+   ]
+  }
+ }
+}

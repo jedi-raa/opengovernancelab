@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "council",
  "written_on": "2026-12-30",
  "generated_by": {
@@ -51,10 +51,11 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Lønnsutgiftene skal ned med over tre millioner kroner i 2027 og dobbelt så mye per år fra 2028.",
+    "text": "Lønnsutgiftene skal ned med over tre millioner kroner i 2027 og dobbelt så mye per år fra 2028. Rammen til oppvekst er likevel litt høyere i 2027 enn i 2026.",
     "facts": [
      "kutt",
-     "vedtak"
+     "vedtak",
+     "ramme"
     ]
    },
    "here": {
@@ -104,7 +105,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Stryn har {pop:all:2026} innbyggere i 2026. Et høringssvar kan si hva avstandene betyr for tjenestene her.",
+    "text": "Stryn har {pop:all:2026} innbyggere i 2026. Et høringssvar kan si hva en sammenslåing ville bety her.",
     "facts": [
      "pop:all:2026",
      "nou12",
@@ -126,25 +127,26 @@
   },
   {
    "kind": "analyse",
-   "text": "Planen regner med lavere rente og hundre millioner kroner fra salg av eiendommer. Svikter ett av dem, kan det bli mindre til tjenester eller mer å låne. SSB viser at reserven var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet.",
+   "text": "Planen regner med lavere rente og hundre millioner kroner fra salg av eiendommer. Den regner også med et betydelig tilskudd fra Husbanken. Svikter noe av dette, kan det bli mindre til tjenester eller mer å låne. SSB viser at reserven var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet.",
    "facts": [
     "rente",
     "salg",
     "key:free_reserve:2025",
-    "land:free_reserve:2025"
+    "land:free_reserve:2025",
+    "husbank"
    ],
-   "title": "Planen tåler lite hvis renten eller salgene svikter"
+   "title": "Planen tåler lite hvis renten, salgene eller tilskuddet svikter"
   },
   {
    "kind": "analyse",
-   "text": "Kommunen er utsatt for flom og skred. Den svarte selv i 2026 at den ikke har øvd på å nå innbyggerne når strøm og nett er borte lenge. Brannstasjonene i Olden og Utvik får nødstrøm. Aggregat til informasjonspunkter og nødstrøm til kulturhuset står på ønskelistene i planen.",
+   "text": "Kommunedirektøren skriver at kommunen er utsatt for flom og skred. Kommunen svarte selv i 2026 at den ikke har øvd på å nå innbyggerne når strøm og nett er borte lenge. Brannstasjonene i Olden og Utvik får nødstrøm. Aggregat til informasjonspunkter og nødstrøm til kulturhuset står på ønskelistene i planen.",
    "facts": [
     "flom",
     "dsb-ku-outage-exercise",
     "brannstrom",
     "strom"
    ],
-   "title": "Beredskapen mangler øvelse og noe av nødstrømmen"
+   "title": "Noe av nødstrømmen står bare på ønskelistene"
   }
  ],
  "decisions": [
@@ -189,7 +191,7 @@
    "when": "Før byggingen starter i 2028",
    "why": {
     "kind": "analyse",
-    "text": "Omsorg 2045 øker lånebehovet når gjelden alt er over taket. SSB venter {pop:80+:2040} innbyggere på 80 år og eldre i 2040, mot {pop:80+:2026} i 2026.",
+    "text": "Byggingen er lagt inn fra 2028, og gjelden er alt over taket. SSB venter {pop:80+:2040} innbyggere på 80 år og eldre i 2040, mot {pop:80+:2026} i 2026.",
     "facts": [
      "omsorg",
      "gjeld",
@@ -201,7 +203,7 @@
    "options": [
     {
      "field": "Eiendom",
-     "title": "Bruk listen over eiendommer til å selge før dere låner",
+     "title": "Bruk listen over eiendommer til å finne flere dere kan selge",
      "gives": "Kan gi mindre lån og færre bygg å holde ved like.",
      "costs": "Prisen er usikker, og lag og bygder kan miste lokaler.",
      "facts": [
@@ -222,7 +224,7 @@
     {
      "field": "Planlegging",
      "title": "Del byggingen i trinn, med ny avgjørelse før hvert trinn",
-     "gives": "Dere kan stoppe hvis renten eller salgene svikter.",
+     "gives": "Kan gjøre det mulig å stoppe hvis renten eller salgene svikter.",
      "costs": "Det kan ta lengre tid og koste mer til sammen.",
      "facts": [
       "omsorg",
@@ -248,7 +250,7 @@
      "field": "Reiseliv",
      "title": "Toaletter og søppelhåndtering i områder med mange turister",
      "gives": "Kan gjøre det bedre for både innbyggere og gjester.",
-     "costs": "Driften må betales hvert år, også når færre skip kommer.",
+     "costs": "Driften må betales hvert år, også hvis færre skip kommer.",
      "facts": [
       "turist",
       "cruise"
@@ -304,9 +306,9 @@
   },
   "gjeld": {
    "source": "inv",
-   "statement": "Planen viser at gjelden målt mot inntektene stiger hvert år fra 2027 til 2030. I 2030 er den større enn ett års inntekter.",
+   "statement": "Planen viser at gjelden målt mot inntektene stiger hvert år fra 2027 til 2030. I 2030 er den større enn ett års inntekter. Den er over kommunens eget tak alt i budsjettet for 2026.",
    "quotes": [
-    "Tabell | KOSTRA 2022 | KOSTRA 2023 | KOSTRA 2024 | KOSTRA 2025 | Budsjett 2026 | Økplan 2027 | Økplan 2028 | Økplan 2029 | Økplan 2030\nStryn | 81,2 % | 79,8 % | 83,1 % | 81,4 % | 89,3 % | 90,0 % | 97,2 % | 101,9 % | 108,1 %\nHandlingsregel | 80,0 %"
+    "Tabell | KOSTRA 2022 | KOSTRA 2023 | KOSTRA 2024 | KOSTRA 2025 | Budsjett 2026 | Økplan 2027 | Økplan 2028 | Økplan 2029 | Økplan 2030\nStryn | 81,2 % | 79,8 % | 83,1 % | 81,4 % | 89,3 % | 90,0 % | 97,2 % | 101,9 % | 108,1 %\nHandlingsregel | 80,0 % | 80,0 %"
    ]
   },
   "rente": {
@@ -431,6 +433,21 @@
    "quotes": [
     "Kapasitet i høve handtering av tal turistar til kommunen, og spesielt i visse pressområder. Dette gjeld toalettkapasitet, søppelhandtering, villcamping og infrastruktur.",
     "Utfordringar med slitasje av stiar, som ikkje er tilrettelagt for store folkemengder."
+   ]
+  },
+  "ramme": {
+   "source": "ved",
+   "statement": "Rammen til oppvekst er litt høyere i 2027 enn i budsjettet for 2026. Fra 2028 er den lavere enn i 2027.",
+   "quotes": [
+    "Opph. budsjett 2026 | Rev. budsjett 2026 | Øk.plan 2027 | Øk.plan 2028 | Øk.plan 2029 | Øk.plan 2030",
+    "Oppvekst | 221 671 | 226 366 | 227 139 | 223 839 | 223 839 | 223 839"
+   ]
+  },
+  "husbank": {
+   "source": "utv",
+   "statement": "Planen regner med at Omsorg 2045 får et betydelig tilskudd fra Husbanken.",
+   "quotes": [
+    "Det er også teke omsyn til at vi på større investeringar innan helse og omsorg (Omsorg 2045) vil oppnå betydeleg investeringstilskot frå Husbanken."
    ]
   }
  },

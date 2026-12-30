@@ -1,5 +1,5 @@
 {
- "state": "judged",
+ "state": "read",
  "rests_on": "older",
  "council_unread": {
   "read": "kommunestyrets budsjett for 2026 og handlingsprogram 2026–2029",
@@ -8,7 +8,7 @@
  "written_on": "2026-12-30",
  "headline": {
   "kind": "analyse",
-  "text": "Stad skal velge skolestruktur mens skipstunnelen starter og planen har minus i driften.",
+  "text": "Stad skal velge skolestruktur, og planen fra 2025 har minus når skipstunnelen skal starte.",
   "facts": [
    "skole",
    "minus",
@@ -43,7 +43,8 @@
     "helse",
     "pop:80+:2030",
     "tunnel",
-    "berstad"
+    "berstad",
+    "tunnelvann"
    ]
   }
  ],
@@ -70,7 +71,7 @@
    }
   },
   {
-   "title": "Byggingen av Stad skipstunnel starter",
+   "title": "Byggingen av Stad skipstunnel skal starte",
    "when": "Tidlig i 2027",
    "status": "ventet",
    "until": null,
@@ -84,9 +85,10 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Etter utkastet til avtale med Kystverket må kommunen betale en del av nytt vannverk på Berstad.",
+    "text": "Etter avtaleutkastet i planen fra 2025 må kommunen betale en del av nytt vannverk på Berstad.",
     "facts": [
-     "berstad"
+     "berstad",
+     "tunnelvann"
     ]
    }
   },
@@ -264,10 +266,11 @@
    "when": "Før nye avtaler og lån vedtas i 2027",
    "why": {
     "kind": "analyse",
-    "text": "Kommunen skriver at lån til vann og avløp øker gjelden. Etter utkastet til avtale må kommunen betale en del av nytt vannverk på Berstad.",
+    "text": "Kommunen skriver at lån til vann og avløp øker gjelden. Etter avtaleutkastet må den betale en del av vannverket på Berstad.",
     "facts": [
      "gjeld",
-     "berstad"
+     "berstad",
+     "tunnelvann"
     ]
    },
    "options": [
@@ -306,7 +309,7 @@
  "unsure": [
   "Vi vet ikke hva kommunestyret vedtok for 2027. Møtepapirene ligger i en portal vi ikke leser med program.",
   "Vi har ikke funnet økonomirapporter etter april 2026.",
-  "Kommunen har ikke lagt fram hva hvert skolealternativ sparer.",
+  "Vi har ikke funnet tall for hva hvert skolealternativ sparer.",
   "Det er kalt inn til ekstra kommunestyremøte 6. januar 2027. Vi har ikke lest sakene."
  ],
  "own_facts": {
@@ -345,7 +348,7 @@
    "statement": "Kommunestyret sendte fem alternativer for skoler og barnehager på høring 11. desember 2026. Fristen er 5. februar 2027. Alternativene gjelder fra høsten 2028.",
    "quotes": [
     "vedtok 11.12.2026 i sak 26/156 å legge følgjande strukturar for kommunale barnehagar og grunnskular i Stad kommune ut på offentleg høyring, med høyringsfrist 05.02.2027.",
-    "Haugen skule (1-7) vert slått saman med Nordfjordeid skule frå hausten 2028.",
+    "1b. Nordfjordeid skulekrins: Haugen skule (1-7) vert slått saman med Nordfjordeid skule frå hausten 2028. Skulestad Nordfjordeid. \n3a. Stårheim skule og Stårheim barnehage vert slått saman til ei eining ved Stårheim skule frå hausten 2028. \n3b. Haugen skule og Stårheim skule vert slått saman til ei eining frå hausten 2028. Skulestad Stårheim.",
     "Flatraket skule og Flatraket barnehage vert slått saman til ei eining ved Flatraket skule frå hausten 2028."
    ]
   },
@@ -492,6 +495,14 @@
    "quotes": [
     "Det er foreløpig sagt at kommunar vil få frist fram til 2036 til å innføre sekundær reinsing."
    ]
+  },
+  "tunnelvann": {
+   "source": "tertsam",
+   "statement": "Kystverket har tatt initiativ til arbeidet med å sikre vannforsyning til skipstunnelen. Ledningen fra Berstadvatn til Berstad står på listen over teknisk infrastruktur for tunnelen.",
+   "quotes": [
+    "Kystverket som tiltakshavar har tatt initiativ til å starte opp arbeidet med å sikre vassforsyning til hovudprosjekt Stad Skipstunnel",
+    "Teknisk Infrastruktur Stad Skipstunnel / Råvasslinje frå Berstadvatn til Berstad med høgdebasseng"
+   ]
   }
  },
  "own_sources": {
@@ -565,6 +576,12 @@
    "publisher": "Kystverket",
    "title": "Kontrakt om bygging av Stad skipstunnel (på engelsk)",
    "url": "https://www.kystverket.no/en/news/contract-signed-for-construction-of-the-stad-ship-tunnel/",
+   "read_on": "2026-12-30"
+  },
+  "tertsam": {
+   "publisher": "Stad kommune",
+   "title": "Økonomi- og tjenesterapport, 1. tertial 2026: samfunns- og næringsutvikling",
+   "url": "https://pub.framsikt.net/2026/stad/mr-202604-okonomi_og_tenesterapport_1_tertial_2026#/generic/summary/dca7fb4b-1790-4442-ab53-599a74f32481-cn",
    "read_on": "2026-12-30"
   }
  }

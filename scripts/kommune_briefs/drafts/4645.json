@@ -1,5 +1,5 @@
 {
- "state": "read",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "formannskapets framlegg til budsjett for 2027 og økonomiplan 2027–2030",
@@ -157,11 +157,12 @@
    "when": "Før budsjettet for 2028",
    "why": {
     "kind": "analyse",
-    "text": "Kommunen venter ikke å nå målet for fondet før i 2030. Kommunestyret har vedtatt at netto lånegjeld ikke skal øke. I tabellen øker den langsiktige gjelden hvert år. Avklar om det bryter med vedtaket.",
+    "text": "Kommunen venter ikke å nå målet for fondet før i 2030. Kommunestyret har vedtatt at netto lånegjeld ikke skal øke. I tabellen øker den langsiktige gjelden hvert år. Avklar om det bryter med vedtaket. Gjelden er over kommunens grense i alle planårene. Men tabellen tar med startlån, vann og avløp, så sammenligningen blir ikke riktig, skriver kommunen.",
     "facts": [
      "fmal",
      "gjeld",
-     "mal"
+     "mal",
+     "tak"
     ]
    },
    "options": [
@@ -262,9 +263,7 @@
  ],
  "unsure": [
   "Vi fant ikke kommunestyrets vedtak fra 16. desember 2026 på kommunens nyhetssider. Forslaget kan være endret.",
-  "Forslaget bygger på statsbudsjettforslaget fra oktober. Stortingets senere endringer er ikke med.",
-  "Vi vet ikke om en ny ordning for ledelse av brannvesenet er på plass.",
-  "Statsforvalterens side om Askvoll er stengt for programmer."
+  "Forslaget bygger på statsbudsjettforslaget fra oktober. Stortingets senere endringer er ikke med."
  ],
  "own_facts": {
   "mote": {
@@ -434,6 +433,15 @@
    "quotes": [
     "Ikkje prioriterte tiltak Beløp i 1000 Prioritet Endringskode Økonomiplan 2027 Økonomiplan 2028 Økonomiplan 2029 Økonomiplan 2030",
     "211/213 - Midlar til å ha full opningstid i SFO og fritidstilbod Lenke åpnes i Sprettoppvindu 1 Nytt tiltak 125 270 270 270"
+   ]
+  },
+  "tak": {
+   "source": "utv",
+   "statement": "Kommunens egen tabell viser netto lånegjeld over kommunens egen grense i alle årene fra 2027 til 2030. Kommunen skriver at startlån, vann og avløp er regnet med, slik at sammenligningen ikke blir riktig.",
+   "quotes": [
+    "For lånegjeld syner tabellane gjeldsgrad inkludert Startlån og VA, slik at samanlikningane ikkje vert rette.",
+    "Tabell | KOSTRA 2022 | KOSTRA 2023 | KOSTRA 2024 | KOSTRA 2025 | Budsjett 2026 | Økplan 2027 | Økplan 2028 | Økplan 2029 | Økplan 2030\nAskvoll | 89,4 % | 87,8 % | 83,5 % | 84,7 % | 88,9 % | 93,9 % | 92,3 % | 97,1 % | 92,6 %\nHandlingsregel | 82,3 % | 82,3 % | 82,3 % | 82,3 % | 82,3 % | 82,3 % | 82,3 % | 82,3 % | 82,3 %",
+    "Netto lånegjeld i % av brutto driftsinntekter | 82,3 % | 93,9 % | 92,6 %"
    ]
   }
  },

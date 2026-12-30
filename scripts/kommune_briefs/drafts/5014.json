@@ -1,0 +1,492 @@
+{
+ "state": "unread",
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "formannskapets forslag til økonomi- og handlingsprogram for 2027–2030",
+  "dated": "2026-11-10"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Frøya planlegger store bygg før kostnadene er kjent. Gjelden er over kommunens egen grense.",
+  "facts": [
+   "f-kost",
+   "f-gjeld"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunen vil bygge skole, barnehager og boliger. Kommunedirektøren skrev at de totale kostnadene ikke var kjent, og at det derfor ikke var klart hvordan byggene skal betales.",
+   "facts": [
+    "f-bygg",
+    "f-kost"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "SSB viser både stor buffer og høy gjeld i 2025. Disposisjonsfondet, altså sparepenger, var på {key:free_reserve:2025} prosent av inntektene og netto lånegjeld på {key:net_loan_debt:2025} prosent. I forslaget er gjelden langt over kommunens egen grense både i 2027 og 2030.",
+   "facts": [
+    "key:free_reserve:2025",
+    "key:net_loan_debt:2025",
+    "f-gjeld"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Omstillingen av driften har gått saktere enn planlagt. Kommunen vurderer ikke lenger hele innsparingen som realistisk innen fristen. SSB venter samtidig {diff:80+:2026:2030} flere innbyggere på 80 år og eldre i 2030.",
+   "facts": [
+    "f-sakte",
+    "f-robust",
+    "diff:80+:2026:2030"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Flere bygg er planlagt startet i 2027",
+   "when": "2027 til 2030",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Planen har byggestart i 2027 for Nabeita skole, Nesset barnehage, Øvergården og nye boliger i Fredagsvika. Pengene til Øvergården skal opp i kommunestyret i februar 2027 og boligene i mai.",
+    "facts": [
+     "f-bygg",
+     "f-saker"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "I forslaget er byggene ført opp med lån, i tillegg til penger som er satt av fra fondet før. Kommunedirektøren varslet at det vil bli endret når kostnadene er kjent.",
+    "facts": [
+     "f-laan"
+    ]
+   }
+  },
+  {
+   "title": "Mindre fra havbruk, mer fra staten og skatt",
+   "when": "2027",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Inntektene fra eiendomsskatt, produksjonsavgift og havbruk er til sammen budsjettert med langt under halvparten av beløpet i 2026. Skatt og rammetilskudd er budsjettert med over åtti millioner kroner mer.",
+    "facts": [
+     "f-havbruk",
+     "f-frie"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Inntektene svinger mye fra år til år i planen. Et godt år sier derfor lite om hva kommunen kan bære hvert år.",
+    "facts": [
+     "f-sving"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-03",
+   "fact": {
+    "kind": "fakta",
+    "text": "Utvalget bak NOU 2026: 12 mener at små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg. Legevakt foreslås flyttet til spesialisthelsetjenesten.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Frøya vokser og samarbeider med Hitra om flere helsetjenester. Den erfaringen kan dere bruke i svaret.",
+    "facts": [
+     "f-vekst",
+     "f-hitra"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Rammen til helse faller mens tallet på eldre øker",
+   "kind": "analyse",
+   "text": "Rammen til helse og mestring er klart lavere i 2029 og 2030 enn i 2027 i forslaget. SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} til {pop:80+:2030} i 2030 og {pop:80+:2040} i 2040.",
+   "facts": [
+    "f-helse",
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "pop:80+:2040"
+   ]
+  },
+  {
+   "title": "Veksten trenger boliger",
+   "kind": "analyse",
+   "text": "SSB venter {diff:19-66:2026:2030} flere innbyggere fra 19 til 66 år i 2030. Kommunedirektøren skriver at mangel på boliger begrenser rekrutteringen til både kommunen og næringslivet.",
+   "facts": [
+    "diff:19-66:2026:2030",
+    "f-bolig"
+   ]
+  },
+  {
+   "title": "Vannet er en regning som ikke er regnet ut",
+   "kind": "analyse",
+   "text": "Kommunen varslet i desember 2026 om humus i ledningsnettet i øvre sone Dyrvik-Sistranda. SSB viser at vannledningene fornyes saktere enn i landet. Vannbehandlingsanlegget har et etterslep på vedlikehold, og kommunen har ikke anslått hva det koster.",
+   "facts": [
+    "f-humus",
+    "f-vann",
+    "vannror"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan skal byggene betales?",
+   "when": "Februar 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren vil se på fond og framtidige overskudd som betaling når kostnadene er kjent. De første valgene om penger kommer før alle anbud er inne.",
+    "facts": [
+     "f-kilder",
+     "f-saker"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Bruk mer av fondet og lån mindre",
+     "gives": "Kan dempe rente og avdrag i mange år.",
+     "costs": "Bufferen blir mindre når inntektene svinger.",
+     "facts": [
+      "f-kilder",
+      "f-sving"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Bestem rekkefølgen, og hva som venter hvis prisen blir for høy",
+     "gives": "Kan gjøre valget lettere når anbudene kommer.",
+     "costs": "Noen må vente på et bygg de trenger.",
+     "facts": [
+      "f-saker"
+     ]
+    },
+    {
+     "field": "Drift",
+     "title": "Regn ut hva hvert bygg koster å drive før dere sier ja",
+     "gives": "Kan vise om driften tåler byggene.",
+     "costs": "Tar tid, og byggestart kan bli utsatt.",
+     "facts": [
+      "f-kost",
+      "f-robust"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal omstillingen bli mer realistisk?",
+   "when": "I løpet av 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren vil gå gjennom omstillingsprogrammet på nytt i 2027 og si tydeligere hvor det skal gjøres noe.",
+    "facts": [
+     "f-nyrobust"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Prøv KI i plan- og byggesaker, slik formannskapet vil ha vurdert",
+     "gives": "Kan gi raskere svar.",
+     "costs": "Fagfolk må kontrollere svarene, og feil kan ramme søkere.",
+     "facts": [
+      "f-plan"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Lag felles plankontor med Hitra og eventuelt Heim",
+     "gives": "Kan gjøre små fagmiljøer mindre sårbare.",
+     "costs": "Dere styrer mindre alene, og gebyrene må samordnes.",
+     "facts": [
+      "f-plan"
+     ]
+    },
+    {
+     "field": "Organisering",
+     "title": "Velg få områder der kostnaden er høyest, og lær av andre kommuner",
+     "gives": "Kan gi varig lavere utgifter.",
+     "costs": "Ansatte får nye arbeidsmåter, og noen tilbud kan bli mindre.",
+     "facts": [
+      "f-laere"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvor skal nye innbyggere bo?",
+   "when": "Før påske 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Formannskapet venter en sak om boliger før påske 2027. Kommunen vil også legge fram en boligplan i 2027.",
+    "facts": [
+     "f-paaske",
+     "f-boligplan"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bolig",
+     "title": "Start med leie til eie for dem som mangler egenkapital",
+     "gives": "Kan hjelpe folk som arbeider på Frøya til å bli.",
+     "costs": "Kommunen tar en risiko hvis prisene faller.",
+     "facts": [
+      "f-paaske"
+     ]
+    },
+    {
+     "field": "Næring",
+     "title": "Be bedriftene være med på å bygge",
+     "gives": "Kan gi flere boliger uten mer kommunal gjeld.",
+     "costs": "Bedriftene kan få mer å si om hvem som får bolig.",
+     "facts": [
+      "f-bolig",
+      "f-gjeld"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke funnet kommunestyrets vedtak. Budsjettet skulle behandles 15. desember 2026. Teksten bygger på formannskapets forslag, der mye av teksten er kommunedirektørens.",
+  "Pengene til Nabeita og Nesset skulle også behandles 15. desember 2026. Vi vet ikke hva kommunestyret bestemte.",
+  "Forslaget bygger på statsbudsjettet fra oktober. Stortinget vedtok senere et noe høyere rammetilskudd.",
+  "Tekst og tabeller i forslaget har ulike tall for lån og investeringer i 2027. Vi har derfor ikke brukt dem."
+ ],
+ "own_sources": {
+  "f-inv": {
+   "publisher": "Frøya kommune",
+   "title": "Økonomi- og handlingsprogram 2027–2030, forslag, investeringer",
+   "url": "https://pub.framsikt.net/2027/froya/bm-2027-hp2730froya#/generic/summary/investmentplan",
+   "read_on": "2026-12-30"
+  },
+  "f-regel": {
+   "publisher": "Frøya kommune",
+   "title": "Økonomi- og handlingsprogram 2027–2030, forslag, økonomiske handlingsregler",
+   "url": "https://pub.framsikt.net/2027/froya/bm-2027-hp2730froya#/generic/summary/prfrev",
+   "read_on": "2026-12-30"
+  },
+  "f-rob": {
+   "publisher": "Frøya kommune",
+   "title": "Økonomi- og handlingsprogram 2027–2030, forslag, Robust 2026",
+   "url": "https://pub.framsikt.net/2027/froya/bm-2027-hp2730froya#/generic/summary/bbb3391a-3529-4e6b-83b0-f39808321472-cn",
+   "read_on": "2026-12-30"
+  },
+  "f-ord": {
+   "publisher": "Frøya kommune",
+   "title": "Økonomi- og handlingsprogram 2027–2030, forslag, kommunedirektørens forord",
+   "url": "https://pub.framsikt.net/2027/froya/bm-2027-hp2730froya#/generic/summary/d640f8cb-1432-47b5-a77e-f3d22aab39af-cn",
+   "read_on": "2026-12-30"
+  },
+  "f-tall": {
+   "publisher": "Frøya kommune",
+   "title": "Økonomi- og handlingsprogram 2027–2030, forslag, hovedtallene",
+   "url": "https://pub.framsikt.net/2027/froya/bm-2027-hp2730froya#/generic/summary/budsum",
+   "read_on": "2026-12-30"
+  },
+  "f-hel": {
+   "publisher": "Frøya kommune",
+   "title": "Økonomi- og handlingsprogram 2027–2030, forslag, helse og mestring",
+   "url": "https://pub.framsikt.net/2027/froya/bm-2027-hp2730froya#/budsa/orgstructuremain/3",
+   "read_on": "2026-12-30"
+  },
+  "f-tek": {
+   "publisher": "Frøya kommune",
+   "title": "Økonomi- og handlingsprogram 2027–2030, forslag, samfunn og teknikk",
+   "url": "https://pub.framsikt.net/2027/froya/bm-2027-hp2730froya#/budsa/orgstructuremain/5",
+   "read_on": "2026-12-30"
+  },
+  "f-fsk": {
+   "publisher": "Frøya kommune",
+   "title": "Formannskapets behandling av økonomi- og handlingsprogram 2027–2030, november 2026",
+   "url": "https://pub.framsikt.net/2027/froya/bm-2027-hp2730froya#/generic/summary/budprp",
+   "read_on": "2026-12-30"
+  },
+  "f-varsel": {
+   "publisher": "Frøya kommune",
+   "title": "Varsel til abonnenter øvre sone Dyrvik-Sistranda",
+   "url": "https://www.froya.kommune.no/aktuelt/varsel-til-abonnenter-ovre-sone-dyrvik-sistranda.21888.aspx",
+   "read_on": "2026-12-30"
+  }
+ },
+ "own_facts": {
+  "f-kost": {
+   "source": "f-inv",
+   "statement": "Kommunedirektøren skrev at de totale kostnadene for byggene ikke var kjent, og at finansieringen skal vurderes når de er det.",
+   "quotes": [
+    "Vi har per i dag ikke gode nok forutsetninger for å gjøre en vurdering, da vi ikke vet de totale kostnadene. Når vi har det på plass, planlegges det for en helhetlig prosess, der det skal gjøres en vurdering av hvordan investeringene skal finansieres."
+   ]
+  },
+  "f-gjeld": {
+   "source": "f-regel",
+   "statement": "Kommunens mål er en netto lånegjeld på høyst nitti prosent av inntektene. Forslaget gir langt mer både i 2027 og 2030.",
+   "quotes": [
+    "Indikatornavn | Målsetting | Økonomiplan 2027 | Økonomiplan 2030",
+    "Netto lånegjeld i % av brutto driftsinntekter | 90,0 % | 147,2 % | 137,1 %"
+   ]
+  },
+  "f-bygg": {
+   "source": "f-inv",
+   "statement": "Planen har byggestart i 2027 for Nesset barnehage, Nabeita skole, boliger i Fredagsvika og Øvergården. Nabeita barnehage følger i 2029.",
+   "quotes": [
+    "Nesset barnehage - med byggestart 2027 og ferdigstillelse: 2028 Nabeita skole - med byggestart 2027 og ferdigstillelse: 2029 Nabeita barnehage - med byggestart 2029 og ferdigstillelse 2030 ROP-boliger - Fredagsvika - med byggestart 2027 og ferdigstillelse 2029 Øvergården - med byggestart 2027 og ferdigstillelse 2028"
+   ]
+  },
+  "f-saker": {
+   "source": "f-inv",
+   "statement": "Finansieringen av Øvergården skal til kommunestyret i februar 2027, og boligene i Fredagsvika i mai 2027. Anbudsfristen for boligene er i april 2027.",
+   "quotes": [
+    "Øvergården - Tilbudsfrist 04.12.2026 - planlagt godkjenning av reguleringsplan februar 2027 - finansieringssak i KST februar 2027 - planlagt oppstart mars 2027",
+    "ROP-boliger - Tilbudsfrist april 2027 - planlagt godkjenning av reguleringsplan februar 2027 - finansieringssak i KST mai 2027 - planlagt oppstart august 2027"
+   ]
+  },
+  "f-laan": {
+   "source": "f-inv",
+   "statement": "Byggene er ført opp med lån i tillegg til penger som tidligere er satt av fra disposisjonsfondet. Dette vil bli endret.",
+   "quotes": [
+    "Derfor er samtlige investeringer i økonomiplanperioden er lagt inn med kun låneopptak, i tillegg til tidligere finansiering fra disposisjonsfondet. Det vil bli endret."
+   ]
+  },
+  "f-kilder": {
+   "source": "f-inv",
+   "statement": "Disposisjonsfond, framtidige overskudd og fonderte midler skal vurderes som finansiering av byggene.",
+   "quotes": [
+    "Det som skal vurderes som finansieringskilder er disposisjonsfond, fremtidige overskudd og fonderte midler."
+   ]
+  },
+  "f-robust": {
+   "source": "f-rob",
+   "statement": "Kommunen vurderer det ikke som realistisk å gjennomføre innsparingene i omstillingsprogrammet i det omfanget og den tiden som var planlagt.",
+   "quotes": [
+    "Samtidig er det viktig å understreke at det ikke vurderes som realistisk å gjennomføre innsparingene i det omfanget og innenfor den tidsrammen som er lagt til grunn i Robust-26."
+   ]
+  },
+  "f-sakte": {
+   "source": "f-rob",
+   "statement": "Innsparingene er ikke gjennomført i den takten og det omfanget som ble planlagt i 2024.",
+   "quotes": [
+    "de planlagte innsparingstiltakene har ikke organisasjonen klart i den takt og omfatning som ble planlagt i 2024."
+   ]
+  },
+  "f-nyrobust": {
+   "source": "f-ord",
+   "statement": "Kommunedirektøren vil gå gjennom omstillingsprogrammet på nytt i 2027 og være mer konkret.",
+   "quotes": [
+    "I 2027 vil vi gå gjennom Robust på nytt, og være mer spesifikk på hvor vi vi vil foreslå tiltak."
+   ]
+  },
+  "f-laere": {
+   "source": "f-rob",
+   "statement": "Kommunen skriver at den på mange områder har klart høyere kostnader enn lignende kommuner, og vil finne ut hvordan andre driver rimeligere.",
+   "quotes": [
+    "at Frøya kommune på mange områder har vesentlig høyere kostnader enn sammenlignbare kommuner med tilsvarende tjenesteyting.",
+    "men også tar rede på hvorfor og hvordan de har en fungerende drift med lavere kostnader."
+   ]
+  },
+  "f-havbruk": {
+   "source": "f-tall",
+   "statement": "Eiendomsskatt, produksjonsavgift og havbruksmidler er til sammen budsjettert langt lavere i 2027 enn i 2026.",
+   "quotes": [
+    "Inntekter fra eiendomsskatt, produksjonsavgift og havbruksmidler er budsjettert med 83,8 millioner kroner, mot 210,6 millioner kroner i 2026."
+   ]
+  },
+  "f-frie": {
+   "source": "f-tall",
+   "statement": "Skatt og rammetilskudd er budsjettert med over åtti millioner kroner mer i 2027 enn i budsjettet for 2026.",
+   "quotes": [
+    "Budsjettet for 2027 anslår frie inntekter til 605,4 millioner kroner, fordelt på 240,3 millioner i rammeoverføring og 365,1 millioner fra skatt. Dette er 83,1 millioner kroner eller 15,9% høyere enn budsjettert i 2026."
+   ]
+  },
+  "f-sving": {
+   "source": "f-tall",
+   "statement": "Posten for andre generelle driftsinntekter går kraftig opp og ned fra år til år i planen.",
+   "quotes": [
+    "Beløp i 1000 | Regnskap 2025 | Oppr. bud. i fjor 2026 | Rev. bud. i fjor 2026 | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Andre generelle driftsinntekter | -49 686 | -189 600 | -189 600 | -62 549 | -151 799 | -66 349 | -197 349"
+   ]
+  },
+  "f-vekst": {
+   "source": "f-ord",
+   "statement": "Frøya har passert et innbyggertall over SSBs framskrivinger og vokser.",
+   "quotes": [
+    "Frøya kommune har nå rundet 5800 innbyggere, og ligger med dette godt over SSB sine prognoser"
+   ]
+  },
+  "f-hitra": {
+   "source": "f-hel",
+   "statement": "Frøya samarbeider med Hitra om barnevern, jordmor, oppfølging i rus og psykisk helse, og NAV.",
+   "quotes": [
+    "Med Hitra: Barnevernstjeneste, jordmor, oppfølgingstjeneste rus/psykisk helse og NAV."
+   ]
+  },
+  "f-helse": {
+   "source": "f-hel",
+   "statement": "Rammen til helse og mestring er lavere i 2029 og 2030 enn i 2027 i forslaget.",
+   "quotes": [
+    "Beløp i 1000 Beskrivelse tiltak | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Ramme 2027-2030 | 243 995 | 238 775 | 221 119 | 221 119"
+   ]
+  },
+  "f-bolig": {
+   "source": "f-ord",
+   "statement": "Kommunedirektøren skriver at tilgangen på bolig begrenser rekrutteringen til kommunen og næringslivet.",
+   "quotes": [
+    "Tilgangen på bolig er en begrensende faktor for rekruttering både til Frøya kommune og til resten av næringslivet her."
+   ]
+  },
+  "f-boligplan": {
+   "source": "f-ord",
+   "statement": "En boligplan og en boligsosial plan skal legges fram i 2027.",
+   "quotes": [
+    "I planstrategien står det at det både skal lages en boligplan og en boligsosial plan. Dette vil sees i sammenheng, og legges fram i 2027."
+   ]
+  },
+  "f-paaske": {
+   "source": "f-fsk",
+   "statement": "Formannskapet ba om fortgang i boligtiltak som leie til eie, og venter en sak før påske 2027.",
+   "quotes": [
+    "Kommunedirektøren bes - igjen - om å sette fortgang på boligsosiale prosjekter som leie til eie, samt andre aktuelle tiltak. Det forventes politisk sak til behandling før påske 2027."
+   ]
+  },
+  "f-plan": {
+   "source": "f-fsk",
+   "statement": "Formannskapet ba om en utredning av felles plankontor med Hitra og eventuelt Heim innen utgangen av første halvår 2027. Den skal også se på KI i saksbehandlingen og samordnede gebyrer.",
+   "quotes": [
+    "utreder mulighetene for felles plankontor mellom Hitra og Frøya og eventuelt Heim kommuner og fremmer sak for politisk behandling om dette innen utgangen av første halvår 2027.",
+    "Hvordan kan AI på sikt inkluderes i saksbehandlingen for å effektivisere deler av tjenesten Budsjett med harmoniserte gebyrer for brukerne i deltakerkommunene."
+   ]
+  },
+  "f-humus": {
+   "source": "f-varsel",
+   "statement": "Kommunen varslet 24. desember 2026 om humus i ledningsnettet for abonnenter i øvre sone Dyrvik-Sistranda. Kommunen skriver at vannet fra renseanlegget er bra.",
+   "quotes": [
+    "Vi har dessverre noe humus-slipp i rørnettet igjen",
+    "Vi har over tid registrert at vannkvaliteten fra vannrenseanlegget er bra, men opplever dessverre at det fortsatt er noe humus igjen i ledningsnettet",
+    "Sist endret 24.12.2026 10:58"
+   ]
+  },
+  "f-vann": {
+   "source": "f-tek",
+   "statement": "Vannbehandlingsanlegget har et etterslep på vedlikehold, og kostnaden er ikke anslått.",
+   "quotes": [
+    "Vannbehandlingsanlegget på Kjerkdalsvatnet har et etterslep på vedlikehold og må prioriteres i perioden.",
+    "Det er for tidlig å anslå kostnader her og vil komme som en egen sak."
+   ]
+  }
+ }
+}
