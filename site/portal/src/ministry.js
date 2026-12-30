@@ -125,9 +125,9 @@ function hearingsPart(name, documents, body, now = Date.now()) {
     rows.length > SHOWN ? folded("Vis " + number(rows.length - SHOWN) + " til", el("ul", { class: "list" }, rows.slice(SHOWN).map(h => hearingItem(h, now)))) : null] : null;
   return el("section", {}, heading("horinger", "Høringer med åpen frist"),
     dated ? [el("h3", {}, "Sendt ut av departementet"), el("p", {}, own.length ? "Departementet har " + hearingCount(own.length) + " som " + (own.length === 1 ? "er åpen" : "er åpne") + " for svar. Den første fristen er " + day(hearingEnd(own[0])) + " (" + daysLeft(hearingEnd(own[0]), now) + ")." : "Vi fant ingen høringer fra dette departementet med åpen frist."), list(own)] : null,
-    el("h3", {}, dated ? "Andre høringer som nevner en lov under departementet" : "Høringer som nevner en lov under departementet"),
-    el("p", {}, others.length || fed.length ? [dated ? "Fra Stortinget eller andre departementer. " : null, "Lovdata oppgir dette departementet for loven. Et program har funnet lovens navn i tittelen eller omtalen. Det kan ta feil. ", notReviewed()]
-      : "Vi fant ingen åpne høringer " + (dated ? "fra Stortinget eller andre departementer" : "i Stortinget") + " som nevner en lov der Lovdata oppgir dette departementet."),
+    el("h3", {}, dated ? "Andre høringer som nevner en lov eller forskrift under departementet" : "Høringer som nevner en lov eller forskrift under departementet"),
+    el("p", {}, others.length || fed.length ? [dated ? "Fra Stortinget eller andre departementer. " : null, "Lovdata oppgir dette departementet for loven eller forskriften. Et program har funnet navnet i tittelen eller omtalen. Det kan ta feil. ", notReviewed()]
+      : "Vi fant ingen åpne høringer " + (dated ? "fra Stortinget eller andre departementer" : "i Stortinget") + " som nevner en lov eller forskrift der Lovdata oppgir dette departementet."),
     list(others), undatedFold(fed, now), readNotes(body), el("p", { class: "go" }, link("horinger", "Se alle høringene")));
 }
 // Set in after the page is drawn, so that the page does not wait for the list or fall with it.
