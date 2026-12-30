@@ -24,6 +24,7 @@ SERVICES = [
     ["Åpen barnehage", "Barnehage", "kommune", [], "aapen-barnehage", "Et sted der barn og voksne kan leke og møte andre uten å ha fast barnehageplass.",
      "Barn under skolealder sammen med foreldre eller andre voksne"],
     ["Plass i barnehage", "Barnehage", "kommune", [], "barnehageplass", "", "Barn fra ett år til skolestart"],
+    ["Grunnskoleopplæring", "Skole og SFO", "kommune", [], "grunnskoleopplaering", "", "Barn og unge fra det året de fyller seks til de har fullført 10. trinn"],
     ["Dispensasjon fra krav til bemanning i barnehage", "Barnehage", "kommune", [], "dispensasjon-fra-bemanningskrav-i-barnehage", "", "Barnehageeiere"],
     ["Behandling av byggesøknader", "Plan, bygg og eiendom", "kommune", [], "byggesaksbehandling", "",
      "Den som søker om tillatelse til et tiltak etter plan- og bygningsloven, for eksempel å bygge, rive, endre bruk eller dele en eiendom"],
@@ -101,8 +102,22 @@ def test_a_compound_with_plass_needs_the_plass_too():
     assert "Plass i barnehage" in found and "Dispensasjon fra krav til bemanning i barnehage" not in found, "a barnehageplass is not every barnehage"
 
 
+def test_a_nynorsk_word_is_met_by_whole_words_as_on_the_portal():
+    found = _search("skule")["found"]
+    assert "Grunnskoleopplæring" in found
+    assert "Plass i barnehage" not in found and "Åpen barnehage" not in found, "skole is not skolestart or skolealder"
+
+
+def test_the_program_s_own_rules_are_no_list_hit():
+    assert _search("barnehagelova")["said"] == [] and _search("sykehjemsplass")["said"] == []
+
+
 def test_the_page_names_the_words_the_list_of_ai_linked_and_no_other():
     assert _search("hjemmehjelp")["said"] == ["hjemmehjelp"]
+    # The nynorsk words are the AI list too (ALSO_WRITTEN), so a row they find carries the mark, as on the portal (QA on #1443)
+    for q in ("sjukeheim", "sjukeheimen", "skule"):
+        got = _search(q)
+        assert got["found"] and got["said"] == [q], q
     assert _search("barnehageplass")["said"] == [], "found by its own letters"
     assert _search("sykehjemsplass")["said"] == [], "found by the word sykehjem and the ending plass"
 
@@ -145,3 +160,5 @@ def test_an_empty_table_offers_the_portals_search_and_the_list_is_marked_as_ai()
     assert 'out(P + "search/alt/" + encodeURIComponent(S.q), "Søk etter «" + S.q + "» i hele portalen")' in table
     assert '" til rader som heter noe annet, med en liste over hverdagsord laget av KI i " +' in table
     assert 'new Date(WORD_LISTS.written_on).toLocaleDateString("nb-NO", { month: "long", year: "numeric" }) +' in table
+    line = table[table.index('" Søket koblet "'):]
+    assert line.index('". Ikke validert.",') < line.index("]"), "the line says it is not validated"

@@ -650,17 +650,21 @@ const TITLES = { of: null, asked: 0 },
     return (EN ? [...L, ...L.map(asShown)] : L).join("\n").toLowerCase();
   },
   /* A word is met by its letters; by a word of the row with an ending the portal's search knows (ENDING in portal/words.js), where an ending that is a word of its
-     own must stand in the row too (sykehjemsplass is sykehjem and plass, so "Plass i sykehjem"); in bokmål for a nynorsk word (barnehagelova, sjukeheim); or
-     through the portal's list of everyday words for a service that is named something else (hjemmehjelp, byggesak). That list is a draft by AI, and the page
-     says so where it found a row (viaList). */
-  bokmal = (w) => ALSO_WRITTEN[w] || w.replace(/lova$/, "loven").replace(/forskrifta$/, "forskriften"),
+     own must stand in the row too (sykehjemsplass is sykehjem and plass, so "Plass i sykehjem"); or as a nynorsk law's name in bokmål (barnehagelova). Those
+     are the program's own rules. The portal's lists (portal/words.js) are a draft by AI: a nynorsk word in bokmål (sjukeheim, skule), met by a whole word of
+     the row as the portal meets it, and everyday words for a service named something else (hjemmehjelp, byggesak). A row one of them found counts as a list
+     hit (2), and the page says so with the AI mark (viaList), as the portal's readAs does. */
+  lawForm = (w) => w.replace(/lova$/, "loven").replace(/forskrifta$/, "forskriften"),
   joined = (b, x, t) => {
     const tail = /^s?(lov|plass)/.exec(b.slice(x.length));
     return isWord(b, x) && (!tail || t.includes(tail[1]));
   },
   meetsIn = (w, t, name) => {
-    const b = bokmal(w);
-    if (t.includes(w) || t.includes(b) || (b.length >= 7 && t.split(/[^\p{L}\p{N}]+/u).some((x) => joined(b, x, t)))) return 1;
+    const b = lawForm(w),
+      words = t.split(/[^\p{L}\p{N}]+/u);
+    if (t.includes(w) || t.includes(b) || (b.length >= 7 && words.some((x) => joined(b, x, t)))) return 1;
+    const a = ALSO_WRITTEN[w];
+    if (a && words.some((x) => x === a || joined(a, x, t))) return 2;
     const line = lineOf(w) || SAME_STATE_SERVICE.find(([said]) => said.includes(w));
     return line && line[1].some((s) => name.startsWith(s) || name.includes(" " + s)) ? 2 : 0;
   },

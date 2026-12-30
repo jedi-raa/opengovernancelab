@@ -94,7 +94,9 @@ def test_what_ai_made_says_so_in_words_with_the_model_and_the_date():
     assert "own = I.map((i) => A.cols[i]).filter((c) => c.ki === 2)" in table
     assert "kws = I.map((i) => A.cols[i]).filter((c) => c.ki === 1 && c.kw)" in table and '...kws.flatMap((c) => ["Merket ", kim(), ": " + c.h + ", " + c.kw() + " "]),' in table
     assert table.count('$("kin").hidden') == 1 and '$("kin").hidden = !(kis.length || prs.length || air || own.length || kws.length || said.length);' in table
-    assert '" Søket koblet " + said.map((w) => "«" + w + "»").join(" og ") +' in table, "the words the AI word list linked (issue #1302)"
+    linked = '" Søket koblet " + said.map((w) => "«" + w + "»").join(" og ") + " til rader som heter noe annet, med en liste over hverdagsord laget av KI i " + ' \
+        'new Date(WORD_LISTS.written_on).toLocaleDateString("nb-NO", { month: "long", year: "numeric" }) + ". Ikke validert.",'
+    assert linked in table, "the words the AI word list linked, with the mark (issue #1302)"
     assert '". Laget eller koblet av KI (" + MIXED + ", " + WHEN + "). Ikke validert. "' in table
     assert '": funnet av et program. Ikke validert."' in table
     assert not [name for name, text in code.items() if name != "tabell.js" and '"kin"' in text]
