@@ -4,6 +4,9 @@
 "generated_on": "2026-12-29",
 "review_status": "unreviewed",
 "text": {
+"Gjelder ikke ennå: ": "Not in force yet: ",
+"Vedtatt, gjelder ikke ennå: ": "Adopted, not in force yet: ",
+"Dagene er ulike, se «Det som kommer».": "The days differ, see “What is coming”.",
 "KI har valgt regnemåten: hver alder bruker det samme som i hele landet i dag, og én koster det samme som i snitt i hele landet.": "AI has chosen the method: each age uses the same as in the whole country today, and one person costs the same as the national average.",
 ", regnet ut fra tall for hele landet": ", reckoned from figures for the whole country",
 "Dette er ikke kommunens regnskap. ": "These are not the municipality's accounts. ",
@@ -3252,7 +3255,7 @@
 "Nye regler": "New rules",
 "Nye tiltak": "New measures",
 "Nyeste først": "Newest first",
-"Nyeste først. Endringene er lest fra notene under hver paragraf hos Lovdata. Gamle ordlyder er ikke i de åpne filene.": "Newest first. The changes are read from the notes under each section at Lovdata. Old wordings are not in the open files.",
+"Nyeste først. Datoen over hver endring er dagen den ble vedtatt. Når den begynner å gjelde, står under, der dataene sier det. Endringene er lest fra notene under hver paragraf hos Lovdata. Gamle ordlyder er ikke i de åpne filene.": "Newest first. The date above each change is the day it was adopted. When it takes effect is shown below, where the data says so. The changes are read from the notes under each section at Lovdata. Old wordings are not in the open files.",
 "Nyeste først. Trykk for å lese dem hos Lovdata.": "Newest first. Press to read them at Lovdata.",
 "Nytt": "New",
 "Nytt i {Y}": "New in {Y}",
