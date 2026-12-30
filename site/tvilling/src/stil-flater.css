@@ -2484,12 +2484,6 @@ td .kib {
   }
 }
 @media (max-width: 760px) {
-  #top .tr {
-    position: sticky;
-    right: -14px;
-    padding: 0 10px 0 6px;
-    background: light-dark(#1f2f44, #0d1c34);
-  }
   #top .tr span {
     display: none;
   }
