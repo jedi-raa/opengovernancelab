@@ -148,7 +148,7 @@ YEARS = {
     "rader.js": set(),
     "trykk.js": set(),
     "hvem-hvor.js": set(),
-    "vindu-ramme.js": set(),
+    "vindu-ramme.js": set(), "tilbake.js": set(),
     "folk.js": set(),
     "pyramide.js": set(),
     # the days AI found the faults, wrote the drafts and made the assumptions, and the year the climate act counts cuts in emissions from
