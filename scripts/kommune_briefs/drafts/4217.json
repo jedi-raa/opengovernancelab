@@ -1,0 +1,466 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "kommunedirektørens forslag til budsjett for 2027",
+  "dated": "2026-11-12"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Åmli kan ha brukt det meste av fondet før 2027, og Kilandsfoss trenger mer penger.",
+  "facts": [
+   "fond",
+   "kiland"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "I kommunedirektørens forslag er både resultatet og de frie sparepengene under kommunens egne mål i 2027.",
+   "facts": [
+    "resultat",
+    "fond",
+    "fondmal"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Helse og omsorg har brukt mer enn budsjettet i flere år, og SSB venter mange flere eldre.",
+   "facts": [
+    "hobudsjett",
+    "pop:80+:2026",
+    "pop:80+:2030"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "I 2027 må dere velge hvordan sjukeheimen skal bygges om, hvordan fondet skal bygges opp, og hvordan avløpet i Åmli sentrum skal renses.",
+   "facts": [
+    "sjukeheim",
+    "fondmal",
+    "hovedplan"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Mer penger til Kilandsfoss kraftverk",
+   "when": "2027 og 2028",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Prosjektet har kostet mer enn planlagt. Kommunedirektøren foreslo å skyte inn ti millioner kroner til, fra disposisjonsfondet, som er kommunens frie sparepenger.",
+    "facts": [
+     "kiland"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Beløpet er over tre firedeler av de frie sparepengene kommunedirektøren regner med ved starten av 2027.",
+    "facts": [
+     "kiland",
+     "fond"
+    ]
+   }
+  },
+  {
+   "title": "Vann og avløp blir dyrere",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo å øke gebyret for vann med om lag en femdel. Gebyret for avløp skulle øke med åtte prosent.",
+    "facts": [
+     "gebyrforslag"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "SSB viser at Åmli hadde høyere gebyrer enn landet for både vann og avløp i 2025.",
+    "facts": [
+     "vanngebyr",
+     "gebyr",
+     "gebyrforslag"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Et utvalg anbefaler at spesialisthelsetjenesten overtar legevakten. Det mener også at små kommuner må slå seg sammen hvis kommunene fortsatt skal ha helse- og omsorgstjenestene.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Åmli har {pop:all:2026} innbyggere. Kommunestyret ba i 2025 om å få utredet en egen legevakt. Hva vil dere svare på de to forslagene?",
+    "facts": [
+     "pop:all:2026",
+     "legevakt",
+     "nou12",
+     "nou-frist"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Et stort utbytte er ikke nok til å fylle fondet",
+   "kind": "analyse",
+   "text": "SSB viser at disposisjonsfondet var {key:free_reserve:2025} prosent av inntektene i 2025. Kommunen trekker fra pensjonsutgifter som ennå ikke er ført, og får et lavere tall. I 2027 skal nær åtte millioner kroner av utbyttet fra Å Energi settes av. Planen bruker likevel mer av fondet enn den setter av, både i 2027 og 2028.",
+   "facts": [
+    "key:free_reserve:2025",
+    "fond",
+    "utbytte",
+    "fondbruk"
+   ]
+  },
+  {
+   "title": "Omsorgen får mer enn i budsjettet for 2026, men mindre enn den brukte i 2025",
+   "kind": "analyse",
+   "text": "Forslaget øker rammen for helse og omsorg fra 2026 til 2027. Den er likevel lavere enn det enheten brukte i 2025. Årsrapporten viser at enheten gikk over budsjettet også da. SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030.",
+   "facts": [
+    "horamme",
+    "ho2025",
+    "hobudsjett",
+    "pop:80+:2026",
+    "pop:80+:2030"
+   ]
+  },
+  {
+   "title": "Flere krav til avløpet kommer samtidig",
+   "kind": "analyse",
+   "text": "Tillatelsen til Åmli renseanlegg er fra 1996, og Statsforvalteren har pålagt kommunen å søke på nytt. Anlegget på Jordøya klarer ikke rensekravene. Samtidig blir rensekravene i EUs direktiv strengere, og Norge har bestemt seg for å ta det inn.",
+   "facts": [
+    "utslipp",
+    "jordoya",
+    "avlop"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan skal Åmli få plass til flere som trenger omsorg?",
+   "when": "Forstudien i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunestyret vedtok i 2025 at sjukeheimen i utgangspunktet skal bli der den er. Kommunen har for få tilrettelagte plasser for personer med demens. ",
+    "facts": [
+     "sted",
+     "demens"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Bygg om og bygg på ved ÅPOS, med plasser for demens først",
+     "gives": "Kan gi flere tilrettelagte plasser på et sted der tjenestene allerede er.",
+     "costs": "Gir mer gjeld, og beboere og ansatte må leve med byggearbeid.",
+     "facts": [
+      "sted",
+      "demens",
+      "sjukeheim"
+     ]
+    },
+    {
+     "field": "Bolig",
+     "title": "Legg til rette for omsorgsboliger i sentrum",
+     "gives": "Kan hjelpe flere til å klare seg uten sjukeheimsplass.",
+     "costs": "Kommunen må finne tomt og penger, og de som er sykest, trenger fortsatt døgnpleie.",
+     "facts": [
+      "bolig"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Bruk mer digitalt tilsyn og medisindispensere hjemme",
+     "gives": "Kan gi færre reiser og tryggere netter.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "teknologi"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal de frie sparepengene bygges opp?",
+   "when": "Første halvår 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Målet er at frie fond skal være mer enn åtte prosent av inntektene. Kommunedirektøren regnet med rundt tre prosent etter 2027.",
+    "facts": [
+     "fondmal",
+     "fond"
+    ]
+   },
+   "options": [
+    {
+     "field": "Organisering",
+     "title": "Gå gjennom ledelse og oppgaver i helse og omsorg først",
+     "gives": "Kan gi varig lavere utgifter der budsjettet har sprukket i flere år.",
+     "costs": "Gjennomgangen koster penger fra fondet.",
+     "facts": [
+      "hobudsjett",
+      "gjennomgang"
+     ]
+    },
+    {
+     "field": "Investering",
+     "title": "Utsett prosjekter som ikke gjelder sikkerhet eller lovkrav",
+     "gives": "Kan gi lavere renter og avdrag i årene etter.",
+     "costs": "Slitte bygg og veger kan bli dyrere å sette i stand senere.",
+     "facts": [
+      "lan"
+     ]
+    },
+    {
+     "field": "Eierskap",
+     "title": "Krev en ny kalkyle før hver utbetaling til Kilandsfoss",
+     "gives": "Kan vise risikoen før mer av fondet brukes.",
+     "costs": "Kan forsinke pengene til et selskap kommunen selv eier en del av.",
+     "facts": [
+      "kiland"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvor skal avløpet fra Åmli sentrum renses?",
+   "when": "I arbeidet med ny hovedplan",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren vil utrede å sende avløpet til Nissedal som hovedalternativ. Kostnaden dekkes av gebyrene, som allerede er høyere enn i landet.",
+    "facts": [
+     "hovedplan",
+     "gebyr"
+    ]
+   },
+   "options": [
+    {
+     "field": "Samarbeid",
+     "title": "Send avløpet til Nissedal",
+     "gives": "Kan gi ett anlegg å drive etter nye krav, og flere å dele kostnaden med.",
+     "costs": "Krever lang ledning og en avtale som binder kommunen i mange år.",
+     "facts": [
+      "hovedplan"
+     ]
+    },
+    {
+     "field": "Miljø",
+     "title": "Sett i stand anlegget i Åmli",
+     "gives": "Kan la kommunen styre selv. En utbedring er foreslått i 2028.",
+     "costs": "Kan kreve en ny ombygging når rensekravene er klare.",
+     "facts": [
+      "flokk",
+      "avlop"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Budsjettet ble behandlet i kommunestyret 17. desember 2026. Ordføreren skriver at vedtaket var enstemmig. Vi har ikke lest vedtaket, som ligger i eInnsyn, så forslagene over kan være endret.",
+  "Forslaget bygger på regjeringens tall fra oktober 2026. Stortinget endret tilskuddet til kommunene i desember.",
+  "SSB og kommunen regner fondet på ulike måter."
+ ],
+ "own_facts": {
+  "resultat": {
+   "source": "b",
+   "statement": "Kommunedirektøren foreslo et netto driftsresultat for 2027 som er lavere enn kommunens eget mål.",
+   "quotes": [
+    "Netto driftsresultat 2027 utgjer 0,68 % av brutto driftsinntekter i kommunedirektøren sitt budsjettframlegg.",
+    "Vedteke måltal er at netto driftsresultat bør vere større enn 1,75 % av brutto driftsinntekter."
+   ]
+  },
+  "fond": {
+   "source": "b",
+   "statement": "De frie fondene var om lag førtito millioner kroner ved starten av 2026 etter fradrag for pensjon. Kommunedirektøren regner med under tretten millioner ved starten av 2027 og litt over tre prosent av inntektene etter bruken i 2027.",
+   "quotes": [
+    "Etter korreksjon for akkumulert premieavvik var beløpet 41,9 mill. kr. Premieavviket er ikkje ei pengefordring, men ei utsett utgiftsføring i driftsrekneskapen som må finansierast.",
+    "Dei frie fonda er oppgitt til 12,786 mill. kr ved inngangen til 2027. Budsjettframlegget for 2027 legg opp til netto bruk av 3,1 mill. kr. Dei frie fonda vil då utgjere 3,06 % av driftsinntektene."
+   ]
+  },
+  "fondmal": {
+   "source": "b",
+   "statement": "Kommunens mål er at frie fond bør være mer enn åtte prosent av driftsinntektene. Fondet ligger under målet i planen.",
+   "quotes": [
+    "Kommunen sitt vedtekne måltal er at frie fond (driftsreservar) bør utgjere meir enn 8 % av driftsinntektene.",
+    "Netto driftsresultat og nivået på disposisjonsfondet ligg under dei vedtekne finansielle måltala til kommunen."
+   ]
+  },
+  "fondbruk": {
+   "source": "b",
+   "statement": "Forslaget bruker mer av frie fond enn det setter av i 2027 og 2028.",
+   "quotes": [
+    "Budsjettframlegget for 2027 legg opp til netto bruk av 3,1 mill. kr.",
+    "Kommunedirektøren sitt budsjettframlegg legg opp til ytterlegare netto bruk av 4,0 mill. kr i 2028."
+   ]
+  },
+  "utbytte": {
+   "source": "b",
+   "statement": "Utbytte fra Å Energi over sju millioner kroner skal settes av på fond. Det er nær åtte millioner i 2027.",
+   "quotes": [
+    "I henhold til K-sak 23/134 - alt forventet utbytte over kr 7,0 mill skal avsettes fond.",
+    "Utbytte ut over forventet ordinært nivå fremover (7,9 mill i 2027, 3,4 mill i 2028 og 3,8 mill i 2029 og 4,3 mill i"
+   ]
+  },
+  "kiland": {
+   "source": "b",
+   "statement": "Kilandsfoss har kostet mer enn planlagt. Forslaget er ti millioner kroner mer i egenkapital, fordelt på 2027 og 2028, fra disposisjonsfondet.",
+   "quotes": [
+    "Pga kostnadsoverskridelse i prosjektet er det behov for at Åmli kommune går inn med ytterligere 10 mill i egenkapital, fordelt på 2027 og 2028.",
+    "Investeringen finansieres av disposisjonsfond."
+   ]
+  },
+  "gebyrforslag": {
+   "source": "b",
+   "statement": "Kommunedirektøren foreslo å øke gebyret for vann med om lag en femdel og for avløp med åtte prosent.",
+   "quotes": [
+    "Gebyr for vatn blir foreslått auka med 20,8 prosent, føresett eit normalforbruk på 180 kubikkmeter.",
+    "Gebyr for avløp blir foreslått auka med 8,0 prosent, føresett eit normalforbruk på 180 kubikkmeter."
+   ]
+  },
+  "legevakt": {
+   "source": "v26",
+   "statement": "Kommunestyret ba i desember 2025 om å få utredet en egen legevaktordning i Åmli.",
+   "quotes": [
+    "Kommunestyret ber derfor administrasjonen om å utrede muligheten for å ha en egen legevaktordning i Åmli."
+   ]
+  },
+  "hobudsjett": {
+   "source": "b",
+   "statement": "Enheten for helse og omsorg har ikke klart å holde budsjettet de siste årene og har høyt sykefravær.",
+   "quotes": [
+    "Enheten har de siste åra ikke klart å holde budsjett."
+   ]
+  },
+  "gjennomgang": {
+   "source": "b",
+   "statement": "En gjennomgang av ledelse og oppgaver i helse og omsorg er budsjettert med penger fra fond i 2027.",
+   "quotes": [
+    "Det er budsjettert med bruk av fond kr. 400.000,- i 2027."
+   ]
+  },
+  "horamme": {
+   "source": "b",
+   "statement": "Nettorammen for helse og omsorg er høyere i forslaget for 2027 enn i budsjettet for 2026, men lavere enn i regnskapet for 2025.",
+   "quotes": [
+    "Beskrivelse Regnskap 2025 Budsjett 2026 Budsjett 2027 Budsjett 2028 Budsjett 2029 Budsjett 2030",
+    "Netto 70 502 509 60 707 538 68 127 497 67 527 497 67 487 497 67 487 497"
+   ]
+  },
+  "ho2025": {
+   "source": "ar",
+   "statement": "Helse og omsorg brukte over én million kroner mer enn budsjettet i 2025.",
+   "quotes": [
+    "Helse og omsorg hadde eit meirforbruk på kr. 1,230 mill kr."
+   ]
+  },
+  "sjukeheim": {
+   "source": "b",
+   "statement": "Forslaget setter av penger i 2027 til en forstudie om ombygging av sjukeheimen.",
+   "quotes": [
+    "Forstudiet skal avklare behov, funksjonelle løysingar, omfang og kostnader for den vidare investeringa"
+   ]
+  },
+  "sted": {
+   "source": "v26",
+   "statement": "Kommunestyret vedtok i desember 2025 at sykehjemmet i utgangspunktet skal være der det er, og at utvidelse ved ÅPOS skal utredes først.",
+   "quotes": [
+    "Kommunestyret slår fast at sykehjemmet i utgangspunktet skal være der det er i dag. Tilbygg og utvidelser tilknyttet ÅPOS og nåværende lokasjon blir derfor det som skal prioriteres utredet."
+   ]
+  },
+  "demens": {
+   "source": "b",
+   "statement": "Kommunen har ikke nok tilrettelagte plasser for personer med demens.",
+   "quotes": [
+    "Kommunen har ikke nok tilrettelagte institusjonsplasser / heldøgnsomsorgsplasser for personer med demens."
+   ]
+  },
+  "bolig": {
+   "source": "b",
+   "statement": "Kommunedirektøren vil ha mer oppmerksomhet på boliger i sentrum for eldre, og viser til støtte fra staten.",
+   "quotes": [
+    "Tilgang på bolig i sentrum for eldre i kommunen må få økt fokus: Regjeringa legger opp til å støtte flere omsorgsboliger med tilskudd via husbanken i 2027."
+   ]
+  },
+  "teknologi": {
+   "source": "b",
+   "statement": "Kommunen har begynt med elektronisk medisindispenser og digitalt tilsyn. En plan for helseteknologi skal behandles politisk i 2027.",
+   "quotes": [
+    "Det er utarbeidet strategiplan for helseteknologi og denne skal opp til polittisk behandling i 2027. Vi har begynt med elektronisk medisindispenser, digitalt tilsyn og kamera."
+   ]
+  },
+  "lan": {
+   "source": "b",
+   "statement": "Forslaget har om lag sytten millioner kroner i nye lån i 2027, og mange av prosjektene er bygg og veger.",
+   "quotes": [
+    "Det er i 2027 lagt opp til låneopptak på 17,193 mill. kr."
+   ]
+  },
+  "utslipp": {
+   "source": "b",
+   "statement": "Utslippstillatelsen til Åmli renseanlegg er fra 1996. Statsforvalteren har pålagt kommunen å søke om ny.",
+   "quotes": [
+    "Åmli renseanleggs eksisterende utslippstillatelse er fra 1996 og er blitt for gammel. Statsforvalter har pålagt Åmli",
+    "kommunen å utarbeide samt søke om ny utslippstillatelse."
+   ]
+  },
+  "jordoya": {
+   "source": "b",
+   "statement": "Renseanlegget på Jordøya klarer ikke rensekravene.",
+   "quotes": [
+    "Dagens renseanlegg på Jordøya klarer ikke å overholde rensekravene som er satt til anlegget."
+   ]
+  },
+  "hovedplan": {
+   "source": "b",
+   "statement": "En ny hovedplan for avløp skal utrede å overføre avløpet til Nissedal som hovedalternativ for Åmli sentrum. Gebyrene dekker utgiften.",
+   "quotes": [
+    "En ønsker med ny hovedplan å utrede muligheter for å overføre avløpsvann til Nissedal kommune som",
+    "hovedalternativ for framtidig avløpsrensing for Åmli sentrum.",
+    "Tiltaket lånefinansieres med en nedbetalingstid over 10 år, utgiftene dekkes inn over VA"
+   ]
+  },
+  "flokk": {
+   "source": "b",
+   "statement": "En rehabilitering av et basseng i Åmli renseanlegg er lagt inn i 2028.",
+   "quotes": [
+    "3782 Åmli RA - Rehabilitering flokkuleringsbasseng. 0 0 0 1 800 000 0 0"
+   ]
+  }
+ },
+ "own_sources": {
+  "b": {
+   "publisher": "Åmli kommune",
+   "title": "Kommunedirektørens forslag til handlingsprogram og økonomiplan 2027–2030 og årsbudsjett 2027",
+   "url": "https://www.amli.kommune.no/_f/p1/id981c161-562d-4a55-996f-84f017d1c440/kommunedirektoren-sitt-forslag-handlingsprogram-og-okonomiplan-2027-2030-arsbudsjett-2027-amli-kommune.pdf",
+   "read_on": "2026-12-30"
+  },
+  "v26": {
+   "publisher": "Åmli kommune",
+   "title": "Handlingsprogram og økonomiplan 2026–2029, årsbudsjett 2026, vedtatt 18. desember 2025",
+   "url": "https://www.amli.kommune.no/_f/p1/i9d113c86-a90b-4f08-8df1-b161ee7968a4/handlingsprogram-og-okonomiplan-2026-2029-arsbudsjett-2026-kommunestyrets-vedtak-18122025.pdf",
+   "read_on": "2026-12-30"
+  },
+  "ar": {
+   "publisher": "Åmli kommune",
+   "title": "Årsrapport 2025",
+   "url": "https://www.amli.kommune.no/om-oss/styringsdokument/arsrapport/~/_f/p1/i4209254c-db48-43fe-b6bc-832836113f77/arsrapport-2025-arsmelding-og-rekneskap.pdf",
+   "read_on": "2026-12-30"
+  }
+ },
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ }
+}

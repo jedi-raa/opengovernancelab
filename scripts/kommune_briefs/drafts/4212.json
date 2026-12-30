@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "kommunedirektørens forslag til budsjett for 2027",
@@ -21,7 +21,7 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "Kommunedirektøren foreslo et budsjett der netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, er null i 2027. Han skriver at forslaget bryter kommunens egne økonomiske mål, og at sektorene ikke har noe å gå på hvis noe uforutsett skjer.",
+   "text": "Kommunedirektøren foreslo et budsjett der netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, er null i 2027. Kommunedirektøren skriver at forslaget bryter kommunens egne økonomiske mål, og at sektorene ikke har noe å gå på hvis noe uforutsett skjer.",
    "facts": [
     "null",
     "bryter",
@@ -30,11 +30,12 @@
   },
   {
    "kind": "fakta",
-   "text": "Asylmottaket er avviklet, og flere tilskudd blir borte. Kommunen får også om lag fem millioner kroner mindre til særlig ressurskrevende tjenester.",
+   "text": "Asylmottaket skulle avvikles i løpet av 2026, og flere tilskudd blir borte. Kommunen får også om lag fem millioner kroner mindre til særlig ressurskrevende tjenester. Integreringstilskuddet går ned, og sosialhjelpen øker.",
    "facts": [
     "asyl",
     "asyltilskudd",
-    "refusjon"
+    "refusjon",
+    "integ"
    ]
   },
   {
@@ -63,7 +64,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "De samme ansatte har også styrket andre tjenester. Sektoren skriver at tjenestene blir mer sårbare. Finn ut hvilke barn og familier som merker det først.",
+    "text": "Sektoren skriver at tjenestene blir mer sårbare uten disse årsverkene. Finn ut hvilke barn og familier som merker det først.",
     "facts": [
      "sarbar"
     ]
@@ -76,14 +77,14 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kommunedirektøren foreslo å ikke sette av penger til lønnsoppgjøret i 2027. Sektorene må dekke det selv. Han skriver at antall årsverk da må ned noe gjennom året.",
+    "text": "Kommunedirektøren foreslo å ikke sette av penger til lønnsoppgjøret i 2027. Sektorene må dekke det selv. Antall årsverk må da ned noe gjennom året. Fra 2028 er det planlagt penger til lønnsoppgjør.",
     "facts": [
      "lonn"
     ]
    },
    "here": {
     "kind": "analyse",
-    "text": "Forslaget sier ikke hvilke stillinger det gjelder. Uten en plan kan det bli de stillingene som tilfeldigvis er ledige.",
+    "text": "Teksten vi har lest, sier ikke hvilke stillinger det gjelder.",
     "facts": [
      "lonn"
     ]
@@ -116,16 +117,17 @@
   {
    "title": "Flere eldre, men mindre til helse fra 2028",
    "kind": "analyse",
-   "text": "Forslaget gir helse og mestring et par millioner kroner mindre hvert år fra 2028 enn i 2027. SSB venter at innbyggerne på 80 år og eldre øker fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. SSB viser også at en større andel av dem bruker hjemmetjenester enn i landet.",
+   "text": "Forslaget gir helse og mestring et par millioner kroner mindre hvert år fra 2028 enn i 2027. Rammene til oppvekst og tekniske tjenester går også ned. SSB venter at innbyggerne på 80 år og eldre øker fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. SSB viser også at en større andel av dem bruker hjemmetjenester enn i landet.",
    "facts": [
     "helseramme",
     "pop:80+:2026",
     "pop:80+:2030",
-    "hjemme"
+    "hjemme",
+    "andreramme"
    ]
   },
   {
-   "title": "Plusset fra 2028 hviler på en ny skatt",
+   "title": "Plusset fra 2028 hviler på mer eiendomsskatt",
    "kind": "analyse",
    "text": "Planen venter om lag tre millioner kroner mer i eiendomsskatt fra 2028. Plusset det året er langt mindre. Uten den økte skatten ville 2028 gått i minus, hvis alt annet var likt. Kommunedirektøren venter også betydelig lavere utbytte fra Å Energi fra 2028.",
    "facts": [
@@ -138,7 +140,7 @@
   {
    "title": "Høye gebyrer, men et stort hull for vann og avløp",
    "kind": "analyse",
-   "text": "SSB viser at gebyrene for både vann og avløp er høyere enn i landet, mens lite av nettet fornyes. Kommunen har likevel et samlet underskudd på over sju millioner kroner for vann og avløp. I desember 2026 måtte den lete etter lekkasjer om natten.",
+   "text": "SSB viser at gebyrene for både vann og avløp er høyere enn i landet, mens en mindre andel av nettet fornyes. Kommunen regner likevel med et samlet underskudd på over sju millioner kroner for vann og avløp ved inngangen til 2027. I desember 2026 lette den etter lekkasjer om natten.",
    "facts": [
     "vanngebyr",
     "gebyr",
@@ -155,7 +157,7 @@
    "when": "Våren 2027",
    "why": {
     "kind": "analyse",
-    "text": "Kommunedirektøren skriver at sektorene ikke har buffere. Brøytepengene er regnet ut fra en snill vinter. SSB viser at fondet var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet.",
+    "text": "Kommunedirektøren skriver at sektorene ikke har buffere. Brøytepengene er regnet ut fra en snill vinter. SSB viser at disposisjonsfondet, kommunens frie sparepenger, var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet.",
     "facts": [
      "buffer",
      "vinter",
@@ -185,7 +187,7 @@
     {
      "field": "Teknologi",
      "title": "Bruk KI i turnusplanen i flere tjenester",
-     "gives": "Kan gi mindre bruk av vikarer, slik helse og mestring håper på.",
+     "gives": "Kan gi mindre bruk av vikarer.",
      "costs": "Det krever opplæring og trygg bruk av opplysninger om ansatte.",
      "facts": [
       "ki"
@@ -229,7 +231,7 @@
      "field": "Tjenester",
      "title": "La være og kutt mer",
      "gives": "Kan skjerme bedrifter og hytteeiere.",
-     "costs": "Innbyggerne får mindre tjenester.",
+     "costs": "Innbyggerne kan få mindre tjenester.",
      "facts": [
       "skattsum"
      ]
@@ -241,7 +243,7 @@
    "when": "Før budsjettet for 2028",
    "why": {
     "kind": "analyse",
-    "text": "SSB venter {diff:80+:2026:2030} flere på 80 år og eldre fram til 2030, mens rammen for helse og mestring går ned fra 2028.",
+    "text": "SSB venter {diff:80+:2026:2030} flere på 80 år og eldre fram til 2030, mens rammen for helse og mestring går ned fra 2028 i forslaget.",
     "facts": [
      "diff:80+:2026:2030",
      "helseramme"
@@ -252,9 +254,10 @@
      "field": "Økonomi",
      "title": "Flytt penger til omsorg fra andre sektorer",
      "gives": "Kan gi omsorgen rom til å vokse.",
-     "costs": "Skole, barnehage eller tekniske tjenester får mindre.",
+     "costs": "Skole, barnehage eller tekniske tjenester får enda mindre.",
      "facts": [
-      "helseramme"
+      "helseramme",
+      "andreramme"
      ]
     },
     {
@@ -279,9 +282,10 @@
   }
  ],
  "unsure": [
-  "Kommunestyret skulle behandle budsjettet 15. desember 2026. Vi har ikke funnet vedtaket. Formannskapets innstilling ligger i en møteportal som ikke er lest.",
+  "Kommunestyret skulle behandle budsjettet 15. desember 2026. Vedtaket er ikke funnet. Formannskapets innstilling ligger i en møteportal som ikke er lest.",
   "Forslaget bruker anslag for skatt og rammetilskudd fra oktober 2026, før Stortinget vedtok statsbudsjettet.",
-  "Vi vet ikke hvorfor rammene til sektorene går ned fra 2028. Forslaget forklarer det ikke i teksten vi har lest."
+  "Teksten vi har lest, forklarer ikke hvorfor rammene til sektorene går ned fra 2028.",
+  "Figurene for disposisjonsfond og gjeld i 2027–2030 er bilder og er ikke lest. Vi vet ikke hvor stort fondet er ventet å bli."
  ],
  "own_facts": {
   "null": {
@@ -325,7 +329,7 @@
   },
   "va": {
    "source": "pres",
-   "statement": "Vann og avløp har et samlet underskudd på over sju millioner kroner ved inngangen til 2027.",
+   "statement": "Kommunen regner med at vann og avløp har et samlet underskudd på over sju millioner kroner ved inngangen til 2027.",
    "quotes": [
     "Akkumulert underskudd 01.01.2027 kr 7.328.000"
    ]
@@ -379,21 +383,23 @@
   },
   "lonn": {
    "source": "felles",
-   "statement": "Forslaget setter ikke av penger til lønnsoppgjøret i 2027. Sektorene må dekke det selv, og antall årsverk må ned noe gjennom året.",
+   "statement": "Forslaget setter ikke av penger til lønnsoppgjøret i 2027. Sektorene må dekke det selv, og antall årsverk må ned noe gjennom året. Fra 2028 er det planlagt to millioner kroner til lønnsoppgjør.",
    "quotes": [
-    "I 2027 er dette kuttet grunnet den svært vanskelige budsjettsituasjonen. Dette innebærer at sektorene selv må finne inndekking for lønnsoppgjøret innenfor sine rammer, hvilket i sin tur betyr at antall årsverk må reduseres noe gjennom året."
+    "I 2027 er dette kuttet grunnet den svært vanskelige budsjettsituasjonen. Dette innebærer at sektorene selv må finne inndekking for lønnsoppgjøret innenfor sine rammer, hvilket i sin tur betyr at antall årsverk må reduseres noe gjennom året.",
+    "Lønnsoppgjørspotten forutsettes i økonomiplanen å gjeninnføres fra 2028 med kr 2.000.000."
    ]
   },
   "asylarsverk": {
    "source": "opp",
-   "statement": "Oppvekst tar bort alle årsverkene som ble satt inn da mottaket kom.",
+   "statement": "Oppvekst tar bort alle årsverkene som ble satt inn da mottaket kom. Tilskuddet forsvinner fra 1. januar 2027.",
    "quotes": [
-    "Oppvekst skal ta bort alle årsverkene vi satt inn ved opprettelse av tjenesten knyttet til asylmottaket."
+    "Oppvekst skal ta bort alle årsverkene vi satt inn ved opprettelse av tjenesten knyttet til asylmottaket.",
+    "driften må ned som konsekvens av at tilskudd forsvinner fra 1.1.27"
    ]
   },
   "sarbar": {
    "source": "opp",
-   "statement": "Sektoren skriver at tjenestene blir mer sårbare fordi årsverkene også kom andre tiltak til gode.",
+   "statement": "Sektoren skriver at tjenestene blir mer sårbare uten årsverkene som kom med mottaket.",
    "quotes": [
     "Det medfører at tjenestene våre blir mer sårbare, da vi har fått til mange gode synergier med disse årsverkene."
    ]
@@ -438,6 +444,23 @@
    "statement": "Kommunen lette etter lekkasjer på vannettet natten til 4. desember 2026.",
    "quotes": [
     "Lekkasjesøk vil pågå fra kl. 22.00 i kveld og utover natten. Vannforsyningen kan i denne perioden være ustabil."
+   ]
+  },
+  "integ": {
+   "source": "pres",
+   "statement": "Kommunedirektøren regner med lavere integreringstilskudd og høyere sosialhjelp i 2027, nær tre millioner kroner hver.",
+   "quotes": [
+    "Reduksjon integreringstilskudd ordinært (5 år)\t2,7 mill",
+    "Økning sosialhjelp\t\t\t\t\t2,7 mill"
+   ]
+  },
+  "andreramme": {
+   "source": "tall",
+   "statement": "Rammene til oppvekst og til samfunn og infrastruktur er også lavere fra 2028 enn i 2027.",
+   "quotes": [
+    "| Øk.plan 2027 | Øk.plan 2028 | Øk.plan 2029 | Øk.plan 2030",
+    "Sektor oppvekst | 58 270 | 56 930 | 56 930 | 56 930",
+    "Sektor samfunn og infrastruktur | 14 430 | 14 100 | 14 100 | 14 100"
    ]
   }
  },

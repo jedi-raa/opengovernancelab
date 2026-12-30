@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "formannskapets innstilling til budsjettet for 2027",
@@ -12,7 +12,7 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Lillesand kan få lavere eiendomsskatt mens gjelden vokser langt over eget mål.",
+  "text": "Lillesand kan få lavere eiendomsskatt, mens kommunedirektøren venter mye høyere gjeld.",
   "facts": [
    "skattekutt",
    "gjeld"
@@ -21,18 +21,19 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "Formannskapet foreslo lavere eiendomsskatt på boliger og hytter enn kommunedirektøren. Kommunedirektøren venter at gjelden øker fra litt under kommunens egen grense til langt over den. Da tilsvarer den om lag ett og tre kvart års inntekter.",
+   "text": "Formannskapet foreslo lavere eiendomsskatt på boliger og hytter enn kommunedirektøren. Kommunedirektøren venter at gjelden øker fra litt under kommunens egen grense til langt over den i 2030. Da tilsvarer den om lag ett og tre kvart års inntekter.",
    "facts": [
     "skattekutt",
-    "gjeld"
+    "gjeld",
+    "gjeld2030"
    ]
   },
   {
    "kind": "fakta",
-   "text": "Kommunedirektøren skriver at det ikke er penger på disposisjonsfondet, som er kommunens frie sparepenger. Han venter også et svakt resultat i 2028.",
+   "text": "Disposisjonsfondet, kommunens frie sparepenger, var tomt ved utgangen av 2025. Kommunedirektøren vil bygge det opp igjen, men venter resultater under kommunens eget mål i 2028, 2029 og 2030.",
    "facts": [
     "fond",
-    "res28"
+    "maal"
    ]
   },
   {
@@ -61,7 +62,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Eiere av boliger og hytter betaler mindre. Kommunen får mindre til tjenester eller sparing, og kommunedirektøren skriver at fondet er tomt.",
+    "text": "Eiere av boliger og hytter betaler mindre enn i kommunedirektørens forslag. Kommunen får mindre til tjenester eller til å bygge opp fondet.",
     "facts": [
      "skattekutt",
      "fond"
@@ -92,7 +93,7 @@
    }
   },
   {
-   "title": "Skolene skal fortsette å kutte ansatte",
+   "title": "Skolene kan få færre ansatte",
    "when": "2027–2030",
    "status": "pågår",
    "until": null,
@@ -117,7 +118,7 @@
   {
    "title": "Lavere skatt hvert år, men ekstra utbytte bare i 2028",
    "kind": "analyse",
-   "text": "Formannskapet foreslo lavere skatt i alle fire årene. Det la også inn tjuefem millioner kroner mer i utbytte fra Å Energi, men bare i 2028. Kommunedirektøren bygger på selskapets egne tall og venter mye mindre utbytte det året. Kommer ikke pengene, kan 2028 gå i minus.",
+   "text": "Formannskapet foreslo lavere skatt i alle fire årene. Det la også inn tjuefem millioner kroner mer i utbytte fra Å Energi, men bare i 2028. Kommunedirektøren bygger på selskapets egne tall og venter mye mindre utbytte det året. Selskapet sier at tallene er omtrent det minste eierne kan vente. Kommer ikke pengene, kan 2028 gå i minus.",
    "facts": [
     "skattekutt",
     "ekstrautbytte",
@@ -126,7 +127,7 @@
    ]
   },
   {
-   "title": "Barnehagekuttet er lite ved siden av andre utgifter",
+   "title": "Barnehagekuttet er mindre enn økningen til private",
    "kind": "analyse",
    "text": "Planen sparer to millioner kroner på færre barnehager i 2030. Samtidig øker tilskuddet til private barnehager med langt mer. De fleste ledige plassene er i private barnehager. SSB venter flere barn i barnehagealder, fra {pop:1-5:2026} i 2026 til {pop:1-5:2030} i 2030.",
    "facts": [
@@ -138,11 +139,11 @@
    ]
   },
   {
-   "title": "Flere eldre, men mindre til velferd",
+   "title": "Flere eldre, men nesten samme ramme til omsorgen",
    "kind": "analyse",
-   "text": "Kommunedirektøren foreslo en lavere ramme for velferd i 2030 enn i 2027. SSB venter at innbyggerne på 80 år og eldre øker fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. SSB viser også at en mindre andel av dem bor på institusjon enn i landet.",
+   "text": "Kommunedirektøren foreslo samme ramme til omsorgssentrene i 2030 som i 2027, og litt mer til hjemmetjenestene. SSB venter at innbyggerne på 80 år og eldre øker fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. SSB viser også at en mindre andel av dem bor på institusjon enn i landet.",
    "facts": [
-    "velferd",
+    "omsorgramme",
     "pop:80+:2026",
     "pop:80+:2030",
     "inst"
@@ -155,11 +156,12 @@
    "when": "Våren 2027",
    "why": {
     "kind": "analyse",
-    "text": "Formannskapet ba om en debatt i bystyret om dette våren 2027. Nesten halvparten av investeringene gjelder vann og avløp, som betales med gebyrer. Resten må dekkes av de samme pengene som skole og omsorg.",
+    "text": "Formannskapet ba om en debatt i bystyret om dette våren 2027. Nesten halvparten av investeringene gjelder vann og avløp, som betales med gebyrer. Renter og avdrag på resten må dekkes med kutt i drift eller høyere inntekter.",
     "facts": [
      "debatt",
      "va",
-     "vagebyr"
+     "vagebyr",
+     "rest"
     ]
    },
    "options": [
@@ -167,10 +169,11 @@
      "field": "Økonomi",
      "title": "Sett et tak for gjelden og bygg i rekkefølge",
      "gives": "Kan gi lavere renter og avdrag.",
-     "costs": "Skole, svømmehall eller omsorgsplasser må vente.",
+     "costs": "Svømmehall eller omsorgsplasser kan måtte vente. Formannskapet vil at Borkedalen skole går først.",
      "facts": [
       "gjeld",
-      "prosjekter"
+      "prosjekter",
+      "borkedalen"
      ]
     },
     {
@@ -200,10 +203,11 @@
    "when": "Våren 2027",
    "why": {
     "kind": "analyse",
-    "text": "Kommunen har behov for nesten femti omsorgs- og sykehjemsplasser innen 2035. En rapport anslår prisen på Dovre til rundt en halv milliard kroner. Planen har under en tredel av det.",
+    "text": "Kommunen regner med å trenge nesten femti omsorgs- og sykehjemsplasser innen 2035. En rapport anslår prisen på Dovre til rundt en halv milliard kroner uten moms. Planen har under en tredel av det. Kommunedirektøren venter at Dovre kan koste flere titalls millioner kroner i året etter 2030.",
     "facts": [
      "plasser",
-     "dovre"
+     "dovre",
+     "dovredrift"
     ]
    },
    "options": [
@@ -261,7 +265,7 @@
     {
      "field": "Arbeid",
      "title": "Endre turnusen sammen med de ansatte",
-     "gives": "Kan gi færre vikarer og kjente ansikter.",
+     "gives": "Kan gi færre vikarer og flere kjente ansikter.",
      "costs": "Det kan gi mer helgearbeid.",
      "facts": [
       "habkrav"
@@ -271,7 +275,7 @@
      "field": "Økonomi",
      "title": "Kutt mindre og ta pengene et annet sted",
      "gives": "Kan gi brukerne mer ro.",
-     "costs": "Skole, kultur eller tekniske tjenester får mindre.",
+     "costs": "Skole, kultur eller tekniske tjenester kan få mindre.",
      "facts": [
       "habkutt"
      ]
@@ -330,15 +334,17 @@
    ]
   },
   "fond": {
-   "source": "sam",
-   "statement": "Kommunedirektøren skriver at kommunen ikke har penger på disposisjonsfondet.",
+   "source": "utv",
+   "statement": "Disposisjonsfondet var tomt ved utgangen av 2025. Kommunedirektøren legger opp til at det vokser fram til 2030.",
    "quotes": [
-    "Kommunen har som kjent ingen midler på disposisjonsfond."
+    "Disposisjonsfondet pr. 31.12.2025 utgjorde 0,0 mill. kr.",
+    "Fondsutvikling (tall i tusen) | Regn 25 | Reg.bud 26 | Bud 27 | ØP 28 | ØP 29 | ØP 30",
+    "Disp.fond | 0 | 15 785 | 53 138 | 59 440 | 71 443 | 90 630"
    ]
   },
   "res28": {
    "source": "sam",
-   "statement": "Kommunedirektøren foreslo et budsjett med et netto driftsresultat på knapt fire millioner kroner i 2028. Han kaller resultatet svakt.",
+   "statement": "Kommunedirektøren foreslo et budsjett med et netto driftsresultat på knapt fire millioner kroner i 2028. Kommunedirektøren kaller resultatet svakt.",
    "quotes": [
     "I 2028 utgjør netto driftsresultat 3,8 mill. kr, eller om lag 0,3 % av brutto driftsinntekter.",
     "Det svake resultatet må sees i sammenheng med at det ikke er lagt inn tilsvarende høyt utbytte fra Å energi som i 2027, eller utbytte fra LINA."
@@ -369,7 +375,7 @@
   },
   "plasser": {
    "source": "inv",
-   "statement": "Kommunen har behov for nesten femti omsorgs- og sykehjemsplasser innen 2035.",
+   "statement": "Kommunen regner med å trenge nesten femti omsorgs- og sykehjemsplasser innen 2035.",
    "quotes": [
     "Innenfor kommunalområdet velferd har prosjekt “Hvordan møte fremtidens utfordringer innen helse og omsorg” synliggjort et behov for 48 omsorgs- og sykehjemsplasser innen 2035."
    ]
@@ -430,21 +436,13 @@
     "Tilskudd til private barnehagerLenke åpnes i sprettoppvindu | 10 050 | 6 050 | 6 050 | 6 050"
    ]
   },
-  "velferd": {
-   "source": "tab",
-   "statement": "Rammen for velferd er lavere i 2030 enn i 2027 i kommunedirektørens forslag.",
-   "quotes": [
-    "| Regnskap 2025 | Oppr. budsjett 2026 | Rev. budsjett 2026 | Øk.plan 2027 | Øk.plan 2028 | Øk.plan 2029 | Øk.plan 2030",
-    "Kommunalområde velferd | 340 577 | 336 902 | 352 292 | 354 504 | 349 352 | 343 952 | 345 052"
-   ]
-  },
   "utbytte": {
    "source": "pres",
-   "statement": "Kommunedirektøren venter om lag nitten millioner kroner i utbytte fra Å Energi i 2028, godt under 2027, etter informasjon fra selskapet.",
+   "statement": "Kommunedirektøren venter om lag nitten millioner kroner i utbytte fra Å Energi i 2028, godt under 2027, etter informasjon fra selskapet. Selskapet kaller prognosene et godt anslag for det minste eierne kan vente.",
    "quotes": [
     "Beløp i mill . kr       2027      2028      2029   2030",
     "Å Energi (1,6 %)         27,8      19,3       20,2 21,0",
-    "Utbytte fra Å Energi er i tråd med informasjon fra\n  selskapet gitt i eiermøtet i mai 2026"
+    "Utbytte fra Å Energi er i tråd med informasjon fra\n  selskapet gitt i eiermøtet i mai 2026: «utbytteprognoser for\n  de neste 5 årene vil være et godt estimat/gulv for hva eierne minst\n  kan forvente i utbytte i årene som kommer»"
    ]
   },
   "bhgvalg": {
@@ -467,6 +465,52 @@
    "statement": "De fleste ledige barnehageplassene er i private barnehager.",
    "quotes": [
     "Hovedtyngden av den ledige kapasiteten finnes i private barnehager, mens\nden kommunale reservekapasiteten i sentrum utgjør om lag 58 plasser, tilsvarende rundt 45 barn."
+   ]
+  },
+  "maal": {
+   "source": "utv",
+   "statement": "Kommunedirektøren budsjetterer med resultater under kommunens måltall i 2028–2030.",
+   "quotes": [
+    "Kommunen budsjetterer med positive netto driftsresultater som ligger under måltallet i perioden 2028 - 2030."
+   ]
+  },
+  "rest": {
+   "source": "utv",
+   "statement": "Renter og avdrag som ikke dekkes av gebyrer, må dekkes med lavere driftsutgifter eller høyere inntekter.",
+   "quotes": [
+    "Deler av renteøkningen skyldes lån knyttet til selvkostområder og blir finansiert via gebyrer. Den resterende delen må innarbeides i budsjett- og økonomiplanen ved å redusere andre driftsutgifter tilsvarende eller øke driftsinntektene."
+   ]
+  },
+  "gjeld2030": {
+   "source": "utv",
+   "statement": "Kommunedirektøren venter at gjelden når sitt høyeste nivå i planen i 2030.",
+   "quotes": [
+    "I slutten av perioden vil lånegjelden øke til 176,1 % av brutto driftsinntekter."
+   ]
+  },
+  "borkedalen": {
+   "source": "fsk",
+   "statement": "Formannskapet vil at Borkedalen skole får høyeste prioritet.",
+   "quotes": [
+    "Bystyret forutsetter at rehabilitering og oppgradering av Borkedalen skole gis høyeste prioritet, og at arbeidet gjennomføres uten ytterligere forsinkelser."
+   ]
+  },
+  "dovredrift": {
+   "source": "pres",
+   "statement": "Kommunedirektøren venter at investering og drift på Dovre kan svekke økonomien med flere titalls millioner kroner i året etter 2030.",
+   "quotes": [
+    "Ekstraordinær endring",
+    "Investering og drift Dovre:",
+    "40-80 millioner kroner"
+   ]
+  },
+  "omsorgramme": {
+   "source": "vel",
+   "statement": "Omsorgssentrene har samme ramme i 2030 som i 2027 i kommunedirektørens forslag. Hjemmetjenestene får litt mer.",
+   "quotes": [
+    "| Rev.budsjett 2026 | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Enhet for omsorgssentre | 59 926 | 59 306 | 59 306 | 59 306 | 59 306",
+    "Enhet for hjemmebaserte tjenester | 80 149 | 80 174 | 80 174 | 80 674 | 81 174"
    ]
   }
  },
@@ -528,6 +572,12 @@
   "bhg": {
    "title": "Utredning av barnehagestruktur, høringsdokument, september 2026",
    "url": "https://www.lillesand.kommune.no/download/18.52fada511a0adb273cd411a/1790600229948/Utredning%20barnehagestruktur%20Lillesand%20kommune%20-%20H%C3%B8ringsdokument%2028.06.2026.pdf",
+   "publisher": "Lillesand kommune",
+   "read_on": "2026-12-30"
+  },
+  "utv": {
+   "title": "Kommunedirektørens forslag til budsjett og økonomiplan 2027–2030: økonomisk utvikling",
+   "url": "https://pub.framsikt.net/2027/lillesand/bm-2027-op27-30#/generic/summary/prfrev",
    "publisher": "Lillesand kommune",
    "read_on": "2026-12-30"
   }

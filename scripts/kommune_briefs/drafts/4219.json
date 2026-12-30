@@ -1,0 +1,488 @@
+{
+ "state": "unread",
+ "rests_on": "older",
+ "council_unread": {
+  "read": "budsjettet for 2026 og kommunens økonomirapport for august 2026",
+  "dated": null
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Barnevernet kostet mer enn planlagt i 2026, og store byggearbeider ble skjøvet til 2027.",
+  "facts": [
+   "bvrapport",
+   "basseng",
+   "ledninger"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunedirektøren foreslo i økonomirapporten for august 2026 å gi barnevernet tre millioner kroner mer. Kommunen måtte da bruke av disposisjonsfondet, de frie sparepengene, for å få budsjettet i balanse.",
+   "facts": [
+    "bvrapport",
+    "fondsbruk"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Sparepengene er større enn kommunens eget krav, så dere har tid til å velge. Men overskuddet er under målet, og SSB venter flere som er 80 år og eldre.",
+   "facts": [
+    "fondskrav",
+    "resultat",
+    "pop:80+:2026",
+    "pop:80+:2030"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "I 2027 må dere velge hvordan barnevernet skal dekkes, hvordan omsorgen skal rekke til, og hva som bygges først.",
+   "facts": [
+    "bvrapport",
+    "omsorgpress",
+    "laan"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Barnevernet fikk for lite i budsjettet",
+   "when": "2026 og 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Budsjettet for 2026 regnet med lavere utgifter til barnevern, og enda lavere fra 2027. I august 2026 foreslo kommunedirektøren å øke rammen for andre gang samme år.",
+    "facts": [
+     "bvplan",
+     "bvrapport"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Se etter om budsjettet for 2027 fortsatt bygger på nedgangen. I så fall kan den samme regningen komme på nytt.",
+    "facts": [
+     "bvplan",
+     "bvrapport"
+    ]
+   }
+  },
+  {
+   "title": "Skolebasseng og rør er skjøvet til 2027",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Oppgraderingen av skolebassenget er mer omfattende enn planlagt og trenger ny kalkyle. Fire millioner kroner til nye vann- og avløpsrør ble foreslått flyttet til 2027.",
+    "facts": [
+     "basseng",
+     "ledninger"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunen skriver selv at det som utsettes, gir høyere lån senere. Be om den nye kalkylen først.",
+    "facts": [
+     "laan",
+     "basseng"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Et utvalg anbefaler at spesialisthelsetjenesten overtar legevakten. Det mener også at små kommuner må slå seg sammen hvis kommunene fortsatt skal ha helse- og omsorgstjenestene.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Evje og Hornnes har {pop:all:2026} innbyggere og kjøper legevakttjenester i Arendal. Avgjør om dere vil svare.",
+    "facts": [
+     "pop:all:2026",
+     "legevakt",
+     "nou12",
+     "nou-frist"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Planen regnet med en nedgang som ikke kom",
+   "kind": "analyse",
+   "text": "Budsjettet for 2026 bygget på at flere barn skulle få ordinære fosterhjem. Kommunen skrev at et beredskapshjem koster nær fem ganger så mye i måneden. Åtte måneder ut i året måtte barnevernet likevel ha mer. Flere fosterhjem kan altså bety mye for budsjettet.",
+   "facts": [
+    "fosterhjem",
+    "bvrapport"
+   ]
+  },
+  {
+   "title": "Flere eldre og færre skolebarn samtidig",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på innbyggere som er 80 år og eldre, går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. Tallet på barn fra 6 til 15 år ventes å gå fra {pop:6-15:2026} til {pop:6-15:2030}. Ved Hornnes barneskole har kommunen alt slått sammen klasser. Likevel har omsorg samme ramme hvert år i økonomiplanen.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "pop:6-15:2026",
+    "pop:6-15:2030",
+    "hornnes",
+    "omsorgramme"
+   ]
+  },
+  {
+   "title": "Nytt rensetrinn, men svake tall for 2025",
+   "kind": "analyse",
+   "text": "SSB viser at andelen innbyggere på anlegg som oppfyller rensekravet, falt i 2025 og var lavere enn i landet. Samme år ble renseanlegget på Fennefoss bygget om, og arbeidet ble forsinket. Kommunen skriver at utslippsprøvene i hovedsak er tilfredsstillende. Be om en forklaring på forskjellen.",
+   "facts": [
+    "rens",
+    "renseanlegg",
+    "prover"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan skal dere dekke utgiftene til barnevern?",
+   "when": "I budsjettet for 2027 og økonomirapporten i april",
+   "why": {
+    "kind": "analyse",
+    "text": "Barna har krav på hjelp. Ventet resultat for 2026 er under målet på én prosent.",
+    "facts": [
+     "resultat",
+     "bvrapport"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Budsjetter etter det barnevernet faktisk kostet i 2026",
+     "gives": "Kan gi færre endringer gjennom året.",
+     "costs": "Andre tjenester får mindre, eller overskuddet blir lavere.",
+     "facts": [
+      "bvrapport",
+      "resultat"
+     ]
+    },
+    {
+     "field": "Barn og familie",
+     "title": "Rekrutter flere fosterhjem sammen med de andre kommunene i Midt-Agder barnevern",
+     "gives": "Kan gi barn et fast hjem raskere og lavere utgifter.",
+     "costs": "Det tar tid, og staten har også ansvar for å finne fosterhjem.",
+     "facts": [
+      "fosterhjem"
+     ]
+    },
+    {
+     "field": "Sparepenger",
+     "title": "Sett av en fast del av fondet til år med høye utgifter",
+     "gives": "Kan gi ro for skole og omsorg når utgiftene svinger.",
+     "costs": "Pengene kan brukes én gang og dekker ikke varige utgifter.",
+     "facts": [
+      "fondskrav",
+      "fondsbruk"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal omsorgen rekke til flere eldre?",
+   "when": "I økonomiplanen fra 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen skriver selv at omsorg vil trenge mer, og at det går ut over andre tjenester. Kommunen venter at det blir særlig tydelig etter 2030.",
+    "facts": [
+     "omsorgpress"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Innfør trygghetsalarmer og sensorer hjemme hos dem som ønsker det",
+     "gives": "Kan gi færre unødvendige turer og la flere bo hjemme lenger.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "omsorgpress"
+     ]
+    },
+    {
+     "field": "Bolig",
+     "title": "Bruk boligbehovsplanen til å finne tomter til boliger nær Evjeheimen",
+     "gives": "Kan gi kortere vei til hjelp og til kafeen der.",
+     "costs": "Krever tomt og penger, og noen må ville flytte.",
+     "facts": [
+      "boligplan",
+      "kafe"
+     ]
+    },
+    {
+     "field": "Skole og omsorg",
+     "title": "Se på skole og omsorg i samme plan",
+     "gives": "Kan gi rom til omsorg når det blir færre elever.",
+     "costs": "En liten skole kan være viktig for bygda.",
+     "facts": [
+      "hornnes",
+      "pop:6-15:2030",
+      "pop:80+:2030"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvilke bygg og rør skal komme først?",
+   "when": "Når nye kalkyler er klare i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Målet er å betale minst femten prosent av investeringene uten lån. I 2026 var kommunen ventet å klare om lag halvparten av det.",
+    "facts": [
+     "egen",
+     "egenmaal"
+    ]
+   },
+   "options": [
+    {
+     "field": "Vann og avløp",
+     "title": "Ta rørene først",
+     "gives": "Kan gi mindre fremmedvann inn i det nye rensetrinnet.",
+     "costs": "Gebyrene ventes å øke, og avløpsgebyret er alt høyere enn i landet.",
+     "facts": [
+      "prover",
+      "gebyrvekst",
+      "gebyr"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Sett et tak for nye lån og la resten vente",
+     "gives": "Kan gi lavere renter og avdrag.",
+     "costs": "Bygg og rør som venter, kan bli dyrere å ruste opp.",
+     "facts": [
+      "laan",
+      "egen"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi fant ikke budsjettet for 2027 på kommunens sider eller hos Framsikt den 30. desember 2026. Hva kommunestyret har bestemt for 2027, vet vi ikke.",
+  "Økonomirapporten for august viser det kommunedirektøren foreslo. Vi har ikke lest hva kommunestyret vedtok om den, eller hvordan 2026 endte.",
+  "Vi vet ikke hvorfor SSBs tall for rensing falt så mye i 2025. Det kan henge sammen med ombyggingen, men kildene sier det ikke."
+ ],
+ "own_facts": {
+  "bvrapport": {
+   "source": "okr",
+   "statement": "Kommunedirektøren foreslo i august 2026 å øke rammen med tre millioner kroner på grunn av barnevernet. Rammen ble også økt i første tertial.",
+   "quotes": [
+    "Det foreslås at område Interkommunale samarbeid og annet eksternt oppjusteres med 3 mill - og dette gjelder barnevern. Dette området ble også oppjustert med 1,100 mill i første tertial"
+   ]
+  },
+  "fondsbruk": {
+   "source": "okr",
+   "statement": "Kommunen måtte bruke av disposisjonsfondet for å få budsjettet for 2026 i balanse etter august. Årsaken var økningene på barnevern.",
+   "quotes": [
+    "Men etter 2 tertial må vi inn med bruk av disposisjonsfond for å komme i balanse. Dette skyldes de nødvendige økningene på barnevern."
+   ]
+  },
+  "fondskrav": {
+   "source": "maal",
+   "statement": "Disposisjonsfondet er godt over kommunens eget minstekrav.",
+   "quotes": [
+    "I følge kommunens finansielle måltall skal disposisjonsfondene være på minimum 8,5 % av driftsinntektene, og vi ligger per nå godt over dette."
+   ]
+  },
+  "resultat": {
+   "source": "maal",
+   "statement": "Netto driftsresultat for 2026 var i august ventet å bli positivt, men under målet på én prosent.",
+   "quotes": [
+    "Administrasjonen bør legge fram et budsjettforslag med minimum 1,00 % netto driftsresultat.",
+    "Med endringene som ligger i denne rapporten, går netto driftsresultat fra å være positivt med 0,5 % etter første tertial til å bli positivt med 0,2 %."
+   ]
+  },
+  "egenmaal": {
+   "source": "maal",
+   "statement": "Kommunens mål er at minst femten prosent av utgiftene til investeringer betales med egne penger.",
+   "quotes": [
+    "I budsjettet bør minimum 15 % av utgiftene til investeringer finansieres via egenkapital"
+   ]
+  },
+  "egen": {
+   "source": "maal",
+   "statement": "Egenfinansieringen av investeringene i 2026 var i august beregnet til om lag halvparten av målet.",
+   "quotes": [
+    "Egenfinansieringen ligger nå på 7,57 %."
+   ]
+  },
+  "basseng": {
+   "source": "inv",
+   "statement": "Oppgraderingen av skolebassenget er blitt mer omfattende enn planlagt. Utgiftene kommer i 2027 med nye kalkyler.",
+   "quotes": [
+    "fordi utgiftene vil komme først neste år, og da med nye kalkyler fordi det viste seg at dette ble en mer omfattende jobb enn det som opprinnelig var planlagt.",
+    "Det vil bli økte utgifter i 2027."
+   ]
+  },
+  "ledninger": {
+   "source": "inv",
+   "statement": "Fire millioner kroner til utskifting av vann- og avløpsledninger ble foreslått overført til 2027.",
+   "quotes": [
+    "det viser seg at man ikke kommer til å benytte de resterende 4 mill. Disse foreslås derfor overført til neste år, slik at det blir en større ramme på investeringer - utskifting av ledninger - i 2027."
+   ]
+  },
+  "laan": {
+   "source": "inv",
+   "statement": "Prosjektene som utsettes, gir høyere låneopptak i et senere år.",
+   "quotes": [
+    "De prosjektene som utsettes vil selvfølgelig gi høyere låneopptak i et senere år i økonomiplanen."
+   ]
+  },
+  "bvplan": {
+   "source": "opps",
+   "statement": "Budsjettet for 2026 satte utgiftene til barnevern noe ned i 2026 og mer ned i 2027. Kommunedirektøren kalte budsjettet sårbart.",
+   "quotes": [
+    "Vi har derfor justert utgiftene noe ned i 2026 og ytterligere ned i 2027.",
+    "Budsjettet for barnevern neste år/i økonomiplanen er derfor sårbart, og må følges nøye opp gjennom året."
+   ]
+  },
+  "fosterhjem": {
+   "source": "ikt",
+   "statement": "Budsjettet for 2026 regnet med at flere barn ville få fosterhjem. Et beredskapshjem koster nær fem ganger så mye i måneden som et ordinært fosterhjem.",
+   "quotes": [
+    "her er kostnaden rundt kr 95 000,- per måned, mot ca kr 20 000,- som er summen for ordinære fosterhjem (2025-tall). Når vi har lagt budsjett for 2026 har vi tatt høyde for at flere barn/ungdommer får tildelt fosterhjem fra BUF-etat i løpet av året."
+   ]
+  },
+  "legevakt": {
+   "source": "ikt",
+   "statement": "Kommunen kjøper legevakttjenester i Arendal.",
+   "quotes": [
+    "kjøp av legevakttjenester i Arendal"
+   ]
+  },
+  "hornnes": {
+   "source": "horn",
+   "statement": "Elevtallet ved Hornnes barneskole synker. To klasser ble slått sammen fra skoleåret 2024–2025.",
+   "quotes": [
+    "Prognoser for elevtallsutvikling viser en nedgang framover mot 2027/2028",
+    "Fra skoleåret 2024-2025 er elevene i 2. og 3. klasse slått sammen"
+   ]
+  },
+  "omsorgramme": {
+   "source": "oms",
+   "statement": "Enhet for omsorg har samme ramme hvert år fra 2026 til 2029, og den er lavere enn i budsjettet for 2025.",
+   "quotes": [
+    "Sum | 54 454 | 55 369 | 52 556 | 52 556 | 52 556 | 52 556"
+   ]
+  },
+  "omsorgpress": {
+   "source": "oms",
+   "statement": "Kommunen skriver at omsorg vil kreve mer penger, at det går ut over andre tjenester, og at velferdsteknologi blir et viktig tillegg.",
+   "quotes": [
+    "Demografibildet tilsier at denne sektoren vil kreve ekstra ressurser da kostnadsbildet vil øke. Dette vil gå på bekostning av andre tjenesteområder der en ser en motsatt utvikling. Dette blir spesielt tydelig etter 2030.",
+    "Velferdsteknologi og e-helse vil være et viktig supplement for å avhjelpe noe av dette."
+   ]
+  },
+  "kafe": {
+   "source": "oms",
+   "statement": "Aktivitetssentrene og kafeen på Evjeheimen er populære møteplasser.",
+   "quotes": [
+    "Sosiale møteplasser som aktivitetssentrene og ikke minst kafeen på Evjeheimen er lavterskeltilbud som har blitt svært populært for mange."
+   ]
+  },
+  "boligplan": {
+   "source": "oppd",
+   "statement": "Kommunen arbeidet i august 2026 med en boligbehovsplan.",
+   "quotes": [
+    "Det arbeides per nå med en boligbehovsplan"
+   ]
+  },
+  "renseanlegg": {
+   "source": "aar",
+   "statement": "Ombyggingen av renseanlegget var hovedprosjektet i 2025. Den var forsinket og skulle bli ferdig våren 2026.",
+   "quotes": [
+    "Utover ordinær drift er det ombygging på renseanlegget som har vært hovedprosjektet i 2025.",
+    "Det var planlagt ferdigstilt i juli/august 2025, men ferdigstilles våren"
+   ]
+  },
+  "prover": {
+   "source": "aar",
+   "statement": "Kommunen skriver at prøvene av utslippet i hovedsak er tilfredsstillende, og at mindre fremmedvann er viktig når det nye rensetrinnet er ferdig.",
+   "quotes": [
+    "renseanlegget er i hovedsak tilfredsstillende. Det har lenge vært en utfordring med fremmedvann",
+    "ferdigstilt er det svært viktig å holde fokus på reduksjon av innlekk."
+   ]
+  },
+  "gebyrvekst": {
+   "source": "aar",
+   "statement": "Kommunen venter at gebyrene for vann og avløp øker i årene som kommer.",
+   "quotes": [
+    "På grunn av flere større og kostbare prosjekter vil gebyrene på vann og avløp øke i de kommende år."
+   ]
+  }
+ },
+ "own_sources": {
+  "okr": {
+   "publisher": "Evje og Hornnes kommune",
+   "title": "Økonomirapport per august 2026: økonomirapport",
+   "url": "https://pub.framsikt.net/2026/evjeoghornnes/mr-202608-tertial0826#/generic/summary/centralstatusandintroduction",
+   "read_on": "2026-12-30"
+  },
+  "maal": {
+   "publisher": "Evje og Hornnes kommune",
+   "title": "Økonomirapport per august 2026: handlingsregler",
+   "url": "https://pub.framsikt.net/2026/evjeoghornnes/mr-202608-tertial0826#/generic/summary/mr_citylevelfinkpi",
+   "read_on": "2026-12-30"
+  },
+  "inv": {
+   "publisher": "Evje og Hornnes kommune",
+   "title": "Økonomirapport per august 2026: investeringer",
+   "url": "https://pub.framsikt.net/2026/evjeoghornnes/mr-202608-tertial0826#/generic/summary/invstmainchap",
+   "read_on": "2026-12-30"
+  },
+  "oppd": {
+   "publisher": "Evje og Hornnes kommune",
+   "title": "Økonomirapport per august 2026: oppfølging av oppdrag",
+   "url": "https://pub.framsikt.net/2026/evjeoghornnes/mr-202608-tertial0826#/generic/summary/assgnsmainchap",
+   "read_on": "2026-12-30"
+  },
+  "opps": {
+   "publisher": "Evje og Hornnes kommune",
+   "title": "Budsjett 2026 og økonomiplan 2026–2029, vedtatt av kommunestyret 11. desember 2025: kommunedirektørens oppsummering",
+   "url": "https://pub.framsikt.net/2026/evjeoghornnes/bm-2026-vedtatt#/generic/summary/introduction/610c4a22-bb3a-4591-ac50-2ab5920df060-cn",
+   "read_on": "2026-12-30"
+  },
+  "ikt": {
+   "publisher": "Evje og Hornnes kommune",
+   "title": "Budsjett 2026 og økonomiplan 2026–2029, vedtatt av kommunestyret 11. desember 2025: interkommunalt samarbeid",
+   "url": "https://pub.framsikt.net/2026/evjeoghornnes/bm-2026-vedtatt#/budsa/orgstructuremain/70",
+   "read_on": "2026-12-30"
+  },
+  "horn": {
+   "publisher": "Evje og Hornnes kommune",
+   "title": "Budsjett 2026 og økonomiplan 2026–2029, vedtatt av kommunestyret 11. desember 2025: Hornnes barneskole",
+   "url": "https://pub.framsikt.net/2026/evjeoghornnes/bm-2026-vedtatt#/generic/orgstructuremain/30/301",
+   "read_on": "2026-12-30"
+  },
+  "oms": {
+   "publisher": "Evje og Hornnes kommune",
+   "title": "Budsjett 2026 og økonomiplan 2026–2029, vedtatt av kommunestyret 11. desember 2025: enhet for omsorg",
+   "url": "https://pub.framsikt.net/2026/evjeoghornnes/bm-2026-vedtatt#/generic/orgstructuremain/40/405",
+   "read_on": "2026-12-30"
+  },
+  "aar": {
+   "publisher": "Evje og Hornnes kommune",
+   "title": "Årsberetning 2025 med årsrapporter fra enhetene",
+   "url": "https://www.e-h.kommune.no/_f/p1/i18d647df-56b6-43e6-a0b2-dc993d8fa96f/arsberetning-2025-inkludert-arsrapporter-fra-enhetene.pdf",
+   "read_on": "2026-12-30"
+  }
+ },
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ }
+}

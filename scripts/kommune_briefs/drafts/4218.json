@@ -1,0 +1,470 @@
+{
+ "state": "unread",
+ "rests_on": "council",
+ "headline": {
+  "kind": "analyse",
+  "text": "Iveland har mye spart og vil bygge mye, men i planen er overskuddet nesten borte i 2029.",
+  "facts": [
+   "fond",
+   "prosjekter",
+   "resultat"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret vedtok budsjettet 10. desember 2026. Eiendomsskatten på boliger og fritidsboliger er borte. Sparepengene er store, over førti prosent av inntektene.",
+   "facts": [
+    "vedtak",
+    "skatt",
+    "fond"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Planen gir likevel lavere overskudd enn kommunens eget mål i 2029 og 2030. Det er samtidig som hallen, skolen og boliger for personer med funksjonsnedsettelser står for tur.",
+   "facts": [
+    "resultat",
+    "prosjekter"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "I 2027 må dere velge hva de tre byggene skal romme, hvor stort overskudd dere vil ha, og hvem som skal betale for vann og avløp.",
+   "facts": [
+    "forprosjekt",
+    "resultat",
+    "selvkost"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Boliger og hytter slipper eiendomsskatt",
+   "when": "Fra 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret avviklet eiendomsskatten på boliger og fritidsboliger. Kommunedirektøren hadde ikke foreslått endringer i skatten.",
+    "facts": [
+     "skatt",
+     "skattforslag"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunen taper lite på dette, noen hundre tusen kroner i året. Skatten på boliger var alt redusert de to siste årene.",
+    "facts": [
+     "skattsum",
+     "skatthistorie"
+    ]
+   }
+  },
+  {
+   "title": "Tre store byggeprosjekter utredes samtidig",
+   "when": "2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Forprosjekter for skolen, hallen og boliger med aktivitetstilbud skal gjøres i 2027. Kommunestyret kuttet pengene til hvert av dem med to femdeler.",
+    "facts": [
+     "forprosjekt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Hallen står med førti millioner kroner i 2028. De to andre står med om lag tjuefem millioner hver fram til 2030. Forprosjektene kan flytte på dette.",
+    "facts": [
+     "prosjekter",
+     "forprosjekt"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Et utvalg anbefaler at spesialisthelsetjenesten overtar legevakten. Det mener også at små kommuner må slå seg sammen hvis kommunene fortsatt skal ha helse- og omsorgstjenestene.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Iveland har {pop:all:2026} innbyggere. Avgjør om dere vil svare, og hva dere mener om begge forslagene.",
+    "facts": [
+     "pop:all:2026",
+     "nou12",
+     "nou-frist"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Mye spart, men lite i overskudd",
+   "kind": "analyse",
+   "text": "SSB viser at disposisjonsfondet, kommunens frie sparepenger, var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Planen gir likevel nesten ikke overskudd i 2029 og 2030. Den regner også med mer utbytte fra Å Energi enn det laveste selskapet selv varsler. Blir utbyttet lavere, kan overskuddet bli til underskudd.",
+   "facts": [
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "resultat",
+    "utbytte"
+   ]
+  },
+  {
+   "title": "Mye penger til skolen mens SSB venter færre barn",
+   "kind": "analyse",
+   "text": "Skolen står med tjuefem millioner kroner i 2030. SSB venter at tallet på barn fra 6 til 15 år går fra {pop:6-15:2026} i 2026 til {pop:6-15:2030} i 2030 og {pop:6-15:2040} i 2040. Færre barn er også hovedårsaken til at kommunen får mindre i utgiftsutjevning fra staten i 2027.",
+   "facts": [
+    "prosjekter",
+    "pop:6-15:2026",
+    "pop:6-15:2030",
+    "pop:6-15:2040",
+    "utjevning"
+   ]
+  },
+  {
+   "title": "Gebyrene dekker ikke vann og avløp",
+   "kind": "analyse",
+   "text": "Kommunedirektøren skrev at gebyrene bare dekker om lag to tredeler av kostnadene. Kommunestyret halverte likevel den foreslåtte økningen. SSB viser at andelen innbyggere på anlegg som ikke oppfyller rensekravet, er høyere enn i landet.",
+   "facts": [
+    "selvkost",
+    "vahalv",
+    "ikkerens"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva skal skolen, hallen og boligene romme?",
+   "when": "Når forprosjektene er ferdige i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren vil planlegge de tre hver for seg, men dele rom der det går. Netto lånegjeld øker i planen fram til 2030, men holder seg under kommunens egen grense.",
+    "facts": [
+     "sambruk",
+     "gjeld"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Lag én felles oversikt over rom som skole, hall og aktivitetstilbud kan dele",
+     "gives": "Kan gi færre kvadratmeter å bygge, varme opp og vaske.",
+     "costs": "Krever enighet om tider og ansvar, og noen må gi slipp på egne rom.",
+     "facts": [
+      "sambruk"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Mål hvor mye rommene brukes med sensorer og digital booking",
+     "gives": "Kan vise hva dere trenger før dere tegner nytt.",
+     "costs": "Koster litt og tar tid. Målingen må ikke følge enkeltpersoner.",
+     "facts": [
+      "forprosjekt",
+      "sambruk"
+     ]
+    },
+    {
+     "field": "Tjenester",
+     "title": "Bygg boligene med aktivitetstilbud først",
+     "gives": "Kan gi et tilbud kommunen mangler i dag. Husbanken gir tilskudd til slike bygg.",
+     "costs": "Hallen eller skolen må vente, og den nye tjenesten trenger ansatte.",
+     "facts": [
+      "boliger",
+      "husbank"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvor stort overskudd skal dere ha når byggingen er i gang?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Målet er et netto driftsresultat på minst én prosent. Det er det som er igjen når drift, renter og avdrag er betalt. Planen når ikke målet i 2029 og 2030.",
+    "facts": [
+     "resultat"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Regn bare med det laveste utbyttet Å Energi varsler",
+     "gives": "Gir en plan som tåler et dårligere år. Høyere utbytte kan gå til bygg.",
+     "costs": "Dere må finne kutt eller inntekter nå for å erstatte pengene.",
+     "facts": [
+      "utbytte"
+     ]
+    },
+    {
+     "field": "Sparepenger",
+     "title": "Betal mer av byggene med fondet og lån mindre",
+     "gives": "Kan gi lavere renter og avdrag i mange år.",
+     "costs": "Bufferen blir mindre, og renteinntektene faller.",
+     "facts": [
+      "fond",
+      "gjeld"
+     ]
+    },
+    {
+     "field": "Tilskudd",
+     "title": "Gå gjennom det kommunen gir uten at loven krever det",
+     "gives": "Kan gi rom til omsorg når flere blir eldre.",
+     "costs": "Ordninger som skolemat og boligtilskudd kan være grunner til å bo i Iveland.",
+     "facts": [
+      "ikkelov",
+      "pop:80+:2026",
+      "pop:80+:2040"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvem skal betale for vann og avløp?",
+   "when": "Budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Når gebyrene ikke dekker kostnaden, må resten komme fra de samme pengene som skole og omsorg.",
+    "facts": [
+     "selvkost"
+    ]
+   },
+   "options": [
+    {
+     "field": "Gebyrer",
+     "title": "Øk gebyrene i faste trinn over flere år",
+     "gives": "Brukerne betaler mer av det tjenesten koster, og økningen er kjent på forhånd.",
+     "costs": "Avløpsgebyret er allerede høyere enn i landet.",
+     "facts": [
+      "selvkost",
+      "gebyr"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Se på felles drift med nabokommuner",
+     "gives": "Kan gi flere å dele fagfolk og vakt på.",
+     "costs": "Avstandene er lange, og dere får mindre styring selv.",
+     "facts": [
+      "anlegg"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kapitlene i det vedtatte budsjettet har fortsatt mye av kommunedirektørens tekst fra før vedtaket. Der står det at gjelden går litt over grensen på slutten av perioden. Tabellen i samme dokument viser at den holder seg under.",
+  "Listen over verbalvedtak var tom da vi leste den 30. desember 2026. Protokollen er ikke lest.",
+  "Kommunen har tatt ut penger til fastlegene på grunn av ventede endringer i statens betaling. De var ikke avklart da budsjettet ble skrevet."
+ ],
+ "own_facts": {
+  "vedtak": {
+   "source": "nytt",
+   "statement": "Kommunestyret vedtok budsjett og økonomiplan 10. desember 2026.",
+   "quotes": [
+    "Budsjett og økonomiplan 2027-2030 ble vedtatt av kommunestyret torsdag 10. desember."
+   ]
+  },
+  "skatt": {
+   "source": "nytt",
+   "statement": "Eiendomsskatten på bolig og fritidsboliger avvikles.",
+   "quotes": [
+    "Eiendomsskatten på bolig og fritidsboliger avvikles"
+   ]
+  },
+  "skatthistorie": {
+   "source": "nytt",
+   "statement": "Eiendomsskatten på bolig og fritidsboliger ble redusert de to siste årene før den ble fjernet.",
+   "quotes": [
+    "Eiendomsskatten på bolig og fritidsboliger er redusert de to siste årene, og har frem til nå vært symbolsk. Nå er den fjernet i sin helhet."
+   ]
+  },
+  "skattforslag": {
+   "source": "tall",
+   "statement": "Kommunedirektøren foreslo ingen endring i eiendomsskatten for næring, boliger og fritidsboliger. Staten styrer skatten på vannkraftanlegg.",
+   "quotes": [
+    "Kommunedirektøren legger ikke opp til endringer i innretningen til eiendomsskatt for næring, boliger og fritidsboliger i 2027.",
+    "Eiendomsskatten på vannkraftanlegg styres ikke av kommunen, men av nasjonale føringer."
+   ]
+  },
+  "skattsum": {
+   "source": "tall",
+   "statement": "Kommunedirektøren regnet med nær elleve millioner kroner i eiendomsskatt i 2027. Etter vedtaket er summen noen hundre tusen kroner lavere.",
+   "quotes": [
+    "Det er budsjettert med 10,78 mill. kr samlet i i eiendomsskatt i 2027.",
+    "Eiendomsskatt -10 426 -10 652 -10 528 -10 528 -10 528 -10 528"
+   ]
+  },
+  "forprosjekt": {
+   "source": "nytt",
+   "statement": "De tre forprosjektene ligger i 2027. Resultatene kan flytte investeringene. Kommunestyret reduserte pengene til hvert prosjekt med to femdeler.",
+   "quotes": [
+    "De neste årene skal vi utrede skolen, hallen og bolig- og aktivitetstilbud for personer med funksjonsnedsettelse.",
+    "Resultatene fra forprosjektene kan føre til at investeringene blir fremskyndet eller skjøvet lenger ut i tid. Kommunestyret reduserte avsatte midler til utredningsfasen fra 500.000 kroner pr prosjekt til 300.000 kroner pr prosjekt."
+   ]
+  },
+  "prosjekter": {
+   "source": "ved",
+   "statement": "Planen har førti millioner kroner til idrettshallen i 2028, tjuefem millioner til boliger og aktivitetstilbud i 2028 og 2029 og tjuefem millioner til skolen i 2030.",
+   "quotes": [
+    "Ombygging idrettshallen 300 40 000 0 0 40 300",
+    "Helhetlig utvikling av skolen i Iveland 300 0 0 25 000 25 300",
+    "Forprosjekt – boliger og aktivitetstilbud for personer med funksjonsnedsettelser 300 5 000 20 000 0 25 300"
+   ]
+  },
+  "resultat": {
+   "source": "utv",
+   "statement": "Netto driftsresultat er over målet på én prosent i 2027 og 2028, men nær null i 2029 og 2030.",
+   "quotes": [
+    "Tabell KOSTRA 2022 KOSTRA 2023 KOSTRA 2024 KOSTRA 2025 Budsjett 2026 Økplan 2027 Økplan 2028 Økplan 2029 Økplan 2030 Iveland 6,3 % 15,1 % 5,3 % 8,3 % -2,1 % 1,4 % 2,5 % 0,2 % 0,1 %",
+    "Netto driftsresultat i % av brutto driftsinntekter 1,0 % 1,4 % 0,1 %"
+   ]
+  },
+  "fond": {
+   "source": "utv",
+   "statement": "Disposisjonsfondet er over førti prosent av inntektene i planen både i 2027 og 2030. Målet er ti prosent.",
+   "quotes": [
+    "Indikatornavn Målsetting Økonomiplan 2027 Økonomiplan 2030",
+    "Disposisjonsfond i % av brutto driftsinntekter 10,0 % 41,9 % 40,4 %"
+   ]
+  },
+  "gjeld": {
+   "source": "utv",
+   "statement": "Netto lånegjeld øker fra 2027 til 2030, men er under kommunens grense på seksti prosent av inntektene.",
+   "quotes": [
+    "Indikatornavn Målsetting Økonomiplan 2027 Økonomiplan 2030",
+    "Netto lånegjeld i % av brutto driftsinntekter 60,0 % 42,8 % 52,5 %"
+   ]
+  },
+  "utbytte": {
+   "source": "tall",
+   "statement": "Kommunen regner med et høyere utbytte fra Å Energi enn selskapets eget utbyttegulv.",
+   "quotes": [
+    "Kommunedirektøren har valgt å legge inn et høyere anslag for utbytte fra selskapet enn hva signalene fra selskapets utbyttegulv ligger på."
+   ]
+  },
+  "utjevning": {
+   "source": "tall",
+   "statement": "Tilskuddet til utgiftsutjevning går ned fra 2026 til 2027. Hovedårsaken er færre innbyggere i de yngste aldersgruppene.",
+   "quotes": [
+    "Tilskuddet reduseres likevel fra om lag 40,4 mill. kroner i 2026 til 37,7 mill. kroner i 2027.",
+    "Hovedårsaken til endringene er at vi er færre innbyggere i de yngste aldersgruppene."
+   ]
+  },
+  "selvkost": {
+   "source": "va",
+   "statement": "Gebyrene dekker bare om lag to tredeler av kostnadene til kommunalt vann og avløp.",
+   "quotes": [
+    "Vann og avløps gebyrer for de som er tilknyttet kommunale vannverk og avløpsrenseanlegg foreslås økt da inndekningen på selvkostområdene bare ligger på 60 - 70%."
+   ]
+  },
+  "anlegg": {
+   "source": "va",
+   "statement": "Kommunen driver fire vannverk og fire avløpsanlegg med egne ansatte.",
+   "quotes": [
+    "Iveland kommune sine 4 vannverk, 4 avløpsanlegg og 20 avløpspumpestasjoner driftes og vedlikeholdes av egne driftsoperatører på uteseksjonen."
+   ]
+  },
+  "vahalv": {
+   "source": "sam",
+   "statement": "Kommunestyret halverte økningen i gebyrinntekter fra vann og avløp.",
+   "quotes": [
+    "Økte gebyrinntekter VA Lenke åpnes i sprettoppvindu Samfunnsutvikling -737 -737 -737 -737",
+    "Vedtak - redusert økning i VA gebyerer Lenke åpnes i sprettoppvindu Samfunnsutvikling 368 368 368 368"
+   ]
+  },
+  "sambruk": {
+   "source": "ord",
+   "statement": "Kommunedirektøren vil arbeide med prosjektene i egne løp, men se etter løsninger som flere kan bruke.",
+   "quotes": [
+    "Nå mener jeg det er riktig å skille disse tydeligere og arbeide videre med dem i egne løp, slik at behovene får styre hvilke løsninger vi velger.",
+    "For en kommune på Ivelands størrelse er sambruk av arealer og funksjoner helt nødvendig"
+   ]
+  },
+  "boliger": {
+   "source": "ord",
+   "statement": "Iveland mangler egne boliger og et eget dag- og aktivitetstilbud for personer med funksjonsnedsettelser som svarer godt nok på framtidige behov.",
+   "quotes": [
+    "Iveland har i dag ikke egne boliger eller et eget dag- og aktivitetstilbud for personer med funksjonsnedsettelser som svarer godt nok på framtidige behov."
+   ]
+  },
+  "husbank": {
+   "source": "inv",
+   "statement": "Husbanken har tilskudd til boliger og dagaktivitetssenter for personer med funksjonsnedsettelser.",
+   "quotes": [
+    "Boliger og dagaktivitets senter for personer med funksjonsnedsettelser har gode tilskuddsordninger i husbanken."
+   ]
+  },
+  "ikkelov": {
+   "source": "nytt",
+   "statement": "Kommunen tilbyr en rekke tjenester som loven ikke krever.",
+   "quotes": [
+    "Vår stabile og trygge økonomi gjør det mulig å tilby en rekke tjenester som ikke er lovpålagte."
+   ]
+  }
+ },
+ "own_sources": {
+  "nytt": {
+   "publisher": "Iveland kommune",
+   "title": "Viderefører de gode tjenestene i 2027 (kommunens egen omtale av kommunestyrets vedtak 10. desember 2026)",
+   "url": "https://www.iveland.kommune.no/aktuelt/videreforer-de-gode-tjenestene-i-2027.8160.aspx",
+   "read_on": "2026-12-30"
+  },
+  "ved": {
+   "publisher": "Iveland kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, vedtatt av kommunestyret 10. desember 2026: budsjettvedtak",
+   "url": "https://apppublishframsikt-staging.azurewebsites.net/2027/iveland/692c192d-677c-43c0-af24-f6017d92b66d/bm-2027-vb2027#/generic/summary/budprp",
+   "read_on": "2026-12-30"
+  },
+  "tall": {
+   "publisher": "Iveland kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, vedtatt av kommunestyret 10. desember 2026: hovedtallene",
+   "url": "https://apppublishframsikt-staging.azurewebsites.net/2027/iveland/692c192d-677c-43c0-af24-f6017d92b66d/bm-2027-vb2027#/generic/summary/budsum",
+   "read_on": "2026-12-30"
+  },
+  "utv": {
+   "publisher": "Iveland kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, vedtatt av kommunestyret 10. desember 2026: økonomisk utvikling",
+   "url": "https://apppublishframsikt-staging.azurewebsites.net/2027/iveland/692c192d-677c-43c0-af24-f6017d92b66d/bm-2027-vb2027#/generic/summary/prfrev",
+   "read_on": "2026-12-30"
+  },
+  "inv": {
+   "publisher": "Iveland kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, vedtatt av kommunestyret 10. desember 2026: investeringer",
+   "url": "https://apppublishframsikt-staging.azurewebsites.net/2027/iveland/692c192d-677c-43c0-af24-f6017d92b66d/bm-2027-vb2027#/generic/summary/investmentplan",
+   "read_on": "2026-12-30"
+  },
+  "ord": {
+   "publisher": "Iveland kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, vedtatt av kommunestyret 10. desember 2026: kommunedirektørens forord",
+   "url": "https://apppublishframsikt-staging.azurewebsites.net/2027/iveland/692c192d-677c-43c0-af24-f6017d92b66d/bm-2027-vb2027#/generic/summary/introduction/da6a41df-17a3-425c-ac4b-e6c3447e0881-cn",
+   "read_on": "2026-12-30"
+  },
+  "sam": {
+   "publisher": "Iveland kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, vedtatt av kommunestyret 10. desember 2026: samfunnsutvikling",
+   "url": "https://apppublishframsikt-staging.azurewebsites.net/2027/iveland/692c192d-677c-43c0-af24-f6017d92b66d/bm-2027-vb2027#/budsa/orgstructuremain/60",
+   "read_on": "2026-12-30"
+  },
+  "va": {
+   "publisher": "Iveland kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, vedtatt av kommunestyret 10. desember 2026: selvkost",
+   "url": "https://apppublishframsikt-staging.azurewebsites.net/2027/iveland/692c192d-677c-43c0-af24-f6017d92b66d/bm-2027-vb2027#/generic/orgstructuremain/60/610",
+   "read_on": "2026-12-30"
+  }
+ },
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ }
+}
