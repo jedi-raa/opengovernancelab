@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "formannskapets innstilling og kommunedirektørens forslag til økonomiplan",
@@ -32,7 +32,7 @@
   },
   {
    "kind": "analyse",
-   "text": "Kommunedirektørens forslag når ikke kommunens egne mål for resultat, gjeld og sparepenger i 2027. Formannskapets endringer gjør avstanden til målet for sparepengene større.",
+   "text": "Kommunedirektørens forslag når ikke kommunens egne mål for resultat, gjeld og sparepenger i 2027. I 2030 når planen målene for resultat og sparepenger, men ikke for gjeld. Formannskapets endringer gjør avstanden til målet for sparepengene større i 2027.",
    "facts": [
     "e-resultat",
     "e-gjeld",
@@ -42,8 +42,9 @@
   },
   {
    "kind": "analyse",
-   "text": "En felles skole for første til tiende trinn på Koppang er neste store valg. Det meste av regningen er ikke med i planen.",
+   "text": "Kommunedirektøren kaller en felles skole på Koppang det største og viktigste prosjektet som gjenstår. Lånet for 2027 tar ikke med ombyggingen.",
    "facts": [
+    "e-storst",
     "e-skole",
     "e-skoleikke"
    ]
@@ -73,24 +74,26 @@
    }
   },
   {
-   "title": "Høyere eiendomsskatt",
+   "title": "Høyere eiendomsskatt for næring og kraft",
    "when": "Fra 2027",
    "status": "foreslått",
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Formannskapet foreslo å sette den generelle satsen til seks promille og boligsatsen til fire. Takster som kommunen selv har satt, skal opp med ti prosent.",
+    "text": "Formannskapet foreslo seks promille for næring, kraftnett og vannkraft, opp fra fem. Satsen for bolig og hytte er foreslått til fire. Takster som kommunen selv har satt, skal opp med ti prosent.",
     "facts": [
      "e-skatt",
-     "e-takst"
+     "e-takst",
+     "e-satsopp"
     ]
    },
    "here": {
     "kind": "analyse",
-    "text": "Økte takster kan gi høyere skatt også for eiere som ikke får ny sats. Kommunen bør vise hva det betyr for en vanlig bolig og en hytte.",
+    "text": "Økte takster kan gi høyere skatt også for eiere som ikke får ny sats. Boliger som verdsettes etter Skatteetatens grunnlag, er ikke med i oppjusteringen.",
     "facts": [
      "e-skatt",
-     "e-takst"
+     "e-takst",
+     "e-satsopp"
     ]
    }
   },
@@ -109,7 +112,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Stor-Elvdal har {pop:all:2026} innbyggere og kjøper alt barnevern av Åmot. Et svar kan bruke den erfaringen.",
+    "text": "Stor-Elvdal har {pop:all:2026} innbyggere og kjøper barnevern av Åmot. Et svar kan bruke den erfaringen.",
     "facts": [
      "pop:all:2026",
      "e-barnevern",
@@ -120,21 +123,22 @@
  ],
  "patterns": [
   {
-   "title": "Unntakene koster mer etter 2027",
+   "title": "Barnehagen i Sollia koster mer fra 2028",
    "kind": "analyse",
-   "text": "Å beholde barnehagen i Sollia koster over dobbelt så mye i året fra 2028 som i 2027. Forslaget sier hvordan det skal betales i 2027, men ikke i årene etter. Det gjelder også nattevaktene og stillingen i rus og psykisk helse. Barnehagen har nå fire barn.",
+   "text": "Å beholde barnehagen i Sollia koster over dobbelt så mye i året fra 2028 som i 2027. Nattevaktene og stillingen i rus og psykisk helse koster også penger hvert år. Formannskapet foreslo å fjerne en annen stilling, og å ta resten fra sparepengene i 2027. For årene etter sier ikke forslaget hvordan resten skal dekkes. Barnehagen har hatt fire barn siden oktober 2026.",
    "facts": [
     "e-sollia",
     "e-natt",
     "e-rus",
     "e-fondkutt",
-    "e-fire"
+    "e-fire",
+    "e-spar"
    ]
   },
   {
    "title": "Folketallet har falt, men SSB venter vekst",
    "kind": "analyse",
-   "text": "Folketallet gikk ned hvert år fra 2021 til 2025. SSB venter likevel {diff:all:2026:2030} flere innbyggere i 2030, og {diff:80+:2026:2030} flere på 80 år og eldre. Kommunen skriver at det er født få barn i 2026.",
+   "text": "Folketallet gikk ned hvert år fra 2021 til 2025. SSB venter likevel {diff:all:2026:2030} flere innbyggere i 2030, og {diff:80+:2026:2030} flere på 80 år og eldre. Kommunen skriver at det er født få barn i 2026, men at flere gikk i barnehage om høsten.",
    "facts": [
     "e-folk",
     "diff:all:2026:2030",
@@ -143,12 +147,15 @@
    ]
   },
   {
-   "title": "Færre på sykehjem, og færre ansatte hjemme",
+   "title": "Færre årsverk i helse mens flere blir gamle",
    "kind": "analyse",
-   "text": "En mindre andel på 80 år og eldre er på institusjon enn i landet og enn i 2024. Kommunedirektøren foreslo også færre årsverk i hjemmetjenesten. Går begge ned mens gruppen vokser, må flere klare seg med mindre hjelp.",
+   "text": "I 2025 var en mindre andel på 80 år og eldre på institusjon enn i landet og enn i 2024. Kommunedirektøren la inn rundt åtte færre reelle årsverk i helse og mestring i 2027, også i hjemmetjenesten. Formannskapet ville beholde noen av dem. SSB venter {diff:80+:2026:2030} flere på 80 år og eldre i 2030. Da kan flere få mindre hjelp.",
    "facts": [
     "inst",
+    "e-arsverk",
     "e-hjemme",
+    "e-natt",
+    "e-rus",
     "diff:80+:2026:2030"
    ]
   }
@@ -159,7 +166,7 @@
    "when": "Når forprosjektet er klart",
    "why": {
     "kind": "analyse",
-    "text": "Gjelden er ventet å øke fra litt over kommunens grense i 2027 til godt over i 2030. Kommunedirektøren skriver at dere må være måteholdne med nye prosjekter.",
+    "text": "Kommunen venter at gjelden øker fra litt over sin egen grense i 2027 til godt over i 2030. Kommunedirektøren skriver at dere må være måteholdne med nye prosjekter.",
     "facts": [
      "e-gjeld",
      "e-mate"
@@ -170,7 +177,7 @@
      "field": "Bygg",
      "title": "Samle skolene, og selg eller riv bygg som blir tomme",
      "gives": "Kan gi lavere drift og et større fagmiljø.",
-     "costs": "Gjelden øker mer, og tomme bygg kan bli vanskelige å selge.",
+     "costs": "Gjelden kan øke mer, og tomme bygg kan bli vanskelige å selge.",
      "facts": [
       "e-skole",
       "e-gjeld"
@@ -179,8 +186,8 @@
     {
      "field": "Økonomi",
      "title": "Vent til gjelden er under grensen",
-     "gives": "Kan gi rom for vann, avløp og andre ting som må gjøres.",
-     "costs": "Dere må drive gamle bygg lenger, og ombygging kan bli dyrere.",
+     "gives": "Kan gi lavere renter å betale.",
+     "costs": "Planen når ikke grensen innen 2030. Dere må drive gamle bygg lenger, og ombygging kan bli dyrere.",
      "facts": [
       "e-gjeld",
       "e-mate",
@@ -200,7 +207,7 @@
   },
   {
    "title": "Hvordan skal nettene bemannes?",
-   "when": "Før våren 2027",
+   "when": "I 2027",
    "why": {
     "kind": "analyse",
     "text": "Kommunedirektøren foreslo færre nattevakter. Formannskapet ville beholde dem. Kommunen skriver at nattevakter er vanskelige å få tak i.",
@@ -214,7 +221,7 @@
     {
      "field": "Teknologi",
      "title": "Prøv varsling og digitalt tilsyn før antallet vakter endres",
-     "gives": "Kan gi færre unødige besøk og vise hva som er trygt.",
+     "gives": "Kan gi færre unødige besøk.",
      "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
      "facts": [
       "e-nattforslag"
@@ -236,7 +243,8 @@
      "gives": "Kan gi flere å dele vaktene på.",
      "costs": "Avstandene er lange, og hver kommune må fortsatt kunne rykke ut.",
      "facts": [
-      "e-nattrekrutt"
+      "e-nattrekrutt",
+      "e-mil"
      ]
     }
    ]
@@ -277,6 +285,7 @@
  ],
  "unsure": [
   "Vi fant ikke kommunestyrets vedtak fra 9. desember 2026. Tallene kan være endret.",
+  "Rammetilskuddet i forslaget bygger på statsbudsjettet i oktober. Stortinget endret det i desember.",
   "Målene for økonomien er regnet ut før formannskapets endringer. Vi har ikke sett nye tall.",
   "Møteprotokollen fra kontrollutvalget i november 2026 er et bilde og lot seg ikke lese."
  ],
@@ -415,16 +424,18 @@
   },
   "e-barn": {
    "source": "t-oppv",
-   "statement": "Kommunen skriver at det er født få barn i 2026.",
+   "statement": "Kommunen skriver at det er født få barn i 2026, men at flere barn gikk i barnehage høsten 2026.",
    "quotes": [
-    "Samtidig er det født få barn i 2026"
+    "Samtidig er det født få barn i 2026",
+    "Antall barn i barnehage økte høsten 2026, noe som er svært positivt."
    ]
   },
   "e-barnevern": {
    "source": "t-oppv",
-   "statement": "Kommunen har ikke egne ansatte i barnevernet fra 2027. Den kjøper tjenesten av Åmot.",
+   "statement": "Stor-Elvdal har hatt samarbeid med Åmot om barnevernet siden 1. august 2026. Kommunen har ikke lenger egne ansatte i tjenesten og kjøper den av Åmot.",
    "quotes": [
-    "da vi ikke lenger har ansatte i barneverntjenesten, men kjøper tjenesten fra Åmot"
+    "da vi ikke lenger har ansatte i barneverntjenesten, men kjøper tjenesten fra Åmot",
+    "samarbeidet trådte i kraft 1. august 2026"
    ]
   },
   "e-folk": {
@@ -455,6 +466,36 @@
    "statement": "Kommunen skriver at det er krevende å rekruttere nattevakter, spesielt sykepleiere.",
    "quotes": [
     "Det er krevende å rekruttere nattevakter, spesielt sykepleiere"
+   ]
+  },
+  "e-satsopp": {
+   "source": "s-eiendom",
+   "statement": "Satsen for næring, kraftnett og vannkraft er foreslått økt fra fem til seks promille i 2027. Boliger som verdsettes etter Skatteetatens grunnlag, er ikke med i oppjusteringen av takster.",
+   "quotes": [
+    "Kommunedirektøren foreslår at promillesatsen for næringseiendom, kraftnett og vannkraftanlegg økes med 1 promille fra 5 til til 6 ‰ for skatteåret 2027.",
+    "Boligeiendommer som verdsettes etter Skatteetatens formuesgrunnlag omfattes ikke av kontorjusteringen."
+   ]
+  },
+  "e-storst": {
+   "source": "t-inv",
+   "statement": "Kommunedirektøren vurderer en felles skole som det største og viktigste prosjektet som gjenstår.",
+   "quotes": [
+    "Det største og viktigste prosjektet som gjenstår slik kommunedirektøren vurderer det, er å få samlokalisert skolene til en 1-10 skole under samme tak."
+   ]
+  },
+  "e-spar": {
+   "source": "t-prot",
+   "statement": "Formannskapet foreslo også å fjerne en stilling som utviklingsleder og spare på det hvert år.",
+   "quotes": [
+    "Stilling utviklingsleder helse og mestring fjernes, med en innsparing på 975.000 per år gjennom økonomiplanperioden."
+   ]
+  },
+  "e-arsverk": {
+   "source": "t-helse",
+   "statement": "Kommunedirektøren la inn ti færre årsverk i helse og mestring i 2027 enn i 2026. To av dem er ikke reelle kutt. Institusjonstjenesten har færre årsverk fordi det er færre sykehjemsplasser.",
+   "quotes": [
+    "Sektoren har innarbeidet i budsjettet for 2027 en reduksjon av 10 årsverk sammenlignet med 2026. To av disse er ikke en reell reduksjon",
+    "Institusjonstjenester har redusert med 4,35 årsverk som følge av reduksjon av sykehjemsplasser"
    ]
   }
  },
@@ -493,6 +534,12 @@
    "publisher": "Stor-Elvdal kommune",
    "title": "Økonomiplan 2027–2030, befolkningsutvikling",
    "url": "https://pub.framsikt.net/2027/stor-elvdal/bm-2027-okonomiplan_27-30#/generic/summary/popstat",
+   "read_on": "2026-12-30"
+  },
+  "s-eiendom": {
+   "publisher": "Stor-Elvdal kommune",
+   "title": "Økonomiplan 2027–2030, kommunedirektørens forslag, eiendomsskatt",
+   "url": "https://pub.framsikt.net/2027/stor-elvdal/bm-2027-okonomiplan_27-30#/generic/summary/40501134-e5c6-4dac-824b-b54cd1475497-cn",
    "read_on": "2026-12-30"
   }
  }

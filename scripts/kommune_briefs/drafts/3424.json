@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "older",
  "council_unread": {
   "read": "kommunestyrets økonomiplan fra desember i fjor og kommunens rapport fra høsten",
@@ -12,27 +12,27 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Rendalen har store sparepenger. Men regningen for vann og avløp er ikke med i planen ennå.",
+  "text": "Rendalen har store sparepenger. Men flere byggeprosjekter er ikke kommet langt.",
   "facts": [
    "key:free_reserve:2025",
-   "r-storre",
-   "r-titalls"
+   "r-utsatt"
   ]
  },
  "summary": [
   {
    "kind": "fakta",
-   "text": "Disposisjonsfondet er {key:free_reserve:2025} prosent av inntektene, mot {land:free_reserve:2025} prosent i landet. Kommunen meldte i oktober 2026 at helse og oppvekst bruker mer enn budsjettet, men at andre inntekter dekker det.",
+   "text": "Disposisjonsfondet var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} prosent i landet. Kommunen meldte i oktober 2026 at den ventet merforbruk i helse og oppvekst, og at høyere inntekter og lavere kostnader andre steder dekker det. Flere byggeprosjekter er ikke kommet langt, og lånet for 2026 skal settes ned til litt over halvparten.",
    "facts": [
     "key:free_reserve:2025",
     "land:free_reserve:2025",
     "r-merforbruk",
-    "r-dekker"
+    "r-dekker",
+    "r-utsatt"
    ]
   },
   {
    "kind": "analyse",
-   "text": "Kommunen håper å bli ferdig med planen for vann og avløp senest tidlig i 2027. Utkastet viser behov for store investeringer, som betales gjennom gebyrene. Gebyrene for både vann og avløp er høyere enn i landet fra før.",
+   "text": "Kommunen håper å bli ferdig med planen for vann og avløp senest tidlig i 2027. Utkastet viser behov for store investeringer, som betales gjennom gebyrene. Gebyrene for både vann og avløp var høyere enn i landet i 2025.",
    "facts": [
     "r-vaplan",
     "r-titalls",
@@ -58,7 +58,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kommunen skrev i høst at den håper å bli ferdig med planen i 2026 eller tidlig i 2027. Å oppgradere et renseanlegg vil koste flere titalls millioner kroner.",
+    "text": "Kommunen skrev i høst at den håper å bli ferdig med planen i 2026 eller tidlig i 2027. Den skriver at å oppgradere et renseanlegg vil koste flere titalls millioner kroner.",
     "facts": [
      "r-vaplan",
      "r-titalls"
@@ -66,16 +66,16 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Pengene i økonomiplanen er til mindre tiltak. De store kommer når planen er vedtatt.",
+    "text": "Pengene i økonomiplanen er til mindre tiltak. Større tiltak skal fremmes når planen er vedtatt og tiltakene er prosjektert.",
     "facts": [
      "r-storre"
     ]
    }
   },
   {
-   "title": "Demensavdelingen bygges om",
+   "title": "Demensavdelingen skal bygges om",
    "when": "Oppstart ventet høsten 2026",
-   "status": "pågår",
+   "status": "vedtatt",
    "until": null,
    "fact": {
     "kind": "fakta",
@@ -88,7 +88,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Ombyggingen på Otnes, med legekontor og helsestasjon, må vente. Kommunen vil starte med demensavdelingen først.",
+    "text": "Ombyggingen på Otnes, med legekontor og helsestasjon, må vente til demensavdelingen er i gang.",
     "facts": [
      "r-otnes"
     ]
@@ -109,10 +109,9 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Rendalen har {pop:all:2026} innbyggere og store sparepenger. Et svar bør si hva dere klarer alene, og hva dere trenger andre til.",
+    "text": "Rendalen har {pop:all:2026} innbyggere. Et svar kan si hva dere klarer alene, og hva dere trenger andre til.",
     "facts": [
      "pop:all:2026",
-     "key:free_reserve:2025",
      "nou12"
     ]
    }
@@ -120,7 +119,7 @@
  ],
  "patterns": [
   {
-   "title": "Kommunen og SSB er uenige om folketallet",
+   "title": "Kommunen og SSB bruker ulike tall for folketallet",
    "kind": "analyse",
    "text": "SSB venter {diff:all:2026:2030} flere innbyggere i 2030. Kommunen bruker tall fra Telemarksforsking, som venter færre hvert år. Kommunen mener de treffer bedre, men flyktninger fra Ukraina er ikke med. Blir dere færre, kan nye rør og bygg få færre å dele regningen på.",
    "facts": [
@@ -132,19 +131,20 @@
    ]
   },
   {
-   "title": "Rensekravet nås ikke for mange",
+   "title": "Rensekravet er ikke nådd overalt",
    "kind": "analyse",
-   "text": "En større andel av innbyggerne enn i landet hører til anlegg der rensekravet ikke er oppfylt. Andelen er også høyere enn i 2024. Kommunen skrev at den så ut til å klare kravene bedre i 2026. Tallet for fornyede avløpsledninger er null.",
+   "text": "I 2025 hørte en større andel av innbyggerne enn i landet til anlegg der rensekravet ikke var oppfylt. Kommunen skrev i desember 2025 at kravet er satt ned i en ny tillatelse, og at den så ut til å klare kravene bedre i 2026. Tallet for fornyede avløpsledninger var null i 2025.",
    "facts": [
     "ikkerens",
     "r-rens",
-    "ror"
+    "ror",
+    "r-kravned"
    ]
   },
   {
    "title": "Mye av tiden i hjemmesykepleien går til kjøring",
    "kind": "analyse",
-   "text": "De ansatte bruker nesten halve arbeidstiden i bil. For hver innbygger på 80 år og eldre er det {per80:2026} innbyggere fra 19 til 66 år nå. SSB venter {per80:2030} i 2030. Da kan tiden i bilen bli vanskeligere å unnvære.",
+   "text": "De ansatte bruker nesten halve arbeidstiden i bil. For hver innbygger på 80 år og eldre er det {per80:2026} innbyggere fra 19 til 66 år i 2026. SSB venter {per80:2030} i 2030. Da kan tiden i bilen bli vanskeligere å unnvære.",
    "facts": [
     "r-bil",
     "per80:2026",
@@ -154,11 +154,11 @@
  ],
  "decisions": [
   {
-   "title": "Hvem skal betale for vann og avløp, og når?",
+   "title": "Hvor fort skal dere ruste opp vann og avløp?",
    "when": "Når planen kommer til kommunestyret",
    "why": {
     "kind": "analyse",
-    "text": "Kommunen har regnet med at gebyrene stiger klart fram til 2030. Den skriver at de store tiltakene først kommer når planen er vedtatt.",
+    "text": "Kommunen venter at gebyrene for vann, avløp og avfall til sammen stiger klart fram til 2030. Den skriver at de store tiltakene først kommer når planen er vedtatt.",
     "facts": [
      "r-gebyrvekst",
      "r-storre"
@@ -188,7 +188,7 @@
     {
      "field": "Samarbeid",
      "title": "Del drift og fagfolk med nabokommuner",
-     "gives": "Kan gi flere fagfolk og færre feil.",
+     "gives": "Kan gi flere fagfolk å dele på.",
      "costs": "Kommunen bestemmer mindre selv, og avtaler tar tid.",
      "facts": [
       "r-titalls"
@@ -201,7 +201,7 @@
    "when": "I arbeidet med neste økonomiplan",
    "why": {
     "kind": "analyse",
-    "text": "Helse og omsorg ventet et merforbruk på minst to millioner kroner i 2026. Kommunen skriver at den må samle tjenestene mer.",
+    "text": "Kommunen ventet i oktober 2026 et merforbruk på minst to millioner kroner i helse og omsorg det året. Den skriver at den må samle tjenestene mer.",
     "facts": [
      "r-merforbruk",
      "r-samle"
@@ -244,20 +244,22 @@
    "when": "Innen september 2027",
    "why": {
     "kind": "analyse",
-    "text": "Kontrollutvalget ber kommunestyret om rammer for kunstig intelligens og bedre oppfølging av informasjonssikkerhet. Det vil ha en rapport innen 1. september 2027.",
+    "text": "Kontrollutvalget ber kommunestyret om rammer for kunstig intelligens og bedre oppfølging av informasjonssikkerhet. Det vil ha en rapport innen 1. september 2027. Kommunen har et utkast til regler som ikke er ferdig.",
     "facts": [
      "r-ki",
-     "r-kifrist"
+     "r-kifrist",
+     "r-kiutkast"
     ]
    },
    "options": [
     {
      "field": "Styring",
-     "title": "Vedta korte regler nå, og bygg dem ut senere",
-     "gives": "Kan gi ansatte klare svar raskt.",
-     "costs": "Korte regler dekker ikke alt.",
+     "title": "Gjør utkastet ferdig nå, og bygg det ut senere",
+     "gives": "Kan gi ansatte klare svar.",
+     "costs": "Et kort sett regler dekker ikke alt.",
      "facts": [
-      "r-ki"
+      "r-ki",
+      "r-kiutkast"
      ]
     },
     {
@@ -275,7 +277,7 @@
  ],
  "unsure": [
   "Vi fant ikke budsjettet for 2027 på kommunens sider. Teksten bygger på planen fra desember 2025 og rapporter fra høsten 2026.",
-  "Vi vet ikke om planen for vann og avløp er vedtatt, eller hva hele regningen blir.",
+  "Vi vet ikke om planen for vann og avløp er vedtatt, hva hele regningen blir, eller om arbeidet på demensavdelingen er i gang.",
   "Vi har ikke sett om kommunestyret har behandlet saken fra kontrollutvalget."
  ],
  "own_facts": {
@@ -331,7 +333,7 @@
   },
   "r-gebyrvekst": {
    "source": "u-gebyr",
-   "statement": "Kommunen har laget en prognose der samlede gebyrer øker med over sju tusen kroner fra 2025 til 2030 for en vanlig bolig.",
+   "statement": "Kommunen har laget en prognose der gebyrene for vann, avløp, renovasjon og slamtømming til sammen øker med over sju tusen kroner fra 2025 til 2030. Det er et regneeksempel med alle gebyrene.",
    "quotes": [
     "Dersom prognosen inntreffer vil en da ha gebyrer på ca kr. 38 200 pr år i 2030 mot ca kr 30 900 pr 2025."
    ]
@@ -354,7 +356,8 @@
    "source": "u-inv",
    "statement": "Økonomiplanen har penger til velferdsteknologi hvert år.",
    "quotes": [
-    "Midler til løpende utvikling av velferdsteknologi innen Helse og omsorg og de ulike tjenesteområdene."
+    "Midler til løpende utvikling av velferdsteknologi innen Helse og omsorg og de ulike tjenesteområdene.",
+    "Velferdsteknologi H&OLenke åpnes i Sprettoppvindu | 625 | 625 | 625 | 625 | 2 500"
    ]
   },
   "r-fleks": {
@@ -434,6 +437,29 @@
    "statement": "Kontrollutvalget vil ha en skriftlig og muntlig rapport innen 1. september 2027.",
    "quotes": [
     "muntlig om oppfølgingen av kommunestyrets vedtak innen den 1. september 2027."
+   ]
+  },
+  "r-utsatt": {
+   "source": "u-tert",
+   "statement": "Kommunen skrev i oktober 2026 at flere investeringer ikke har kommet langt, og at låneopptaket settes ned til litt over halvparten. Den skriver at den har noe utfordringer med gjennomføringsevne.",
+   "quotes": [
+    "Pr 2. tertial er det flere prosjekter som ikke har kommet veldig langt",
+    "Samlet låneopptak nedjusteres derav fra kr. 42,26 MNOK til 22,235 MNOK.",
+    "kommunen har noe utfordringer med gjennomføringsevne når tiltakene må følges tett opp av administrasjonen og virksomhetene"
+   ]
+  },
+  "r-kiutkast": {
+   "source": "u-kpmg",
+   "statement": "Rendalen har et utkast til retningslinjer for kunstig intelligens, men det er ikke gjort ferdig.",
+   "quotes": [
+    "Kommunen har utarbeidet utkast til retningslinjer for KI, men disse er ikke ferdigstilt og forankret."
+   ]
+  },
+  "r-kravned": {
+   "source": "u-drift",
+   "statement": "Kommunen skriver at rensekravet er satt ned i en ny utslippstillatelse.",
+   "quotes": [
+    "Det er jobbet fram en ny utslipptillatelse ihht forurensningforskriften, og i den forbindelse har har rensekravet gått ned fra 95-90% rensing."
    ]
   }
  },
