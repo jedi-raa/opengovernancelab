@@ -502,8 +502,8 @@ async function search(asked, q) {   // asked: "alt" (everything), "section" (the
   // Their code comes with the first search. A file that is gone says so in its own place, and the word hits still stand.
   const lookingPages = citing ? null : fetchPart("search").then(() => ownHits(q)).catch(error => error && error.reload ? notFetched("sidene våre som kan passe", () => location.reload(), "Last siden på nytt") : null);
   // The forms by name and number (issue #1006). The list is asked for only here, on the page with the hits, and a build without forms gives none.
-  const lookForms = () => fetchPart("search").then(() => everyRow("/forms")).then(r => r.data).catch(error => error && (error.failed || error.reload) ? { failed: true } : null);
-  const formsOf = rows => { if (!rows || !rows.failed) return rows ? formBlock(rows, q) : null;
+  const lookForms = () => fetchPart("search").then(() => everyRow("/forms")).then(body => formBlock(body.data, q)).catch(error => error && error.failed ? { failed: true } : null);   // code that is gone is told of once, above
+  const formsOf = block => { if (!block || !block.failed) return block;
     const node = notFetched("skjemaene som kan passe", retry(async () => { const now = formsOf(await lookForms()); now ? node.replaceWith(now) : node.remove(); })); return node; };
   const lookingForms = all && !citing ? lookForms() : null;
   // The texts outside the sections are searched beside the sections and stand in a list of their own (issue #619). null: a build that cannot search them.
