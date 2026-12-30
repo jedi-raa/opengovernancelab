@@ -401,23 +401,25 @@ function open(id, clean) {
       kib("KI har lest budsjettet, tallene og rapportene fra Riksrevisjonen og skrevet dette.", A.when),
       el("span", {}, A.lead),
       restsOn(A.leadOn),
-      A.dept?.m
-        ? el(
-            "button",
-            {
-              type: "button",
-              class: "lnk2",
-              onclick: () => {
-                sel = null;
-                $("app").classList.remove("nodet");
-                $("app").classList.add("det");
-                detail();
-                if (innerWidth < 761) $("det").scrollIntoView({ block: "start" });
+      ...(A.dept?.m
+        ? [
+            el(
+              "button",
+              {
+                type: "button",
+                class: "lnk2",
+                onclick: () => {
+                  sel = null;
+                  $("app").classList.remove("nodet");
+                  $("app").classList.add("det");
+                  detail();
+                  if (innerWidth < 761) $("det").scrollIntoView({ block: "start" });
+                },
               },
-            },
-            "Riksrevisjonen, roller og hva pengene går til",
-          )
-        : null,
+              "Riksrevisjonen, roller og hva pengene går til",
+            ),
+          ]
+        : []),
     );
   $("app").classList.toggle("notime", !!A.notime);
   $("app").classList.toggle("yr", !!A.yearly);

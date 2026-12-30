@@ -885,7 +885,7 @@ function setDay() {
   U = surfaces().filter((u) => u.id !== "administrasjon" || u.rows.length);
   if (U.some((u) => u.id === "administrasjon")) {
     NAV.find((n) => n[0] === "Forvaltningen")[1].push("administrasjon");
-    PARTI.administrasjon = ["Administrasjon", "form"];
+    PARTI.administrasjon = ["Administrasjon", "sheet"];
     PART.administrasjon = "Administrasjon";
   }
   U.push(kommuneSurface());

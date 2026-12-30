@@ -491,7 +491,7 @@ function kravDraw(B) {
       ),
       mark("d", "KI har lest lovene og lovforslagene og talt kravene. Ingen har kontrollert det."),
     ),
-    lk ? kravKom(lk, up, ownN) : null,
+    ...(lk ? [kravKom(lk, up, ownN)] : []),
     el(
       "div",
       { class: "dk3 kr3" },
