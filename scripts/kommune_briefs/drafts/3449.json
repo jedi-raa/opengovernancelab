@@ -1,0 +1,577 @@
+{
+ "state": "unread",
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "økonomi- og handlingsplanen på Framsikt, med punkter som er lagt til under behandlingen",
+  "dated": null
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Planen når ingen av de tre målene for økonomien i 2027. En ny ungdomsskole haster.",
+  "facts": [
+   "mal",
+   "frist",
+   "status"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunedirektøren foreslo et budsjett for 2027 der resultatet er under null, sparepengene er under målet og gjelden er over kommunens eget tak. Det tar også rundt tre og en halv million kroner fra sparepengene. Kommunen må spare rundt elleve millioner kroner, og skriver at det kan svare til fjorten årsverk.",
+   "facts": [
+    "mal",
+    "fondbruk",
+    "elleve",
+    "forslag"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Det var {key:net_operating_result:2025} prosent av inntektene i 2025, mot {land:net_operating_result:2025} i landet. Planen når ikke målet for det i noen av årene til 2030.",
+   "facts": [
+    "key:net_operating_result:2025",
+    "land:net_operating_result:2025",
+    "resmal"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Tre valg står foran dere: hvor sparingen skal tas, hva som skal bygges når gjelden er over taket, og hva dere svarer staten om små kommuner.",
+   "facts": [
+    "elleve",
+    "mal",
+    "nou12",
+    "nou-frist"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Ny ungdomsskole etter flommen",
+   "when": "Forsikringspengene må være brukt innen 8. august 2028",
+   "status": "pågår",
+   "until": "2028-08-08",
+   "fact": {
+    "kind": "fakta",
+    "text": "Skolen i Bagn ble ødelagt etter uværet Hans i 2023. Formannskapet innstilte 10. desember 2026 på entreprenør. Rammen er hundre og ti millioner kroner.",
+    "facts": [
+     "hans",
+     "entrep"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Administrasjonen oppga i februar 2026 at forsikringen gir nær hundre millioner kroner. Blir prisstigningen ekstraordinær, må kommunen dekke det som går over rammen.",
+    "facts": [
+     "forsikring",
+     "frist",
+     "risiko"
+    ]
+   }
+  },
+  {
+   "title": "Høyere eiendomsskatt på boliger og hytter",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Satsen er foreslått økt med en halv promille. Det skal gi rundt to og en halv million kroner mer.",
+    "facts": [
+     "eskatt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Hele skatten skal gå til drift. Den dekker altså en del av det kommunen mangler, men langt fra alt.",
+    "facts": [
+     "eskatt",
+     "edrift",
+     "elleve"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Et utvalg mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg. Det vil også flytte legevakten til spesialisthelsetjenesten.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Sør-Aurdal har {pop:all:2026} innbyggere i 2026. Helse og omsorg er kommunens største tjenesteområde.",
+    "facts": [
+     "pop:all:2026",
+     "storst"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Den nye skolen kan få mange ledige plasser",
+   "kind": "analyse",
+   "text": "Kommunestyret vedtok at skolen skal ha plass til nitti elever. Administrasjonen ventet i februar 2026 mellom sekstifire og sekstiåtte elever fram til 2030, og under førti i 2033 og 2034. Kommunen skriver samtidig at det er mulig å endre strukturen for ungdomstrinnet mer.",
+   "facts": [
+    "nitti",
+    "elevtall",
+    "struktur"
+   ]
+  },
+  {
+   "title": "Mye av sparingen er ikke funnet ennå",
+   "kind": "analyse",
+   "text": "Helse og omsorg skulle finne fire millioner kroner for 2027. Planen har tiltak for under halvparten av det. For hele kommunen er det ikke avklart hvor store kutt hver sektor skal ta. Oppvekst får nær seks millioner kroner ekstra i året i 2027 og 2028, men ikke fra 2029. SSB venter {diff:6-15:2026:2030} færre barn fra 6 til 15 år i 2030 enn i 2026.",
+   "facts": [
+    "fire",
+    "tiltak",
+    "ukjent",
+    "ekstra",
+    "diff:6-15:2026:2030"
+   ]
+  },
+  {
+   "title": "Utgiftene til vann og avløp er ikke ferdig regnet inn i gjelden",
+   "kind": "analyse",
+   "text": "Kommunen venter at gjelden er over taket til og med 2029. Samtidig lager den en ny plan for vann og avløp som viser behov for betydelige investeringer. Investeringsplanen blir oppdatert når den er klar. Gebyrene for vann og avløp var alt høyere enn i landet i 2025.",
+   "facts": [
+    "gjeld",
+    "hovedplan",
+    "gebyr",
+    "vanngebyr"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvor skal de elleve millionene tas?",
+   "when": "Våren 2027, før neste budsjett",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunestyret bes om å skjerme skole og barnehage mest mulig. SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Begge deler gjør valget vanskeligere.",
+    "facts": [
+     "skjerm",
+     "pop:80+:2030",
+     "pop:80+:2026"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skole",
+     "title": "Utred ett felles ungdomstrinn i den nye skolen",
+     "gives": "Kan gi større elevgrupper og bruke ledige plasser i Bagn.",
+     "costs": "Elevene i Hedalen kan få lengre vei, og bygda kan miste ungdomstrinnet.",
+     "facts": [
+      "struktur",
+      "nitti",
+      "elevtall",
+      "hedalen"
+     ]
+    },
+    {
+     "field": "Organisering",
+     "title": "La bofellesskap dele bemanning mellom husene",
+     "gives": "Kommunen har anslått at dette kan spare noe over halve stillinger to steder.",
+     "costs": "Beboerne kan møte flere ansatte, og hjelpen kan være lenger unna om natten.",
+     "facts": [
+      "bofelles"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Bruk digitale vaktmøter og varsling mellom ansatte, og mål tiden før og etter",
+     "gives": "Kan frigjøre tid og vise om sparingen er virkelig.",
+     "costs": "Ansatte må læres opp samtidig som nytt journalsystem innføres i 2027.",
+     "facts": [
+      "bofelles",
+      "epj"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal bygges først når gjelden er over taket?",
+   "when": "Når planen for vann og avløp er klar",
+   "why": {
+    "kind": "analyse",
+    "text": "Beredskapssenteret tar det meste av investeringene i 2027. Etterpå venter både brannstasjon i sør og tiltak for vann og avløp.",
+    "facts": [
+     "senter",
+     "sor",
+     "hovedplan"
+    ]
+   },
+   "options": [
+    {
+     "field": "Vann",
+     "title": "Ta sikringen av drikkevannet først",
+     "gives": "Kan gjøre forsyningen tryggere.",
+     "costs": "Gebyrene kan øke mer, og de er alt høye.",
+     "facts": [
+      "hovedplan",
+      "vanngebyr"
+     ]
+    },
+    {
+     "field": "Beredskap",
+     "title": "Velg én felles brannstasjon i sør",
+     "gives": "Ett bygg kan koste mindre enn flere.",
+     "costs": "Noen kan få lengre vei for brannbilen. Beredskapen må vurderes først.",
+     "facts": [
+      "sor"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Stans nye lån utenom det som haster, til gjelden er under taket",
+     "gives": "Kan bremse renter og avdrag.",
+     "costs": "Vedlikehold blir utsatt og kan bli dyrere.",
+     "facts": [
+      "gjeld",
+      "finans"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal dere svare om små kommuner?",
+   "when": "Før 2. februar 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen løser alt flere helsetjenester sammen med andre, blant annet legevakt og barnevern.",
+    "facts": [
+     "samarbeid",
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "options": [
+    {
+     "field": "Samarbeid",
+     "title": "Svar at Valdres kan løse mer sammen",
+     "gives": "Bygger på noe som finnes, og kan gi større fagmiljøer.",
+     "costs": "Hver kommune får mindre å si alene.",
+     "facts": [
+      "samarbeid"
+     ]
+    },
+    {
+     "field": "Kommunestruktur",
+     "title": "Be om en utredning av sammenslåing",
+     "gives": "Kan vise hva innbyggerne vinner og taper.",
+     "costs": "Den koster tid og penger, og blir neppe ferdig før fristen.",
+     "facts": [
+      "nou12",
+      "nou-frist"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke funnet noe som bekrefter at kommunestyret har vedtatt planen, eller når. Planen har to punkter merket som endret og lagt til under behandlingen.",
+  "Tallene for forsikring og elever er fra en presentasjon fra administrasjonen i februar 2026. Vi leste en kopi på nettstedet hedalen.no.",
+  "Vi har ikke funnet hva kommunestyret bestemte om entreprenøren."
+ ],
+ "own_facts": {
+  "status": {
+   "source": "ved",
+   "statement": "Planen er skrevet som et forslag til kommunestyret, med punkter som er endret og lagt til under behandlingen.",
+   "quotes": [
+    "Punkt som ble endret og lagt til under behandlingen av økonomiplanen."
+   ]
+  },
+  "forslag": {
+   "source": "bv",
+   "statement": "Budsjettet bygger på kommunedirektørens forslag av 9. november 2026.",
+   "quotes": [
+    "Kommunestyret vedtar fremlagt forslag til årsbudsjett for 2027 og økonomi og handlingsplan for 2027–2030 slik det fremgår i kommunedirektørens forslag av 09.11.2026"
+   ]
+  },
+  "mal": {
+   "source": "sam",
+   "statement": "I 2027 er netto driftsresultat under null og under målet, disposisjonsfondet under målet og gjelden over kommunens tak.",
+   "quotes": [
+    "Netto driftsresultat | ca. 1,75 % | -1,0 % | 🔴 For lavt |",
+    "Disposisjonsfond | minst 10 % | 7,5 % | 🔴 Under målet |",
+    "Netto lånegjeld | maks 75 % | 78,6 % | 🔴 Over målet |"
+   ]
+  },
+  "resmal": {
+   "source": "sam",
+   "statement": "Planen når ikke kommunens mål for netto driftsresultat i perioden 2027–2030.",
+   "quotes": [
+    "Kommunens økonomiske mål er et netto driftsresultat på 1,75 % av brutto driftsinntekter, tilsvarende om lag 7 mill. kroner. Dette nivået nås ikke i økonomiplanperioden."
+   ]
+  },
+  "fondbruk": {
+   "source": "sam",
+   "statement": "Budsjettet bruker rundt tre og en halv million kroner av disposisjonsfondet i 2027 og rundt én million i 2028.",
+   "quotes": [
+    "I 2027 budsjetteres det dessuten med bruk av om lag 3,5 mill. kroner av disposisjonsfondet, og ytterligere om lag 1,0 mill. kroner i 2028."
+   ]
+  },
+  "elleve": {
+   "source": "sam",
+   "statement": "Kommunen må spare rundt elleve millioner kroner. Det kan svare til rundt fjorten årsverk.",
+   "quotes": [
+    "Utfordringsbilde i kroner og øre tilsvarer er på ca 11 millioner, noe som kan tilsvarer en reduksjon på som ca 14 årsverk."
+   ]
+  },
+  "ukjent": {
+   "source": "sam",
+   "statement": "Kommunen kan ikke si nøyaktig hvor store kutt hver sektor får, fordi kartleggingen må gjøres først.",
+   "quotes": [
+    "Det er vanskelig å anslå eksakt hvor store kutt det blir i de ulike sektorene, da kartlegginger og prosesser må gjennomføres først."
+   ]
+  },
+  "storst": {
+   "source": "sam",
+   "statement": "Helse og omsorg er kommunens klart største tjenesteområde.",
+   "quotes": [
+    "Helse og omsorg er kommunens klart største tjenesteområde med en netto ramme på 153,1 mill. kroner i 2027."
+   ]
+  },
+  "finans": {
+   "source": "sam",
+   "statement": "Renter og avdrag er ventet å øke med rundt fire millioner kroner fra 2027 til 2029.",
+   "quotes": [
+    "Netto finansutgifter øker fra om lag 22,6 mill. kroner i 2027 til 26,6 mill. kroner i 2029 og 2030."
+   ]
+  },
+  "senter": {
+   "source": "sam",
+   "statement": "Beredskapssenteret er den klart største investeringen i 2027. Det tar rundt femtiåtte av sekstifem millioner kroner.",
+   "quotes": [
+    "Den klart største investeringen i 2027 er Sør-Aurdal beredskapssenter på 58,2 mill. kroner",
+    "Hele 64,9 mill. kroner ligger i 2027."
+   ]
+  },
+  "eskatt": {
+   "source": "sam",
+   "statement": "Satsen for eiendomsskatt på boliger og fritidseiendommer er foreslått økt med en halv promille i 2027. Det er beregnet å gi rundt to og en halv million kroner mer.",
+   "quotes": [
+    "Det foreslås en eiendomsskattesats på 4,0 promille for bolig- og fritidseiendommer, mot 3,5 promille i 2026. Dette er beregnet å øke inntektene med om lag 2,5 mill. kroner."
+   ]
+  },
+  "edrift": {
+   "source": "sam",
+   "statement": "Eiendomsskatten skal i sin helhet brukes til drift i 2027.",
+   "quotes": [
+    "Eiendomsskatten skal i sin helhet brukes til drift i 2027."
+   ]
+  },
+  "skjerm": {
+   "source": "ved",
+   "statement": "Et punkt lagt til under behandlingen ber administrasjonen skjerme skole og barnehage mest mulig i det videre arbeidet.",
+   "quotes": [
+    "12. Kommunestyret ber administrasjonen skjerme skole og barnehage mest mulig i det videre budsjettarbeidet."
+   ]
+  },
+  "gjeld": {
+   "source": "inv",
+   "statement": "Gjelden er ventet over kommunens eget tak i 2027, 2028 og 2029, og under det i 2030.",
+   "quotes": [
+    "Sør-Aurdal | 61,2 % | 58,5 % | 63,5 % | 61,1 % | 70,1 % | 78,6 % | 80,6 % | 76,7 % | 72,9 %",
+    "Handlingsregel | 75,0 % | 75,0 % | 75,0 % | 75,0 % | 75,0 % | 75,0 % | 75,0 % | 75,0 % | 75,0 %"
+   ]
+  },
+  "hovedplan": {
+   "source": "inv",
+   "statement": "Arbeidet med en ny plan for vann og avløp viser behov for betydelige investeringer, blant annet for å sikre vannforsyningen. Investeringsplanen blir oppdatert når planen er klar.",
+   "quotes": [
+    "Arbeidet med hovedplanen viser behov for betydelige investeringer innen både vann- og avløpsområdet. Dette gjelder blant annet sikring av vannforsyning, oppgradering av renseanlegg og pumpestasjoner",
+    "Investeringsplanen vil bli oppdatert når endelig hovedplan foreligger."
+   ]
+  },
+  "sor": {
+   "source": "inv",
+   "statement": "Kommunen utreder en permanent løsning for brannstasjon i sør, også om én felles stasjon er nok.",
+   "quotes": [
+    "Det er gjennomført en ROS-analyse for å vurdere framtidig brannstasjonsstruktur i den sørlige delen av kommunen, herunder om beredskapen kan ivaretas med én felles brannstasjon i sør."
+   ]
+  },
+  "nitti": {
+   "source": "inv",
+   "statement": "Kommunestyret vedtok forprosjektet for den nye ungdomsskolen med plass til nitti elever.",
+   "quotes": [
+    "Kommunestyret vedtar forprosjekt for Nye Sør-Aurdal ungdomsskole (SAUS) som grunnlag for videre gjennomføring av prosjektet, dimensjonert til 90 elever"
+   ]
+  },
+  "risiko": {
+   "source": "inv",
+   "statement": "Kommunen tar risikoen for ekstraordinær prisstigning ut over en byggekostnad på hundre og ti millioner kroner.",
+   "quotes": [
+    "Risiko for ekstraordinær prisstigning ut over kalkulert byggekostnad på 110 mill.kr inkl mva tas av kommunen."
+   ]
+  },
+  "hans": {
+   "source": "brev",
+   "statement": "Kommunen skrev i 2025 at ungdomsskolen i Bagn ble totalskadet under flommen etter Hans i 2023.",
+   "quotes": [
+    "Vår største utfordring etter Hans var at Sør-Aurdal Ungdomsskole i Bagn ble totalskadet under flommen på grunn av at grunnvann kom opp fra grunnen."
+   ]
+  },
+  "entrep": {
+   "source": "nytt",
+   "statement": "Formannskapet innstilte 10. desember 2026 på entreprenør til den nye ungdomsskolen. Kommunen skriver at kostnadene holder seg innenfor rammen på hundre og ti millioner kroner.",
+   "quotes": [
+    "Formannskapet gjorde 10.12.26 innstilling på byggentreprenør til nye SAUS.",
+    "Tilbudet innebærer at prosjektets samlede kostnader holder seg innenfor rammen på 110 millioner kroner."
+   ]
+  },
+  "forsikring": {
+   "source": "pres",
+   "statement": "Administrasjonen oppga i februar 2026 at forsikringen gir nær hundre millioner kroner, medregnet riving. Den dekker ikke oppfylling av tomten eller skoleplass.",
+   "quotes": [
+    "Forsikringserstatning nær 100 mill. kr. inkl riving av A og B blokka.",
+    "Forsikring dekker ikke oppfylling av tomt og ikke skoleplass"
+   ]
+  },
+  "frist": {
+   "source": "pres",
+   "statement": "Forsikringspengene må være brukt innen 8. august 2028 for at kommunen skal få dem.",
+   "quotes": [
+    "Erstatningssum må være brukt innen 8. august 2028 for at kommunen skal få denne"
+   ]
+  },
+  "elevtall": {
+   "source": "pres",
+   "statement": "Administrasjonen ventet i februar 2026 mellom sekstifire og sekstiåtte elever på ungdomsskolen hvert skoleår fram til 2030, og trettisju og trettiseks i skoleårene fra 2033 og 2034.",
+   "quotes": [
+    "2026/2027              15          24           28         67",
+    "2033/2034              6           16           15         37",
+    "2034/2035              14          6            16         36"
+   ]
+  },
+  "fire": {
+   "source": "helse",
+   "statement": "Det ble vedtatt i 2026 at helse og omsorg skulle lage en plan for å spare fire millioner kroner i 2027. Kommunen skriver at det trengs mer omfattende grep for å nå målet.",
+   "quotes": [
+    "Gjennom budsjettåret 2026 ble det vedtatt at sektoren skulle utarbeide en helhetlig plan for å oppnå en innsparing på 4 millioner kroner i 2027.",
+    "erfaringene viser at det er behov for ytterligere og mer omfattende grep for å nå målet."
+   ]
+  },
+  "tiltak": {
+   "source": "helse",
+   "statement": "Tiltakene i helse og omsorg er satt til å spare litt over halvannen million kroner i 2027.",
+   "quotes": [
+    "Beskrivelse tiltak | Tiltakstype | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Sum Innsparingstiltak |  | -1 640 | -3 280 | -3 280 | -3 280"
+   ]
+  },
+  "bofelles": {
+   "source": "helse",
+   "statement": "Bofellesskap skal dele bemanning med bil mellom boligene, varsling mellom kolleger og digitale vaktmøter. To tiltak kan spare noe over en halv stilling hver.",
+   "quotes": [
+    "Bedre utnyttelse av eksisterende bemanning gjennom økt bruk av tjenestebil mellom boliger, utvidet bruk av kollegavarsling og digitale vaktmøter. Kan gi en bemanningsreduksjon på 60 % stilling.",
+    "Er vurdert å gi en bemanningsreduksjon på 60 %."
+   ]
+  },
+  "epj": {
+   "source": "helse",
+   "statement": "Et nytt journalsystem skal innføres i første kvartal 2027 og krever betydelige ressurser til opplæring.",
+   "quotes": [
+    "I første kvartal 2027 skal helse- og omsorgstjenestene innføre et nytt elektronisk pasientjournalsystem (EPJ).",
+    "Innføringen vil også kreve betydelige ressurser til opplæring og innarbeiding av systemet i den daglige driften."
+   ]
+  },
+  "samarbeid": {
+   "source": "helse",
+   "statement": "Kommunen har felles tjenester med andre, blant annet barnevern og Valdres lokalmedisinske senter med legevakt.",
+   "quotes": [
+    "Interkommunale tjenester. Tjenesteområdet består av Barneverntjeneste + Barnevernvakt, Krisesenter, Nok (tidligere SMISO), Helserådgiver, Regional kreftkoordinator, Jordmortjeneste, NAV, FACT-team, Valdres lokalmedisinske senter (VLMS) m/ legevakt"
+   ]
+  },
+  "struktur": {
+   "source": "oppv",
+   "statement": "Kommunen skriver at det er mulig å endre strukturen for ungdomstrinn og barnehage mer.",
+   "quotes": [
+    "Det er mulig å gjennomføre ytterligere strukturendringer med tanke på ungdomstrinn og barnehage."
+   ]
+  },
+  "hedalen": {
+   "source": "oppv",
+   "statement": "Hedalen barne- og ungdomsskole har få elever, og klassetrinn slås mer sammen.",
+   "quotes": [
+    "For Hedalen barne- og ungdomsskole medfører det lave elevtallet at klassetrinn slås mer sammen og det undervises fådelt."
+   ]
+  },
+  "ekstra": {
+   "source": "oppv",
+   "statement": "Oppvekst får nær seks millioner kroner ekstra i året i 2027 og 2028, og ingenting av dette fra 2029.",
+   "quotes": [
+    "Beskrivelse tiltak | Tiltakstype | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Behov for økte rammerLenke åpnes i sprettoppvindu | Nye tiltak | 5 980 | 5 980 | 0 | 0"
+   ]
+  }
+ },
+ "own_sources": {
+  "bv": {
+   "publisher": "Sør-Aurdal kommune",
+   "title": "Økonomi- og handlingsplan 2027–2030: budsjettvedtak (forslag)",
+   "url": "https://pub.framsikt.net/2027/soraurdal/bm-2027-handlingsplan_2027_til_2030#/generic/summary/budprp",
+   "read_on": "2026-12-30"
+  },
+  "ved": {
+   "publisher": "Sør-Aurdal kommune",
+   "title": "Økonomi- og handlingsplan 2027–2030: verbalvedtak",
+   "url": "https://pub.framsikt.net/2027/soraurdal/bm-2027-handlingsplan_2027_til_2030#/generic/summary/finplanassignmentsummary",
+   "read_on": "2026-12-30"
+  },
+  "sam": {
+   "publisher": "Sør-Aurdal kommune",
+   "title": "Økonomi- og handlingsplan 2027–2030: sammendrag",
+   "url": "https://pub.framsikt.net/2027/soraurdal/bm-2027-handlingsplan_2027_til_2030#/generic/summary/ceosum",
+   "read_on": "2026-12-30"
+  },
+  "inv": {
+   "publisher": "Sør-Aurdal kommune",
+   "title": "Økonomi- og handlingsplan 2027–2030: investeringer",
+   "url": "https://pub.framsikt.net/2027/soraurdal/bm-2027-handlingsplan_2027_til_2030#/generic/summary/investmentplan",
+   "read_on": "2026-12-30"
+  },
+  "helse": {
+   "publisher": "Sør-Aurdal kommune",
+   "title": "Økonomi- og handlingsplan 2027–2030: helse og omsorg",
+   "url": "https://pub.framsikt.net/2027/soraurdal/bm-2027-handlingsplan_2027_til_2030#/budsa/orgstructuremain/40",
+   "read_on": "2026-12-30"
+  },
+  "oppv": {
+   "publisher": "Sør-Aurdal kommune",
+   "title": "Økonomi- og handlingsplan 2027–2030: oppvekst og kultur",
+   "url": "https://pub.framsikt.net/2027/soraurdal/bm-2027-handlingsplan_2027_til_2030#/budsa/orgstructuremain/20",
+   "read_on": "2026-12-30"
+  },
+  "nytt": {
+   "publisher": "Sør-Aurdal kommune",
+   "title": "Valg av byggentreprenør til nye SAUS",
+   "url": "https://www.sor-aurdal.kommune.no/nyheter/valg-av-byggentreprenor-til-nye-saus.11227.aspx",
+   "read_on": "2026-12-30"
+  },
+  "pres": {
+   "publisher": "Sør-Aurdal kommune (kopi på hedalen.no)",
+   "title": "Størrelse Nye SAUS, presentasjon til kommunestyret 5. februar 2026",
+   "url": "https://hedalen.no/wp-content/uploads/2026/02/Presentasjon-NyeSAUS-KS-5.-feb-26-Administrasjonen.pdf",
+   "read_on": "2026-12-30"
+  },
+  "brev": {
+   "publisher": "Sør-Aurdal kommune (kopi på hedalen.no)",
+   "title": "Økonomiske utfordringer etter Hans 2023, brev til departementet 18. august 2025",
+   "url": "https://hedalen.no/wp-content/uploads/2025/09/Okonomiske-utfordringer-etter-Hans-2023-1.pdf",
+   "read_on": "2026-12-30"
+  }
+ }
+}

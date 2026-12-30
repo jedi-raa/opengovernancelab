@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "kommunedirektørens forslag til økonomiplan med årsbudsjett",
@@ -12,18 +12,17 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Dere skal velge skolestruktur tidlig i 2027, men planen har ikke penger til ombygging.",
+  "text": "Dere skal velge skolestruktur tidlig i 2027, mens budsjettforslaget kutter i driften.",
   "facts": [
    "strukturtid",
-   "alternativ",
-   "naskole",
-   "ikkepenger"
+   "mindre",
+   "oppkutt"
   ]
  },
  "summary": [
   {
    "kind": "fakta",
-   "text": "Kommunedirektøren foreslo et budsjett der dere har godt over tjue millioner kroner mindre å bruke i 2027 enn i 2026, når prisveksten er regnet med. Oppvekst og velferd får seksten færre årsverk. Helse og mestring skal spare nær tjue millioner kroner.",
+   "text": "Kommunedirektøren foreslo et budsjett der dere har godt over tjue millioner kroner mindre å bruke i 2027 enn i 2026, når prisveksten er regnet med. I forslaget får oppvekst og velferd seksten færre årsverk, og helse og mestring sparer nær tjue millioner kroner.",
    "facts": [
     "mindre",
     "oppkutt",
@@ -68,14 +67,14 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Kuttene kan komme før byggene er klare. Kommunedirektøren skriver at noen skoler kan få flere elever før varige løsninger er på plass, og at modulbygg kan bli nødvendig.",
+    "text": "Kommunedirektøren skriver at noen skoler kan få flere elever før varige løsninger er på plass, og at modulbygg kan bli nødvendig.",
     "facts": [
      "modul"
     ]
    }
   },
   {
-   "title": "Mindre hjelp og lengre ventetid i helse og mestring",
+   "title": "Færre dagplasser og lengre ventetid på rehabilitering",
    "when": "2027",
    "status": "foreslått",
    "until": null,
@@ -121,18 +120,20 @@
   {
    "title": "Skolesaken og byggeplanen henger ikke sammen ennå",
    "kind": "analyse",
-   "text": "Alle alternativene har færre barneskoler. Forslaget til tiårsplan har ikke penger til å planlegge ombygging, utenom ungdomsskolen på Lena og barneskolen på Skreia. Hva en ny struktur sparer, er ikke ferdig beregnet. SSB venter {pop:6-15:2030} innbyggere fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026.",
+   "text": "Alle alternativene har færre barneskoler. Forslaget til tiårsplan har ikke penger til å planlegge ombygging, utenom ungdomsskolen på Lena og barneskolen på Skreia. Utredningen i september regnet ut en årlig gevinst for hvert alternativ. I budsjettet i oktober skriver kommunedirektøren at effektene ikke er ferdig beregnet. SSB venter {pop:6-15:2030} innbyggere fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026.",
    "facts": [
     "alternativ",
     "naskole",
     "ikkepenger",
     "gevinst",
+    "spar3",
+    "spar4",
     "pop:6-15:2030",
     "pop:6-15:2026"
    ]
   },
   {
-   "title": "Dagplasser forsvinner mens SSB venter flere eldre",
+   "title": "Forslaget kutter dagplasser mens SSB venter flere eldre",
    "kind": "analyse",
    "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. I 2025 var andelen på 80 år og eldre som bruker hjemmetjenester, lavere enn i landet. Forslaget kutter dagplasser og gir lengre ventetid på rehabilitering, som kan hjelpe folk å bo hjemme.",
    "facts": [
@@ -173,21 +174,23 @@
     {
      "field": "Skole",
      "title": "Velg tre barneskoler",
-     "gives": "Kan gi større fagmiljøer og færre bygg å drive.",
+     "gives": "Kan gi større fagmiljøer. Kolbu, Skreia og Kapp sparer mest av de fire i utredningen.",
      "costs": "Flere barn må bytte skole, og noen får lengre vei. Noen elever kan måtte bruke modulbygg først.",
      "facts": [
       "alternativ",
-      "modul"
+      "modul",
+      "spar3"
      ]
     },
     {
      "field": "Lokalsamfunn",
      "title": "Velg fire barneskoler",
      "gives": "Kan gi flere barn en skole i nærheten.",
-     "costs": "Kan spare mindre enn tre skoler. Regnestykket er ikke ferdig, så forskjellen må fram før vedtaket.",
+     "costs": "Begge alternativene sparer mindre enn Kolbu, Skreia og Kapp i utredningen, men mer enn tre skoler med ny skole på Lena.",
      "facts": [
       "alternativ",
-      "gevinst"
+      "spar3",
+      "spar4"
      ]
     },
     {
@@ -229,10 +232,10 @@
     {
      "field": "Skatt",
      "title": "Vurder høyere eiendomsskatt på næring",
-     "gives": "Kommunen regner med at det kan gi om lag ti millioner kroner mer i året.",
+     "gives": "Kommunen svarte i november at én promille mer gir litt over én million kroner i 2027.",
      "costs": "Bedriftene får høyere utgifter.",
      "facts": [
-      "naring"
+      "promille"
      ]
     }
    ]
@@ -451,7 +454,7 @@
   },
   "gevinst": {
    "source": "t-str",
-   "statement": "Hva en ny struktur sparer, er ikke ferdig beregnet.",
+   "statement": "Kommunedirektøren skriver i budsjettet at de økonomiske effektene av en ny struktur ikke er ferdig beregnet.",
    "quotes": [
     "De økonomiske effektene er foreløpig ikke ferdig beregnet, da disse vil være avhengige av den endelige strukturen og hvordan endringene gjennomføres."
    ]
@@ -464,18 +467,35 @@
     "Planen er at skolen skal stå ferdig og være klar til bruk høsten 2030."
    ]
   },
-  "naring": {
-   "source": "t-regel",
-   "statement": "Kommunen skriver at den kan få om lag ti millioner kroner mer i året i eiendomsskatt på næring.",
-   "quotes": [
-    "Det må nevnes at kommunen har et ubenyttet potensial for driftsinntekter knyttet til eiendomsskatt på næring med om lag 10 millioner kroner årlig."
-   ]
-  },
   "alene": {
    "source": "t-ik",
    "statement": "De tre kommunestyrene avsluttet i mai 2026 arbeidet med å vurdere sammenslåing av Østre Toten, Vestre Toten og Gjøvik.",
    "quotes": [
     "Prosessen med å vurdere kommunesammenslåing mellom Østre Toten, Vestre Toten og Gjøvik ble avsluttet ved vedtak i kommunestyrene i mai 2026."
+   ]
+  },
+  "spar3": {
+   "source": "t-utr",
+   "statement": "Utredningen i september regnet ut hva to alternativer med tre barneskoler sparer i året, mot å modernisere dagens skoler. Kolbu, Skreia og Kapp sparer mest av alle fire. En ny skole på Lena sammen med Skreia og Kapp sparer minst.",
+   "quotes": [
+    "I forhold til 0-alternativ vil alternativ 1 gi årlige driftsbesparelser på 11,3 millioner kroner",
+    "Oppsummert viser beregningene at alternativ 3 gir den største økonomiske gevinsten av de fire alternativene. De samlede årlige driftsutgiftene reduseres med om lag 18,2 millioner kroner sammenlignet med 0-alternativ.",
+    "Gjennomgangen og data fra Enerhaugen arkitektkontor viser at det trengs 848,6 mill. kr i investeringer for å gjøre dagens skoler om til moderne skoleanlegg i en fremtidsrettet langsiktig løsning med 6 skoler."
+   ]
+  },
+  "spar4": {
+   "source": "t-utr",
+   "statement": "I utredningen sparer begge alternativene med fire barneskoler rundt femten millioner kroner i året, mot å modernisere dagens skoler.",
+   "quotes": [
+    "Alternativet gir en samlet reduksjon i årlige utgifter på 15,4 millioner kroner",
+    "Dette alternativet gir en samlet reduksjon i årlige utgifter på 15,0 millioner kroner"
+   ]
+  },
+  "promille": {
+   "source": "t-sp",
+   "statement": "Kommunen svarte i november at én promille mer i eiendomsskatt på næring gir litt over én million kroner mer i 2027.",
+   "quotes": [
+    "Økt inntekt ved økning med 1 promille for 2027 | 1 223 139"
    ]
   }
  },
@@ -532,6 +552,12 @@
    "publisher": "Østre Toten kommune",
    "title": "Felles ungdomsskole",
    "url": "https://www.ototen.no/store-byggeprosjekter/felles-ungdomsskole/",
+   "read_on": "2026-12-30"
+  },
+  "t-utr": {
+   "publisher": "Østre Toten kommune",
+   "title": "Helhetlig barnehage- og skolestruktur, utredning september 2026",
+   "url": "https://www.ototen.no/_f/p1/i877bb65b-2ba4-44c3-ac98-eef4cfb1b9e0/helhetlig-barnehage-og-skolestruktur-2026-red-15092026.pdf",
    "read_on": "2026-12-30"
   }
  }

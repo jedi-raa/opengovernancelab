@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "council",
  "written_on": "2026-12-30",
  "generated_by": {
@@ -29,13 +29,14 @@
   },
   {
    "kind": "fakta",
-   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Det var {key:net_operating_result:2025} prosent av inntektene i 2025, mot {land:net_operating_result:2025} i landet. For 2027 er det budsjettert lavere enn kommunens eget mål. Sparepengene i disposisjonsfondet var {key:free_reserve:2025} prosent, mot {land:free_reserve:2025} i landet.",
+   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Det var {key:net_operating_result:2025} prosent av inntektene i 2025, mot {land:net_operating_result:2025} i landet. For 2027 er det budsjettert lavere enn kommunens eget mål. Sparepengene i disposisjonsfondet var {key:free_reserve:2025} prosent, mot {land:free_reserve:2025} i landet. Kommunen skriver at likviditeten, altså penger til å betale regningene med, fortsatt er sårbar.",
    "facts": [
     "key:net_operating_result:2025",
     "land:net_operating_result:2025",
     "undermal",
     "key:free_reserve:2025",
-    "land:free_reserve:2025"
+    "land:free_reserve:2025",
+    "likvid"
    ]
   },
   {
@@ -87,7 +88,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Kommunestyret regner med større fall enn kommunedirektøren gjorde. Det er forsiktig, men mer må spares fra 2028.",
+    "text": "Kommunestyret regner med større fall enn kommunedirektøren gjorde. Forskjellen er to millioner kroner i året fra 2028 til 2030.",
     "facts": [
      "vertned"
     ]
@@ -108,18 +109,17 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Søndre Land har {pop:all:2026} innbyggere i 2026, og omsorg tar en større del av utgiftene enn i landet, målt i 2025. Forslaget treffer en stor del av det dere driver med.",
+    "text": "Søndre Land har {pop:all:2026} innbyggere i 2026, og omsorg tar en større del av utgiftene enn i landet, målt i 2025.",
     "facts": [
      "pop:all:2026",
-     "omsorgandel",
-     "nou12"
+     "omsorgandel"
     ]
    }
   }
  ],
  "patterns": [
   {
-   "title": "Gjelden går over taket selv om store bygg er utsatt",
+   "title": "Kommunen venter gjeld over eget tak selv om store bygg er utsatt",
    "kind": "analyse",
    "text": "Kommunen venter at gjelden er over dens eget tak hvert år fra 2028 til 2030. Da er ombyggingen av Hovlitunet og rehabiliteringen av svømmebassenget alt tatt ut av planen. Kommunen skriver at svømmehallen kan måtte stenge.",
    "facts": [
@@ -131,12 +131,11 @@
    ]
   },
   {
-   "title": "Kommunen venter et større fall i elevtallet enn SSB",
+   "title": "Kommunen venter færre elever, men fant feil i rapporten om skolene",
    "kind": "analyse",
-   "text": "Kommunen venter rundt tretti færre elever fra 2026 til 2030. SSB venter {diff:6-15:2026:2030} færre barn fra 6 til 15 år. Tallene måler ikke helt det samme. Kommunen fant også feil i elevprognosene i rapporten om skolene, men KS Konsulent mener at anbefalingene står. Sjekk tallene før plassen på Fryal blir bestemt.",
+   "text": "Kommunen venter rundt tretti færre elever i skolene sine fra 2026 til 2030. Den fant feil i rapporten fra KS Konsulent, blant annet i elevprognosene. KS Konsulent mener at feilene ikke endrer anbefalingene. Vi vet ikke om budsjettet bygger på de samme prognosene. Be om å få det avklart før plassen på Fryal blir planlagt.",
    "facts": [
     "elever",
-    "diff:6-15:2026:2030",
     "ksfeil",
     "lover"
    ]
@@ -144,7 +143,7 @@
   {
    "title": "Høye gebyrer, men rensingen holder ikke kravet for mange",
    "kind": "analyse",
-   "text": "Gebyrene for vann og avløp var høyere enn i landet i 2025. Likevel oppfylte anleggene rensekravet for færre innbyggere enn i landet, målt i andel. Et nytt rensetrinn på Hov renseanlegg er tatt ut av 2027, og et annet prosjekt kommer i 2028. Gebyrene kan derfor øke mer.",
+   "text": "Gebyrene for vann og avløp var høyere enn i landet i 2025. Likevel oppfylte anleggene rensekravet for færre innbyggere enn i landet, målt i andel. Et nytt rensetrinn på Hov renseanlegg er flyttet fra 2027 til 2028. Det kan gi høyere gebyrer.",
    "facts": [
     "gebyr",
     "vanngebyr",
@@ -159,7 +158,7 @@
    "when": "Før 2. februar 2027",
    "why": {
     "kind": "analyse",
-    "text": "Kommunedirektøren mener også at nye samarbeid må vurderes.",
+    "text": "Høringen har frist 2. februar 2027. Kommunedirektøren mener det er nødvendig å vurdere nye samarbeid med andre kommuner.",
     "facts": [
      "nou12",
      "nou-frist",
@@ -170,7 +169,7 @@
     {
      "field": "Samarbeid",
      "title": "Svar at dere vil løse mer sammen med nabokommunene",
-     "gives": "Kan gi større fagmiljøer uten å flytte styringen fra kommunen.",
+     "gives": "Kan gi større fagmiljøer uten at kommunen blir slått sammen med andre.",
      "costs": "Avtaler tar tid, og hver kommune får mindre å si alene.",
      "facts": [
       "samarbeid",
@@ -205,7 +204,7 @@
     {
      "field": "Organisasjon",
      "title": "Be om flere forslag med pris og følger for brukerne",
-     "gives": "Kan gi et bedre valg enn like store kutt overalt.",
+     "gives": "Kan gi et bedre grunnlag å velge på.",
      "costs": "Det tar lengre tid, og usikkerheten varer lenger for de ansatte.",
      "facts": [
       "gjennomgang",
@@ -216,7 +215,7 @@
      "field": "Skatt",
      "title": "La eiendomsskatten dekke mer av fallet",
      "gives": "Kan skjerme tjenester mot kutt.",
-     "costs": "Innbyggere og bedrifter betaler mer, og gebyrene er alt høye. Planen har alt lagt inn økt skatt fram til 2030.",
+     "costs": "Innbyggere og bedrifter betaler mer, og gebyrene er alt høye. Planen regner alt med høyere inntekt fra skatten fram til 2030.",
      "facts": [
       "eskattopp",
       "gebyr",
@@ -227,7 +226,7 @@
      "field": "Økonomi",
      "title": "Styrk disposisjonsfondet før 2028",
      "gives": "Kan gi tid til å endre tjenestene uten brå kutt.",
-     "costs": "Pengene må tas fra tjenester i 2027. Kommunestyret valgte å sette av mindre enn foreslått.",
+     "costs": "Pengene må tas fra tjenester i 2027. Kommunestyret valgte å sette av mindre enn planlagt.",
      "facts": [
       "fondsakte",
       "vertned"
@@ -251,7 +250,7 @@
    "options": [
     {
      "field": "Teknologi",
-     "title": "Sett av mer til velferdsteknologi enn to hundre tusen kroner i året",
+     "title": "Invester mer i velferdsteknologi enn to hundre tusen kroner i året",
      "gives": "Kan spare reiser og gi trygghet om natten.",
      "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
      "facts": [
@@ -323,7 +322,7 @@
   },
   "elever": {
    "source": "s-opp",
-   "statement": "Kommunen venter at tallet på elever i skolene faller med rundt tretti fra 2026 til 2030.",
+   "statement": "Kommunen venter at tallet på elever i de tre skolene i tabellen faller med rundt tretti fra 2026 til 2030.",
    "quotes": [
     "År/skole | Fryal | Odnes | SLUS | SUM | \n2026 | 255 | 95 | 137 | 487 | \n2027 | 241 | 84 | 158 | 483 | \n2028 | 217 | 87 | 169 | 473 | \n2029 | 216 | 87 | 173 | 476 | \n2030 | 211 | 85 | 162 | 458 |",
     "Prognosene tilsier også et sterkt synkende elevtall i årene etter kommende planperiode."
@@ -403,8 +402,9 @@
   },
   "fondsakte": {
    "source": "s-tall",
-   "statement": "Kommunestyret setter av mindre til disposisjonsfondet enn foreslått. Fondet bygges opp saktere enn ønsket.",
+   "statement": "Kommunestyret har redusert de planlagte avsetningene til disposisjonsfondet. Fondet bygges opp saktere enn ønsket.",
    "quotes": [
+    "har funnet det nødvendig å redusere dem for å få budsjettet i balanse",
     "Det innebærer at fondet bygges opp langsommere enn ønskelig."
    ]
   },
@@ -432,9 +432,10 @@
   },
   "hov": {
    "source": "s-inv",
-   "statement": "Et nytt biologisk rensetrinn på Hov renseanlegg var planlagt i 2027, men er tatt ut. I stedet kommer et prosjekt i 2028 på grunn av nye utslippskrav.",
+   "statement": "Et nytt biologisk rensetrinn på Hov renseanlegg var planlagt i 2027. Den vedtatte planen har rensetrinnet i 2028, på grunn av nye utslippskrav.",
    "quotes": [
-    "Investering i nytt biologisk rensetrinn på Hov renseanlegg, som var opprinnelig planlagt i 2027, er foreslått å utgå. I stedet er det innarbeidet et prosjekt i 2028 for nødvendig oppgradering ift. nye utslippskrav fra Statsforvalter"
+    "Investering i nytt biologisk rensetrinn på Hov renseanlegg, som var opprinnelig planlagt i 2027, er foreslått å utgå. I stedet er det innarbeidet et prosjekt i 2028 for nødvendig oppgradering ift. nye utslippskrav fra Statsforvalter",
+    "Nytt biotrinn og ventilasjon Hov renseanleggLenke åpnes i Sprettoppvindu | 0 | 17 000 | 0 | 0 | 17 000"
    ]
   },
   "tidlig": {
@@ -453,7 +454,7 @@
   },
   "vtek": {
    "source": "s-inv",
-   "statement": "Planen har to hundre tusen kroner i året til velferdsteknologi.",
+   "statement": "Investeringsplanen har to hundre tusen kroner i året til velferdsteknologi.",
    "quotes": [
     "Velferdsteknologi-investeringerLenke åpnes i Sprettoppvindu | 200 | 200 | 200 | 200 | 800"
    ]
@@ -470,6 +471,13 @@
    "statement": "Kommunen skriver at det er vanskelig å få tak i helsepersonell.",
    "quotes": [
     "Utfordringer med å rekruttere helsepersonell som kan medføre misforhold mellom personer som har behov for tjenester og ansatte som skal yte tjenester"
+   ]
+  },
+  "likvid": {
+   "source": "s-tall",
+   "statement": "Kommunen skriver at likviditeten fortsatt er sårbar. Den er styrket med to hundre millioner kroner gjennom en kassekreditt og salg av plasseringer.",
+   "quotes": [
+    "En annen viktig usikkerhet er kommunens likviditet, som fortsatt er sårbar. Kommunen har styrket likviditeten med 200 millioner kroner gjennom en kassekreditt på 150 millioner kroner og salg av langsiktige plasseringer for 50 millioner kroner."
    ]
   }
  },

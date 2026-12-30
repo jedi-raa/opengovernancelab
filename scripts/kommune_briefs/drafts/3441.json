@@ -1,5 +1,5 @@
 {
- "state": "judged",
+ "state": "read",
  "rests_on": "proposal",
  "council_unread": {
   "read": "formannskapets innstilling til handlings- og økonomiplan med årsbudsjett",
@@ -145,7 +145,7 @@
   {
    "title": "Sparepengene har flere oppgaver på en gang",
    "kind": "analyse",
-   "text": "Sparepengene i disposisjonsfondet falt fra {key:free_reserve:2023} prosent av inntektene i 2023 til {key:free_reserve:2025} prosent i 2025. Fondet har lånt ut penger til vann og avløp, og de skal etter planen betales tilbake fra 2027 til 2030. Det skal også betale for bredbånd. Samtidig er skattesaken ikke avgjort. Fondet er det eneste kommunen har til uventede utgifter, og det er litt under kommunens eget mål i hele planen.",
+   "text": "Sparepengene i disposisjonsfondet falt fra {key:free_reserve:2023} prosent av inntektene i 2023 til {key:free_reserve:2025} prosent i 2025. Fondet har lånt ut penger til vann og avløp. Det skal også betale for bredbånd. Samtidig er skattesaken ikke avgjort. Fondet er det eneste kommunen har til uventede utgifter, og det er litt under kommunens eget mål i hele planen.",
    "facts": [
     "key:free_reserve:2023",
     "key:free_reserve:2025",
@@ -182,7 +182,7 @@
     {
      "field": "Forebygging",
      "title": "Styrk hverdagsrehabilitering og dagsentre",
-     "gives": "Kan gjøre at flere klarer seg lenger hjemme. Kommunen kaller dagsenter et av de mest effektive tiltakene.",
+     "gives": "Kan gjøre at flere klarer seg lenger hjemme. Kommunen kaller dagsenter et av de mest effektive forebyggende tiltakene.",
      "costs": "Det trengs fagfolk nå, mens gevinsten kommer senere. Budsjettet har mindre til fysioterapi enn først planlagt.",
      "facts": [
       "o-dagsenter",
@@ -381,9 +381,9 @@
   },
   "o-va": {
    "source": "o-status",
-   "statement": "Kommunens disposisjonsfond har lånt ut penger til vann og avløp. Tilbakebetalingen skal starte i 2027 og være ferdig i 2030.",
+   "statement": "Kommunens disposisjonsfond har lånt ut penger til vann og avløp.",
    "quotes": [
-    "Negative selvkostfond har medført at kommunen har måttet “låne” av disposisjonsfondet i en periode som mellomfinansiering. For vann og avløp vil tilbakebetalingen til disposisjonsfondet starte i 2027 og være ferdigstilt i 2030."
+    "Negative selvkostfond har medført at kommunen har måttet “låne” av disposisjonsfondet i en periode som mellomfinansiering."
    ]
   },
   "o-fond": {

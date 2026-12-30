@@ -1,0 +1,516 @@
+{
+ "state": "unread",
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "formannskapets innstilling til handlings- og økonomiplan med budsjett for 2027",
+  "dated": "2026-11-24"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Omsorgen er foreslått å spare tretten millioner. Hva flomsikring koster, er uavklart.",
+  "facts": [
+   "fsk",
+   "spar",
+   "flompris"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Tjenestene har brukt mer enn de har penger til. I 2026 var kommunens anslag for underskuddet rundt atten millioner kroner. Formannskapet foreslo 24. november 2026 et budsjett der omsorgen får det største sparekravet.",
+   "facts": [
+    "under",
+    "fsk",
+    "spar",
+    "andre"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Det var {key:net_operating_result:2025} prosent av inntektene i 2025, mot {land:net_operating_result:2025} i landet. Kommunen skriver at lavere pensjonsutgifter er en del av forklaringen.",
+   "facts": [
+    "key:net_operating_result:2025",
+    "land:net_operating_result:2025",
+    "pensjon"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Tre valg står foran dere: hva dere gjør hvis omsorgen ikke når målet, hva som skal vente hvis flomsikringen blir dyrere, og hva dere svarer staten om små kommuner.",
+   "facts": [
+    "spar",
+    "flompris",
+    "nou12",
+    "nou-frist"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Omsorgen skal spare",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Forslaget er å redusere årsverk i turnus og ta bort fem plasser på Landmo. Samtidig får omsorgen nær åtte millioner kroner for å dekke et merforbruk fra før.",
+    "facts": [
+     "spar",
+     "plasser",
+     "dekke"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Omsorgen må altså både spare og holde et budsjett den ikke har klart de siste årene. For 2028 er det lagt inn et nytt sparekrav på drøyt fire millioner kroner.",
+    "facts": [
+     "under24",
+     "spar28",
+     "spar"
+    ]
+   }
+  },
+  {
+   "title": "Dokka skal sikres mot flom",
+   "when": "Vedtak om penger i 2027, sannsynlig byggestart i 2028",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "NVE planlegger sikringen. Kommunen må vedta å betale minst ti prosent før byggingen starter. Folkemøtet er 28. januar 2027.",
+    "facts": [
+     "ansvar",
+     "tid"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunen har foreløpig satt sin del til tretti millioner kroner. Tillegg som turveier og bruer vil øke den.",
+    "facts": [
+     "flompris",
+     "mer",
+     "merhva"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Et utvalg mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg. Det vil også flytte legevakten til spesialisthelsetjenesten.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Nordre Land har {pop:all:2026} innbyggere i 2026. Omsorg tar en større del av utgiftene enn i landet, målt i 2025.",
+    "facts": [
+     "pop:all:2026",
+     "omsorgandel"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Planen for 2028 krever mye mer lån enn driften er lagt opp til",
+   "kind": "analyse",
+   "text": "Driftsbudsjettet bygger på rundt førti millioner kroner i nye lån hvert år, utenom vann, avløp og startlån. Regner vi likt på investeringstabellen, blir det nær tre ganger så mye i 2028. Da er brannstasjonen satt opp, og flomsikringen har sannsynlig byggestart.",
+   "facts": [
+    "laan40",
+    "inv28",
+    "tid"
+   ]
+  },
+  {
+   "title": "Sparepengene er mindre enn SSBs tall kan tyde på",
+   "kind": "analyse",
+   "text": "SSB viser et disposisjonsfond på {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Den delen kommunen selv kaller generelt fond, var på under seks prosent. Målet er ti prosent innen utgangen av 2028. Målet er skjøvet på flere ganger, og planen forutsetter at fondet ikke blir brukt underveis.",
+   "facts": [
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "fond",
+    "fondmal",
+    "fondkrav"
+   ]
+  },
+  {
+   "title": "Omsorgen skal ha færre årsverk, men mangler alt folk",
+   "kind": "analyse",
+   "text": "Kommunen peker på mangel på kvalifiserte folk som hovedårsak til merforbruket i omsorgen. Faste ansatte tar ekstravakter, ofte med overtid. SSB venter at det i 2030 er {per80:2030} innbyggere fra 19 til 66 år for hver på 80 år og eldre, mot {per80:2026} i 2026.",
+   "facts": [
+    "mangel",
+    "overtid",
+    "per80:2030",
+    "per80:2026",
+    "spar"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva gjør dere hvis omsorgen ikke når sparemålet?",
+   "when": "Ved første økonomirapport i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Konsulentene mente at omsorgen kan spare fra vel ti til nær tjuetre millioner kroner. Tre år på rad har området fått ekstra penger underveis.",
+    "facts": [
+     "potensial",
+     "under24"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Kjøp et verktøy som viser bemanning og forbruk mens det skjer",
+     "gives": "Kan vise tidlig om tiltakene virker.",
+     "costs": "Budsjettet har ikke penger til det, og ansatte må bruke tid på å føre riktige tall.",
+     "facts": [
+      "sanntid"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "Bli enige med tillitsvalgte om årsturnus og frivillige langvakter",
+     "gives": "Kan gi mindre overtid og færre ledige helgevakter.",
+     "costs": "Krever enighet, og lange vakter kan slite på folk.",
+     "facts": [
+      "turnus",
+      "overtid"
+     ]
+    },
+    {
+     "field": "Skatt",
+     "title": "Øk eiendomsskatten på boliger og hytter",
+     "gives": "Kommunen anslår at full sats kan gi rundt ni millioner kroner mer i løpet av to år.",
+     "costs": "Innbyggere og hytteeiere betaler mer, og sparingen kan bli utsatt.",
+     "facts": [
+      "skatt"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal vente hvis flomsikringen blir dyrere?",
+   "when": "Før vedtaket om penger i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunens utgift må behandles på nytt i budsjettet for 2028. Samme år er brannstasjonen satt opp med seksti millioner kroner.",
+    "facts": [
+     "flompris",
+     "inv28"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Bruk et bygg som finnes, til brannstasjon",
+     "gives": "Kan gi lavere lån enn et nybygg.",
+     "costs": "Bygget må dekke Arbeidstilsynets krav, og det kan bli dyrt å bygge om.",
+     "facts": [
+      "brann"
+     ]
+    },
+    {
+     "field": "Byutvikling",
+     "title": "Vedta turveier og bruer hver for seg, med egen pris",
+     "gives": "Dere ser hva selve sikringen koster, og kan velge bort resten.",
+     "costs": "Det kan bli dyrere å bygge dem senere enn sammen med sikringen.",
+     "facts": [
+      "mer",
+      "merhva"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal dere svare om små kommuner?",
+   "when": "Før 2. februar 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen samarbeider alt med andre om legevakt og barnevern, og skriver at mer samarbeid er nødvendig.",
+    "facts": [
+     "samarbeid",
+     "iks",
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "options": [
+    {
+     "field": "Samarbeid",
+     "title": "Svar at dere vil løse mer sammen med naboene",
+     "gives": "Kan gi større fagmiljøer uten å flytte styringen.",
+     "costs": "Hver kommune får mindre å si alene, og avtaler tar tid.",
+     "facts": [
+      "samarbeid",
+      "iks"
+     ]
+    },
+    {
+     "field": "Kommunestruktur",
+     "title": "Be om en utredning av sammenslåing",
+     "gives": "Kan vise hva innbyggerne vinner og taper.",
+     "costs": "Den koster tid og penger, og blir neppe ferdig før fristen.",
+     "facts": [
+      "nou12",
+      "nou-frist"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke funnet hva kommunestyret vedtok i desember 2026. Høringen av forslaget varte til 9. desember.",
+  "Lånene i 2028 har vi regnet ut fra investeringstabellen, uten startlån, vann og avløp. Kommunen har ikke skrevet dette tallet selv.",
+  "SSB viser at få innbyggere er knyttet til anlegg som oppfyller rensekravet. Vi har ikke funnet en forklaring i planen."
+ ],
+ "own_facts": {
+  "fsk": {
+   "source": "plan",
+   "statement": "Formannskapet behandlet forslaget til budsjett for 2027 den 24. november 2026 og la det fram for kommunestyret med noen endringer.",
+   "quotes": [
+    "Ved behandling i formannskapet 24.11.2026 kom følgende endringer i kommunedirektørens forslag til Handlings- og økonomiplan 2027-2030 med budsjett 2027 fra SP og FrP:",
+    "1. Nordre Land kommunestyret vedtar Handlings- og økonomiplan 2027-2030 med budsjett 2027 med de rammer som fremgår av dokumentet, med følgende endringer:"
+   ]
+  },
+  "under": {
+   "source": "plan",
+   "statement": "Tjenestene har brukt mer enn budsjettet i flere år. Underskuddet i den styrbare driften var tjuefem millioner kroner i 2025 og er anslått til rundt atten millioner i 2026.",
+   "quotes": [
+    "Nordre Land kommune har de siste årene hatt merforbruk i den styrbare driften.",
+    "25 mill. i 2025. For 2026 er underskudd i styrbar drift estimert til ca. kr. 18 mill."
+   ]
+  },
+  "spar": {
+   "source": "plan",
+   "statement": "Omsorgen skal spare tretten millioner kroner i 2027 ved å gå gjennom bemanningsplaner, lage døgnrytmeplaner og redusere årsverk i turnus.",
+   "quotes": [
+    "Salderinger for 2027 er basert på gjennomgangen vår og sommer 2026 der man forventer en innsparing på kr 13 mill ved å gjennomgå bemanningsplaner, utarbeide døgnrytmeplaner og redusere årsverk i turnus."
+   ]
+  },
+  "andre": {
+   "source": "plan",
+   "statement": "Oppvekst og skole har et sparekrav på drøyt fire millioner kroner i 2027. Omsorgen har tretten millioner. Kommunen skriver at omsorgen får den tyngste jobben.",
+   "quotes": [
+    "I 2027 er det Tjenesteområde 24+ som får den tyngste jobben.",
+    "Salderingstiltak                            -4 223 000",
+    "Salderingstiltak                    -13 000 000      -4 300 000"
+   ]
+  },
+  "plasser": {
+   "source": "plan",
+   "statement": "Det blir fem færre plasser på to avdelinger på Landmo.",
+   "quotes": [
+    "Det blir redusert med to plasser på Avdeling 1 og tre plasser på Avdeling 3 på Landmo som følge av at kommunen fremdeles ligger høyt på antall institusjonsplasser."
+   ]
+  },
+  "dekke": {
+   "source": "plan",
+   "statement": "Omsorgen får nær åtte millioner kroner for å dekke merforbruket den har med seg fra 2025.",
+   "quotes": [
+    "Det er lagt inn konsekvensjusteringer i 2027 der det er tatt høyde for merforbruket som Tjenesteutvikling 24+ har med seg fra 2025, kr 7,9 mill."
+   ]
+  },
+  "under24": {
+   "source": "plan",
+   "statement": "Omsorgen har fått store tillegg i økonomirapportene de siste tre årene, og har fortsatt merforbruk i 2026.",
+   "quotes": [
+    "Tjenesteutvikling 24+ har fått tilført til dels store budsjettjusteringer i tertialrapportene de siste tre årene.",
+    "Tjenesteområdet har i 2026 merforbruk knyttet til økning i enkeltvedtak i Regnbuen barne- og ungdomsavlastningen, i hjemmetjenesten samt institusjonsavdelingene på Landmo omsorgs- og rehabilitering."
+   ]
+  },
+  "spar28": {
+   "source": "plan",
+   "statement": "For 2028 er det foreløpig lagt inn et nytt sparekrav i omsorgen på drøyt fire millioner kroner.",
+   "quotes": [
+    "Foreløpig er dette tallfestet til et ytterligere uttrekk på kr. 4,3 mill for"
+   ]
+  },
+  "potensial": {
+   "source": "plan",
+   "statement": "En konsulentrapport anslår at omsorgen kan spare fra vel ti til nær tjuetre millioner kroner.",
+   "quotes": [
+    "I sluttrapporten er det konkludert med et omstillingspotensial i område kr. 10,5 - 22,7 mill."
+   ]
+  },
+  "mangel": {
+   "source": "plan",
+   "statement": "Kommunen peker på mangel på kvalifisert personell som hovedårsak til merforbruket i omsorgen.",
+   "quotes": [
+    "Kommunen opplever at det er mer krevende å rekruttere og opplever stadig mangel på kvalifisert personell som hovedårsak til merforbruket."
+   ]
+  },
+  "overtid": {
+   "source": "plan",
+   "statement": "Ansatte i faste stillinger jobber ofte ekstravakter, og det gir som oftest overtid.",
+   "quotes": [
+    "Det medfører at medarbeidere i faste stillinger ofte jobber ekstravakter som oftest medfører overtid."
+   ]
+  },
+  "sanntid": {
+   "source": "plan",
+   "statement": "Kommunen trenger bedre og enklere styringstall i sanntid. Løsninger finnes, men budsjettet har ikke tatt høyde for kostnaden.",
+   "quotes": [
+    "I forbindelse med gjennomgangen av tjenestene 24+ er det avdekket behov for bedre og forenklet styringsdata i sanntid for å se om man er på rett vei i dagens systemer.",
+    "Det finnes imidlertid løsninger som kan tas i bruk, det vil imidlertid ha en kostnad det ikke er tatt høyde"
+   ]
+  },
+  "turnus": {
+   "source": "plan",
+   "statement": "Årsturnus og frivillige langvakter kan gjøre det lettere å fylle helgevakter og redusere overtid. Det krever enighet med tillitsvalgte.",
+   "quotes": [
+    "Dette kan bidra til at vakante helgestillinger i større grad kan løses og dermed redusere overtids kostnader. Det å arbeide langvakter er basert på frivillighet.",
+    "For å i bruk/videreføre årsturnus og langvakter krever det samarbeid og enighet mellom arbeidsgiver og tillitsvalgte."
+   ]
+  },
+  "skatt": {
+   "source": "plan",
+   "statement": "Boliger og fritidsboliger betaler lavere eiendomsskatt enn full sats. Kommunen anslår at full sats kan gi vel ni millioner kroner mer i løpet av to år.",
+   "quotes": [
+    "Eiendomsskatteinntektene kan, ved å utnytte inntektspotensialet fullt ut, settes til 4 promille av eiendomsskattetakstgrunnlaget, noe som tilsier et inntektspotensial på ca. kr 9,3 mill. i merinntekter i løpet av to år."
+   ]
+  },
+  "pensjon": {
+   "source": "plan",
+   "statement": "Kommunen skriver at lavere pensjonsutgifter er en av forklaringene på resultatet i 2025, sammen med høyere inntekter fra skatt, integreringstilskudd og finans.",
+   "quotes": [
+    "Mindreutgifter på pensjon er en av forklaringen til et godt resultat i 2025, i tillegg til merinntekter på skatt, integreringstilskudd og finans."
+   ]
+  },
+  "fond": {
+   "source": "plan",
+   "statement": "Kommunens generelle disposisjonsfond var under seks prosent av inntektene etter 2025. Det er under kommunens eget mål på ti prosent.",
+   "quotes": [
+    "etter 2025 utgjør fondet 5,58 % av brutto driftsinntekter. Nordre Land kommunen ligger under det langsiktige måltallet på 10 %"
+   ]
+  },
+  "fondmal": {
+   "source": "plan",
+   "statement": "Det generelle fondet skal være minst ti prosent innen utgangen av 2028. Målet er skjøvet på flere ganger.",
+   "quotes": [
+    "i tidligere økonomiplaner er dette målet gjentatte ganger skyvet ut i tid.",
+    "Innen utgangen av budsjettåret 2028 skal det generelle disposisjonsfondet være minst 10 %"
+   ]
+  },
+  "fondkrav": {
+   "source": "plan",
+   "statement": "Planen når målet for fondet bare hvis kommunen ikke bruker av det underveis og setter av det som er budsjettert.",
+   "quotes": [
+    "Antatt måloppnåelse i prosent forutsetter at det ikke brukes av generelt disposisjonsfond løpende gjennom budsjettåret og at budsjetterte avsetninger i kommunebidraget blir gjennomført som budsjettert hvert år i planperioden."
+   ]
+  },
+  "laan40": {
+   "source": "plan",
+   "statement": "Driftsbudsjettet bygger på nye lån på rundt førti millioner kroner i året, utenom selvkostområdene og startlån.",
+   "quotes": [
+    "Driftsbudsjettet for planperioden er lagt opp etter en forutsetning om et årlig låneopptak til investeringer (eksklusiv selvkost og formidlingslån) i størrelsesorden det som betales i årlige avdrag, altså ca kr. 40 mill."
+   ]
+  },
+  "inv28": {
+   "source": "plan",
+   "statement": "Investeringsprogrammet har rundt to hundre og tolv millioner kroner i lån i 2028, medregnet startlån, vann og avløp. Brannstasjon og teknisk drift er satt opp med seksti millioner og flomsikring av Dokka med tretti.",
+   "quotes": [
+    "Lokaler for brannstasjon og teknisk drift                15 000      60 000",
+    "Bruk av lånemidler                                     96 302     212 160      105 220    57 220",
+    "Flomsikring Dokka, egenandel NVE prosjekt                            30 000"
+   ]
+  },
+  "flompris": {
+   "source": "plan",
+   "statement": "Kommunens utgift til flomsikringen er uavklart og må opp igjen i budsjettet for 2028. Den er foreløpig anslått til rundt tretti millioner kroner.",
+   "quotes": [
+    "Kommunens utgifter til prosjektet er pr i dag uavklart og vil derfor måtte tas opp igjen gjennom budsjett 2028, men er foreløpig estimert til ca. kr. 30.000.000,-."
+   ]
+  },
+  "mer": {
+   "source": "plan",
+   "statement": "Hvis det blir vedtatt merfunksjoner sammen med flomsikringen, øker kommunens del.",
+   "quotes": [
+    "Dersom det blir vedtatt eventuelle merfunksjoner i forbindelse med flomsikringstiltakene, vil dette øke distriktsandelen / kommunens andel av finansieringen utover de forhåndsestimerte 10 %-ene."
+   ]
+  },
+  "merhva": {
+   "source": "flomplan",
+   "statement": "Merfunksjonene kan være turveier, broer, grøntareal og aktivitetsområder.",
+   "quotes": [
+    "Sammen med flomsikringen vil det bli vurdert gjennomføring av mulige merfunksjoner som f. eks. turveier, broforbindelser, grøntareal og aktivitetsområder."
+   ]
+  },
+  "brann": {
+   "source": "plan",
+   "statement": "Dagens brannstasjon oppfyller ikke alle Arbeidstilsynets krav. Kommunen utreder om det skal bygges nytt eller brukes et bygg som finnes.",
+   "quotes": [
+    "Dagens brannstasjon tilfredsstiller ikke alle Arbeidstilsynets krav når det gjelder kjønnsdelte garderober og soneinndeling mellom ren og uren sone.",
+    "vil forprosjektet også utrede om tiltaket innebærer nybygg eller bruk av allerede eksisterende bygg."
+   ]
+  },
+  "samarbeid": {
+   "source": "plan",
+   "statement": "Kommunen skriver at samarbeid med nabokommuner er interessant og nødvendig.",
+   "quotes": [
+    "Samarbeid med nabokommuner er interessant og nødvendig."
+   ]
+  },
+  "iks": {
+   "source": "plan",
+   "statement": "Nordre Land samarbeider med andre om blant annet barnevern og legevakt.",
+   "quotes": [
+    "Interkommunale samarbeider innenfor Gjøvik og Land barnevernstjeneste, Land flyktningetjeneste, Land voksenopplæring, Gjøvikregionen miljørettet helsevern, FACT, NOK Gjøvik, Krisesenteret og Gjøvik interkommunale legevakt"
+   ]
+  },
+  "ansvar": {
+   "source": "hvem",
+   "statement": "NVE prosjekterer sikringen. Kommunen må vedta å betale minst ti prosent før byggingen starter.",
+   "quotes": [
+    "Kommunevedtak på finansiering av distriktsandelen på minst 10% før bygging starter",
+    "Planlegging og prosjektering (=den innledende planleggings- og designfasen i et bygge- eller anleggsprosjekt) av sikringsanlegget."
+   ]
+  },
+  "tid": {
+   "source": "tidslinje",
+   "statement": "Kommunen holder folkemøte om flomsikringen 28. januar 2027. Vedtak om penger kommer i 2027, og sannsynlig byggestart er 2028.",
+   "quotes": [
+    "28. januar - Folkemøte åpent for alle innbyggere (mer info kommer)",
+    "Kommunalt finansieringsvedtak og bevilgninger",
+    "2028 Sannsynlig byggestart"
+   ]
+  }
+ },
+ "own_sources": {
+  "plan": {
+   "publisher": "Nordre Land kommune",
+   "title": "Handlings- og økonomiplan 2027–2030 med budsjett 2027, formannskapets innstilling 24. november 2026",
+   "url": "https://www.nordre-land.kommune.no/download/18.1b35fa211a1f8a8b57f30a4/1795693706139/Handlings-%20og%20%C3%B8konomiplan%202027-2030%20med%20budsjett%202027%20formannskap.pdf",
+   "read_on": "2026-12-30"
+  },
+  "flomplan": {
+   "publisher": "Nordre Land kommune",
+   "title": "Detaljreguleringsplan Flomsikring Dokka sentrum: varsel om oppstart og høring av planprogram",
+   "url": "https://www.nordre-land.kommune.no/tjenester/horinger-og-planer/horinger/arkiv-for-horinger/2026-08-06-detaljreguleringsplan-flomsikring-dokka-sentrum---varsel-om-oppstart-og-horing-av-planprogram",
+   "read_on": "2026-12-30"
+  },
+  "hvem": {
+   "publisher": "Nordre Land kommune",
+   "title": "Flomsikring: Hvem flomsikrer?",
+   "url": "https://www.nordre-land.kommune.no/saker-og-prosjekter/arkiv-for-saker-og-prosjekter/2026-09-14-flomsikring/hvem-flomsikrer",
+   "read_on": "2026-12-30"
+  },
+  "tidslinje": {
+   "publisher": "Nordre Land kommune",
+   "title": "Flomsikring: Tidslinje",
+   "url": "https://www.nordre-land.kommune.no/saker-og-prosjekter/arkiv-for-saker-og-prosjekter/2026-09-14-flomsikring/tidslinje",
+   "read_on": "2026-12-30"
+  }
+ }
+}

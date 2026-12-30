@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "council",
  "written_on": "2026-12-30",
  "generated_by": {
@@ -8,7 +8,7 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Nytt helsehus åpner i 2028. Samme år går budsjettet i minus, og gjelden er over deres eget tak.",
+  "text": "Nytt helsehus åpner i 2028. Samme år går planen i minus, og gjelden er over deres eget tak.",
   "facts": [
    "innflytt",
    "minus",
@@ -18,11 +18,12 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "Kommunestyret vedtok budsjettet 17. desember 2026. Planen har et lite overskudd i 2027 og underskudd i de tre neste årene. Kommunen må bli ti til femten millioner kroner bedre i året fra 2028 for å komme i balanse.",
+   "text": "Kommunestyret vedtok budsjettet 17. desember 2026. Planen har et lite overskudd i 2027 og underskudd i de tre neste årene. Kommunen må bli ti til femten millioner kroner bedre i året fra 2028 for å komme i balanse. Planen tar også ut om lag elleve årsverk i tilrettelagte tjenester og avvikler ett bofellesskap.",
    "facts": [
     "budsjett",
     "minus",
-    "mangler"
+    "mangler",
+    "elleve"
    ]
   },
   {
@@ -37,7 +38,7 @@
   },
   {
    "kind": "analyse",
-   "text": "Tre valg haster i 2027: hva dere skal kutte fra 2028, hvordan pårørende skal få avlastning, og hva flere eldre skal få hjelp til hjemme.",
+   "text": "Tre valg kommer i 2027: hva dere skal kutte fra 2028, hvordan pårørende skal få avlastning, og hva flere eldre skal få hjelp til hjemme.",
    "facts": [
     "liste",
     "trygg",
@@ -62,7 +63,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Kommunestyret vedtok samtidig at avlastningen skal være god og forutsigbar. Ledige plasser er ikke det samme som faste plasser, så følg med på om noen må vente.",
+    "text": "Kommunestyret vedtok samtidig at avlastningen skal være god og forutsigbar. Ledige plasser er ikke faste plasser, så følg med på om noen må vente.",
     "facts": [
      "avlast",
      "granhoi"
@@ -70,13 +71,13 @@
    }
   },
   {
-   "title": "Gjelden går over kommunens eget tak",
+   "title": "Kommunen venter gjeld over sitt eget tak",
    "when": "Fra 2027",
    "status": "ventet",
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kommunen venter at gjelden blir klart høyere enn inntektene i ett år fra 2027. Det er over kommunens eget tak. Andelen av inntektene som går til renter og avdrag, er ventet å nesten dobles fram til 2028.",
+    "text": "Kommunen venter at gjelden blir klart høyere enn inntektene i ett år fra 2027. Det er over kommunens eget tak. Den venter også at andelen av inntektene som går til renter og avdrag, nesten dobles fram til 2028.",
     "facts": [
      "gjeld",
      "renter"
@@ -84,7 +85,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Mye av økningen skyldes Sagatangen helsehus. Kommunen har også satt ned avdragene. Det gir mindre å gå på hvis renten stiger.",
+    "text": "Mye av økningen i renter og avdrag skyldes Sagatangen helsehus. Kommunen har også regnet med lavere avdrag enn vanlig avdragstid ville gitt. Det gir mindre å gå på hvis renten stiger.",
     "facts": [
      "hus",
      "avdrag"
@@ -116,7 +117,7 @@
  ],
  "patterns": [
   {
-   "title": "Dere har vernet et tilbud som står på kuttlisten",
+   "title": "Dere har vernet et tilbud som står på listen over mulige kutt",
    "kind": "analyse",
    "text": "Kommunestyret vedtok at hukommelsesteamet skal videreføres. I den vedtatte planen står det å avvikle teamet på listen over det kommunedirektøren mener kan utredes fra 2028. Kommunen må også finne andre tiltak, for resultatet må bli ti til femten millioner kroner bedre i året.",
    "facts": [
@@ -128,18 +129,18 @@
   {
    "title": "Planen har færre plasser enn dagens nivå ville kreve",
    "kind": "analyse",
-   "text": "Kommunen skal ha færre institusjonsplasser innen utgangen av 2028. Med dagens nivå ville den etter egne tall mangle rundt sytti plasser i 2040. SSB venter {pop:80+:2040} innbyggere på 80 år og eldre i 2040, mot {pop:80+:2026} i 2026. Kommunen skriver at standarden må ned. Færre på 80 år og eldre bruker hjemmetjenester enn i landet, målt i andel i 2025.",
+   "text": "Kommunen skal ha færre institusjonsplasser innen utgangen av 2028, men får seksten omsorgsboliger som kan bemannes hele døgnet. Med dagens nivå ville den etter egne tall mangle rundt sytti plasser i 2040. SSB venter {pop:80+:2040} innbyggere på 80 år og eldre i 2040, mot {pop:80+:2026} i 2026. Kommunen skriver at standarden må ned.",
    "facts": [
     "faerre",
+    "innflytt",
     "gap",
     "pop:80+:2040",
     "pop:80+:2026",
-    "standard",
-    "hjemme"
+    "standard"
    ]
   },
   {
-   "title": "Barnehager på kuttlisten, men kommunen venter flere barn",
+   "title": "Barnehager på listen over mulige kutt, men kommunen venter flere barn",
    "kind": "analyse",
    "text": "Tallet på barnehager kan bli utredet for å spare. Samtidig venter kommunen flere barn i barnehagene fram til 2030. SSB venter også flere fra 1 til 5 år, fra {pop:1-5:2026} i 2026 til {pop:1-5:2030} i 2030.",
    "facts": [
@@ -156,10 +157,9 @@
    "when": "Tidlig i 2027, når utredningene starter",
    "why": {
     "kind": "analyse",
-    "text": "Underskuddene skal dekkes fra disposisjonsfondet, og det går ikke i lengden. Kommunedirektøren har laget en liste over tiltak som kan utredes.",
+    "text": "Kommunen venter at disposisjonsfondet kan dekke underskuddene og likevel være over målet i 2030. Kommunedirektøren har laget en liste over tiltak som kan utredes.",
     "facts": [
      "fond",
-     "minus",
      "liste",
      "listeinn"
     ]
@@ -168,8 +168,8 @@
     {
      "field": "Skole",
      "title": "Utred én ungdomsskole",
-     "gives": "Kan samle fagmiljøene og spare et bygg som kommunen kaller nedslitt.",
-     "costs": "Mange elever får ny skole, og tre skoler er alt lagt ned. Et samlet bygg kan kreve nye lån.",
+     "gives": "Kan samle fagmiljøene og gi færre bygg å drive.",
+     "costs": "Elever kan måtte bytte skole, og tre skoler er alt lagt ned. Et nytt bygg kan kreve lån.",
      "facts": [
       "listeinn",
       "ungskole"
@@ -177,7 +177,7 @@
     },
     {
      "field": "Eiendom",
-     "title": "Få fart på salget av tomme skoler og tomter",
+     "title": "Få fart på salget av tidligere skoler og tomter",
      "gives": "Kan gi penger til å låne mindre og færre bygg å holde ved like.",
      "costs": "Salg gir penger én gang og løser ikke driften alene. Bygda kan miste et møtested.",
      "facts": [
@@ -200,7 +200,7 @@
    "when": "Før 1. februar 2027",
    "why": {
     "kind": "analyse",
-    "text": "Avdelingen stenger om få uker, og kommunestyret vil ha tall for søknader og svar i løpet av 2027.",
+    "text": "Trygghetsavdelingen stenger innen 1. februar 2027, og kommunestyret vil ha tall for søknader og svar i løpet av 2027.",
     "facts": [
      "trygg",
      "rapport"
@@ -221,7 +221,7 @@
      "field": "Forebygging",
      "title": "Gi mer avlastning hjemme og på dagtid",
      "gives": "Kan hjelpe dem som ikke vil bo borte.",
-     "costs": "Det krever folk i en tjeneste som alt er presset, og penger må tas fra noe annet.",
+     "costs": "Det krever flere folk, og penger må tas fra noe annet.",
      "facts": [
       "avlast"
      ]
@@ -461,6 +461,14 @@
     "Det skal arbeides for salg av Moen, Grymyr, Bjørklund og Solvang skoler, sirkustomta, samt tidligere Gran brannstasjon.",
     "Kommunedirektøren bes legge fram en samlet plan for gjennomføring av salgene, med forventet framdrift og salgsinntekter."
    ]
+  },
+  "elleve": {
+   "source": "g-fam",
+   "statement": "Planen er å ta ut om lag elleve årsverk i tilrettelagte tjenester og avvikle ett bofellesskap.",
+   "quotes": [
+    "De største endringene ligger innen tilrettelagte tjenester, hvor tiltakene i økonomiplanen samlet tilsvarer en reduksjon på om lag elleve årsverk.",
+    "Innenfor kommunalsjefområdet planlegges det å avvikle ett bofellesskap, i tillegg til å avvikle Solgløtt som langtidsavdeling ved Skjervum helse- og omsorgssenter."
+   ]
   }
  },
  "own_sources": {
@@ -504,6 +512,12 @@
    "publisher": "Stortinget",
    "title": "Innst. 11 S (2026–2027) om helse- og omsorgsbudsjettet for 2027",
    "url": "https://www.stortinget.no/globalassets/pdf/innstillinger/stortinget/2026-2027/inns-202627-011s.pdf",
+   "read_on": "2026-12-30"
+  },
+  "g-fam": {
+   "publisher": "Gran kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunestyrets vedtak 17. desember 2026: familie og velferd",
+   "url": "https://pub.framsikt.net/2027/gran/bm-2027-vedtatt_budsjett_og_okonomiplan_2027-2030#/budsa/orgstructuremain/30",
    "read_on": "2026-12-30"
   }
  }

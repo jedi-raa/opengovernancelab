@@ -1,0 +1,459 @@
+{
+ "state": "unread",
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "formannskapets forslag til budsjett og økonomiplan",
+  "dated": "2026-11-24"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Mottak og flyktninger bidrar til balanse til 2028. Fra 2029 går planen i minus.",
+  "facts": [
+   "mottak",
+   "minus"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Formannskapet foreslo 24. november 2026 et budsjett for 2027 med over elleve millioner kroner i overskudd. Fra 2029 viser planen underskudd. Kommunen skriver at mottak og flyktninger bidrar til balanse de to første årene, men at det ikke holder på sikt.",
+   "facts": [
+    "fsk",
+    "minus",
+    "mottak"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Det var {key:net_operating_result:2025} prosent av inntektene i 2025, og {land:net_operating_result:2025} i landet. Sparepengene i disposisjonsfondet var {key:free_reserve:2025} prosent, mot {land:free_reserve:2025} i landet.",
+   "facts": [
+    "key:net_operating_result:2025",
+    "land:net_operating_result:2025",
+    "key:free_reserve:2025",
+    "land:free_reserve:2025"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Tre valg står foran dere: hvordan driften skal ned før pengene faller, om dere skal planlegge for flere eller færre innbyggere, og hva dere svarer staten om små kommuner.",
+   "facts": [
+    "minus",
+    "ramme",
+    "pop:all:2030",
+    "nou12",
+    "nou-frist"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Kommunen venter mindre penger fra staten",
+   "when": "Fra 2028",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen venter at rammetilskuddet faller med rundt tolv millioner kroner fra 2027 til 2029. Tilskuddet til bosetting av flyktninger trappes også ned.",
+    "facts": [
+     "ramme",
+     "nedtrapp"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Samtidig er utgiftene ventet å øke hvert år. Overskuddet i 2027 gir dere litt tid, men løser ikke det som kommer.",
+    "facts": [
+     "utgift",
+     "minus"
+    ]
+   }
+  },
+  {
+   "title": "Få nye flyktninger å bosette",
+   "when": "2027",
+   "status": "ventet",
+   "until": "2027-12-31",
+   "fact": {
+    "kind": "fakta",
+    "text": "IMDi har bedt Etnedal om å bosette ti flyktninger i 2027. Det er det laveste en kommune som hovedregel blir bedt om.",
+    "facts": [
+     "imdi",
+     "imdimin"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Planen setter av femten og en halv million kroner i tilskudd i 2027. Den trapper beløpet ned etter hva kommunen venter av mottakene.",
+    "facts": [
+     "nedtrapp"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Et utvalg mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg. Det vil også flytte legevakten til spesialisthelsetjenesten.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Etnedal har {pop:all:2026} innbyggere i 2026, og kjøper alt tjenester for over tjue millioner kroner sammen med andre.",
+    "facts": [
+     "pop:all:2026",
+     "iks"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "SSB venter flere innbyggere, men kommunen venter mindre tilskudd",
+   "kind": "analyse",
+   "text": "SSB venter {pop:all:2030} innbyggere i 2030, mot {pop:all:2026} i 2026. Kommunen venter at rammetilskuddet faller fra 2027 til 2029, og skriver at færre innbyggere gir mindre tilskudd. Vi vet ikke hvilket folketall planen bygger på. Finn det ut før dere bestemmer nivået på skole og helse.",
+   "facts": [
+    "pop:all:2030",
+    "pop:all:2026",
+    "ramme",
+    "sarbar"
+   ]
+  },
+  {
+   "title": "Planen lar sparepengene falle under kommunens egen grense",
+   "kind": "analyse",
+   "text": "Disposisjonsfondet var høyere enn i landet i 2025. Forslaget bruker femten millioner kroner av det på investeringer i 2027, og mer på drift fra 2029. Kommunens egen tabell viser at fondet da er rundt fem millioner kroner for lite i 2030. Et annet sted i planen står det at målet nås hele veien.",
+   "facts": [
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "fondinv",
+    "minus",
+    "grense",
+    "motsatt"
+   ]
+  },
+  {
+   "title": "Et større renseanlegg avhenger av nye hytter",
+   "kind": "analyse",
+   "text": "Kommunen vil bruke rundt seksten millioner kroner på renseanlegget på Lenningen i 2027. Planen regner med ti nye hytter i året, og kommunen skriver at det er en markedsrisiko. Avløpsgebyret var alt høyere enn i landet i 2025. Kommer det færre hytter, kan andre måtte betale mer.",
+   "facts": [
+    "lenn",
+    "hytter",
+    "risiko",
+    "gebyr"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan skal driften ned før 2029?",
+   "when": "I 2027, før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen skriver at struktur og nivå på tjenestene må tilpasses.",
+    "facts": [
+     "tilpass",
+     "minus"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Sett av en fast del av pengene fra mottak og flyktninger hvert år",
+     "gives": "Kan gi mer tid til å endre tjenestene.",
+     "costs": "Mindre til tjenester nå, mens mottaket gir mer arbeid.",
+     "facts": [
+      "mottak",
+      "press"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "Bruk tidsbegrensede oppgaver og deling med naboene når noen slutter",
+     "gives": "Kan ta ned utgiftene uten oppsigelser.",
+     "costs": "Det går sakte, og små fagmiljøer blir sårbare.",
+     "facts": [
+      "tilpass",
+      "iks"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Følg opp hva nytt signalanlegg og ny journal sparer på Etnedalsheimen",
+     "gives": "Kan spare tid og vise hva utstyret er verdt.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "tekno"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Skal dere planlegge for flere eller færre innbyggere?",
+   "when": "Våren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. Vi vet ikke hvor mye av veksten som henger sammen med mottaket.",
+    "facts": [
+     "pop:6-15:2030",
+     "pop:6-15:2026",
+     "mottak"
+    ]
+   },
+   "options": [
+    {
+     "field": "Planlegging",
+     "title": "Lag to planer, én for vekst og én for nedgang",
+     "gives": "Kan gjøre det lettere å bytte plan når dere ser hvor det går.",
+     "costs": "Det tar tid for en liten administrasjon.",
+     "facts": [
+      "ramme",
+      "pop:all:2030"
+     ]
+    },
+    {
+     "field": "Skole",
+     "title": "Bruk rom som kan endres eller leies for en kort tid",
+     "gives": "Kan gi plass uten et bygg som blir stående tomt.",
+     "costs": "Midlertidige løsninger kan være dyre og passe dårligere.",
+     "facts": [
+      "pop:6-15:2030",
+      "pop:6-15:2026"
+     ]
+    },
+    {
+     "field": "Bolig og arbeid",
+     "title": "Gjør det lettere for dem som bosettes, å bli boende",
+     "gives": "Flere innbyggere kan gi mer tilskudd og flere ansatte.",
+     "costs": "Krever boliger og jobber, og noen vil flytte likevel.",
+     "facts": [
+      "sarbar",
+      "imdi"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal dere svare om små kommuner?",
+   "when": "Før 2. februar 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Etnedal samarbeider alt med andre i Valdres om blant annet legevakt og barnevern.",
+    "facts": [
+     "iks2",
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "options": [
+    {
+     "field": "Samarbeid",
+     "title": "Svar at Valdres kan løse mer sammen",
+     "gives": "Bygger på noe som finnes, og kan gi større fagmiljøer.",
+     "costs": "Hver kommune får mindre å si alene.",
+     "facts": [
+      "iks2"
+     ]
+    },
+    {
+     "field": "Kommunestruktur",
+     "title": "Be om en utredning av sammenslåing",
+     "gives": "Kan vise hva innbyggerne vinner og taper.",
+     "costs": "Den koster tid og penger, og blir neppe ferdig før fristen.",
+     "facts": [
+      "nou12",
+      "nou-frist"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke funnet hva kommunestyret vedtok i desember 2026. Fristen for innspill til forslaget var 10. desember.",
+  "Rammetilskuddet i planen bygger på regjeringens forslag, før Stortinget vedtok statsbudsjettet.",
+  "Vi har ikke funnet hvor lenge mottaket i Etnedal skal være i drift.",
+  "Noen tabeller i forslaget er endret etter formannskapet, andre er ikke det. Tallet for fondet i 2030 er fra en tabell som ikke er endret."
+ ],
+ "own_facts": {
+  "fsk": {
+   "source": "plan",
+   "statement": "Formannskapet foreslo et budsjett for 2027 med et netto driftsresultat på vel elleve millioner kroner.",
+   "quotes": [
+    "Kommunedirektørens forslag til budsjett 2027, økonomiplan 2027-2030 datert 24.11.26 Følgende tabeller er endret i tråd med formannskapets vedtak:",
+    "17 Netto driftsresultat                                            11 350 806          844 716           -6 038 760"
+   ]
+  },
+  "minus": {
+   "source": "plan",
+   "statement": "Planen viser overskudd i 2027 og 2028 og underskudd i 2029 og 2030. Underskuddet er rundt seks millioner kroner i 2029 og nær åtte millioner i 2030.",
+   "quotes": [
+    "For 2028-2030 er budsjettert netto driftsresultat henholdsvis +3,7 mill., -6,1 mill. og -7,8 mill. kr.",
+    "Netto driftsresultat                                       11 350 806     3 618 907    -6 279 893       -7 808 135"
+   ]
+  },
+  "mottak": {
+   "source": "plan",
+   "statement": "Kommunen skriver at bosetting av flyktninger og flyktningmottak bidrar til balanse de to første årene i planen, og at det ikke er bærekraftig på sikt.",
+   "quotes": [
+    "Bosetting av flyktninger og etablering av flyktningmottak i Etnedal kommune bidrar til at det oppnås budsjettbalanse for de to første årene i planperioden. Dette er ikke økonomisk bærekraftig på sikt."
+   ]
+  },
+  "press": {
+   "source": "plan",
+   "statement": "Kommunen skriver at langvarig drift av mottak skaper press på tjenestene og kan kreve flere ansatte, særlig i helse og oppvekst.",
+   "quotes": [
+    "Langvarig mottaksdrift skaper betydelig press på vår evne til å yte tjenester, noe som kan medføre behov for oppbemanning spesielt innen helse og oppvekst."
+   ]
+  },
+  "tilpass": {
+   "source": "plan",
+   "statement": "Kommunen skriver at den må tilpasse strukturen og nivået på tjenestene.",
+   "quotes": [
+    "Handlingsrommet skapes gjennom tilpasning av eksisterende struktur og rett nivå på tjenestene.",
+    "Det er nødvendig med kontinuerlige vurderinger framover for å tilpasse drifts- og tjenestenivået til tilgjengelige økonomiske ramme, i samarbeid mellom politisk ledelse og administrasjon."
+   ]
+  },
+  "ramme": {
+   "source": "plan",
+   "statement": "Rammetilskuddet er budsjettert med rundt hundre og tjueseks millioner kroner i 2027 og hundre og fjorten millioner i 2029 og 2030.",
+   "quotes": [
+    "Økonomiplan drift 2027 - 2030                      Note         2027          2028          2029            2030 Rammetilskudd                                       1     126 477 000   120 873 000   114 000 000   114 100 000"
+   ]
+  },
+  "nedtrapp": {
+   "source": "plan",
+   "statement": "Tilskuddet til bosetting av flyktninger er budsjettert med femten og en halv million kroner i 2027. Det trappes ned i tråd med ventet utvikling i mottakene.",
+   "quotes": [
+    "Det er budsjettert med tilskudd til flyktningebosetting i 2027 med 15 500 000.",
+    "Beløpet trappes ned i tråd med forventet utvikling i etablerte mottak."
+   ]
+  },
+  "utgift": {
+   "source": "plan",
+   "statement": "Driftsutgiftene er ventet å øke hvert år i planen.",
+   "quotes": [
+    "Sum driftsutgifter                                        213 555 112   215 532 116   218 565 326   224 092 474"
+   ]
+  },
+  "sarbar": {
+   "source": "plan",
+   "statement": "Kommunen skriver at færre innbyggere vil gi lavere rammetilskudd.",
+   "quotes": [
+    "En reduksjon i innbyggertallet vil ha negativ påvirkning på rammetilskuddet."
+   ]
+  },
+  "fondinv": {
+   "source": "plan",
+   "statement": "Budsjettet for investeringer i 2027 bruker femten millioner kroner av disposisjonsfondet.",
+   "quotes": [
+    "Det er budsjettert med bruk av disposisjonsfond kr 15,0 mill. kr."
+   ]
+  },
+  "grense": {
+   "source": "plan",
+   "statement": "Kommunen anbefaler et disposisjonsfond på minst tolv prosent av inntektene. En tabell viser at fondet er rundt fem millioner kroner under dette i 2030.",
+   "quotes": [
+    "Utvikling lånegjeld 2027 - 2030                         2027           2028          2029          2030",
+    "\"Reserve\"/underdekning                                 5 123         9 012         3 280          -5 396"
+   ]
+  },
+  "motsatt": {
+   "source": "plan",
+   "statement": "Et annet sted i planen står det at målet for fondet nås i hele perioden.",
+   "quotes": [
+    "12% disposisjonsfond i økonomiplanen                    2027          2028          2029           2030",
+    "Tabellen viser at måltall oppnås for hele planperioden."
+   ]
+  },
+  "lenn": {
+   "source": "plan",
+   "statement": "Kommunen har satt av rundt seksten millioner kroner til å utvide renseanlegget på Lenningen i 2027. Beløpet er et anslag.",
+   "quotes": [
+    "Utvidelse renseanlegg                                                                           16 240 000",
+    "Budsjett er basert på estimat."
+   ]
+  },
+  "hytter": {
+   "source": "plan",
+   "statement": "Planen regner med inntekter fra ti nye hytter i året.",
+   "quotes": [
+    "Tilkoplingsavgifter vann og avløp årlig 10 nye hytter                       500 000        1 000 000            1 000 000     1 000 000"
+   ]
+  },
+  "risiko": {
+   "source": "plan",
+   "statement": "Kommunen skriver at det er en markedsrisiko ved investeringen på Lenningen.",
+   "quotes": [
+    "Det knytter seg markedsrisiko til denne investeringen både for Etnedal kommune og utbyggere."
+   ]
+  },
+  "tekno": {
+   "source": "plan",
+   "statement": "Budsjettet har nær fire millioner kroner til velferdsteknologi i 2027. Det meste går til nytt signalanlegg på Etnedalsheimen, resten til utstyr og ny pasientjournal.",
+   "quotes": [
+    "Utstyr velferdstekologi, Elektronisk pasientjournal                                           1 100 000 Signalanlegg Etnedalsheimen                                                                   2 800 000"
+   ]
+  },
+  "iks": {
+   "source": "plan",
+   "statement": "Etnedal betaler nær tjuetre millioner kroner for tjenester den har sammen med andre i 2027.",
+   "quotes": [
+    "Etnedal kommune deltar i mange interkommunale samarbeid. Budsjettall er innarbeidet slik det framgår av tabellen nedenfor.",
+    "Valdres Brann- og redningstjeneste IKS      IKS      410       4 060 000                 Etnedal kommune sin andel 15% SUM                                                           22 854 800"
+   ]
+  },
+  "iks2": {
+   "source": "plan",
+   "statement": "Etnedal deler legevakt og barnevern med andre, med Nord-Aurdal som vertskommune.",
+   "quotes": [
+    "Valdres legevakt (4215/1350)               § 20-3    305       2 858 000 Nord-Aurdal",
+    "Barnevern (2800/1350)                      § 20-3    306       3 238 000 Nord-Aurdal"
+   ]
+  },
+  "imdi": {
+   "source": "imdi",
+   "statement": "IMDi har bedt Etnedal om å bosette ti flyktninger i 2027.",
+   "quotes": [
+    "Oversikt over anmodningen i fylkene 2027",
+    "Engerdal | 10 | 0 | Etnedal | 10 | 0 |"
+   ]
+  },
+  "imdimin": {
+   "source": "imdi2",
+   "statement": "Som hovedregel blir ingen kommune bedt om å bosette færre enn ti.",
+   "quotes": [
+    "Som hovedregel skal ingen kommune anmodes om færre enn 10 personer, med mindre det foreligger særskilte forhold."
+   ]
+  }
+ },
+ "own_sources": {
+  "plan": {
+   "publisher": "Etnedal kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, formannskapets forslag 24. november 2026",
+   "url": "https://www.etnedal.kommune.no/_f/p1/ia0f5d598-d9de-490a-831b-0ad9c97501c6/bud-dokument-formannskapets-forslag-bud-2027-ok-plan-2027-2030.pdf",
+   "read_on": "2026-12-30"
+  },
+  "imdi": {
+   "publisher": "Integrerings- og mangfoldsdirektoratet",
+   "title": "Oversikt over anmodningen i fylkene 2027",
+   "url": "https://www.imdi.no/bosetting/bosettingstall/oversikt-over-anmodningen-i-fylkene-2027/",
+   "read_on": "2026-12-30"
+  },
+  "imdi2": {
+   "publisher": "Integrerings- og mangfoldsdirektoratet",
+   "title": "Forventer færre flyktninger i 2027",
+   "url": "https://www.imdi.no/aktuelt/nyheter/forventer-farre-flyktninger-i-2027/",
+   "read_on": "2026-12-30"
+  }
+ }
+}
