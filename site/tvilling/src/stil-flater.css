@@ -2220,9 +2220,6 @@ td .kib {
   margin-bottom: 10px;
   font-size: var(--t2);
 }
-.nk select {
-  flex: 1;
-}
 @media (max-width: 600px) {
   .nfg {
     grid-template-columns: 1fr;
@@ -2314,12 +2311,6 @@ td .kib {
     right: 0;
     background: light-dark(#1f2f44, #0d1c34);
   }
-}
-#navp .nk {
-  flex-wrap: wrap;
-}
-#navp .nk select {
-  flex: 1 1 200px;
 }
 #top [aria-current]:hover {
   background: #fff;

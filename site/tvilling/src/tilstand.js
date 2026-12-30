@@ -417,10 +417,6 @@ function open(id, clean) {
   );
   navMark();
   !navKeep && $("navp").matches(":popover-open") && $("navp").hidePopover();
-  if (popN) {
-    popN = 0;
-    setTimeout(() => navPop($("top").querySelector("[aria-current]")), 350);
-  }
   qRail();
   rail();
   bar();
