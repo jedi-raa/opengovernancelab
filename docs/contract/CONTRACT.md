@@ -491,6 +491,16 @@ One line per table, route or export, so that pull requests that add one touch di
   - `data.json` has the size of what stands behind each thing: `wc`, the words in the text of each law and regulation (one for each of `docs`, 0 for the rest), and `nc`, pairs of a document's number and about how many characters the authorities have written about its sections (`section_comments`), with the requirements AI found in circulars (`circular_requirements`), as the page writes them out.
     A document nothing is written about has no pair. The page shows from the two how large a file for the reader's own AI becomes before it is made;
     data without `nc` still works, and the page then says that this part is not counted.
+  - **The table's search** (issue #1302, `finder` in `site/tvilling/src/tilstand.js`) needs every word of the search in a row, in any order.
+    It reads a row's name, field and whom it is for, and for a service also its id (`barnehageplass`).
+    A law or regulation is also found by its number as `docs` writes it, with or without `LOV-` or `FOR-` before it.
+    The first search among laws fetches `data/documents.json`, the portal's list, and reads the title and short title there, with the abbreviation (`pbl`).
+    Until that file has come, or if it does not come, only the names are read.
+    A word is also met as the portal's search meets it, with the lists in `site/portal/src/words.js` that both pages read:
+    an ending (`sykehjemsplass` is `sykehjem` and `plass`, and both must be in the row), a nynorsk word in bokmål (`barnehagelova`, `heimehjelp`),
+    and everyday words for a service named something else (`hjemmehjelp`).
+    The lists are a draft by AI, `review_status: unreviewed`; when a line of them found a row, the line under the table says so, and that it is not validated.
+    When no row is found, the page links the portal's own search for the same words.
   - **The file for a reader's own AI** (issue #1262, `site/tvilling/src/nedlasting.js`) is made in the browser from the rows shown, or the ones ticked.
     When the window opens the page fetches `data/doc/<id>.json` for each law and regulation behind the rows and for the regulations made under them (`HJEMLER` in `links`), with `data/outside_text/<id>.json` and `data/legal_sources/<id>.json` where the document says it has them.
     Section text stands word for word; a comment is whole, an excerpt or only a link, and says which;

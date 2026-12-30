@@ -325,6 +325,7 @@ function surfaces() {
     base: s[3],
     result: s[5],
     who: s[6],
+    slug: s[4], // the service's own id, often the everyday word: barnehageplass (issue #1302)
     hits: [...new Set(s[3].flatMap((i) => hits[i]))].sort((a, b) => a - b),
     color: LC[s[2]],
     size: s[3].length,
