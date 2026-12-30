@@ -635,9 +635,12 @@ const TITLES = { of: null, asked: 0 },
      the row as the portal meets it, and everyday words for a service named something else (hjemmehjelp, byggesak). A row one of them found counts as a list
      hit (2), and the page says so with the AI mark (viaList), as the portal's readAs does. */
   lawForm = (w) => w.replace(/lova$/, "loven").replace(/forskrifta$/, "forskriften"),
+  /* "-hjelp" is split here too (overgrepshjelp is overgrep and hjelp), and only here: ENDING is the portal's as well, and its search has no rule that the
+     part must stand in the row, so there "sosialhjelp" would meet every word that begins "sosial" (issue #1302) */
+  HELP = /^s?hjelp(?:en|a)?$/,
   joined = (b, x, t) => {
-    const tail = /^s?(lov|plass)/.exec(b.slice(x.length));
-    return isWord(b, x) && (!tail || t.includes(tail[1]));
+    const tail = /^s?(lov|plass|hjelp)/.exec(b.slice(x.length));
+    return (isWord(b, x) || (x.length >= 6 && b.startsWith(x) && HELP.test(b.slice(x.length)))) && (!tail || t.includes(tail[1]));
   },
   meetsIn = (w, t, name) => {
     const b = lawForm(w),
@@ -662,6 +665,43 @@ const TITLES = { of: null, asked: 0 },
       return true;
     };
   };
+/* How near a row is to what was searched for, so that the best comes first (issue #1302): 0 when the whole search is the row's name (also without what stands
+   in brackets, or that alone: "pbl", "SAK 10", "sosialhjelp"), its number (2005-06-17-64, with LOV- or FOR- too), its abbreviation, its whole title or its own
+   id; 1 when the name holds the search or a word of the name begins with it; 2 for the rest, found in other words of the row. The order the reader chose is kept
+   inside each step. */
+const exactOf = (r) => {
+    const n = (r.name || "").toLowerCase(),
+      d = r.i != null || r.doc != null ? DATA.docs[r.i ?? r.doc] : null,
+      L = [n, n.replace(/\s*\([^)]*\)\s*/g, " ").trim(), ...[...n.matchAll(/\(([^)]+)\)/g)].map((m) => m[1]), r.slug];
+    if (d && d[1] <= 1) {
+      L.push(d[4], (d[1] ? "for-" : "lov-") + d[4]);
+      for (const t of (TITLES.of?.get((d[1] ? "forskrift:" : "law:") + d[4]) || "").toLowerCase().split("\n"))
+        L.push(t, ...t.split(" – "), ...[...t.matchAll(/\(([^)]+)\)/g)].map((m) => m[1]));
+    }
+    return new Set(L.filter(Boolean).map((x) => x.trim()));
+  },
+  ranker = (q) => {
+    const w = q.toLowerCase().trim().split(/\s+/).join(" "),
+      b = lawForm(w),
+      W = b.split(" ");
+    if (!w) return () => 0;
+    return (r) => {
+      const n = (r.name || "").toLowerCase();
+      const E = exactOf(r);
+      if (E.has(w) || E.has(b)) return 0;
+      if (n.includes(w) || n.includes(b)) return 1;
+      const words = n.split(/[^\p{L}\p{N}]+/u);
+      return W.every((x) => words.some((y) => y.startsWith(x))) ? 1 : 2;
+    };
+  };
+/* The front page's table holds what the kommuner provide, from /v1/pyramid, which leaves the state's services out (docs/contract/CONTRACT.md). A search there
+   counts the services of Tjenester it would find that this table does not have, so that the page can say where they are: «dagpenger» (issue #1302). */
+let ELSEWHERE = 0;
+const elsewhere = (has) => {
+  if (A.id !== "tvillingen" || !S.q) return 0;
+  const here = new Set(DATA.docs.filter((d) => d[1] === 3).map((d) => d[4]));
+  return (U.find((u) => u.id === "tjenester")?.rows || []).filter((r) => !here.has("service_type:" + r.slug) && has(r)).length;
+};
 let found = []; // the rows after the search and what is pressed at left, before the period
 function narrow(jump) {
   const F = S.focus.size ? new Set(focus().flatMap(actOf)) : null,
@@ -672,6 +712,7 @@ function narrow(jump) {
   found = near(base, finder(S.q, viaList));
   vis = found.filter(late);
   WLEFT = whoLeft(near, late);
+  ELSEWHERE = elsewhere(has);
   sorted();
   figures();
   layout(jump);
@@ -695,8 +736,11 @@ function sorted() {
           ? { v: (r) => r.name }
           : A.cols[S.sort];
   const k = new Map(vis.map((r) => [r, c.v(r)]));
-  const me = A.id === "kommune" && S.place ? S.place : null;
+  const me = A.id === "kommune" && S.place ? S.place : null,
+    rank = S.q ? ranker(S.q) : null,
+    near = rank ? new Map(vis.map((r) => [r, rank(r)])) : null;
   vis.sort((a, b) => {
+    if (near && near.get(a) !== near.get(b)) return near.get(a) - near.get(b);
     if (me && (a.code === me) !== (b.code === me)) return a.code === me ? -1 : 1;
     const x = k.get(a),
       y = k.get(b);
