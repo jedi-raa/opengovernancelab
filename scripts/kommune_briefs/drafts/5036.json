@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "written_on": "2026-12-30",
  "generated_by": {
   "model": "Claude Opus",
@@ -12,10 +12,10 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Forslaget for 2027 går så vidt i pluss, og ledige stillinger i omsorgen får ikke penger.",
+  "text": "Forslaget for 2027 går så vidt i pluss, og noen ledige stillinger i omsorgen får ikke penger.",
   "facts": [
    "res",
-   "vakant"
+   "noen"
   ]
  },
  "summary": [
@@ -51,7 +51,7 @@
  ],
  "changes": [
   {
-   "title": "Færre ansatte i omsorg, skole og barnehage",
+   "title": "Stillinger kuttes eller står ledige i omsorg, skole og barnehage",
    "when": "2027",
    "status": "foreslått",
    "until": null,
@@ -65,7 +65,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Kommunen venter selv mer arbeid på hver ansatt og lengre ventetid på forebyggende hjelp. Det er alt vanskelig å finne vikarer.",
+    "text": "Kommunen venter selv mer arbeid på hver ansatt i pleie og omsorg og lengre ventetid på forebyggende hjelp. Det er alt vanskelig å finne vikarer.",
     "facts": [
      "vakant",
      "vente"
@@ -119,25 +119,28 @@
  ],
  "patterns": [
   {
-   "title": "Overskuddet krymper, og målet nås ikke i noe år",
+   "title": "Overskuddet er nær null i 2027, og målet nås ikke i noe år",
    "kind": "analyse",
-   "text": "Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, var {key:net_operating_result:2025} prosent av inntektene i 2025. Det var bedre enn i landet, med {land:net_operating_result:2025}. For 2027 er overskuddet nær null, og kommunen når ikke sitt eget mål i noe år fram til 2030. En uventet utgift kan snu det til underskudd.",
+   "text": "Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, var {key:net_operating_result:2025} prosent av inntektene i 2025, mot {land:net_operating_result:2025} i landet. I forslaget for 2027 er overskuddet nær null, og kommunen når ikke sitt eget mål i noe år fram til 2030. En uventet utgift kan snu det til underskudd. Kommunen skriver at finanskostnadene øker med flere millioner kroner i året, mest på grunn av kommune- og helsehuset. Kommunedirektøren kaller økonomistyringen, som hviler på én stilling, det mest sårbare området.",
    "facts": [
     "res",
     "mal",
     "key:net_operating_result:2025",
-    "land:net_operating_result:2025"
+    "land:net_operating_result:2025",
+    "finans",
+    "okostyr"
    ]
   },
   {
    "title": "Stillinger står ledige mens SSB venter flere av de eldste",
    "kind": "analyse",
-   "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. I samme aldersgruppe bruker en større andel hjemmetjenester på Frosta enn i landet. Kommunen skriver at behovet øker, men setter ikke av penger til de ledige stillingene i 2027.",
+   "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. I samme aldersgruppe brukte en større andel hjemmetjenester på Frosta enn i landet i 2025. Kommunen skriver at behovet øker, men noen ledige stillinger får ikke penger i 2027.",
    "facts": [
     "vakant",
     "hjemme",
     "pop:80+:2030",
-    "pop:80+:2026"
+    "pop:80+:2026",
+    "noen"
    ]
   },
   {
@@ -238,7 +241,7 @@
    "when": "Innen 2. februar 2027",
    "why": {
     "kind": "analyse",
-    "text": "Høringen gjelder om små kommuner kan ha ansvaret for helse og omsorg. Frosta bygger alt på samarbeid der egne fagmiljøer er for små.",
+    "text": "Frosta bygger alt på samarbeid der egne fagmiljøer er for små.",
     "facts": [
      "nou12",
      "nou-frist",
@@ -326,7 +329,7 @@
   },
   "vakant": {
    "source": "hel",
-   "statement": "Kommunen skriver at færre ansatte i pleie og omsorg gir mer arbeid på hver enkelt, og at det alt er vanskelig å finne vikarer. Stillingene står uten penger i 2027, men er ikke fjernet, fordi behovet for tjenester øker.",
+   "statement": "Kommunen skriver at færre ansatte i pleie og omsorg gir mer arbeid på hver enkelt, og at det alt er vanskelig å finne vikarer. Ledige stillinger står uten penger i 2027, fordi behovet for tjenester øker.",
    "quotes": [
     "Konsekvensen av å redusere bemanning/årsverk i pleie og omsorg er at det vil bli større arbeidsbelastning på den enkelte, det vil bli flere små stillinger i turnus.",
     "Pleie og omsorg opplever i dag at det er vanskelig å finne vikarer, med mindre bemanning vil manglende vikarinnleie være prekært.",
@@ -455,6 +458,27 @@
    "quotes": [
     "Enkelte tiltak er avventet i påvente av avklaringer knyttet til nye krav til rensing.",
     "Det er foreslått oppstart av ny temaplan for avløp i løpet av 2027."
+   ]
+  },
+  "noen": {
+   "source": "sp",
+   "statement": "Noen ledige stillinger i pleie og omsorg får ikke penger i 2027.",
+   "quotes": [
+    "I pleie og omsorg er noen vakante stillinger satt i 0 for 2027."
+   ]
+  },
+  "finans": {
+   "source": "utv",
+   "statement": "Kommunen skriver at finanskostnadene øker med flere millioner kroner i året i løpet av perioden, hovedsakelig på grunn av rehabiliteringen av kommune- og helsehuset.",
+   "quotes": [
+    "Hovedsakelig som følge av rehabiliteringen av kommune- og helsehuset, vil våre finanskostnader øke med ca. kr 7,5 mill. pr. år i løpet av perioden med full driftsmessig belastning fra og med 2027."
+   ]
+  },
+  "okostyr": {
+   "source": "oko",
+   "statement": "Bare én stilling kan ivareta den overordnede økonomistyringen. Kommunedirektøren vurderer det som det mest sårbare området i kommunen.",
+   "quotes": [
+    "Det å være helt avhengig av en person for at denne sentrale funksjonen skal ivaretas, vurderes som veldig sårbart. Kommunedirektørens vurdering er at dette er det mest sårbare området i kommunen for øyeblikket."
    ]
   }
  },

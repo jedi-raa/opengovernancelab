@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "written_on": "2026-12-30",
  "generated_by": {
   "model": "Claude Opus",
@@ -24,7 +24,7 @@
   },
   {
    "kind": "fakta",
-   "text": "Kommunen anslår at disposisjonsfondet, den frie reserven, faller med over førti prosent i løpet av 2026. Hvis driften fra 2026 fortsetter, kan fondet i verste fall være tomt ved utgangen av 2027.",
+   "text": "Kommunen anslår at disposisjonsfondet, den frie reserven, faller fra over hundre millioner kroner til litt over seksti i løpet av 2026. Hvis driften fra 2026 fortsetter, kan fondet i verste fall være tomt ved utgangen av 2027.",
    "facts": [
     "fond",
     "balanse"
@@ -43,22 +43,23 @@
  ],
  "changes": [
   {
-   "title": "Kommunen skal drive med færre ansatte",
+   "title": "Kommunedirektøren får kutte i bemanningen",
    "when": "Fra 2027",
    "status": "vedtatt",
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kommunestyret ba om at tiltakene i rapporten fra KS Konsulent utredes og settes i gang. Tidligere politiske vedtak som begrenser mulighetene til å spare, oppheves for planperioden.",
+    "text": "Kommunestyret ba om at tiltakene i rapporten fra KS Konsulent utredes og settes i gang. De trappes opp til åtti millioner kroner i året i 2030 og er i stor grad tatt inn i økonomiplanen. Tidligere politiske vedtak som begrenser mulighetene til å spare, oppheves for planperioden.",
     "facts": [
      "ksvedtak",
      "opphev",
-     "mandat"
+     "mandat",
+     "kstiltak"
     ]
    },
    "here": {
     "kind": "analyse",
-    "text": "Tilbud som eldre vedtak har vernet, kan komme opp på nytt. Følg med i delårsrapportene.",
+    "text": "Tilbud som eldre vedtak har vernet, kan komme opp på nytt.",
     "facts": [
      "opphev",
      "ksvedtak"
@@ -103,7 +104,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Innbyggerne betaler mer for vann og avløp, men tjenestene får ikke skattepengene kommunedirektøren ville hente inn.",
+    "text": "Tjenestene får ikke skattepengene kommunedirektøren ville hente inn.",
     "facts": [
      "skatt",
      "gebyr"
@@ -113,9 +114,9 @@
  ],
  "patterns": [
   {
-   "title": "Pengene til helse faller mens tallet på eldre vokser",
+   "title": "Pengene til helse faller mens SSB venter flere eldre",
    "kind": "analyse",
-   "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. For hver av dem ventes det {per80:2030} innbyggere fra 19 til 66 år, mot {per80:2026} i 2026. Bevilgningen til helse og omsorg er likevel om lag åtte prosent lavere i 2030 enn i 2027, regnet i faste priser.",
+   "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. SSB venter {per80:2030} innbyggere fra 19 til 66 år for hver av dem i 2030, mot {per80:2026} i 2026. Etter vår utregning er bevilgningen til helse og omsorg likevel om lag åtte prosent lavere i 2030 enn i 2027, i faste priser.",
    "facts": [
     "helse",
     "priser",
@@ -126,9 +127,9 @@
    ]
   },
   {
-   "title": "Skolen får kutt som er større enn nedgangen i barnetallet",
+   "title": "Bevilgningen til skolen faller mer enn barnetallet SSB venter",
    "kind": "analyse",
-   "text": "Bevilgningen til grunnskolen er om lag tolv prosent lavere i 2030 enn i 2027. SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. Det er en klart mindre nedgang. Kommunen skriver at skolene dekker tretti prosent av den individuelt tilpassede opplæringen.",
+   "text": "Etter vår utregning er bevilgningen til grunnskolen om lag tolv prosent lavere i 2030 enn i 2027. SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. Kommunen skriver at skolene dekker tretti prosent av den individuelt tilpassede opplæringen.",
    "facts": [
     "skole",
     "priser",
@@ -138,7 +139,7 @@
    ]
   },
   {
-   "title": "Målene for økonomien nås ikke, og reserven er liten",
+   "title": "Målene for økonomien nås ikke i noe år fram til 2030",
    "kind": "analyse",
    "text": "Planen når ikke kommunens mål for lånegjeld, fond og netto driftsresultat, som er det som er igjen når drift, renter og avdrag er betalt. Lånegjelden var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet. Kommunen ventet også en ubalanse på tolv millioner kroner i 2026.",
    "facts": [
@@ -200,7 +201,7 @@
    "when": "Når saken legges fram i 2027",
    "why": {
     "kind": "analyse",
-    "text": "Færre bygg kan spare over tjue millioner kroner i året, men det krever også engangsinvesteringer.",
+    "text": "Færre bygg kan spare over tjue millioner kroner i året. Det krever engangsinvesteringer, men gir også salgsinntekter.",
     "facts": [
      "areal"
     ]
@@ -218,7 +219,7 @@
     },
     {
      "field": "Eiendom",
-     "title": "Slutt først å bruke bygg der tjenestene likevel skal flytte",
+     "title": "Slutt først å bruke bygg der tjenestene likevel kan flytte",
      "gives": "Kan spare penger uten å røre skolene.",
      "costs": "Vuku kan miste helsetunet, og innbyggerne der må høres.",
      "facts": [
@@ -231,7 +232,7 @@
      "field": "Frivillighet",
      "title": "Gjør Tindved til aktivitetssenter sammen med frivillige",
      "gives": "Kan gi et møtested for flere aldersgrupper.",
-     "costs": "Bygget må rustes opp og koster penger så lenge kommunen eier det.",
+     "costs": "Bygget må rustes opp, og det koster penger.",
      "facts": [
       "tindved"
      ]
@@ -262,8 +263,8 @@
     {
      "field": "Forebygging",
      "title": "Se saken sammen med hjemmebesøk til eldre",
-     "gives": "Kan fange opp sykdom tidlig.",
-     "costs": "Besøk hjelper mindre for dem som alt er alvorlig syke.",
+     "gives": "Kan hjelpe flere til å bo hjemme lengst mulig.",
+     "costs": "Besøkene må også betales, og kan ta penger fra dem som alt er alvorlig syke.",
      "facts": [
       "besok",
       "demens"
@@ -273,9 +274,8 @@
   }
  ],
  "unsure": [
-  "Budsjettforliket på Stortinget er ikke lagt inn i tallene ennå. Etter Stortingets vedtak ble rammetilskuddet høyere, og en del av økningen skal dekke nye oppgaver. Tallene kan bli endret i januar 2027.",
+  "Budsjettforliket på Stortinget var ikke lagt inn i tallene da vi leste dem. Etter Stortingets vedtak ble rammetilskuddet høyere, og en del av økningen skal dekke nye oppgaver. Tallene kan bli endret i januar 2027.",
   "Kommunen skriver ett sted at fondet kan være tomt ved utgangen av 2027 hvis driften fra 2026 fortsetter, og et annet sted at det skjer i løpet av 2028. Vi har brukt det som står i vedtaket.",
-  "Det var ikke avklart om brukere skal få tilbake penger de har betalt for trygghetsalarm. Det kan gi en ny utgift.",
   "Bevilgningen til grunnskolen kan også omfatte voksne elever. Da sier barnetallet ikke alt om hvor stort kuttet blir for hvert barn."
  ],
  "own_facts": {
@@ -339,9 +339,10 @@
   },
   "besok": {
    "source": "ved",
-   "statement": "Kommunestyret skal i 2027 få en sak om hjemmebesøk eller annen veiledning til eldre som bor hjemme.",
+   "statement": "Kommunestyret skal i 2027 få en sak om hjemmebesøk eller annen veiledning til eldre som bor hjemme. Det kan bidra til at flere kan bo hjemme lengst mulig.",
    "quotes": [
-    "Det legges fram egen sak i 2027 om hjemmebesøk eller annen form for råd og veiledning, til eldre som bor hjemme."
+    "Det legges fram egen sak i 2027 om hjemmebesøk eller annen form for råd og veiledning, til eldre som bor hjemme.",
+    "Det er et viktig forebyggende tiltak, som vil kunne bidra til at de som ønsker det kan bo hjemme lengst mulig."
    ]
   },
   "tindved": {
@@ -361,7 +362,7 @@
   },
   "helse": {
    "source": "ved",
-   "statement": "Bevilgningen til helse og omsorg er om lag åtte prosent lavere i 2030 enn i 2027.",
+   "statement": "Bevilgningen til helse og omsorg er lavere i 2030 enn i 2027.",
    "quotes": [
     " | Regnskap 2025 | Oppr. budsjett 2026 | Rev. budsjett 2026 | Øk.plan 2027 | Øk.plan 2028 | Øk.plan 2029 | Øk.plan 2030",
     "Helse og omsorg | 387 429 | 355 281 | 366 458 | 379 404 | 363 883 | 357 990 | 349 051"
@@ -369,7 +370,7 @@
   },
   "skole": {
    "source": "ved",
-   "statement": "Bevilgningen til grunnskolen er om lag tolv prosent lavere i 2030 enn i 2027.",
+   "statement": "Bevilgningen til grunnskolen er lavere i 2030 enn i 2027.",
    "quotes": [
     " | Regnskap 2025 | Oppr. budsjett 2026 | Rev. budsjett 2026 | Øk.plan 2027 | Øk.plan 2028 | Øk.plan 2029 | Øk.plan 2030",
     "Grunnskole | 279 274 | 265 337 | 273 069 | 276 947 | 260 363 | 253 259 | 244 036"
@@ -384,7 +385,7 @@
   },
   "fond": {
    "source": "rom",
-   "statement": "Kommunen anslår at disposisjonsfondet faller med over førti prosent i løpet av 2026.",
+   "statement": "Kommunen anslår at disposisjonsfondet faller fra over hundre millioner kroner til litt over seksti i løpet av 2026.",
    "quotes": [
     " tall i 1000 kr | 2026\n | 2027\n | 2028\n | 2029\n | 2030",
     "Disposisjonsfond IB | 107 293 | 62 318 | 64 118 | 83 418 | 85 795",
@@ -475,7 +476,7 @@
   },
   "areal": {
    "source": "inn",
-   "statement": "Kommunedirektøren vil legge fram forslag i 2027 om å samle tjenester i færre bygg. Rapporten viser at det kan spare over tjue millioner kroner i året, men det krever også engangsinvesteringer.",
+   "statement": "Kommunedirektøren vil legge fram forslag i 2027 om å samle tjenester i færre bygg. Rapporten viser at det kan spare over tjue millioner kroner i året. Det krever engangsinvesteringer, men gir også salgsinntekter.",
    "quotes": [
     "KS-utredningen peker videre på at det er store innsparingsmuligheter på arealoptimalisering og skisserer et potensial på over 20 millioner kroner årlig.",
     "En slik arealoptimalisering vil kreve noen engangsinvesteringer, men vil samtidig gi salgsinntekter ved frigjøring av eiendommer til andre eiendomsutviklere.",
@@ -495,6 +496,14 @@
    "statement": "Rapporten sier at ansatte og andre må få medvirke, og at barnas beste må vurderes, før skolestrukturen kan endres.",
    "quotes": [
     "En barnets beste – vurdering skal være en betydelig del av det\nendelige vedtaket, barnets stemme skal tillegges vesentlig vekt står det i lovverket."
+   ]
+  },
+  "kstiltak": {
+   "source": "inn",
+   "statement": "Rapporten fra KS Konsulent har tiltak som trappes opp til åtti millioner kroner i året i 2030. Kommunedirektøren skriver at tiltakene i stor grad er tatt inn i økonomiplanen.",
+   "quotes": [
+    "KS-utredningen peker på et omstillingsbehov og tiltak med en gradvis opptrapping til 80 millioner kroner i helårseffekt i 2030.",
+    "Tiltakene er derfor i stor grad tatt inn i økonomiplanen."
    ]
   }
  },

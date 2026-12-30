@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "written_on": "2026-12-30",
  "generated_by": {
   "model": "Claude Opus",
@@ -23,7 +23,7 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "Kommunen brukte mer enn budsjettert i 2026. I november ventet den at disposisjonsfondet, kommunens frie reserve, ville være på om lag tolv millioner kroner ved nyttår. Tidligere på høsten skrev kommunedirektøren at hele fondet ville gå med.",
+   "text": "I november ventet kommunen underskudd i 2026, og at disposisjonsfondet, kommunens frie reserve, ville være på om lag tolv millioner kroner ved nyttår. I budsjettforslaget skrev kommunedirektøren at hele fondet går med.",
    "facts": [
     "nov",
     "tomt"
@@ -94,7 +94,7 @@
    }
   },
   {
-   "title": "Færre ansatte i skole og helse",
+   "title": "Mindre til lønn i skolen og vikarer i hjemmetjenesten",
    "when": "2027",
    "status": "foreslått",
    "until": null,
@@ -108,7 +108,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Det kommer mer. Forslaget regner med om lag femten millioner kroner i ny innsparing hvert år fra 2028.",
+    "text": "Forslaget regner med om lag femten millioner kroner i ny innsparing hvert år fra 2028.",
     "facts": [
      "mer28"
     ]
@@ -117,18 +117,19 @@
  ],
  "patterns": [
   {
-   "title": "Gjelden øker, selv om målet er å få den ned",
+   "title": "Gjelden øker og er over kommunens eget mål",
    "kind": "analyse",
-   "text": "Netto lånegjeld var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet. I forslaget er gjelden høyere i 2030 enn i 2027, og over kommunens mål begge årene. Kommunedirektøren skriver at kommunen ut fra økonomien ikke har råd til investeringer som Staup og Åsen skole.",
+   "text": "Netto lånegjeld var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet. I forslaget er gjelden høyere i 2030 enn i 2027, og over kommunens mål begge årene. Kommunedirektøren skriver at kommunen ut fra økonomien ikke har råd til investeringer som Staup og Åsen skole. Forslaget bryter også med kommunens egen hovedregel for lån til investeringer.",
    "facts": [
     "gjeld",
     "raad",
     "key:net_loan_debt:2025",
-    "land:net_loan_debt:2025"
+    "land:net_loan_debt:2025",
+    "laneregel"
    ]
   },
   {
-   "title": "Teknologi skal hjelpe, men rådgiveren forsvinner",
+   "title": "Teknologi skal hjelpe, men rådgiveren er foreslått fjernet",
    "kind": "analyse",
    "text": "Hjemme- og institusjonstjenestene venter at velferdsteknologi kan gi mer trygghet. Samtidig tar forslaget bort rådgiveren på området. SSB venter {diff:80+:2026:2030} flere innbyggere på 80 år og eldre i 2030 enn i 2026.",
    "facts": [
@@ -154,13 +155,14 @@
    "when": "Oktober 2027, etter planen",
    "why": {
     "kind": "analyse",
-    "text": "Kommunen anslår at Staup kan gi over tretti millioner kroner i renter og avdrag i 2029, og Åsen skole over ni. SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026.",
+    "text": "Kommunen anslår at Staup kan gi over tretti millioner kroner i finanskostnader i 2029 og om lag tjueen i 2030. Åsen skole kan gi over ni og så over tolv. Drift av de nye plassene er beregnet til om lag femti millioner kroner mer i året fra 2029. SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026.",
     "facts": [
      "staupkost",
      "kontrakt",
      "plan",
      "pop:80+:2030",
-     "pop:80+:2026"
+     "pop:80+:2026",
+     "staupdrift"
     ]
    },
    "options": [
@@ -210,8 +212,8 @@
     {
      "field": "Skatt",
      "title": "Øk eiendomsskatten for en avtalt tid",
-     "gives": "Kan gi over tolv millioner kroner i året.",
-     "costs": "Eiere av boliger og bedrifter betaler mer, og det bryter med det politikerne har bestilt.",
+     "gives": "Kan gi over tolv millioner kroner i 2027 med den største økningen kommunen har regnet på.",
+     "costs": "Eiere av fast eiendom betaler mer, og det bryter med det politikerne har bestilt.",
      "facts": [
       "skatt"
      ]
@@ -234,7 +236,7 @@
    "when": "Våren 2027",
    "why": {
     "kind": "analyse",
-    "text": "Etterspørselen øker, og flere pasienter meldes klare fra sykehus. Samtidig skal det brukes færre vikarer.",
+    "text": "I november 2026 meldte kommunen at etterspørselen økte, og at flere pasienter ble meldt klare fra sykehus. Forslaget kutter samtidig i vikarer.",
     "facts": [
      "utskr",
      "hjem"
@@ -243,9 +245,9 @@
    "options": [
     {
      "field": "Teknologi",
-     "title": "Behold rådgiveren til utstyret er tatt i bruk",
+     "title": "Gi noen ansvaret for velferdsteknologi hvis rådgiveren er borte",
      "gives": "Kan gi færre turer og mer trygghet for dem som bor hjemme.",
-     "costs": "Koster nær en million kroner. Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "costs": "Rådgiveren kostet nær en million kroner i året. Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
      "facts": [
       "raadg",
       "tekno"
@@ -360,10 +362,10 @@
   },
   "staupkost": {
    "source": "pres",
-   "statement": "Kommunen anslår at Staup kan gi over tretti millioner kroner i renter og avdrag i 2029. Åsen skole kan gi over ni millioner kroner samme år.",
+   "statement": "Kommunen anslår at Staup kan gi over tretti millioner kroner i finanskostnader i 2029 og om lag tjueen i 2030, når siste tilskudd er mottatt. Åsen skole kan gi over ni millioner kroner i 2029 og over tolv i 2030.",
    "quotes": [
     "• Bygging av Åsen skole kan gi følgende finanskostnader:\n• Forholdsvis liten effekt i 2027 (ca. 1 mill. kroner)\n• Finanskostnader 2028 ca. 5,5 mill. kroner\n• Finanskostnader 2029 ca. 9,4 mill. kroner",
-    "• Bygging av Staup 2 kan gi følgende finanskostnader:\n• Finanskostnader 2027 ca. 2 mill. kroner\n• Finanskostnader 2028 ca. 14,5 mill. kroner\n• Finanskostnader 2029 ca. 30,5 mill. kroner"
+    "• Finanskostnader 2030 ca. 12,3 mill. • Bygging av Staup 2 kan gi følgende finanskostnader: • Finanskostnader 2027 ca. 2 mill. kroner • Finanskostnader 2028 ca. 14,5 mill. kroner • Finanskostnader 2029 ca. 30,5 mill. kroner • Finanskostnader 2030 ca. 20,9 mill. kroner (siste tilskudd mottatt)"
    ]
   },
   "bygg": {
@@ -454,6 +456,20 @@
    "quotes": [
     "eventuelle økte inntekter etter behandling av forslaget i Stortinget, forutsettes i sin helhet tilført disposisjonsfondet (såfremt midlene ikke er øremerket)."
    ]
+  },
+  "staupdrift": {
+   "source": "fpr",
+   "statement": "Kommunen har beregnet at drift av institusjonstjenestene koster om lag femti millioner kroner mer i året fra 2029, når Staup står ferdig med hundre nye plasser.",
+   "quotes": [
+    "Det er beregnet at merutgiften for drift av institusjonstjenestene fra 2029, når Staup 2 står ferdig med 100 nye plasser, vil være på ca. 50 millioner kroner årlig, forutsatt at LBAS samtidig går ut av heldøgnsporteføljen."
+   ]
+  },
+  "laneregel": {
+   "source": "inv",
+   "statement": "Kommunen har som hovedregel at lån kan dekke høyst fire femdeler av investeringene. Forslaget følger ikke økonomireglementet.",
+   "quotes": [
+    "Forslaget til investeringsnivå er ikke i samsvar med vedtatt økonomireglement hvor det er vedtatt: “Som hovedregel settes det en begrensning på at investeringer maksimalt kan lånefinansieres med 80 %."
+   ]
   }
  },
  "own_sources": {
@@ -527,6 +543,12 @@
    "publisher": "Levanger kommune",
    "title": "Budsjett 2027, spørsmål og svar",
    "url": "https://levanger.kommune.no/politikk/orienteringsnotat-sporsmal-og-svar-presentasjoner-referatsaker-k-styret/budsjett-sporsmal-og-svar.8022.aspx",
+   "read_on": "2026-12-30"
+  },
+  "fpr": {
+   "publisher": "Levanger kommune",
+   "title": "Framtidas helse, status for forprosjektfasen, juni 2026",
+   "url": "https://www.levanger.kommune.no/_f/p1/i0c8f0d3c-5c58-47a9-9b8a-6ffa1a092693/framtidas-helse_forprosjektfasen_status-juni-2026.pdf",
    "read_on": "2026-12-30"
   }
  }

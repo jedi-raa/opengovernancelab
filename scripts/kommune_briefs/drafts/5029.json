@@ -1,5 +1,5 @@
 {
- "state": "read",
+ "state": "judged",
  "written_on": "2026-12-30",
  "generated_by": {
   "model": "Claude Opus",
@@ -29,11 +29,12 @@
   },
   {
    "kind": "fakta",
-   "text": "Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, var {key:net_operating_result:2025} prosent av inntektene i 2025. Disposisjonsfondet, kommunens frie reserve, falt fra {key:free_reserve:2023} prosent i 2023 til {key:free_reserve:2025} prosent i 2025.",
+   "text": "Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, var {key:net_operating_result:2025} prosent av inntektene i 2025. Disposisjonsfondet, kommunens frie reserve, falt fra {key:free_reserve:2023} til {key:free_reserve:2025} prosent i 2023–2025, fortsatt over målet.",
    "facts": [
     "key:net_operating_result:2025",
     "key:free_reserve:2023",
-    "key:free_reserve:2025"
+    "key:free_reserve:2025",
+    "fondmaal"
    ]
   },
   {
@@ -496,6 +497,15 @@
    "statement": "Over ni tideler av investeringene i anleggsmidler i 2027 gjelder vann, avløp og feiing, etter innstillingen.",
    "quotes": [
     "Totalt investeringsbudsjett i anleggsmidler i 2027 er på 107,7 millioner kroner. Av dette er 100,9 millioner kroner investeringer innen selvkostområdene vann, avløp og feiing."
+   ]
+  },
+  "fondmaal": {
+   "source": "sk-reg",
+   "statement": "Kommunens mål er at disposisjonsfondet skal være fem prosent av inntektene. I 2025 var det over målet.",
+   "quotes": [
+    "Tabell | KOSTRA 2022 | KOSTRA 2023 | KOSTRA 2024 | KOSTRA 2025 | Budsjett 2026 | Økplan 2027 | Økplan 2028 | Økplan 2029 | Økplan 2030",
+    "Skaun | 20,0 % | 16,2 % | 9,4 % | 7,4 % | 7,3 % | 8,7 % | 11,1 % | 14,0 % | 16,9 %",
+    "Disposisjonsfond i % av brutto driftsinntekter | 5,0 % | 8,7 % | 16,9 %"
    ]
   }
  },

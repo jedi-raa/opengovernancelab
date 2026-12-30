@@ -1,0 +1,491 @@
+{
+ "state": "unread",
+ "rests_on": "older",
+ "council_unread": {
+  "read": "kommunedirektørens forslag til økonomiplan fra høsten 2025",
+  "dated": null
+ },
+ "written_on": "2026-12-30",
+ "headline": {
+  "kind": "analyse",
+  "text": "Snåsa hadde for liten reserve etter eget mål i 2025, og forslaget til plan bruker av den.",
+  "facts": [
+   "s-maal",
+   "s-fondbruk",
+   "key:free_reserve:2025"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Vi har ikke funnet budsjettet for 2027. Teksten bygger på kommunedirektørens forslag fra høsten 2025, for årene 2026 til 2029. Der er driften i minus fra 2027.",
+   "facts": [
+    "s-resultat"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Disposisjonsfondet, den frie reserven, var {key:free_reserve:2025} prosent av inntektene i 2025. Det er litt under kommunens eget minstemål. Forslaget bruker likevel av fondet, og viser det under målet også i 2029.",
+   "facts": [
+    "s-fondandel",
+    "s-maal",
+    "s-fondbruk",
+    "key:free_reserve:2025"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere må i 2027 finne varige innsparinger og ta stilling til det nedslitte kjøkkenet på Sykeheimen.",
+   "facts": [
+    "s-tiltak",
+    "s-kjokken"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Driften går i minus i forslaget fra 2025",
+   "when": "2027 til 2029",
+   "status": "foreslått",
+   "until": "2029-12-31",
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren skrev høsten 2025 at det må gjøres flere tiltak, fordi kommunen ikke har nok midler til å forsvare kostnadene framover. Forslaget viser minus i 2027, 2028 og 2029.",
+    "facts": [
+     "s-tiltak",
+     "s-resultat"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Beløpene er noen få millioner kroner i året. Reserven er også liten, så det er lite å gå på.",
+    "facts": [
+     "s-resultat",
+     "s-fondbruk",
+     "key:free_reserve:2025"
+    ]
+   }
+  },
+  {
+   "title": "Kortere timer hos legen",
+   "when": "Fra 1. november 2026",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Snåsa legekontor melder om stor etterspørsel. Vanlige legetimer er derfor i hovedsak satt til tjue minutter.",
+    "facts": [
+     "s-lege"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Flere kan få time. De som har flere plager, kan måtte komme flere ganger.",
+    "facts": [
+     "s-lege",
+     "s-legeflere"
+    ]
+   }
+  },
+  {
+   "title": "Bedre internkontroll skal være på plass",
+   "when": "Innen utgangen av 2027",
+   "status": "pågår",
+   "until": "2027-12-31",
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektørens mål er et tilfredsstillende system for internkontroll innen utgangen av 2027. Arbeidet henger sammen med organisasjonsprosjektet Framtidsløftet, som etter planen skulle være ferdig i oktober 2026.",
+    "facts": [
+     "s-kontroll",
+     "s-loft"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Dere bør få vite hva Framtidsløftet kom fram til før nye innsparinger velges.",
+    "facts": [
+     "s-loft",
+     "s-tiltak"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Sykeheimen var nesten full, og SSB venter flere eldre",
+   "kind": "analyse",
+   "text": "Sykeheimen har tretti plasser, og nær alle var i bruk i 2026. SSB venter {pop:80+:2040} innbyggere på 80 år og eldre i 2040, mot {pop:80+:2026} i 2026. Med dagens beløp per innbygger betyr SSBs framskriving {omsorg:add:2040} mer til omsorg i 2040, etter vår utregning.",
+   "facts": [
+    "s-belegg",
+    "pop:80+:2040",
+    "pop:80+:2026",
+    "omsorg:add:2040"
+   ]
+  },
+  {
+   "title": "Folketallet henger sammen med mottaket",
+   "kind": "analyse",
+   "text": "Kommunedirektøren ventet flere innbyggere fordi Snåsa mottakssenter hadde økt kapasiteten. UDI skrev i august 2026 at de venter færre beboere i mottak i landet. SSB venter {pop:all:2030} innbyggere i Snåsa i 2030, mot {pop:all:2026} i 2026. Går det annerledes med mottaket, kan både elevtall og tilskudd endre seg.",
+   "facts": [
+    "s-mottak",
+    "s-udi",
+    "s-skole",
+    "pop:all:2030",
+    "pop:all:2026"
+   ]
+  },
+  {
+   "title": "Kommunen så færre elever, mens SSB venter flere",
+   "kind": "analyse",
+   "text": "Høsten 2025 skrev kommunen at elevtallet i skolene synker. SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. Tallet på elever fra mottaket varierer. Det gjør det risikabelt å kutte i skolen på ett anslag alene.",
+   "facts": [
+    "s-elever",
+    "s-skole",
+    "pop:6-15:2030",
+    "pop:6-15:2026"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvor skal de varige innsparingene komme fra?",
+   "when": "I løpet av 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Forslaget fra 2025 dekket minuset fra fondet. Det holder ikke over tid når fondet er under eget mål.",
+    "facts": [
+     "s-fondbruk",
+     "s-maal",
+     "key:free_reserve:2025"
+    ]
+   },
+   "options": [
+    {
+     "field": "Arbeidsmiljø",
+     "title": "Få ned sykefraværet",
+     "gives": "Kan frigjøre penger, for sykefraværet kostet kommunen om lag ni millioner kroner i 2024.",
+     "costs": "Tiltakene koster før de virker, og virkningen er usikker.",
+     "facts": [
+      "s-syk"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Utvid digitalt tilsyn og medisindispensere",
+     "gives": "Kan spare mer tid og kjøring i hjemmetjenesten.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "s-tekn"
+     ]
+    },
+    {
+     "field": "Investeringer",
+     "title": "Lag en tiårsplan for investeringer",
+     "gives": "Kan gi mindre gjeld og en tydelig rekkefølge.",
+     "costs": "Noen ønskede prosjekter må vente lenge eller falle bort.",
+     "facts": [
+      "s-ti"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva gjør dere med kjøkkenet på Sykeheimen?",
+   "when": "I løpet av 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren skrev at kjøkkenet er nedslitt og drives på dispensasjon. Anslaget fra 2022 var ti millioner kroner, og prisen er ventet å bli høyere. Vi finner det ikke som egen linje i tabellen over investeringer.",
+    "facts": [
+     "s-kjokken",
+     "s-invest"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Bygg ett sentralkjøkken",
+     "gives": "Kan gi mat til både omsorg og oppvekst fra ett sted.",
+     "costs": "Lån, renter og avdrag kommer på toppen av et budsjett i minus.",
+     "facts": [
+      "s-kjokken",
+      "s-resultat"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Undersøk matlaging sammen med en nabokommune",
+     "gives": "Kan gi lavere byggekostnad for Snåsa.",
+     "costs": "Maten kan måtte fraktes langt, og arbeidsplasser kan flytte ut.",
+     "facts": [
+      "s-kjokken"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Rust opp det mest nødvendige først",
+     "gives": "Kan gi lavere regning nå.",
+     "costs": "Det må avklares med tilsynet, og resten av jobben står igjen.",
+     "facts": [
+      "s-kjokken"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Svarfrist 2. februar 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Utvalget bak NOU 2026: 12 mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg. Snåsa melder selv om små fagmiljøer og konkurranse om arbeidskraft.",
+    "facts": [
+     "nou12",
+     "nou-frist",
+     "s-fagmiljo"
+    ]
+   },
+   "options": [
+    {
+     "field": "Samarbeid",
+     "title": "Svar at mer samarbeid med naboene er veien",
+     "gives": "Kan holde styringen lokal og likevel dele fagfolk.",
+     "costs": "Utvalget mener små kommuner må slå seg sammen hvis de skal beholde ansvaret.",
+     "facts": [
+      "nou12"
+     ]
+    },
+    {
+     "field": "Styring",
+     "title": "Svar at sammenslåing bør utredes",
+     "gives": "Kan gi større fagmiljøer.",
+     "costs": "Avgjørelser kan bli tatt lenger unna innbyggerne.",
+     "facts": [
+      "nou12",
+      "s-fagmiljo"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke funnet noe budsjett for 2027 på kommunens sider. Saksarkivet er ikke åpnet.",
+  "Vi vet ikke om kommunestyret endret forslaget fra høsten 2025, eller hva som er gjort med kjøkkenet i 2026.",
+  "Vi har ikke funnet hva Framtidsløftet endte med.",
+  "UDI skriver ikke noe om Snåsa på siden vi har lest. Vi vet ikke hva som skjer med mottaket i 2027."
+ ],
+ "own_facts": {
+  "s-resultat": {
+   "source": "s-ved",
+   "statement": "Netto driftsresultat er i minus i 2027, 2028 og 2029 i forslaget fra høsten 2025.",
+   "quotes": [
+    "Netto driftsresultat | 3 045 | -758 | -330 | 1 990 | 3 293 | 3 296"
+   ]
+  },
+  "s-fondbruk": {
+   "source": "s-ved",
+   "statement": "Forslaget bruker av disposisjonsfondet i 2027, 2028 og 2029.",
+   "quotes": [
+    "Bruk av disposisjonsfond | -2 186 | 0 | 0 | -1 539 | -2 843 | -2 846"
+   ]
+  },
+  "s-maal": {
+   "source": "s-hoved",
+   "statement": "Kommunen vil ha et disposisjonsfond på minst en fastsatt andel av inntektene.",
+   "quotes": [
+    "Reserver i form av disposisjonsfond på minimum 7 %"
+   ]
+  },
+  "s-fondandel": {
+   "source": "s-utv",
+   "statement": "I forslaget er disposisjonsfondet over målet i 2026 og under målet i 2029.",
+   "quotes": [
+    "Indikatornavn | Målsetting | Økonomiplan 2026 | Økonomiplan 2029",
+    "Disposisjonsfond i % av brutto driftsinntekter | 7,0 % | 7,5 % | 5,3 %"
+   ]
+  },
+  "s-tiltak": {
+   "source": "s-hoved",
+   "statement": "Det må gjøres flere tiltak fordi det ikke er nok midler til kostnadene framover.",
+   "quotes": [
+    "Slik økonomiplanen foreligger, er det forventinger om bruk av disposisjonsfond for årene 2027-2029. Det må gjøres ytterligere tiltak kommende år, da man ikke har tilstrekkelige midler til å kunne forsvare kostnadene frem i tid."
+   ]
+  },
+  "s-kjokken": {
+   "source": "s-hoved",
+   "statement": "Kjøkkenet på Sykeheimen er nedslitt og drives på dispensasjon, og et sentralkjøkken er planlagt.",
+   "quotes": [
+    "Av kommende investeringer, er sentralkjøkken på Sykeheimen det største for 2026. Kjøkkenet på Sykeheimen er nedslitt, og drives på dispensasjon fra tilsynsmyndighetene.",
+    "Et sentralkjøkken vil ivareta matproduksjon til enheter innen både helse og omsorg og oppvekst, og vil gi en bedre og mer effektiv tjeneste for kommunen på mattilbydersiden. Opprinnelig kostnadsoverslag fra 2022 er på 10 MNOK. Her må det påregnes en høyere totalkostnad, gitt generell prisvekst de siste årene."
+   ]
+  },
+  "s-syk": {
+   "source": "s-hoved",
+   "statement": "Sykefraværet i 2024 kostet kommunen mange millioner kroner også etter refusjoner.",
+   "quotes": [
+    "Tall fra 2024 viser en total kostnad for sykefravær på i overkant av 20 MNOK. Etter refusjoner sitter kommunen igjen med en reell utgift på ca. 9 millioner MNOK.",
+    "Det er likevel nødvendig å bevilge midler til slikt arbeid, da den negative innvirkningen sykefraværet har, både økonomisk og organisatorisk, er omfattende."
+   ]
+  },
+  "s-ti": {
+   "source": "s-hoved",
+   "statement": "Kommunedirektøren vil lage et investeringsbudsjett for ti år for å få ned gjelden.",
+   "quotes": [
+    "Hvis kommunen skal få et økt økonomisk handlingsrom, må Snåsa kommune ha en strategi for å ta ned gjeldsnivået.",
+    "Det tas derfor sikte på å opprette et 10-års investeringsbudsjett der kommunen kan skrive inn sine ønsker og prioriteringer."
+   ]
+  },
+  "s-mottak": {
+   "source": "s-hoved",
+   "statement": "Kommunedirektøren ventet flere innbyggere fordi mottaket hadde økt kapasiteten.",
+   "quotes": [
+    "Her er det grunn til å forvente en befolkningsoppgang som ligger i overkant av 2100 innbyggere pr. 1. januar 2026, gitt at mottaket har økt sin kapasitet og har fullt belegg."
+   ]
+  },
+  "s-invest": {
+   "source": "s-inv",
+   "statement": "Tabellen over investeringer for helse og omsorg har ingen egen linje for sentralkjøkken.",
+   "quotes": [
+    "Helse og omsorg | | | | | Kjøp av bil til Hovteigen Lenke åpnes i Sprettoppvindu | 129 | 0 | 0 | 0 | 129 Vaskemaskin sykeheimenLenke åpnes i Sprettoppvindu | 145 | 0 | 0 | 0 | 145 Sum Helse og omsorg | 274 | 0 | 0 | 0 | 274"
+   ]
+  },
+  "s-elever": {
+   "source": "s-opp",
+   "statement": "Barnetallet i barnehagene øker, mens elevtallet i skolene synker.",
+   "quotes": [
+    "Barnetallet i barnehagene er økende, mens vi ser at elevtallet i skolene synker."
+   ]
+  },
+  "s-skole": {
+   "source": "s-sko",
+   "statement": "Tallet på elever fra mottaket varierer.",
+   "quotes": [
+    "Skyldes i hovedsak at antall elever skolen fra Finsås mottakssenter varierer."
+   ]
+  },
+  "s-tekn": {
+   "source": "s-plo",
+   "statement": "Medisindispensere og digitalt tilsyn har spart tid og bilkjøring.",
+   "quotes": [
+    "Snåsa kommune har de siste årene gjort betydelige fremskritt innen velferdsteknologi, spesielt innenfor bruk av elektroniske medisindispensere og digitalt tilsyn. Dette har ført til gevinster for kommunen, både i form av spart tid og redusert bilkjøring, som er viktige tiltak for effektiv ressursbruk."
+   ]
+  },
+  "s-belegg": {
+   "source": "s-hel",
+   "statement": "Sykeheimen har tretti plasser, og nesten alle var i bruk i 2026.",
+   "quotes": [
+    "Snåsa sykeheim har 30 plasser • Beleggsgrad i 2024 – 103,5 % • Beleggsgrad i 2025 - 92,3 % • Beleggsgrad per 01.12.26 – 94,6 %"
+   ]
+  },
+  "s-fagmiljo": {
+   "source": "s-hel",
+   "statement": "Kommunen melder om små fagmiljøer og konkurranse om arbeidskraft.",
+   "quotes": [
+    "• Konkurranse om arbeidskraft, kompetanselekkasje ut av kommunen.",
+    "• Ressurser utfordrer tverrfaglig samarbeid • Små fagmiljø"
+   ]
+  },
+  "s-kontroll": {
+   "source": "s-kd",
+   "statement": "Målet er et tilfredsstillende system for internkontroll innen utgangen av 2027.",
+   "quotes": [
+    "Målsetningen er at Snåsa kommune skal ha et tilfredsstillende system for internkontroll på plass innen utgangen av 2027."
+   ]
+  },
+  "s-loft": {
+   "source": "s-kd",
+   "statement": "Framtidsløftet var planlagt ferdig i oktober 2026.",
+   "quotes": [
+    "(Framtidsløftet), som er planlagt sluttført med støtte fra KS Konsulent i løpet av oktober 2026"
+   ]
+  },
+  "s-lege": {
+   "source": "s-lege-s",
+   "statement": "Vanlige legetimer er i hovedsak på tjue minutter fra 1. november 2026.",
+   "quotes": [
+    "Snåsa legekontor opplever stor etterspørsel etter legetimer. For å kunne tilby flere pasienter time og redusere ventetiden, innfører vi fra 1. november 2026 en ny organisering av ordinære konsultasjoner.",
+    "Endringen innebærer at ordinære legetimer i hovedsak settes til 20 minutter."
+   ]
+  },
+  "s-legeflere": {
+   "source": "s-lege-s",
+   "statement": "Har du flere problemstillinger, avtales det nye timer.",
+   "quotes": [
+    "Ved behov for oppfølging av flere problemstillinger avtales nye timer."
+   ]
+  },
+  "s-udi": {
+   "source": "s-udi-s",
+   "statement": "UDI venter færre beboere i mottak.",
+   "quotes": [
+    "Det er en fortsatt nedadgående trend når det gjelder antall beboere i mottak, og dette ventes å fortsette ut i første halvdel av 2027."
+   ]
+  }
+ },
+ "own_sources": {
+  "s-ved": {
+   "publisher": "Snåsa kommune",
+   "title": "Budsjett 2026 og økonomiplan 2026–2029, kommunedirektørens forslag: budsjettskjemaer",
+   "url": "https://pub.framsikt.net/2026/snasa/bm-2026-forslag_26-29#/generic/summary/budprp",
+   "read_on": "2026-12-30"
+  },
+  "s-hoved": {
+   "publisher": "Snåsa kommune",
+   "title": "Budsjett 2026 og økonomiplan 2026–2029, kommunedirektørens forslag: hovedtrekk",
+   "url": "https://pub.framsikt.net/2026/snasa/bm-2026-forslag_26-29#/generic/summary/introduction/14e1459b-f887-4432-84d9-c45445b47bc6-cn",
+   "read_on": "2026-12-30"
+  },
+  "s-utv": {
+   "publisher": "Snåsa kommune",
+   "title": "Budsjett 2026 og økonomiplan 2026–2029, kommunedirektørens forslag: økonomisk utvikling",
+   "url": "https://pub.framsikt.net/2026/snasa/bm-2026-forslag_26-29#/generic/summary/prfrev",
+   "read_on": "2026-12-30"
+  },
+  "s-inv": {
+   "publisher": "Snåsa kommune",
+   "title": "Budsjett 2026 og økonomiplan 2026–2029, kommunedirektørens forslag: investeringer",
+   "url": "https://pub.framsikt.net/2026/snasa/bm-2026-forslag_26-29#/generic/summary/investmentplan",
+   "read_on": "2026-12-30"
+  },
+  "s-opp": {
+   "publisher": "Snåsa kommune",
+   "title": "Budsjett 2026 og økonomiplan 2026–2029, kommunedirektørens forslag: oppvekst",
+   "url": "https://pub.framsikt.net/2026/snasa/bm-2026-forslag_26-29#/budsa/orgstructuremain/02",
+   "read_on": "2026-12-30"
+  },
+  "s-sko": {
+   "publisher": "Snåsa kommune",
+   "title": "Budsjett 2026 og økonomiplan 2026–2029, kommunedirektørens forslag: Snåsa skole",
+   "url": "https://pub.framsikt.net/2026/snasa/bm-2026-forslag_26-29#/generic/orgstructuremain/02/3000",
+   "read_on": "2026-12-30"
+  },
+  "s-plo": {
+   "publisher": "Snåsa kommune",
+   "title": "Budsjett 2026 og økonomiplan 2026–2029, kommunedirektørens forslag: pleie og omsorg",
+   "url": "https://pub.framsikt.net/2026/snasa/bm-2026-forslag_26-29#/generic/orgstructuremain/03/5000",
+   "read_on": "2026-12-30"
+  },
+  "s-hel": {
+   "publisher": "Snåsa kommune",
+   "title": "Helse og omsorg, presentasjon for kontrollutvalget 7. desember 2026 (kopi hos Konsek)",
+   "url": "https://www.konsek.no/wp-content/uploads/2026/11/Helse-pleie-og-omsorg.pdf",
+   "read_on": "2026-12-30"
+  },
+  "s-kd": {
+   "publisher": "Snåsa kommune",
+   "title": "Kommunedirektørens oppfølging av forvaltningsrevisjon av internkontroll, september 2026 (kopi hos Konsek)",
+   "url": "https://www.konsek.no/wp-content/uploads/2026/11/Kommunedirektorens-oppfolging-forvaltningsrevisjon-av-internkontroll.pdf",
+   "read_on": "2026-12-30"
+  },
+  "s-lege-s": {
+   "publisher": "Snåsa kommune",
+   "title": "Snåsa legekontor gjør grep for bedre tilgjengelighet",
+   "url": "https://www.snasa.kommune.no/aktuelt/snasa-legekontor-gjor-grep-for-bedre-tilgjengelighet.20864.aspx",
+   "read_on": "2026-12-30"
+  },
+  "s-udi-s": {
+   "publisher": "Utlendingsdirektoratet",
+   "title": "UDI legger ned mottak, 31. august 2026",
+   "url": "https://www.udi.no/aktuelt/udi-legger-ned-mottak/",
+   "read_on": "2026-12-30"
+  }
+ }
+}

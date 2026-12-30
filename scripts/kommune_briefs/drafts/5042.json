@@ -1,0 +1,457 @@
+{
+ "state": "unread",
+ "rests_on": "council",
+ "written_on": "2026-12-30",
+ "headline": {
+  "kind": "analyse",
+  "text": "Lierne bygger hall og omsorgsbolig i 2027, mens flyktningpengene minker kraftig mot 2030.",
+  "facts": [
+   "l-bygg",
+   "l-integ"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret vedtok budsjettet for 2027 den 10. desember 2026. Det setter av over sytti millioner kroner til investeringer i 2027. Nesten alt går til Sørlihallen og ny omsorgsbolig.",
+   "facts": [
+    "l-vedtak",
+    "l-bygg"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Integreringstilskuddet for flyktninger er ført opp med nær ti millioner kroner i 2027 og under to millioner i 2030.",
+   "facts": [
+    "l-integ"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere må i 2027 avgjøre hvordan omsorgen skal holde følge med flere eldre, og hvordan driften skal tilpasses når flyktningpengene blir mindre.",
+   "facts": [
+    "l-pleie",
+    "l-integ",
+    "pop:80+:2026",
+    "pop:80+:2030"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Sørlihallen rustes opp",
+   "when": "2026 og 2027",
+   "status": "vedtatt",
+   "until": "2027-12-31",
+   "fact": {
+    "kind": "fakta",
+    "text": "Budsjettet setter av over trettiåtte millioner kroner til hallen i 2027, etter nær tjue millioner i 2026. Hallen er stengt for all aktivitet fra 1. november 2026.",
+    "facts": [
+     "l-bygg",
+     "l-stengt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "I planen fra desember 2025 sto hallen med litt over sju millioner kroner i 2027. Regningen ser ut til å ha vokst mye på ett år.",
+    "facts": [
+     "l-gammel",
+     "l-bygg"
+    ]
+   }
+  },
+  {
+   "title": "Ny omsorgsbolig i Sandvika",
+   "when": "2027",
+   "status": "vedtatt",
+   "until": "2027-12-31",
+   "fact": {
+    "kind": "fakta",
+    "text": "Budsjettet setter av over trettitre millioner kroner til omsorgsbolig i 2027 og nær sytten millioner i 2030. Tilskudd fra Husbanken er ført opp med om lag femten millioner i 2027.",
+    "facts": [
+     "l-bygg",
+     "l-tilskudd"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Boligene skal ligge nær Helsetunet. Med begge byggene øker lånegjelden med om lag tretti millioner kroner i 2027. Den er likevel under kommunens eget tak, etter vår utregning.",
+    "facts": [
+     "l-boligplan",
+     "l-gjeld",
+     "l-bygg",
+     "l-maal",
+     "l-inntekt"
+    ]
+   }
+  },
+  {
+   "title": "Mindre penger til flyktningarbeidet",
+   "when": "Fra 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Introduksjonsordningen får under to millioner kroner i 2027, mot nær tre millioner i 2026. Fra 2029 står det ingen penger til den eller til voksenopplæringen.",
+    "facts": [
+     "l-intro"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Integreringstilskuddet minker med nær åtte millioner kroner fra 2027 til 2030. Utgiftene til de to tilbudene minker mye mindre.",
+    "facts": [
+     "l-integ",
+     "l-intro"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Flere eldre, men nesten samme beløp til pleie",
+   "kind": "analyse",
+   "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Pleien ved Helsetunet og hjemmetjenesten får nesten samme beløp i 2030 som i 2027. Med dagens beløp per innbygger betyr SSBs framskriving {omsorg:add:2030} mer til omsorg i 2030, etter vår utregning.",
+   "facts": [
+    "l-pleie",
+    "pop:80+:2030",
+    "pop:80+:2026",
+    "omsorg:add:2030"
+   ]
+  },
+  {
+   "title": "Bosetting av flyktninger har holdt folketallet oppe",
+   "kind": "analyse",
+   "text": "Boligplanen sier at folketallet har vært stabilt de siste årene, hovedsakelig fordi mange ukrainske flyktninger er bosatt. Budsjettet venter mindre integreringstilskudd for hvert år. SSB venter {pop:all:2040} innbyggere i 2040, mot {pop:all:2026} i 2026.",
+   "facts": [
+    "l-folketall",
+    "l-integ",
+    "pop:all:2040",
+    "pop:all:2026"
+   ]
+  },
+  {
+   "title": "Eget mål for driften nås så vidt i ett av fire år",
+   "kind": "analyse",
+   "text": "Kommunen vil ha et netto driftsresultat på litt under to prosent av inntektene. Det er det som er igjen når drift, renter og avdrag er betalt. Etter vår utregning nås målet så vidt i 2028, men ikke i 2027, 2029 eller 2030. Disposisjonsfondet, den frie reserven, var {key:free_reserve:2025} prosent av inntektene i 2025. Det er over kommunens eget minstemål.",
+   "facts": [
+    "l-maal",
+    "l-resultat",
+    "l-inntekt",
+    "key:free_reserve:2025"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan skal omsorgen holde følge med flere eldre?",
+   "when": "I løpet av 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "For hver innbygger på 80 år og eldre er det {per80:2026} innbyggere fra 19 til 66 år i 2026. SSB venter {per80:2030} i 2030.",
+    "facts": [
+     "per80:2026",
+     "per80:2030"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Bygg videre på gjennomgangen av trygghetsalarmene",
+     "gives": "Kan vise hvem som kan klare seg lenger hjemme med alarm og annet utstyr.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "l-alarm"
+     ]
+    },
+    {
+     "field": "Omsorg",
+     "title": "Gi hjemmetjenesten mer",
+     "gives": "Kan la flere bo hjemme lenger, også i de nye boligene.",
+     "costs": "Noe annet må få mindre, for rammen til oppvekst og velferd er lavere i 2030 enn i 2027.",
+     "facts": [
+      "l-pleie",
+      "l-ramme"
+     ]
+    },
+    {
+     "field": "Arbeidsliv",
+     "title": "Lær opp flere flyktninger til arbeid i omsorgen",
+     "gives": "Kan gi flere ansatte der kommunen strever med å finne vikarer.",
+     "costs": "Opplæringen må komme før pengene til introduksjon og voksenopplæring er borte.",
+     "facts": [
+      "l-vikar",
+      "l-intro"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva gjør dere når flyktningpengene minker?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Tilskuddet minker mer enn utgiftene til introduksjon og voksenopplæring.",
+    "facts": [
+     "l-integ",
+     "l-intro"
+    ]
+   },
+   "options": [
+    {
+     "field": "Integrering",
+     "title": "Sett av penger til oppfølging etter 2028",
+     "gives": "Kan hjelpe flere til å få jobb og bli boende.",
+     "costs": "Økonomiplanen har ingen penger til de to tilbudene fra 2029.",
+     "facts": [
+      "l-intro",
+      "l-folketall"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Lag en samlet plan for nedtrappingen",
+     "gives": "Kan gi tid til å tilpasse stillinger uten hastekutt.",
+     "costs": "Noen tilbud kan få mindre før inntekten er borte.",
+     "facts": [
+      "l-integ"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Svarfrist 2. februar 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Utvalget bak NOU 2026: 12 mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg. Det vil også flytte legevakten til spesialisthelsetjenesten. Lierne er med i Indre Namdal legetjeneste, og på onsdager er daglegevakten i Grong.",
+    "facts": [
+     "nou12",
+     "nou-frist",
+     "l-lege",
+     "l-legedag"
+    ]
+   },
+   "options": [
+    {
+     "field": "Samarbeid",
+     "title": "Svar at mer samarbeid med naboene er veien",
+     "gives": "Kan holde styringen lokal og likevel dele fagfolk.",
+     "costs": "Utvalget mener små kommuner må slå seg sammen hvis de skal beholde ansvaret.",
+     "facts": [
+      "nou12",
+      "l-lege"
+     ]
+    },
+    {
+     "field": "Styring",
+     "title": "Svar at sammenslåing bør utredes",
+     "gives": "Kan gi større fagmiljøer.",
+     "costs": "Avgjørelser kan bli tatt lenger unna innbyggerne.",
+     "facts": [
+      "nou12"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Det vedtatte budsjettet består av tabeller uten forklaring. Vi vet ikke hvorfor lønnsutgiftene er lavere fra 2028, eller hvilket prisnivå planen bruker.",
+  "Protokollen fra kommunestyret er ikke lest.",
+  "Tallene for Sørlihallen i planen fra 2025 kan være satt opp på en annen måte enn i budsjettet for 2027.",
+  "To tabeller i budsjettet viser ulike beløp for lån til videre utlån i 2027. Lånegjelden kan bli noe høyere enn det som står."
+ ],
+ "own_facts": {
+  "l-vedtak": {
+   "source": "l-bud",
+   "statement": "Kommunestyret vedtok budsjettet for 2027 og økonomiplanen for 2027–2030 den 10. desember 2026.",
+   "quotes": [
+    "Vedtatt i Kommunestyre PS 90/2026 10.12.2026"
+   ]
+  },
+  "l-bygg": {
+   "source": "l-bud",
+   "statement": "Investeringene er store i 2027 og gjelder mest Sørlihallen og omsorgsbolig, som også får penger i 2030.",
+   "quotes": [
+    "Opprustning av Sørlihallen 19 568 000 38 480 000",
+    "Omsorgsbolig 33 600 000 16 800 000",
+    "Sum investeringer i varige driftsmidler 21 542 000 73 225 000 794 000 3 125 000 18 269 000"
+   ]
+  },
+  "l-tilskudd": {
+   "source": "l-bud",
+   "statement": "Tilskudd fra Husbanken og spillemidler er ført opp i 2027.",
+   "quotes": [
+    "Husbanken 300 000 15 120 000 7 560 000",
+    "Spillemidler 7 961 000 9 888 000"
+   ]
+  },
+  "l-gjeld": {
+   "source": "l-bud",
+   "statement": "Den langsiktige lånegjelden øker i 2027 og går ned etterpå.",
+   "quotes": [
+    "LANGSIKTIG LÅNEGJELD I SLUTTEN AV ÅRET 144 055 708 146 607 708 176 322 708 168 930 708 163 386 708 162 411 708"
+   ]
+  },
+  "l-integ": {
+   "source": "l-bud",
+   "statement": "Integreringstilskuddet for flyktninger minker hvert år fra 2025 til 2030.",
+   "quotes": [
+    "8404 Integreringstilskudd fylktninger -13 367 699 -11 100 000 -9 612 000 -6 830 000 -3 678 000 -1 737 000"
+   ]
+  },
+  "l-intro": {
+   "source": "l-bud",
+   "statement": "Introduksjonsordningen og voksenopplæringen får mindre penger og ingen fra 2029.",
+   "quotes": [
+    "2800 Introduksjonsordningen 3 689 263 2 928 000 1 898 000 555 000 - -",
+    "2311 Voksenopplæring 515 037 942 000 670 000 631 000 - -"
+   ]
+  },
+  "l-pleie": {
+   "source": "l-bud",
+   "statement": "Pleien ved Lierne helsetun og hjemmetjenesten har nesten samme beløp i 2030 som i 2027.",
+   "quotes": [
+    "3211 Lierne helsetun - pleie 21 356 791 19 861 000 20 730 000 20 641 000 20 641 000 20 641 000",
+    "3221 Hjemmetjeneste 10 394 609 10 787 000 11 410 000 11 551 000 11 551 000 11 551 000"
+   ]
+  },
+  "l-ramme": {
+   "source": "l-bud",
+   "statement": "Rammen til oppvekst og velferd er lavere i 2030 enn i 2027.",
+   "quotes": [
+    "3. Oppvekst og velferd 128 316 695 129 135 000 131 185 000 127 758 000 125 682 000 125 711 000"
+   ]
+  },
+  "l-resultat": {
+   "source": "l-bud",
+   "statement": "Netto driftsresultat er et overskudd i alle årene, og lavest av planårene i 2030.",
+   "quotes": [
+    "NETTO DRIFTSRESULTAT -4 920 757 -253 000 -3 488 000 -4 089 000 -3 105 000 -1 017 000"
+   ]
+  },
+  "l-inntekt": {
+   "source": "l-bud",
+   "statement": "Kommunens samlede driftsinntekter er lavere i 2030 enn i 2027.",
+   "quotes": [
+    "SUM DRIFTSINNTEKTER -240 439 030 -229 384 000 -237 255 000 -232 369 000 -227 031 000 -224 500 000"
+   ]
+  },
+  "l-maal": {
+   "source": "l-regl",
+   "statement": "Kommunen har egne mål for netto driftsresultat, disposisjonsfond og lånegjeld.",
+   "quotes": [
+    "Lierne kommune skal ha netto driftsresultat på minst 1,75%.",
+    "Lierne kommune skal ha et disposisjonsfond som utgjør minst 7,5%.",
+    "Lierne kommune har vedtatt å bruke netto lånegjeld mindre enn 80% av netto driftsinntekter."
+   ]
+  },
+  "l-gammel": {
+   "source": "l-plan26",
+   "statement": "I planen fra desember 2025 sto Sørlihallen med samme beløp i 2026 og 2027.",
+   "quotes": [
+    "• Sørlihallen, år 1 av 2 Kr 7.285.000,-",
+    "• Sørlihallen, år 2 av 2 Kr 7.285.000,-"
+   ]
+  },
+  "l-stengt": {
+   "source": "l-hall",
+   "statement": "Sørlihallen er stengt for all aktivitet fra 1. november 2026.",
+   "quotes": [
+    "Sørlihallen stenges for all aktivitet fra og med 1. november 2026 - Lierne kommune"
+   ]
+  },
+  "l-boligplan": {
+   "source": "l-bolig",
+   "statement": "Nye omsorgsboliger skal bygges i Sandvika, nær Helsetunet.",
+   "quotes": [
+    "Nytt utbyggingsprosjekt i Sandvika – bygging av omsorgsboliger i nærheten til Helsetunet."
+   ]
+  },
+  "l-folketall": {
+   "source": "l-bolig",
+   "statement": "Folketallet er stabilt hovedsakelig fordi mange ukrainske flyktninger er bosatt.",
+   "quotes": [
+    "stabilisert seg de siste årene, hovedsakelig som en konsekvens av høy bosetting av ukrainske flyktninger."
+   ]
+  },
+  "l-vikar": {
+   "source": "l-ars",
+   "statement": "Det er vanskelig å rekruttere vikarer på kort varsel.",
+   "quotes": [
+    "utfordring med å rekruttere vikarer på kort varsel."
+   ]
+  },
+  "l-lege": {
+   "source": "l-ars",
+   "statement": "Indre Namdal legetjeneste startet 1. mars 2026.",
+   "quotes": [
+    "Indre Namdal legetjeneste KO startes 1. mars 2026 og det ses frem til et samarbeide som skal sikre innbyggere stabile legetjenester både når det gjelder fastlege, tilsynslege på sykehjem, ved helsestasjon og skolehelsetjenesten og ikke minst for å sikre legevakt 24/7 365 dager i året."
+   ]
+  },
+  "l-legedag": {
+   "source": "l-lege-s",
+   "statement": "Fra januar 2027 er det daglegevakt i Grong på onsdager.",
+   "quotes": [
+    "Onsdager vil det være daglegevakt i Grong ved behov for akutt helsehjelp fra lege."
+   ]
+  },
+  "l-alarm": {
+   "source": "l-trygg",
+   "statement": "Kommunen går gjennom alle aktive trygghetsalarmer og vurderer behovet for hver enkelt.",
+   "quotes": [
+    "Fakturering ble stanset i forbindelse med behov for gjennomgang av aktive trygghetsalarmer og en individuell vurdering av tjenesten."
+   ]
+  }
+ },
+ "own_sources": {
+  "l-bud": {
+   "publisher": "Lierne kommune",
+   "title": "Vedtatt budsjett 2027 og økonomiplan 2027–2030, kommunestyret 10. desember 2026",
+   "url": "https://www.lierne.kommune.no/_f/p3/i65a6ea1e-333b-4d51-9871-827d0ac6ac77/vedtatt-budsjett-2027-10122026.pdf",
+   "read_on": "2026-12-30"
+  },
+  "l-regl": {
+   "publisher": "Lierne kommune",
+   "title": "Økonomi- og gjeldsreglement, vedtatt 15. mai 2025",
+   "url": "https://www.lierne.kommune.no/_f/p3/ife01f9fa-b6e6-45ee-a0ce-fb7d2bd661e6/okonomi-og-gjeldsreglement-vedtatt-15mai-2025.pdf",
+   "read_on": "2026-12-30"
+  },
+  "l-plan26": {
+   "publisher": "Lierne kommune",
+   "title": "Årsplan 2026, budsjett og økonomiplan 2026–2029, vedtatt 11. desember 2025",
+   "url": "https://www.lierne.kommune.no/_f/p3/i04740df1-7bbb-4adc-a49b-220f390d29de/arsplan-2026-vedtatt-11122025-lierne-kommunestyre.pdf",
+   "read_on": "2026-12-30"
+  },
+  "l-hall": {
+   "publisher": "Lierne kommune",
+   "title": "Sørlihallen stenges fra 1. november 2026",
+   "url": "https://www.lierne.kommune.no/aktuelt/sorlihallen-stenges-for-all-aktivitet-fra-og-med-1-november-2026.22452.aspx",
+   "read_on": "2026-12-30"
+  },
+  "l-bolig": {
+   "publisher": "Lierne kommune",
+   "title": "Boligpolitisk handlingsplan 2026–2029, vedtatt",
+   "url": "https://www.lierne.kommune.no/_f/p3/idea17327-83ca-454f-b2de-6537a65e85a7/vedtatt-boligpolitisk-handlingsplan-2026-2029.pdf",
+   "read_on": "2026-12-30"
+  },
+  "l-ars": {
+   "publisher": "Lierne kommune",
+   "title": "Årsberetning 2025, vedtatt",
+   "url": "https://www.lierne.kommune.no/_f/p3/i96e8da58-0771-4473-bf0e-ef31a0313dd8/arsberetning-2025-vedtatt.pdf",
+   "read_on": "2026-12-30"
+  },
+  "l-lege-s": {
+   "publisher": "Lierne kommune",
+   "title": "Indre Namdal legetjeneste: endringer ved Lierne legekontor fra 5. januar 2027",
+   "url": "https://www.lierne.kommune.no/aktuelt/indre-namdal-legetjeneste-informerer-endringer-ved-lierne-legekontor-gjeldende-fra-05-01-2027.22561.aspx",
+   "read_on": "2026-12-30"
+  },
+  "l-trygg": {
+   "publisher": "Lierne kommune",
+   "title": "Informasjon om trygghetsalarmer",
+   "url": "https://www.lierne.kommune.no/aktuelt/informasjon-angaende-trygghetsalarmer-lierne-kommune.22469.aspx",
+   "read_on": "2026-12-30"
+  }
+ }
+}
