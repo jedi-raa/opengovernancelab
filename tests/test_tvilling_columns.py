@@ -146,6 +146,9 @@ YEARS = {
         '" kommuner blir minst 12 prosent av innbyggerne 80 år eller eldre i 2040, i SSBs hovedalternativ. I dag gjelder det "',
     },
     "rader.js": set(),
+    "analyse.js": {'"http://www.w3.org/2000/svg"'}, "analyse-regne.js": set(),
+    # the years Statistics Norway gives a low and a high alternative for
+    "analyse-figur.js": {'"http://www.w3.org/2000/svg"', '", for 2030, 2040 og 2050. Vi har trukket rette linjer mellom dem"'},
     "trykk.js": set(),
     "hvem-hvor.js": set(),
     "vindu-ramme.js": set(), "tilbake.js": set(),
@@ -182,7 +185,7 @@ YEARS = {
     "sprak.js": {'" (Claude Opus 5.6, December 2026). Not validated, and some texts are still in Norwegian. The Norwegian text applies."'},   # when AI translated the page
     # the same column names, and the day AI wrote the questions
     "sporsmal.js": {
-        '"18–66 år i 2040"', '"28. desember 2026"', '"80+ i 2026"', '"80+ i 2040"', '"Brukere til 2040"', '"Folketall til 2040"', '"Innbyggere 2026"', '"Under 18 år i 2026"', '"Under 18 år i 2040"',
+        '"18–66 år i 2040"', '"28. desember 2026"', '"30. desember 2026"', '"80+ i 2026"', '"80+ i 2040"', '"Brukere til 2040"', '"Folketall til 2040"', '"Innbyggere 2026"', '"Under 18 år i 2026"', '"Under 18 år i 2040"',
     },
 }
 NUMBERS = {"pyramide.js": ["2023"], "flere-bilder.js": ["2030", "2035", "2050"], "flater.js": ["2023", "2025", "2019", "2019"], "temaer.js": ["2026", "2040"], "olje.js": ["1996"], "grunn.js": ["2014"]}   # the year the money for Ukraine became a group of its own, the years of the goals in the climate act, the number of the petroleum law and where days are counted from
@@ -584,6 +587,17 @@ def test_the_power_across_the_border_has_the_years_and_the_day_of_the_file():
     assert 'const src = (k === "kabel" && LAG.kabel?.by) || src0;' in _code("kart-lag.js"), "the source under the map is the one the file names"
     assert '"Tilgjengelig for handel" + (l.av_y ? " i " + l.av_y : ""),' in code
     assert 'l.now == null ? "Ikke målt"' in code and "if (kNow() && l.now == null) return null;" in code, "a figure that did not come is not a cable that stands still"
+
+
+def test_the_figures_for_power_say_when_they_are_from_and_what_they_leave_out():
+    """The map had flows without an hour, and said that a cable was not in operation when the file had no figure for it."""
+    if not (SRC / "om.js").is_file():
+        pytest.skip("comes with a later part")
+    code, layers = _code("om.js"), _code("kart-lag.js")
+    assert "if (z && kNow()) write(kAt()," in code and 'z ? z.w : "Ingen tall"' in code and "Ikke i drift" not in code
+    assert "M[(m + 1200) % 12]" in code, "a month before the first in the file has a name too"
+    assert "(raw.area || raw).map(" in layers and '"Tap i nettet"' in layers
+    assert "names.forEach((f) => f());" in layers, "the figures lie over the dots"
 
 
 def test_ai_text_in_lovlab_and_the_prototypes_says_where_it_stands_that_no_one_has_checked_it():
