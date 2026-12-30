@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "forslaget til budsjett og økonomiplan som lå til offentlig ettersyn",
@@ -22,9 +22,10 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Budsjettforslaget viser godt over fem prosent i 2027 og under én prosent fra 2028 til 2030. Kommunens mål er en komma sju fem prosent.",
+   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Budsjettforslaget viser godt over fem prosent i 2027 og under én prosent fra 2028 til 2030. Kommunens mål er en komma sju fem prosent. Kommunen skriver at hovedårsaken til fallet under målet er høyere avdrag og renter etter store investeringer.",
    "facts": [
-    "s-res"
+    "s-res",
+    "s-renter"
    ]
   },
   {
@@ -61,7 +62,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Forslaget gir tjenestene mer penger i 2027. Skolen, barnehagen og helse og meistring får mindre fra 2028 enn i 2027.",
+    "text": "Forslaget gir tjenestene mer penger i 2027. Skolen, Skjåkspira barnehage og helse og meistring får mindre fra 2028 enn i 2027.",
     "facts": [
      "s-rammer",
      "s-skole",
@@ -116,7 +117,7 @@
  "patterns": [
   {
    "kind": "analyse",
-   "text": "Tjenestene brukte over fire millioner kroner mer enn budsjettet etter åtte måneder av 2026, særlig i helse og oppvekst. Forslaget gir dem mer i 2027. Når rammene går ned i 2028, kan det samme gapet komme tilbake.",
+   "text": "Etter åtte måneder av 2026 ventet tjenestene å bruke over fire millioner kroner mer enn budsjettet for året, særlig i helse og oppvekst. Kommunen ville dekke det med høyere inntekter. Når rammene går ned i 2028, kan det samme gapet komme tilbake.",
    "facts": [
     "s-over",
     "s-skole",
@@ -126,7 +127,7 @@
   },
   {
    "kind": "analyse",
-   "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030 og {pop:80+:2040} i 2040, mot {pop:80+:2026} i 2026. Barn fra 6 til 15 år er ventet å bli færre, fra {pop:6-15:2026} til {pop:6-15:2040} i 2040. Skolen får likevel flere årsverk nå, og viser til lovkrav.",
+   "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030 og {pop:80+:2040} i 2040, mot {pop:80+:2026} i 2026. Barn fra 6 til 15 år er ventet å bli færre, fra {pop:6-15:2026} til {pop:6-15:2040} i 2040. Skolen har likevel fått litt over ett årsverk mer enn skoleåret før, og kommunen viser til lovkrav.",
    "facts": [
     "pop:80+:2026",
     "pop:80+:2030",
@@ -144,7 +145,7 @@
     "dsb-ku-outage-exercise",
     "s-vann"
    ],
-   "title": "Penger til beredskap, men øvelsen mangler"
+   "title": "Penger til beredskap, men nei på spørsmål om øvelse"
   }
  ],
  "decisions": [
@@ -153,7 +154,7 @@
    "when": "Før økonomiplanen for 2028 lages",
    "why": {
     "kind": "analyse",
-    "text": "Gjelden er budsjettert til over hundre og tjue prosent av inntektene i 2027. Kommunens mål er å bygge den ned mot hundre. Bufferen er også under kravet.",
+    "text": "Gjelden er budsjettert til over hundre og tjue prosent av inntektene i 2027. Kommunens mål er å bygge den ned mot hundre. Bufferen er under kravet, men kommunen kaller nivået godt.",
     "facts": [
      "s-gjeld",
      "s-buffer"
@@ -164,7 +165,7 @@
      "field": "Økonomi",
      "title": "Bruk en større del til å betale ned gjeld",
      "gives": "Kan gi lavere renter hvert år, også når kraftprisen faller.",
-     "costs": "Det blir mindre til tjenestene i 2027.",
+     "costs": "Det blir mindre til tjenestene eller til fond i 2027.",
      "facts": [
       "s-kraft",
       "s-gjeld"
@@ -184,7 +185,7 @@
      "field": "Skole",
      "title": "Finn varig dekning for de nye årsverkene i skolen",
      "gives": "Kan gi elevene de samme voksne også etter 2027.",
-     "costs": "Andre tjenester må få mindre når rammen går ned i 2028.",
+     "costs": "Andre tjenester kan måtte få mindre når rammen går ned i 2028.",
      "facts": [
       "s-elever",
       "s-skole"
@@ -209,7 +210,7 @@
      "field": "Bolig",
      "title": "Bygg demenstunet før de andre boligene",
      "gives": "Kan gi personer med demens et tryggere sted og frigjøre korttidsplasser.",
-     "costs": "Ombyggingen av andre etasje må vente, og planene må lages på nytt.",
+     "costs": "Ombyggingen av andre etasje må vente.",
      "facts": [
       "s-tun",
       "s-demens",
@@ -265,9 +266,9 @@
   }
  ],
  "unsure": [
-  "Vi fant ikke kommunestyrets vedtak om budsjettet for 2027. Teksten bygger på forslaget som lå til offentlig ettersyn fra 19. november 2026. Sjekk hva som ble endret.",
+  "Vi fant ikke kommunestyrets vedtak om budsjettet for 2027. Teksten bygger på forslaget som lå til offentlig ettersyn fra 19. november 2026.",
   "Kommunen oppgir to ulike ting om årene etter 2027. Ett kapittel sier at resultatet er negativt. Tabellen viser et lite overskudd, og den har vi brukt.",
-  "Budsjettforslaget ble lagt fram før Stortinget vedtok statsbudsjettet i desember. Inntektene fra staten kan bli andre."
+  "Budsjettforslaget ble lagt fram før Stortinget vedtok statsbudsjettet i desember."
  ],
  "own_facts": {
   "s-res": {
@@ -404,10 +405,11 @@
   },
   "s-over": {
    "source": "s-tert",
-   "statement": "Etter åtte måneder av 2026 meldte tjenestene om et merforbruk på over fire millioner kroner, blant annet på grunn av innleide legevikarer.",
+   "statement": "Etter åtte måneder av 2026 ventet tjenestene å bruke over fire millioner kroner mer enn budsjettet for året, særlig i helse og oppvekst. Kommunen ville dekke det med høyere skatt, rammetilskudd og avkastning fra KLP. Noe av årsaken i helse er innleide legevikarer.",
    "quotes": [
     "Ansvarsområda rapporterer per 2.tertial om eit meirforbruk på 4,580 millionar kronar. Dette gjeld i hovudsak i sektorane for helse og meistring og oppvekst og utdanning.",
-    "Noko av årsaka til meirforbuket er innleige av legevikar hausten 2026."
+    "Noko av årsaka til meirforbuket er innleige av legevikar hausten 2026.",
+    "Meirforbruk på ansvarsområda vil bli dekt av auka skatt- og rammeoverføringar og auka avkastning frå KLP."
    ]
   },
   "s-vann": {
@@ -428,9 +430,16 @@
   },
   "s-buffer": {
    "source": "s-maal",
-   "statement": "Likviditetsreserven er under kommunens eget krav.",
+   "statement": "Likviditetsreserven er under kommunens eget krav, men kommunen kaller nivået godt sammenlignet med andre kommuner.",
    "quotes": [
     "Likviditetsreserven er under målet, men likevel på eit godt nivå, samanlikna med andre kommunar."
+   ]
+  },
+  "s-renter": {
+   "source": "s-maal",
+   "statement": "Kommunen skriver at resultatet er under målet etter 2027 hovedsakelig på grunn av høyere avdrag og renter etter store investeringer.",
+   "quotes": [
+    "Netto driftsresultat i prosent av omsetnad er under handlingsregelen i resten av planperioda. Dette skuldast i hovudsak auke i avdrag og renteutgifter grunna større investeringar i planperioden og i dei førre åra."
    ]
   }
  },

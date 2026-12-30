@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "council",
  "written_on": "2026-12-30",
  "generated_by": {
@@ -34,7 +34,7 @@
   },
   {
    "kind": "analyse",
-   "text": "Dere har tre valg foran dere: hva kraftpengene skal brukes til, hvor de neste innsparingene skal tas, og hvordan omsorgen skal klare flere eldre med færre ansatte.",
+   "text": "Dere har tre valg foran dere: hva kraftpengene skal brukes til, hvor de neste innsparingene skal tas, og hvordan omsorgen skal klare flere eldre.",
    "facts": [
     "m-kraft",
     "m-omst",
@@ -44,13 +44,13 @@
  ],
  "changes": [
   {
-   "title": "Helse og meistring får mindre å bruke",
+   "title": "Helse og meistring får mindre enn i det justerte budsjettet for 2026",
    "when": "Fra 2027",
    "status": "vedtatt",
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Rammen for 2027 er om lag fem millioner kroner lavere enn det justerte budsjettet for 2026. Teksten i planen sier at kutt på om lag sju årsverk er foreslått i omsorgen.",
+    "text": "Rammen for 2027 er om lag fem millioner kroner lavere enn det justerte budsjettet for 2026, men over tre millioner høyere enn det opprinnelige. Teksten i planen sier at kutt på om lag sju årsverk er foreslått i omsorgen.",
     "facts": [
      "m-helse",
      "m-aarsv"
@@ -123,25 +123,24 @@
   },
   {
    "kind": "analyse",
-   "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030 og {pop:80+:2040} i 2040, mot {pop:80+:2026} i 2026. Budsjettet gir samtidig helse og meistring en lavere ramme, og kommunen reduserer tallet på institusjonsplasser.",
+   "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030 og {pop:80+:2040} i 2040, mot {pop:80+:2026} i 2026. Kommunen reduserer samtidig tallet på institusjonsplasser.",
    "facts": [
     "pop:80+:2026",
     "pop:80+:2030",
     "pop:80+:2040",
-    "m-helse",
     "m-plass"
    ],
-   "title": "SSB venter flere eldre, mens helse og meistring får mindre"
+   "title": "SSB venter flere eldre, mens kommunen får færre institusjonsplasser"
   },
   {
    "kind": "analyse",
-   "text": "I omstillingsarbeidet er målet over tjue millioner kroner lavere utgifter i året. I oppvekst står en stor del av innsparingen fra 2028 uten navn på tiltak. Der har kommunestyret bestemt at skolene og barnehagene skal ligge der de er.",
+   "text": "I omstillingsarbeidet er målet over tjue millioner kroner lavere utgifter i året innen 2028–2029. I oppvekst står en stor del av innsparingen fra 2028 uten navn på tiltak. Der har kommunestyret bestemt at skolene og barnehagene skal ligge der de er.",
    "facts": [
     "m-maal20",
     "m-omst",
     "m-bygg"
    ],
-   "title": "Målet for innsparing er satt, men flere tiltak mangler navn"
+   "title": "Målet for innsparing er satt, men oppvekst mangler navn på en stor del"
   }
  ],
  "decisions": [
@@ -150,12 +149,13 @@
    "when": "Ved neste rullering av økonomiplanen",
    "why": {
     "kind": "analyse",
-    "text": "Netto lånegjeld var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {key:net_loan_debt:2023} i 2023. I 2027 skal renter koste over tjuesju millioner kroner. Budsjettet setter også av over femten millioner på fond.",
+    "text": "Netto lånegjeld var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {key:net_loan_debt:2023} i 2023. I 2027 skal renter koste over tjuesju millioner kroner. Budsjettet setter også av over femten millioner på fond. Fondet er budsjettert til å være nesten tre ganger så stort som kommunestyrets minstekrav.",
     "facts": [
      "key:net_loan_debt:2025",
      "key:net_loan_debt:2023",
      "m-rente",
-     "m-fond"
+     "m-fond",
+     "m-buffer"
     ]
    },
    "options": [
@@ -185,7 +185,7 @@
    "when": "Før budsjettet for 2028",
    "why": {
     "kind": "analyse",
-    "text": "SSB venter omtrent like mange barn fra 6 til 15 år i 2030 som i 2026: {pop:6-15:2030} mot {pop:6-15:2026}. Skolene kan altså ikke regne med å spare på færre barn de første årene.",
+    "text": "SSB venter omtrent like mange barn fra 6 til 15 år i 2030 som i 2026: {pop:6-15:2030} mot {pop:6-15:2026}. Slår det til, er det lite å spare på færre elever fram til 2030.",
     "facts": [
      "pop:6-15:2026",
      "pop:6-15:2030"
@@ -196,7 +196,7 @@
      "field": "Skole",
      "title": "Del lærere og ledelse mellom skolene",
      "gives": "Kan gi lavere utgifter uten å legge ned et bygg.",
-     "costs": "Ansatte må reise mer, og ledelsen blir mindre til stede.",
+     "costs": "Ansatte kan måtte arbeide på flere skoler, og ledelsen kan bli mindre til stede.",
      "facts": [
       "m-bygg",
       "m-omst"
@@ -249,7 +249,7 @@
      "field": "Bemanning",
      "title": "Bruk flere avdelingsverter i omsorgen",
      "gives": "Kan gi helsepersonell mer tid til pasientene.",
-     "costs": "Det krever lønn og opplæring, og vertene kan ikke gi helsehjelp.",
+     "costs": "Det krever penger til lønn og opplæring.",
      "facts": [
       "m-vert"
      ]
@@ -268,7 +268,7 @@
   }
  ],
  "unsure": [
-  "Vi har ikke lest møteboka fra kommunestyret. Kommunen skriver at planen er vedtatt. Mange av tekstene i utgaven er fortsatt kommunedirektørens forslag, også den om sju årsverk.",
+  "Vi har ikke lest møteboka fra kommunestyret. Kommunen skriver at planen er vedtatt. Noen av tekstene i utgaven omtaler fortsatt et forslag, også den om sju årsverk.",
   "Kommunen oppgir to ulike mål for driftsresultatet. Teksten sier minst to prosent, tabellen sier noe lavere. Resultatet i 2028 er under begge.",
   "Kommunen korrigerer driftsresultatet på sin egen måte. Tallene kan ikke sammenlignes direkte med SSBs."
  ],
@@ -328,7 +328,7 @@
   },
   "m-helse": {
    "source": "m-bud",
-   "statement": "Rammen til helse og meistring er om lag fem millioner kroner lavere i 2027 enn i det justerte budsjettet for 2026.",
+   "statement": "Rammen til helse og meistring i 2027 er om lag fem millioner kroner lavere enn i det justerte budsjettet for 2026, men over tre millioner høyere enn i det opprinnelige.",
    "quotes": [
     "| Rekneskap 2025 | Opph. budsjett 2026 | Rev. budsjett 2026 | Øk.plan 2027 | Øk.plan 2028 | Øk.plan 2029 | Øk.plan 2030",
     "Helse og meistring | 108 723 | 100 755 | 109 421 | 104 200 | 103 858 | 103 849 | 104 086"
@@ -428,6 +428,14 @@
    "statement": "Legene i Lom deltar i vaktordningen på den regionale legevakten.",
    "quotes": [
     "Legane i Lom deltek i vaktordning på regional legevakt ved Nord-Gudbrandsdal lokalmedisinske senter."
+   ]
+  },
+  "m-buffer": {
+   "source": "m-utv",
+   "statement": "Disposisjonsfondet er budsjettert til å være nesten tre ganger så stort som kommunestyrets minstekrav i 2027.",
+   "quotes": [
+    "Tabell | KOSTRA 2022 | KOSTRA 2023 | KOSTRA 2024 | KOSTRA 2025 | Budsjett 2026 | Økplan 2027 | Økplan 2028 | Økplan 2029 | Økplan 2030 Lom | 29,9 % | 35,9 % | 30,9 % | 23,2 % | 25,7 % | 29,0 % | 31,1 % | 32,8 % | 34,8 %",
+    "Kommunestyret har vedteke at disposisjonsfondet over tid skal utgjere minst 10 prosent av driftsinntektene."
    ]
   }
  },

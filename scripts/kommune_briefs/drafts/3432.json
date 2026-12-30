@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "older",
  "council_unread": {
   "read": "budsjettet for 2026 og økonomiplanen kommunestyret vedtok sammen med det",
@@ -22,11 +22,12 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "I desember 2025 vedtok kommunestyret at netto lånegjeld høyst skal være hundre og ti prosent av inntektene. Planen i samme sak viser over hundre og tjue prosent fra 2027 til 2029.",
+   "text": "I desember 2025 vedtok kommunestyret at netto lånegjeld høyst skal være hundre og ti prosent av inntektene. Ved utgangen av 2025 var den om lag tre firedeler. Planen i samme sak viser over hundre og tjue prosent fra 2027 til 2029.",
    "facts": [
     "l-vedtak",
     "l-tak",
-    "l-prog"
+    "l-prog",
+    "l-gjeld25"
    ]
   },
   {
@@ -66,11 +67,10 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Gebyrene skal betale for vann og avløp. Anlegget kan gi høyere gebyrer. Lånene teller også med i gjelden som måles mot taket.",
+    "text": "Gebyrene skal betale for vann og avløp. Anlegget kan gi høyere gebyrer.",
     "facts": [
      "l-gebyr",
-     "l-bjsum",
-     "l-tak"
+     "l-bjsum"
     ]
    }
   },
@@ -89,10 +89,9 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Hovedbygget har nok areal samlet sett, men må tilpasses for å få nok rom. Blåsenborg blir ledig til annen bruk.",
+    "text": "Kommunen skriver at hovedbygget har nok areal samlet sett, men må tilpasses for å få nok rom.",
     "facts": [
-     "l-plass",
-     "l-blaas"
+     "l-plass"
     ]
    }
   },
@@ -128,11 +127,11 @@
     "l-eide",
     "l-prog"
    ],
-   "title": "Driften lener seg på kraftpenger som kan minke"
+   "title": "Driften lener seg på kraftinntekter, og utbyttet kan minke"
   },
   {
    "kind": "analyse",
-   "text": "SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030 og {pop:6-15:2040} i 2040, mot {pop:6-15:2026} i 2026. Kommunen har dobbelt så mye bygg per innbygger som landet i snitt. Færre barn kan gi mer ledig plass.",
+   "text": "SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030 og {pop:6-15:2040} i 2040, mot {pop:6-15:2026} i 2026. Kommunen har dobbelt så mye bygg per innbygger som landet i snitt.",
    "facts": [
     "pop:6-15:2026",
     "pop:6-15:2030",
@@ -143,7 +142,7 @@
   },
   {
    "kind": "analyse",
-   "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030 og {pop:80+:2040} i 2040, mot {pop:80+:2026} i 2026. Kommunen skriver at rekruttering framstår som den største utfordringen i sektoren, og at satsingen på velferdsteknologi i liten grad er fulgt opp.",
+   "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030 og {pop:80+:2040} i 2040, mot {pop:80+:2026} i 2026. Kommunen skrev i budsjettsaken fra 2025 at rekruttering framstår som den største utfordringen i sektoren, og at satsingen på velferdsteknologi i liten grad var fulgt opp.",
    "facts": [
     "pop:80+:2026",
     "pop:80+:2030",
@@ -151,7 +150,7 @@
     "l-rekr",
     "l-tekn"
    ],
-   "title": "SSB venter flere eldre, og det er alt vanskelig å finne folk"
+   "title": "SSB venter flere eldre, og kommunen strever med å finne folk"
   }
  ],
  "decisions": [
@@ -160,10 +159,11 @@
    "when": "Når økonomiplanen behandles neste gang",
    "why": {
     "kind": "analyse",
-    "text": "Fondet var om lag nitti millioner kroner ved utgangen av 2025. Uten pensjonspostene som ligger i det, var det om lag femti. Kommunen skriver at gjelden gjør økonomien sårbar.",
+    "text": "Fondet var om lag nitti millioner kroner ved utgangen av 2025. Uten pensjonspostene som ligger i det, var det om lag femti. Kommunen skriver at gjelden gjør økonomien sårbar. I mai 2026 ba kommunestyret om å få vurdert om reglene for gjeld, renter og avdrag bør endres i lys av ventet aktivitet på Bjorli.",
     "facts": [
      "l-fond",
-     "l-saarbar"
+     "l-saarbar",
+     "l-mai"
     ]
    },
    "options": [
@@ -190,7 +190,7 @@
     {
      "field": "Investering",
      "title": "Sett investeringene i rekkefølge, med renseanlegget først",
-     "gives": "Kan gi lavere lån i årene da gjelden er høyest.",
+     "gives": "Kan gi mindre nye lån.",
      "costs": "Andre bygg og veger må vente, og slitasjen kan øke.",
      "facts": [
       "l-krav",
@@ -213,7 +213,7 @@
     {
      "field": "Bolig",
      "title": "Bygg om til omsorgsboliger",
-     "gives": "Kan gi flere eldre en tilpasset bolig nær tjenestene.",
+     "gives": "Kan gi flere eldre en tilpasset bolig.",
      "costs": "Kravene til brannsikring er strengere, og ombyggingen kan kreve lån.",
      "facts": [
       "l-blaas",
@@ -224,10 +224,11 @@
      "field": "Eiendom",
      "title": "Selg eller lei ut bygget",
      "gives": "Kan gi mindre areal å varme opp og vedlikeholde.",
-     "costs": "Kommunen mister et bygg den kan få bruk for senere.",
+     "costs": "Kommunen mister et bygg den kan få bruk for senere, og kommunestyret har bedt om en studie av kommunal bruk.",
      "facts": [
       "l-blaas",
-      "l-areal"
+      "l-areal",
+      "l-flytt"
      ]
     }
    ]
@@ -267,8 +268,8 @@
   }
  ],
  "unsure": [
-  "Vi fant ikke budsjettet for 2027 på kommunens nettsted den 30. desember 2026. Teksten bygger på planen fra desember 2025. Gjeld, kutt og byggeplaner kan være endret siden.",
-  "Vi fikk ikke lest kommunens saksdokumenter fra 2026 om skoletilbudet, blant annet om Lesjaskog skole. Nettstedet avviste programmet vårt. Sjekk hva som er vedtatt der.",
+  "Vi fant ikke budsjettet for 2027 på kommunens nettsted den 30. desember 2026. Teksten bygger på planen fra desember 2025. Tak, gjeld, kutt og byggeplaner kan være endret siden.",
+  "Vi vet ikke hva som er vedtatt i 2026 om Lesjaskog skole. Et dokument om skolen krevde innlogging, og vi fant ingen nyhet om det på kommunens åpne sider.",
   "Kommunestyrene i Lesja og Dovre skulle etter planen ta stilling til å utrede en sammenslåing i mars 2026. Vi fant ikke vedtakene.",
   "Gebyrene betaler en del av gjelden. Vi vet ikke hvor stor del."
  ],
@@ -340,7 +341,7 @@
   },
   "l-flytt": {
    "source": "l-bud",
-   "statement": "Det er vedtatt å flytte første til fjerde trinn fra Blåsenborg til hovedbygget på Lesja skole høsten 2027.",
+   "statement": "Det er vedtatt å flytte første til fjerde trinn fra Blåsenborg til hovedbygget på Lesja skole høsten 2027. Det skal lages en studie av annen kommunal bruk av Blåsenborg.",
    "quotes": [
     "«Flytte 1.-4. trinn fra Blåsenborg til hovedbygget på Lesja skole høsten 2027. Det utarbeides en mulighetsstudie for Blåsenborg til alternativ kommunal bruk.»"
    ]
@@ -461,6 +462,21 @@
    "quotes": [
     "I rapporten anbefales det at kommunestyrene i Lesja og Dovre bør gå videre i arbeidet med å etablere en ny kommune og sette i gang arbeidet med utredningsfasen (fase 1) med mål om ordinært valg til ny kommune i september 2027 og sammenslutning fra 1.1.2028."
    ]
+  },
+  "l-mai": {
+   "source": "l-mai",
+   "statement": "Kommunestyret vedtok i mai 2026 at økonomiplanen skal vurdere om reglene for renter, avdrag og gjeld bør endres i lys av ventet aktivitet på Bjorli.",
+   "quotes": [
+    "handlingsregel for rente og avdragsbelastning og lånegjeld bør endres i lys av forventet aktivitet på Bjorli.",
+    "Votering startet: 21.05.2026 20:14:11 og avsluttet: 21.05.2026 20:14:29 Forslaget er enstemmig vedtatt"
+   ]
+  },
+  "l-gjeld25": {
+   "source": "l-ars",
+   "statement": "Netto lånegjeld var om lag tre firedeler av driftsinntektene ved utgangen av 2025.",
+   "quotes": [
+    "Netto lånegjeld utgjør 74 % av driftsinntektene."
+   ]
   }
  },
  "own_sources": {
@@ -480,6 +496,12 @@
    "publisher": "Lesja kommune",
    "title": "Status i sak om kommunesammenslutning",
    "url": "https://www.lesja.kommune.no/aktuelt/status-i-sak-om-kommunesammenslutning.103517.aspx",
+   "read_on": "2026-12-30"
+  },
+  "l-mai": {
+   "publisher": "Lesja kommune",
+   "title": "Saksprotokoll: Årsregnskap 2025, kommunestyret 21. mai 2026",
+   "url": "https://www.lesja.kommune.no/_f/p127/ic295f9ea-08d7-49ea-918c-a565985a8e6a/saksfremstilling-regnskap-k-26-25.pdf",
    "read_on": "2026-12-30"
   }
  }
