@@ -319,6 +319,8 @@ const aval = (r, x, y) => DATA.kom.m[x.id]?.[r.code]?.[y] ?? null,
   },
   anaTime = (n) =>
     n.x === "tid" ? n.Y.years[0] + "–" + n.Y.years.at(-1) : n.X && n.xy !== n.y ? n.y + ", og " + n.xy + " for tallet på x-aksen" : n.y,
+  /* One kommune chosen in the main menu narrows the rows to those like it, so the report says that the middle kommune is among them */
+  anaLike = () => (S.place ? " (" + komName(S.place) + " og de som ligner)" : ""),
   /* What goes with a link: the variables, the year and who is marked, in words, so that the one who gets it knows what it is before it is opened */
   anaWords = (n = anaNow()) =>
     [
@@ -326,7 +328,7 @@ const aval = (r, x, y) => DATA.kom.m[x.id]?.[r.code]?.[y] ?? null,
       "X-aksen: " + (n.X ? n.X.name : ANAX.find((a) => a[0] === n.x)[1]),
       "År: " + anaTime(n),
       n.hi.length ? "Uthevet: " + n.hi.map((r) => r.name).join(", ") : null,
-      n.part ? "Utvalg: " + nf(n.G.length) + " av " + nf(n.all.length) + " kommuner" : null,
+      n.part ? "Utvalg: " + nf(n.G.length) + " av " + nf(n.all.length) + " kommuner" + anaLike() : null,
     ].filter(Boolean);
 /* ---- The two axes, in the left bar ---- */
 function anaRail() {
@@ -572,6 +574,7 @@ function anaWordsIn(n) {
     ". " +
     (n.part ? nf(n.G.length) + " av " + nf(n.all.length) : nf(n.G.length)) +
     (n.Y.level === "b" ? " bydeler" : " kommuner") +
+    (n.part ? anaLike() : "") +
     (outN(n).length ? ". Uthevet: " + listW(outN(n).map((r) => r.name)) : "") +
     ".";
   const src = [n.Y, n.X].filter(Boolean).filter((x, i, L) => L.findIndex((z) => z.src[1] === x.src[1]) === i);
