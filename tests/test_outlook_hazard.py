@@ -58,6 +58,7 @@ def test_a_day_counts_once_with_the_level_published_last():
     again = {**_first(answers), "Id": "a later version", "ActivityLevel": "3", "PublishTime": "2025-12-31T23:00:00"}
     answers["flood2025"].insert(0, again)
     found = read(answers)
+    assert row(read({**answers, "flood2025": answers["flood2025"][1:] + [again]}), "nve-flood-warning-days-high", "4032", FIVE).value == 1, "wherever in the list it stands"
     assert row(found, "nve-flood-warning-days", "4032", FIVE).value == 22 and row(found, "nve-flood-warning-days-high", "4032", FIVE).value == 1
     again["ActivityLevel"] = "1"  # called off
     assert row(read(answers), "nve-flood-warning-days", "4032", FIVE).value == 21
@@ -89,7 +90,7 @@ def test_buildings_are_ssbs_figures(found):
 
 def test_not_mapped_is_a_mark_and_not_a_zero(found):
     fyresdal = row(found, "ssb-flood-zone-buildings", "4032")
-    assert fyresdal.value is None and "ikke er kartlagt" in fyresdal.mark
+    assert fyresdal.value is None and fyresdal.mark.startswith("Kanskje ikke kartlagt: ") and "ikke er kartlagt" in fyresdal.mark
     assert row(found, "ssb-quick-clay-high-buildings", "5610").mark and row(found, "ssb-permits-in-hazard-zone", "4032").mark
 
 
@@ -160,7 +161,7 @@ def test_the_page_never_takes_a_warning_for_an_event_or_not_mapped_for_safe(foun
     given = json.dumps([outlook("4032"), outlook("5610"), outlook("1508"), []])
     out = run_node(SHOWN + parts + f"\nconsole.log(JSON.stringify({given}.map(o => {{ const n = hazardOf(o, 'Kommunen', '1'); return n && flat(n); }})));", check=True, timeout=30).stdout
     fyresdal, karasjok, alesund, nothing = json.loads(out)
-    assert "NVE varslet om flom 22 dager og om jordskred og sørpeskred 21 dager i Kommunen i årene 2021–2025." in fyresdal and "Ingen av varslene var på de to høyeste nivåene" in fyresdal
+    assert "NVE varslet om flom 22 dager og om jordskred, flomskred og sørpeskred 21 dager i Kommunen i årene 2021–2025." in fyresdal and "Ingen av varslene var på de to høyeste nivåene" in fyresdal
     assert "4 dager med varsel om flom og 6 dager med varsel om skred" in alesund
     first = fyresdal.split("Alle tallene om naturfare")[0]
     assert "Flomfaren er kanskje ikke kartlagt i detalj" in first and "Det betyr ikke at det er trygt" in first and "913 bygninger" in first and "stormflo kan nå" not in first
