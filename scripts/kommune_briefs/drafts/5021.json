@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "written_on": "2026-12-30",
  "generated_by": {
   "model": "Claude Opus",
@@ -28,7 +28,7 @@
   },
   {
    "kind": "analyse",
-   "text": "Dere starter sterkt. SSB viser et disposisjonsfond på {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Men store investeringer i omsorg, ungdomsskole og renseanlegg skal gjøres de neste ti til femten årene.",
+   "text": "SSB viser et disposisjonsfond på {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Men store investeringer i omsorg, ungdomsskole og renseanlegg skal gjøres de neste ti til femten årene.",
    "facts": [
     "key:free_reserve:2025",
     "land:free_reserve:2025",
@@ -37,7 +37,7 @@
   },
   {
    "kind": "analyse",
-   "text": "I 2027 kommer to store saker: omfanget av nye sykehjemsplasser og omsorgsboliger, og hva ungdomsskolen skal koste. De bør ses sammen.",
+   "text": "I 2027 kommer to store saker: omfanget av nye sykehjemsplasser og omsorgsboliger, og hva ungdomsskolen skal koste.",
    "facts": [
     "op-sak-omsorg",
     "op-sak-skole"
@@ -52,7 +52,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kommunen skal kjøpe seksten omsorgsboliger uten fast bemanning. De var planlagt i bruk i 2027, men er nå ventet i 2028.",
+    "text": "Kommunen skal kjøpe seksten omsorgsboliger uten fast bemanning. Kjøpet var budsjettert i 2027, men er forsinket. Boligene er planlagt i bruk i 2028.",
     "facts": [
      "op-meieri",
      "op-forsinket"
@@ -60,9 +60,10 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Husleien skal dekke nesten hele kostnaden og blir vesentlig høyere enn i dagens boliger. Kommunedirektøren peker på at noen boliger kan bli stående tomme, og at det vil belaste økonomien.",
+    "text": "Husleien skal dekke kommunens utgifter til lån og drift av byggene, og blir vesentlig høyere enn i dagens boliger. Planen peker på at noen boliger kan bli stående tomme, og at det vil belaste økonomien.",
     "facts": [
-     "op-husleie"
+     "op-husleie",
+     "op-selvfin"
     ]
    }
   },
@@ -80,10 +81,30 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Noe av økningen er lønn og priser. Nye behov i Bo og mestring er den største posten blant de nye tiltakene. Samtidig er rammene til helse, oppvekst og samfunn tilpasset ned.",
+    "text": "Noe av økningen er lønn og priser. Nye behov i Bo og mestring er den største posten blant de nye tiltakene.",
     "facts": [
      "op-pris",
      "op-nyetiltak"
+    ]
+   }
+  },
+  {
+   "title": "Flomsikring av boligområder blir skjøvet på",
+   "when": "2028",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Mesteparten av arbeidet med en ny flomvei øst i sentrum er utsatt fra 2027 til 2028.",
+    "facts": [
+     "op-flom-utsatt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Det samme budsjettet sier at tiltaket bør gjøres snarest mulig, for å få færre flomskader. Overvannsnettet i sentrum har alt i dag for liten kapasitet ved kraftig nedbør.",
+    "facts": [
+     "op-flom-fare"
     ]
    }
   },
@@ -102,7 +123,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Dere planlegger omsorgsbygg fram mot 2040 og samarbeider med Rennebu og Heim om teknologi. Begge deler hører hjemme i et svar.",
+    "text": "Dere planlegger omsorgsbygg fram mot 2040 og samarbeider med Rennebu og Heim om teknologi. Begge deler kan tas med i et svar.",
     "facts": [
      "op-konsept",
      "op-tek"
@@ -112,7 +133,7 @@
  ],
  "patterns": [
   {
-   "title": "Gjelden går over taket uten skolebygget",
+   "title": "I planen går gjelden over taket uten skolebygget",
    "kind": "analyse",
    "text": "I planen fra juni 2026 er gjelden i snitt høyere enn kommunens eget tak for 2027–2030. Byggekostnaden for ungdomsskolen er ikke med. Budsjettet for 2027 holder seg under taket, men boligkjøpet er da utsatt.",
    "facts": [
@@ -124,7 +145,7 @@
    ]
   },
   {
-   "title": "Flere eldre, færre å ansette",
+   "title": "Planen flytter årsverk for å bemanne nye sykehjemsplasser",
    "kind": "analyse",
    "text": "SSB venter {diff:80+:2026:2030} flere innbyggere på 80 år og eldre i 2030, og {diff:19-66:2026:2030} færre fra 19 til 66 år. Nye sykehjemsplasser krever mer bemanning fra 2030. Planen betaler i hovedsak for den med blant annet færre eller flyttede årsverk i alle sektorer og høyere husleier.",
    "facts": [
@@ -136,7 +157,7 @@
   {
    "title": "Omsorg og renseanlegg treffer de samme årene",
    "kind": "analyse",
-   "text": "Et nytt renseanlegg kan tidligst være i bruk i 2033, samme år som femten boliger med heldøgns omsorg er planlagt. Gebyrene skal betale for renseanlegget, ikke omsorgsbudsjettet. Men innbyggerne får høyere avløpsgebyr, og nye krav i avløpsdirektivet kan øke kostnaden.",
+   "text": "Et nytt renseanlegg kan tidligst være i bruk i 2033, samme år som femten boliger med heldøgns omsorg er planlagt. Gebyrene skal betale for renseanlegget, ikke omsorgsbudsjettet. Kommunen regner med at avløpsgebyret må øke. EUs nye direktiv gir strengere rensekrav, og et krav om å fjerne nitrogen vil øke kostnaden.",
    "facts": [
     "op-rense",
     "op-konsept",
@@ -151,7 +172,7 @@
    "when": "Høsten 2027",
    "why": {
     "kind": "analyse",
-    "text": "Kommunestyret har bedt om at også nybygg av ungdomsskolen utredes. Planen fra juni går over gjeldstaket uten skolen. Saken om omsorgsbyggene er ventet tidlig på høsten.",
+    "text": "Kommunestyret har bedt om at også nybygg av ungdomsskolen utredes. Planen fra juni går over gjeldstaket uten skolen. Saken om omsorgsbyggene er ventet tidlig høsten 2027.",
     "facts": [
      "op-nybygg",
      "op-gjeld",
@@ -174,7 +195,7 @@
      "field": "Bygg",
      "title": "Pusse opp skolen trinn for trinn framfor å bygge ny",
      "gives": "Kan spre utgiftene over flere år.",
-     "costs": "Elever og lærere må leve lenger med byggearbeid, og nybygg kan vise seg bedre.",
+     "costs": "Elever og lærere kan få flere år med byggearbeid, og nybygg kan vise seg bedre.",
      "facts": [
       "op-nybygg"
      ]
@@ -205,7 +226,7 @@
    "options": [
     {
      "field": "Teknologi",
-     "title": "Bruk medisinstøtte og responssenter til å flytte tid til besøk",
+     "title": "Bruk mer medisinstøtte og responssenter til å flytte tid til besøk",
      "gives": "Kan gi ansatte færre turer og mer tid der behovet er størst.",
      "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
      "facts": [
@@ -226,7 +247,7 @@
      "field": "Forebygging",
      "title": "Styrk trening og hverdagsrehabilitering før hjelpebehovet vokser",
      "gives": "Kan la flere klare seg hjemme lenger.",
-     "costs": "Virkningen kommer sent, og pengene må tas fra noe annet.",
+     "costs": "Virkningen kan komme sent, og pengene må tas fra noe annet.",
      "facts": [
       "op-forebygg"
      ]
@@ -238,7 +259,7 @@
    "when": "Før økonomiplanen 2028–2031",
    "why": {
     "kind": "analyse",
-    "text": "Planen legger opp til høyere husleie også i dagens kommunale boliger. Kommunestyret vil ha en ny boligsosial handlingsplan før det vedtar en slik økning.",
+    "text": "Planen legger opp til høyere husleie også i dagens kommunale boliger. Kommunestyret vil ha en ny boligsosial handlingsplan først.",
     "facts": [
      "op-bemanning",
      "op-boligplan"
@@ -269,7 +290,7 @@
  ],
  "unsure": [
   "Gjeldstallet for 2027–2030 er fra planen i juni 2026. Boligkjøpet er siden utsatt, så et nytt snitt kan bli et annet.",
-  "Prisen på ungdomsskolen er ikke avklart. Vi vet ikke hvor langt over taket gjelden kan komme.",
+  "Prisen på ungdomsskolen er ikke avklart, så vi vet ikke hvor høy gjelden blir.",
   "Kommunedirektørens innledning i budsjettet er skrevet før vedtaket og er ikke endret etterpå."
  ],
  "own_sources": {
@@ -376,7 +397,7 @@
   },
   "op-husleie": {
    "source": "op-plan",
-   "statement": "Boligene skal nesten betale seg selv gjennom husleien, som blir vesentlig høyere enn i eksisterende boliger. Tomme boliger vil belaste økonomien.",
+   "statement": "Planen regner med at boligene nesten betaler seg selv gjennom husleien, som blir vesentlig høyere enn i eksisterende boliger. Det er en risiko for at ikke alle blir leid ut, og det vil belaste økonomien.",
    "quotes": [
     "forutsettes å være tilnærmet selvfinansierende gjennom husleie, noe som betyr at husleien vil bli vesentlig høyere enn i eksisterende boliger. Det vil kunne være en risiko for at det ikke oppnås 100% utleiegrad, noe som vil føre til belastning på kommuneøkonomien."
    ]
@@ -398,11 +419,9 @@
   },
   "op-nyetiltak": {
    "source": "op-bud",
-   "statement": "Nye tjenestebehov i Bo og mestring koster over fem millioner kroner i 2027. Helse, oppvekst og samfunn får rammen tilpasset ned.",
+   "statement": "Nye tjenestebehov i Bo og mestring koster over fem millioner kroner i 2027.",
    "quotes": [
-    "Bo og mestring - Økte utgifter som følge av nye",
-    "Sektor helse Sektor helse - Tilpasning av budsjettrammen -1 600 Sektor oppvekst Sektor oppvekst - Tilpasning av budsjettrammen -1 406",
-    "Sektor samfunn Sektor samfunn - Tilpasning av budsjettrammen -600"
+    "Bo og mestring - Økte utgifter som følge av nye Sektor helse 5 197 tjenestebehov"
    ]
   },
   "op-konsept": {
@@ -421,11 +440,11 @@
    ]
   },
   "op-respons": {
-   "source": "op-plan",
-   "statement": "Kommunen arbeider for medisinstøtte i hjemmetjenesten og et responssenter.",
+   "source": "op-bud",
+   "statement": "Kommunen bruker digitale medisindispensere hos hjemmeboende og er knyttet til Værnes responssenter for trygghetsalarmer.",
    "quotes": [
-    "Elektronisk medisineringsstøtte i hjemmetjenesten",
-    "Innføring av responssenter (Værnes Respons) i april 2026"
+    "Oppdal kommune har frem til i dag tatt i bruk teknologi som trygghetsalarmer og digitale medisindispensere for hjemmeboende",
+    "Økte kostander for trygghetsalarm etter tilslutning til Værnes respons."
    ]
   },
   "op-bemanning": {
@@ -478,6 +497,7 @@
    "source": "op-plan",
    "statement": "Kommunen har treningsgrupper og hverdagsrehabilitering for å forebygge hjelpebehov.",
    "quotes": [
+    "Etablerte gruppetilbud som Sterk og stødig, bassengtrening, treningsgruppe for kreftpasienter",
     "Hverdagsrehabilitering: tiltak ved funksjonsfall for å raskt komme tilbake til opprinnelig funksjonsnivå."
    ]
   },
@@ -493,6 +513,30 @@
    "statement": "Sektor samfunn foreslo å jevne ut leieprisene fram mot 2030, blant annet for å gjøre forskjellen til de nye boligene mindre.",
    "quotes": [
     "for å minske forskjellen når nye omsorgsboliger står klare for overtakelse i 2027/2028."
+   ]
+  },
+  "op-selvfin": {
+   "source": "op-bud",
+   "statement": "Husleien skal dekke det kommunen betaler på lånet og til drift og vedlikehold av de nye omsorgsboligene.",
+   "quotes": [
+    "det vil si at Oppdal kommunes kapitalutgifter på lånet og byggets FDV-kostnader finansieres av husleieinntekter."
+   ]
+  },
+  "op-flom-utsatt": {
+   "source": "op-bud",
+   "statement": "Mesteparten av prosjektet med å sikre boligområder øst i sentrum mot flom er flyttet fra 2027 til 2028.",
+   "quotes": [
+    "I budsjettforslaget er mesteparten av prosjektet foreslått utsatt til 2028, slik at det i 2027 kun budsjetteres med kr. 1.000.000.",
+    "Flomsikr boligområder sentrum østre vannveg 1 000"
+   ]
+  },
+  "op-flom-fare": {
+   "source": "op-bud",
+   "statement": "Nye flomveier skal gi færre flomskader i boligområder i sentrum, og budsjettet sier at tiltaket bør gjøres snarest mulig. Overvannsnettet i sentrum har alt i dag for liten kapasitet ved kraftig nedbør.",
+   "quotes": [
+    "For å redusere for flomskader i eksisterende bekker og bekkelukkinger gjennom sentrale boligområder, foreslår SINTEF to nye",
+    "foreslås tiltaket gjennomført snarest mulig.",
+    "Kapasiteten på overvannsnettet i sentrum blir allerede i dag overskredet ved kraftig nedbør"
    ]
   }
  }

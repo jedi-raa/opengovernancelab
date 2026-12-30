@@ -1,0 +1,505 @@
+{
+ "state": "unread",
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "rests_on": "council",
+ "headline": {
+  "kind": "analyse",
+  "text": "Malvik bygger for flere eldre, men setter av mindre i 2027 enn kommunedirektøren foreslo.",
+  "facts": [
+   "tun",
+   "avsatt",
+   "avsatt-for"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret vedtok budsjettet 7. desember 2026. Planen gir oppvekst og kultur mer penger og regner med lavere eiendomsskatt i 2027 enn kommunedirektøren foreslo.",
+   "facts": [
+    "vedtak",
+    "oppvekst",
+    "skatt",
+    "skatt-for"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, var {key:net_operating_result:2025} prosent av inntektene i 2025. Det var minus de to årene før. Netto lånegjeld var {key:net_loan_debt:2025} prosent, mot {land:net_loan_debt:2025} i landet.",
+   "facts": [
+    "key:net_operating_result:2025",
+    "key:net_operating_result:2024",
+    "key:net_operating_result:2023",
+    "key:net_loan_debt:2025",
+    "land:net_loan_debt:2025"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere må avgjøre hvordan helsebyggene skal betales og bemannes, hvordan gebyrene for vann og avløp skal fordeles over tid, og hva oppvekst skal bruke pengene på når barnetallet faller.",
+   "facts": [
+    "gjeld",
+    "folk",
+    "gebyr6",
+    "fordel",
+    "oppvekst",
+    "demo"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Vann og avløp kan bli mye dyrere",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo å øke gebyrene for vann og avløp med rundt seks tusen kroner fra 2026 til 2027. Fondene som kunne dempet økningen, var ventet tomme i løpet av 2026.",
+    "facts": [
+     "gebyr6",
+     "vafond"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Mer enn halvparten av økningen kommer av tidligere valg og høyere rente. Den delen forsvinner ikke om dere utsetter nye prosjekter.",
+    "facts": [
+     "gebyr6"
+    ]
+   }
+  },
+  {
+   "title": "Eiendomsskatten går ned i ett år",
+   "when": "2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "I den vedtatte planen gir eiendomsskatten flere millioner kroner mindre i 2027 enn i årene etter. Kommunedirektøren rådet fra å senke den.",
+    "facts": [
+     "skatt",
+     "skatt-rad"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Planen regner med at inntekten er tilbake i 2028. Vil dere holde skatten nede lenger, må pengene finnes et annet sted.",
+    "facts": [
+     "skatt"
+    ]
+   }
+  },
+  {
+   "title": "Nye omsorgsboliger på Sveberg skal opp til vedtak",
+   "when": "Februar 2027",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Boligene er for personer med både ruslidelse og psykisk lidelse. Kommunestyret skal ta stilling til pengene i februar 2027. Byggestart er planlagt i april.",
+    "facts": [
+     "sveberg"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Saken er en tidlig prøve på hvor mye dere vil låne. Be om å få se driftsutgiftene og gjeldstaket i den samme saken.",
+    "facts": [
+     "sveberg",
+     "gjeld"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Mindre settes av, mens gjelden skal opp",
+   "kind": "analyse",
+   "text": "Avsetningen til frie fond i 2027 er under en tredel av det kommunedirektøren foreslo. Samtidig venter kommunen at gjeldsgraden øker mot 2028, og at det korrigerte resultatet er under eget mål i starten. Disposisjonsfondet, kommunens frie reserve, var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet.",
+   "facts": [
+    "avsatt",
+    "avsatt-for",
+    "gjeld",
+    "mal",
+    "key:free_reserve:2025",
+    "land:free_reserve:2025"
+   ]
+  },
+  {
+   "title": "Kommunestyret ga oppvekst penger, men barna blir færre",
+   "kind": "analyse",
+   "text": "Det nye beløpet i 2027 er nesten like stort som trekket for færre barn. SSB venter {diff:6-15:2026:2030} færre barn fra 6 til 15 år i 2030 enn i 2026. Samtidig er det krevende for PPT, som vurderer behov for ekstra hjelp, å gjøre alt loven krever.",
+   "facts": [
+    "oppvekst",
+    "demo",
+    "diff:6-15:2026:2030",
+    "ppt"
+   ]
+  },
+  {
+   "title": "Byggene løser ikke mangelen på ansatte",
+   "kind": "analyse",
+   "text": "SSB venter {diff:80+:2026:2030} flere innbyggere på 80 år og eldre i 2030 enn i 2026. Helsetunet i Hommelvik skal få flere plasser, men kommunen venter at mangel på fagfolk gir økt press. Andelen eldre på institusjon er lavere enn i landet, så hjemmetjenesten betyr mye.",
+   "facts": [
+    "diff:80+:2026:2030",
+    "tun",
+    "folk",
+    "inst"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan skal dere møte behovet for heldøgns omsorg?",
+   "when": "2027 og 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen anslår at den trenger nesten to hundre nye plasser fram mot 2050. Videre utbygging kan koste milliarder. Den venter også at gjeldsgraden øker fram mot 2028.",
+    "facts": [
+     "plasser",
+     "gjeld"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Bygg helsetunet i trinn, og avklar bemanningen før hvert trinn",
+     "gives": "Kan hindre at nye rom blir stående uten ansatte.",
+     "costs": "Flere trinn kan bli dyrere, og noen må vente lenger på plass.",
+     "facts": [
+      "tun",
+      "folk"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Innfør elektroniske dørlåser, og bruk tiden på besøk",
+     "gives": "Kan gi hjemmetjenesten mer tid til dem som bor hjemme.",
+     "costs": "Det koster å innføre, og låsene må virke når strøm eller nett svikter.",
+     "facts": [
+      "las"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Kjøp eller del noen plasser med andre",
+     "gives": "Kan gi plasser uten at kommunen må låne til like mange bygg.",
+     "costs": "Kommunen får mindre styring og binder seg til avtaler.",
+     "facts": [
+      "privat"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvem skal bære økningen i gebyrene, og når?",
+   "when": "Før gebyrene for 2028 blir vedtatt",
+   "why": {
+    "kind": "analyse",
+    "text": "Økningen kan fordeles over høyst fem år, men da må kommunekassen betale så lenge. Noe kan ikke vente: Et utslipp ved Grønberg må bort innen 2030.",
+    "facts": [
+     "fordel",
+     "palegg"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Fordel økningen over flere år",
+     "gives": "Kan gi husstandene tid til å tilpasse seg.",
+     "costs": "Driftsresultatet blir svakere først, og gebyrene blir høyere senere.",
+     "facts": [
+      "fordel"
+     ]
+    },
+    {
+     "field": "Miljø",
+     "title": "Ta påleggene først, og utsett det som ikke har frist",
+     "gives": "Kan dempe nye lån uten å bryte frister.",
+     "costs": "Utsatt arbeid kan bli dyrere og gi flere brudd på nettet.",
+     "facts": [
+      "utsett",
+      "palegg"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal oppvekst bruke de nye pengene på?",
+   "when": "Våren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Pengene kan holde på dagens tilbud eller bygge opp hjelp tidligere. Kommunen skriver at skolegrenser kan bli et tema i planperioden.",
+    "facts": [
+     "oppvekst",
+     "grenser"
+    ]
+   },
+   "options": [
+    {
+     "field": "Tidlig hjelp",
+     "title": "Styrk PPT og arbeidet ute i skoler og barnehager",
+     "gives": "Kan gi hjelp før vanskene blir store.",
+     "costs": "Klassene får da mindre av pengene.",
+     "facts": [
+      "ppt",
+      "oppvekst"
+     ]
+    },
+    {
+     "field": "Skole",
+     "title": "Vurder skolegrenser før det blir trangt ett sted og ledig et annet",
+     "gives": "Kan bruke lærere og bygg bedre.",
+     "costs": "Noen barn kan få en annen skole enn naboen.",
+     "facts": [
+      "grenser"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har lest budsjettet slik det er publisert etter vedtaket, men ikke møteprotokollen. Den ligger i en innsynsportal vi ikke leser.",
+  "Tabellen viser lavere eiendomsskatt i 2027, men vedtaksteksten i det samme dokumentet har samme skattesats som i 2026. Vi vet ikke hvordan nedgangen skal gjennomføres.",
+  "Vi har ikke funnet de endelige gebyrene for 2027 på kommunens nettsider.",
+  "Budsjettdokumentet sier ikke hva kommunestyrets penger til oppvekst skal gå til."
+ ],
+ "own_facts": {
+  "vedtak": {
+   "source": "ma-ny",
+   "statement": "Kommunestyret vedtok årsbudsjettet for 2027 og handlings- og økonomiplanen den 7. desember 2026.",
+   "quotes": [
+    "Kommunestyret behandlet og vedtok årsbudsjett for 2027 og handlings- og økonomiplan i kommunestyremøtet 7. desember."
+   ]
+  },
+  "avsatt": {
+   "source": "ma-tall",
+   "statement": "I den vedtatte planen er avsetningen til frie fond langt lavere i 2027 enn i 2028.",
+   "quotes": [
+    "| Regnskap 2025 | Oppr. bud. 2026 | Rev. bud. 2026 | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Til ubundne avsetninger | 26,7 | 17,9 | 17,0 | 5,8 | 16,6 | 1,2 | 4,7"
+   ]
+  },
+  "avsatt-for": {
+   "source": "ma-for",
+   "statement": "I kommunedirektørens forslag var avsetningen til frie fond i 2027 mer enn tre ganger så stor som i den vedtatte planen.",
+   "quotes": [
+    "| Regnskap 2025 | Oppr. bud. 2026 | Rev. bud. 2026 | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Til ubundne avsetninger | 26,7 | 17,9 | 17,0 | 19,5 | 17,4 | 2,0 | 5,5"
+   ]
+  },
+  "skatt": {
+   "source": "ma-tall",
+   "statement": "I den vedtatte planen gir eiendomsskatten flere millioner kroner mindre i 2027 enn i 2028, 2029 og 2030.",
+   "quotes": [
+    "| Regnskap 2025 | Oppr. bud. 2026 | Rev. bud. 2026 | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Skatt på eiendom | -37,0 | -34,3 | -34,3 | -25,3 | -35,3 | -35,3 | -35,3"
+   ]
+  },
+  "skatt-for": {
+   "source": "ma-for",
+   "statement": "I kommunedirektørens forslag var inntekten fra eiendomsskatt den samme i alle årene fra 2027 til 2030.",
+   "quotes": [
+    "| Regnskap 2025 | Oppr. bud. 2026 | Rev. bud. 2026 | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Skatt på eiendom | -37,0 | -34,3 | -34,3 | -35,3 | -35,3 | -35,3 | -35,3"
+   ]
+  },
+  "skatt-rad": {
+   "source": "ma-tall",
+   "statement": "Kommunedirektøren rådet fra å senke eiendomsskatten, fordi presset på tjenester og investeringer er stort.",
+   "quotes": [
+    "Presset på tjenestene og investeringene er stort, og kommunedirekten har allerede nedjustert rammene for de fleste rammeområdene.",
+    "I denne situasjonen kan ikke kommunedirektøren tilrå redusert eiendomsskatt."
+   ]
+  },
+  "oppvekst": {
+   "source": "ma-opp",
+   "statement": "En egen rad for kommunestyrets vedtak gir oppvekst og kultur flere millioner kroner mer i hvert av årene fra 2027 til 2030.",
+   "quotes": [
+    "Beskrivelse tiltak | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Kommunestyrets vedtak PS 113/26Lenke åpnes i sprettoppvindu | 6 410 | 5 610 | 5 610 | 5 610"
+   ]
+  },
+  "demo": {
+   "source": "ma-opp",
+   "statement": "Rammen til oppvekst og kultur blir også redusert på grunn av færre barn. Trekket er litt større i 2027 enn beløpet kommunestyret la til, og det øker i 2028.",
+   "quotes": [
+    "Beskrivelse tiltak | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Sum Demografijustering | -6 800 | -9 100 | -8 300 | -7 600"
+   ]
+  },
+  "ppt": {
+   "source": "ma-opp",
+   "statement": "PPT, som vurderer behov for ekstra hjelp i skole og barnehage, har for liten kapasitet. Kommunen skriver at det er krevende å ivareta hele det lovpålagte mandatet.",
+   "quotes": [
+    "PPT har i dag kapasitetsutfordringer som gjør det krevende å ivareta hele det lovpålagte mandatet."
+   ]
+  },
+  "grenser": {
+   "source": "ma-opp",
+   "statement": "Kommunen har samlet nok skoleplasser. Den skriver at det kan bli nødvendig å vurdere skolegrenser i planperioden.",
+   "quotes": [
+    "Prognosene viser at den samlede skolekapasiteten i Malvik er tilfredsstillende.",
+    "Det kan derfor bli nødvendig å vurdere skolegrenser og opptaksområder i løpet av planperioden for å sikre en hensiktsmessig ressursutnyttelse og en bærekraftig skolestruktur over tid."
+   ]
+  },
+  "gebyr6": {
+   "source": "ma-inv",
+   "statement": "Kommunedirektøren foreslo å øke gebyrene for vann og avløp med rundt seks tusen kroner fra 2026 til 2027. Mer enn halvparten av økningen skyldes tidligere kontrakter og investeringer og et høyere rentenivå.",
+   "quotes": [
+    "Den foreslåtte gebyrøkningen for vann og avløp på rundt 6000 kroner fra 2026 til 2027 må ses i sammenheng med den samlede økonomiske utviklingen i selvkostområdene og kommunens tidligere vedtatte investeringsnivå.",
+    "60 prosent av dette er en konsekvens av allerede inngåtte kontrakter, investeringer som er gjennomført eller besluttet i tidligere år, samt et høyere rentenivå enn tidligere lagt til grunn."
+   ]
+  },
+  "vafond": {
+   "source": "ma-tall",
+   "statement": "Kommunen ventet at fondene for vann og avløp blir tømt i løpet av 2026.",
+   "quotes": [
+    "Dette har vært en bidragsyter til at fondene innenfor vann og avløp forventes tømt i løpet av 2026."
+   ]
+  },
+  "fordel": {
+   "source": "ma-svar",
+   "statement": "Kommunedirektøren svarte at gebyrøkningen kan fordeles over høyst fem år. Kommunekassen må da betale forskjellen så lenge, og driftsresultatet blir svakere i 2027.",
+   "quotes": [
+    "Det er mulig å dempe gebyrøkningen i 2027 og fase belastningen inn over maksimalt fem år.",
+    "Kommunens netto driftsresultat vil bli svekket i 2027, og være lenger unna kommunestyrets vedtatte målsetting om et netto driftsresultat på 2,4 prosent av driftsinntektene."
+   ]
+  },
+  "utsett": {
+   "source": "ma-inv",
+   "statement": "Tiltak for vann og avløp kan forskyves, men det kan gi høyere kostnader og økt risiko for brudd på myndighetskrav.",
+   "quotes": [
+    "Tiltak kan forskyves, men en utsettelse kan føre til økte kostnader, lengre gjennomføringstid, redusert forsyningssikkerhet, høyere driftskostnader, fortsatt kapasitetsbegrensning eller økt risiko for brudd på myndighetskrav."
+   ]
+  },
+  "palegg": {
+   "source": "ma-sam",
+   "statement": "Kommunen har pålegg om å fjerne direkteutslippet av avløp fra Grønberg innen 2030 for å unngå bøter.",
+   "quotes": [
+    "Kommunen har fått pålegg om å fjerne direkteutslippet innen 2030 for å unngå bøter."
+   ]
+  },
+  "gjeld": {
+   "source": "ma-rom",
+   "statement": "Kommunestyret har satt et tak for gjelden som må dekkes av frie inntekter. Gjeldsgraden ventes å øke mot 2028 og komme nær taket mot slutten av perioden.",
+   "quotes": [
+    "Dersom gjeldsandelen overstiger dette målet, skal låneandelen ned til 75 prosent igjen, innenfor en økonomiplanperiode.",
+    "På bakgrunn av hvordan investeringsprosjektene er sammensatt vil gjeldsgraden øke mot 2028, men reduseres til nær 75 prosent i slutten av planperioden."
+   ]
+  },
+  "mal": {
+   "source": "ma-rom",
+   "statement": "Det korrigerte driftsresultatet ligger under kommunens eget mål i starten av planperioden og nærmer seg målet mot slutten.",
+   "quotes": [
+    "De korrigerte resultatene ligger under vedtatt handlingsregel i starten av planperioden, men forbedres gradvis og nærmer seg målsettingen mot slutten av økonomiplanperioden."
+   ]
+  },
+  "tun": {
+   "source": "ma-hel",
+   "statement": "Hommelvik helsetun skal etter planen få om lag en firedel flere heldøgnsplasser. Kommunen vil søke Husbanken om tilskudd.",
+   "quotes": [
+    "Tiltakene vil øke kapasiteten fra 76 til 96 heldøgnsplasser.",
+    "Prosjektet vil søke investeringstilskudd fra Husbanken for 32 sykehjemsplasser og for innføring av ny velferdsteknologi i eksisterende arealer."
+   ]
+  },
+  "plasser": {
+   "source": "ma-inv",
+   "statement": "Kommunen anslår behovet til nesten to hundre nye heldøgnsplasser fram mot 2050. Den skriver at videre utbygging kan koste milliarder.",
+   "quotes": [
+    "anslår vi å ha behov for 190 nye plasser for heldøgns omsorg fram mot 2050.",
+    "fremtidig utbygging kan koste milliarder fram til 2050."
+   ]
+  },
+  "sveberg": {
+   "source": "ma-hel",
+   "statement": "Omsorgsboligene på Sveberg er for personer som har både en ruslidelse og en psykisk lidelse. En sak om penger til bygget skal til kommunestyret i februar 2027. Byggestart er planlagt i april.",
+   "quotes": [
+    "Det er planlagt bevilgningssak i kommunestyret i februar 2027, etter at samhandlingsfasen er ferdigstilt. Bygging av omsorgsboligene er planlagt med oppstart 01.04.2027.",
+    "Det planlegges 6 heldøgns omsorgsboliger med personalbase for personer som har en samtidig rus- og psykisk lidelse."
+   ]
+  },
+  "folk": {
+   "source": "ma-hel",
+   "statement": "Kommunen skriver at mangel på kvalifisert personell vil gi økt press på helse og omsorg i planperioden.",
+   "quotes": [
+    "Mangel på kvalifisert personell vil gi økt press på helse- og omsorgstjenestene i planperioden."
+   ]
+  },
+  "las": {
+   "source": "ma-hel",
+   "statement": "Kommunen planlegger elektroniske dørlåser i hjemmetjenesten i 2027 og 2028. Ansatte bruker i dag mye tid på nøkler.",
+   "quotes": [
+    "I dag bruker ansatte i hjemmetjenesten mye tid på administrering og praktisk håndtering av nøkler til de som mottar tjenesten.",
+    "Kommunedirektøren foreslår derfor at det avsettes 2 millioner kroner til innføring av en løsning med eLås i henholdsvis 2027 og 2028."
+   ]
+  },
+  "privat": {
+   "source": "ma-svar",
+   "statement": "Kommunedirektøren skriver at det er relevant å drøfte felles løsninger med blant andre sykehuset, andre kommuner og private eller ideelle.",
+   "quotes": [
+    "Vi bør også drøfte mulige felles løsninger med spesialisthelsetjenesten/andre kommuner/private/ideelle, der det er relevant."
+   ]
+  }
+ },
+ "own_sources": {
+  "ma-ny": {
+   "publisher": "Malvik kommune",
+   "title": "Budsjettet for 2027 og økonomiplanen for 2027–2030 er vedtatt, kommunens egen omtale av kommunestyrets vedtak 7. desember 2026",
+   "url": "https://www.malvik.kommune.no/2aaffa75-3c61-48fd-812b-955fd73a3330",
+   "read_on": "2026-12-30"
+  },
+  "ma-tall": {
+   "publisher": "Malvik kommune",
+   "title": "Handlings- og økonomiplan 2027–2030 med budsjett for 2027, vedtatt av kommunestyret 7. desember 2026: Hovedtallene",
+   "url": "https://pub.framsikt.net/2027/malvik/bm-2027-handlings_og_okonomiplan_2027_til_2030#/generic/summary/budsum",
+   "read_on": "2026-12-30"
+  },
+  "ma-for": {
+   "publisher": "Malvik kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag fra oktober 2026: Hovedtallene",
+   "url": "https://pub.framsikt.net/2027/malvik/bm-2027-hp27#/generic/summary/budsum",
+   "read_on": "2026-12-30"
+  },
+  "ma-opp": {
+   "publisher": "Malvik kommune",
+   "title": "Handlings- og økonomiplan 2027–2030 med budsjett for 2027, vedtatt av kommunestyret 7. desember 2026: Oppvekst og kultur",
+   "url": "https://pub.framsikt.net/2027/malvik/bm-2027-handlings_og_okonomiplan_2027_til_2030#/budsa/orgstructuremain/4",
+   "read_on": "2026-12-30"
+  },
+  "ma-hel": {
+   "publisher": "Malvik kommune",
+   "title": "Handlings- og økonomiplan 2027–2030 med budsjett for 2027, vedtatt av kommunestyret 7. desember 2026: Helse og velferd",
+   "url": "https://pub.framsikt.net/2027/malvik/bm-2027-handlings_og_okonomiplan_2027_til_2030#/budsa/orgstructuremain/5",
+   "read_on": "2026-12-30"
+  },
+  "ma-inv": {
+   "publisher": "Malvik kommune",
+   "title": "Handlings- og økonomiplan 2027–2030 med budsjett for 2027, vedtatt av kommunestyret 7. desember 2026: Investeringer",
+   "url": "https://pub.framsikt.net/2027/malvik/bm-2027-handlings_og_okonomiplan_2027_til_2030#/generic/summary/investmentplan",
+   "read_on": "2026-12-30"
+  },
+  "ma-rom": {
+   "publisher": "Malvik kommune",
+   "title": "Handlings- og økonomiplan 2027–2030 med budsjett for 2027, vedtatt av kommunestyret 7. desember 2026: Økonomisk handlingsrom",
+   "url": "https://pub.framsikt.net/2027/malvik/bm-2027-handlings_og_okonomiplan_2027_til_2030#/generic/summary/0e57c0a8-d02e-4a70-9711-f3a61a14c754-cn",
+   "read_on": "2026-12-30"
+  },
+  "ma-sam": {
+   "publisher": "Malvik kommune",
+   "title": "Handlings- og økonomiplan 2027–2030 med budsjett for 2027, vedtatt av kommunestyret 7. desember 2026: Samfunn",
+   "url": "https://pub.framsikt.net/2027/malvik/bm-2027-handlings_og_okonomiplan_2027_til_2030#/budsa/orgstructuremain/6",
+   "read_on": "2026-12-30"
+  },
+  "ma-svar": {
+   "publisher": "Malvik kommune",
+   "title": "Handlings- og økonomiplan 2027–2030 med budsjett for 2027, vedtatt av kommunestyret 7. desember 2026: Spørsmål om budsjettet og kommunedirektørens svar",
+   "url": "https://pub.framsikt.net/2027/malvik/bm-2027-handlings_og_okonomiplan_2027_til_2030#/generic/summary/introduction/1cf7f3a6-e959-435d-ad39-cf1d00b953b7-cn",
+   "read_on": "2026-12-30"
+  }
+ }
+}

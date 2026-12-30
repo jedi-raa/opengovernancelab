@@ -1,0 +1,482 @@
+{
+ "state": "unread",
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "rests_on": "council",
+ "headline": {
+  "kind": "analyse",
+  "text": "Høye kraftinntekter gir Selbu tid, men kommunen venter å mangle folk mer enn penger.",
+  "facts": [
+   "sarbar",
+   "videre",
+   "folk"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret vedtok budsjettet for 2027 den 14. desember 2026. Dagens tjenester føres i stor grad videre. Dragsten barnehage legges ned fra august 2027.",
+   "facts": [
+    "vedtak",
+    "videre",
+    "bhg"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, var {key:net_operating_result:2025} prosent av inntektene i 2025, mot {land:net_operating_result:2025} i landet. Det var minus de to årene før. Netto lånegjeld var {key:net_loan_debt:2025} prosent, mot {land:net_loan_debt:2025} i landet.",
+   "facts": [
+    "key:net_operating_result:2025",
+    "land:net_operating_result:2025",
+    "key:net_operating_result:2024",
+    "key:net_operating_result:2023",
+    "key:net_loan_debt:2025",
+    "land:net_loan_debt:2025"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere må avgjøre hva kraftpengene skal brukes til, hvordan eldre skal få hjelp når det er få å ansette, og hva kommunen skal tilby i Draksten etter barnehagen.",
+   "facts": [
+    "sarbar",
+    "fond",
+    "folk",
+    "bolig",
+    "hus",
+    "helsest"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Dragsten barnehage legges ned",
+   "when": "Fra august 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen begrunner nedleggelsen med færre barn. Kommunestyret vil ha forslag til ny bruk av huset innen 30. juni 2027.",
+    "facts": [
+     "bhg",
+     "hus"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "SSB venter {diff:1-5:2026:2030} færre barn fra 1 til 5 år i hele Selbu i 2030 enn i 2026. Familiene i Draksten trenger å vite hvor barna får plass.",
+    "facts": [
+     "diff:1-5:2026:2030",
+     "bhg"
+    ]
+   }
+  },
+  {
+   "title": "Tilsyn med private avløpsanlegg starter",
+   "when": "I løpet av 2027",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Flertallet av innbyggerne har eget avløpsanlegg. Anleggene skal rense godt nok innen 2032.",
+    "facts": [
+     "privat"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Mange husstander kan få en stor regning. De bør få vite tidlig om de kan koble seg til kommunalt avløp eller gå sammen om et anlegg.",
+    "facts": [
+     "privat"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-03",
+   "fact": {
+    "kind": "fakta",
+    "text": "Utvalget bak NOU 2026: 12 mener at små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg. Det anbefaler også å flytte legevakt til spesialisthelsetjenesten.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Selbu har legevakt og kommuneoverlege gjennom Værnesregionen. Dere kan svare med egne erfaringer om hva samarbeid løser, og hva det ikke løser.",
+    "facts": [
+     "vr",
+     "nou12"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Kravet til overskudd er senket, og planen når det likevel ikke hvert år",
+   "kind": "analyse",
+   "text": "Kommunestyret halverte målet for netto driftsresultat i november 2026. Etter planen blir resultatet likevel under målet i 2028 og 2029. Disposisjonsfondet, kommunens frie reserve, er over målet. Det er gjeldsgraden også, og dere har vedtatt å låne inntil litt over hundre millioner kroner i 2027.",
+   "facts": [
+    "regel-ny",
+    "regel-for",
+    "mal",
+    "lan"
+   ]
+  },
+  {
+   "title": "Budsjettet tåler dårlig at strømprisen faller",
+   "kind": "analyse",
+   "text": "Kommunen regner med en høyere kraftpris i 2027 enn den avtalte prisen i 2026, og en lavere pris fra 2028. Faller prisen mer mens renten er høy, svekkes økonomien fra to sider.",
+   "facts": [
+    "pris26",
+    "pris27",
+    "sarbar"
+   ]
+  },
+  {
+   "title": "Renseanlegget er forsinket, og rensekravet er ikke nådd for de fleste",
+   "kind": "analyse",
+   "text": "Det nye anlegget i Mebond var ventet i 2027, men er nå planlagt ferdig i 2028. I 2025 hørte langt de fleste av innbyggerne som er med i rensestatistikken, til anlegg som ikke oppfylte kravet. Avløpsgebyret var også høyere enn i landet.",
+   "facts": [
+    "mebond",
+    "mebond26",
+    "ikkerens",
+    "gebyr"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan skal eldre få hjelp når det er få å ansette?",
+   "when": "Når boligutredningen legges fram",
+   "why": {
+    "kind": "analyse",
+    "text": "SSB venter {diff:80+:2026:2040} flere innbyggere på 80 år og eldre i 2040 enn i 2026, og {diff:19-66:2026:2040} færre fra 19 til 66 år. Kommunen har høyt sykefravær i helse og omsorg og skriver at det blir krevende å begrense tilbudet.",
+    "facts": [
+     "diff:80+:2026:2040",
+     "diff:19-66:2026:2040",
+     "syk",
+     "grense"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bolig",
+     "title": "Bygg omsorgsboliger med tjenester, gjerne sammen med private",
+     "gives": "Kan la flere klare seg lenger selv og gi de ansatte mindre kjøring.",
+     "costs": "Krever penger og ansatte, og gjelden er alt over målet.",
+     "facts": [
+      "bolig",
+      "mal"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Ta i bruk mer digital hjelp og varsling hjemme",
+     "gives": "Kan spare turer og gi de ansatte mer tid til dem som trenger mye hjelp.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "tekno"
+     ]
+    },
+    {
+     "field": "Arbeidsliv",
+     "title": "Prøv nye vakter og ny fordeling av oppgaver",
+     "gives": "Kan gi flere hele stillinger og lavere sykefravær.",
+     "costs": "Det tar tid og krever at de ansatte er med.",
+     "facts": [
+      "torn",
+      "syk"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal dere gjøre med ekstra kraftpenger?",
+   "when": "I budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Det nye kraftfondet gjelder utbytte over budsjett fra energiverket. Vedtaket sier ikke at ekstra inntekter fra konsesjonskraft skal dit.",
+    "facts": [
+     "fond",
+     "sarbar"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "La kraftfondet også få ekstra inntekter fra konsesjonskraft",
+     "gives": "Kan dempe et fall i strømprisen.",
+     "costs": "Mindre penger til tjenester og veger nå.",
+     "facts": [
+      "fond",
+      "sarbar"
+     ]
+    },
+    {
+     "field": "Gjeld",
+     "title": "Bruk ekstra inntekter til å låne mindre",
+     "gives": "Kan gi lavere renteutgifter hvert år.",
+     "costs": "Pengene er bundet og kan ikke hentes fram i et dårlig år.",
+     "facts": [
+      "mal",
+      "sarbar"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal Selbu tilby i Draksten etter barnehagen?",
+   "when": "Innen 30. juni 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Dere legger ned barnehagen og ber samtidig om en rapport om en levende grend. De to sakene bør ses sammen.",
+    "facts": [
+     "bhg",
+     "grend"
+    ]
+   },
+   "options": [
+    {
+     "field": "Samarbeid",
+     "title": "Lag en fast avtale med Trondheim om tjenester til barna",
+     "gives": "Kan gi familiene kortere veg til helsestasjon.",
+     "costs": "Selbu må betale og styrer mindre selv.",
+     "facts": [
+      "helsest"
+     ]
+    },
+    {
+     "field": "Frivillighet",
+     "title": "La velforeningen få bruke huset, med en klar avtale om drift",
+     "gives": "Kan gi grenda et møtested.",
+     "costs": "Noen må ta ansvar for vedlikehold og utgifter.",
+     "facts": [
+      "hus"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Flere tabeller i budsjettdokumentet er bilder, så vi har ikke lest tallene for gjeld, investeringer og fond år for år. Kommunestyret ga også mer til veger, og resultatet i 2027 ble litt lavere enn i forslaget.",
+  "Vi har ikke funnet en egen rapport fra kommunen om hvordan 2026 ligger an.",
+  "Kommunen skriver at renseanleggene i stor grad oppfyller de nye kravene. Statistikken teller innbyggere, ikke anlegg, og viser et annet bilde for 2025.",
+  "Kommunens mål for gjeldsgrad regnes på en annen måte enn netto lånegjeld i statistikken."
+ ],
+ "own_facts": {
+  "vedtak": {
+   "source": "se-27",
+   "statement": "Kommunestyret vedtok handlingsplanen og budsjettet for 2027 den 14. desember 2026.",
+   "quotes": [
+    "Kommunestyrets behandling av sak 68/2026 i møte den 14.12.2026:",
+    "Kommunestyret vedtar formannskapets forslag til Handlingsplan 2027 – 2030 og budsjett for 2027 som fremlagt i denne saken, med de tillegg som framgår av vedtakets øvrige punkter."
+   ]
+  },
+  "videre": {
+   "source": "se-27",
+   "statement": "Dagens tjenester videreføres i stor grad. Høye strømpriser gir mer inntekt fra konsesjonskraft, mens renteutgiftene begrenser handlingsrommet.",
+   "quotes": [
+    "Dagens tjenestetilbud videreføres i stor grad.",
+    "Høye strømpriser styrker konsesjonskraftinntektene, mens økte renteutgifter begrenser handlingsrommet."
+   ]
+  },
+  "sarbar": {
+   "source": "se-27",
+   "statement": "Inntektene fra konsesjonskraft er ekstra høye for tiden. Hvis strømprisen faller mens renten er høy, svekkes økonomien fra to sider, og det er vanskelig å håndtere uten fond eller kutt.",
+   "quotes": [
+    "Inntektene fra konsesjonskraft er for tiden ekstra høye og styrker Selbus økonomiske handlingsrom.",
+    "Da vil høye renteutgifter og reduserte konsesjonskraftinntekter svekke handlingsrommet fra to sider.",
+    "Små driftsmarginer gjør en slik utvikling vanskelig å håndtere uten fondsbruk eller utgiftskutt."
+   ]
+  },
+  "pris27": {
+   "source": "se-27",
+   "statement": "Handlingsplanen regner med en pris på konsesjonskraft som er høyere i 2027 enn i årene 2028 til 2030.",
+   "quotes": [
+    "2027: 65 øre/kWh årene 2028-2030: 60 øre/kWh"
+   ]
+  },
+  "pris26": {
+   "source": "se-26",
+   "statement": "I budsjettet for 2026 var konsesjonskraften solgt til en avtalt pris som var lavere enn prisen kommunen regner med for 2027.",
+   "quotes": [
+    "Det er inngått avtale med Selbu Energiverks AS om at Selbu Energiverk kjøper Selbu kommunes konsesjonskraft til en avtalt pris på 48,50 øre pr kwh."
+   ]
+  },
+  "fond": {
+   "source": "se-27",
+   "statement": "Kommunestyret oppretter et kraftfond for utbytte fra energiverket som er høyere enn budsjettert.",
+   "quotes": [
+    "Det opprettes ett utbyttefond/kraftfond der et eventuelt overskytende utbytte fra SEV i forhold til budsjett plasseres.",
+    "Fondet kan benyttes i de år utbytte ikke oppnår Selbu kommunes mål i budsjett."
+   ]
+  },
+  "regel-ny": {
+   "source": "se-regl",
+   "statement": "Kommunestyret vedtok 2. november 2026 at netto driftsresultat skal være én prosent av brutto driftsinntekter.",
+   "quotes": [
+    "Kommunestyrets vedtak 02.11.2026 Handlingsregler for økonomisk bærekraft - Selbu kommune",
+    "Netto driftsresultat: 1 % av brutto driftsinntekter"
+   ]
+  },
+  "regel-for": {
+   "source": "se-26",
+   "statement": "Handlingsregelen i planen for 2026 var et netto driftsresultat på to prosent av brutto driftsinntekter. Planen nådde den ikke.",
+   "quotes": [
+    "økonomiplanperiode oppfylles ikke handlingsregel om et netto driftsresultat på 2% av brutto driftsinntekter."
+   ]
+  },
+  "mal": {
+   "source": "se-27",
+   "statement": "Netto driftsresultat når kommunens mål i 2027 og 2030, men ikke i 2028 og 2029. Gjeldsgraden ligger noe over målet i hele perioden, mens disposisjonsfondet ligger over målet.",
+   "quotes": [
+    "Netto driftsresultat når målet på 1 % i 2027 og 2030, men er lavere i 2028 og 2029.",
+    "Netto gjeldsgrad ligger noe over målet på 80 % i hele perioden.",
+    "Disposisjonsfondet ligger over målet på 8 % gjennom hele perioden og gir en tilfredsstillende buffer."
+   ]
+  },
+  "lan": {
+   "source": "se-27",
+   "statement": "Kommunestyret vedtok å låne inntil litt over hundre millioner kroner til egne investeringer i 2027.",
+   "quotes": [
+    "Et låneopptak til egne investeringer (Kommuneloven §14-15) for 2027 på inntil 103,259 mill. kr."
+   ]
+  },
+  "bhg": {
+   "source": "se-27",
+   "statement": "Dragsten barnehage legges ned fra august 2027, etter vedtak i kommunestyret. Kommunen begrunner det med færre barn.",
+   "quotes": [
+    "Dragsten barnehage avvikles fra august 2027, etter vedtak i kommunestyret.",
+    "Nedleggelsen er et viktig tiltak for å tilpasse barnehagestrukturen til redusert barnetall og bidra til en mer bærekraftig ressursutnyttelse, samtidig som kommunen opprettholder full barnehagedekning og et godt barnehagetilbud."
+   ]
+  },
+  "hus": {
+   "source": "se-27",
+   "statement": "Kommunestyret vil ha forslag til bruk av barnehagebygget og flerbrukshuset i Draksten innen 30. juni 2027, etter dialog med velforeningen.",
+   "quotes": [
+    "Kommunestyret ber kommunedirektøren gå i dialog med Draksten Velforening for en prosess rundt videre fremtid for barnehagebygget og Flerbrukshuset i Draksten.",
+    "Kommunedirektøren bes komme tilbake til kommunestyret med forslag til fremtidig bruk av huset innen 30.06.27."
+   ]
+  },
+  "helsest": {
+   "source": "se-27",
+   "statement": "Kommunen skal finne en løsning for helsestasjon for barn i Draksten, i dialog med Trondheim kommune.",
+   "quotes": [
+    "For å sikre at alle barn i Selbu har et likeverdig og godt helsemessig oppfølgingstilbud skal administrasjonen få på plass en løsning som dekker behov for helsestasjon for barn i Draksten.",
+    "Dette innebærer en dialog med Trondheim kommune for å vurdere løsninger for fremtidig drift."
+   ]
+  },
+  "grend": {
+   "source": "se-27",
+   "statement": "Kommunestyret vil ha en rapport i løpet av 2027 om hvordan Draksten kan være en levende grend.",
+   "quotes": [
+    "Det påbegynnes derfor et arbeid for å kartlegge hvordan man også i Draksten kan opprettholde ei levende grend med ønsket samfunnsutvikling inn i fremtiden.",
+    "Det fremlegges til kommunestyret en rapport på arbeidet i løpet av 2027."
+   ]
+  },
+  "folk": {
+   "source": "se-27",
+   "statement": "Kommunen mener at mangel på arbeidskraft på sikt blir en større utfordring enn økonomien.",
+   "quotes": [
+    "Alle tiltak som kan utsette behovet for mer personell må prioriteres, da mangel på arbeidskraft på sikt vil være en større utfordring enn økonomisk handlingsrom."
+   ]
+  },
+  "syk": {
+   "source": "se-27",
+   "statement": "Helse og omsorg har hatt høyt sykefravær i flere år.",
+   "quotes": [
+    "Et høyt sykefravær problematiserer mangelen på arbeidskraft ytterligere, og sektor HO har over flere år hatt et høyt sykefravær."
+   ]
+  },
+  "grense": {
+   "source": "se-27",
+   "statement": "Kommunen skriver at det blir krevende å begrense tilbudet til pasienter og brukere i årene som kommer. Nye tjenestebeskrivelser skal opp til politisk behandling.",
+   "quotes": [
+    "Prioriteringer må være forankret i hele organisasjonen, og det blir krevende i årene som kommer å begrense tilbudet til pasientene og brukerne.",
+    "Oppdaterte tjenestebeskrivelser skal legges frem for politisk behandling."
+   ]
+  },
+  "bolig": {
+   "source": "se-27",
+   "statement": "Kommunen utreder boligbehovet fram mot 2040, også omsorgsboliger med mulighet for tjenester hele døgnet og samarbeid med private.",
+   "quotes": [
+    "Det er påstartet et arbeid med å utrede boligbehov fram mot 2040.",
+    "Her er det viktig å vurdere effekter for kommunen ved etablering av omsorgsboliger med mulighet for døgntjenester.",
+    "Det skal arbeides videre med å avklare behov og planlegge lokalisering, dimensjonering, finansiering og driftsmessige konsekvenser, herunder muligheter for samarbeid med private aktører og bruk av statlige finansierings- og tilskuddsordninger."
+   ]
+  },
+  "tekno": {
+   "source": "se-27",
+   "statement": "Kommunen vil bruke teknologi for å utnytte arbeidskraften bedre og holde kvaliteten oppe.",
+   "quotes": [
+    "Bruk av teknologi for å utvikle tjenestetilbudet vil være et vesentlig bidrag for å utnytte personellressursene på en slik måte at kvaliteten på tjenestene opprettholdes."
+   ]
+  },
+  "torn": {
+   "source": "se-27",
+   "statement": "Selbu er med i KS-programmet Tørn, som prøver ny fordeling av oppgaver og nye arbeidstidsordninger.",
+   "quotes": [
+    "Selbu kommune deltar i programmet for å møte framtidige utfordringer knyttet til rekruttering, kompetanse og tjenestekvalitet.",
+    "Målet er å finne nye løsninger for oppgavedeling og arbeidstidsordninger der kompetansen brukes på riktig sted til riktig tid."
+   ]
+  },
+  "vr": {
+   "source": "se-27",
+   "statement": "Selbu betaler for legevakt og kommuneoverlege gjennom samarbeidet i Værnesregionen.",
+   "quotes": [
+    "04 Værnesregionen 723 VR Legevakt 2 716 000 2 837 000",
+    "04 Værnesregionen 731 VR Kommuneoverlege 698 000 721 000"
+   ]
+  },
+  "mebond": {
+   "source": "se-27",
+   "statement": "Mebond renseanlegg må erstattes. Nytt anlegg planlegges ferdig i 2028, og nytt anlegg i Dragsten ventes samme år.",
+   "quotes": [
+    "Mebond renseanlegg må erstattes som følge av alder, økt belastning og strengere rensekrav, og nytt anlegg planlegges ferdigstilt i 2028.",
+    "Dragsten renseanlegg tilfredsstiller ikke dagens rensekrav, og nytt anlegg forventes ferdigstilt i 2028."
+   ]
+  },
+  "mebond26": {
+   "source": "se-26",
+   "statement": "I planen for 2026 var det nye anlegget i Mebond ventet ferdig i 2027.",
+   "quotes": [
+    "Mebond renseanlegg har nådd slutten av sin levetid, og et nytt anlegg er under planlegging med forventet ferdigstillelse i 2027."
+   ]
+  },
+  "privat": {
+   "source": "se-27",
+   "statement": "Flertallet av innbyggerne har private avløpsanlegg, som skal rense godt nok innen 2032. Kommunen starter tilsyn i 2027.",
+   "quotes": [
+    "Om lag 65 % av innbyggerne i Selbu har private avløpsanlegg.",
+    "Alt spredt avløp skal ha tilfredsstillende renseløsninger innen 2032 for å redusere forurensning av kommunens vannmiljø.",
+    "Kommunen vil starte tilsyn med private avløpsanlegg i 2027."
+   ]
+  }
+ },
+ "own_sources": {
+  "se-27": {
+   "publisher": "Selbu kommune",
+   "title": "Handlingsplan 2027–2030 og budsjett 2027, kommunestyrets vedtak 14. desember 2026",
+   "url": "https://www.selbu.kommune.no/_f/p6/i60533154-8139-4641-925e-33abc3c6e213/handlingsplan-2027-2030-budsjett-2027-kommunestyrets-vedtak-14122026.pdf",
+   "read_on": "2026-12-30"
+  },
+  "se-26": {
+   "publisher": "Selbu kommune",
+   "title": "Handlingsplan 2026–2029 med budsjett 2026, kommunestyrets vedtak 15. desember 2025",
+   "url": "https://www.selbu.kommune.no/_f/p6/i688a6443-32bd-486b-ada9-c470fbe68045/handlingsplan-2026-2029-med-budsjett-2026-kommunestyrets-vedtak-151225.pdf",
+   "read_on": "2026-12-30"
+  },
+  "se-regl": {
+   "publisher": "Selbu kommune",
+   "title": "Økonomireglement, oppdatert 2. november 2026",
+   "url": "https://www.selbu.kommune.no/_f/p6/id73f227d-80d2-4172-9068-aaa47fa01ec5/selbu-kommunes-okonomireglement-ks-vedtak-13112023-oppdatert-02112026.pdf",
+   "read_on": "2026-12-30"
+  }
+ }
+}
