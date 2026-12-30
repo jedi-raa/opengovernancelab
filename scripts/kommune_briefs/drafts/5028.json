@@ -1,0 +1,526 @@
+{
+ "state": "unread",
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "kommunedirektørens forslag og formannskapets innstilling til budsjett for 2027",
+  "dated": "2026-12-01"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Melhus bygger for flere eldre, men gjelden vokser og pengene til drift er knappe.",
+  "facts": [
+   "me-bygg",
+   "me-gjeld",
+   "me-uttak"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunedirektøren foreslo innsparinger i alle sektorer i 2027 og høyere eiendomsskatt. Formannskapets flertall vil skjerme skoler og barnehager for det største kuttet der.",
+   "facts": [
+    "me-tiltak",
+    "me-skatt",
+    "me-flertall"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "SSB viser en netto lånegjeld på {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet. Kommunens eget tak er lavere enn begge deler, og forslaget øker avstanden til taket.",
+   "facts": [
+    "key:net_loan_debt:2025",
+    "land:net_loan_debt:2025",
+    "me-tak",
+    "me-gjeld"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere må avgjøre hvor mye som kan bygges, og hvor ansatte og penger til driften skal komme fra. Skolestrukturen er en del av svaret.",
+   "facts": [
+    "me-gjeld",
+    "me-personell",
+    "me-struktur"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Kuttet i skoler og barnehager kan falle bort",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo å redusere rammen til skoler og barnehager. Flertallet i formannskapet, Ap, Sp, KrF og SV, foreslo før møtet 15. desember å droppe kuttet.",
+    "facts": [
+     "me-kutt",
+     "me-flertall"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Flertallet regner samtidig med mer penger fra staten. Men SSB venter {diff:6-15:2026:2030} færre barn fra 6 til 15 år i 2030, så spørsmålet kan komme tilbake.",
+    "facts": [
+     "me-ramme",
+     "diff:6-15:2026:2030"
+    ]
+   }
+  },
+  {
+   "title": "Helse og omsorg skal klare natten med mindre",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Forslaget sparer på nattjenester, dagteam og avlastning. Det ambulante sykepleierteamet skal samtidig gå fra natt til hele døgnet.",
+    "facts": [
+     "me-natt",
+     "me-ambulant"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunen skriver selv at lavere bemanning og flere behov gjør driften mer sårbar. Eldre og pårørende kan merke det først på avlastning og om natten.",
+    "facts": [
+     "me-saarbar",
+     "me-natt"
+    ]
+   }
+  },
+  {
+   "title": "Avtalen om Sørtun bofellesskap varer et halvt år",
+   "when": "April 2027",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Et privat selskap driver Sørtun i seks måneder fra 26. oktober 2026. Et tilsyn hadde avdekket lovbrudd om bruk av tvang og makt.",
+    "facts": [
+     "me-sortun",
+     "me-tilsyn"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Dere må velge en løsning før avtalen går ut. Merutgiftene var ikke kjent da avtalen ble inngått, og kan komme på toppen av budsjettet.",
+    "facts": [
+     "me-sortun",
+     "me-merutgift"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Dere bygger for flere eldre, men kan mangle ansatte",
+   "kind": "analyse",
+   "text": "Forslaget har nytt eldresenter på Flå og flere sykehjemsrom på Buen. SSB venter {diff:80+:2026:2030} flere innbyggere på 80 år og eldre i 2030. Samtidig skriver kommunen at den ikke får bemanningen til å vokse i takt med behovet. Nye rom hjelper lite uten folk til å drive dem.",
+   "facts": [
+    "me-bygg",
+    "me-buen",
+    "diff:80+:2026:2030",
+    "me-personell"
+   ]
+  },
+  {
+   "title": "Rentene kan spise det dere sparer",
+   "kind": "analyse",
+   "text": "Ett prosentpoeng høyere rente koster nesten like mye i året som alle innsparingene i helse og omsorg i 2027. Kommunen betalte {key:net_interest:2025} prosent av inntektene i netto renter i 2025, mot {land:net_interest:2025} i landet.",
+   "facts": [
+    "me-rente",
+    "me-uttak",
+    "key:net_interest:2025",
+    "land:net_interest:2025"
+   ]
+  },
+  {
+   "title": "Høyt gebyr, men rensingen holdt ikke kravet i 2025",
+   "kind": "analyse",
+   "text": "Gebyret for avløp er høyere enn i landet. Likevel bor de fleste på anlegg der rensekravet ikke var oppfylt i 2025. I september 2026 ble renseanlegget på Ler lagt ned, og avløpet sendes nå til Trondheim. Nye EU-krav kan gi flere utgifter.",
+   "facts": [
+    "gebyr",
+    "ikkerens",
+    "me-ler",
+    "avlop"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvor mye skal dere bygge når gjelden er så høy?",
+   "when": "Før neste økonomiplan, høsten 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen er over eget gjeldstak i hele planen. Flå eldresenter er et stort prosjekt, og de tyngste årene for det er 2028 og 2029.",
+    "facts": [
+     "me-gjeld",
+     "me-tak",
+     "me-flaa"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Sett et årlig tak for nye lån, og la prosjektene konkurrere",
+     "gives": "Kan gi lavere renter og mer til tjenestene.",
+     "costs": "Noen prosjekter må vente, og byggene kan bli dyrere.",
+     "facts": [
+      "me-gjeld",
+      "me-frigjor"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Del Flå eldresenter i trinn, og bygg etter behov",
+     "gives": "Kan spre lånene og gi tid til å skaffe ansatte.",
+     "costs": "Flere byggetrinn kan koste mer til sammen, og noen eldre må vente.",
+     "facts": [
+      "me-flaa",
+      "me-personell"
+     ]
+    },
+    {
+     "field": "Skatt",
+     "title": "Hold på høyere eiendomsskatt, og bruk den til å låne mindre",
+     "gives": "Kan bremse gjelden uten nye kutt.",
+     "costs": "Husstander og bedrifter betaler mer.",
+     "facts": [
+      "me-skatt"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal eldre få trygg hjelp hele døgnet?",
+   "when": "Våren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "SSB venter {pop:80+:2040} innbyggere på 80 år og eldre i 2040, mot {pop:80+:2026} i 2026. Tilgangen på fagfolk begrenser alt hvor mye bemanningen kan øke.",
+    "facts": [
+     "pop:80+:2040",
+     "pop:80+:2026",
+     "me-personell"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Bruk digitalt tilsyn og varsling der tilsynsturer kan erstattes",
+     "gives": "Kan gi bedre nattesøvn og tid til dem som trenger besøk.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "me-tek"
+     ]
+    },
+    {
+     "field": "Organisering",
+     "title": "La det ambulante teamet dekke flere tjenester før nattvakter tas bort",
+     "gives": "Kan gi sykepleier raskere der det trengs.",
+     "costs": "Lange avstander og samtidige hendelser gjør teamet sårbart.",
+     "facts": [
+      "me-ambulant",
+      "me-saarbar"
+     ]
+    },
+    {
+     "field": "Pårørende",
+     "title": "Behold mer avlastning, og spar et annet sted",
+     "gives": "Kan gjøre at flere pårørende orker lenger.",
+     "costs": "Kuttet må tas i en annen tjeneste.",
+     "facts": [
+      "me-avlast"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvilke skoler og barnehager skal dere ha framover?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. Arbeidet med strukturen skal gjennomføres i den nærmeste tiden.",
+    "facts": [
+     "pop:6-15:2030",
+     "pop:6-15:2026",
+     "me-struktur"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skole",
+     "title": "Behold dagens skoler, og del lærere og fagmiljø mellom dem",
+     "gives": "Kan ta vare på nærskolen og bygdene.",
+     "costs": "Små skoler blir dyrere per elev når tallet på elever faller.",
+     "facts": [
+      "me-elever"
+     ]
+    },
+    {
+     "field": "Eiendom",
+     "title": "Samle elever i færre bygg der plassen finnes",
+     "gives": "Kan frigjøre penger til omsorg og vedlikehold.",
+     "costs": "Lengre skolevei, og tomme bygg må brukes eller selges.",
+     "facts": [
+      "me-struktur",
+      "me-elever"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kommunestyret skulle behandle saken 15. desember 2026. Vi fant ikke vedtaket, bare forslagene før møtet.",
+  "Kommunens egne tekster spriker om når resultatmålet nås. Innledningen sier 2029, men en tabell viser et lavere resultat også i 2030.",
+  "Det er ikke kjent hva Sørtun koster, eller hvem som skal drive tilbudet etter april 2027.",
+  "Tallene om rensing er fra 2025, før anlegget på Ler ble lagt ned."
+ ],
+ "own_sources": {
+  "s-ord": {
+   "publisher": "Melhus kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: kommunedirektøren har ordet",
+   "url": "https://pub.framsikt.net/2027/melhus/bm-2027-hop#/generic/summary/introduction/88505815-60bd-4809-8686-1e5c4b32235f-cn",
+   "read_on": "2026-12-30"
+  },
+  "s-utv": {
+   "publisher": "Melhus kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: økonomisk utvikling i planperioden",
+   "url": "https://pub.framsikt.net/2027/melhus/bm-2027-hop#/generic/summary/prfrev",
+   "read_on": "2026-12-30"
+  },
+  "s-ramme": {
+   "publisher": "Melhus kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: utfordringer og prioriteringer",
+   "url": "https://pub.framsikt.net/2027/melhus/bm-2027-hop#/generic/summary/b4720e5c-d337-4932-b8f0-bd27581ec014-cn",
+   "read_on": "2026-12-30"
+  },
+  "s-inv": {
+   "publisher": "Melhus kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: investeringer",
+   "url": "https://pub.framsikt.net/2027/melhus/bm-2027-hop#/generic/summary/investmentplan",
+   "read_on": "2026-12-30"
+  },
+  "s-helse": {
+   "publisher": "Melhus kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: helse og velferd",
+   "url": "https://pub.framsikt.net/2027/melhus/bm-2027-hop#/budsa/orgstructuremain/13",
+   "read_on": "2026-12-30"
+  },
+  "s-opp": {
+   "publisher": "Melhus kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: oppvekst og kultur",
+   "url": "https://pub.framsikt.net/2027/melhus/bm-2027-hop#/budsa/orgstructuremain/12",
+   "read_on": "2026-12-30"
+  },
+  "s-flertall": {
+   "publisher": "Melhus kommune",
+   "title": "Forslag fra flertallet, Ap, Sp, KrF og SV, revidert til 15. desember 2026",
+   "url": "https://apppublishframsikt-staging.azurewebsites.net/2027/melhus/d56a9af5-f8c2-4b1c-afbf-c85be8777f3a/ps-2027-flertallet_-_ap,_sp,_krf_og_sv_-_revidert_til_151/#/polsim/politicalsimulation/",
+   "read_on": "2026-12-30"
+  },
+  "s-sortun": {
+   "publisher": "Melhus kommune",
+   "title": "Helse- og omsorgsselskap overtar driften av Sørtun bofellesskap",
+   "url": "https://www.melhus.kommune.no/alle-nyheter/nyheter/2026-10-22-helse--og-omsorgsselskap-overtar-driften-av-sortun-bofellesskap",
+   "read_on": "2026-12-30"
+  },
+  "s-avlast": {
+   "publisher": "Melhus kommune",
+   "title": "Endrer tilbud om avlastning for eldre",
+   "url": "https://www.melhus.kommune.no/alle-nyheter/nyheter/2026-11-05-endrer-tilbud-om-avlastning-for-eldre",
+   "read_on": "2026-12-30"
+  },
+  "s-ler": {
+   "publisher": "Melhus kommune",
+   "title": "Renseanlegget på Ler lagt ned, nå sender vi avløpsvannet til Trondheim",
+   "url": "https://www.melhus.kommune.no/alle-nyheter/nyheter/2026-09-18-renseanlegget-pa-ler-lagt-ned-na-sender-vi-avlopsvannet-til-trondheim",
+   "read_on": "2026-12-30"
+  }
+ },
+ "own_facts": {
+  "me-tiltak": {
+   "source": "s-ord",
+   "statement": "Kommunedirektøren foreslo over tjue innsparingstiltak fordelt på alle sektorer, og nesten like mange tiltak som øker budsjettene.",
+   "quotes": [
+    "foreslår vi 25 innsparingstiltak fordelt på alle sektorer og 22 tiltak som øker budsjettene."
+   ]
+  },
+  "me-skatt": {
+   "source": "s-ord",
+   "statement": "Kommunedirektøren foreslo å øke eiendomsskatten både for boliger og næringseiendommer.",
+   "quotes": [
+    "Likevel foreslår jeg å øke satsen fra 1,5 til 2 promille for privatboliger og fra 4,3 til 4,8 promille for næringseiendommer."
+   ]
+  },
+  "me-gjeld": {
+   "source": "s-ord",
+   "statement": "Gjeldsgraden øker i forslaget, og avstanden til kommunens eget mål blir større.",
+   "quotes": [
+    "Gjeldsgraden vil derimot øke, og avstanden til målet vil bli større i årene som kommer."
+   ]
+  },
+  "me-tak": {
+   "source": "s-utv",
+   "statement": "Kommunens egen regel er at netto lånegjeld skal være under åtti prosent av driftsinntektene. Gjelden ligger betydelig over i hele planperioden.",
+   "quotes": [
+    "Målet er at gjeldsgraden skal være under 80 prosent.",
+    "Kommunen vil dermed ligge betydelig over handlingsregelen gjennom hele planperioden, noe som understreker behovet for å begrense nye låneopptak."
+   ]
+  },
+  "me-frigjor": {
+   "source": "s-ord",
+   "statement": "Hadde gjelden vært på nivå med regelen, ville lavere renter og avdrag gitt titalls millioner kroner mer til tjenestene i 2027.",
+   "quotes": [
+    "Dersom gjeldsgraden i 2027 hadde vært på nivå med handlingsregelens måltall, ville lavere rente- og avdragsutgifter isolert sett gitt om lag 35-45 millioner kroner mer til tjenestene."
+   ]
+  },
+  "me-rente": {
+   "source": "s-utv",
+   "statement": "Ett prosentpoeng høyere rente vil øke de årlige netto renteutgiftene med nesten femten millioner kroner.",
+   "quotes": [
+    "En renteøkning på ett prosentpoeng, for eksempel fra 4 til 5 prosent, vil isolert sett øke de årlige netto renteutgiftene med om lag 14,8 millioner kroner"
+   ]
+  },
+  "me-struktur": {
+   "source": "s-ramme",
+   "statement": "Arbeidet med strukturen i oppvekstsektoren skal gjennomføres i den nærmeste tiden, med sterk politisk forankring.",
+   "quotes": [
+    "I den nærmeste tiden skal det gjennomføres et arbeid med tjenestestrukturen i oppvekstsektoren, med sterk politisk forankring."
+   ]
+  },
+  "me-elever": {
+   "source": "s-ramme",
+   "statement": "Kommunen venter at færre elever gir mindre behov for ressurser i grunnskolen.",
+   "quotes": [
+    "nedgang i elevtallet vil redusere ressursbehovet i grunnskolen"
+   ]
+  },
+  "me-bygg": {
+   "source": "s-inv",
+   "statement": "Horg, Flå og Buen er en storstilt prioritering av eldreomsorgen i investeringsplanen.",
+   "quotes": [
+    "Både opprettholdelsen av Horg sykehjem, opprustingen av omsorgsboligene på Horg, nytt Flå eldresenter og ombyggingen av omsorgsboliger til institusjonsplasser ved Buen representerer en storstilt prioritering mot eldreomsorgen."
+   ]
+  },
+  "me-flaa": {
+   "source": "s-inv",
+   "statement": "Nytt Flå eldresenter er lagt inn med nesten tre hundre millioner kroner. Det meste kommer i 2028 og 2029.",
+   "quotes": [
+    "| 0 | 296 375 | 6 000 | 100 000 | 190 375 | 0 | 296 375"
+   ]
+  },
+  "me-buen": {
+   "source": "s-inv",
+   "statement": "Seksten omsorgsboliger ved Buen skal bygges om til tretti sykehjemsrom. Pengene er lagt inn i 2029 og 2030.",
+   "quotes": [
+    "MP-130 | Ombygging Buen, 16 omsorgsboliger ombygges til 30 sykehjemsromLenke åpnes i Sprettoppvindu | 0 | 15 000 | 0 | 0 | 1 000 | 14 000 | 15 000"
+   ]
+  },
+  "me-uttak": {
+   "source": "s-helse",
+   "statement": "Innsparingstiltakene i helse og velferd er på til sammen nesten seksten millioner kroner i 2027.",
+   "quotes": [
+    "Sum Innsparingstiltak | -15 949 | -17 116 | -17 116 | -17 116"
+   ]
+  },
+  "me-natt": {
+   "source": "s-helse",
+   "statement": "Forslaget sparer på nattjenester, avlastning for eldre og bemanning gjennom et ambulant dagteam hvert år i 2027–2030.",
+   "quotes": [
+    "Endring i organisering avlastning for eldreLenke åpnes i sprettoppvindu | -2 100 | -2 100 | -2 100 | -2 100",
+    "Mer effektiv organisering av nattjenesteneLenke åpnes i sprettoppvindu | -4 375 | -4 375 | -4 375 | -4 375",
+    "Redusert bemanning gjennom ambulant dagteamLenke åpnes i sprettoppvindu | -2 875 | -2 875 | -2 875 | -2 875"
+   ]
+  },
+  "me-ambulant": {
+   "source": "s-helse",
+   "statement": "Det ambulante sykepleierteamet på natt skal bli en tjeneste hele døgnet.",
+   "quotes": [
+    "Det ambulante sykepleierteamet på natt videreutvikles til en døgnkontinuerlig tjeneste."
+   ]
+  },
+  "me-saarbar": {
+   "source": "s-helse",
+   "statement": "Lavere bemanning og økte behov gjør driften mer sårbar, skriver kommunen.",
+   "quotes": [
+    "Samlet gjør lavere bemanning og økte tjenestebehov driften mer sårbar."
+   ]
+  },
+  "me-personell": {
+   "source": "s-helse",
+   "statement": "Mangel på kvalifisert personell og stramme rammer begrenser hvor mye bemanningen kan øke i takt med behovene.",
+   "quotes": [
+    "Tilgangen på kvalifisert personell og stramme økonomiske rammer begrenser muligheten til å øke bemanningen i takt med behovene."
+   ]
+  },
+  "me-tek": {
+   "source": "s-helse",
+   "statement": "Et team for velferdsteknologi skal hjelpe tjenestene med å ta teknologi systematisk i bruk.",
+   "quotes": [
+    "Velferdsteknologisk team skal støtte tjenestene i systematisk bruk av teknologi og bidra til å møte økte behov innenfor eksisterende ressurser."
+   ]
+  },
+  "me-kutt": {
+   "source": "s-opp",
+   "statement": "Kommunedirektøren foreslo å redusere rammen til skoler og barnehager hvert år i 2027–2030.",
+   "quotes": [
+    "Redusere budsjettrammen til skoler og barnehagerLenke åpnes i sprettoppvindu | -2 750 | -2 750 | -2 750 | -2 750"
+   ]
+  },
+  "me-flertall": {
+   "source": "s-flertall",
+   "statement": "Flertallet i formannskapet, Ap, Sp, KrF og SV, foreslo før kommunestyremøtet å ta bort kuttet i rammen til skoler og barnehager.",
+   "quotes": [
+    "Redusere budsjettrammen til skoler og barnehager Lenke åpnes i sprettoppvindu -2 750 2 750 0"
+   ]
+  },
+  "me-ramme": {
+   "source": "s-flertall",
+   "statement": "Flertallets forslag regner med mer i rammetilskudd fra staten enn kommunedirektørens forslag gjorde.",
+   "quotes": [
+    "Rammetilskudd -794 854 -6 748 -801 602"
+   ]
+  },
+  "me-sortun": {
+   "source": "s-sortun",
+   "statement": "Et privat helse- og omsorgsselskap driver Sørtun bofellesskap i seks måneder fra 26. oktober 2026.",
+   "quotes": [
+    "Melhus kommune har inngått avtale om drift av Sørtun bofellesskap i seks måneder"
+   ]
+  },
+  "me-tilsyn": {
+   "source": "s-sortun",
+   "statement": "Et tilsyn avdekket flere lovbrudd knyttet til bruk av tvang og makt på Sørtun.",
+   "quotes": [
+    "Et nylig tilsyn avdekket også flere lovbrudd knyttet til bruk av tvang og makt."
+   ]
+  },
+  "me-merutgift": {
+   "source": "s-sortun",
+   "statement": "De samlede merutgiftene var ikke kjent i oktober 2026. Koster driften mer enn rammen, får kommunestyret en sak.",
+   "quotes": [
+    "De samlede merutgiftene kjenner vi ikke ennå. Dersom driften av Sørtun krever midler utover sektorens vedtatte budsjettramme, vil vi legge fram en sak for kommunestyret om kostnadene og finansieringen"
+   ]
+  },
+  "me-avlast": {
+   "source": "s-avlast",
+   "statement": "Kommunedirektøren foreslo å redusere tilbudet om avlastning for eldre til fem dager i uka.",
+   "quotes": [
+    "I budsjettet for 2027 foreslår kommunedirektøren å redusere tilbudet til fem dager i uka."
+   ]
+  },
+  "me-ler": {
+   "source": "s-ler",
+   "statement": "Renseanlegget på Ler ble tatt ut av drift i september 2026. Avløpet derfra ledes nå til Trondheim.",
+   "quotes": [
+    "Med tilkoblingen som ble gjennomført 16. september er avløpsvannet fra Ler nå en del av det regionale avløpssystemet som leder spillvann videre til Trondheim for rensing."
+   ]
+  }
+ }
+}

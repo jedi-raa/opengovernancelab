@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "written_on": "2026-12-30",
  "generated_by": {
   "model": "Claude Opus",
@@ -12,7 +12,7 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Osen vil dekke driften i 2027 med sparepenger, mens havbrukspengene ble lavere enn ventet.",
+  "text": "Underskuddet i Osen i 2027 er foreslått dekket med sparepenger. Havbrukspengene svinger.",
   "facts": [
    "o-minus",
    "o-havbruk"
@@ -21,7 +21,7 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "Budsjettforslaget for 2027 har et netto driftsresultat på nær ni millioner kroner under null. Det er det som er igjen når drift, renter og avdrag er betalt. Forslaget dekkes med oppsparte midler.",
+   "text": "Budsjettforslaget for 2027 har et netto driftsresultat på nær ni millioner kroner under null. Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Underskuddet dekkes med oppsparte midler.",
    "facts": [
     "o-minus"
    ]
@@ -52,7 +52,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Formannskapet foreslo praktisk hjelp i hjemmet hver tredje uke i stedet for annenhver. Barnehage og SFO skal etter forslaget holde stengt fire uker i juli.",
+    "text": "Formannskapet foreslo praktisk hjelp i hjemmet hver tredje uke i stedet for annenhver. Barnehage og SFO skal etter forslaget holde stengt fire uker i juli, mot to uker før.",
     "facts": [
      "o-hjelp",
      "o-sommer"
@@ -74,19 +74,19 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Formannskapet foreslo å beholde satsen på tre promille og heve takstene med ti prosent. Kommunedirektøren ville øke satsen til fire promille. Fast eiendom skal etter forslaget takseres på nytt i 2027, med virkning fra 2028.",
-    "facts": [
-     "o-skatt",
-     "o-takst"
-    ]
-   },
-   "here": {
-    "kind": "analyse",
-    "text": "Huseiere kan få en ny regning i to omganger: først høyere takst, så ny taksering. Si tidlig hva pengene skal brukes til.",
+    "text": "Formannskapet foreslo å beholde satsen på tre promille og heve takstene med ti prosent. Kommunedirektøren ville øke satsen til fire promille. Fast eiendom skal etter forslaget takseres på nytt i 2027, med virkning fra 2028. Alle pengene fra skatten i 2027 og 2028 skal etter forslaget gå til omstilling.",
     "facts": [
      "o-skatt",
      "o-takst",
      "o-skattbruk"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Huseiere kan få endret skatt i to omganger: først høyere takst, så ny taksering.",
+    "facts": [
+     "o-skatt",
+     "o-takst"
     ]
    }
   },
@@ -115,7 +115,7 @@
  ],
  "patterns": [
   {
-   "title": "Ny næring trenger boliger, men boligpenger er foreslått tatt ut",
+   "title": "Samarbeid om boliger, men boligpenger er foreslått tatt ut",
    "kind": "analyse",
    "text": "Selskapet Ode fikk i oktober 2026 tillatelse til torskeoppdrett ved Haraflesan. Kommunen og selskapet samarbeider blant annet om boliger. Formannskapet foreslo å ta ut pengene til tilrettelegging av boliger i 2027.",
    "facts": [
@@ -136,23 +136,26 @@
   {
    "title": "Vann og avløp preger investeringene",
    "kind": "analyse",
-   "text": "Investeringene i 2027 var i forslaget på over tretti millioner kroner, og en betydelig del gjaldt vann og avløp. SSB viser at vanngebyret allerede er høyere enn i landet. Nye anlegg kan gi høyere gebyrer.",
+   "text": "Kommunedirektørens plan hadde investeringer på over tretti millioner kroner i 2027, før formannskapet foreslo å ta ut boligpengene. En betydelig del gjaldt vann og avløp. SSB viser at vanngebyret var høyere enn i landet i 2025. Nye anlegg kan gi høyere gebyrer.",
    "facts": [
     "o-invest",
-    "vanngebyr"
+    "vanngebyr",
+    "o-bolig"
    ]
   }
  ],
  "decisions": [
   {
    "title": "Hvor mye av sparepengene kan brukes før driften må ned?",
-   "when": "Første rapport i 2027",
+   "when": "I løpet av 2027",
    "why": {
     "kind": "analyse",
-    "text": "Forslaget når ikke kommunens eget mål for driftsresultatet. Kommunedirektøren kaller tiltakene for 2027 et første steg.",
+    "text": "Forslaget når ikke kommunens eget mål for driftsresultatet. Kommunedirektøren kaller tiltakene for 2027 et første steg. Innsparingene i pakken var til sammen på under én million kroner, mot et underskudd på nær ni.",
     "facts": [
      "o-maal",
-     "o-steg"
+     "o-steg",
+     "o-pakke",
+     "o-minus"
     ]
    },
    "options": [
@@ -178,7 +181,7 @@
     {
      "field": "Organisering",
      "title": "Velg få, større endringer framfor mange små kutt",
-     "gives": "Kan gi varig virkning og færre omkamper.",
+     "gives": "Kan gi større virkning på driften.",
      "costs": "Større endringer krever tid og kan ramme noen hardere.",
      "facts": [
       "o-steg"
@@ -266,7 +269,7 @@
  ],
  "unsure": [
   "Vi har ikke funnet kommunestyrets vedtak. Kommunen skrev at budsjettet skulle behandles 10. desember 2026. Teksten bygger på formannskapets innstilling og planen fra kommunedirektøren.",
-  "Tabellene for driften i 2028 til 2030 er bilder i dokumentet og er ikke lest. Vi vet derfor ikke hvor lenge planen bruker sparepenger.",
+  "Tallene for driften i 2028 til 2030 står bare i bilder i dokumentet, og KI kan ikke sitere dem. Teksten bygger derfor på 2027.",
   "Driftsresultatet er regnet ut før formannskapets endringer. Vi har ikke funnet et nytt tall etter dem."
  ],
  "own_sources": {
@@ -306,8 +309,9 @@
   },
   "o-havbruk": {
    "source": "o-hop",
-   "statement": "Anslaget for inntekter fra Havbruksfondet i 2026 ble satt ned.",
+   "statement": "Kommunens økonomi er sårbar for inntekter som varierer. Anslaget for inntekter fra Havbruksfondet i 2026 ble satt ned.",
    "quotes": [
+    "Kommunens økonomi er sårbar for endringer i inntekter som varierer fra år til år.",
     "I 2026 ble prognosen for inntekter fra havbruksfondet redusert fra 20,3 mill. kroner til 13,3 mill. kroner."
    ]
   },
@@ -409,7 +413,7 @@
   },
   "o-invest": {
    "source": "o-hop",
-   "statement": "Forslaget hadde investeringer på over tretti millioner kroner i 2027. En betydelig del gjaldt vann og avløp.",
+   "statement": "Kommunedirektørens plan hadde investeringer på over tretti millioner kroner i 2027. En betydelig del gjaldt vann og avløp.",
    "quotes": [
     "I 2027 er det lagt inn investeringer i varige driftsmidler på om lag 33,5 mill. kroner.",
     "En betydelig del av investeringene i 2027 er knyttet til vann- og avløpsområdet."
@@ -463,6 +467,13 @@
    "statement": "Formannskapet foreslo å avvikle kommunal drift av Eldresenteret og la frivillige drive det videre.",
    "quotes": [
     "Kommunal drift av Eldresenteret avvikles med en besparelse på 120 000,-, men ønskes videreført som et viktig tiltak for sosial tilhørighet og psykisk helse. Det foreslås at Frivillighetssentralen koordinerer videre drift via frivilligheten"
+   ]
+  },
+  "o-pakke": {
+   "source": "o-hop",
+   "statement": "Innsparingene i kommunedirektørens tiltakspakke for 2027 var til sammen på under én million kroner.",
+   "quotes": [
+    "Samlet beregnet innsparing 750 000 kr"
    ]
   }
  }

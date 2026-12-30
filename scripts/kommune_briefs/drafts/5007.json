@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "written_on": "2026-12-30",
  "generated_by": {
   "model": "Claude Opus",
@@ -12,7 +12,7 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Namsos må spare før 2029 for å bygge helsehuset. Nye sparemål mangler ennå tiltak.",
+  "text": "Kommunedirektøren vil ha sparing før helsehuset bygges. Nye sparemål mangler ennå tiltak.",
   "facts": [
    "n-storst",
    "n-vilkar",
@@ -30,15 +30,16 @@
   },
   {
    "kind": "analyse",
-   "text": "Sparepengene er allerede tæret på. Kommunedirektøren ventet merforbruk i 2026, og at disposisjonsfondet ville være om lag halvparten av kommunens eget mål ved årets slutt. Gjelden er over kommunens eget måltall og øker i planen.",
+   "text": "Sparepengene er allerede tæret på. Kommunedirektøren ventet merforbruk i 2026, og at disposisjonsfondet ville være om lag halvparten av kommunens eget mål ved årets slutt. Gjelden er over kommunens eget måltall og øker i planen. Planen setter også av penger, men fondet er fortsatt under målet i 2030.",
    "facts": [
     "n-fond",
-    "n-gjeld"
+    "n-gjeld",
+    "n-avsett"
    ]
   },
   {
    "kind": "analyse",
-   "text": "SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} til {pop:80+:2030} i 2030. I samme tid går rammen for helse og omsorg ned i forslaget.",
+   "text": "SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} til {pop:80+:2030} i 2030. I forslaget går rammen for helse og omsorg ned hvert år fra 2027 til 2030, etter at den er økt i 2027.",
    "facts": [
     "pop:80+:2026",
     "pop:80+:2030",
@@ -62,9 +63,10 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Kommunedirektøren skriver at driften må ha kommet ned på et nivå kommunen kan bære før byggingen starter. Blir sparingen forsinket, må også investeringene forsinkes.",
+    "text": "Kommunedirektøren skriver at driften må ha kommet ned på et nivå kommunen kan bære før byggingen starter. Blir sparingen forsinket, må også investeringene det, skriver kommunedirektøren. Grunnundersøkelsene i desember 2026 viste at tomta er egnet, men at den trenger mer omfattende fundamentering.",
     "facts": [
-     "n-vilkar"
+     "n-vilkar",
+     "n-grunn"
     ]
    }
   },
@@ -75,7 +77,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Endret tildeling av omsorgstjenester skal spare tjue millioner kroner i 2030. Innsparingen er lagt inn gradvis fra 2027.",
+    "text": "Endret tildeling av omsorgstjenester skal spare tjue millioner kroner i 2030. I forslaget er innsparingen lagt inn gradvis fra 2027.",
     "facts": [
      "n-tildeling"
     ]
@@ -113,22 +115,24 @@
  ],
  "patterns": [
   {
-   "title": "Hjemmetjenesten vokser mens rammen skal ned",
+   "title": "Flere får hjemmesykepleie mens rammen skal ned",
    "kind": "analyse",
-   "text": "Tallet på mottakere av hjemmesykepleie økte klart fra november 2025 til november 2026. SSB venter {diff:80+:2026:2030} flere innbyggere på 80 år og eldre i 2030. Forslaget har lavere ramme til helse og omsorg hvert år etter 2027.",
+   "text": "Tallet på mottakere av hjemmesykepleie økte klart fra november 2025 til november 2026. SSB venter {diff:80+:2026:2030} flere innbyggere på 80 år og eldre i 2030. Forslaget styrker hjemmetjenestene, men har lavere ramme til helse og omsorg hvert år etter 2027.",
    "facts": [
     "n-hjemme",
     "diff:80+:2026:2030",
-    "n-ramme"
+    "n-ramme",
+    "n-styrk"
    ]
   },
   {
    "title": "Færre elever gir ikke uten videre lavere skoleutgifter",
    "kind": "analyse",
-   "text": "SSB venter {diff:6-15:2026:2030} færre innbyggere fra 6 til 15 år i 2030. Kommunestyret har valgt å beholde skolene. Kommunedirektøren mener at flere kutt på grunn av færre elever da ikke er forsvarlige, og at noe av sparingen må hentes andre steder.",
+   "text": "SSB venter {diff:6-15:2026:2030} færre innbyggere fra 6 til 15 år i 2030. Kommunestyret beholdt skolestrukturen i 2026, men de to ungdomsskolene i sentrum skal slås sammen. Kommunedirektøren mener at flere kutt på grunn av færre elever da ikke er forsvarlige, og at noe av sparingen må hentes andre steder.",
    "facts": [
     "diff:6-15:2026:2030",
-    "n-skole"
+    "n-skole",
+    "n-to"
    ]
   },
   {
@@ -149,7 +153,7 @@
    "when": "Første rapport i 2027",
    "why": {
     "kind": "analyse",
-    "text": "Forslaget har nye sparemål fra 2028 uten ferdige tiltak. Noen eldre tiltak er tatt ut eller mangler innhold. Kommunedirektøren vil ha flere tiltak på plass før den første rapporten i 2027.",
+    "text": "Forslaget har nye sparemål fra 2028 uten ferdige tiltak. Noen eldre tiltak er tatt ut eller mangler innhold. Kommunedirektøren skriver at arbeidet med flere tiltak må pågå fram til den første rapporten i 2027.",
     "facts": [
      "n-nyspar",
      "n-uttatt",
@@ -161,7 +165,7 @@
      "field": "Økonomi",
      "title": "Bestem hvilke økonomiske mål som må være nådd før byggestart",
      "gives": "Kan gjøre valget om helsehuset klart i god tid.",
-     "costs": "Helsehuset kan bli forsinket, og et utsatt bygg kan bli dyrere.",
+     "costs": "Helsehuset kan bli forsinket.",
      "facts": [
       "n-vilkar",
       "n-kost"
@@ -171,7 +175,7 @@
      "field": "Bygg",
      "title": "Be om en mindre eller trinnvis utgave av helsehuset",
      "gives": "Kan gi lavere gjeld og mer rom til hjemmetjenesten.",
-     "costs": "Fagmiljøer kan bli delt lenger, og behovet øker.",
+     "costs": "Fagmiljøer kan bli delt lenger.",
      "facts": [
       "n-gjeld",
       "n-kost"
@@ -316,6 +320,12 @@
    "title": "Spørsmål til kommunedirektøren til handlings- og økonomiplan 2027–2030",
    "url": "https://namsos.kommune.no/budsjett-og-okonomiplan/sporsmal-til-kommunedirektoren-til-handlings-og-okonomiplan-2027-2030.39378.aspx",
    "read_on": "2026-12-30"
+  },
+  "n-nytt": {
+   "publisher": "Namsos kommune",
+   "title": "Grunnen på Linjegodstomta egnet for helsehus, 16. desember 2026",
+   "url": "https://namsos.kommune.no/aktuelt/grunnen-pa-linjegodstomta-egnet-for-helsehus.39462.aspx",
+   "read_on": "2026-12-30"
   }
  },
  "own_facts": {
@@ -359,10 +369,11 @@
   },
   "n-fond": {
    "source": "n-utv",
-   "statement": "Kommunedirektøren venter merforbruk i 2026 og et disposisjonsfond ved årets slutt på om lag halvparten av kommunens mål på over ti prosent.",
+   "statement": "Kommunedirektøren venter merforbruk i 2026 og et disposisjonsfond ved årets slutt på om lag halvparten av kommunens mål på over ti prosent. Også i 2030 er fondet under målet.",
    "quotes": [
     "Regnskapsprognosen per 2. tertial 2026 viser imidlertid et forventet merforbruk som medfører ytterligere bruk av disposisjonsfondet på 22,8 millioner kroner.",
-    "Dette tilsvarer omtrent 5,2 % av driftsinntektene, som er betydelig under anbefalt nivå i handlingsregelen som hvor nivået skal være over 10 %."
+    "Dette tilsvarer omtrent 5,2 % av driftsinntektene, som er betydelig under anbefalt nivå i handlingsregelen som hvor nivået skal være over 10 %.",
+    "Dette tilsvarer omtrent 7,1 % av brutto driftsinntekter, og ligger dermed fortsatt under anbefalt nivå i handlingsregelen på over 10 %."
    ]
   },
   "n-gjeld": {
@@ -375,7 +386,7 @@
   },
   "n-ramme": {
    "source": "n-hel",
-   "statement": "Den foreslåtte rammen for helse og omsorg går ned hvert år fra 2027 til 2030.",
+   "statement": "Den foreslåtte rammen for helse og omsorg er høyere i 2027 enn i budsjettet for 2026, og går så ned hvert år til 2030.",
    "quotes": [
     "Beløp i 1000 Beskrivelse tiltak | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
     "Ramme 2027-2030 | 525 671 | 519 388 | 516 488 | 505 088"
@@ -530,6 +541,27 @@
    "statement": "Kommunedirektørens foreløpige vurdering er at midlertidige løsninger i byggeperioden bør vare kortest mulig.",
    "quotes": [
     "Kommunedirektørens foreløpige vurdering er at hensyn til barnets beste, pedagogisk kvalitet, økonomi og arbeidsmiljøet for de ansatte tilsier at midlertidige løsninger for sammenslåing i byggeperioden bør bli av kortest mulig varighet."
+   ]
+  },
+  "n-styrk": {
+   "source": "n-pri",
+   "statement": "Kommunedirektøren foreslår å styrke hjemmetjenestene.",
+   "quotes": [
+    "Samtidig er det vesentlig at vi lykkes med god ivaretakelse av flest mulig innbyggere hjemme framfor institusjon, og det foreslås derfor en styrking av hjemmetjenestene."
+   ]
+  },
+  "n-avsett": {
+   "source": "n-utv",
+   "statement": "Planen setter av penger til disposisjonsfondet i årene 2027 til 2030 samlet.",
+   "quotes": [
+    "For planperioden 2027–2030 er det budsjettert med samlede avsetninger på 40,2 millioner kroner til disposisjonsfondet."
+   ]
+  },
+  "n-grunn": {
+   "source": "n-nytt",
+   "statement": "Grunnundersøkelsene viste i desember 2026 at Linjegodstomta er egnet for helsehuset, men at det trengs mer omfattende fundamentering.",
+   "quotes": [
+    "Hovedkonklusjonen er at tomta er fullt ut egnet for nytt helsehus, men at det vil være behov for mer omfattende fundamentering."
    ]
   }
  }

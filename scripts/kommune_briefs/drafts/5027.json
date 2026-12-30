@@ -1,0 +1,517 @@
+{
+ "state": "unread",
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "kommunedirektørens forslag til handlingsprogram og økonomiplan, lagt ut på høring av formannskapet",
+  "dated": "2026-11-17"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Midtre Gauldal går i pluss igjen, men har lite på bok hvis noe svikter.",
+  "facts": [
+   "mg-overskudd",
+   "key:net_operating_result:2024",
+   "key:net_operating_result:2025",
+   "key:free_reserve:2025",
+   "land:free_reserve:2025"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunedirektøren foreslo ingen nye kutt i tjenestene for 2027–2030. Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, er positivt i forslaget. Det er likevel lavere enn kommunens egen regel i hele perioden.",
+   "facts": [
+    "mg-ingenkutt",
+    "mg-resultat"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Fondet for dårlige tider er lite: {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Kommunedirektøren sier at det må bli mer kutt hvis den stramme styringen ikke lykkes.",
+   "facts": [
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "mg-planb"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Samtidig må penger og folk flyttes fra barn og unge til eldre. Dere bør avgjøre hva som skal kuttes hvis planen ryker, og hvordan omsorgen skal klare seg med færre i arbeidsfør alder.",
+   "facts": [
+    "mg-vri",
+    "mg-planb",
+    "mg-arbeid"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Skole og barnehage får en mindre ramme",
+   "when": "2027–2030",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "I forslaget blir rammen til oppvekst justert ned etter kommunens fordelingsmodell for skole og barnehage. Nedgangen øker hvert år fram til 2030.",
+    "facts": [
+     "mg-oppvekst"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "SSB venter {diff:1-5:2026:2030} færre barn fra 1 til 5 år i 2030. Kommunen har alt gått fra fem til fire egne barnehager. De fire barneskolene har fortsatt bygg og ansatte å betale for.",
+    "facts": [
+     "diff:1-5:2026:2030",
+     "mg-barnehager",
+     "mg-barneskoler",
+     "mg-faste"
+    ]
+   }
+  },
+  {
+   "title": "Dere får en ny plan for helse fram mot 2040",
+   "when": "2027",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret har bestilt en temaplan for helse. Den skal etter planen være ferdig våren 2027.",
+    "facts": [
+     "mg-temaplan"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Planen kommer etter budsjettet, men før neste økonomiplan. Den bør si hvor mye som skal gjøres på sykehjem, i omsorgsboliger og hjemme.",
+    "facts": [
+     "mg-temaplan",
+     "mg-sykehjem"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-03",
+   "fact": {
+    "kind": "fakta",
+    "text": "Utvalget bak NOU 2026: 12 mener at små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg. Legevakt foreslås flyttet til spesialisthelsetjenesten.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Dere vedtok i juni 2026 å samarbeide med Melhus og Skaun om lønn, regnskap og arkiv. Et svar kan vise hva samarbeid kan løse, og hva det ikke kan løse.",
+    "facts": [
+     "mg-samarbeid"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Omsorgen vokser mer enn skolen krymper",
+   "kind": "analyse",
+   "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Kommunen venter at utgiftene til eldre fram til 2036 øker litt mer enn utgiftene til barn faller. Færre barn gir likevel ikke like store innsparinger, for bygg og bemanning forsvinner ikke av seg selv.",
+   "facts": [
+    "pop:80+:2030",
+    "pop:80+:2026",
+    "mg-demografi",
+    "mg-faste"
+   ]
+  },
+  {
+   "title": "Mange får hjelp hjemme, og sykehjemmet vokser ikke",
+   "kind": "analyse",
+   "text": "En større andel av de eldste bruker hjemmetjenester her enn i landet. Forslaget holder på like mange sykehjemsplasser i hele perioden og gir mer til bemanning hjemme. Da blir hjemmetjenesten stedet der veksten merkes først.",
+   "facts": [
+    "hjemme",
+    "mg-sykehjem",
+    "mg-hjemme"
+   ]
+  },
+  {
+   "title": "Planen regner ikke med færre innbyggere",
+   "kind": "analyse",
+   "text": "Forslaget bruker samme folketall hvert år fram til 2030. SSB venter {diff:all:2026:2030} færre innbyggere i 2030 enn i 2026. Da kan inntektene bli lavere enn planen sier. Forslaget regner også med et stort salg i 2028.",
+   "facts": [
+    "mg-folketall",
+    "diff:all:2026:2030",
+    "mg-salg"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva skal dere kutte hvis planen ikke holder?",
+   "when": "Våren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Inntektene var ventet å vokse litt mindre enn lønn og priser. Uten fond å ta av fører uventede utgifter rett til kutt, ifølge kommunen.",
+    "facts": [
+     "mg-prisvekst",
+     "mg-utenfond"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Vedta en ferdig liste over kutt med en tydelig grense for når den brukes",
+     "gives": "Kan gi raskere og mindre tilfeldige kutt.",
+     "costs": "Kan skape uro i tjenester som kanskje slipper kutt.",
+     "facts": [
+      "mg-planb"
+     ]
+    },
+    {
+     "field": "Eiendom",
+     "title": "Selg eller lei ut bygg kommunen ikke kan holde i stand",
+     "gives": "Kan gi lavere driftsutgifter og penger til vedlikehold.",
+     "costs": "Bygdene kan miste møteplasser, og salg tar tid.",
+     "facts": [
+      "mg-bygg"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Gå videre med felles plan, byggesak og kart",
+     "gives": "Kan gjøre små fagmiljøer mindre sårbare.",
+     "costs": "Mindre styring lokalt, og gevinsten kommer neppe det første året.",
+     "facts": [
+      "mg-samarbeid",
+      "mg-samarbeid27"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal flere eldre få hjelp av færre ansatte?",
+   "when": "Våren 2027, i temaplanen for helse",
+   "why": {
+    "kind": "analyse",
+    "text": "SSB venter {diff:19-66:2026:2030} færre innbyggere fra 19 til 66 år i 2030. Kommunedirektøren venter samtidig større behov for arbeidskraft.",
+    "facts": [
+     "diff:19-66:2026:2030",
+     "mg-arbeid"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Velg noen få løsninger, og ta dem i bruk i hele hjemmetjenesten",
+     "gives": "Kan gi færre unødige turer på lange avstander.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "mg-tek"
+     ]
+    },
+    {
+     "field": "Bolig",
+     "title": "Bruk de nye boligene ved Korsen både som omsorgsboliger og sykehjemsplasser",
+     "gives": "Kan gi plass til flere uten et nytt sykehjem.",
+     "costs": "Sykehjemsplasser krever flere ansatte, og boligene kommer først i 2029.",
+     "facts": [
+      "mg-korsen"
+     ]
+    },
+    {
+     "field": "Frivillighet",
+     "title": "Bygg opp møteplasser sammen med frivillige og pårørende",
+     "gives": "Kan utsette behovet for hjelp og motvirke ensomhet.",
+     "costs": "Kan ikke erstatte fagfolk, og pårørende kan bli slitne.",
+     "facts": [
+      "mg-frivillig"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Skal dere fortsatt ha like mange skoler og barnehager?",
+   "when": "Før økonomiplanen 2028–2031",
+   "why": {
+    "kind": "analyse",
+    "text": "SSB venter {pop:6-15:2040} barn fra 6 til 15 år i 2040, mot {pop:6-15:2026} i 2026. Rammen er foreslått ned hvert år, men forslaget sier ikke hvilke skoler som blir berørt.",
+    "facts": [
+     "pop:6-15:2040",
+     "pop:6-15:2026",
+     "mg-oppvekst"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skole",
+     "title": "Behold skolene, og la flere trinn undervises sammen",
+     "gives": "Kan gi kortere skolevei og mer liv i bygdene.",
+     "costs": "Mindre fagmiljø, og sårbart når en lærer er borte.",
+     "facts": [
+      "mg-barneskoler"
+     ]
+    },
+    {
+     "field": "Struktur",
+     "title": "Utred færre enheter før rammen er brukt opp",
+     "gives": "Kan frigjøre penger til omsorg og vedlikehold.",
+     "costs": "Lengre reisevei for barna, og økt skyss kan spise av gevinsten.",
+     "facts": [
+      "mg-vri",
+      "mg-faste"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kommunestyret skulle behandle saken 8. desember 2026. Vi fant ikke vedtaket, og partiene kan ha endret forslaget.",
+  "Investeringsdelen viser et salg i 2028. Vi fant ikke hva som skal selges, eller om en avtale er på plass.",
+  "Forslaget er laget med tall fra oktober. Stortinget økte rammetilskuddet etterpå, og det kan gi litt mer å gå på."
+ ],
+ "own_sources": {
+  "s-nyhet": {
+   "publisher": "Midtre Gauldal kommune",
+   "title": "Budsjett 2027: Stram styring i trange tider",
+   "url": "https://www.mgk.no/aktuelt/budsjett-2027-stram-styring-i-trange-tider",
+   "read_on": "2026-12-30"
+  },
+  "s-omst": {
+   "publisher": "Midtre Gauldal kommune",
+   "title": "Økonomisk omstilling: Hvordan går det?",
+   "url": "https://www.mgk.no/aktuelt/okonomisk-omstilling-hvordan-gar-det",
+   "read_on": "2026-12-30"
+  },
+  "s-tall": {
+   "publisher": "Midtre Gauldal kommune",
+   "title": "Handlingsprogram med økonomiplan 2027–2030, kommunedirektørens forslag: hovedtallene",
+   "url": "https://pub.framsikt.net/2027/midtre-gauldal/bm-2027-handlingsprogram_2027-2030#/generic/summary/budsum",
+   "read_on": "2026-12-30"
+  },
+  "s-ord": {
+   "publisher": "Midtre Gauldal kommune",
+   "title": "Handlingsprogram med økonomiplan 2027–2030, kommunedirektørens forslag: kommunedirektørens forord",
+   "url": "https://pub.framsikt.net/2027/midtre-gauldal/bm-2027-handlingsprogram_2027-2030#/generic/summary/ceosum",
+   "read_on": "2026-12-30"
+  },
+  "s-strat": {
+   "publisher": "Midtre Gauldal kommune",
+   "title": "Handlingsprogram med økonomiplan 2027–2030, kommunedirektørens forslag: overordnede strategier",
+   "url": "https://pub.framsikt.net/2027/midtre-gauldal/bm-2027-handlingsprogram_2027-2030#/generic/summary/efa01a9f-2d28-406d-882e-e40de1df1cef-cn",
+   "read_on": "2026-12-30"
+  },
+  "s-folk": {
+   "publisher": "Midtre Gauldal kommune",
+   "title": "Handlingsprogram med økonomiplan 2027–2030, kommunedirektørens forslag: befolkningsutvikling",
+   "url": "https://pub.framsikt.net/2027/midtre-gauldal/bm-2027-handlingsprogram_2027-2030#/generic/summary/popstat",
+   "read_on": "2026-12-30"
+  },
+  "s-inv": {
+   "publisher": "Midtre Gauldal kommune",
+   "title": "Handlingsprogram med økonomiplan 2027–2030, kommunedirektørens forslag: investeringer",
+   "url": "https://pub.framsikt.net/2027/midtre-gauldal/bm-2027-handlingsprogram_2027-2030#/generic/summary/investmentplan",
+   "read_on": "2026-12-30"
+  },
+  "s-opp": {
+   "publisher": "Midtre Gauldal kommune",
+   "title": "Handlingsprogram med økonomiplan 2027–2030, kommunedirektørens forslag: oppvekst",
+   "url": "https://pub.framsikt.net/2027/midtre-gauldal/bm-2027-handlingsprogram_2027-2030#/budsa/orgstructuremain/2",
+   "read_on": "2026-12-30"
+  },
+  "s-skole": {
+   "publisher": "Midtre Gauldal kommune",
+   "title": "Handlingsprogram med økonomiplan 2027–2030, kommunedirektørens forslag: skole",
+   "url": "https://pub.framsikt.net/2027/midtre-gauldal/bm-2027-handlingsprogram_2027-2030#/generic/orgstructuremain/2/20",
+   "read_on": "2026-12-30"
+  },
+  "s-pleie": {
+   "publisher": "Midtre Gauldal kommune",
+   "title": "Handlingsprogram med økonomiplan 2027–2030, kommunedirektørens forslag: pleie og omsorg",
+   "url": "https://pub.framsikt.net/2027/midtre-gauldal/bm-2027-handlingsprogram_2027-2030#/budsa/orgstructuremain/4",
+   "read_on": "2026-12-30"
+  },
+  "s-eien": {
+   "publisher": "Midtre Gauldal kommune",
+   "title": "Handlingsprogram med økonomiplan 2027–2030, kommunedirektørens forslag: eiendom og kommunalteknikk",
+   "url": "https://pub.framsikt.net/2027/midtre-gauldal/bm-2027-handlingsprogram_2027-2030#/budsa/orgstructuremain/7",
+   "read_on": "2026-12-30"
+  }
+ },
+ "own_facts": {
+  "mg-overskudd": {
+   "source": "s-nyhet",
+   "statement": "Budsjettforslaget styrer mot et overskudd i 2027. Det er mindre enn kommunens egen regel sier.",
+   "quotes": [
+    "Med budsjettforslaget styrer vi mot et overskudd på drøye 8,5 millioner kroner i 2027. Det er mindre enn handlingsregelen sier vi bør ha, men vi ser ikke at vi greier enda tøffere kutt."
+   ]
+  },
+  "mg-ingenkutt": {
+   "source": "s-nyhet",
+   "statement": "For 2027–2030 foreslås det ikke nye kutt i tjenestene.",
+   "quotes": [
+    "For perioden 2027-2030 foreslås ikke nye kutt i tjenestene"
+   ]
+  },
+  "mg-prisvekst": {
+   "source": "s-nyhet",
+   "statement": "De frie inntektene var ventet å vokse litt mindre enn lønn og priser i 2027.",
+   "quotes": [
+    "Vi får 3,7 prosent mer i frie inntekter",
+    "mens forventet lønns- og prisvekst er på 3,8 prosent."
+   ]
+  },
+  "mg-utenfond": {
+   "source": "s-nyhet",
+   "statement": "Uten fond å ta av vil uforutsette utgifter føre rett til kutt i tjenestene, skriver kommunen.",
+   "quotes": [
+    "Uten disposisjonsfond å ta av i krevende tider vil uforutsette utgifter føre til umiddelbare kutt i tjenestene."
+   ]
+  },
+  "mg-resultat": {
+   "source": "s-tall",
+   "statement": "Netto driftsresultat er positivt i forslaget, men under kommunens vedtatte handlingsregel i hele perioden 2027–2030.",
+   "quotes": [
+    "Driftsresultatet vil altså være positivt, men under vedtatt handlingsregel i hele perioden."
+   ]
+  },
+  "mg-planb": {
+   "source": "s-ord",
+   "statement": "Hvis den stramme styringen ikke lykkes, må kommunen ta i bruk en plan B med mer kutt.",
+   "quotes": [
+    "Lykkes vi ikke i stram styring, må vi iverksette plan B og mer kutt."
+   ]
+  },
+  "mg-vri": {
+   "source": "s-ord",
+   "statement": "Reduserte barnetall gjør at det over tid må omprioriteres fra barn og unge til eldre.",
+   "quotes": [
+    "Dette sett i sammenheng med reduserte barnetall vil kreve at det over tid omprioriteres fra barn og unge til eldre."
+   ]
+  },
+  "mg-arbeid": {
+   "source": "s-ord",
+   "statement": "Det blir færre i yrkesaktiv alder i kommunen, samtidig som behovet for arbeidskraft øker.",
+   "quotes": [
+    "Vi vil bli færre i yrkesaktiv alder i kommunen samtidig som at behovet for arbeidskraft vil øke."
+   ]
+  },
+  "mg-oppvekst": {
+   "source": "s-opp",
+   "statement": "Rammen til oppvekst er foreslått justert ned hvert år i 2027–2030 etter fordelingsmodellen for skole og barnehage.",
+   "quotes": [
+    "| -3 391 | -5 644 | -6 292 | -6 738"
+   ]
+  },
+  "mg-barnehager": {
+   "source": "s-opp",
+   "statement": "Kommunen hadde fem kommunale barnehager. Fra høsten 2026 har den fire.",
+   "quotes": [
+    "Det er totalt sju barnehager i kommunen, fem kommunale og to private barnehager. Fra høsten 2026 har vi fire kommunale barnehager."
+   ]
+  },
+  "mg-barneskoler": {
+   "source": "s-skole",
+   "statement": "Kommunen har fire barneskoler høsten 2026.",
+   "quotes": [
+    "Kommunen har fire barneskoler. Totalt går det ca. 480 elever på barnetrinnet og av disse har ca. 140 elever tilbud i SFO høsten 2026."
+   ]
+  },
+  "mg-faste": {
+   "source": "s-folk",
+   "statement": "Kostnader til bygg, bemanning og organisering faller ikke av seg selv når brukergruppen blir mindre.",
+   "quotes": [
+    "Mange kommunale tjenester har kostnader knyttet til blant annet bygg, bemanning og organisering som ikke automatisk reduseres når brukergruppen blir mindre."
+   ]
+  },
+  "mg-demografi": {
+   "source": "s-folk",
+   "statement": "Kommunen anslår at utgiftene til de eldre øker med nær femti millioner kroner fra 2026 til 2036. Utgiftene til barn i barnehage og grunnskole faller med litt over førti millioner.",
+   "quotes": [
+    "I dette ligger det imidlertid en økning på ca. 48,5 mill.kr. for aldersgruppene over 67 år. Samtidig viser prognosen at utgiftene til aldersgruppene under 15 år vil reduseres med ca. 44,0 mill.kr."
+   ]
+  },
+  "mg-temaplan": {
+   "source": "s-strat",
+   "statement": "Kommunestyret har bestilt en temaplan for helse fram mot 2040. Den skal være ferdig våren 2027.",
+   "quotes": [
+    "Dette arbeidet vil også styrkes i prosessen som kommunestyre har bestilt og som skal ende ut i en Temaplan Helse fram mot 2040, våren 2027."
+   ]
+  },
+  "mg-samarbeid27": {
+   "source": "s-strat",
+   "statement": "I 2027 fortsetter arbeidet med samarbeid mellom Melhus, Skaun og Midtre Gauldal. Målet er blant annet mindre sårbare fagmiljøer.",
+   "quotes": [
+    "Målet med disse er blandt annet å redusere sårbarhet i små fagmiljøer"
+   ]
+  },
+  "mg-frivillig": {
+   "source": "s-strat",
+   "statement": "Samarbeidet med frivilligheten skal styrkes. Forebygging og deltakelse skal redusere behovet for tjenester senere.",
+   "quotes": [
+    "Samarbeidet med frivilligheten styrkes, og det legges større vekt på forebygging, deltakelse, folkehelse og boligpolitikk som virkemidler for å redusere framtidig tjenestebehov."
+   ]
+  },
+  "mg-samarbeid": {
+   "source": "s-omst",
+   "statement": "Kommunestyret vedtok i juni 2026 samarbeid med Melhus og Skaun om lønn, økonomi, regnskap, arkiv, sentralbord og personvernombud. Plan, byggesak, kart og landbruk skal utredes videre.",
+   "quotes": [
+    "Samarbeid i fagområdene lønn, økonomi og regnskap og arkiv, sentralbord og personvernombud ble endelig vedtatt av kommunestyret 16. juni.",
+    "Kommunestyret vedtok også videre utredning av fase 2 for kommunesamarbeid på områdene plan, byggesak, kart og oppmåling og landbruk."
+   ]
+  },
+  "mg-sykehjem": {
+   "source": "s-tall",
+   "statement": "Tallet på sykehjemsplasser er det samme hvert år i forslaget for 2027–2030.",
+   "quotes": [
+    "Antall sykehjemsplasser | 39 | 39 | 39 | 39 |"
+   ]
+  },
+  "mg-hjemme": {
+   "source": "s-pleie",
+   "statement": "Forslaget gir hjemmetjenesten mer penger til bemanning hvert år i 2027–2030.",
+   "quotes": [
+    "Økt bemanning i hjemmetjenestenLenke åpnes i sprettoppvindu | 1 600 | 1 600 | 1 600 | 1 600"
+   ]
+  },
+  "mg-tek": {
+   "source": "s-pleie",
+   "statement": "Pleie og omsorg skal fortsette å prøve ut ny velferdsteknologi. Den skal lette arbeidsdagen til ansatte og hjelpe flere til å bo lenger hjemme.",
+   "quotes": [
+    "Jobbe med stadig utprøving av nye velferdsteknologiske løsninger i tjenesten. Både med mål om å lette arbeidsdagen til ansatte, og for at hver innbygger kan bo lenger i eget hjem."
+   ]
+  },
+  "mg-salg": {
+   "source": "s-inv",
+   "statement": "Investeringsdelen av forslaget regner med inntekter fra salg av varige driftsmidler i 2028 på over førti millioner kroner.",
+   "quotes": [
+    "Salg av varige driftsmidler | -2 066 | -43 000 | 0 | 0"
+   ]
+  },
+  "mg-korsen": {
+   "source": "s-inv",
+   "statement": "Kommunen skal kjøpe ti nye omsorgsboliger ved Korsen. De skal kunne brukes både som omsorgsboliger og sykehjemsplasser. Kjøpet er lagt til 2029 og koster over førti millioner kroner.",
+   "quotes": [
+    "Det er vedtatt at kommunen skal kjøpe 10 nye omsorgsboliger fra en privat utbygger ved Korsen. Boligene skal tilrettelegges for fleksibel bruk som omsorgsboliger og sykehjemsplasser, ut fra kommunens behov.",
+    "Korsen - 10 omsorgsboligerLenke åpnes i Sprettoppvindu | 0 | 0 | 43 000 | 0 | 43 000"
+   ]
+  },
+  "mg-bygg": {
+   "source": "s-eien",
+   "statement": "Bygg som kommunen ikke kan forvalte forsvarlig, må vurderes solgt.",
+   "quotes": [
+    "Bygg som kommunen ikke kan forsvarlig forvalte må vurderes solgt slik at eksterne kan drifte og innlemme annen virksomhet i byggene."
+   ]
+  },
+  "mg-folketall": {
+   "source": "s-tall",
+   "statement": "Forslaget bygger på samme antall innbyggere hvert år i 2027–2030.",
+   "quotes": [
+    "Antall innbyggere | 6 093 | 6 093 | 6 093 | 6 093 |"
+   ]
+  }
+ }
+}

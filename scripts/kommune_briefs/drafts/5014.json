@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "written_on": "2026-12-30",
  "generated_by": {
   "model": "Claude Opus",
@@ -12,7 +12,7 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Frøya planlegger store bygg før kostnadene er kjent. Gjelden er over kommunens egen grense.",
+  "text": "Frøya planla store bygg før kostnadene var kjent. Gjelden er over kommunens egen grense.",
   "facts": [
    "f-kost",
    "f-gjeld"
@@ -29,16 +29,17 @@
   },
   {
    "kind": "analyse",
-   "text": "SSB viser både stor buffer og høy gjeld i 2025. Disposisjonsfondet, altså sparepenger, var på {key:free_reserve:2025} prosent av inntektene og netto lånegjeld på {key:net_loan_debt:2025} prosent. I forslaget er gjelden langt over kommunens egen grense både i 2027 og 2030.",
+   "text": "SSB viser både stor buffer og høy gjeld i 2025. Disposisjonsfondet, altså sparepenger, var på {key:free_reserve:2025} prosent av inntektene og netto lånegjeld på {key:net_loan_debt:2025} prosent. I forslaget er gjelden langt over kommunens egen grense både i 2027 og 2030. Fondet vokser i planen.",
    "facts": [
     "key:free_reserve:2025",
     "key:net_loan_debt:2025",
-    "f-gjeld"
+    "f-gjeld",
+    "f-fond"
    ]
   },
   {
    "kind": "analyse",
-   "text": "Omstillingen av driften har gått saktere enn planlagt. Kommunen vurderer ikke lenger hele innsparingen som realistisk innen fristen. SSB venter samtidig {diff:80+:2026:2030} flere innbyggere på 80 år og eldre i 2030.",
+   "text": "Omstillingen av driften har gått saktere enn planlagt. Kommunen vurderer ikke hele innsparingen som realistisk innen fristen. SSB venter samtidig {diff:80+:2026:2030} flere innbyggere på 80 år og eldre i 2030.",
    "facts": [
     "f-sakte",
     "f-robust",
@@ -54,7 +55,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Planen har byggestart i 2027 for Nabeita skole, Nesset barnehage, Øvergården og nye boliger i Fredagsvika. Pengene til Øvergården skal opp i kommunestyret i februar 2027 og boligene i mai.",
+    "text": "Planen har byggestart i 2027 for Nabeita skole, Nesset barnehage, Øvergården og boliger for personer med rusavhengighet i Fredagsvika. Pengene til Øvergården skal opp i kommunestyret i februar 2027 og boligene i mai.",
     "facts": [
      "f-bygg",
      "f-saker"
@@ -62,30 +63,32 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "I forslaget er byggene ført opp med lån, i tillegg til penger som er satt av fra fondet før. Kommunedirektøren varslet at det vil bli endret når kostnadene er kjent.",
+    "text": "I forslaget er byggene ført opp med lån, i tillegg til rundt to hundre millioner kroner som før er vedtatt brukt fra fondet. Kommunedirektøren varslet at det vil bli endret når kostnadene er kjent.",
     "facts": [
      "f-laan"
     ]
    }
   },
   {
-   "title": "Mindre fra havbruk, mer fra staten og skatt",
+   "title": "Mindre fra havbruk, mer i rammetilskudd",
    "when": "2027",
    "status": "ventet",
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Inntektene fra eiendomsskatt, produksjonsavgift og havbruk er til sammen budsjettert med langt under halvparten av beløpet i 2026. Skatt og rammetilskudd er budsjettert med over åtti millioner kroner mer.",
+    "text": "Inntektene fra eiendomsskatt, produksjonsavgift og havbruk er til sammen budsjettert med langt under halvparten av beløpet i 2026. Skatt og rammetilskudd er til sammen budsjettert med over åtti millioner kroner mer. Det er rammetilskuddet som øker. Skatten er budsjettert litt lavere.",
     "facts": [
      "f-havbruk",
-     "f-frie"
+     "f-frie",
+     "f-ramme"
     ]
    },
    "here": {
     "kind": "analyse",
-    "text": "Inntektene svinger mye fra år til år i planen. Et godt år sier derfor lite om hva kommunen kan bære hvert år.",
+    "text": "Rammetilskuddet faller kraftig igjen i 2028 i planen, og andre inntekter svinger mye fra år til år. Et godt år sier derfor lite om hva kommunen kan bære hvert år.",
     "facts": [
-     "f-sving"
+     "f-sving",
+     "f-ramme"
     ]
    }
   },
@@ -104,7 +107,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Frøya vokser og samarbeider med Hitra om flere helsetjenester. Den erfaringen kan dere bruke i svaret.",
+    "text": "Frøya vokser og samarbeider med Hitra om flere tjenester. Den erfaringen kan dere bruke i svaret.",
     "facts": [
      "f-vekst",
      "f-hitra"
@@ -136,11 +139,12 @@
   {
    "title": "Vannet er en regning som ikke er regnet ut",
    "kind": "analyse",
-   "text": "Kommunen varslet i desember 2026 om humus i ledningsnettet i øvre sone Dyrvik-Sistranda. SSB viser at vannledningene fornyes saktere enn i landet. Vannbehandlingsanlegget har et etterslep på vedlikehold, og kommunen har ikke anslått hva det koster.",
+   "text": "Kommunen varslet i desember 2026 om humus i ledningsnettet i øvre sone Dyrvik-Sistranda, men skrev at vannet fra renseanlegget er bra. SSB viser at vannledningene ble fornyet saktere enn i landet i 2025. Vannbehandlingsanlegget har et etterslep på vedlikehold, og kommunen har ikke anslått hva det koster. Bedre vannleveranse til øyrekka kaller den en hastesak.",
    "facts": [
     "f-humus",
     "f-vann",
-    "vannror"
+    "vannror",
+    "f-oy"
    ]
   }
  ],
@@ -153,7 +157,8 @@
     "text": "Kommunedirektøren vil se på fond og framtidige overskudd som betaling når kostnadene er kjent. De første valgene om penger kommer før alle anbud er inne.",
     "facts": [
      "f-kilder",
-     "f-saker"
+     "f-saker",
+     "f-kost"
     ]
    },
    "options": [
@@ -220,7 +225,7 @@
     {
      "field": "Organisering",
      "title": "Velg få områder der kostnaden er høyest, og lær av andre kommuner",
-     "gives": "Kan gi varig lavere utgifter.",
+     "gives": "Kan gi lavere utgifter.",
      "costs": "Ansatte får nye arbeidsmåter, og noen tilbud kan bli mindre.",
      "facts": [
       "f-laere"
@@ -344,7 +349,8 @@
    "source": "f-inv",
    "statement": "Planen har byggestart i 2027 for Nesset barnehage, Nabeita skole, boliger i Fredagsvika og Øvergården. Nabeita barnehage følger i 2029.",
    "quotes": [
-    "Nesset barnehage - med byggestart 2027 og ferdigstillelse: 2028 Nabeita skole - med byggestart 2027 og ferdigstillelse: 2029 Nabeita barnehage - med byggestart 2029 og ferdigstillelse 2030 ROP-boliger - Fredagsvika - med byggestart 2027 og ferdigstillelse 2029 Øvergården - med byggestart 2027 og ferdigstillelse 2028"
+    "Nesset barnehage - med byggestart 2027 og ferdigstillelse: 2028 Nabeita skole - med byggestart 2027 og ferdigstillelse: 2029 Nabeita barnehage - med byggestart 2029 og ferdigstillelse 2030 ROP-boliger - Fredagsvika - med byggestart 2027 og ferdigstillelse 2029 Øvergården - med byggestart 2027 og ferdigstillelse 2028",
+    "Boliger til personer med aktiv rusavhengi\nPlanlagt investering i nye ROP-boliger i Fredagsvika."
    ]
   },
   "f-saker": {
@@ -357,9 +363,10 @@
   },
   "f-laan": {
    "source": "f-inv",
-   "statement": "Byggene er ført opp med lån i tillegg til penger som tidligere er satt av fra disposisjonsfondet. Dette vil bli endret.",
+   "statement": "Byggene er ført opp med lån i tillegg til rundt to hundre millioner kroner som tidligere er vedtatt brukt fra disposisjonsfondet. Dette vil bli endret.",
    "quotes": [
-    "Derfor er samtlige investeringer i økonomiplanperioden er lagt inn med kun låneopptak, i tillegg til tidligere finansiering fra disposisjonsfondet. Det vil bli endret."
+    "Derfor er samtlige investeringer i økonomiplanperioden er lagt inn med kun låneopptak, i tillegg til tidligere finansiering fra disposisjonsfondet. Det vil bli endret.",
+    "Det er allerede i økonomiplanperioden vedtatt å bruke 203 mill kr fra disposisjonsfondet som egenkapital på ovennevnte prosjekter."
    ]
   },
   "f-kilder": {
@@ -486,6 +493,30 @@
    "quotes": [
     "Vannbehandlingsanlegget på Kjerkdalsvatnet har et etterslep på vedlikehold og må prioriteres i perioden.",
     "Det er for tidlig å anslå kostnader her og vil komme som en egen sak."
+   ]
+  },
+  "f-ramme": {
+   "source": "f-tall",
+   "statement": "Rammetilskuddet er budsjettert klart høyere i 2027 enn i 2026, og faller igjen i 2028 i planen. Skatten er budsjettert litt lavere i 2027 enn i 2026.",
+   "quotes": [
+    "Beløp i 1000 | Regnskap 2025 | Oppr. bud. i fjor 2026 | Rev. bud. i fjor 2026 | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Inntekts- og formuesskatt | -536 626 | -374 374 | -374 374 | -365 087 | -394 616 | -399 841 | -405 771",
+    "Rammetilskudd | -41 118 | -147 929 | -147 929 | -240 287 | -163 461 | -163 868 | -164 157"
+   ]
+  },
+  "f-oy": {
+   "source": "f-tek",
+   "statement": "Kommunen kaller oppgradering av vannleveransen til øyrekka en hastesak, fordi anlegget er eldre enn forventet levetid.",
+   "quotes": [
+    "Det må også tas høyde for oppgradering av vannleveransen til øyrekka. Dette er en hastesak da dagens infrastruktur er over forventet levetid."
+   ]
+  },
+  "f-fond": {
+   "source": "f-regel",
+   "statement": "Disposisjonsfondet er høyere i 2030 enn i 2027 i planen, målt mot inntektene.",
+   "quotes": [
+    "Indikatornavn | Målsetting | Økonomiplan 2027 | Økonomiplan 2030",
+    "Disposisjonsfond i % av brutto driftsinntekter | 10,0 % | 41,7 % | 62,5 %"
    ]
   }
  }
