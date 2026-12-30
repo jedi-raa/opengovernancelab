@@ -33,11 +33,11 @@ const /* The middle time of a form in Oppgaveregisteret. It is for businesses, a
   },
   hostOf = (slug) => WD.tj[RG.slug.get(slug)]?.ro.u[0] || "",
   BUR = new Map(),
-  /* `most` counts only what most people in the event must send in */
+  /* `most` counts only what most people in this event must send in */
   burden = (i, most) => {
     const key = i + (most ? "m" : "");
     if (BUR.has(key)) return BUR.get(key);
-    const S2 = LIV[i].s.filter((s) => !most || MOST.has(s)),
+    const S2 = LIV[i].s.filter((s) => !most || LIV[i].us.includes(s)),
       L = loadOf(S2, hostOf),
       co = Math.max(0, (most ? new Set(S2.map(hostOf)).size : bodiesOf(evFlow(i)).length) - 1),
       b = { ...L, co, sum: L.forms + co + L.again + L.twice };
