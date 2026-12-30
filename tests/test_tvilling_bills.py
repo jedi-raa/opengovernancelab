@@ -43,7 +43,7 @@ def _run(body: str) -> Any:
     if not shutil.which("node"):
         pytest.skip("no node")
     grunn = _between("grunn.js", "const T0 = Date.UTC(", "// Stortinget's session begins")
-    stortinget = _between("strommer.js", "const step = {", "  const stortinget = {").replace("const step =", "const step0 =", 1)
+    stortinget = _between("strommer.js", "const komiteSaid =", "  const stortinget = {").replace("const step =", "const step0 =", 1)
     bill_rows = _between("flater.js", "...DATA.bills.map((b, k) => ({", "  );\n  const LEV =").strip().removeprefix("...").rstrip(",")
     bills = _between("rader.js", "const BSTEP = {", "/* The picture of them")
     program = f"""
@@ -94,7 +94,7 @@ def test_two_steps_on_one_day_keep_each_its_own_name():
     assert line, "the line of a step in the window of a bill"
     facts = _between("strommer.js", "    facts: (r) => [\n      [\"Fra\"", "    lists:").strip().removeprefix("facts: ").rstrip(",")
     said = _run(f"const facts = {facts}, o = Z.rows[0], r = o;\nZ.facts = facts;\n"
-                f"console.log(JSON.stringify([o.ev.map((e) => {line[1]}), facts(o).slice(2)]));")
+                f"console.log(JSON.stringify([o.ev.map((e) => {line[1]}), facts(o).filter((f) => !['Fra', 'Nummer', 'Komité'].includes(f[0]))]));")
     names = ["Lagt fram", "Referert i Stortinget", "Sendt til komité", "Frist for å bli hørt", "Høring i komiteen"]
     assert said[0] == names
     assert said[1] == [[n, d] for n, d in zip(names, ["11. desember 2026", "14. desember 2026", "14. desember 2026", "15. januar 2027", "15. januar 2027"], strict=True)]
