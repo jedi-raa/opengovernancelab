@@ -6,7 +6,7 @@ const QS = {
       n: "Befolkning",
       t: "Hvem bor i kommunen, og hvem blir vi?",
       who: "Kommunalledelse",
-      a: "Se hvor andelen over 80 år vokser mest, og sett den opp mot folketall, flytting og penger. Alder og flytting avgjør hvor mange som trenger hjelp, og hvor mange som kan gi den.",
+      a: "Se hvor andelen på 80 år og eldre vokser mest, og sett den opp mot folketall, flytting og penger. Alder og flytting avgjør hvor mange som trenger hjelp, og hvor mange som kan gi den.",
       view: "Analyse",
       m: "old",
       x: "tid",

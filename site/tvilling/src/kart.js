@@ -1223,7 +1223,7 @@ function drawMap(now) {
   else if (!colour && lev === "k" && cam && cam.k * 1000 < 1.45)
     txt =
       "Hver figur er et fylke" +
-      (S.glyph === "kake" ? (byUse() ? "" : ", med andelen over 80 år i midten") : TOTAL.has(m.id) ? "" : ", i snitt etter folketall") +
+      (S.glyph === "kake" ? (byUse() ? "" : ", med andelen 80 år og eldre i midten") : TOTAL.has(m.id) ? "" : ", i snitt etter folketall") +
       ". Zoom inn for å se kommunene.";
   // drawn again only when it says something new, or a press on a button in it would be lost
   const spots = inZ && MAP.files.has(code) ? code + !!fare[code] : "";
