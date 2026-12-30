@@ -376,6 +376,9 @@ function open(id, clean) {
   $("app").classList.remove("det");
   $("ttl").textContent = A.title;
   $("abt").textContent = A.about;
+  // ``go``: one link to a page of the portal, in its own line, since the questions of a surface write over the one above (issue #1421)
+  $("ago").replaceChildren(...(A.go ? [out(A.go[1], A.go[0])] : []));
+  $("ago").hidden = !A.go;
   $("abt").hidden = !A.about;
   $("lead").hidden = !A.lead;
   $("dfa").hidden = !A.dept?.m;
@@ -413,7 +416,6 @@ function open(id, clean) {
       : b.removeAttribute("aria-current"),
   );
   navMark();
-  if (innerWidth < 761) $("top").scrollLeft = ($("top").querySelector("[aria-current]")?.offsetLeft || 0) - 14; // on a phone the menu is wider than the screen
   !navKeep && $("navp").matches(":popover-open") && $("navp").hidePopover();
   if (popN) {
     popN = 0;
