@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "written_on": "2026-12-30",
  "generated_by": {
   "model": "Claude Opus",
@@ -12,12 +12,12 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Fondet krymper, og i 2028 venter store lån til brannstasjoner og renseanlegg.",
+  "text": "Fondet krymper, og planen har store investeringer i brannstasjoner og renseanlegg i 2028.",
   "facts": [
    "fondplan",
    "brann",
    "rens55",
-   "gjeldplan"
+   "inv28"
   ]
  },
  "summary": [
@@ -66,7 +66,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Planen regner med en gjeld i 2029 som er nesten dobbelt så høy som målet i samme tabell. 2027 er året dere kan endre på det.",
+    "text": "Planen regner med en gjeld i 2029 som er nesten dobbelt så høy som målet i samme tabell.",
     "facts": [
      "gjeldplan",
      "inv28"
@@ -133,7 +133,7 @@
   {
    "title": "Kraften gir mindre, og planen har lite å gå på",
    "kind": "analyse",
-   "text": "Kraften ga over nitten millioner kroner mindre i 2025 enn i 2024. Kommunen skriver at den må regne med lavere inntekter framover. Samtidig er resultatet i planen nær null i 2029. Et nytt fall i kraftinntektene kan derfor gi større bruk av fondet.",
+   "text": "Kraften ga over nitten millioner kroner mindre i 2025 enn i 2024. Kommunen skriver at den må regne med å senke inntektsbudsjettet framover. Samtidig er resultatet i planen nær null i 2029. Et nytt fall i kraftinntektene kan derfor gi større bruk av fondet.",
    "facts": [
     "kraft",
     "resplan"
@@ -157,7 +157,7 @@
    "when": "I 2027",
    "why": {
     "kind": "analyse",
-    "text": "Kommunedirektøren vil legge fram saken for kommunestyret og tror begge deler trengs. Målene skal nås innen 2028, men planen viser at de ikke er nådd i 2029.",
+    "text": "I årsmeldingen for 2025 skrev kommunedirektøren at saken skal til kommunestyret, og at begge deler trolig trengs. Målene skal nås innen 2028, men planen viser at de ikke er nådd i 2029.",
     "facts": [
      "valget",
      "innen28",
@@ -233,9 +233,9 @@
     },
     {
      "field": "Omsorg",
-     "title": "La omsorgsboligene gå foran, og bygg dem i trinn",
+     "title": "Hold på planen om omsorgsboliger før bygg i 2028, og bygg i trinn",
      "gives": "Kan gi flere eldre en egnet bolig nær tjenestene.",
-     "costs": "Andre bygg må vente, og flere trinn kan bli dyrere samlet.",
+     "costs": "Andre bygg må kanskje vente, og flere trinn kan bli dyrere samlet.",
      "facts": [
       "omsbolig",
       "omsutsatt",

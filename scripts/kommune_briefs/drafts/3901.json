@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "written_on": "2026-12-30",
  "generated_by": {
   "model": "Claude Opus",
@@ -33,7 +33,7 @@
   },
   {
    "kind": "analyse",
-   "text": "Tre valg står foran dere: hvordan hullet i 2029 skal lukkes, hvem som skal arbeide i eldreomsorgen, og hvor mange skoler og barnehager dere skal ha.",
+   "text": "Tre valg står foran dere: hvordan hullet i 2029 skal lukkes, hvem som skal arbeide i eldreomsorgen, og hvilke barnehager dere skal ha.",
    "facts": [
     "fond",
     "varig",
@@ -51,7 +51,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kommunen innfører eiendomsskatt på næring med tre promille. Kommunen regnet med nesten sytten millioner kroner i året. Satsen ellers er fortsatt to promille.",
+    "text": "Kommunen innfører eiendomsskatt på næring med tre promille. Kommunedirektøren regnet med nesten sytten millioner kroner i året. Satsen ellers er fortsatt to promille.",
     "facts": [
      "skatt",
      "skattsum"
@@ -59,9 +59,9 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Skatten er mye mindre enn det planen tar av fondet i 2029. Den lukker altså ikke hullet alene.",
+    "text": "Skatten er alt regnet med i planen. Likevel bruker planen over femti millioner kroner av fondet i 2029.",
     "facts": [
-     "skattsum",
+     "skatt",
      "fond"
     ]
    }
@@ -73,7 +73,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Planen har over sju hundre millioner kroner til renseanlegget. Det meste kommer i 2029 og 2030. Kommunen venter at kapitalkostnadene for vann og avløp øker betydelig, og de dekkes gjennom gebyrene.",
+    "text": "Planen har over sju hundre millioner kroner til renseanlegget. Det meste kommer i 2029 og 2030. Kommunedirektøren venter at kapitalkostnadene for vann og avløp øker betydelig, og de dekkes gjennom gebyrene.",
     "facts": [
      "rense",
      "rensegebyr"
@@ -89,7 +89,7 @@
    }
   },
   {
-   "title": "Tre private aktører skal bygge omsorgsboliger",
+   "title": "Tre private aktører har fått tilslag på omsorgsboliger",
    "when": "Gradvis fram mot 2030",
    "status": "pågår",
    "until": null,
@@ -103,7 +103,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Blir boligene forsinket, kommer de etter at behovet har økt.",
+    "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Kommunen håper at boligene står ferdige gradvis fram mot 2030.",
     "facts": [
      "pop:80+:2026",
      "pop:80+:2030",
@@ -114,9 +114,9 @@
  ],
  "patterns": [
   {
-   "title": "Kommunens egen gjeld går ned, men den samlede øker",
+   "title": "I forslaget går egen gjeld ned, men den samlede øker",
    "kind": "analyse",
-   "text": "I kommunedirektørens forslag går gjelden for egne investeringer ned. Renseanlegget trekker den samlede gjelden opp, og den er over kommunens egen grense hvert år. SSB viser at gjelden var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet.",
+   "text": "I kommunedirektørens forslag går gjelden for egne investeringer ned. Renseanlegget trekker den samlede gjelden opp, og den er over kommunens egen grense både i 2027 og 2030. SSB viser at gjelden var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet.",
    "facts": [
     "gjeld",
     "gjeldgrunn",
@@ -154,11 +154,13 @@
    "when": "Før budsjettet for 2028",
    "why": {
     "kind": "analyse",
-    "text": "Kommunedirektøren skrev at varige tiltak er nødvendige. Bruken av fondet i forslaget ble kalt et varsel. Kommunestyret vedtok å bruke litt mer i 2029 og 2030 enn forslaget gjorde.",
+    "text": "Kommunedirektøren skrev at varige tiltak er nødvendige. I forslaget ble fondet nær halvert, og det ble kalt et varsel. Kommunestyret setter av mer i 2027, men bruker mer i 2029 og 2030.",
     "facts": [
      "varig",
      "kritisk",
-     "fond"
+     "fond",
+     "fondsum",
+     "halvert"
     ]
    },
    "options": [
@@ -199,7 +201,7 @@
    "when": "2027, før de nye boligene åpner",
    "why": {
     "kind": "analyse",
-    "text": "Nye boliger og flere eldre krever ansatte. Kommunen vil dele oppgavene på nye måter.",
+    "text": "Nye boliger og flere eldre krever ansatte. Kommunedirektøren vil dele oppgavene på nye måter.",
     "facts": [
      "boliger",
      "folk",
@@ -211,7 +213,7 @@
      "field": "Organisering",
      "title": "Start serviceteam på ett sykehjem først",
      "gives": "Kan gi helsepersonell mer tid til pleie.",
-     "costs": "Beboerne møter flere ansatte, og teamet koster før det sparer.",
+     "costs": "Beboerne kan få flere ansatte å forholde seg til, og teamet kan koste før det sparer.",
      "facts": [
       "folk"
      ]
@@ -229,7 +231,7 @@
    ]
   },
   {
-   "title": "Hvor mange skoler og barnehager skal dere ha?",
+   "title": "Hvilke barnehager skal dere ha, og skal skolene vurderes samtidig?",
    "when": "Våren 2027",
    "why": {
     "kind": "analyse",
@@ -308,7 +310,7 @@
   },
   "gjeld": {
    "source": "hø",
-   "statement": "I kommunedirektørens forslag er netto lånegjeld over kommunens egen øvre grense hvert år, og den øker til 2030.",
+   "statement": "I kommunedirektørens forslag er netto lånegjeld over kommunens egen øvre grense både i 2027 og 2030, og den øker.",
    "quotes": [
     "Netto lånegjeld skal være i tråd med de nasjonale anbefalingene og over tid maksimalt utgjøre 85 % av brutto driftsinntekter.",
     "Netto lånegjeld i % av brutto driftsinntekter | 85,0 % | 100,2 % | 117,4 %"
@@ -331,21 +333,22 @@
   },
   "rensegebyr": {
    "source": "hi",
-   "statement": "Kommunen venter at kapitalkostnadene for vann og avløp øker betydelig. De dekkes gjennom gebyrene.",
+   "statement": "Kommunedirektøren venter at kapitalkostnadene for vann og avløp øker betydelig. De dekkes gjennom gebyrene.",
    "quotes": [
     "Investeringene finansieres i hovedsak med lån, og kapitalkostnadene dekkes gjennom kommunale gebyrer. De samlede kapitalkostnadene for vann og avløp forventes å øke betydelig gjennom planperioden, særlig som følge av investeringene i nytt renseanlegg."
    ]
   },
   "skatt": {
    "source": "hv",
-   "statement": "Kommunen innfører eiendomsskatt på næring med tre promille fra 2027. Satsen på to promille ellers videreføres.",
+   "statement": "Kommunen innfører eiendomsskatt på næring med tre promille fra 2027. Satsen på to promille ellers videreføres. Den vedtatte planen har regnet med skatten hvert år.",
    "quotes": [
-    "Vi viderefører eiendomsskatten på 2 promille i hele perioden og innfører eiendomsskatt på næring med 3 promille fra 2027 i tråd med kommunedirektørens forslag."
+    "Vi viderefører eiendomsskatten på 2 promille i hele perioden og innfører eiendomsskatt på næring med 3 promille fra 2027 i tråd med kommunedirektørens forslag.",
+    "Eiendomsskatt\t-80 800\t0\t-80 800\t-80 800\t0\t-80 800\t-80 800\t0\t-80 800\t-80 800\t0\t-80 800"
    ]
   },
   "skattsum": {
    "source": "hd",
-   "statement": "Kommunen regnet med nesten sytten millioner kroner i året i eiendomsskatt fra næring.",
+   "statement": "Kommunedirektøren regnet med nesten sytten millioner kroner i året i eiendomsskatt fra næring.",
    "quotes": [
     "Eiendomsskatt næring | -16 800 | -16 800 | -16 800 | -16 800"
    ]
@@ -374,14 +377,14 @@
   },
   "folk": {
    "source": "hh",
-   "statement": "Kommunen vil dele oppgaver på nye måter og lage serviceteam for arbeid som ikke krever helsefaglig utdanning.",
+   "statement": "Kommunedirektøren vil dele oppgaver på nye måter og lage serviceteam for arbeid som ikke krever helsefaglig utdanning.",
    "quotes": [
     "Det skal arbeides videre med oppgavedeling og etablering av serviceteam for oppgaver som ikke krever helsefaglig utdanning."
    ]
   },
   "velferd": {
    "source": "hh",
-   "statement": "Kommunen fører videre satsingen på velferdsteknologi. Budsjettet er redusert med den ventede gevinsten, så andre tiltak kan bli nødvendige hvis den ikke kommer.",
+   "statement": "Kommunedirektøren foreslo å føre videre satsingen på velferdsteknologi. Budsjettet er redusert med den ventede gevinsten, så andre tiltak kan bli nødvendige hvis den ikke kommer.",
    "quotes": [
     "Velferdsteknologi: Kameraløsninger, medisindispensere og annen teknologi kan gi tjenestemottakerne mer trygghet og selvstendighet.",
     "Budsjettet reduseres med forventet innsparing, og dersom gevinstene ikke oppnås som forutsatt, kan det bli behov for omprioriteringer eller andre tiltak."
@@ -435,6 +438,21 @@
    "statement": "Mer enn seksti personer fra Nav Horten er ansatt i kommunale stillinger siden mars 2025.",
    "quotes": [
     "Om lag 64 personer fra Nav Horten er ansatt i kommunale stillinger siden mars 2025."
+   ]
+  },
+  "fondsum": {
+   "source": "hv",
+   "statement": "Kommunestyret setter av mer til fondet i 2027 enn innstillingen gjorde, og bruker mindre i 2028. I 2029 og 2030 bruker planen mer.",
+   "quotes": [
+    "Avsetninger til disposisjonsfond\t1 403\t9 580\t10 983\t0\t0\t0\t0\t0\t0\t0\t0\t0",
+    "Bruk av disposisjonsfond\t0\t0\t0\t-7 238\t3 780\t-3 458\t-55 248\t-845\t-56 093\t-64 083\t-7 675\t-71 758"
+   ]
+  },
+  "halvert": {
+   "source": "hø",
+   "statement": "I kommunedirektørens forslag ble fondet nær halvert i planperioden, men holdt seg innenfor kommunens egen regel.",
+   "quotes": [
+    "Med kommunedirektørens forslag vil fondet allikevel holde seg innenfor handlingsregelen hele perioden, selv om det nær halveres."
    ]
   }
  },

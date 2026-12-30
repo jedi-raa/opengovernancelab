@@ -1,0 +1,579 @@
+{
+ "state": "unread",
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "kommunedirektørens forslag til handlings- og økonomiplan",
+  "dated": "2026-11-05"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Kommunedirektøren foreslo mer lån til bygg, og planen når ikke deres eget mål for driften.",
+  "facts": [
+   "laan",
+   "maal"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Det var {key:net_operating_result:2025} prosent av inntektene i 2025. I forslaget er det under to prosent i 2027, og kommunens mål på tre prosent nås ikke i noe år til og med 2030.",
+   "facts": [
+    "key:net_operating_result:2025",
+    "res27",
+    "maal"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Kommunen har mer oppspart og mindre gjeld enn landet. Men lånene til vanlige bygg øker med rundt tre hundre millioner kroner fram til utgangen av 2030, og enda mer til vann og avløp.",
+   "facts": [
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "key:net_loan_debt:2025",
+    "land:net_loan_debt:2025",
+    "laan",
+    "laanvar"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Tre valg er viktige: hvordan byggene skal betales, hvor de nye skolene skal ligge, og hvordan flere eldre skal få hjelp.",
+   "facts": [
+    "hundre",
+    "tomt",
+    "temaplan"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Flere sykehjemsplasser",
+   "when": "Fra mai 2027 til høsten 2030",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo å ta i bruk nær førti flere sykehjemsplasser fram til 2030. Atten av dem åpner på Nygård i mai 2027. Hjemmesykepleien får fire nye årsverk fra 2027.",
+    "facts": [
+     "plasser",
+     "mai",
+     "hjemmesyk"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Et døgn på institusjon kostet mer enn i landet i 2025. Flere plasser gir faste utgifter hvert år.",
+    "facts": [
+     "dogn",
+     "plasser"
+    ]
+   }
+  },
+  {
+   "title": "Avløp blir dyrere, og store lån skal betales av brukerne",
+   "when": "Fra 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo at avløpsgebyret øker med rundt en sjudel i 2027. Renovasjon blir billigere, så gebyrene samlet øker lite. Nitrogenrensing på Enga er ført opp med over åtte hundre millioner kroner fram til 2030.",
+    "facts": [
+     "gebyr27",
+     "enga"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Avløpsgebyret var lavere enn i landet i 2025. Lånene til vann, avløp og andre tjenester som gebyrene betaler, mer enn dobles i planen. Vis innbyggerne hva det betyr for gebyrene etter 2027.",
+    "facts": [
+     "gebyr",
+     "laanvar"
+    ]
+   }
+  },
+  {
+   "title": "To barnehager kan bli flyttet til Ormestad",
+   "when": "Høsten 2028",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo å legge ned Vardenlia og Ringkollen barnehager og flytte tilbudet til Ormestad skole, som bygges om.",
+    "facts": [
+     "barnehage",
+     "ormestad"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Ombyggingen koster over sytti millioner kroner. Innsparingen i driften er liten fram til 2030. Spør hva barn og ansatte får ut av byttet.",
+    "facts": [
+     "ormestadsum",
+     "bhgspar"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Mye er spart opp, men to fond nesten tømmes",
+   "kind": "analyse",
+   "text": "Disposisjonsfondet var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Likevel skal to av kommunens fond gå fra over hundre og femti millioner kroner ved utgangen av 2026 til femten millioner i 2030. Det er kommunens egen nedre grense. Et eget fond for skoler får samtidig påfyll i 2027 og 2028, før det skal brukes.",
+   "facts": [
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "fond",
+    "skolefond"
+   ]
+  },
+  {
+   "title": "Dere bygger nytt mens barna blir færre",
+   "kind": "analyse",
+   "text": "SSB venter {diff:6-15:2026:2030} færre barn fra 6 til 15 år i 2030 enn i 2026. Kommunen planlegger to nye skoler som skal erstatte fem gamle. Det kan passe med færre elever, men da må driften også bli billigere.",
+   "facts": [
+    "diff:6-15:2026:2030",
+    "tomt",
+    "realiser"
+   ]
+  },
+  {
+   "title": "Flere plasser krever ansatte som kan bli vanskelige å finne",
+   "kind": "analyse",
+   "text": "SSB venter {diff:80+:2026:2030} flere innbyggere på 80 år og eldre fram til 2030. Andelen ansatte med helsefag i omsorgen var lavere enn i landet i 2025. Kommunen skriver selv at tilgangen på arbeidskraft setter grenser.",
+   "facts": [
+    "diff:80+:2026:2030",
+    "fag",
+    "arbeidskraft"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan skal byggene betales?",
+   "when": "Fram mot 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren har regnet ut at rundt hundre millioner kroner mer av inntektene må gå til bygg hvert år, hvis gjelden skal ned igjen til en milliard i 2041. Et nytt kommunestyre velges 13. september 2027.",
+    "facts": [
+     "hundre",
+     "valg"
+    ]
+   },
+   "options": [
+    {
+     "field": "Organisasjon",
+     "title": "Spar i administrasjonen og i måten dere jobber på",
+     "gives": "Kan gi varig lavere utgifter.",
+     "costs": "Mange tjenester er alt billige, og tre nye stillinger må betales først.",
+     "facts": [
+      "krevende",
+      "robot"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Utred eiendomsskatt",
+     "gives": "Kan gi en fast inntekt til bygg.",
+     "costs": "De som eier bolig eller annen eiendom, må betale mer.",
+     "facts": [
+      "eskatt",
+      "hundre"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Utsett noen av byggene",
+     "gives": "Kan gi mindre lån og lavere renter.",
+     "costs": "Gamle bygg må brukes lenger, og vedlikeholdet ligger alt etter.",
+     "facts": [
+      "laan",
+      "etterslep"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvor skal de nye skolene ligge?",
+   "when": "Pågår",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen velger nå tomt til to nye skoler i sentrum og øst. Hver er ført opp med rundt seks hundre millioner kroner. De skal åpne i 2031 og 2034.",
+    "facts": [
+     "tomt",
+     "tomtsum"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skole",
+     "title": "Bygg begge som planlagt",
+     "gives": "Kan gi nye lokaler til elever fra fem gamle skoler.",
+     "costs": "Dyrest å bygge, og noen barn får lengre vei.",
+     "facts": [
+      "tomt",
+      "tomtsum"
+     ]
+    },
+    {
+     "field": "Eiendom",
+     "title": "Bygg den første, og vurder elevtallet før dere bestemmer den andre",
+     "gives": "Kan hindre at dere bygger for mange plasser.",
+     "costs": "Noen elever må vente uten å vite hva som skjer.",
+     "facts": [
+      "tomtsum",
+      "diff:6-15:2026:2030"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal flere eldre få hjelp?",
+   "when": "Ny plan for omsorgen i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "For hver innbygger på 80 år og eldre er det {per80:2026} innbyggere fra 19 til 66 år i 2026. SSB venter {per80:2030} i 2030. Kommunen skal lage en ny plan for omsorgen fram mot 2040.",
+    "facts": [
+     "per80:2026",
+     "per80:2030",
+     "temaplan"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "La digital hjemmesykepleie vokse hvis evalueringen i 2028 er god",
+     "gives": "Kan gi færre reiser og mer tid til dem som trenger besøk.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "digital"
+     ]
+    },
+    {
+     "field": "Bolig",
+     "title": "Bygg omsorgsboliger i Stokke samtidig med sykehjemmet",
+     "gives": "Kan gi trygghet til flere uten sykehjemsplass.",
+     "costs": "Mer må betales samtidig, og boligene trenger ansatte.",
+     "facts": [
+      "stokke",
+      "stokkebolig"
+     ]
+    },
+    {
+     "field": "Folkehelse",
+     "title": "Gi flere med demens et dagtilbud",
+     "gives": "Kan gi pårørende avlastning og la flere bo hjemme lenger.",
+     "costs": "Krever flere ansatte og lokaler.",
+     "facts": [
+      "dag"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kommunestyret skulle behandle budsjettet 17. desember 2026. Vi har ikke funnet vedtaket, så lån, gebyrer og tiltak kan være endret.",
+  "Forslaget ble lagt fram før Stortinget vedtok statsbudsjettet. Beløpene fra staten kan være endret.",
+  "Kostnaden for nitrogenrensingen på Enga kan endre seg. Kommunen valgte renseteknologi i desember 2026 og er fortsatt i planleggingen."
+ ],
+ "own_facts": {
+  "res27": {
+   "source": "k",
+   "statement": "I kommunedirektørens forslag er netto driftsresultat under to prosent av inntektene i 2027.",
+   "quotes": [
+    "I 2027 er det budsjettert med et netto driftsresultat på 1,7 prosent."
+   ]
+  },
+  "maal": {
+   "source": "m",
+   "statement": "Kommunens mål er et netto driftsresultat på minst tre prosent. I forslaget nås det ikke i noen av årene 2027–2030.",
+   "quotes": [
+    "I økonomiplanen innfris ikke målet for noen av årene 2027-2030.",
+    "Mål nr. 2 sier at netto driftsresultat skal utgjøre minst 3,0 % av sum driftsinntekter."
+   ]
+  },
+  "laan": {
+   "source": "p",
+   "statement": "I forslaget øker lån til ordinære investeringer med rundt tre hundre millioner kroner fra inngangen til 2027 til utgangen av 2030.",
+   "quotes": [
+    "Lån til ordinære investeringer øker med 308 mill. kr, fra 1.215 mill. kr ved inngangen til 2027 til 1.523 mill. kr ved utløpet av 2030."
+   ]
+  },
+  "laanvar": {
+   "source": "p",
+   "statement": "I forslaget øker lån til vann, avløp og andre selvkostområder med over to milliarder kroner fram til utgangen av 2030. De blir mer enn dobbelt så store.",
+   "quotes": [
+    "Lån til investeringer i selvkostområdene øker med 2.093 mill. kr, fra 1.201 mill. kr ved inngangen til 2027 til 3.294 mill. kr ved utløpet av 2030."
+   ]
+  },
+  "plasser": {
+   "source": "k",
+   "statement": "Kommunedirektøren foreslo nær førti flere sykehjemsplasser fram mot 2030, de fleste på Nygård.",
+   "quotes": [
+    "38 flere sykehjemsplasser fram mot 2030, hovedsakelig ved Nygård bo- og behandlingssenter"
+   ]
+  },
+  "mai": {
+   "source": "bbs",
+   "statement": "En ny avdeling med atten plasser på Nygård åpner i mai 2027.",
+   "quotes": [
+    "En åttende døgnavdeling (avdeling E) med 18 nye plasser har oppstart i mai 2027."
+   ]
+  },
+  "hjemmesyk": {
+   "source": "k",
+   "statement": "Kommunedirektøren foreslo fire nye årsverk i hjemmesykepleien fra 2027.",
+   "quotes": [
+    "fire nye årsverk i hjemmesykepleien fra 2027"
+   ]
+  },
+  "gebyr27": {
+   "source": "pp",
+   "statement": "Kommunedirektøren foreslo at avløpsgebyret øker med rundt en sjudel i 2027. Renovasjon går ned, og summen av gebyrene øker med noen få prosent.",
+   "quotes": [
+    "Avløp 5 446 6 222 775 14,2 %",
+    "Renovasjon 3 900 3 400 -500 -12,8 %",
+    "Sum 13 790 14 255 465 3,4 %"
+   ]
+  },
+  "enga": {
+   "source": "i",
+   "statement": "Nitrogenrensing på Enga er ført opp med over åtte hundre millioner kroner i 2027–2030.",
+   "quotes": [
+    "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan Inntekt 2027 | Økonomiplan 2028 | Økonomiplan Inntekt 2028 | Økonomiplan 2029 | Økonomiplan Inntekt 2029 | Økonomiplan 2030 | Økonomiplan Inntekt 2030 | Sum 2027-30 | Inntekt 2027-30",
+    "Nitrogenrensing EngaLenke åpnes i Sprettoppvindu | 120 000 | 0 | 180 000 | 0 | 250 000 | 0 | 282 000 | 0 | 832 000 | 0"
+   ]
+  },
+  "barnehage": {
+   "source": "bh",
+   "statement": "Kommunedirektøren foreslo å legge ned Vardenlia og Ringkollen barnehager og flytte tilbudet til Ormestad fra høsten 2028.",
+   "quotes": [
+    "Nedleggelse av Vardenlia og Ringkollen barnehager ved å flytte tilbudet til ny Ormestad barnehage fra høst 2028"
+   ]
+  },
+  "ormestad": {
+   "source": "k",
+   "statement": "Ormestad skole foreslås bygget om til en større barnehage, ferdig høsten 2028.",
+   "quotes": [
+    "Ormestad skole foreslås bygget om til en større barnehage, med planlagt ferdigstillelse høsten 2028."
+   ]
+  },
+  "ormestadsum": {
+   "source": "i",
+   "statement": "Ombyggingen av Ormestad skole til barnehage er ført opp med over sytti millioner kroner i 2027 og 2028.",
+   "quotes": [
+    "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan Inntekt 2027 | Økonomiplan 2028 | Økonomiplan Inntekt 2028 | Økonomiplan 2029 | Økonomiplan Inntekt 2029 | Økonomiplan 2030 | Økonomiplan Inntekt 2030 | Sum 2027-30 | Inntekt 2027-30",
+    "Ombygging Ormestad skole til barnehageLenke åpnes i Sprettoppvindu | 46 000 | 0 | 30 300 | 0 | 0 | 0 | 0 | 0 | 76 300 | 0"
+   ]
+  },
+  "bhgspar": {
+   "source": "kb",
+   "statement": "Flyttingen av barnehagene til Ormestad er ført opp med en innsparing på litt over en million kroner i 2030.",
+   "quotes": [
+    "Beskrivelse tiltak | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Legge ned Vardenlia og Ringkollen barnehager - flytte til OrmestadLenke åpnes i sprettoppvindu | 0 | -300 | -630 | -1 230"
+   ]
+  },
+  "fond": {
+   "source": "m",
+   "statement": "Overskuddsfondet og Kapitalfondet er ventet å gå fra over hundre og femti millioner kroner til sammen ved utgangen av 2026 til femten millioner i 2030. Det er nedre grense i kommunens mål.",
+   "quotes": [
+    "Revidert budsjett for 2026 tilsier at saldo for disse fondene vil være på 156 mill. kr ved utgangen av 2026. Med planlagt fondsbruk vil saldo ved utløpet av 2030 være på 15 mill. kr, dvs. målets nedre grense."
+   ]
+  },
+  "skolefond": {
+   "source": "av",
+   "statement": "Skoleinvesteringsfondet får etter planen åtti millioner kroner i 2027 og i 2028. Fra 2029 skal det brukes på den nye skolen.",
+   "quotes": [
+    "I tråd med tidligere forutsetninger er det budsjettert med ytterligere avsetninger på 80 mill. kr i hvert av årene 2027-2028.",
+    "Fondet vil delfinansiere den nye skolen som er planlagt ferdigstilt til skolestart høsten 2031. Det er forutsatt å bruke 60 mill. kr av fondet i 2029"
+   ]
+  },
+  "tomt": {
+   "source": "l",
+   "statement": "Kommunen er i gang med å velge tomt til to nye skoler i sentrum og øst. De skal etter planen erstatte fem gamle skoler.",
+   "quotes": [
+    "Det pågår nå prosess for tomtevalg for to nye skoler i sentrum/øst av Sandefjord by. De to nye skolene er planlagt å erstatte fem gamle skoler."
+   ]
+  },
+  "tomtsum": {
+   "source": "l",
+   "statement": "Det er lagt inn rundt seks hundre millioner kroner per skole. De skal åpne høsten 2031 og 2034.",
+   "quotes": [
+    "I investeringsplanen er det innarbeidet investeringsmidler for om lag 600 mill. kr per skole og ferdigstillelse/åpning av nye skoler høsten 2031 og 2034."
+   ]
+  },
+  "realiser": {
+   "source": "l",
+   "statement": "Kommunedirektøren skriver at driften må bli billigere når nye skoler og barnehager bygges.",
+   "quotes": [
+    "Ved gjennomføring av investeringer i nye skoler og barnehager med nye strukturer, må reduksjoner i driftskostnader realiseres."
+   ]
+  },
+  "arbeidskraft": {
+   "source": "h",
+   "statement": "Kommunen skriver at tilgangen på kvalifisert arbeidskraft og økonomien gjør at den ikke kan møte økte behov bare med flere ansatte.",
+   "quotes": [
+    "Samtidig vil tilgangen på kvalifisert arbeidskraft og kommunens økonomiske rammer begrense muligheten til å møte økte behov gjennom bemanningsvekst alene."
+   ]
+  },
+  "hundre": {
+   "source": "l",
+   "statement": "Kommunedirektøren har regnet ut at rundt hundre millioner kroner mer av inntektene må gå til ordinære investeringer hvert år for å få gjelden ned til en milliard kroner i 2041.",
+   "quotes": [
+    "Det er derfor beregnet hva som skal til for å gjennomføre investeringer i denne langtidsplanen og samtidig bringe gjeldsnivået til 1 milliard kr mot 2041.",
+    "bør økes med om lag 100 mill. kr per år for å oppnå et gjeldsnivå på 1 milliard kr."
+   ]
+  },
+  "krevende": {
+   "source": "l",
+   "statement": "Kommunedirektøren skriver at det er krevende å spare, fordi mange tjenester alt koster lite sammenlignet med andre kommuner.",
+   "quotes": [
+    "Det er krevende å finne innsparinger i Sandefjord kommune da mange av tjenestene allerede leveres med lave kostnadsnivåer sammenlignet med andre kommuner."
+   ]
+  },
+  "robot": {
+   "source": "p",
+   "statement": "Kommunedirektøren foreslo tre nye årsverk som skal digitalisere og automatisere manuelt arbeid, som et tiltak for å spare.",
+   "quotes": [
+    "Det er foreslått et innsparingstiltak med tre nye årsverk som skal bidra til økt digitalisering av kommunen, bl.a. ved robotisering av manuelle arbeidsprosesser."
+   ]
+  },
+  "eskatt": {
+   "source": "pp",
+   "statement": "Kommunedirektøren nevner å innføre eiendomsskatt som et eksempel på hva politikerne kan velge.",
+   "quotes": [
+    "Handlingsrommet er stort, og dette er eksempler som har realeffekt:",
+    "Innføre eiendomsskatt"
+   ]
+  },
+  "etterslep": {
+   "source": "in",
+   "statement": "Kommunen har et etterslep på vedlikehold av bygg som skole og sykehjem.",
+   "quotes": [
+    "I tillegg har kommunen et etterslep på vedlikehold av kommunens formålsbygg."
+   ]
+  },
+  "temaplan": {
+   "source": "h",
+   "statement": "Kommunen skal i 2027 lage en ny plan for omsorgstjenestene fram mot 2040.",
+   "quotes": [
+    "Temaplan for omsorgstjenester nå og i fremtiden skal gi retning for kapasitet, tjenestestruktur, bolig- og institusjonsløsninger, personell, teknologi, organisering og økonomiske konsekvenser fram mot 2040."
+   ]
+  },
+  "digital": {
+   "source": "hj",
+   "statement": "Kommunen oppretter en egen avdeling for digital hjemmesykepleie. Prosjektet skal evalueres i 2028.",
+   "quotes": [
+    "Det opprettes egen avdeling for digital hjemmesykepleie.",
+    "Prosjektet skal evalueres i 2028, og da vil det bli tatt stilling til bevilgningsbehov fremover."
+   ]
+  },
+  "stokke": {
+   "source": "i",
+   "statement": "Nye sykehjemsplasser i Stokke er ført opp med over sju hundre millioner kroner fram til 2030, før tilskudd.",
+   "quotes": [
+    "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan Inntekt 2027 | Økonomiplan 2028 | Økonomiplan Inntekt 2028 | Økonomiplan 2029 | Økonomiplan Inntekt 2029 | Økonomiplan 2030 | Økonomiplan Inntekt 2030 | Sum 2027-30 | Inntekt 2027-30",
+    "Nye sykehjemsplasser i StokkeLenke åpnes i Sprettoppvindu | 20 000 | 0 | 60 000 | 0 | 335 000 | -160 000 | 350 000 | -153 000 | 765 000 | -313 000"
+   ]
+  },
+  "stokkebolig": {
+   "source": "k",
+   "statement": "Forslaget har penger til å planlegge nye sykehjemsplasser og omsorgsboliger i Stokke.",
+   "quotes": [
+    "planlegging av nye sykehjemsplasser og omsorgsboliger i Stokke"
+   ]
+  },
+  "dag": {
+   "source": "hj",
+   "statement": "Kommunen har dagtilbud for hjemmeboende med demens. Det kan også avlaste pårørende.",
+   "quotes": [
+    "Dagaktivitetstilbudet er rettet mot hjemmeboende personer med demenssykdom eller kognitiv svikt som har behov for tilrettelagte aktiviteter og sosialt fellesskap. Tilbudet kan også gi avlastning og støtte til pårørende."
+   ]
+  }
+ },
+ "own_sources": {
+  "k": {
+   "publisher": "Sandefjord kommune",
+   "title": "Kommunens egen nyhet om kommunedirektørens forslag til handlings- og økonomiplan 2027–2030, november 2026",
+   "url": "https://www.sandefjord.kommune.no/engasjer-deg/planer/overordnede-planer/handlings-og-okonomiplan/forslag-til-handlings-og-okonomiplan/",
+   "read_on": "2026-12-30"
+  },
+  "pp": {
+   "publisher": "Sandefjord kommune",
+   "title": "Kommunedirektørens presentasjon av forslaget til handlings- og økonomiplan 2027–2030, 5. november 2026",
+   "url": "https://www.sandefjord.kommune.no/_f/p1/if517bc97-441e-4dd7-a1b9-12733c0374ae/handlings-og-okonomiplan-2027-2030-ppt-folkevalgte.pdf",
+   "read_on": "2026-12-30"
+  },
+  "m": {
+   "publisher": "Sandefjord kommune",
+   "title": "Kommunedirektørens forslag til handlings- og økonomiplan 2027–2030: økonomiske mål",
+   "url": "https://pub.framsikt.net/2027/sandefjord/bm-2027-handlings-_og_okonomiplan_2027-2030#/generic/summary/introduction/0cc2af37-cb51-4d95-87c1-d9f919bc7f8e-cn",
+   "read_on": "2026-12-30"
+  },
+  "p": {
+   "publisher": "Sandefjord kommune",
+   "title": "Kommunedirektørens forslag til handlings- og økonomiplan 2027–2030: prioriteringer",
+   "url": "https://pub.framsikt.net/2027/sandefjord/bm-2027-handlings-_og_okonomiplan_2027-2030#/generic/summary/introduction/4b762794-bf99-4030-b2ff-4068ed5941a7-cn",
+   "read_on": "2026-12-30"
+  },
+  "in": {
+   "publisher": "Sandefjord kommune",
+   "title": "Kommunedirektørens forslag til handlings- og økonomiplan 2027–2030: innledning",
+   "url": "https://pub.framsikt.net/2027/sandefjord/bm-2027-handlings-_og_okonomiplan_2027-2030#/generic/summary/introduction/aa23aa43-69b1-4eba-b1b2-bc26e7ce6afa-cn",
+   "read_on": "2026-12-30"
+  },
+  "i": {
+   "publisher": "Sandefjord kommune",
+   "title": "Kommunedirektørens forslag til handlings- og økonomiplan 2027–2030: investeringer",
+   "url": "https://pub.framsikt.net/2027/sandefjord/bm-2027-handlings-_og_okonomiplan_2027-2030#/generic/summary/investmentplan",
+   "read_on": "2026-12-30"
+  },
+  "l": {
+   "publisher": "Sandefjord kommune",
+   "title": "Kommunedirektørens forslag til handlings- og økonomiplan 2027–2030: investeringer etter 2030",
+   "url": "https://pub.framsikt.net/2027/sandefjord/bm-2027-handlings-_og_okonomiplan_2027-2030#/generic/summary/a8cffc3c-1f8a-49b8-b3ab-6692ac2a32c1-cn",
+   "read_on": "2026-12-30"
+  },
+  "h": {
+   "publisher": "Sandefjord kommune",
+   "title": "Kommunedirektørens forslag til handlings- og økonomiplan 2027–2030: helse, sosial og omsorg",
+   "url": "https://pub.framsikt.net/2027/sandefjord/bm-2027-handlings-_og_okonomiplan_2027-2030#/budsa/orgstructuremain/3",
+   "read_on": "2026-12-30"
+  },
+  "hj": {
+   "publisher": "Sandefjord kommune",
+   "title": "Kommunedirektørens forslag til handlings- og økonomiplan 2027–2030: senter og hjemmetjeneste",
+   "url": "https://pub.framsikt.net/2027/sandefjord/bm-2027-handlings-_og_okonomiplan_2027-2030#/generic/orgstructuremain/3/39",
+   "read_on": "2026-12-30"
+  },
+  "bbs": {
+   "publisher": "Sandefjord kommune",
+   "title": "Kommunedirektørens forslag til handlings- og økonomiplan 2027–2030: bo- og behandlingssenter",
+   "url": "https://pub.framsikt.net/2027/sandefjord/bm-2027-handlings-_og_okonomiplan_2027-2030#/generic/orgstructuremain/3/38",
+   "read_on": "2026-12-30"
+  },
+  "bh": {
+   "publisher": "Sandefjord kommune",
+   "title": "Kommunedirektørens forslag til handlings- og økonomiplan 2027–2030: barnehage",
+   "url": "https://pub.framsikt.net/2027/sandefjord/bm-2027-handlings-_og_okonomiplan_2027-2030#/generic/orgstructuremain/2/23",
+   "read_on": "2026-12-30"
+  },
+  "av": {
+   "publisher": "Sandefjord kommune",
+   "title": "Kommunedirektørens forslag til handlings- og økonomiplan 2027–2030: avsetninger",
+   "url": "https://pub.framsikt.net/2027/sandefjord/bm-2027-handlings-_og_okonomiplan_2027-2030#/generic/orgstructuremain/9/95",
+   "read_on": "2026-12-30"
+  },
+  "kb": {
+   "publisher": "Sandefjord kommune",
+   "title": "Kommunedirektørens forslag til handlings- og økonomiplan 2027–2030: kunnskap, barn og unge",
+   "url": "https://pub.framsikt.net/2027/sandefjord/bm-2027-handlings-_og_okonomiplan_2027-2030#/budsa/orgstructuremain/2",
+   "read_on": "2026-12-30"
+  }
+ }
+}

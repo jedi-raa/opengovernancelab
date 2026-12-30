@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "written_on": "2026-12-30",
  "generated_by": {
   "model": "Claude Opus",
@@ -12,7 +12,7 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Kommunedirektøren venter mer gjeld fram mot 2030 og foreslo å legge ned Galleberg skole.",
+  "text": "Kommunedirektøren venter mer gjeld fram mot 2030 og regnet med at Galleberg skole legges ned.",
   "facts": [
    "gjeld",
    "skole"
@@ -28,7 +28,7 @@
   },
   {
    "kind": "fakta",
-   "text": "I forslaget øker gjelden fram mot 2030, og renteutgiftene øker hvert år. Nye helsebygg og vann og avløp er blant det som skal betales.",
+   "text": "I forslaget øker gjelden fram mot 2030, og da er den nesten dobbelt så høy som KS anbefaler. Renteutgiftene øker hvert år. Nye helsebygg og vann og avløp er blant det som skal betales.",
    "facts": [
     "gjeld",
     "renter",
@@ -49,7 +49,7 @@
  ],
  "changes": [
   {
-   "title": "Eiendomsskatten øker, også for næring",
+   "title": "Eiendomsskatten kan øke, og næring kan få skatt",
    "when": "Fra 2027",
    "status": "foreslått",
    "until": null,
@@ -77,7 +77,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kommunedirektøren foreslo å legge ned skolen. Elevene skal da gå på Kjeldås og Klokkerjordet skoler. Forslaget sparer over elleve millioner kroner i året fra 2028 i rammen for oppvekst.",
+    "text": "Kommunedirektørens forslag regner med at skolen legges ned. Vedtar kommunestyret det, skal elevene gå på Kjeldås og Klokkerjordet skoler. Forslaget sparer over elleve millioner kroner i året fra 2028 i rammen for oppvekst.",
     "facts": [
      "skole",
      "skolesum"
@@ -100,7 +100,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Statsforvalteren krever anlegget. Holmestrand betaler knapt en tredel av byggekostnadene. Kommunedirektøren foreslo at gebyrene for vann og avløp øker med over en femdel i 2027.",
+    "text": "Statsforvalteren krever at anlegget er i full drift fra 31. desember 2031. Holmestrand betaler knapt en tredel av byggekostnadene. Kommunedirektøren foreslo at gebyrene for vann og avløp øker med over en femdel i 2027.",
     "facts": [
      "rense",
      "andel",
@@ -109,7 +109,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Gebyrene for vann og avløp var høyere enn i landet i 2025. De fleste bor der rensekravet ikke er oppfylt.",
+    "text": "Gebyrene for vann og avløp var høyere enn i landet i 2025. Andelen på anlegg der rensekravet ikke er oppfylt, var også høyere.",
     "facts": [
      "gebyr",
      "vanngebyr",
@@ -120,9 +120,9 @@
  ],
  "patterns": [
   {
-   "title": "Dere låner mer mens rentene tar en større del",
+   "title": "I forslaget øker både gjelden og rentene",
    "kind": "analyse",
-   "text": "SSB viser at gjelden var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet. I forslaget øker både gjelden og renteutgiftene fram mot 2030. Gebyrene dekker en del av gjelden. Resten må betales av pengene til skole, omsorg og andre tjenester.",
+   "text": "SSB viser at gjelden var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet. Kommunedirektøren venter at både gjelden og renteutgiftene øker fram mot 2030. Gebyrene dekker en del av gjelden. Resten må betales av pengene til skole, omsorg og andre tjenester.",
    "facts": [
     "key:net_loan_debt:2025",
     "land:net_loan_debt:2025",
@@ -132,19 +132,20 @@
    ]
   },
   {
-   "title": "Fondet er stort, men driften er for svak",
+   "title": "Fondet ser stort ut, men mye er satt av til pensjon",
    "kind": "analyse",
-   "text": "Disposisjonsfondet er kommunens sparepenger. Det var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Likevel når forslaget ikke egen regel for driften i noe år. Fondet gir tid, men ikke varig balanse.",
+   "text": "Disposisjonsfondet er kommunens sparepenger. Det var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Uten det som er satt av til pensjon og finans, er fondet under halvparten så stort i forslaget. Forslaget når heller ikke egen regel for driften i noe år.",
    "facts": [
     "key:free_reserve:2025",
     "land:free_reserve:2025",
-    "under"
+    "under",
+    "fondbundet"
    ]
   },
   {
    "title": "Flere eldre skal bo hjemme, og hjemmetjenesten er alt presset",
    "kind": "analyse",
-   "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Andelen av dem som bor på institusjon, er alt lavere enn i landet. Kommunen planlegger færre plasser for hver av de eldste. Da må hjemmetjenesten klare mer.",
+   "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Andelen av dem som bor på institusjon, er alt lavere enn i landet. Kommunen planlegger færre sykehjemsplasser per innbygger over 80 år. Da må hjemmetjenesten klare mer.",
    "facts": [
     "pop:80+:2026",
     "pop:80+:2030",
@@ -160,7 +161,7 @@
    "when": "Etter forprosjektet, før byggingen legges ut",
    "why": {
     "kind": "analyse",
-    "text": "Helsehuset kan samle mange korttidsplasser. I forslaget koster det over fire hundre og seksti millioner kroner. Etter forprosjektet skal kommunestyret vurdere rammen.",
+    "text": "Helsehuset kan samle mange korttidsplasser. I forslaget koster det over fire hundre og seksti millioner kroner. Går dere videre, skal kommunestyret vurdere rammen etter forprosjektet.",
     "facts": [
      "helsehus",
      "ramme",
@@ -218,7 +219,7 @@
      "field": "Skole",
      "title": "Legg ned skolen, og bruk noe av pengene på hjelp til elevene",
      "gives": "Kan gi flere voksne der elevene skal gå.",
-     "costs": "Mindre spares, og noen barn får lengre vei.",
+     "costs": "Mindre spares, og noen barn kan få lengre vei.",
      "facts": [
       "skole",
       "skolesum",
@@ -275,7 +276,8 @@
  "unsure": [
   "Kommunestyret skulle vedta budsjettet 16. desember 2026. Vi har ikke funnet vedtaket, så skatt, gebyrer og tiltak kan være endret.",
   "Vi vet ikke om kommunestyret har vedtatt å legge ned Galleberg skole eller å gå videre med helsehuset.",
-  "Kommunen skriver at budsjettet for renseanlegget ikke er oppdatert med de nyeste anslagene. Beløpet kan bli et annet."
+  "Kommunen skriver at budsjettet for renseanlegget ikke er oppdatert med de nyeste anslagene. Beløpet kan bli et annet.",
+  "Kommunen venter på en nasjonal avklaring om når den kan ta egenandel for trygghetsalarm."
  ],
  "own_facts": {
   "under": {
@@ -326,7 +328,7 @@
   },
   "skole": {
    "source": "ho",
-   "statement": "Kommunedirektøren foreslo å legge ned Galleberg skole. Vedtar kommunestyret nye opptaksgrenser, skal elevene gå på Kjeldås og Klokkerjordet skoler fra august 2027.",
+   "statement": "Kommunedirektøren førte opp nedlegging av Galleberg skole som innsparing. Vedtar kommunestyret nye opptaksgrenser, skal elevene gå på Kjeldås og Klokkerjordet skoler fra august 2027.",
    "quotes": [
     "Dersom kommunestyret vedtar ny forskrift for opptaksgrenser i kommunedel Sande som innebærer avvikling av Galleberg skole, skal elevene ved Galleberg skole skrives inn ved Kjeldås og Klokkerjordet skoler fra og med august 2027."
    ]
@@ -379,10 +381,11 @@
   },
   "hjemmepress": {
    "source": "hh",
-   "statement": "Kommunedirektøren foreslo over åtte millioner kroner mer i året til hjemmetjenestene. Uten mer penger ventet kommunedirektøren overforbruk eller kutt.",
+   "statement": "Hjemmetjenestene har fått økt press. Kommunedirektøren foreslo over åtte millioner kroner mer i året til hjemmetjenestene. Uten mer penger ventet kommunedirektøren overforbruk eller kutt.",
    "quotes": [
     "foreslås det å styrke rammen til hjemmebaserte tjenester med 8,4 mill. kroner fra 2027.",
-    "Dersom rammen ikke økes, vil tjenesten stå overfor et forventet merforbruk. Alternativt vil det være nødvendig å redusere bemanningen eller gjennomføre ytterligere kutt i tjenestetilbudet"
+    "Dersom rammen ikke økes, vil tjenesten stå overfor et forventet merforbruk. Alternativt vil det være nødvendig å redusere bemanningen eller gjennomføre ytterligere kutt i tjenestetilbudet",
+    "medfører økt press på de hjemmebaserte tjenestene."
    ]
   },
   "digital": {
@@ -420,6 +423,13 @@
    "quotes": [
     "I en særstilling står formålsbyggene der vedlikeholdsetterslepet er kritisk.",
     "Kommunedirektøren har ikke funnet plass for tilstrekkelig midler til verdibevarende vedlikehold i dette budsjettforslaget, heller ikke til å innhente det store vedlikeholdsetterslepet."
+   ]
+  },
+  "fondbundet": {
+   "source": "h1",
+   "statement": "I forslaget er en stor del av disposisjonsfondet satt av til pensjon og finans. Uten den delen er fondet under halvparten så stort, men over kommunens eget mål.",
+   "quotes": [
+    "Disposisjonsfond totalt ligger rundt 19–20 pst i hele planperioden. Dersom vi trekker ut pensjonsfond og bufferfond finans er tallet rundt 8 pst og er over måltallet på 5 pst."
    ]
   }
  },
