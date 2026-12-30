@@ -986,7 +986,7 @@ def law_decision_tables(db: sqlite3.Connection) -> tuple[str, ...]:
     return ("storting_case_decision", "storting_case", "storting_vote") + (("storting_hearing",) if _has_table(db, "storting_hearing") else ())
 
 
-LAW_DECISION_ROW = ('SELECT n.law_decision_id, n.session, n.law_decision_url, n.named_in, n.case_id, c.title AS case_title, c.reference AS case_reference, c.last_event, c.votes, c.finished, '
+LAW_DECISION_ROW = ('SELECT n.law_decision_id, n.session, n.law_decision_url, n.named_in, n.case_id, c.title AS case_title, c.reference AS case_reference, c.last_event, c.events, c.votes, c.finished, '
                     'n.act_id, o.title AS act_title, o.short_title AS act_short_title, o.in_build AS act_in_build '
                     'FROM "storting_case_decision" AS n JOIN "storting_case" AS c ON c.id = n.case_id LEFT JOIN "act_origin" AS o ON o.act_id = n.act_id')
 LAW_DECISION_ORDER = " ORDER BY n.law_decision_id DESC, n.case_id, n.ordinal"
@@ -999,7 +999,8 @@ def _sessions_read(db: sqlite3.Connection) -> list[str]:
 
 
 def _law_decision_row(row: dict[str, Any]) -> dict[str, Any]:
-    return dict(row, finished=None if row["finished"] is None else bool(row["finished"]), act_in_build=None if row["act_in_build"] is None else bool(row["act_in_build"]))
+    return dict(row, events=json.loads(row["events"]),
+                finished=None if row["finished"] is None else bool(row["finished"]), act_in_build=None if row["act_in_build"] is None else bool(row["act_in_build"]))
 
 
 def law_decision_of(db: sqlite3.Connection, key: str) -> dict[str, Any] | None:

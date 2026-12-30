@@ -612,7 +612,8 @@ def test_a_file_that_did_not_come_is_said():
     if not (SRC / "om.js").is_file():
         pytest.skip("comes with a later part")
     code = _code("om.js")
-    assert "console.error(e); lost = true;" in code and 'if (lost) toast("Noe av innholdet kom ikke fram. Last siden på nytt.");' in code
+    assert "console.error(e); lost = true;" in code and "if (lost) sayLost();" in code
+    assert '"Noe av innholdet kom ikke fram. Last siden på nytt."' in _code("pyramide.js")
 
 
 # How many times each part says in words, where it stands, that AI made something. One that goes is a mark that is lost.
