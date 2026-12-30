@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "council",
  "headline": {
   "kind": "analyse",
@@ -22,15 +22,15 @@
   },
   {
    "kind": "analyse",
-   "text": "Planen gir likevel lavere overskudd enn kommunens eget mål i 2029 og 2030. Det er samtidig som hallen, skolen og boliger for personer med funksjonsnedsettelser står for tur.",
+   "text": "Kommunen skriver at den har lavest vekst i frie inntekter i Agder i regjeringens forslag for 2027. Planen gir lavere overskudd enn kommunens eget mål i 2029 og 2030.",
    "facts": [
-    "resultat",
-    "prosjekter"
+    "vekst",
+    "resultat"
    ]
   },
   {
    "kind": "analyse",
-   "text": "I 2027 må dere velge hva de tre byggene skal romme, hvor stort overskudd dere vil ha, og hvem som skal betale for vann og avløp.",
+   "text": "Dere må ta stilling til hva de tre byggene skal romme, hvor stort overskudd dere vil ha, og hvem som skal betale for vann og avløp.",
    "facts": [
     "forprosjekt",
     "resultat",
@@ -54,7 +54,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Kommunen taper lite på dette, noen hundre tusen kroner i året. Skatten på boliger var alt redusert de to siste årene.",
+    "text": "Budsjettet har om lag en kvart million kroner mindre i eiendomsskatt enn kommunedirektøren la fram. Skatten på boliger og fritidsboliger var alt redusert de to siste årene.",
     "facts": [
      "skattsum",
      "skatthistorie"
@@ -68,17 +68,18 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Forprosjekter for skolen, hallen og boliger med aktivitetstilbud skal gjøres i 2027. Kommunestyret kuttet pengene til hvert av dem med to femdeler.",
+    "text": "Forprosjekter for skolen, hallen og boliger med aktivitetstilbud ligger i budsjettet for 2027. Kommunestyret kuttet pengene til hvert av dem med to femdeler.",
     "facts": [
      "forprosjekt"
     ]
    },
    "here": {
     "kind": "analyse",
-    "text": "Hallen står med førti millioner kroner i 2028. De to andre står med om lag tjuefem millioner hver fram til 2030. Forprosjektene kan flytte på dette.",
+    "text": "Hallen står med førti millioner kroner i 2028. De to andre står med om lag tjuefem millioner hver fram til 2030. Kommunen regner med tilskudd til hallen og boligene. Forprosjektene kan flytte på planen.",
     "facts": [
      "prosjekter",
-     "forprosjekt"
+     "forprosjekt",
+     "husbank"
     ]
    }
   },
@@ -97,7 +98,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Iveland har {pop:all:2026} innbyggere. Avgjør om dere vil svare, og hva dere mener om begge forslagene.",
+    "text": "Iveland har {pop:all:2026} innbyggere. Hva vil dere svare?",
     "facts": [
      "pop:all:2026",
      "nou12",
@@ -110,7 +111,7 @@
   {
    "title": "Mye spart, men lite i overskudd",
    "kind": "analyse",
-   "text": "SSB viser at disposisjonsfondet, kommunens frie sparepenger, var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Planen gir likevel nesten ikke overskudd i 2029 og 2030. Den regner også med mer utbytte fra Å Energi enn det laveste selskapet selv varsler. Blir utbyttet lavere, kan overskuddet bli til underskudd.",
+   "text": "SSB viser at disposisjonsfondet, kommunens frie sparepenger, var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Planen gir likevel nesten ikke overskudd i 2029 og 2030. Fra 2028 regner den også med mer utbytte fra Å Energi enn det laveste selskapet selv varsler. Blir utbyttet lavere, kan overskuddet bli til underskudd.",
    "facts": [
     "key:free_reserve:2025",
     "land:free_reserve:2025",
@@ -119,21 +120,24 @@
    ]
   },
   {
-   "title": "Mye penger til skolen mens SSB venter færre barn",
+   "title": "Mye penger til skolen mens SSB venter færre barn og flere eldre",
    "kind": "analyse",
-   "text": "Skolen står med tjuefem millioner kroner i 2030. SSB venter at tallet på barn fra 6 til 15 år går fra {pop:6-15:2026} i 2026 til {pop:6-15:2030} i 2030 og {pop:6-15:2040} i 2040. Færre barn er også hovedårsaken til at kommunen får mindre i utgiftsutjevning fra staten i 2027.",
+   "text": "Skolen står med tjuefem millioner kroner i 2030. SSB venter at tallet på barn fra 6 til 15 år går fra {pop:6-15:2026} i 2026 til {pop:6-15:2030} i 2030 og {pop:6-15:2040} i 2040. Færre barn er også hovedårsaken til at kommunen får mindre i utgiftsutjevning fra staten i 2027. Tallet på 80 år og eldre ventes å gå fra {pop:80+:2026} i 2026 til {pop:80+:2040} i 2040. Rammen for pleie og omsorg er den samme fra 2028 til 2030.",
    "facts": [
     "prosjekter",
     "pop:6-15:2026",
     "pop:6-15:2030",
     "pop:6-15:2040",
-    "utjevning"
+    "utjevning",
+    "pop:80+:2026",
+    "pop:80+:2040",
+    "pleieramme"
    ]
   },
   {
-   "title": "Gebyrene dekker ikke vann og avløp",
+   "title": "Gebyrene dekker ikke hele kostnaden for vann og avløp",
    "kind": "analyse",
-   "text": "Kommunedirektøren skrev at gebyrene bare dekker om lag to tredeler av kostnadene. Kommunestyret halverte likevel den foreslåtte økningen. SSB viser at andelen innbyggere på anlegg som ikke oppfyller rensekravet, er høyere enn i landet.",
+   "text": "Kommunedirektøren skrev at gebyrene bare dekker om lag to tredeler av kostnadene. Kommunestyret halverte likevel den foreslåtte økningen. SSB viser at andelen innbyggere på anlegg som ikke oppfyller rensekravet, var høyere enn i landet i 2025.",
    "facts": [
     "selvkost",
     "vahalv",
@@ -144,10 +148,10 @@
  "decisions": [
   {
    "title": "Hva skal skolen, hallen og boligene romme?",
-   "when": "Når forprosjektene er ferdige i 2027",
+   "when": "Når forprosjektene er ferdige",
    "why": {
     "kind": "analyse",
-    "text": "Kommunedirektøren vil planlegge de tre hver for seg, men dele rom der det går. Netto lånegjeld øker i planen fram til 2030, men holder seg under kommunens egen grense.",
+    "text": "Kommunedirektøren vil planlegge de tre hver for seg, men dele rom der det går. Netto lånegjeld er høyere i 2030 enn i 2027, men under kommunens egen grense.",
     "facts": [
      "sambruk",
      "gjeld"
@@ -158,7 +162,7 @@
      "field": "Bygg",
      "title": "Lag én felles oversikt over rom som skole, hall og aktivitetstilbud kan dele",
      "gives": "Kan gi færre kvadratmeter å bygge, varme opp og vaske.",
-     "costs": "Krever enighet om tider og ansvar, og noen må gi slipp på egne rom.",
+     "costs": "Krever enighet om tider og ansvar.",
      "facts": [
       "sambruk"
      ]
@@ -167,7 +171,7 @@
      "field": "Teknologi",
      "title": "Mål hvor mye rommene brukes med sensorer og digital booking",
      "gives": "Kan vise hva dere trenger før dere tegner nytt.",
-     "costs": "Koster litt og tar tid. Målingen må ikke følge enkeltpersoner.",
+     "costs": "Koster penger og tar tid. Målingen må ikke følge enkeltpersoner.",
      "facts": [
       "forprosjekt",
       "sambruk"
@@ -176,11 +180,10 @@
     {
      "field": "Tjenester",
      "title": "Bygg boligene med aktivitetstilbud først",
-     "gives": "Kan gi et tilbud kommunen mangler i dag. Husbanken gir tilskudd til slike bygg.",
-     "costs": "Hallen eller skolen må vente, og den nye tjenesten trenger ansatte.",
+     "gives": "Kan gi et tilbud som svarer bedre på behovene framover.",
+     "costs": "Hallen kan måtte vente, og den nye tjenesten trenger ansatte.",
      "facts": [
-      "boliger",
-      "husbank"
+      "boliger"
      ]
     }
    ]
@@ -198,9 +201,9 @@
    "options": [
     {
      "field": "Økonomi",
-     "title": "Regn bare med det laveste utbyttet Å Energi varsler",
-     "gives": "Gir en plan som tåler et dårligere år. Høyere utbytte kan gå til bygg.",
-     "costs": "Dere må finne kutt eller inntekter nå for å erstatte pengene.",
+     "title": "Regn med det laveste utbyttet Å Energi varsler fra 2028",
+     "gives": "Kan gi en plan som tåler et dårligere år.",
+     "costs": "Dere kan måtte finne kutt eller inntekter for å erstatte pengene.",
      "facts": [
       "utbytte"
      ]
@@ -209,7 +212,7 @@
      "field": "Sparepenger",
      "title": "Betal mer av byggene med fondet og lån mindre",
      "gives": "Kan gi lavere renter og avdrag i mange år.",
-     "costs": "Bufferen blir mindre, og renteinntektene faller.",
+     "costs": "Bufferen blir mindre, og renteinntektene kan falle.",
      "facts": [
       "fond",
       "gjeld"
@@ -233,17 +236,18 @@
    "when": "Budsjettet for 2028",
    "why": {
     "kind": "analyse",
-    "text": "Når gebyrene ikke dekker kostnaden, må resten komme fra de samme pengene som skole og omsorg.",
+    "text": "Kommunedirektøren foreslo høyere gebyrer fordi de dekker for lite. Kommunestyret halverte økningen.",
     "facts": [
-     "selvkost"
+     "selvkost",
+     "vahalv"
     ]
    },
    "options": [
     {
      "field": "Gebyrer",
      "title": "Øk gebyrene i faste trinn over flere år",
-     "gives": "Brukerne betaler mer av det tjenesten koster, og økningen er kjent på forhånd.",
-     "costs": "Avløpsgebyret er allerede høyere enn i landet.",
+     "gives": "Kan gi en økning som er kjent på forhånd.",
+     "costs": "Avløpsgebyret var alt høyere enn i landet i 2025.",
      "facts": [
       "selvkost",
       "gebyr"
@@ -253,7 +257,7 @@
      "field": "Samarbeid",
      "title": "Se på felles drift med nabokommuner",
      "gives": "Kan gi flere å dele fagfolk og vakt på.",
-     "costs": "Avstandene er lange, og dere får mindre styring selv.",
+     "costs": "Dere kan få mindre styring selv.",
      "facts": [
       "anlegg"
      ]
@@ -262,9 +266,9 @@
   }
  ],
  "unsure": [
-  "Kapitlene i det vedtatte budsjettet har fortsatt mye av kommunedirektørens tekst fra før vedtaket. Der står det at gjelden går litt over grensen på slutten av perioden. Tabellen i samme dokument viser at den holder seg under.",
-  "Listen over verbalvedtak var tom da vi leste den 30. desember 2026. Protokollen er ikke lest.",
-  "Kommunen har tatt ut penger til fastlegene på grunn av ventede endringer i statens betaling. De var ikke avklart da budsjettet ble skrevet."
+  "Kapitlene har fortsatt mye tekst fra før vedtaket. Teksten sier at gjelden går over grensen mot slutten av perioden. Tabellen viser at den holder seg under.",
+  "Listen over verbalvedtak var tom 30. desember 2026, og protokollen er ikke lest. Veksten i frie inntekter er fra regjeringens forslag i oktober. Stortinget endret tilskuddet i desember.",
+  "Kommunen har tatt ut penger til fastlegene på grunn av ventede endringer i statens betaling, som ikke var avklart."
  ],
  "own_facts": {
   "vedtak": {
@@ -298,7 +302,7 @@
   },
   "skattsum": {
    "source": "tall",
-   "statement": "Kommunedirektøren regnet med nær elleve millioner kroner i eiendomsskatt i 2027. Etter vedtaket er summen noen hundre tusen kroner lavere.",
+   "statement": "Kommunedirektøren regnet med nær elleve millioner kroner i eiendomsskatt i 2027. Det vedtatte budsjettet har om lag en kvart million mindre.",
    "quotes": [
     "Det er budsjettert med 10,78 mill. kr samlet i i eiendomsskatt i 2027.",
     "Eiendomsskatt -10 426 -10 652 -10 528 -10 528 -10 528 -10 528"
@@ -347,8 +351,9 @@
   },
   "utbytte": {
    "source": "tall",
-   "statement": "Kommunen regner med et høyere utbytte fra Å Energi enn selskapets eget utbyttegulv.",
+   "statement": "Utbyttet fra Å Energi i 2027 er kjent. For årene etter regner kommunen med mer enn selskapets eget utbyttegulv.",
    "quotes": [
+    "I de resterende årene i planperioden kommer selskapet med en prognose for et utbyttegulv.",
     "Kommunedirektøren har valgt å legge inn et høyere anslag for utbytte fra selskapet enn hva signalene fra selskapets utbyttegulv ligger på."
    ]
   },
@@ -399,16 +404,34 @@
   },
   "husbank": {
    "source": "inv",
-   "statement": "Husbanken har tilskudd til boliger og dagaktivitetssenter for personer med funksjonsnedsettelser.",
+   "statement": "Husbanken har tilskudd til boliger og dagaktivitetssenter for personer med funksjonsnedsettelser. Kommunen regner med tolv millioner derfra i 2029, og ti millioner i spillemidler til hallen.",
    "quotes": [
-    "Boliger og dagaktivitets senter for personer med funksjonsnedsettelser har gode tilskuddsordninger i husbanken."
+    "Boliger og dagaktivitets senter for personer med funksjonsnedsettelser har gode tilskuddsordninger i husbanken.",
+    "I budsjettet er det lagt inn 12 mill. kr i tilskudd fra Husbanken til investeringsprosjektet i 2029",
+    "Netto investeringsramme for prosjektet Ivelandshallen er i budsjettet satt til 40 mill. kr, og det vi budsjetterer med gir 10 mill. kr i spillemiddel tilskudd."
    ]
   },
   "ikkelov": {
    "source": "nytt",
-   "statement": "Kommunen tilbyr en rekke tjenester som loven ikke krever.",
+   "statement": "Kommunen tilbyr en rekke tjenester som loven ikke krever. Den viderefører skolemat og har vedtatt tilskudd til husbygging.",
    "quotes": [
-    "Vår stabile og trygge økonomi gjør det mulig å tilby en rekke tjenester som ikke er lovpålagte."
+    "Vår stabile og trygge økonomi gjør det mulig å tilby en rekke tjenester som ikke er lovpålagte.",
+    "Vi viderefører prosjektet med ernæringsrik mat i skolen",
+    "Vi har blant annet vedtatt brøyting og strøing til private, tilskudd til private veier, fiber, tilskudd til husbygging og Svipp."
+   ]
+  },
+  "vekst": {
+   "source": "tall",
+   "statement": "Kommunen skriver at Iveland har den laveste veksten i frie inntekter i Agder i regjeringens forslag for 2027. Veksten er lavere enn ventet lønns- og prisvekst.",
+   "quotes": [
+    "Iveland kommune er den kommunen i Agder som kommer dårligst ut i anslag på vekst i de frie inntektene for 2027. Anslaget er en vekst på 3 %, når deflatoren (lønns- og prisvekst) er beregnet til 3,8 % for 2027 vil det si at kommunen har en negativ realvekst."
+   ]
+  },
+  "pleieramme": {
+   "source": "pleie",
+   "statement": "Rammen for pleie og omsorg øker litt fra 2027 til 2028 og er deretter lik ut 2030.",
+   "quotes": [
+    "Ramme 2027-2030 33 952 34 252 34 252 34 252"
    ]
   }
  },
@@ -459,6 +482,12 @@
    "publisher": "Iveland kommune",
    "title": "Budsjett 2027 og økonomiplan 2027–2030, vedtatt av kommunestyret 10. desember 2026: selvkost",
    "url": "https://apppublishframsikt-staging.azurewebsites.net/2027/iveland/692c192d-677c-43c0-af24-f6017d92b66d/bm-2027-vb2027#/generic/orgstructuremain/60/610",
+   "read_on": "2026-12-30"
+  },
+  "pleie": {
+   "publisher": "Iveland kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, vedtatt av kommunestyret 10. desember 2026: pleie og omsorg",
+   "url": "https://apppublishframsikt-staging.azurewebsites.net/2027/iveland/692c192d-677c-43c0-af24-f6017d92b66d/bm-2027-vb2027#/budsa/orgstructuremain/30",
    "read_on": "2026-12-30"
   }
  },

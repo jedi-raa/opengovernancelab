@@ -1,0 +1,523 @@
+{
+ "state": "unread",
+ "rests_on": "council",
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Bykle har stort overskudd, men skriver at det ikke går i lengden å ha tjenester på to steder.",
+  "facts": [
+   "y-resultat",
+   "y-doble"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Det vedtatte budsjettet har et overskudd på nær en tidel av inntektene i 2027. Kommunen planlegger investeringer på over to hundre millioner kroner fram til 2030 uten nye lån til egne prosjekter.",
+   "facts": [
+    "y-resultat",
+    "y-invsum",
+    "y-lan"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Pengene løser ikke alt. Hjemmetjenesten har lav kapasitet, det er vanskelig å få vikarer, og kommunen kjøper flere pleieplasser i andre kommuner.",
+   "facts": [
+    "y-kapasitet",
+    "y-kjop"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere må avgjøre hva som skal finnes begge steder, hva teknologien i omsorgen skal brukes til, og hvor de minste skal få plass.",
+   "facts": [
+    "y-doble",
+    "y-teknologi",
+    "y-barnetall"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Store investeringer betales uten nye lån",
+   "when": "2027–2030",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "De største postene er vann og avløp, stedsutvikling i Bykle og utvikling på Hovden. Mesteparten betales med overføring fra driften.",
+    "facts": [
+     "y-poster",
+     "y-fradrift",
+     "y-invsum"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunen slipper renter på disse prosjektene, men binder en stor del av overskuddet hvert år. Den regner også med varige utgifter til drift og vedlikehold av det den eier.",
+    "facts": [
+     "y-lan",
+     "y-fradrift",
+     "y-varig"
+    ]
+   }
+  },
+  {
+   "title": "Bykle sentrum får et nytt bygg",
+   "when": "Høsten 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret vedtok 22. oktober 2026 en ramme på inntil vel førti millioner kroner. Bygget får butikk og møteplass. Seks leiligheter ble tatt ut av planen.",
+    "facts": [
+     "y-sentrum",
+     "y-leiligheter"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunen skriver at bygget ikke er ment å gi økonomisk overskudd. Den venter under en halv million kroner i året i leie fra butikken.",
+    "facts": [
+     "y-leie"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Et utvalg anbefaler at spesialisthelsetjenesten overtar legevakten. Det mener også at små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Bykle har {pop:all:2026} innbyggere. Hva vil dere svare?",
+    "facts": [
+     "pop:all:2026",
+     "nou12",
+     "nou-frist"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Små grupper på to steder",
+   "kind": "analyse",
+   "text": "Bykle barnehage har ni barn. Fjellgardane barnehage har fire ganger så mange og kan trenge en midlertidig løsning. Skolen i Bykle har tjue elever på barnetrinnet, og Fjellgardane skole har nær dobbelt så mange. SSB venter at tallet på barn fra 6 til 15 år går fra {pop:6-15:2026} i 2026 til {pop:6-15:2030} i 2030 og {pop:6-15:2040} i 2040.",
+   "facts": [
+    "y-barn",
+    "y-barnetall",
+    "y-elevby",
+    "y-elevfj",
+    "pop:6-15:2026",
+    "pop:6-15:2030",
+    "pop:6-15:2040"
+   ]
+  },
+  {
+   "title": "Mye penger, men for få hender",
+   "kind": "analyse",
+   "text": "SSB viser at disposisjonsfondet, kommunens frie sparepenger, var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Likevel varslet kommunen at legekontorene i Valle og på Hovden skulle stenge én dag i november 2026 på grunn av personalmangel. SSB venter at tallet på 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2040} i 2040. Tallet på sysselsatte som bor i kommunen, er ventet å vokse mye mindre enn kommunens behov for ansatte.",
+   "facts": [
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "y-lege",
+    "pop:80+:2026",
+    "pop:80+:2040",
+    "tf"
+   ]
+  },
+  {
+   "title": "Over halvparten av inntektene følger kraft og skatt",
+   "kind": "analyse",
+   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. SSB viser {key:net_operating_result:2025} prosent i 2025, mot {land:net_operating_result:2025} i landet. Kommunen skriver at kraftinntektene er usikre framover, og at den må finne nye inntekter hvis den skal holde dagens nivå på tjenestene. Overskuddet betaler også for investeringene.",
+   "facts": [
+    "key:net_operating_result:2025",
+    "land:net_operating_result:2025",
+    "y-kraft",
+    "y-niva",
+    "y-fradrift"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvilke tjenester skal finnes både i Bykle og på Hovden?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen skriver at den på sikt kan måtte vurdere hvor tjenestene skal ligge. Overskuddet i planen kan gi tid til å velge.",
+    "facts": [
+     "y-doble",
+     "y-resultat"
+    ]
+   },
+   "options": [
+    {
+     "field": "Tjenester",
+     "title": "Sett opp hva hver tjeneste koster og hvor mange som bruker den, på hvert sted",
+     "gives": "Kan gi et åpent grunnlag før noe flyttes.",
+     "costs": "Tar tid, og kan skape uro begge steder.",
+     "facts": [
+      "y-doble"
+     ]
+    },
+    {
+     "field": "Ansatte",
+     "title": "Behold begge steder, men la fagfolk arbeide på tvers",
+     "gives": "Kan gi større fagmiljø uten at noen mister tilbudet.",
+     "costs": "Gir mer kjøring og lite rom for kutt.",
+     "facts": [
+      "y-doble",
+      "y-kapasitet"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal teknologien i omsorgen brukes til?",
+   "when": "Vinteren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Prosjektet kom sent i gang, og fem millioner kroner er flyttet til 2027. Kommunen skal vurdere digital oppfølging hjemme.",
+    "facts": [
+     "y-teknologi",
+     "y-tekpenger",
+     "y-digital"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Prøv digital oppfølging hos noen få som ønsker det, og mål virkningen",
+     "gives": "Kan gi hjelp raskere.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "y-digital",
+      "y-tekpenger"
+     ]
+    },
+    {
+     "field": "Ansatte",
+     "title": "Bruk noe av overskuddet på utdanning og faste vikarer",
+     "gives": "Kan gjøre det lettere å dekke vaktene og kjøpe færre plasser.",
+     "costs": "Gir faste utgifter, og folk kan likevel være vanskelige å finne.",
+     "facts": [
+      "y-resultat",
+      "y-kapasitet",
+      "y-kjop"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvor skal de minste få plass?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen skriver at fødselstallet øker, og at den kan måtte ansette flere og se på byggene.",
+    "facts": [
+     "y-fodsel"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Endre rommene i Fjellgardane barnehage",
+     "gives": "Kan gi flere plasser uten et nytt bygg.",
+     "costs": "Barna må leve med arbeid i bygget, og det kan bli trangt likevel.",
+     "facts": [
+      "y-barnetall"
+     ]
+    },
+    {
+     "field": "Tjenester",
+     "title": "Spør foreldrene om noen heller vil ha plass i Bykle barnehage",
+     "gives": "Kan gi en større barnegruppe der.",
+     "costs": "Gir lengre vei for noen, og må være frivillig.",
+     "facts": [
+      "y-barn"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Protokollen fra vedtaket er ikke lest. Kommunens sider sier at saken skulle opp 25. november 2026. Budsjettdokumentet har tittelen «Vedteke».",
+  "Budsjettet bygger på regjeringens forslag til statsbudsjett. Stortinget vedtok statsbudsjettet i desember, og statens tilskudd kan avvike fra planen.",
+  "Kommunen oppgir ikke hva det koster å ha tjenester både i Bykle og på Hovden, eller hvilke tjenester den mener."
+ ],
+ "own_facts": {
+  "y-doble": {
+   "source": "y-over",
+   "statement": "Kommunen skriver at doble tjenester i Bykle og på Hovden gir store driftskostnader og ikke går økonomisk i lengden.",
+   "quotes": [
+    "Fleire tenestetilbod er i dag lokalisert både i Bykle og på Hovden. Dobling av tenestene fører til store driftskostnader. På sikt kan det vere behov for å vurdere og prioritere lokalisering av tenestetilboda i kommunen. Det er ikkje økonomisk berekraftig å ha dei begge stader."
+   ]
+  },
+  "y-niva": {
+   "source": "y-over",
+   "statement": "Kommunen skriver at kraftinntektene er usikre, og at den må finne nye inntekter hvis tjenestene skal holdes på dagens nivå.",
+   "quotes": [
+    "Sjølv om det òg i denne økonomiplanen er store inntekter frå kraftproduksjon, så er dette usikre inntekter i framtida.",
+    "Dersom ein i åra framover opprettheld same tenestenivå som i dag, må kommunen finne nye inntektskjelder."
+   ]
+  },
+  "y-teknologi": {
+   "source": "y-over",
+   "statement": "Arbeidet med velferdsteknologi kom sent i gang og føres videre i 2027.",
+   "quotes": [
+    "Arbeidet kom seint i gong i 2026 og vert derfor vidareført til 2027."
+   ]
+  },
+  "y-kraft": {
+   "source": "y-sit",
+   "statement": "Om lag tre femdeler av inntektene kommer fra konsesjonskraft, skatt, konsesjonsavgift og eiendomsskatt på kraftanlegg.",
+   "quotes": [
+    "Om lag 60% av kommunen sine inntekter dei siste åra kjem frå konsesjonskraft, skatt på inntekt og formue, naturressursskatt, konsesjonsavgift og eigedomsskatt på kraftverk og kraftlinjer."
+   ]
+  },
+  "y-resultat": {
+   "source": "y-utv",
+   "statement": "Netto resultat er nær en tidel av inntektene i 2027 og litt over en tidel hvert år fra 2028 til 2030.",
+   "quotes": [
+    "| Budsjett 2026 | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Netto resultat i prosent av sum inntekter | 10,0 % | 9,5 % | 11,1 % | 11,6 % | 11,4 %"
+   ]
+  },
+  "y-lan": {
+   "source": "y-kom",
+   "statement": "Planen har ingen nye lån til egne investeringer.",
+   "quotes": [
+    "Det er ikkje lagt inn opptak av nye lån til eigenfinanseringar i økonomiplanperioden."
+   ]
+  },
+  "y-invsum": {
+   "source": "y-inv",
+   "statement": "Investeringene er samlet over to hundre millioner kroner fra 2027 til 2030.",
+   "quotes": [
+    "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30",
+    "Sum | 62 525 | 59 325 | 43 250 | 41 325 | 206 425"
+   ]
+  },
+  "y-poster": {
+   "source": "y-inv",
+   "statement": "Vann og avløp er den største posten, fulgt av stedsutvikling i Bykle og utvikling på Hovden.",
+   "quotes": [
+    "Hovedplan VALenke åpnes i Sprettoppvindu | 10 000 | 20 000 | 20 000 | 20 000 | 70 000",
+    "Stedsutvikling BykleLenke åpnes i Sprettoppvindu | 20 000 | 15 000 | 10 000 | 10 000 | 55 000",
+    "Utviklingstiltak HovdenLenke åpnes i Sprettoppvindu | 10 000 | 15 000 | 10 000 | 10 000 | 45 000"
+   ]
+  },
+  "y-fradrift": {
+   "source": "y-inv",
+   "statement": "Mesteparten av investeringene hvert år betales med overføring fra driften.",
+   "quotes": [
+    "Overføring fra drift | -45 400 | -52 200 | -39 000 | -41 200",
+    "Sum finansiering | -62 525 | -59 325 | -43 250 | -41 325"
+   ]
+  },
+  "y-varig": {
+   "source": "y-tek",
+   "statement": "Kommunens bygg og infrastruktur gir varige utgifter til drift og vedlikehold.",
+   "quotes": [
+    "Kommunen har over tid investert i ein omfattande bygningsmasse og infrastruktur. Dette gir gode føresetnader for tenester og utvikling, men også varige drifts- og vedlikehaldsbehov."
+   ]
+  },
+  "y-tekpenger": {
+   "source": "y-til",
+   "statement": "Fem millioner kroner til velferdsteknologi er flyttet til 2027.",
+   "quotes": [
+    "Midlane frå år 2025 vart ikkje nytta då prosjektet kom seint i gong. Desse midlane vert no lagt inn i 2027. Kr 5 000 000"
+   ]
+  },
+  "y-kjop": {
+   "source": "y-til",
+   "statement": "Kommunen setter av nær fire millioner kroner mer til kjøp av pleieplasser i andre kommuner.",
+   "quotes": [
+    "auke i kjøp av plass pleie frå andre kommunar kr 3 900 000"
+   ]
+  },
+  "y-barnetall": {
+   "source": "y-til",
+   "statement": "Barnetallet øker, og Fjellgardane barnehage kan trenge en midlertidig løsning eller en ny inndeling av rommene.",
+   "quotes": [
+    "Fjellgardane barnehage: På grunn av auke i barnetal kan det være ein har trong for mellombels løysing som gjev ekstra utgifter. Ein vil og nytte midlane for å sjå på ein mogleg endring av rominndeling i det eksiterande bygget for å auke kapasiteten. Kr 800 000"
+   ]
+  },
+  "y-kapasitet": {
+   "source": "y-hel",
+   "statement": "Hjemmetjenesten har lav kapasitet, og kommunen har vansker med rekruttering og vikarer.",
+   "quotes": [
+    "Erfaringane frå pleie- og omsorgstenestene viser mellom anna låg kapasitet i heimetenesta og utfordringar knytte til rekruttering og tilgang på vikarar."
+   ]
+  },
+  "y-digital": {
+   "source": "y-ple",
+   "statement": "Kommunen skal vurdere digital hjemmeoppfølging vinteren 2027.",
+   "quotes": [
+    "Vinteren 2027 skal kommunen mellom anna vurdere digital heimeoppfølging som eit mogleg tiltak innanfor denne satsinga."
+   ]
+  },
+  "y-barn": {
+   "source": "y-bar",
+   "statement": "Fjellgardane barnehage har trettiseks barn i januar 2027. Bykle barnehage har ni.",
+   "quotes": [
+    "I Fjellgardane barnehage er det 52 plassar/36 barn per januar 2027, fordelt på dei tre avdelingane.",
+    "Bykle barnehage har 9 barn fordelt på 14 plassar."
+   ]
+  },
+  "y-fodsel": {
+   "source": "y-bar",
+   "statement": "Fødselstallet øker. Kommunen kan måtte ansette flere og se på løsninger med dagens barnehagebygg.",
+   "quotes": [
+    "Fødselstalet i kommunen fortsett å vere aukande og det legg større press på barnehageplassane og vaksentettleiken.",
+    "med framleis auke i barnefødslar, må ein vere klar over at ein moglegvis må tilsette fleire og sjå på løysingar med dagens barnehagebygg for å ha nok og formålsnyttig plass til det aukande barnetalet."
+   ]
+  },
+  "y-elevby": {
+   "source": "y-sby",
+   "statement": "Bykle barne- og ungdomsskole har tjue elever på barnetrinnet og trettien på ungdomstrinnet høsten 2026.",
+   "quotes": [
+    "Skulen har hausten 2026 totalt 51 elevar fordelt på 20 elevar på barnetrinnet og 31 elevar på ungdomstrinnet."
+   ]
+  },
+  "y-elevfj": {
+   "source": "y-sfj",
+   "statement": "Fjellgardane skole har trettini elever høsten 2026.",
+   "quotes": [
+    "Skulen har hausten 2026 39 elevar der 23 går på SFO."
+   ]
+  },
+  "y-sentrum": {
+   "source": "y-nysen",
+   "statement": "Kommunestyret vedtok 22. oktober 2026 et nytt sentrumsbygg i Bykle med en ramme på vel førti millioner kroner. Det skal etter planen stå ferdig høsten 2027.",
+   "quotes": [
+    "Prosjektet får ei samla investeringsramme på inntil 40,1 millionar kroner og blir eitt av dei største utviklingsprosjekta i kommunen dei komande åra. Dette var ei av mange saker som vart handsama av dei folkevalde torsdag 22. oktober.",
+    "Her kjem ny Coop-butikk, lokale for lokalmatutsal og ein sosial møteplass som også skal fungere som venterom for bussreisande.",
+    "Målet er at det nye sentrumsbygget skal stå ferdig hausten 2027."
+   ]
+  },
+  "y-leiligheter": {
+   "source": "y-nysen",
+   "statement": "Seks leiligheter ble tatt ut av sentrumsbygget fordi prosjektet ble for dyrt.",
+   "quotes": [
+    "Då prosjektet vart lagt fram tidlegare i år, inneheldt planane seks nye leilegheiter i andre etasje. Etter at entreprenøren la fram nye kostnadsoverslag med ei samla prosjektramme på over 70 millionar kroner, valde kommunestyret å ta bustaddelen ut av prosjektet."
+   ]
+  },
+  "y-leie": {
+   "source": "y-nysen",
+   "statement": "Sentrumsbygget er ikke ment å gi økonomisk overskudd. Kommunen venter under en halv million kroner i året i leie fra butikken.",
+   "quotes": [
+    "Kommunedirektøren understrekar at sentrumsbygget ikkje er meint som eit prosjekt som skal gje økonomisk overskot.",
+    "Kommunen legg til grunn at leigeinntektene frå Coop truleg vil liggje på om lag 450.000 kroner i året, i tillegg til inntekter frå lokalmatutsalet."
+   ]
+  },
+  "y-lege": {
+   "source": "y-nylege",
+   "statement": "Legekontorene i Valle og på Hovden var varslet stengt 25. november 2026 på grunn av personalmangel.",
+   "quotes": [
+    "Onsdag 25. november er det samdrift ved Bykle legekontor på grunn av personalmangel. Det betyr at den dagen er legekontora i Valle og på Hovden stengte."
+   ]
+  }
+ },
+ "own_sources": {
+  "y-over": {
+   "publisher": "Bykle kommune",
+   "title": "Vedtatt økonomiplan 2027–2030 og budsjett 2027, kommunens utgave etter kommunestyrets vedtak: overordnet økonomi",
+   "url": "https://pub.framsikt.net/2027/bykle/bm-2027-budsjett27#/generic/summary/b37dfa75-9c2a-4d0a-be9d-d8b859bc3d8f-cn",
+   "read_on": "2026-12-30"
+  },
+  "y-sit": {
+   "publisher": "Bykle kommune",
+   "title": "Vedtatt økonomiplan 2027–2030 og budsjett 2027, kommunens utgave etter kommunestyrets vedtak: den økonomiske situasjonen",
+   "url": "https://pub.framsikt.net/2027/bykle/bm-2027-budsjett27#/generic/summary/eb22a96f-bae9-4e25-bb3c-bfe18cccfa4f-cn",
+   "read_on": "2026-12-30"
+  },
+  "y-kom": {
+   "publisher": "Bykle kommune",
+   "title": "Vedtatt økonomiplan 2027–2030 og budsjett 2027, kommunens utgave etter kommunestyrets vedtak: kommunedirektørens kommentar",
+   "url": "https://pub.framsikt.net/2027/bykle/bm-2027-budsjett27#/generic/summary/c25ed5f1-9155-4827-961f-af663a908cb3-cn",
+   "read_on": "2026-12-30"
+  },
+  "y-utv": {
+   "publisher": "Bykle kommune",
+   "title": "Vedtatt økonomiplan 2027–2030 og budsjett 2027, kommunens utgave etter kommunestyrets vedtak: økonomisk utvikling",
+   "url": "https://pub.framsikt.net/2027/bykle/bm-2027-budsjett27#/generic/summary/prfrev",
+   "read_on": "2026-12-30"
+  },
+  "y-inv": {
+   "publisher": "Bykle kommune",
+   "title": "Vedtatt økonomiplan 2027–2030 og budsjett 2027, kommunens utgave etter kommunestyrets vedtak: investeringer",
+   "url": "https://pub.framsikt.net/2027/bykle/bm-2027-budsjett27#/generic/summary/investmentplan",
+   "read_on": "2026-12-30"
+  },
+  "y-til": {
+   "publisher": "Bykle kommune",
+   "title": "Vedtatt økonomiplan 2027–2030 og budsjett 2027, kommunens utgave etter kommunestyrets vedtak: tiltak i årsbudsjettet",
+   "url": "https://pub.framsikt.net/2027/bykle/bm-2027-budsjett27#/generic/summary/bf8d4ee3-d402-41d9-98ff-18a6829821b1-cn",
+   "read_on": "2026-12-30"
+  },
+  "y-hel": {
+   "publisher": "Bykle kommune",
+   "title": "Vedtatt økonomiplan 2027–2030 og budsjett 2027, kommunens utgave etter kommunestyrets vedtak: helse og omsorg",
+   "url": "https://pub.framsikt.net/2027/bykle/bm-2027-budsjett27#/budsa/orgstructuremain/20",
+   "read_on": "2026-12-30"
+  },
+  "y-ple": {
+   "publisher": "Bykle kommune",
+   "title": "Vedtatt økonomiplan 2027–2030 og budsjett 2027, kommunens utgave etter kommunestyrets vedtak: pleie og omsorg",
+   "url": "https://pub.framsikt.net/2027/bykle/bm-2027-budsjett27#/generic/orgstructuremain/20/200",
+   "read_on": "2026-12-30"
+  },
+  "y-tek": {
+   "publisher": "Bykle kommune",
+   "title": "Vedtatt økonomiplan 2027–2030 og budsjett 2027, kommunens utgave etter kommunestyrets vedtak: teknisk drift og eiendom",
+   "url": "https://pub.framsikt.net/2027/bykle/bm-2027-budsjett27#/generic/orgstructuremain/30/300",
+   "read_on": "2026-12-30"
+  },
+  "y-sby": {
+   "publisher": "Bykle kommune",
+   "title": "Vedtatt økonomiplan 2027–2030 og budsjett 2027, kommunens utgave etter kommunestyrets vedtak: Bykle barne- og ungdomsskole",
+   "url": "https://pub.framsikt.net/2027/bykle/bm-2027-budsjett27#/generic/orgstructuremain/50/500",
+   "read_on": "2026-12-30"
+  },
+  "y-sfj": {
+   "publisher": "Bykle kommune",
+   "title": "Vedtatt økonomiplan 2027–2030 og budsjett 2027, kommunens utgave etter kommunestyrets vedtak: Fjellgardane skole",
+   "url": "https://pub.framsikt.net/2027/bykle/bm-2027-budsjett27#/generic/orgstructuremain/50/510",
+   "read_on": "2026-12-30"
+  },
+  "y-bar": {
+   "publisher": "Bykle kommune",
+   "title": "Vedtatt økonomiplan 2027–2030 og budsjett 2027, kommunens utgave etter kommunestyrets vedtak: barnehage",
+   "url": "https://pub.framsikt.net/2027/bykle/bm-2027-budsjett27#/generic/orgstructuremain/50/520",
+   "read_on": "2026-12-30"
+  },
+  "y-nysen": {
+   "publisher": "Bykle kommune",
+   "title": "Kommunestyret sa ja til nytt sentrumsbygg i Bykle (29. oktober 2026)",
+   "url": "https://www.bykle.kommune.no/aktuelt/kommunestyret-sa-ja-til-nytt-sentrumsbygg-i-bykle.10433.aspx",
+   "read_on": "2026-12-30"
+  },
+  "y-nylege": {
+   "publisher": "Bykle kommune",
+   "title": "Samdrift ved Bykle legekontor (november 2026)",
+   "url": "https://www.bykle.kommune.no/aktuelt/samdrift-ved-bykle-legekontor-og-endra-rutinar-pa-medisinbestilling.10553.aspx",
+   "read_on": "2026-12-30"
+  }
+ }
+}

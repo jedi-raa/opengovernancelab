@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "older",
  "council_unread": {
   "read": "budsjettet for 2026 og kommunens økonomirapport for august 2026",
@@ -7,17 +7,16 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Barnevernet kostet mer enn planlagt i 2026, og store byggearbeider ble skjøvet til 2027.",
+  "text": "Barnevernet var blant landets dyreste per innbygger i 2025 og trengte mer i 2026",
   "facts": [
-   "bvrapport",
-   "basseng",
-   "ledninger"
+   "bvkostra",
+   "bvrapport"
   ]
  },
  "summary": [
   {
    "kind": "fakta",
-   "text": "Kommunedirektøren foreslo i økonomirapporten for august 2026 å gi barnevernet tre millioner kroner mer. Kommunen måtte da bruke av disposisjonsfondet, de frie sparepengene, for å få budsjettet i balanse.",
+   "text": "Kommunedirektøren foreslo i økonomirapporten for august 2026 å gi barnevernet tre millioner kroner mer. Rapporten legger opp til å bruke av disposisjonsfondet, de frie sparepengene, for å få budsjettet i balanse.",
    "facts": [
     "bvrapport",
     "fondsbruk"
@@ -25,7 +24,7 @@
   },
   {
    "kind": "analyse",
-   "text": "Sparepengene er større enn kommunens eget krav, så dere har tid til å velge. Men overskuddet er under målet, og SSB venter flere som er 80 år og eldre.",
+   "text": "Sparepengene er større enn kommunens eget krav. Men overskuddet for 2026 var i august ventet å bli under målet, og SSB venter flere som er 80 år og eldre.",
    "facts": [
     "fondskrav",
     "resultat",
@@ -35,7 +34,7 @@
   },
   {
    "kind": "analyse",
-   "text": "I 2027 må dere velge hvordan barnevernet skal dekkes, hvordan omsorgen skal rekke til, og hva som bygges først.",
+   "text": "Dere må ta stilling til hvordan barnevernet skal dekkes, hvordan omsorgen skal rekke til, og hva som bygges først.",
    "facts": [
     "bvrapport",
     "omsorgpress",
@@ -45,7 +44,7 @@
  ],
  "changes": [
   {
-   "title": "Barnevernet fikk for lite i budsjettet",
+   "title": "Barnevernet trenger mer enn budsjettet for 2026 ga",
    "when": "2026 og 2027",
    "status": "foreslått",
    "until": null,
@@ -67,7 +66,7 @@
    }
   },
   {
-   "title": "Skolebasseng og rør er skjøvet til 2027",
+   "title": "Skolebasseng og rør er foreslått skjøvet til 2027",
    "when": "2027",
    "status": "foreslått",
    "until": null,
@@ -103,30 +102,33 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Evje og Hornnes har {pop:all:2026} innbyggere og kjøper legevakttjenester i Arendal. Avgjør om dere vil svare.",
+    "text": "Evje og Hornnes har {pop:all:2026} innbyggere og kjøper legevakttjenester i Arendal. Avtalen om natten ble dyrere fra januar 2026. Vil dere svare?",
     "facts": [
      "pop:all:2026",
      "legevakt",
      "nou12",
-     "nou-frist"
+     "nou-frist",
+     "helseapril"
     ]
    }
   }
  ],
  "patterns": [
   {
-   "title": "Planen regnet med en nedgang som ikke kom",
+   "title": "Utgiftene til barnevern er doblet, og planen regner med nedgang",
    "kind": "analyse",
-   "text": "Budsjettet for 2026 bygget på at flere barn skulle få ordinære fosterhjem. Kommunen skrev at et beredskapshjem koster nær fem ganger så mye i måneden. Åtte måneder ut i året måtte barnevernet likevel ha mer. Flere fosterhjem kan altså bety mye for budsjettet.",
+   "text": "Kommunens egen oversikt viser at utgiftene til barnevern om lag ble doblet fra 2022 til 2025. Budsjettet for 2026 bygget på at flere barn skulle få ordinære fosterhjem. Kommunen skrev at et beredskapshjem koster nær fem ganger så mye i måneden. I august foreslo kommunedirektøren likevel mer penger til barnevernet.",
    "facts": [
+    "bvvekst",
     "fosterhjem",
-    "bvrapport"
+    "bvrapport",
+    "bvplan"
    ]
   },
   {
    "title": "Flere eldre og færre skolebarn samtidig",
    "kind": "analyse",
-   "text": "SSB venter at tallet på innbyggere som er 80 år og eldre, går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. Tallet på barn fra 6 til 15 år ventes å gå fra {pop:6-15:2026} til {pop:6-15:2030}. Ved Hornnes barneskole har kommunen alt slått sammen klasser. Likevel har omsorg samme ramme hvert år i økonomiplanen.",
+   "text": "SSB venter at tallet på innbyggere som er 80 år og eldre, går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. Tallet på barn fra 6 til 15 år ventes å gå fra {pop:6-15:2026} til {pop:6-15:2030}. Ved Hornnes barneskole ble to klasser slått sammen fra skoleåret 2024–2025. Omsorg har samme ramme hvert år i økonomiplanen for 2026–2029.",
    "facts": [
     "pop:80+:2026",
     "pop:80+:2030",
@@ -150,10 +152,10 @@
  "decisions": [
   {
    "title": "Hvordan skal dere dekke utgiftene til barnevern?",
-   "when": "I budsjettet for 2027 og økonomirapporten i april",
+   "when": "2027",
    "why": {
     "kind": "analyse",
-    "text": "Barna har krav på hjelp. Ventet resultat for 2026 er under målet på én prosent.",
+    "text": "Kommunedirektøren foreslo to ganger i 2026 å gi barnevernet mer. I august var resultatet for året ventet å bli under målet på én prosent.",
     "facts": [
      "resultat",
      "bvrapport"
@@ -172,9 +174,9 @@
     },
     {
      "field": "Barn og familie",
-     "title": "Rekrutter flere fosterhjem sammen med de andre kommunene i Midt-Agder barnevern",
+     "title": "Rekrutter flere fosterhjem sammen med nabokommunene",
      "gives": "Kan gi barn et fast hjem raskere og lavere utgifter.",
-     "costs": "Det tar tid, og staten har også ansvar for å finne fosterhjem.",
+     "costs": "Det tar tid, og kommunen er avhengig av fosterhjem som staten tildeler.",
      "facts": [
       "fosterhjem"
      ]
@@ -204,10 +206,11 @@
    "options": [
     {
      "field": "Teknologi",
-     "title": "Innfør trygghetsalarmer og sensorer hjemme hos dem som ønsker det",
+     "title": "Utvid digitalt tilsyn hjemme hos dem som ønsker det",
      "gives": "Kan gi færre unødvendige turer og la flere bo hjemme lenger.",
      "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
      "facts": [
+      "tekn",
       "omsorgpress"
      ]
     },
@@ -236,7 +239,7 @@
   },
   {
    "title": "Hvilke bygg og rør skal komme først?",
-   "when": "Når nye kalkyler er klare i 2027",
+   "when": "Når nye kalkyler er klare",
    "why": {
     "kind": "analyse",
     "text": "Målet er å betale minst femten prosent av investeringene uten lån. I 2026 var kommunen ventet å klare om lag halvparten av det.",
@@ -250,7 +253,7 @@
      "field": "Vann og avløp",
      "title": "Ta rørene først",
      "gives": "Kan gi mindre fremmedvann inn i det nye rensetrinnet.",
-     "costs": "Gebyrene ventes å øke, og avløpsgebyret er alt høyere enn i landet.",
+     "costs": "Gebyrene ventes å øke, og avløpsgebyret var alt høyere enn i landet i 2025.",
      "facts": [
       "prover",
       "gebyrvekst",
@@ -373,8 +376,9 @@
   },
   "omsorgramme": {
    "source": "oms",
-   "statement": "Enhet for omsorg har samme ramme hvert år fra 2026 til 2029, og den er lavere enn i budsjettet for 2025.",
+   "statement": "Enhet for omsorg har samme ramme hvert år fra 2026 til 2029.",
    "quotes": [
+    "Regnskap 2024 | Budsjett 2025 | Økonomiplan 2026 | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029",
     "Sum | 54 454 | 55 369 | 52 556 | 52 556 | 52 556 | 52 556"
    ]
   },
@@ -405,7 +409,8 @@
    "statement": "Ombyggingen av renseanlegget var hovedprosjektet i 2025. Den var forsinket og skulle bli ferdig våren 2026.",
    "quotes": [
     "Utover ordinær drift er det ombygging på renseanlegget som har vært hovedprosjektet i 2025.",
-    "Det var planlagt ferdigstilt i juli/august 2025, men ferdigstilles våren"
+    "Det var planlagt ferdigstilt i juli/august 2025, men ferdigstilles våren",
+    "Videreføring av arbeidet med nødvendig ombygging av renseanlegget på Fennefoss."
    ]
   },
   "prover": {
@@ -421,6 +426,37 @@
    "statement": "Kommunen venter at gebyrene for vann og avløp øker i årene som kommer.",
    "quotes": [
     "På grunn av flere større og kostbare prosjekter vil gebyrene på vann og avløp øke i de kommende år."
+   ]
+  },
+  "bvkostra": {
+   "source": "aar",
+   "statement": "Etter foreløpige tall hadde Evje og Hornnes de niende høyeste utgiftene til barnevern per innbygger i landet i 2025.",
+   "quotes": [
+    "Foreløpige kostratall for2025 viser at Evje og",
+    "Hornnes kommune har9 . høyeste kostnader per innbygger av samtlige kommuner i Norge, med kr 7 319"
+   ]
+  },
+  "bvvekst": {
+   "source": "aar",
+   "statement": "Kommunens samlede utgifter til barnevern, med gjesteelever, ble om lag doblet fra 2022 til 2025.",
+   "quotes": [
+    "Barnevern (alle tall i hele 1000) 2022 2023 2024 2025",
+    "Totale utgifter 15 572 22310 2.9 217 31109"
+   ]
+  },
+  "helseapril": {
+   "source": "okr4",
+   "statement": "Kommunedirektøren foreslo i april 2026 over fire millioner kroner mer til helse. Grunnene var lavere tilskudd til ressurskrevende brukere og dyrere legevakt om natten i Arendal.",
+   "quotes": [
+    "Det foreslås at enhet for helse oppjusteres med kr 4 600 000,-. Dette på bakgrunn av redusert tilskudd ressurskrevende brukere, og økte utgifter i forbindelse med legevakt på natt - der avtalen med Arendal har gått opp i pris fra og med januar 2026."
+   ]
+  },
+  "tekn": {
+   "source": "aar",
+   "statement": "Trygghetsalarmene ble skiftet ut i 2025. Digitalt tilsyn er tatt i bruk i mindre skala.",
+   "quotes": [
+    "Kommunens trygghetsalarmer ble skiftet ut i",
+    "I mindre skala er digitalt tilsyn tatt i bruk som en del av den nye"
    ]
   }
  },
@@ -477,6 +513,12 @@
    "publisher": "Evje og Hornnes kommune",
    "title": "Årsberetning 2025 med årsrapporter fra enhetene",
    "url": "https://www.e-h.kommune.no/_f/p1/i18d647df-56b6-43e6-a0b2-dc993d8fa96f/arsberetning-2025-inkludert-arsrapporter-fra-enhetene.pdf",
+   "read_on": "2026-12-30"
+  },
+  "okr4": {
+   "publisher": "Evje og Hornnes kommune",
+   "title": "Økonomirapport per april 2026: økonomirapport",
+   "url": "https://pub.framsikt.net/2026/evjeoghornnes/mr-202604-april26#/generic/summary/centralstatusandintroduction",
    "read_on": "2026-12-30"
   }
  },

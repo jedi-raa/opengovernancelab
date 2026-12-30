@@ -1,0 +1,459 @@
+{
+ "state": "unread",
+ "rests_on": "council",
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Valle går over sitt eget gjeldstak i 2027 og vurderer samtidig strømstøtte til næringslivet.",
+  "facts": [
+   "v-gjeld",
+   "v-strom"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret har vedtatt budsjettet for 2027. Gjelden er over kommunens eget tak i 2027 og 2028. Overskuddet når ikke målet før i 2030.",
+   "facts": [
+    "v-vedtak",
+    "v-gjeld",
+    "v-resultat"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Barnehagene merker et økende barnetall nå, mens SSB venter færre i 2030. Tallet på 80 år og eldre ventes å øke. Dere skal altså bygge for to grupper som går hver sin vei.",
+   "facts": [
+    "v-press",
+    "pop:1-5:2026",
+    "pop:1-5:2030",
+    "pop:80+:2026",
+    "pop:80+:2030"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere må ta stilling til strømstøtten, til Hylestad barnehage og til hvilken vei eldreomsorgen skal gå.",
+   "facts": [
+    "v-strom",
+    "v-hylestad",
+    "v-eldre"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Driften skal ned fram til 2030",
+   "when": "2027–2030",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen skriver at driftsnivået må ned for å nå de økonomiske målene. Administrasjonen og skolen har fått de høyeste kravene.",
+    "facts": [
+     "v-ned",
+     "v-krav"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Pedagogene i grunnskolen går ned med mer enn én stilling fra 2026 til 2027. Kommunestyret har samtidig økt utdanningsstipend, landbrukstilskudd og tilskudd til kirken med penger fra disposisjonsfondet, som er kommunens frie sparepenger.",
+    "facts": [
+     "v-pedagog",
+     "v-fondsbruk"
+    ]
+   }
+  },
+  {
+   "title": "Kommunen kjøper eiendom til barnehage på Hylestad",
+   "when": "2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret har satt av fire millioner kroner til kjøp og en halv million til prosjektering. Hele investeringen er foreløpig anslått til mellom vel ni og nær femten millioner. Kommunen kaller anslagene usikre.",
+    "facts": [
+     "v-hylestad"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Planen har ingen penger til barnehagen etter 2027. Resten av kostnaden er altså ikke lagt inn, og gjelden er alt over taket i 2028.",
+    "facts": [
+     "v-hylestadplan",
+     "v-gjeld"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Et utvalg anbefaler at spesialisthelsetjenesten overtar legevakten. Det mener også at små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Valle har {pop:all:2026} innbyggere. Hva vil dere svare?",
+    "facts": [
+     "pop:all:2026",
+     "nou12",
+     "nou-frist"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Mange små barn nå, færre om noen år",
+   "kind": "analyse",
+   "text": "Kommunedirektøren skriver at areal og bemanning i barnehagene må økes. SSB venter at tallet på barn fra 1 til 5 år går fra {pop:1-5:2026} i 2026 til {pop:1-5:2030} i 2030, og opp igjen til {pop:1-5:2040} i 2040. Flyttingen kan gi et annet tall enn SSB venter. Bygget bør derfor tåle begge deler.",
+   "facts": [
+    "v-areal",
+    "pop:1-5:2026",
+    "pop:1-5:2030",
+    "pop:1-5:2040",
+    "v-innflytting"
+   ]
+  },
+  {
+   "title": "Lavest overskudd når gjelden er høyest",
+   "kind": "analyse",
+   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. SSB viser {key:net_operating_result:2025} prosent i 2025. Planen har under én prosent i 2027 og litt over i 2028. Det er de samme årene som gjelden er over taket. Disposisjonsfondet er på kommunens eget mål, men et fall i kraftprisen kan ikke utelukkes, skriver kommunen.",
+   "facts": [
+    "key:net_operating_result:2025",
+    "v-resultat",
+    "v-gjeld",
+    "v-fond",
+    "v-kraft"
+   ]
+  },
+  {
+   "title": "Flere eldre, men lavere ramme for omsorg",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030 og {pop:80+:2040} i 2040. Rammen for pleie og omsorg er likevel lavere fra 2028 enn i 2027. Mye av forskjellen er utredningen, som bare er betalt i 2027. Tallet på sysselsatte som bor i kommunen, er ventet å falle fram til 2050, mye mer enn kommunens eget behov for ansatte.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "pop:80+:2040",
+    "v-pleieramme",
+    "v-eldre",
+    "tf"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Skal kommunen gi strømstøtte til næringslivet?",
+   "when": "Januar 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunestyret har bedt om en sak om modeller, kostnader og finansiering. Kostnaden er altså ikke kjent ennå.",
+    "facts": [
+     "v-strom"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Sett et fast beløp og en sluttdato",
+     "gives": "Kan gi bedriftene hjelp uten at utgiften vokser.",
+     "costs": "Pengene må tas fra fondet eller andre formål, og ikke alle får det de ønsker.",
+     "facts": [
+      "v-strom",
+      "v-resultat"
+     ]
+    },
+    {
+     "field": "Energi",
+     "title": "Gi tilskudd til tiltak som bruker mindre strøm",
+     "gives": "Kan gi lavere utgifter også etter at støtten er slutt.",
+     "costs": "Hjelper ikke med regningen med en gang.",
+     "facts": [
+      "v-strom"
+     ]
+    },
+    {
+     "field": "Drift",
+     "title": "La være, og bruk pengene på å komme under gjeldstaket",
+     "gives": "Kan gi tryggere økonomi.",
+     "costs": "Næringslivet må bære svingningene selv.",
+     "facts": [
+      "v-strom",
+      "v-gjeld"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvor mye barnehage skal dere bygge på Hylestad?",
+   "when": "Når prosjekteringen er ferdig",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen trenger mer plass på Hylestad nå, og kan også måtte tilpasse barnehagen i Valle.",
+    "facts": [
+     "v-press"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Bygg rom som kan brukes til noe annet når barnetallet faller",
+     "gives": "Kan gi plass nå og nytte senere.",
+     "costs": "Kan koste mer enn en enkel løsning, og gjelden øker.",
+     "facts": [
+      "v-hylestad",
+      "v-gjeld",
+      "pop:1-5:2030"
+     ]
+    },
+    {
+     "field": "Tjenester",
+     "title": "Ta kjøpet nå, og bygg ut i trinn",
+     "gives": "Kan gi tid til å se om innflyttingen holder fram.",
+     "costs": "Barn og ansatte kan få det trangt lenger.",
+     "facts": [
+      "v-hylestad",
+      "v-innflytting"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvilken vei skal eldreomsorgen gå?",
+   "when": "Når kunnskapsgrunnlaget er klart",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen har satt av halvannen million kroner i 2027 til å utrede flere veier før den velger bygg.",
+    "facts": [
+     "v-eldre"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Bygg ut sensorer på bygdeheimen og hjemme hos dem som ønsker det",
+     "gives": "Kan gi roligere netter og frigi tid hos de ansatte.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "v-sensor"
+     ]
+    },
+    {
+     "field": "Bolig",
+     "title": "Legg til rette for boliger nær tjenestene",
+     "gives": "Kan gjøre det mulig å bo lenger for seg selv.",
+     "costs": "Krever tomter og penger, og noen vil ikke flytte.",
+     "facts": [
+      "v-eldre",
+      "pop:80+:2030"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Protokollen fra kommunestyrets møte er ikke lest. Vedtaket er lest i kommunens budsjettdokument.",
+  "Mye av teksten i kapitlene er fra før vedtaket. Forordet oppgir andre overskudd enn tabellen i det vedtatte budsjettet. Her er tabellen brukt.",
+  "Kommunens egne mål på gjeld og overskudd regnes ikke på samme måte som SSBs tall. De er derfor ikke satt opp mot hverandre.",
+  "Kommunestyret hadde også foreldrebetaling i barnehagen til behandling. Utfallet er ikke lest."
+ ],
+ "own_facts": {
+  "v-vedtak": {
+   "source": "v-ved",
+   "statement": "Kommunestyret har vedtatt budsjettet for 2027 og økonomiplanen for 2027–2030.",
+   "quotes": [
+    "Kommunestyret sitt budsjettvedtak",
+    "Ein økonomiplan i balanse med inntekter og utgifter som går fram av bevilgningsoversikt § 5-6 – drift i budsjett 2027 og økonomiplan 2027–2030."
+   ]
+  },
+  "v-gjeld": {
+   "source": "v-utv",
+   "statement": "Gjelden er over kommunens eget tak på tre firedeler av inntektene i 2027 og 2028, og under i 2029 og 2030.",
+   "quotes": [
+    "Tabell | KOSTRA 2022 | KOSTRA 2023 | KOSTRA 2024 | KOSTRA 2025 | Budsjett 2026 | Økplan 2027 | Økplan 2028 | Økplan 2029 | Økplan 2030",
+    "Valle | 49,3 % | 43,2 % | 47,0 % | 65,7 % | 75,0 % | 78,3 % | 75,3 % | 72,1 % | 69,7 %",
+    "Handlingsregel | 75,0 % | 75,0 % | 75,0 % | 75,0 % | 75,0 % | 75,0 % | 75,0 % | 75,0 % | 75,0 %"
+   ]
+  },
+  "v-resultat": {
+   "source": "v-utv",
+   "statement": "Netto driftsresultat er under én prosent i 2027, litt over én prosent i 2028 og når målet på fem prosent først i 2030.",
+   "quotes": [
+    "Tabell | KOSTRA 2022 | KOSTRA 2023 | KOSTRA 2024 | KOSTRA 2025 | Budsjett 2026 | Økplan 2027 | Økplan 2028 | Økplan 2029 | Økplan 2030",
+    "Valle | 4,8 % | 16,0 % | 6,2 % | 6,8 % | 0,2 % | 0,6 % | 1,3 % | 3,8 % | 5,0 %",
+    "I budsjettet for 2027 er det lagt til grunn eit moderat netto driftsresultat, under det finansielle måltalet. Økonomiplanen legg opp til at netto driftsresultat aukar utover i planperioden og når måltalet i 2030, m.a. på grunn av forventa effekt av effektiviseringstiltak."
+   ]
+  },
+  "v-fond": {
+   "source": "v-utv",
+   "statement": "Disposisjonsfondet er på eller over kommunens eget mål på en firedel av inntektene i hele planen.",
+   "quotes": [
+    "Tabell | KOSTRA 2022 | KOSTRA 2023 | KOSTRA 2024 | KOSTRA 2025 | Budsjett 2026 | Økplan 2027 | Økplan 2028 | Økplan 2029 | Økplan 2030",
+    "Valle | 5 | 17 | 22 | 24 | 25 | 25 | 26 | 29 | 33",
+    "Handlingsregel | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25"
+   ]
+  },
+  "v-kraft": {
+   "source": "v-utv",
+   "statement": "Flere av de viktigste inntektene følger kraftprisen, og kommunen kan ikke utelukke et prisfall.",
+   "quotes": [
+    "Kraftprisen ligg på eit høgt nivå historisk sett, og prisfall kan ikkje utelukkast. Det er difor vesentleg usikkerheit knytt til ein del av inntektene og svingingar her påverkar den økonomiske handlefridomen direkte."
+   ]
+  },
+  "v-ned": {
+   "source": "v-utv",
+   "statement": "Kommunen skriver at driftsnivået må ned i 2027–2030 for å nå de økonomiske målene.",
+   "quotes": [
+    "For å nå dei kommunestyrefastsette finansielle måltala og sikre ein berekraftig økonomi over tid, er det naudsynt med ein reduksjon i driftsnivået i planperioden 2027–2030."
+   ]
+  },
+  "v-krav": {
+   "source": "v-utv",
+   "statement": "Administrasjonen og grunnskolen har fått noe høyere krav til effektivisering enn de andre.",
+   "quotes": [
+    "Det vart derfor lagt opp til eit noko høgare effektiviseringskrav på dette området.",
+    "Også på dette området vart det difor fastsett eit noko høgare effektiviseringskrav."
+   ]
+  },
+  "v-strom": {
+   "source": "v-ved",
+   "statement": "Kommunestyret vil ha en sak i januar 2027 om strømstøtte til næringslivet, med modeller, kostnader, varighet og finansiering.",
+   "quotes": [
+    "Valle kommunestyre ber kommunedirektøren leggje fram ei sak til politisk handsaming i januar 2027 om etablering av ei ordning med straumstøtte til næringslivet i Valle kommune.",
+    "Saka skal greie ut: • Aktuelle modellar for ei kommunal straumstøtteordning. • Kva kostnader ei slik ordning vil medføre. • Varigheit og kriterium for ordninga. • Finansiering."
+   ]
+  },
+  "v-fondsbruk": {
+   "source": "v-ved",
+   "statement": "Kommunestyret økte utdanningsstipend, landbrukstilskudd og tilskudd til kirken med penger fra disposisjonsfondet.",
+   "quotes": [
+    "Det kommunale utdanningsstipendet vert auka frå 9 000 kroner til 12 000 kroner. Auken vert finansiert med bruk av disposisjonsfond.",
+    "Landbrukstilskot til investeringar vert auka frå 800 000 kroner til 1 200 000 kroner. Auken på 400 000 kroner vert finansiert med bruk av disposisjonsfond.",
+    "Auke driftstilskot Valle og Hylestad sokn kr. 211 000,- Finansiering: Disposisjonsfond"
+   ]
+  },
+  "v-hylestad": {
+   "source": "v-ved",
+   "statement": "Det er satt av penger til kjøp og prosjektering på Hylestad. Hele kostnaden er foreløpig anslått til mellom vel ni og nær femten millioner kroner, og er usikker.",
+   "quotes": [
+    "Det vert lagt inn 4 mill til kaup og 0,5 mill til prosjektering av eigedom og bygningsmasse tilhøyrande Hylestad Eigedom AS/tidl Setesdal FHS. Prosjekteringa vil gi grunnlag for totalt investeringsbehov. Jf. kommunestyresak i juni 2026. Samla investeringskostnad er førebels estimert til mellom 9,6 mill. kr og 14,8 mill. kr. Estimata er usikre."
+   ]
+  },
+  "v-hylestadplan": {
+   "source": "v-inv",
+   "statement": "Investeringsplanen har penger til Hylestad barnehage i 2027 og ingen i årene 2028 til 2030.",
+   "quotes": [
+    "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30",
+    "Framtidig løysing Hylestad barnehageLenke åpnes i Sprettoppvindu | 4 500 | 0 | 0 | 0 | 4 500"
+   ]
+  },
+  "v-pedagog": {
+   "source": "v-sku",
+   "statement": "Grunnskolen går fra tjue pedagogstillinger i 2026 til knapt nitten i 2027.",
+   "quotes": [
+    "Funksjon | Stillingar 2026 | Stillingar 2027 |",
+    "Pedagogar grunnskule | 20 | 18,7 |"
+   ]
+  },
+  "v-press": {
+   "source": "v-bar",
+   "statement": "Økende barnetall legger press på plassen i barnehagene. Hylestad barnehage trenger utvidelse, og Valle barnehage kan trenge tilpasninger.",
+   "quotes": [
+    "Aukande barnetal legg press på kapasiteten i eksisterande lokale og uteområde. Det er behov for utviding av areala ved Hylestad barnehage, og det kan òg bli behov for tilpassingar ved Valle barnehage for å møte framtidig etterspurnad etter barnehageplassar."
+   ]
+  },
+  "v-areal": {
+   "source": "v-for",
+   "statement": "Kommunedirektøren skriver at areal og bemanning i barnehagene må økes.",
+   "quotes": [
+    "Det beint fram kryr av små jenter og gutar i barnehagane våre. Areal og bemanning må aukast."
+   ]
+  },
+  "v-innflytting": {
+   "source": "v-for",
+   "statement": "Kommunedirektøren skriver at mange unge flytter til og etablerer seg i Valle.",
+   "quotes": [
+    "I år vert det fødd over 25 born i kommunen og det er mange unge som flyttar til og etablerer seg i Valle."
+   ]
+  },
+  "v-eldre": {
+   "source": "v-ple",
+   "statement": "Halvannen million kroner i 2027 skal gå til et kunnskapsgrunnlag om framtidens eldreomsorg som viser flere alternativer, og ikke avgjør et byggeprosjekt på forhånd.",
+   "quotes": [
+    "Framtidsretta eldreomsorgLenke åpnes i sprettoppvindu | Pleie og omsorg | 1 500 | 0 | 0 | 0",
+    "Utgreiinga skal belyse fleire alternative utviklingsretningar og vise både investeringsmessige og driftsmessige konsekvensar av dei ulike alternativa. Prosjektet skal ikkje førebu eller førehandsavgjere eit konkret byggeprosjekt, men gi politisk nivå eit reelt handlingsrom før retning og prioriteringar blir vedtekne."
+   ]
+  },
+  "v-pleieramme": {
+   "source": "v-ple",
+   "statement": "Rammen for pleie og omsorg er lavere i 2028, 2029 og 2030 enn i 2027.",
+   "quotes": [
+    "Beskriving tiltak | Avdeling | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Ramme 2027-2030 | | 51 832 | 49 450 | 49 450 | 49 450"
+   ]
+  },
+  "v-sensor": {
+   "source": "v-ple",
+   "statement": "Kommunen har mål om flere senger med sensorer på sykeavdelingen og flere brukere med sensorer utenfor institusjon.",
+   "quotes": [
+    "Senger med sensorteknologi (%) | 30 % på sjukeavdeling for å auke i åra framover",
+    "Brukarar med sensorar/GPS/kamera (%) (ikkje inst) | auke"
+   ]
+  }
+ },
+ "own_sources": {
+  "v-ved": {
+   "publisher": "Valle kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunestyrets vedtak 10. desember 2026: budsjettvedtaket",
+   "url": "https://pub.framsikt.net/2027/valle/bm-2027-budsjettvedtak2027#/generic/summary/budprp",
+   "read_on": "2026-12-30"
+  },
+  "v-utv": {
+   "publisher": "Valle kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunestyrets vedtak 10. desember 2026: økonomisk utvikling",
+   "url": "https://pub.framsikt.net/2027/valle/bm-2027-budsjettvedtak2027#/generic/summary/prfrev",
+   "read_on": "2026-12-30"
+  },
+  "v-inv": {
+   "publisher": "Valle kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunestyrets vedtak 10. desember 2026: investeringer",
+   "url": "https://pub.framsikt.net/2027/valle/bm-2027-budsjettvedtak2027#/generic/summary/investmentplan",
+   "read_on": "2026-12-30"
+  },
+  "v-for": {
+   "publisher": "Valle kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunens utgave etter vedtaket: kommunedirektørens forord",
+   "url": "https://pub.framsikt.net/2027/valle/bm-2027-budsjettvedtak2027#/generic/summary/ede2452c-5e55-41af-af3d-7ba46b3e5cae-cn",
+   "read_on": "2026-12-30"
+  },
+  "v-ple": {
+   "publisher": "Valle kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunestyrets vedtak 10. desember 2026: pleie og omsorg",
+   "url": "https://pub.framsikt.net/2027/valle/bm-2027-budsjettvedtak2027#/generic/orgstructuremain/30/300",
+   "read_on": "2026-12-30"
+  },
+  "v-sku": {
+   "publisher": "Valle kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunestyrets vedtak 10. desember 2026: Valle skule",
+   "url": "https://pub.framsikt.net/2027/valle/bm-2027-budsjettvedtak2027#/generic/orgstructuremain/40/400",
+   "read_on": "2026-12-30"
+  },
+  "v-bar": {
+   "publisher": "Valle kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunestyrets vedtak 10. desember 2026: Valle og Hylestad barnehager",
+   "url": "https://pub.framsikt.net/2027/valle/bm-2027-budsjettvedtak2027#/generic/orgstructuremain/40/401",
+   "read_on": "2026-12-30"
+  }
+ }
+}

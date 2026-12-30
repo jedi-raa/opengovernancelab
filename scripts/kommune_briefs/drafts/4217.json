@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "kommunedirektørens forslag til budsjett for 2027",
@@ -34,7 +34,7 @@
   },
   {
    "kind": "analyse",
-   "text": "I 2027 må dere velge hvordan sjukeheimen skal bygges om, hvordan fondet skal bygges opp, og hvordan avløpet i Åmli sentrum skal renses.",
+   "text": "Dere må ta stilling til hvordan sjukeheimen skal bygges om, hvordan fondet skal bygges opp, og hvordan avløpet i Åmli sentrum skal renses.",
    "facts": [
     "sjukeheim",
     "fondmal",
@@ -65,24 +65,25 @@
    }
   },
   {
-   "title": "Vann og avløp blir dyrere",
+   "title": "Eiendomsskatt, vann og avløp kan bli dyrere",
    "when": "2027",
    "status": "foreslått",
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kommunedirektøren foreslo å øke gebyret for vann med om lag en femdel. Gebyret for avløp skulle øke med åtte prosent.",
+    "text": "Kommunedirektøren regnet med om lag en tredel mer i eiendomsskatt enn i budsjettet for 2026, etter ny taksering. Gebyret for vann skulle øke med om lag en femdel og for avløp med åtte prosent.",
     "facts": [
+     "eskatt",
      "gebyrforslag"
     ]
    },
    "here": {
     "kind": "analyse",
-    "text": "SSB viser at Åmli hadde høyere gebyrer enn landet for både vann og avløp i 2025.",
+    "text": "SSB viser at Åmli hadde høyere gebyrer enn landet for både vann og avløp i 2025. Hvor mye skatten gir, avhenger av de nye takstene.",
     "facts": [
      "vanngebyr",
      "gebyr",
-     "gebyrforslag"
+     "eskatt"
     ]
    }
   },
@@ -101,7 +102,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Åmli har {pop:all:2026} innbyggere. Kommunestyret ba i 2025 om å få utredet en egen legevakt. Hva vil dere svare på de to forslagene?",
+    "text": "Åmli har {pop:all:2026} innbyggere. Kommunestyret ba i 2025 om å få utredet muligheten for en egen legevakt. Hva vil dere svare på de to forslagene?",
     "facts": [
      "pop:all:2026",
      "legevakt",
@@ -124,7 +125,7 @@
    ]
   },
   {
-   "title": "Omsorgen får mer enn i budsjettet for 2026, men mindre enn den brukte i 2025",
+   "title": "Helse og omsorg skulle få mer enn i budsjettet for 2026, men mindre enn i regnskapet for 2025",
    "kind": "analyse",
    "text": "Forslaget øker rammen for helse og omsorg fra 2026 til 2027. Den er likevel lavere enn det enheten brukte i 2025. Årsrapporten viser at enheten gikk over budsjettet også da. SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030.",
    "facts": [
@@ -152,7 +153,7 @@
    "when": "Forstudien i 2027",
    "why": {
     "kind": "analyse",
-    "text": "Kommunestyret vedtok i 2025 at sjukeheimen i utgangspunktet skal bli der den er. Kommunen har for få tilrettelagte plasser for personer med demens. ",
+    "text": "Kommunestyret vedtok i 2025 at sjukeheimen i utgangspunktet skal bli der den er. Kommunen har for få tilrettelagte plasser for personer med demens.",
     "facts": [
      "sted",
      "demens"
@@ -163,7 +164,7 @@
      "field": "Bygg",
      "title": "Bygg om og bygg på ved ÅPOS, med plasser for demens først",
      "gives": "Kan gi flere tilrettelagte plasser på et sted der tjenestene allerede er.",
-     "costs": "Gir mer gjeld, og beboere og ansatte må leve med byggearbeid.",
+     "costs": "Kan gi mer gjeld, og beboere og ansatte må leve med byggearbeid.",
      "facts": [
       "sted",
       "demens",
@@ -192,7 +193,7 @@
   },
   {
    "title": "Hvordan skal de frie sparepengene bygges opp?",
-   "when": "Første halvår 2027",
+   "when": "2027",
    "why": {
     "kind": "analyse",
     "text": "Målet er at frie fond skal være mer enn åtte prosent av inntektene. Kommunedirektøren regnet med rundt tre prosent etter 2027.",
@@ -223,8 +224,8 @@
     },
     {
      "field": "Eierskap",
-     "title": "Krev en ny kalkyle før hver utbetaling til Kilandsfoss",
-     "gives": "Kan vise risikoen før mer av fondet brukes.",
+     "title": "Be om endelig kostnad og ventet inntekt fra Kilandsfoss før mer betales inn",
+     "gives": "Kan vise hva de nye millionene gir tilbake, nå som kraftverket er i drift.",
      "costs": "Kan forsinke pengene til et selskap kommunen selv eier en del av.",
      "facts": [
       "kiland"
@@ -237,7 +238,7 @@
    "when": "I arbeidet med ny hovedplan",
    "why": {
     "kind": "analyse",
-    "text": "Kommunedirektøren vil utrede å sende avløpet til Nissedal som hovedalternativ. Kostnaden dekkes av gebyrene, som allerede er høyere enn i landet.",
+    "text": "Kommunedirektøren vil utrede å sende avløpet til Nissedal som hovedalternativ. Gebyret for avløp var høyere enn i landet i 2025.",
     "facts": [
      "hovedplan",
      "gebyr"
@@ -248,15 +249,15 @@
      "field": "Samarbeid",
      "title": "Send avløpet til Nissedal",
      "gives": "Kan gi ett anlegg å drive etter nye krav, og flere å dele kostnaden med.",
-     "costs": "Krever lang ledning og en avtale som binder kommunen i mange år.",
+     "costs": "Kan kreve en lang ledning og en avtale som binder kommunen.",
      "facts": [
       "hovedplan"
      ]
     },
     {
      "field": "Miljø",
-     "title": "Sett i stand anlegget i Åmli",
-     "gives": "Kan la kommunen styre selv. En utbedring er foreslått i 2028.",
+     "title": "Sett i stand anlegget i Åmli, der kommunedirektøren foreslo en utbedring i 2028",
+     "gives": "Kan la kommunen styre selv.",
      "costs": "Kan kreve en ny ombygging når rensekravene er klare.",
      "facts": [
       "flokk",
@@ -269,7 +270,7 @@
  "unsure": [
   "Budsjettet ble behandlet i kommunestyret 17. desember 2026. Ordføreren skriver at vedtaket var enstemmig. Vi har ikke lest vedtaket, som ligger i eInnsyn, så forslagene over kan være endret.",
   "Forslaget bygger på regjeringens tall fra oktober 2026. Stortinget endret tilskuddet til kommunene i desember.",
-  "SSB og kommunen regner fondet på ulike måter."
+  "SSB og kommunen regner fondet på ulike måter. Kommunens tall for 2027 forutsetter at regnskapet for 2026 ender som budsjettet."
  ],
  "own_facts": {
   "resultat": {
@@ -282,10 +283,11 @@
   },
   "fond": {
    "source": "b",
-   "statement": "De frie fondene var om lag førtito millioner kroner ved starten av 2026 etter fradrag for pensjon. Kommunedirektøren regner med under tretten millioner ved starten av 2027 og litt over tre prosent av inntektene etter bruken i 2027.",
+   "statement": "De frie fondene var om lag førtito millioner kroner ved starten av 2026 etter fradrag for pensjon. Kommunedirektøren regner med under tretten millioner ved starten av 2027 og litt over tre prosent av inntektene etter bruken i 2027. Det forutsetter at regnskapet for 2026 ender som budsjettet.",
    "quotes": [
     "Etter korreksjon for akkumulert premieavvik var beløpet 41,9 mill. kr. Premieavviket er ikkje ei pengefordring, men ei utsett utgiftsføring i driftsrekneskapen som må finansierast.",
-    "Dei frie fonda er oppgitt til 12,786 mill. kr ved inngangen til 2027. Budsjettframlegget for 2027 legg opp til netto bruk av 3,1 mill. kr. Dei frie fonda vil då utgjere 3,06 % av driftsinntektene."
+    "Dei frie fonda er oppgitt til 12,786 mill. kr ved inngangen til 2027. Budsjettframlegget for 2027 legg opp til netto bruk av 3,1 mill. kr. Dei frie fonda vil då utgjere 3,06 % av driftsinntektene.",
+    "Dette føreset at rekneskapen for 2026 blir avslutta i tråd med budsjettet"
    ]
   },
   "fondmal": {
@@ -314,10 +316,11 @@
   },
   "kiland": {
    "source": "b",
-   "statement": "Kilandsfoss har kostet mer enn planlagt. Forslaget er ti millioner kroner mer i egenkapital, fordelt på 2027 og 2028, fra disposisjonsfondet.",
+   "statement": "Kilandsfoss har kostet mer enn planlagt. Forslaget er ti millioner kroner mer i egenkapital, fordelt på 2027 og 2028, fra disposisjonsfondet. Kraftverket ble satt i produksjon i 2026.",
    "quotes": [
     "Pga kostnadsoverskridelse i prosjektet er det behov for at Åmli kommune går inn med ytterligere 10 mill i egenkapital, fordelt på 2027 og 2028.",
-    "Investeringen finansieres av disposisjonsfond."
+    "Investeringen finansieres av disposisjonsfond.",
+    "Kilandsfoss kraftverk ble satt i produksjon i 2026."
    ]
   },
   "gebyrforslag": {
@@ -330,7 +333,7 @@
   },
   "legevakt": {
    "source": "v26",
-   "statement": "Kommunestyret ba i desember 2025 om å få utredet en egen legevaktordning i Åmli.",
+   "statement": "Kommunestyret ba i desember 2025 om å få utredet muligheten for en egen legevaktordning i Åmli.",
    "quotes": [
     "Kommunestyret ber derfor administrasjonen om å utrede muligheten for å ha en egen legevaktordning i Åmli."
    ]
@@ -354,7 +357,8 @@
    "statement": "Nettorammen for helse og omsorg er høyere i forslaget for 2027 enn i budsjettet for 2026, men lavere enn i regnskapet for 2025.",
    "quotes": [
     "Beskrivelse Regnskap 2025 Budsjett 2026 Budsjett 2027 Budsjett 2028 Budsjett 2029 Budsjett 2030",
-    "Netto 70 502 509 60 707 538 68 127 497 67 527 497 67 487 497 67 487 497"
+    "Netto 70 502 509 60 707 538 68 127 497 67 527 497 67 487 497 67 487 497",
+    "HELSE OG OMSORG 60 707 538 28,76 % 68 127 497 30,41 %"
    ]
   },
   "ho2025": {
@@ -401,7 +405,7 @@
   },
   "lan": {
    "source": "b",
-   "statement": "Forslaget har om lag sytten millioner kroner i nye lån i 2027, og mange av prosjektene er bygg og veger.",
+   "statement": "Forslaget har om lag sytten millioner kroner i nye lån i 2027.",
    "quotes": [
     "Det er i 2027 lagt opp til låneopptak på 17,193 mill. kr."
    ]
@@ -435,6 +439,15 @@
    "statement": "En rehabilitering av et basseng i Åmli renseanlegg er lagt inn i 2028.",
    "quotes": [
     "3782 Åmli RA - Rehabilitering flokkuleringsbasseng. 0 0 0 1 800 000 0 0"
+   ]
+  },
+  "eskatt": {
+   "source": "b",
+   "statement": "Kommunedirektøren regnet med om lag en tredel mer i eiendomsskatt i 2027 enn i budsjettet for 2026, som følge av ny taksering. Beløpet avhenger av de nye takstene.",
+   "quotes": [
+    "Beskrivelse Regnskap 2025 Budsjett 2026 Budsjett 2027 Budsjett 2028 Budsjett 2029 Budsjett 2030",
+    "Eiendomsskatt -9 541 967 -10 676 718 -14 276 718 -14 251 718 -14 226 718 -14 201 718",
+    "I kommunedirektøren sitt framlegg til budsjett er det førebels lagt inn ein auke i inntektene frå eigedomsskatt på kr. 3,4 mill. som følgje av takseringa. Anslaget byggjer mellom anna på førebelse forslag til nye takstar for kraftlinjer. Det er òg lagt inn anslag for eigedomsskatt frå Kilandsfoss kraftverk. Endeleg inntektsnivå vil avhenge av dei nye takstane."
    ]
   }
  },
