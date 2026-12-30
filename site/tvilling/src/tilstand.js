@@ -616,30 +616,70 @@ function apply() {
   base = A.rows.filter((r) => through(r));
   narrow();
 }
-/* What a search looks in: the name of a row, its field and whom it is for, a bill's committee, and the services a solution or a life event belongs to */
+/* What a search looks in: the name of a row, its field and whom it is for, a bill's committee, the services a solution or a life event belongs to, a service's
+   own id (barnehageplass), and for a law or regulation its number as Lovdata writes it (2005-06-17-64, LOV-2005-06-17-64), its whole title and its short title with
+   the abbreviation (pbl). The titles are in ../data/documents.json, the same list the portal has; it is asked for the first time a search is made among laws
+   (issue #1302). Until it has come, and if it does not come, the search reads the names only. */
 let bySlug = null;
-const servicesOf = (r) => {
+const TITLES = { of: null, asked: 0 },
+  titles = () => {
+    if (TITLES.asked) return;
+    TITLES.asked = 1;
+    askFile("../data/documents.json")
+      .then((L) => {
+        TITLES.of = new Map(L.map((d) => [d[0], [d[3], d[4]].filter(Boolean).join("\n")]));
+        if (S.q) narrow();
+      })
+      .catch(() => {});
+  },
+  servicesOf = (r) => {
     if (r.liv == null) return (r.base2 || []).map((i) => DATA.services[i][0]);
     bySlug ||= new Map(DATA.services.map((s) => [s[4], s[0]]));
     return r.e.s.map((s) => bySlug.get(s));
   },
+  lawWords = (r) => {
+    const d = DATA.docs[r.i ?? r.doc];
+    if (!d || d[1] > 1) return [];
+    if (!TITLES.of) titles();
+    return [d[4], (d[1] ? "for-" : "lov-") + d[4], TITLES.of?.get((d[1] ? "forskrift:" : "law:") + d[4])];
+  },
   wordsIn = (r) => {
-    const L = [r.name, r.nb, r.area, r.who, r.komite, r.e?.k, ...servicesOf(r)].filter(Boolean);
+    const L = [r.name, r.nb, r.area, r.who, r.komite, r.e?.k, r.slug, ...servicesOf(r), ...lawWords(r)].filter(Boolean);
     return (EN ? [...L, ...L.map(asShown)] : L).join("\n").toLowerCase();
   },
+  /* A word is met by its letters; by a word of the row with an ending the portal's search knows (ENDING in portal/words.js), where an ending that is a word of its
+     own must stand in the row too (sykehjemsplass is sykehjem and plass, so "Plass i sykehjem"); in bokmål for a nynorsk word (barnehagelova, sjukeheim); or
+     through the portal's list of everyday words for a service that is named something else (hjemmehjelp, byggesak). That list is a draft by AI, and the page
+     says so where it found a row (viaList). */
+  bokmal = (w) => ALSO_WRITTEN[w] || w.replace(/lova$/, "loven").replace(/forskrifta$/, "forskriften"),
+  joined = (b, x, t) => {
+    const tail = /^s?(lov|plass)/.exec(b.slice(x.length));
+    return isWord(b, x) && (!tail || t.includes(tail[1]));
+  },
+  meetsIn = (w, t, name) => {
+    const b = bokmal(w);
+    if (t.includes(w) || t.includes(b) || (b.length >= 7 && t.split(/[^\p{L}\p{N}]+/u).some((x) => joined(b, x, t)))) return 1;
+    const line = lineOf(w) || SAME_STATE_SERVICE.find(([said]) => said.includes(w));
+    return line && line[1].some((s) => name.startsWith(s) || name.includes(" " + s)) ? 2 : 0;
+  },
+  viaList = new Set(), // the words the list of everyday words found a row for in the last search
   // Every word has to be there, in any order
-  finder = (q) => {
+  finder = (q, said) => {
     const W2 = q.toLowerCase().split(/\s+/).filter(Boolean);
     return (r) => {
       if (!W2.length) return true;
-      const t = wordsIn(r);
-      return W2.every((w) => t.includes(w));
+      const t = wordsIn(r),
+        name = (r.name || "").toLowerCase(),
+        m = W2.map((w) => meetsIn(w, t, name));
+      if (!m.every(Boolean)) return false;
+      W2.forEach((w, k) => m[k] === 2 && said?.add(w));
+      return true;
     };
   };
 let found = []; // the rows after the search and what is pressed at left, before the period
 function narrow(jump) {
   const F = S.focus.size ? new Set(focus().flatMap(actOf)) : null,
-    has = finder(S.q);
+    has = (viaList.clear(), finder(S.q, viaList));
   found = base.filter((r) => (!F || F.has(r)) && has(r));
   vis = found.filter((r) => (S.only !== "lit" || changedIn(r)) && (S.only !== "checked" || checked.has(r.id)) && (!A.only || lit(r)));
   sorted();
