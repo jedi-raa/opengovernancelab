@@ -79,3 +79,11 @@ console.log(JSON.stringify(out));""")
     lost = "Noe av innholdet kom ikke fram. Last siden på nytt. Lukk"
     assert got == ["", lost, "Lenken er kopiert.", lost, "", "", lost]
     assert "  if (lost) sayLost();\n" in _file("tvilling/src/om.js")
+
+
+def test_an_entry_into_force_still_to_come_is_not_the_last_event():
+    code = _cut(_file("portal/src/storting.js"), "function caseDays(events, today) {", "\n}\n")
+    got = _run("const day = (d) => d;\n" + code + """
+const events = [{ code: "LOVIKRAFT", date: "2027-04-01" }, { code: "LOVVEDT", date: "2026-12-14" }, { code: "FREMMET", date: "2026-03-27" }];
+console.log(JSON.stringify([caseDays(events, "2026-12-30"), caseDays(events, "2027-04-01"), caseDays([], "2026-12-30")]));""")
+    assert got == [" · siste hendelse i saken 2026-12-14 · trer i kraft 2027-04-01", " · siste hendelse i saken 2027-04-01", ""]

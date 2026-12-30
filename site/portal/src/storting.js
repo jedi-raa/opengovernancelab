@@ -8,6 +8,12 @@ function stortingRead(body) {
   const read = (body.provenance || []).find(p => p.input === "storting_law_cases" && p.retrieved_at);
   return read ? el("p", { class: "soft" }, "Lest fra Stortinget " + day(read.retrieved_at) + ". Det som er kommet til hos Stortinget etter det, er ikke med.") : null;
 }
+// Stortinget dates the entry into force (LOVIKRAFT) ahead of time, and a day that has not come is not the last thing that happened (issue #1328).
+function caseDays(events, today) {
+  const past = events.filter(e => e.date <= today).map(e => e.date).sort().pop();
+  const coming = events.filter(e => e.code === "LOVIKRAFT" && e.date > today).map(e => e.date).sort()[0];
+  return (past ? " · siste hendelse i saken " + day(past) : "") + (coming ? " · trer i kraft " + day(coming) : "");
+}
 async function lawDecisionsView() {
   const movedOn = pageWatch();
   const list = el("ol", { class: "list" }), wrap = el("div", {}, list);
@@ -16,7 +22,7 @@ async function lawDecisionsView() {
     list.append(...body.data.map(r => el("li", {}, link("law-decision/" + enc(r.law_decision_id), r.act_title || r.case_title),
       el("span", { class: "tag", style: "margin-left:8px" }, decisionWords(r.law_decision_id)),
       el("div", { class: "soft" }, r.act_id ? "Kunngjort som " + actWords(r.act_id.replace(/^law:/, "lov/")) : "Ingen lov i Norsk Lovtidend oppgir dette vedtaket ennå",
-        r.last_event ? " · siste hendelse i saken " + day(r.last_event) : "", " · ", number(r.votes) + (r.votes === 1 ? " votering" : " voteringer")))));
+        caseDays(r.events, osloDay(Date.now())), " · ", number(r.votes) + (r.votes === 1 ? " votering" : " voteringer")))));
     if (button) button.remove();
     const next = more(body, load); if (next) wrap.append(next);
     return body;
