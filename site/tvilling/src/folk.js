@@ -757,7 +757,10 @@ function layout(jump) {
     folkLayout();
     return;
   }
-  $("say").replaceChildren(el("b", {}, vis.length === A.rows.length ? nf(vis.length) + " i alt" : nf(vis.length) + " i utvalget"), words);
+  const count = vis.length === A.rows.length ? nf(vis.length) + " i alt" : nf(vis.length) + " i utvalget";
+  // Where each dot is placed by one figure, the heading says which figure and which year, as the map's does (issue #1328)
+  if (mode === "swarm" && A.id === "kommune") $("say").replaceChildren(el("b", {}, A.measure().name + ", " + A.yr(S.t)), count, ". ", words);
+  else $("say").replaceChildren(el("b", {}, count), words);
   const rows =
       mode === "stack" ? [] : mode === "calendar" ? vis.filter((r) => r.hits.length) : moneyOnly() ? vis : vis.filter((r) => !r.side),
     top = 74,
