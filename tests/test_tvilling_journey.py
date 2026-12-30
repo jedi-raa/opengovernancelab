@@ -370,6 +370,21 @@ def test_a_person_is_called_thought_up_and_each_sum_says_which_ages_it_is_for():
     assert 'FP.advice ? el("p", { class: "tip" }, FP.advice)' in (SRC / "liv-full.js").read_text("utf-8") and 'advice: "Snakk med tingretten før dere velger på ordentlig."' in (SRC / "liv-dod.js").read_text("utf-8")
 
 
+def test_a_page_that_does_not_open_the_service_for_the_reader_is_not_called_the_real_one():
+    """QA on #1428 opened all 188 addresses: one was a court's report for 2024, one went straight to a login, and one was written for schools."""
+    code = _part("liv-byrde.js", "const NOTREAL = ", "/* `all` in a prototype")
+    no = ["https://www.statsforvalteren.no/nb/agder/privatperson/skolemiljo", "https://www.domstol.no/no/domstoler/tingrett/romerike-og-glamdal-tingrett/arsrapport/tidligere-arsrapporter/arsrapport-2024/saksavvikling-2024/skifte",
+          "https://tjenester.helsenorge.no/kontaktinformasjon", "https://lanekassen.no/nb-NO/laresteder/veiledning/veilede-om-borteboerstipend", "https://info.altinn.no/skjemaoversikt/statsforvalteren/klage-pa-helsehjelp",
+          "https://www.skatteetaten.no/kontakt/kontor/andre-kontorer/sekretariatet-for-skatteklagenemnda"]
+    yes = ["https://www.statsforvalteren.no/nb/skolemiljo", "https://www.domstol.no/no/dodsfall-arv-og-skifte/forskjellige-former-for-skifte", "https://www.helsenorge.no/refusjon-og-stotteordninger/", "https://lanekassen.no/nb-NO/stipend-og-lan/sykdom",
+           "https://www.altinn.no/", "https://www.skatteetaten.no/person/"]
+    got = _run("const U = " + json.dumps([*no, *yes]) + """, RG = { slug: new Map(U.map((u, i) => [u, i])) }, WD = { tj: U.map((u) => ({ src: [["x", u, "own_page"]] })) };
+""" + code + """
+WD.tj.push({ src: [["x", U[1], "own_page"], ["x", U[7], "own_page"]] }); RG.slug.set("two", U.length);
+console.log(JSON.stringify([...U, "two"].map(realOf)));""")
+    assert got == [None] * len(no) + yes + [yes[1]], "the next address is used when a service has one that opens it"
+
+
 def test_what_takes_time_is_unknown_without_the_register():
     code = _part("liv-byrde.js", "const /* The middle time", "  asks = ") + _part("liv-byrde.js", "  hm = ", "  HOWB =").rstrip().rstrip(",") + ";"
     assert _run("const nf = String, SIX = {};" + code + "console.log(JSON.stringify([formMin(), hm(3)]));") == [None, "ukjent"]
@@ -627,7 +642,7 @@ def test_what_grows_most_says_who_is_counted_and_not_the_verb_of_the_event():
 def test_the_way_to_the_real_service_stands_in_the_window_and_at_the_end_of_a_prototype():
     """Issue #1397: the main button of nine events opened SSB's article, and nothing pointed to where one applies."""
     steps, full, short, table = ((SRC / name).read_text("utf-8") for name in ("liv-byrde.js", "liv-full.js", "liv-proto.js", "borger.js"))
-    code = _part("liv-byrde.js", "const realOf = ", "const burdenFacts = ")
+    code = _part("liv-byrde.js", "const NOTREAL = ", "const burdenFacts = ")
     got = _run("""const el = (t, a, ...k) => ({ t, k: k.flat(3).filter((x) => x != null) }), out = (u, w) => [w, u], nf = String, hostOf = (s) => (s === "stat-dagpenger" ? "Nav" : "");
 const names = ["Dagpenger", "Meldekort", "Separasjon", "Skjema", "Sosialhjelp", "Kurs", "A", "B", "C", "D"], slugs = ["stat-dagpenger", "stat-meldekort", "stat-separasjon", "stat-skjema", "sosialhjelp", "kurs", "stat-a", "stat-b", "stat-c", "stat-d"];
 const own = (u) => ({ src: [["x", u, "own_page"]] }), nav = (p) => own("https://www.nav.no/" + p);

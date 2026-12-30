@@ -111,9 +111,18 @@ const chainB = (i, at) =>
     ),
   );
 /* The real services, for the one it happens to (issue #1397). `realOf` is the address a body itself has for a service, and null when there is none: a list made by others, a form
-   or a register is not the service's own page, and the state administrator's page for one county is not the reader's. */
+   or a register is not the service's own page. NOTREAL are pages on a body's site that do not open the service for the reader: the state administrator's for one county, one court's own
+   pages, what opens only after a login, Lånekassen's for schools, a list of forms, and an office's address. */
+const NOTREAL = [
+  /statsforvalteren\.no\/nb\/[a-z-]+\//,
+  /domstol\.no\/no\/domstoler\//,
+  /\/\/tjenester\.helsenorge\.no\//,
+  /lanekassen\.no\/[\w-]+\/laresteder\//,
+  /info\.altinn\.no\/skjemaoversikt\//,
+  /skatteetaten\.no\/kontakt\//,
+];
 const realOf = (slug) => {
-  const p = WD.tj[RG.slug.get(slug)]?.src.find((x) => x[2] === "own_page" && !/statsforvalteren\.no\/nb\/[a-z-]+\//.test(x[1]));
+  const p = WD.tj[RG.slug.get(slug)]?.src.find((x) => x[2] === "own_page" && !NOTREAL.some((q) => q.test(x[1])));
   return p ? p[1] : null;
 };
 /* `all` in a prototype, which has no list of services to lead on to */
