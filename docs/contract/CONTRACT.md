@@ -538,6 +538,10 @@ One line per table, route or export, so that pull requests that add one touch di
     `budsjett.json` has the budget lines behind each group. In `win.json` each source of a service (`tj[].src`) is `[title, address, kind]`, the kind being `service_type_source.source`.
     The window of a service calls only a page of kind `own_page` or `tilskudd_no` the service's own page;
     a list of many services, such as Regel-IDE's, gets no button of its own, and the button then opens the service in the portal (issue #1324).
+    `tj[].bb` is 1 when `has_basis` in `data/build_basis.json` is true for the service, and 0 otherwise (issue #1421).
+    The window of such a service has the line «Grunnlag for å bygge løsningen», marked as AI's with the model and the day from `om.json` (`win.json` `tj.bb`) and «Ikke validert»,
+    and it links the service's page in the portal, which shows the basis whole.
+    No service is given a basis the data does not mark. The surface Tjenester links once to `#build-basis` in the portal.
   - `kom.json`, `kom-lenker.json`, `km.json`, `km-COUNTY.json` and `lok-COUNTY.json` are the figures, services, topics and own regulations of the kommuner.
     Whether a kommune is on ROBEK (`rb`, and the fifth column of `kom.rows` in `data.json`) is null when the register was not read.
     `kom.robek_on` is the day the list is of, and `kom.robek_from` where it was read (the name and address of the copy, and the address of the register itself);
