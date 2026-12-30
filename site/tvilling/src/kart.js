@@ -819,14 +819,14 @@ function glyphs(c, rect, taken, lev) {
           g.stroke();
           a = e;
         });
-      if (lev !== "o" && !byUse() && T && r > 14) {
-        const ih = Math.max(r * 0.5, 12.5);
+      if (lev !== "o" && !byUse() && T && r > 19) {
+        const ih = Math.max(r * 0.5, 14); // room for a share in letters of 12 px, and a smaller pie has none
         g.fillStyle = C.panel;
         g.beginPath();
         g.arc(x, Yy, ih, 0, 7);
         g.fill();
         g.fillStyle = C.ink;
-        g.font = "600 " + (r > 27 ? 12 : 10.5) + "px system-ui,sans-serif";
+        g.font = "600 12px system-ui,sans-serif";
         g.textAlign = "center";
         g.fillText(Math.round((P[3] / T) * 100) + "%", x, Yy + 4);
       }
