@@ -1252,6 +1252,14 @@ def change(number: int, *roles: str, applies: str | None = "2026-07-01", header:
             "other_days": list(others), "roles": list(roles or ("amending_act",))}
 
 
+@needs_node
+def test_the_sections_left_out_and_those_on_the_list_are_all_the_sections_of_the_law():
+    """Issue #1030: the page said that the list is not complete, and not which sections it lacks."""
+    sections = [{"id": f"section:x:{n}", "number": str(n), "title": "Prøving", "status": "repealed" if n == 6 else None if n == 5 else "in_force"} for n in range(1, 7)]
+    said = duties(f"[D.unlisted({json.dumps(sections)}, d.rows), d.rows.program.length + d.rows.ai.length]", first=[possible(1, "Kommunen skal prøve.")], more=[other(2, "skal"), other(3, "skal", by="model")])
+    assert [s["id"] for s in said[0]["open"]] == ["section:x:4", "section:x:5"] and said[0]["repealed"] == 1 and said[1] + 2 + 1 == len(sections)
+
+
 def last_change(*changes: dict, then: str = "news.map(c => c.text).join(' | ')"):
     return duties(f"((news, rows) => {then})(D.changesOf([...d.rows.program], {json.dumps(changes)}, []), d.rows.program)", first=[possible(n, "Kommunen skal prøve.") for n in range(1, 9)])
 
