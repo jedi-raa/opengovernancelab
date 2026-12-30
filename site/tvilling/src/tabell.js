@@ -131,6 +131,11 @@ function through(r, skip) {
     })
   );
 }
+/* Under a ministry filter, the bills the data gives no ministry: the filter cannot show them, so the table says how many (issue #1313) */
+function noDepBills() {
+  const n = S.dep === "" ? 0 : A.rows.filter((r) => r.bill && r.dep < 0 && through(r, { role: "dep" })).length;
+  return n ? nf(n) + " lovforslag har ikke noe departement i dataene, så de vises ikke når du velger departement. " : "";
+}
 const valW = (c, v) => (c.t === "day" ? say(v).replace(/^(\d+\. \S{3})\S*/, "$1") : nf(v, Math.abs(v) < 10 ? 1 : 0)),
   fWords = (c, f) =>
     f.in
@@ -738,6 +743,7 @@ function table() {
             { class: "empty" },
             helpFor(S.q),
             el("b", {}, "Ingen rader passer med filtrene"),
+            noDepBills() ? el("p", {}, noDepBills()) : null,
             ...(S.q
               ? [A.rows.filter(finder(S.q)).length].filter(Boolean).map((n) =>
                   el(
@@ -769,9 +775,11 @@ function table() {
     own = I.map((i) => A.cols[i]).filter((c) => c.ki === 2), // AI's own words on a surface that is AI's: with the model and the day of the surface
     kws = I.map((i) => A.cols[i]).filter((c) => c.ki === 1 && c.kw),
     prs = I.map((i) => A.cols[i]).filter((c) => prOn(c, T) && !(c.ki && c.kw)),
-    air = !A.mark && T.some((r) => r.ai);
-  $("kin").hidden = !(kis.length || prs.length || air || own.length || kws.length);
+    air = !A.mark && T.some((r) => r.ai),
+    nd = noDepBills();
+  $("kin").hidden = !(kis.length || prs.length || air || own.length || kws.length || nd);
   $("kin").replaceChildren(
+    nd,
     ...(kis.length || air
       ? [
           "Merket ",
