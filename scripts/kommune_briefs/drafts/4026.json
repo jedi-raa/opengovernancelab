@@ -1,0 +1,523 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "kommunedirektørens forslag til budsjett for 2027 og økonomiplan til 2030",
+  "dated": null
+ },
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "I forslaget bryter lån til omsorgsbygg Tinns egen gjeldsgrense i 2029 og 2030.",
+  "facts": [
+   "grense"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Vi har ikke lest kommunestyrets budsjettvedtak. Vi bygger på kommunedirektørens forslag til budsjett og økonomiplan.",
+   "facts": [
+    "forslag"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Forslaget har et nytt helse- og omsorgsbygg som tar ni tideler av de ordinære investeringene. Renter og avdrag kommer over kommunens egen grense i 2030.",
+   "facts": [
+    "bygg",
+    "renter"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, var {key:net_operating_result:2025} prosent i 2025. Disposisjonsfondet var {key:free_reserve:2025} prosent av inntektene.",
+   "facts": [
+    "key:net_operating_result:2025",
+    "key:free_reserve:2025"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere hadde et fond å bruke av ved utgangen av 2025. I 2027 må dere velge størrelsen på omsorgsbygget og hvilke skoler og barnehager dere skal ha.",
+   "facts": [
+    "key:free_reserve:2025",
+    "bjork",
+    "skole"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Nytt helse- og omsorgsbygg",
+   "when": "2027 til 2030",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret stanset prosjektet på Billagstomta i oktober 2025. Prosjektet arbeider videre med Bjørkhaug. En ny helse- og omsorgsplan er ventet våren 2027 og kan endre størrelsen på bygget.",
+    "facts": [
+     "stopp",
+     "bjork"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Lånegjelden ventes å passere tre milliarder kroner innen utgangen av 2030, medregnet lån til videreutlån. Omsorgsbygget er hovedgrunnen til at grensen for gjeld brytes.",
+    "facts": [
+     "gjeld",
+     "grense"
+    ]
+   }
+  },
+  {
+   "title": "Kommunen venter langt høyere avgifter",
+   "when": "Fram mot 2031",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen venter mer enn en dobling av avgiftene for en vanlig husholdning. Statsforvalteren har stadfestet pålegget om nitrogenrensing i det nye renseanlegget på Rjukan.",
+    "facts": [
+     "avgift",
+     "rensing"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "De fleste pengene til renseanlegget er ført opp i 2028 og 2029. Husholdningene betaler dette over gebyrene, ikke over budsjettet til skole og omsorg.",
+    "facts": [
+     "rensetid",
+     "selvkost"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Utvalget bak NOU 2026: 12 mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg. Det anbefaler også å flytte legevakten til spesialisthelsetjenesten.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Tinn har {pop:all:2026} innbyggere og planlegger et stort omsorgsbygg før svaret fra staten er kjent. Hva vil dere svare i høringen?",
+    "facts": [
+     "pop:all:2026",
+     "bygg",
+     "nou12",
+     "nou-frist"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Gjelden stiger mens kraftinntekten synker",
+   "kind": "analyse",
+   "text": "Netto lånegjeld var {key:net_loan_debt:2025} prosent av inntektene i 2025, lavere enn landet. Kommunen venter over tre milliarder kroner i lån ved utgangen av 2030, medregnet lån til videreutlån. Forslaget fører opp under halvparten så mye fra konsesjonskraft i 2030 som i 2027. I 2030 kommer renter og avdrag over kommunens egen grense.",
+   "facts": [
+    "key:net_loan_debt:2025",
+    "land:net_loan_debt:2025",
+    "gjeld",
+    "kraft",
+    "renter"
+   ]
+  },
+  {
+   "title": "Omsorgen skal spare mens overtiden stiger",
+   "kind": "analyse",
+   "text": "Forslaget kutter ett årsverk ved Rjukan sykehjem og ett ved Solvang. Kommunen skriver selv at risikoen er høy for at omorganiseringen sparer mindre enn forutsatt. Overtiden fram til og med april 2026 var om lag en tredel høyere enn i 2025, og det meste kom i Levekår.",
+   "facts": [
+    "kutt",
+    "risiko",
+    "overtid"
+   ]
+  },
+  {
+   "title": "Flere eldre og færre i arbeidsfør alder",
+   "kind": "analyse",
+   "text": "SSB venter {pop:80+:2040} innbyggere på 80 år og eldre i 2040, mot {pop:80+:2026} i 2026. Tallet på innbyggere fra 19 til 66 år ventes å synke med {diff:19-66:2026:2040}. Kommunen skriver at den kan mangle folk lenge før den mangler penger.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2040",
+    "diff:19-66:2026:2040",
+    "hender"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvor stort omsorgsbygg skal dere låne til?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Planen for helse og omsorg er ventet våren 2027, før de store beløpene til bygget. Da kan dere ennå endre størrelse og takt.",
+    "facts": [
+     "bjork",
+     "byggtid"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Sett et tak for lånet før bygget tegnes ferdig",
+     "gives": "Kan holde renter og avdrag nærmere kommunens egen grense.",
+     "costs": "Bygget kan bli mindre enn behovet, og en ny utbygging senere kan bli dyrere.",
+     "facts": [
+      "renter",
+      "bygg"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Bygg i trinn",
+     "gives": "Dere kan tilpasse neste trinn til hvor mange ansatte dere får tak i.",
+     "costs": "To byggeperioder kan gi høyere samlet pris og lengre tid med uro for beboerne.",
+     "facts": [
+      "bjork",
+      "hender"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Prøv digital hjemmesykepleie i større omfang først",
+     "gives": "Kan gi færre kjøreturer og la flere bo lenger hjemme.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "digital"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvilke skoler og barnehager skal Tinn ha?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Skolestruktur og barnehagestruktur skal behandles politisk i 2027. SSB venter {diff:6-15:2026:2030} færre innbyggere fra 6 til 15 år i 2030 enn i 2026. Forslaget setter ned rammen til oppvekst fra 2028.",
+    "facts": [
+     "skole",
+     "diff:6-15:2026:2030",
+     "ramme"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skole",
+     "title": "Samle elevene på færre steder",
+     "gives": "Kan gi større fagmiljøer og færre bygg å holde ved like.",
+     "costs": "Noen barn får lengre skolevei, og en bygd kan miste et møtested.",
+     "facts": [
+      "skole"
+     ]
+    },
+    {
+     "field": "Samfunn",
+     "title": "Behold stedene og del lærere mellom dem",
+     "gives": "Barna kan gå på skole nær hjemmet.",
+     "costs": "Lærerne må reise mer, og innsparingen må finnes et annet sted.",
+     "facts": [
+      "skole",
+      "ramme"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva gjør dere hvis kuttene i omsorgen ikke holder?",
+   "when": "Første halvår 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Et nedtrekk på vel to millioner kroner manglet dekning da forslaget ble lagt fram. Etter april 2026 ventet tjenesteområdene samlet et merforbruk på over sytten millioner kroner for 2026.",
+    "facts": [
+     "udekket",
+     "sprekk"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Avtal nå hva som skal kuttes i reserve",
+     "gives": "Dere kan handle tidlig hvis tallene svikter.",
+     "costs": "Andre tjenester må leve med uvisshet om sine penger.",
+     "facts": [
+      "risiko",
+      "udekket"
+     ]
+    },
+    {
+     "field": "Personell",
+     "title": "Bruk noe av fondet til flere faste stillinger",
+     "gives": "Kan gi mindre overtid og roligere turnus.",
+     "costs": "Fondet blir mindre før lånene øker, og stillingene kan være vanskelige å fylle.",
+     "facts": [
+      "overtid",
+      "fond",
+      "hender"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Formannskapets behandling fra 1. desember 2026 og kommunestyrets vedtak ligger i kommunens saksarkiv, som vi ikke leser. Tiltak og rammer kan være endret der.",
+  "Forslaget oppgir to ulike tall for hvor høy gjelden blir i forhold til inntektene. Vi gjengir ingen av dem.",
+  "Forslaget sier at renseanlegget må være klart i 2027, men fører opp det meste av pengene i 2028 og 2029. Vi vet ikke hvilken frist som gjelder.",
+  "Rammetilskuddet til Tinn ble noe høyere etter Stortingets vedtak enn i statens forslag. Vi vet ikke om budsjettet er rettet."
+ ],
+ "own_facts": {
+  "forslag": {
+   "source": "tinn-innl",
+   "statement": "Dokumentet er kommunedirektørens forslag til budsjett og økonomiplan.",
+   "quotes": [
+    "Kommunedirektørens forslag til budsjett og økonomiplan er derfor bygget på ett overordnet prinsipp: Tinn kommune skal ikke bare være økonomisk robust i dag, vi skal også være i stand til å levere gode og forsvarlige tjenester i årene som kommer."
+   ]
+  },
+  "bygg": {
+   "source": "tinn-kort",
+   "statement": "Et nytt helse- og omsorgsbygg står for ni tideler av de ordinære investeringene i planperioden. Vann og avløp kommer i tillegg.",
+   "quotes": [
+    "Nytt helse og omsorgsbygg (840 millioner kroner i økonomiplanperioden) utgjør hele 92% av ordinære investeringer i økonomiplanperioden."
+   ]
+  },
+  "gjeld": {
+   "source": "tinn-kort",
+   "statement": "Lånegjelden ventes å ha passert tre milliarder kroner ved utgangen av 2030, medregnet lån til videreutlån.",
+   "quotes": [
+    "Lånegjelden vil ved utgangen av 2030 ha passert 3 milliarder kroner, inkludert lån til videreutlån."
+   ]
+  },
+  "grense": {
+   "source": "tinn-utv",
+   "statement": "Kommunens egen grense for gjeld nås ikke i 2029 og 2030. Hovedgrunnen er lån til helse- og omsorgsbygget.",
+   "quotes": [
+    "Det finnes ikke måloppnåelse i 2029 og 2030, dette skyldes i all hovedsak stor belastning på låneopptak med tilhørende renter og avdrag i forbindelse med investering av nytt helse-og omsorgsbygg."
+   ]
+  },
+  "renter": {
+   "source": "tinn-utv",
+   "statement": "Renter og avdrag kommer over kommunens egen grense i 2030.",
+   "quotes": [
+    "Rente og avdragsbelastning (målt ved finansutgifter) skal maksimum være 10%.",
+    "i 2029 og 2030 er begge årene over måltall med henholdsvis 12 og 14%, dermed overholdes ikke måltall 4, rente og avdragsbelastning."
+   ]
+  },
+  "kraft": {
+   "source": "tinn-tall",
+   "statement": "Inntekten fra konsesjonskraft er ført opp med under halvparten så mye i 2030 som i 2027.",
+   "quotes": [
+    "| Regnskap 2025 | Oppr. bud. i fjor 2026 | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Konsesjonskraft | -102 415 | -83 993 | -96 816 | -75 460 | -47 063 | -38 163"
+   ]
+  },
+  "fond": {
+   "source": "tinn-kort",
+   "statement": "Disposisjonsfondet vokser i perioden, men i 2030 brukes det mer enn det settes av.",
+   "quotes": [
+    "Det er likevel verdt å nevne at bruk av disposisjonsfond er større enn avsetning i 2030, da brukes det 20 millioner kroner mer enn det avsettes."
+   ]
+  },
+  "kutt": {
+   "source": "tinn-levek",
+   "statement": "Rjukan sykehjem og Solvang får ett årsverk mindre hver, og tilbudet ved legekontoret i Austbygde opphører.",
+   "quotes": [
+    "1 årsverk Rjukan sykehjem\n1 årsverk Solvang",
+    "Opphør tilbud ved legekontor i Austbygde"
+   ]
+  },
+  "risiko": {
+   "source": "tinn-levek",
+   "statement": "Levekår skal spare flere millioner kroner på omorganisering. Kommunen skriver at risikoen er høy for at det gir mindre enn forutsatt.",
+   "quotes": [
+    "Disse endringene og omorganiseringene som har som mål å redusere driftsutgifter med -7 900 000.-",
+    "Disse er lagt inn med en kjent høy risiko for lavere økonomisk måloppnåelse enn forutsatt."
+   ]
+  },
+  "udekket": {
+   "source": "tinn-levek",
+   "statement": "Et nedtrekk på vel to millioner kroner manglet dekning da forslaget ble lagt fram.",
+   "quotes": [
+    "I tilleg er det vel -2 200 000.- i nedtrekk som det ikke er funnet dekning for når budsjettet legges frem."
+   ]
+  },
+  "digital": {
+   "source": "tinn-levek",
+   "statement": "Digital hjemmesykepleie er ett av tiltakene for å komme i mål med budsjettet.",
+   "quotes": [
+    "2. Ttiltak som er lagt inn for ytterligere å komme i mål med budsjett:",
+    "Innføring av digital hjemmesykepleie"
+   ]
+  },
+  "stopp": {
+   "source": "tinn-inv",
+   "statement": "Kommunestyret stanset prosjektet på Billagstomta i oktober 2025 og ba om utredning av Tinn helsetun, Bjørkhaug og Helsehuset.",
+   "quotes": [
+    "Kommunestyret vedtok i oktober 2025 å avslutte pågående skisse- og forprosjekt på Billagstomta, og de ba i stedet om utredninger der en skulle se på rehabilitering av Tinn helsetun, ombygging og nybygg på Bjørkhaug/Eldres hus og mulighetene som ligger i fortsatt bruk av Helsehuset."
+   ]
+  },
+  "bjork": {
+   "source": "tinn-inv",
+   "statement": "Prosjektet arbeider videre med et alternativ på Bjørkhaug. Ny helse- og omsorgsplan er ventet våren 2027 og kan endre størrelse og framdrift.",
+   "quotes": [
+    "Prosjektet jobber videre med et alternativ på Bjørkhaug hvor rivning av tre blokker inngår for å svare ut bestillingen fra oktober 2025.",
+    "Nye helse- omsorgsplan forventes vedtatt vår 2027, og sammen med resultatene fra rapporten “Beregning av årsverksbehov i helse- og mestringstjenesten. Tinn kommune” fra oktober 2026, kan dette påvirke den videre framdriften og dimensjoneringen den endelige løsningen."
+   ]
+  },
+  "avgift": {
+   "source": "tinn-selv",
+   "statement": "Kommunen venter mer enn en dobling av avgiftene for en vanlig husholdning fram mot 2031.",
+   "quotes": [
+    "Selvkostberegningen viser at innbyggerne står overfor en betydelig økning i gebyrer og kommunale avgifter fram mot 2031. Det ligger an til mer enn en dobling av avgiftene for en vanlig husholdning, fra ca 21 600 kroner til rett i underkant av 52 000 kroner i året."
+   ]
+  },
+  "rensing": {
+   "source": "tinn-inv",
+   "statement": "Statsforvalteren har stadfestet pålegget om å bygge det nye renseanlegget på Rjukan med nitrogenrensing.",
+   "quotes": [
+    "Nytt renseanlegg Rjukan",
+    "Statsforvalteren har stadfestet pålegg om å bygge det nye renseanlegget med nitrogenrensing."
+   ]
+  },
+  "rensetid": {
+   "source": "tinn-inv",
+   "statement": "Mesteparten av pengene til nytt renseanlegg på Rjukan er ført opp i 2028 og 2029.",
+   "quotes": [
+    "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30",
+    "| 20 000 | 207 699 | 123 501 | 0 | 351 200"
+   ]
+  },
+  "skole": {
+   "source": "tinn-oppv",
+   "statement": "Framtidig skolestruktur og barnehagestruktur skal behandles politisk i 2027.",
+   "quotes": [
+    "Framtidig skolestruktur skal behandles politisk i 2027.",
+    "Framtidig barnehagestruktur blir viktig for å samle ressurser og kompetanse og sikre en bærekraftig organisering og skal behandles politisk i 2027."
+   ]
+  },
+  "ramme": {
+   "source": "tinn-oppv",
+   "statement": "Rammen for oppvekst, inkludering og kultur er lavere i 2028 enn i 2027, og enda lavere fra 2029.",
+   "quotes": [
+    "Beskrivelse tiltak | Tiltak | Avdeling | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Ramme 2027-2030 |  |  | 163 260 | 147 079 | 140 055 | 140 055"
+   ]
+  },
+  "hender": {
+   "source": "tinn-prio",
+   "statement": "Kommunen skriver at den kan mangle folk lenge før den mangler penger.",
+   "quotes": [
+    "Tinn kommune vil kunne mangle hender og nødvendig kompetanse lenge før kommunen mangler penger."
+   ]
+  },
+  "overtid": {
+   "source": "tinn-hms",
+   "statement": "Overtiden fram til og med april 2026 var om lag en tredel høyere enn i 2025. Levekår sto for om lag fire femdeler.",
+   "quotes": [
+    "Totalt er det registrert 7 059,98 timer, som er om lag 33 prosent høyere enn i 2025 og 21 prosent høyere enn i 2024.",
+    "Det er særlig tjenesteområdet Levekår som driver utviklingen, og området står for om lag 82 prosent av samlet overtid."
+   ]
+  },
+  "sprekk": {
+   "source": "tinn-t1",
+   "statement": "Etter første tertial 2026 ventet tjenesteområdene et merforbruk på over sytten millioner kroner for året. Sentrale poster ventet et overskudd på over ti millioner.",
+   "quotes": [
+    "Det rapporteres om et positivt avvik på ca. 10,7 mill. kr på sentrale inntekter/ utgifter . Tjenesteområdene rapporter et negativt avvik på kr 17,4 mill. kr",
+    "Rapportene gjelder prognose ved årets slutt."
+   ]
+  },
+  "selvkost": {
+   "source": "tinn-selv",
+   "statement": "Investeringene i kommunal infrastruktur må dekkes av innbyggerne gjennom høyere kommunale avgifter.",
+   "quotes": [
+    "Dette er en naturlig følge av de store investeringene kommunen skal gjennomføre i kommunal infrastruktur. Kostnadene må dekkes av innbyggerne gjennom økte kommunale avgifter."
+   ]
+  },
+  "byggtid": {
+   "source": "tinn-inv",
+   "statement": "Lite av pengene til helse- og omsorgsbygget er ført opp i 2027. Det meste kommer fra 2028.",
+   "quotes": [
+    "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30",
+    "Sprettoppvindu | 15 000 | 250 000 | 350 000 | 225 000 | 840 000"
+   ]
+  }
+ },
+ "own_sources": {
+  "tinn-levek": {
+   "publisher": "Tinn kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: Levekår",
+   "url": "https://pub.framsikt.net/2027/tinn/bm-2027-handlings-og_okonomiplan_2027-2030#/budsa/orgstructuremain/3",
+   "read_on": "2026-12-30"
+  },
+  "tinn-oppv": {
+   "publisher": "Tinn kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: Oppvekst, inkludering og kultur",
+   "url": "https://pub.framsikt.net/2027/tinn/bm-2027-handlings-og_okonomiplan_2027-2030#/budsa/orgstructuremain/2",
+   "read_on": "2026-12-30"
+  },
+  "tinn-inv": {
+   "publisher": "Tinn kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: Investeringer",
+   "url": "https://pub.framsikt.net/2027/tinn/bm-2027-handlings-og_okonomiplan_2027-2030#/generic/summary/investmentplan",
+   "read_on": "2026-12-30"
+  },
+  "tinn-selv": {
+   "publisher": "Tinn kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: Selvkostområdet",
+   "url": "https://pub.framsikt.net/2027/tinn/bm-2027-handlings-og_okonomiplan_2027-2030#/generic/summary/7f894414-8af6-4079-be3c-fa7715b0622b-cn",
+   "read_on": "2026-12-30"
+  },
+  "tinn-utv": {
+   "publisher": "Tinn kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: Økonomisk utvikling i planperioden",
+   "url": "https://pub.framsikt.net/2027/tinn/bm-2027-handlings-og_okonomiplan_2027-2030#/generic/summary/prfrev",
+   "read_on": "2026-12-30"
+  },
+  "tinn-innl": {
+   "publisher": "Tinn kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: Innledning",
+   "url": "https://pub.framsikt.net/2027/tinn/bm-2027-handlings-og_okonomiplan_2027-2030#/generic/summary/introduction/19fae86d-c114-4483-b10c-9dabc5a3b640-cn",
+   "read_on": "2026-12-30"
+  },
+  "tinn-kort": {
+   "publisher": "Tinn kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: Sammendrag",
+   "url": "https://pub.framsikt.net/2027/tinn/bm-2027-handlings-og_okonomiplan_2027-2030#/generic/summary/introduction/edc97492-5922-401e-8840-c5a5ebaf2849-cn",
+   "read_on": "2026-12-30"
+  },
+  "tinn-prio": {
+   "publisher": "Tinn kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: Prioriteringer",
+   "url": "https://pub.framsikt.net/2027/tinn/bm-2027-handlings-og_okonomiplan_2027-2030#/generic/summary/introduction/68832bae-de18-464b-8de2-847344b482d0-cn",
+   "read_on": "2026-12-30"
+  },
+  "tinn-tall": {
+   "publisher": "Tinn kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: Hovedtallene",
+   "url": "https://pub.framsikt.net/2027/tinn/bm-2027-handlings-og_okonomiplan_2027-2030#/generic/summary/budsum",
+   "read_on": "2026-12-30"
+  },
+  "tinn-t1": {
+   "publisher": "Tinn kommune",
+   "title": "Rapport for første tertial 2026: Sammendrag",
+   "url": "https://pub.framsikt.net/2026/tinn/mr-202604-1_tertial26#/generic/summary/introduction/46b658df-bfb0-4338-ac43-8c85606e4c19-cn",
+   "read_on": "2026-12-30"
+  },
+  "tinn-hms": {
+   "publisher": "Tinn kommune",
+   "title": "Rapport for første tertial 2026: Sykefravær og HMS",
+   "url": "https://pub.framsikt.net/2026/tinn/mr-202604-1_tertial26#/generic/summary/c2b2c692-4f80-44f1-ad43-204b47261ce7-cn",
+   "read_on": "2026-12-30"
+  }
+ }
+}

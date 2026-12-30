@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "written_on": "2026-12-30",
  "generated_by": {
   "model": "Claude Opus",
@@ -36,7 +36,7 @@
   },
   {
    "kind": "analyse",
-   "text": "Dere må velge hvor de varige innsparingene skal tas, og avklare hva som skal bygges på Bjervatun. Kommunedirektøren skrev at fondet ikke når kommunens egne mål i hele planperioden.",
+   "text": "Dere må velge hvor de varige innsparingene skal tas. Kommunedirektøren skrev at det ikke var valgt hva som skal bygges på Bjervatun, og at fondet ikke når kommunens egne mål i hele planperioden.",
    "facts": [
     "omst",
     "bjalt",
@@ -59,15 +59,14 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Flere rammekutt i planen er ikke fordelt på tiltak. Valgene er altså utsatt, ikke tatt.",
+    "text": "Flere rammekutt i planen er ikke fordelt på tiltak.",
     "facts": [
-     "ukonkret",
-     "omst"
+     "ukonkret"
     ]
    }
   },
   {
-   "title": "Dagsentrene stenger én dag i uken",
+   "title": "To dagtilbud stenger én dag i uken",
    "when": "2027",
    "status": "vedtatt",
    "until": null,
@@ -108,6 +107,27 @@
    }
   },
   {
+   "title": "Staten skal lage plan for Fensfeltet",
+   "when": "Mål om vedtak innen 2028",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Nærings- og fiskeridepartementet skal fremme forslag til områdeplan for en mineralpark på Fensfeltet. Kommunen skriver at den er ventet å bistå.",
+    "facts": [
+     "fen"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunen vil ha med samfunnsutvikling og statlig betaling for følgene i kommunen. Økonomiplanen regner ikke med inntekter fra feltet.",
+    "facts": [
+     "fen",
+     "fenpenger"
+    ]
+   }
+  },
+  {
    "title": "Skal små kommuner slå seg sammen?",
    "when": "Høringsfrist 2. februar 2027",
    "status": "på høring",
@@ -142,9 +162,9 @@
    ]
   },
   {
-   "title": "Midlertidige penger gjorde 2026 bedre enn driften",
+   "title": "Midlertidige forhold bedrer resultatet for 2026",
    "kind": "analyse",
-   "text": "Tjenestene lå an til et merforbruk på om lag tolv millioner kroner i 2026. Høyere kraftinntekter enn budsjettert, et forsikringsoppgjør og utsatte lån dempet virkningen. Netto driftsresultat var under null også i 2024, med {key:net_operating_result:2024} prosent. Fra 2028 regner planen med mindre vertskommunetilskudd, og integreringstilskuddet faller.",
+   "text": "Tjenestene lå an til et merforbruk på om lag tolv millioner kroner i 2026. Høyere kraftinntekter enn budsjettert, et forsikringsoppgjør og utsatte lån dempet virkningen. Netto driftsresultat var under null i 2024, med {key:net_operating_result:2024} prosent. Fra 2028 regner planen med mindre vertskommunetilskudd, og integreringstilskuddet faller.",
    "facts": [
     "merf",
     "hvpu",
@@ -153,11 +173,12 @@
    ]
   },
   {
-   "title": "Skolekuttet bygger på færre elever, men SSB venter liten nedgang",
+   "title": "Skolene får lavere ramme, men to tiårige skoler har førsteprioritet",
    "kind": "analyse",
-   "text": "Skolene får mindre penger fordi kommunen venter færre elever. SSB venter {pop:6-15:2030} innbyggere fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. Kommunestyret vil samtidig prioritere tiårig skole både i Lunde og på Ulefoss. Da blir det vanskeligere å spare på færre skoler.",
+   "text": "Kommunen trekker ned skolenes ramme og begrunner det med færre elever. I 2027 legger kommunestyret samtidig til én million kroner til læremidler og praktisk skole. SSB venter {pop:6-15:2030} innbyggere fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. Kommunestyret vil prioritere tiårig skole både i Lunde og på Ulefoss. Da blir det vanskeligere å spare på færre skoler.",
    "facts": [
     "skolekutt",
+    "laere",
     "skolepri",
     "pop:6-15:2026",
     "pop:6-15:2030"
@@ -233,11 +254,12 @@
     },
     {
      "field": "Omsorg",
-     "title": "Behold sykehjemsplassene til de nye boligene virker",
-     "gives": "Kan gi færre døgn å betale for på sykehuset.",
-     "costs": "Sparingen ved sykehjemmet kommer senere.",
+     "title": "Sammenlign alternativene på nytt før byggingen starter",
+     "gives": "Kan vise om en annen løsning tåler høyere rente bedre.",
+     "costs": "Tar det lengre tid, kan utgiftene til sykehusdøgn vare lenger.",
      "facts": [
-      "plasser",
+      "bjalt",
+      "rente",
       "over"
      ]
     },
@@ -385,14 +407,6 @@
     "Rammekuttet er innarbeidet i økonomiplanen, men er foreløpig ikke fordelt på konkrete tiltak."
    ]
   },
-  "plasser": {
-   "source": "helse",
-   "statement": "Kommunen har vedtatt å ta bort fem sykehjemsplasser til når nye Bjervatun åpner. Begge deler er utsatt i åtte måneder.",
-   "quotes": [
-    "ble det vedtatt å redusere med ytterligere 5 institusjonsplasser i 2028, da det ville være mulig med kapasitetsøkningen som vil følge helårseffekten av nye Bjervatun.",
-    "Ved en utsettelse på kapasitetsøkningen på 8 måneder, vil reduksjonen ved sykehjemmet utsettes"
-   ]
-  },
   "tekno": {
    "source": "helse",
    "statement": "Avtalen om velferdsteknologi går ut i 2027. Kommunen må inngå en ny for alarmer, sykesignal og annen trygghetsteknologi.",
@@ -418,7 +432,7 @@
   },
   "skolekutt": {
    "source": "opp",
-   "statement": "Skolene får mindre penger fordi kommunen venter færre elever. I tillegg er et rammekutt for oppvekst fra 2028 ikke fordelt på tiltak.",
+   "statement": "Skolenes ramme trekkes ned, og kommunen begrunner det med færre elever. I tillegg er et rammekutt for oppvekst fra 2028 ikke fordelt på tiltak.",
    "quotes": [
     "færre elever i grunnskolen gir grunnlag for en nedjustering av skolens budsjettramme.",
     "Rammekuttet er innarbeidet i økonomiplanen, men er foreløpig ikke fordelt på konkrete tiltak. For å realisere innsparingen må rammeområdet vurdere strukturelle og organisatoriske tilpasninger innenfor oppvekstområdet."
@@ -460,6 +474,31 @@
     "En kommunesammenslåing kan over tid gi mulighet for lavere kostnader gjennom en større kommuneorganisasjon",
     "Den faktiske økonomiske effekten av en kommunesammenslåing vil avhenge av hvilke kommuner som inngår",
     "Det er ikke lagt inn noen økonomisk effekt av kommunesammenslåing i økonomiplanen."
+   ]
+  },
+  "fen": {
+   "source": "sam",
+   "statement": "Nærings- og fiskeridepartementet skal fremme forslag til områdereguleringsplan for Fensfeltet mineralpark, med mål om vedtak innen 2028. Kommunen skal bistå og vil ha vekt på samfunnsutvikling og statlig finansiering av de kommunale konsekvensene.",
+   "quotes": [
+    "Nærings- og fiskeridepartementet skal fremme forslag til områdereguleringsplan for Fensfeltet mineralpark og Kommunal- og distriktsdepartementet er planmyndighet.",
+    "det legges opp til en rask planprosess med mål om vedtak innen 2028. Nome kommune er forventet å bistå regjeringen i arbeidet med planen som kunnskapsleverandør og premissgiver.",
+    "Fokus bør være på ringvirkninger, infrastruktur, lokalsamfunn, miljøhensyn og statlig finansiering av de kommunale konsekvensene."
+   ]
+  },
+  "fenpenger": {
+   "source": "utover",
+   "statement": "Økonomiplanen har ikke lagt inn noen økonomisk effekt av de større mulighetene kapitlet omtaler, blant dem mineralutvinning i Fensfeltet.",
+   "quotes": [
+    "Det er ikke lagt inn økonomisk effekt av disse i økonomiplanen",
+    "En eventuell mineralutvinning i Fensfeltet kan gi betydelige økonomiske ringvirkninger."
+   ]
+  },
+  "laere": {
+   "source": "opp",
+   "statement": "I det politiske vedtaket er én million kroner lagt til læremidler og praktisk skole i 2027, og ikke i årene etter.",
+   "quotes": [
+    "Beskrivelse tiltak Økonomiplan 2027 Økonomiplan 2028 Økonomiplan 2029 Økonomiplan 2030",
+    "Styrking av læremidler og praktisk skole Lenke åpnes i sprettoppvindu 1 000 0 0 0"
    ]
   }
  },

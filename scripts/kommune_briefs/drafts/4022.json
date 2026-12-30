@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "written_on": "2026-12-30",
  "generated_by": {
   "model": "Claude Opus",
@@ -82,7 +82,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Avdelingen skriver selv at tilbudet er i et grenseland for hva som er forsvarlig. Det bør dere få vurdert før kuttet høsten 2028.",
+    "text": "Avdelingen skriver selv at tilbudet er i et grenseland for hva som er forsvarlig. Det bør dere få vurdert før kuttene.",
     "facts": [
      "grense",
      "flyk"
@@ -104,7 +104,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Seljord har {pop:all:2026} innbyggere og starter en ny legevakt i samme måned som dere må gjøre høringssvaret ferdig.",
+    "text": "Seljord har {pop:all:2026} innbyggere. Den døgnåpne legevakten starter en måned før høringsfristen.",
     "facts": [
      "pop:all:2026",
      "lege",
@@ -115,9 +115,9 @@
  ],
  "patterns": [
   {
-   "title": "Det gode året 2027 varer ikke i planen",
+   "title": "Overskuddet i 2027 varer ikke i planen",
    "kind": "analyse",
-   "text": "Kommunedirektøren venter et resultat over kommunens mål i 2027, men under målet etterpå. Fondet blir om lag doblet i 2027. Kommunen venter at tilskuddene til flyktninger mer enn halveres til 2030, og at utbyttet faller. I november 2026 ble også prognosen for konsesjonskraft satt ned. I 2025 var fondet {key:free_reserve:2025} prosent av inntektene.",
+   "text": "Kommunedirektøren venter et resultat over kommunens mål i 2027, men under målet etterpå. I forslaget blir fondet om lag doblet i 2027. Kommunen venter at tilskuddene til flyktninger mer enn halveres til 2030, og at utbyttet faller. I november 2026 ble også prognosen for konsesjonskraft satt ned. I 2025 var fondet {key:free_reserve:2025} prosent av inntektene.",
    "facts": [
     "ndr",
     "fond",
@@ -129,16 +129,17 @@
   {
    "title": "Flere eldre, men ønsket om flere i hjemmetjenesten kom ikke med",
    "kind": "analyse",
-   "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Åpen omsorg ønsket flere ansatte fra 2028. Det er ikke med i kommunedirektørens forslag. De nye omsorgsboligene står i planen i 2029.",
+   "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Åpen omsorg ønsket flere ansatte fra 2028. Det er ikke med i kommunedirektørens forslag, men sykehjemmet får ett årsverk i 2027 og ett til i 2029. De nye omsorgsboligene står i planen i 2029.",
    "facts": [
     "pop:80+:2026",
     "pop:80+:2030",
     "utelatt",
-    "bygg"
+    "bygg",
+    "sykeh"
    ]
   },
   {
-   "title": "Legevakten hviler på valg andre skal ta",
+   "title": "Andre tar valg som påvirker legevakten",
    "kind": "analyse",
    "text": "Planen sparer penger fra 2028 hvis Hjartdal blir med. Samtidig er et forslag om å flytte legevakten til spesialisthelsetjenesten på høring.",
    "facts": [
@@ -154,11 +155,12 @@
    "when": "Når utredningen legges fram",
    "why": {
     "kind": "analyse",
-    "text": "SSB venter {pop:6-15:2030} innbyggere fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. Formannskapet vil ha en utredning i 2027.",
+    "text": "SSB venter {pop:6-15:2030} innbyggere fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. Formannskapet vil ha en utredning i 2027. Kommunen skriver at den nasjonale oppfølgingsordningen for skole viser utfordringer med læringsresultatene.",
     "facts": [
      "pop:6-15:2026",
      "pop:6-15:2030",
-     "barn"
+     "barn",
+     "laring"
     ]
    },
    "options": [
@@ -316,10 +318,11 @@
   },
   "flat": {
    "source": "fla",
-   "statement": "Flatdal oppvekstsenter er en liten enhet med ulemper av størrelsen. Skolen har elever på flere trinn i samme klasse.",
+   "statement": "Flatdal oppvekstsenter er en liten enhet med ulemper av størrelsen. Skolen har elever på flere trinn i samme klasse. Senteret har barnehage, skole og SFO samlet.",
    "quotes": [
     "Dette gir smådriftsulemper, særleg knytt til bemanning, spesialpedagogisk støtte, vikarbruk og drift.",
-    "Skulen har frå skuleåret 26/27 innført fådelt organisering"
+    "Skulen har frå skuleåret 26/27 innført fådelt organisering",
+    "Flatdal oppvekstsenter er ein kombinert barnehage, skule og SFO-eining som gjev barn og elevar eit samanhengande oppvekst- tilbod frå 2 til 12 år."
    ]
   },
   "flyk": {
@@ -398,6 +401,21 @@
     "det er ikkje lagt på prisvekst, tilbodsopninga frå anbodet var ikkje klart ved utsending av budsjettdokumenta.",
     "Tala frå juni 2026 er ikkje oppjustert med prisvekst."
    ]
+  },
+  "sykeh": {
+   "source": "institusjon",
+   "statement": "I forslaget får sykehjemmet, Nesbukti, ett årsverk mer fra 2027 og ett til fra 2029.",
+   "quotes": [
+    "auke grunnbemanninga med 1 årsverk helsefagarbeidar frå 2027 og ytterlegare 1 årsverk frå 2029",
+    "Auke grunnbemanning Institusjon Lenke åpnes i sprettoppvindu 770 770 1 540 1 540"
+   ]
+  },
+  "laring": {
+   "source": "oppvekst",
+   "statement": "Kommunen deltar i den nasjonale oppfølgingsordningen for skole. Den skriver at det viser utfordringer med læringsresultat og kvalitetsutvikling.",
+   "quotes": [
+    "Deltaking i den nasjonale oppfølgingsordninga for skule viser at kommunen har utfordringar knytte til læringsresultat og kvalitetsutvikling."
+   ]
   }
  },
  "own_sources": {
@@ -471,6 +489,18 @@
    "publisher": "Seljord kommune",
    "title": "Forslag til budsjett og økonomiplan 2027–2030, helseavdelingen",
    "url": "https://pub.framsikt.net/2027/seljord/bm-2027-budsjett_2027_2030#/generic/orgstructuremain/3/3c",
+   "read_on": "2026-12-30"
+  },
+  "institusjon": {
+   "publisher": "Seljord kommune",
+   "title": "Forslag til budsjett og økonomiplan 2027–2030, institusjon",
+   "url": "https://pub.framsikt.net/2027/seljord/bm-2027-budsjett_2027_2030#/generic/orgstructuremain/3/3f",
+   "read_on": "2026-12-30"
+  },
+  "oppvekst": {
+   "publisher": "Seljord kommune",
+   "title": "Forslag til budsjett og økonomiplan 2027–2030, oppvekst",
+   "url": "https://pub.framsikt.net/2027/seljord/bm-2027-budsjett_2027_2030#/budsa/orgstructuremain/2",
    "read_on": "2026-12-30"
   }
  }

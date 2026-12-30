@@ -1,0 +1,379 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "formannskapets framlegg til budsjett for 2027 og økonomiplan til 2030",
+  "dated": null
+ },
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Framlegget bruker det meste av Nissedals disposisjonsfond i 2029 og 2030.",
+  "facts": [
+   "fond"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Vi har ikke lest kommunestyrets budsjettvedtak. Vi bygger på formannskapets framlegg til budsjett og økonomiplan.",
+   "facts": [
+    "framlegg"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, var {key:net_operating_result:2025} prosent i 2025 og {key:net_operating_result:2024} i 2024. Disposisjonsfondet var {key:free_reserve:2025} prosent av inntektene i 2025. I landet var det {land:free_reserve:2025}.",
+   "facts": [
+    "key:net_operating_result:2024",
+    "key:net_operating_result:2025",
+    "key:free_reserve:2025",
+    "land:free_reserve:2025"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Planen mangler dekning for åtte til ni millioner kroner fra og med 2029. Fondet skal fylles opp til utgangen av 2027 og er brukt ned til om lag en tredel ved utgangen av 2030.",
+   "facts": [
+    "mangel",
+    "fond"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "I 2027 må dere finne tiltak som varer, før kraftinntekten faller og omsorgssenteret skal bygges ut.",
+   "facts": [
+    "kraft",
+    "bygg",
+    "utval"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Kraftinntekten ventes å nå toppen",
+   "when": "2027, så lavere til 2030",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Konsesjonskraftstyret venter at inntekten når en topp i 2027 og så faller hvert år til 2030.",
+    "facts": [
+     "kraft"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Et godt år i 2027 kan skjule at driften er for dyr for årene etter. Planen mangler dekning fra 2029.",
+    "facts": [
+     "kraft",
+     "mangel"
+    ]
+   }
+  },
+  {
+   "title": "Slutt på SFO på Felle og Fjone",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Formannskapet foreslo å avslutte SFO på Felle og Fjone og sette av penger til skyss for Felle. Framlegget kutter også ett årsverk som pedagogisk konsulent.",
+    "facts": [
+     "framlegg",
+     "sfo-kutt",
+     "stilling"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Stortinget vedtok i desember 2026 mer penger, som skal gå til gratis SFO på fjerde trinn fra 1. august. Barna på Felle og Fjone må ha en SFO å dra til for å få nytte av det.",
+    "facts": [
+     "sfo",
+     "sfo-vedtak",
+     "sfo-kutt"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Utvalget bak NOU 2026: 12 mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg. Det anbefaler også å flytte legevakten til spesialisthelsetjenesten.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Nissedal har {pop:all:2026} innbyggere og planlegger å bygge ut omsorgssenteret i 2029 og 2030. Hva vil dere svare i høringen?",
+    "facts": [
+     "pop:all:2026",
+     "bygg",
+     "nou12",
+     "nou-frist"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Færre pasienter nå, men SSB venter flere eldre",
+   "kind": "analyse",
+   "text": "Budsjettet for 2027 er satt ned med virkningen av færre pasienter på institusjonen. SSB venter samtidig {pop:80+:2030} innbyggere på 80 år og eldre i 2030 og {pop:80+:2040} i 2040, mot {pop:80+:2026} i 2026. Omsorgssenteret har tolv langtidsplasser.",
+   "facts": [
+    "farre",
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "pop:80+:2040",
+    "plass"
+   ]
+  },
+  {
+   "title": "Renter tar mer når utbyggingen nærmer seg",
+   "kind": "analyse",
+   "text": "Netto lånegjeld var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet. Renteutgiftene er satt fem millioner kroner høyere i 2027 enn i det opprinnelige budsjettet for 2026. De store byggene er ført opp i 2029 og 2030, da planen også mangler dekning.",
+   "facts": [
+    "key:net_loan_debt:2025",
+    "land:net_loan_debt:2025",
+    "renter",
+    "bygg",
+    "mangel"
+   ]
+  },
+  {
+   "title": "Flere trenger hjelp, men ikke flere til å gi den",
+   "kind": "analyse",
+   "text": "Hvis SSBs framskriving slår til og beløpet per innbygger i hver aldersgruppe er som i dag, trenger omsorgen {omsorg:add:2030} mer i 2030. SSB venter {pop:19-66:2040} innbyggere fra 19 til 66 år i 2040, mot {pop:19-66:2026} i 2026. Framlegget øker også rammen til habilitering med over seks millioner kroner i 2027.",
+   "facts": [
+    "omsorg:add:2030",
+    "pop:19-66:2026",
+    "pop:19-66:2040",
+    "habil"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan skal dere dekke det som mangler fra 2029?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Et utvalg skal i 2027 legge fram en plan for økonomien fram mot 2035. Uten nye tiltak er det fondet som tar støyten i 2029 og 2030.",
+    "facts": [
+     "utval",
+     "fond",
+     "mangel"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Sett av mer av kraftinntekten i toppåret",
+     "gives": "Kan gi et større fond når inntekten faller.",
+     "costs": "Tjenestene må klare seg med mindre alt i 2027.",
+     "facts": [
+      "kraft",
+      "fond"
+     ]
+    },
+    {
+     "field": "Skatt",
+     "title": "Øk eiendomsskatten på boliger og hytter litt hvert år",
+     "gives": "Kan gi en inntekt som er lettere å forutsi enn kraft.",
+     "costs": "De som eier bolig eller hytte, betaler mer, også de med lav inntekt.",
+     "facts": [
+      "skatt"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Del flere fagstillinger med nabokommunene",
+     "gives": "Kan gi lavere utgifter og sterkere fagmiljøer.",
+     "costs": "Dere får mindre styring, og noen ansatte kan få lengre arbeidsvei.",
+     "facts": [
+      "mangel"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal dere møte behovet for omsorg før 2030?",
+   "when": "2027 og 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "De nye boligene er ført opp i 2029 og pasientrommene i 2030. SSB venter at de på 80 år og eldre øker med {diff:80+:2026:2030} fra 2026 til 2030.",
+    "facts": [
+     "bygg",
+     "diff:80+:2026:2030"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Bygg omsorgsboligene først og vent med pasientrommene",
+     "gives": "Kan gi mindre lån og tid til å se hvor stort behovet blir.",
+     "costs": "Det kan bli for få plasser til dem som trenger mest hjelp.",
+     "facts": [
+      "bygg",
+      "plass"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Ta i bruk trygghetssensorer og digitalt tilsyn i hjemmene",
+     "gives": "Kan la flere bo hjemme lenger og spare kjøring om natten.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "tek"
+     ]
+    },
+    {
+     "field": "Forebygging",
+     "title": "Styrk trening og tilpasning av boliger",
+     "gives": "Kan hindre fall og utsette behovet for plass på omsorgssenteret.",
+     "costs": "Koster penger nå, mens nytten kommer senere og er vanskelig å måle.",
+     "facts": [
+      "forebygg"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke lest kommunestyrets vedtak om budsjettet for 2027. Kuttene og rammene kan være endret der.",
+  "Kommunens nettsted brøt forbindelsen da vi ba om siden for de politiske utvalgene. Den er ikke lest.",
+  "Rammetilskuddet til Nissedal ble noe høyere etter Stortingets vedtak enn i statens forslag. Vi vet ikke om budsjettet er rettet."
+ ],
+ "own_facts": {
+  "framlegg": {
+   "source": "ni-plan",
+   "statement": "Dokumentet er formannskapets framlegg til budsjett, økonomiplan og handlingsprogram for 2027 til 2030.",
+   "quotes": [
+    "Budsjett, økonomiplan og handlingsprogram\n               2027 – 2030\n\n       Formannskapet sitt framlegg"
+   ]
+  },
+  "fond": {
+   "source": "ni-plan",
+   "statement": "Disposisjonsfondet skal være tjue millioner kroner ved utgangen av 2027 og 2028. Ved utgangen av 2030 er det om lag en tredel av det.",
+   "quotes": [
+    "2.10.3 Utvikling disposisjonsfond «felles buffer»\n            31.12.25     31.12.26     31.12.27           31.12.28    31.12.29        31.12.30",
+    "Saldo:     7,08 mill.   16,0 mill.   20 mill.           20 mill.    13,8 mill.       7,2 mill."
+   ]
+  },
+  "mangel": {
+   "source": "ni-plan",
+   "statement": "Planen mangler dekning for åtte til ni millioner kroner fra og med 2029.",
+   "quotes": [
+    "Økonomiplanen syner manglande finansiering i storleik 8-9 millionar frå og med året 2029."
+   ]
+  },
+  "kraft": {
+   "source": "ni-plan",
+   "statement": "Inntekten fra konsesjonskraft ventes å nå en topp i 2027 og så falle hvert år til 2030.",
+   "quotes": [
+    "Prognoser frå\nKonsesjonskraftstyret syner ein «topp» i 2027 på 24,1 million, og deretter ein årleg reduksjon til 17.3\nmillion i 2030."
+   ]
+  },
+  "utval": {
+   "source": "ni-plan",
+   "statement": "Et utvalg med ledere, tillitsvalgte og politikere skal i 2027 legge fram en plan for en bærekraftig økonomi fram mot 2035.",
+   "quotes": [
+    "I løpet av 2027 skal eit adhoc-utval med leiarar,\n         tillitsvalde og politiske representantar legge fram ein tiltaksplan for korleis kommunen skal\n         sikre ein berekraftig kommuneøkonomi fram mot år 2035."
+   ]
+  },
+  "renter": {
+   "source": "ni-plan",
+   "statement": "Renteutgiftene er satt fem millioner kroner høyere i 2027 enn i det opprinnelige budsjettet for 2026.",
+   "quotes": [
+    "Renteutgiftene er budsjettert til 30 millionar, som er opp med 5 millionar samanlikna med\nopprinneleg budsjett 2026."
+   ]
+  },
+  "bygg": {
+   "source": "ni-plan",
+   "statement": "Fire omsorgsboliger ved Nissedal omsorgssenter er ført opp i 2029 og flere pasientrom i 2030.",
+   "quotes": [
+    "4 omsorgsbustader ved NOS                                                                                        23 750 000",
+    "Ombygging NOS (fase 2) - fleire pasientrom                                                                                         62 345 000",
+    "Tal i 2027-kroner (inkl. ev. mva)                                                2027               2028                2029              2030"
+   ]
+  },
+  "plass": {
+   "source": "ni-plan",
+   "statement": "Nissedal omsorgssenter har tolv langtidsplasser.",
+   "quotes": [
+    "Nissedal Omsorgssenter (NOS) er kommunens tilbod til innbyggarane når det gjeld\ninstitusjonstenester. NOS har 12 langtidsplassar."
+   ]
+  },
+  "farre": {
+   "source": "ni-plan",
+   "statement": "Rammen for 2027 er satt ned med virkningen av færre pasienter på institusjonen.",
+   "quotes": [
+    "Frå 2.tertial: Effekt av færre pasientar på institusjonen              -1 800 000"
+   ]
+  },
+  "habil": {
+   "source": "ni-plan",
+   "statement": "Rammen for 2027 er satt opp med over seks millioner kroner til habilitering.",
+   "quotes": [
+    "Frå 2.tertial: Auka ressursinnsats habilitering-nye berekningar         6 185 000"
+   ]
+  },
+  "sfo-kutt": {
+   "source": "ni-plan",
+   "statement": "Framlegget avslutter SFO på Felle og Fjone og setter av penger til skyss for Felle.",
+   "quotes": [
+    "Oppvekst og kultur - endring av ramme frå 2026 til 2027:",
+    "Avslutte Sfo på Felle og Fjone                                                           -740 000",
+    "Skyssordning sfo Felle                                                                    234 000"
+   ]
+  },
+  "stilling": {
+   "source": "ni-plan",
+   "statement": "Framlegget kutter ett årsverk som pedagogisk konsulent og nær ett årsverk i barnehagene på Fjone og Felle.",
+   "quotes": [
+    "Redusere 1 årsverk som pedagogisk konsulent                                              -930 000",
+    "Redusere 0,9 årsverk på Fjone og Felle barnehage pga lågare barnetall frå 01.01.         -550 000"
+   ]
+  },
+  "tek": {
+   "source": "ni-plan",
+   "statement": "Velferdsteknologi skal bli en del av hjemmetjenestene.",
+   "quotes": [
+    "Velferdsteknologi skal bli ein integrert del av heimetenestene."
+   ]
+  },
+  "skatt": {
+   "source": "ni-plan",
+   "statement": "Satsen for eiendomsskatt på boliger og fritidsboliger går opp i 2027. Høyeste lovlige sats er mer enn dobbelt så høy.",
+   "quotes": [
+    "Staten har og bestemt at høgaste promille for hus/fritidsbustader er 4‰.",
+    "For bustader og\nfritidsbustader vart det vedteke ein skattesats på 1,23‰ .",
+    "Dette inneber ein skattesats på 1,40 promille."
+   ]
+  },
+  "forebygg": {
+   "source": "ni-plan",
+   "statement": "Kommunen vil kartlegge fallrisiko og tilpasse boligen for alle brukere med omfattende tjenester.",
+   "quotes": [
+    "Systematisk kartlegging av fallrisiko og bustadtilpassing for alle brukarar med omfattande\n          tenester."
+   ]
+  }
+ },
+ "own_sources": {
+  "ni-plan": {
+   "publisher": "Nissedal kommune",
+   "title": "Budsjett, økonomiplan og handlingsprogram 2027–2030, formannskapets framlegg",
+   "url": "https://www.nissedal.kommune.no/download/18.104185eb1a23a569354fa/1796289342320/Formannskapet%20sitt%20framlegg%20til%20budsjett%20%202027-2030.pdf",
+   "read_on": "2026-12-30"
+  }
+ }
+}

@@ -1,0 +1,376 @@
+{
+ "state": "unread",
+ "rests_on": "older",
+ "council_unread": {
+  "read": "kommunedirektørens framlegg til budsjett for 2025",
+  "dated": "2024-10-29"
+ },
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Kviteseid har lite i reserve når døgnåpen legevakt med Seljord starter 1. januar 2027.",
+  "facts": [
+   "key:free_reserve:2025",
+   "land:free_reserve:2025",
+   "vakt"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Vi har ikke fått lest kommunens budsjett for 2027. Det nyeste vi har lest fra kommunen selv, er kommunedirektørens framlegg til budsjett for 2025.",
+   "facts": [
+    "gammelt"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Disposisjonsfondet var {key:free_reserve:2025} prosent av inntektene i 2025, mot {key:free_reserve:2023} i 2023. I landet var det {land:free_reserve:2025}. Netto lånegjeld var lavere enn i landet.",
+   "facts": [
+    "key:free_reserve:2023",
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "key:net_loan_debt:2025",
+    "land:net_loan_debt:2025"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, var {key:net_operating_result:2025} prosent i 2025. Året før var det {key:net_operating_result:2024}.",
+   "facts": [
+    "key:net_operating_result:2024",
+    "key:net_operating_result:2025"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "I 2027 må dere velge hvordan fondet skal bygges opp, og hvor stort tilbygget til omsorgssenteret skal være.",
+   "facts": [
+    "key:free_reserve:2025",
+    "tilbygg"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Legevakten blir døgnåpen",
+   "when": "Fra 1. januar 2027",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Seljord og Kviteseid får døgnåpen legevakt sammen. Seljord skriver at utgifter var utelatt eller satt for lavt i saken kommunestyret fikk i 2025.",
+    "facts": [
+     "vakt",
+     "vaktdyr"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Seljord regner med å dekke snaut to tredeler av kostnaden i 2027. Resten må da falle på Kviteseid. Blir Hjartdal med fra 2028, venter Seljord at Kviteseid får lavere utgifter.",
+    "facts": [
+     "vaktdyr",
+     "hjartdal"
+    ]
+   }
+  },
+  {
+   "title": "Tilbygg til Kviteseid omsorgssenter",
+   "when": "Planlegges til mai 2027",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen skal utvide omsorgssenteret med et tilbygg. Den sammenligner arealer og materialer for å finne en løsning med lavt energibruk og lite vedlikehold.",
+    "facts": [
+     "tilbygg"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Valgene som gjøres fram til mai 2027, kan påvirke driftsutgiftene i mange år. Vi har ikke lest hva bygget vil koste.",
+    "facts": [
+     "tilbygg"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Utvalget bak NOU 2026: 12 mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg. Det anbefaler også å flytte legevakten til spesialisthelsetjenesten.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kviteseid har {pop:all:2026} innbyggere. Høringsfristen kommer en måned etter at dere og Seljord starter døgnåpen legevakt. Hva vil dere svare?",
+    "facts": [
+     "pop:all:2026",
+     "vakt",
+     "nou12",
+     "nou-frist"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Resultatet i 2025 lå under nivået fondet trengte",
+   "kind": "analyse",
+   "text": "Kommunedirektøren skrev høsten 2024 at netto driftsresultat minst måtte nå anbefalt nivå for å bygge opp fondet. Framlegget for 2025 brukte av fondet for å gå i balanse. SSBs tall viser at resultatet for 2025 ble {key:net_operating_result:2025} prosent, under det nivået.",
+   "facts": [
+    "maal",
+    "saldert",
+    "key:net_operating_result:2025"
+   ]
+  },
+  {
+   "title": "Flere eldre mens færre kan arbeide",
+   "kind": "analyse",
+   "text": "SSB venter {pop:80+:2040} innbyggere på 80 år og eldre i 2040, mot {pop:80+:2026} i 2026. Tallet på innbyggere fra 19 til 66 år ventes å synke med {diff:19-66:2026:2040}. Et tilbygg gir plass, men ikke flere til å arbeide der.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2040",
+    "diff:19-66:2026:2040",
+    "tilbygg"
+   ]
+  },
+  {
+   "title": "Penger fra kraftlaget, men lite innsyn",
+   "kind": "analyse",
+   "text": "Utbytte fra Vest-Telemark kraftlag har gitt kommunen rekordinntekter, skrev kommunedirektøren i 2024. Revisjonen fant i 2025 at kommunestyret ikke har fått jevnlig informasjon om selskapene kommunen eier.",
+   "facts": [
+    "utbytte",
+    "eiere"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan skal dere bygge opp fondet?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Fondet falt fra {key:free_reserve:2023} til {key:free_reserve:2025} prosent av inntektene fra 2023 til 2025. Med et lite fond kan en uventet regning gå rett ut over tjenestene.",
+    "facts": [
+     "key:free_reserve:2023",
+     "key:free_reserve:2025"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Vedta et fast beløp til fondet hvert år",
+     "gives": "Kan gi trygghet mot renter og uventede utgifter.",
+     "costs": "Tjenestene får mindre å bruke de første årene.",
+     "facts": [
+      "maal",
+      "key:free_reserve:2025"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Del regnskap, lønn og arkiv med nabokommunene",
+     "gives": "Kan gi mindre sårbare fagmiljøer. En utredning fra 2025 anbefaler felles enheter i Vest-Telemark.",
+     "costs": "Arbeidsplasser kan flytte, og innsparingen kan ta tid.",
+     "facts": [
+      "felles"
+     ]
+    },
+    {
+     "field": "Eierskap",
+     "title": "La kommunestyret behandle selskapene hvert år",
+     "gives": "Kan gjøre det lettere å se hvor mye utbytte dere kan regne med.",
+     "costs": "Tar tid i kommunestyret og gir ikke penger i seg selv.",
+     "facts": [
+      "eiere",
+      "utbytte"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva slags omsorg skal tilbygget gi plass til?",
+   "when": "Før mai 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Både andelen på institusjon og andelen med hjemmetjenester er høyere enn i landet blant dem på 80 år og eldre. I 2024 planla kommunen boliger i Kviteseid, Morgedal og Vrådal. Nå planlegges et tilbygg til omsorgssenteret.",
+    "facts": [
+     "inst",
+     "hjemme",
+     "spredt",
+     "tilbygg"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Samle boligene ved omsorgssenteret",
+     "gives": "De ansatte kan bruke mindre tid på veien og hjelpe hverandre.",
+     "costs": "Eldre fra Morgedal og Vrådal kan måtte flytte lenger hjemmefra.",
+     "facts": [
+      "tilbygg",
+      "spredt"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Bruk digitalt tilsyn og elektroniske nøkler i hjemmene",
+     "gives": "Kan gi færre kjøreturer og la flere bo hjemme lenger. Kommunedirektøren foreslo elektroniske nøkkelbokser i 2025.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "nokkel"
+     ]
+    },
+    {
+     "field": "Personell",
+     "title": "Avklar bemanningen før bygget tegnes ferdig",
+     "gives": "Kan hindre at dere får rom uten nok ansatte.",
+     "costs": "Planen kan bli forsinket, og bygget kan bli mindre enn ønsket.",
+     "facts": [
+      "tilbygg",
+      "diff:19-66:2026:2040"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kommunens nettsted brøt forbindelsen da vi ba om budsjettet for 2027. Vi har ikke lest det, og heller ikke budsjettet for 2026.",
+  "Kommunedirektøren foreslo i 2024 eiendomsskatt i hele kommunen fra 2026. Vi vet ikke hva kommunestyret vedtok.",
+  "Kostnaden for legevakten er Seljords tall. Vi har ikke lest hva Kviteseid har satt av."
+ ],
+ "own_facts": {
+  "gammelt": {
+   "source": "kv-b25",
+   "statement": "Dette er kommunedirektørens framlegg til budsjett for 2025, datert 29. oktober 2024.",
+   "quotes": [
+    "Kommunedirektøren sitt budsjettframlegg vert presentert for kommunestyret 07.11.2024."
+   ]
+  },
+  "maal": {
+   "source": "kv-b25",
+   "statement": "Kommunedirektøren skrev høsten 2024 at netto driftsresultat minst måtte være på anbefalt nivå, og helst opp mot tre prosent, for å bygge opp disposisjonsfondet.",
+   "quotes": [
+    "For å få dette til må\nnettodriftsresultat som eit minimum vere på anbefalt nivå 1,75% men bør opp mot 3% skal\ndisposisjonsfondet byggast til ein slik størelese at vi kan dekke premieavvik, rentesjokk og\nuføresette utgifter som kjem på gjennom året og i tillegg skape eit politisk handlingsrom."
+   ]
+  },
+  "saldert": {
+   "source": "kv-b25",
+   "statement": "Framlegget til budsjett for 2025 brukte av disposisjonsfondet og av inntekter fra konsesjonskraft for å gå i balanse.",
+   "quotes": [
+    "Budsjettet for 2025 er saldert med bruk av det ordinære disposisjonsfond med kr 1 543 390,- og kr\n1 000 000,- frå inntekter frå sal av konsesjonskraft (fritt næringsfond)"
+   ]
+  },
+  "nokkel": {
+   "source": "kv-b25",
+   "statement": "Kommunedirektøren foreslo elektroniske nøkkelbokser til hjemmesykepleien i 2025.",
+   "quotes": [
+    "Kommunedirektøren foreslår at det vert kjøpt inn elektroniske nykelboksar til heimesjukepleia\nberekna til kr 300 000,-"
+   ]
+  },
+  "spredt": {
+   "source": "kv-b25",
+   "statement": "I 2024 var det planlagt omsorgsboliger og tilrettelagte boliger i Kviteseid, Morgedal og Vrådal.",
+   "quotes": [
+    "Det er i 2025 og vidare i økonomiplanen planlagt bygging av omsorgsbustadar/tilrettelagte bustadar i\nKviteseid, Morgedal og Vrådal."
+   ]
+  },
+  "vakt": {
+   "source": "sj-helse",
+   "statement": "Legevakten til Seljord og Kviteseid blir døgnåpen fra 1. januar 2027. Seljord skriver at alle stillinger er fylt.",
+   "quotes": [
+    "Seljord og Kviteseid interkommunale legevakt blir døgnopen teneste frå 01.01.2027.",
+    "Den nye interkommunale legevakta startar opp 1. januar 2027. Alle stillingar er fylte, og turnusen er utarbeidd."
+   ]
+  },
+  "vaktdyr": {
+   "source": "sj-helse",
+   "statement": "Legevakten blir dyrere enn i saken kommunestyret fikk i 2025. Seljord skriver at utgifter var utelatt eller satt for lavt.",
+   "quotes": [
+    "Legevakta hadde i kommunestyresaka i 2025 ei samla kostnadsramme på i overkant av kr 7,58 millionar kronar, kor kr 4,90 millionar kronar skulle tilfalle Seljord kommune. Fleire kostnadselement i grunnlaget for kommunestyresaka er utelat og eller sett for lågt.",
+    "Realbudsjettering i forkant av oppstart viser ei totalkostnad for døgnope legevakt for 2027 på kr 9,97 millionar, kor Seljord kommune må dekke kr 6,29 millionar."
+   ]
+  },
+  "hjartdal": {
+   "source": "sj-helse",
+   "statement": "Hjartdal kan bli med fra 2028. Seljord regner med at det gir Kviteseid lavere utgifter.",
+   "quotes": [
+    "Hjartdal kommune har gitt sterke signaler om å ville slutte seg til vertskommunesamarbeidet om interkommunal legevakt frå 2028.",
+    "Dette betyr ein reduksjon i kostnad frå 2028 for Kviteseid kommune på i overkant av kr 700 000, og for Seljord kommune på kr 1.2 millinoner."
+   ]
+  },
+  "tilbygg": {
+   "source": "md-klima",
+   "statement": "Kommunen skal bygge på Kviteseid omsorgssenter. Den regner på arealer og materialer fram til mai 2027.",
+   "quotes": [
+    "Kommunen skal utvide Kviteseid omsorgssenter med et tilbygg. Kommunen skal utføre LCC-analyser i forbindelse med ulike arealkonsepter og materialvalg for å finne den mest energi-optimale løsningen med tanke på drift, funksjonalitet og lavt fremtidig vedlikeholdsbehov.",
+    "Varighet av prosjekt:\n Mar 2026 - Mai 2027"
+   ]
+  },
+  "eiere": {
+   "source": "vt-eigar",
+   "statement": "Revisjonen fant i 2025 at kommunestyret ikke har fått jevnlig informasjon om selskapene kommunen eier.",
+   "quotes": [
+    "Kommunestyret ikkje har fått jamleg informasjon om selskapa kommunen eig."
+   ]
+  },
+  "utbytte": {
+   "source": "kv-b25",
+   "statement": "Kommunen eier del i Vest-Telemark kraftlag. Utbytte fra selskapet har gitt kommunen rekordinntekter.",
+   "quotes": [
+    "som vi eig 19% av, og sal av konsesjonskraft.",
+    "Utbyte frå Vest-Telemark kraftlag har ført til rekordinntekter for kommunen dei seinare åra."
+   ]
+  },
+  "felles": {
+   "source": "vt-samarbeid",
+   "statement": "En utredning fra 2025 anbefaler de seks kommunene i Vest-Telemark felles enheter for blant annet regnskap, lønn og arkiv.",
+   "quotes": [
+    "Vi anbefaler at kommunene etablerer felles enheter på de områdene som har størst gevinstpotensial og behov for kompetanse, kapasitet og likebehandling. Særlig peker\n regnskap, lønn, fakturahåndtering, administrativ HR, arkiv og dokumentsenter, vederlagsberegning og deler av kart- og oppmålingsområdet seg ut som egnede for formalisert\n samarbeid."
+   ]
+  }
+ },
+ "own_sources": {
+  "kv-b25": {
+   "publisher": "Kviteseid kommune",
+   "title": "Budsjett 2025 og økonomiplan 2026–2028, kommunedirektørens framlegg",
+   "url": "https://img6.custompublish.com/getfile.php/5366776.2636.jziispkkpz7nlt/Budsjett+2025+-+%C3%B8konomiplan+2026+-+2028.pdf?return=kviteseid.custompublish.com",
+   "read_on": "2026-12-30"
+  },
+  "sj-helse": {
+   "publisher": "Seljord kommune",
+   "title": "Forslag til budsjett 2027 og økonomiplan 2027–2030: Helseavdelinga",
+   "url": "https://pub.framsikt.net/2027/seljord/bm-2027-budsjett_2027_2030#/generic/orgstructuremain/3/3c",
+   "read_on": "2026-12-30"
+  },
+  "md-klima": {
+   "publisher": "Miljødirektoratet",
+   "title": "Klimasats: Nye omsorgsbustadar/dagsenter Kviteseid kommune",
+   "url": "https://www.miljodirektoratet.no/ansvarsomrader/klima/for-myndigheter/kutte-utslipp-av-klimagasser/klimasats/2026/nye-omsorgsbustadardagsenter-kviteseid-kommune/",
+   "read_on": "2026-12-30"
+  },
+  "vt-eigar": {
+   "publisher": "Vestfold og Telemark revisjon IKS",
+   "title": "Eigarstyring i Kviteseid kommune, eierskapskontroll 2025",
+   "url": "https://vetaks.no/wp-content/uploads/2025/09/VTR-rapport-Eigarstyring-i-Kviteseid-kommune.pdf",
+   "read_on": "2026-12-30"
+  },
+  "vt-samarbeid": {
+   "publisher": "PwC for kommunene i Vest-Telemark",
+   "title": "Forstudie av samarbeidsmuligheter for de seks Vest-Telemark-kommunene, 2025",
+   "url": "https://vest-telemark.no/download/18.75beba7e19ddcd76d8e8ee3/1779191518157/Forstudie.pdf",
+   "read_on": "2026-12-30"
+  }
+ }
+}
