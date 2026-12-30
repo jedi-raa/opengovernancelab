@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "council",
  "written_on": "2026-12-30",
  "generated_by": {
@@ -8,8 +8,9 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Bystyret har vedtatt en plan som ikke når bystyrets egne mål. Fra 2028 går gjelden over taket.",
+  "text": "Vedtatt plan når ikke bystyrets mål for drift og fond. Fra 2028 går gjelden over taket.",
   "facts": [
+   "b-vedtak",
    "b-maal",
    "b-brutt"
   ]
@@ -17,7 +18,7 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "Bystyret vedtok budsjettet 16. desember 2026. Driftsresultatet er det som er igjen når drift, renter og avdrag er betalt. I planen er både det og fondet under bystyrets mål hvert år fra 2027 til 2030.",
+   "text": "Bystyret vedtok budsjettet 16. desember 2026. Driftsresultatet er det som er igjen når drift, renter og avdrag er betalt. I planen er både det og disposisjonsfondet under bystyrets mål hvert år fra 2027 til 2030.",
    "facts": [
     "b-vedtak",
     "b-maal",
@@ -52,7 +53,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Bystyret la til grunn femti flyktninger i 2027. Byrådet foreslo fire ganger så mange i september. Bystyret åpnet også for oppsigelser når omplassering og frivillige løsninger er prøvd.",
+    "text": "Bystyret la til grunn femti flyktninger i 2027. Byrådet foreslo fire ganger så mange i september. Bystyret åpnet også for oppsigelser i tjenestene for flyktninger når omplassering og frivillige løsninger er prøvd.",
     "facts": [
      "b-flykt",
      "b-200",
@@ -61,7 +62,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Tilskuddet faller mer enn utgiftene. Det svekker budsjettet for 2027 med over tjue millioner kroner. Følgene for barnevern og bolig skal komme senere.",
+    "text": "Mot byrådets forslag faller tilskuddet mer enn utgiftene. Det svekker budsjettet for 2027 med over tjue millioner kroner. Følgene for barnevern og bolig skal komme senere.",
     "facts": [
      "b-flykt",
      "b-flykt3"
@@ -75,16 +76,17 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Midtbygda har hundre plasser. Byrådet vil fase ut små enheter i eldre bygg når nye sykehjem er ferdige. Endringene skal spare tretti millioner kroner i året fra 2029.",
+    "text": "Midtbygda har hundre plasser. Byrådet vil fase ut små enheter i eldre bygg når nye sykehjem er ferdige. Endringene skal spare tretti millioner kroner i året fra 2029. En større innsparing skal komme av forebygging og nye arbeidsmetoder.",
     "facts": [
      "b-midtbygda",
      "b-smaa",
-     "b-smaa2"
+     "b-smaa2",
+     "b-hjemme"
     ]
    },
    "here": {
     "kind": "analyse",
-    "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Byrådet venter at plassene vil dekke en mindre del av de eldste. Be om en liste over hvilke enheter som skal bort, og hvor mange plasser de har.",
+    "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Byrådet venter at plassene vil dekke en mindre del av de eldste.",
     "facts": [
      "pop:80+:2026",
      "pop:80+:2030",
@@ -94,7 +96,7 @@
    }
   },
   {
-   "title": "Trygghetsalarmen er gratis inntil videre",
+   "title": "Betalingen for trygghetsalarm er stanset inntil videre",
    "when": "Fram til revidert budsjett 2027",
    "status": "uavklart",
    "until": null,
@@ -107,7 +109,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Blir stansen varig, må pengene finnes et annet sted. Svaret er ventet i revidert budsjett 2027.",
+    "text": "Blir stansen varig, må pengene finnes et annet sted. Byrådet vil komme tilbake til følgene i revidert budsjett 2027.",
     "facts": [
      "b-alarm"
     ]
@@ -128,7 +130,7 @@
   {
    "title": "Planetaten skal spare, men planene tar lenger tid enn i landet",
    "kind": "analyse",
-   "text": "Bystyret kutter i Plan- og bygningsetaten og to andre etater. KI skal gi en del av gevinsten, og sakene skal ikke ta lengre tid. Men i 2025 brukte Bergen mer tid enn landet fra komplett planforslag til vedtak, og mer enn i 2024. Be den eksterne gjennomgangen dere har bestilt, måle tiden også.",
+   "text": "Bystyret kutter i Plan- og bygningsetaten og to andre etater. KI skal gi en del av gevinsten, og sakene skal ikke ta lengre tid. Men i 2025 brukte Bergen mer tid enn landet fra komplett planforslag til vedtak, og mer enn i 2024. Den eksterne gjennomgangen dere har bestilt, skal også se på saksbehandlingstiden.",
    "facts": [
     "b-ki",
     "b-omrade",
@@ -136,7 +138,7 @@
    ]
   },
   {
-   "title": "Vikarene skal bli færre mens fraværet stiger",
+   "title": "Vikarene skal bli færre, men fraværet har økt",
    "kind": "analyse",
    "text": "Bystyret regner med å spare mer på vikarer hvert år fram til 2030. Men sykefraværet i hjemmetjenesten og på sykehjemmene var høyere i de første fem månedene av 2026 enn i de samme månedene i 2025. De to etatene hadde også flere hundre ledige stillinger ved utgangen av 2025.",
    "facts": [
@@ -218,7 +220,7 @@
     },
     {
      "field": "Teknologi",
-     "title": "Ta i bruk digitalt tilsyn om natten, og mål hva det sparer",
+     "title": "Innfør digitalt tilsyn på flere sykehjem enn planen sier for 2027, og mål hva det sparer",
      "gives": "Kan gi mer ro for beboerne og færre runder for nattevaktene.",
      "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
      "facts": [
@@ -412,9 +414,11 @@
   },
   "b-tilsyn": {
    "source": "s-keldre",
-   "statement": "Digitalt tilsyn skal tas i bruk på sykehjem for å redusere behovet for helsepersonell, særlig om natten.",
+   "statement": "Digitalt tilsyn skal tas i bruk på sykehjem for å redusere behovet for helsepersonell, særlig om natten. Målet er ti sykehjem i 2027 og over tjue i 2030.",
    "quotes": [
-    "Digitalt tilsyn på sykehjem skal tas i bruk for å redusere behovet for helsepersonell særlig på natt, og for å gi økt trygghet for beboerne."
+    "Digitalt tilsyn på sykehjem skal tas i bruk for å redusere behovet for helsepersonell særlig på natt, og for å gi økt trygghet for beboerne.",
+    "Antall sykehjem som har tatt i bruk digitalt tilsyn | 0 | 3 | 10 | 21",
+    "Samfunnsmål | Operativt mål | Indikator | Siste måling 2025 | Forventet 2026 | Mål 2027 | Mål 2030"
    ]
   },
   "b-alarm": {
@@ -466,10 +470,11 @@
   },
   "b-omrade": {
    "source": "s-vedtak",
-   "statement": "Bystyret bestilte en ekstern gjennomgang av Plan- og bygningsetaten med mål om lavere gebyrer. Saken skal komme før budsjettet for 2028.",
+   "statement": "Bystyret bestilte en ekstern gjennomgang av Plan- og bygningsetaten med mål om lavere gebyrer. Den skal også se på saksbehandlingstiden. Saken skal komme før budsjettet for 2028.",
    "quotes": [
     "Bystyret ber byrådet bestille en ekstern områdegjennomgang av Plan- og bygningsetaten.",
-    "Bystyret ber byrådet legge frem en sak med anbefalinger og forslag til oppfølging i forkant av budsjettet for 2028."
+    "Bystyret ber byrådet legge frem en sak med anbefalinger og forslag til oppfølging i forkant av budsjettet for 2028.",
+    "Som en del av gjennomgangen skal det ses på hvordan de andre storbyene har organisert etatens ansvarsområder og tjenester, og hvordan Bergen ligger an når det gjelder ressursbruk, saksbehandlingstid og gebyrer."
    ]
   },
   "b-areal": {
@@ -484,6 +489,14 @@
    "statement": "Bystyret deler utbyggingen av Minde skole i trinn, i et enklere prosjekt.",
    "quotes": [
     "Sekkeposten økes for å kunne gjøre trinnvise tiltak på Minde skole, i et enklere prosjekt."
+   ]
+  },
+  "b-hjemme": {
+   "source": "s-keldre",
+   "statement": "Den største innsparingen i tjenester til eldre skal komme av forebygging og nye arbeidsmetoder, og den øker hvert år til 2030.",
+   "quotes": [
+    "Beskrivelse tiltak | Dokumentversjon | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Bo lenger hjemme - Effekt av forebyggende tiltak og nye arbeidsmetoderLenke åpnes i sprettoppvindu | Innstilling1 | -17 000 | -47 000 | -72 000 | -97 000"
    ]
   }
  },

@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "kommunedirektørens forslag til budsjett og økonomiplan",
@@ -12,11 +12,10 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Gjelden går over deres eget tak i 2030, og planen sier ikke hvor oppvekst skal spare.",
+  "text": "Forslaget gir gjeld over deres eget tak i 2030 og store innsparinger i oppvekst.",
   "facts": [
    "k-tak",
-   "k-kutt",
-   "k-prosess"
+   "k-kutt"
   ]
  },
  "summary": [
@@ -30,10 +29,11 @@
   },
   {
    "kind": "analyse",
-   "text": "Det gode året skyldtes ikke bare drift. Over halvparten av overskuddet tilsvarer gevinster på plasseringer. I forslaget er resultatet under kommunens eget mål i 2028 og 2029.",
+   "text": "Over halvparten av overskuddet i 2025 tilsvarer gevinster på plasseringer. I forslaget er resultatet under kommunens eget mål i 2028 og 2029. Kommunedirektøren skriver at gevinstene fra flere års innsparing går til dem som trenger mye hjelp.",
    "facts": [
     "k-gevinst",
-    "k-resultat"
+    "k-resultat",
+    "k-gevinstbruk"
    ]
   },
   {
@@ -54,7 +54,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "I kommunedirektørens forslag øker netto renter og avdrag med langt over halvparten fra 2026 til 2030. Gjelden er ventet å øke hvert år.",
+    "text": "I kommunedirektørens forslag øker netto renter og avdrag med over halvparten fra 2026 til 2030. Kommunedirektøren venter at gjelden øker hvert år.",
     "facts": [
      "k-finans",
      "k-tak"
@@ -84,7 +84,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Plassene trengs, men de må også bemannes.",
+    "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. De nye plassene må også bemannes.",
     "facts": [
      "pop:80+:2026",
      "pop:80+:2030",
@@ -107,7 +107,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Etne er i den nest minst sentrale klassen. SFO ved Enge skole har alt vokst mye. Regn ut hvor mange flere som kan komme, før dere setter opp bemanningen.",
+    "text": "Etne er i den nest minst sentrale klassen. SFO ved Enge skole har alt vokst mye.",
     "facts": [
      "tf",
      "k-sfo"
@@ -117,21 +117,20 @@
  ],
  "patterns": [
   {
-   "title": "Innsparingen i oppvekst står som salgsinntekt",
+   "title": "Er innsparingen i oppvekst fordelt?",
    "kind": "analyse",
-   "text": "SSB venter {diff:6-15:2026:2030} færre barn fra 6 til 15 år i 2030 enn i 2026. Forslaget sparer fem millioner kroner i 2029 og rundt åtte i 2030 på å tilpasse antall voksne til antall barn. Teksten sier ikke hvor. I en annen tabell står nær samme sum som salgsinntekter, mens lønn i skolene øker hvert år. Det kan bety at innsparingen ikke er fordelt.",
+   "text": "SSB venter {diff:6-15:2026:2030} færre barn fra 6 til 15 år i 2030 enn i 2026. Forslaget sparer fem millioner kroner i 2029 og rundt åtte i 2030 på å tilpasse antall voksne til antall barn. Teksten nevner ingen bestemte skoler eller stillinger. I en annen tabell står samme sum som salgsinntekter i 2030, og nær samme sum i 2029. Er den fordelt på skoler og barnehager?",
    "facts": [
     "diff:6-15:2026:2030",
     "k-kutt",
     "k-prosess",
-    "k-salg",
-    "k-lonn"
+    "k-salg"
    ]
   },
   {
-   "title": "Nye omsorgsboliger har byggekostnad, men ingen egen driftskostnad",
+   "title": "Nye omsorgsboliger har byggekostnad, men er driften regnet med?",
    "kind": "analyse",
-   "text": "Boligene skal ha ansatte hele døgnet. Likevel sier planen nei til at de gir følger for driften. Rammen til omsorg får et tillegg for flere eldre, men det regner med samme dekning som nå. For hver innbygger på 80 år og eldre venter SSB {per80:2040} innbyggere fra 19 til 66 år i 2040, mot {per80:2026} i 2026.",
+   "text": "Boligene skal ha ansatte hele døgnet. Investeringstabellen sier nei til følger for driften for alle prosjektene, også dette. Rammen til omsorg får et tillegg for flere eldre, men det regner med samme dekning som nå. For hver innbygger på 80 år og eldre venter SSB {per80:2040} innbyggere fra 19 til 66 år i 2040, mot {per80:2026} i 2026.",
    "facts": [
     "k-bolig",
     "k-demografi",
@@ -140,14 +139,15 @@
    ]
   },
   {
-   "title": "Avløpet henger etter, men planen for det kommer sist",
+   "title": "Avløpet henger etter landet, og hovedplanen kommer først i 2030",
    "kind": "analyse",
-   "text": "Flere enn i landet er knyttet til anlegg der rensekravet ikke er oppfylt, målt i andel av innbyggerne. Avløpsnettet fornyes også saktere enn i landet. Likevel er hovedplanen for avløp satt opp først i 2030. Strengere krav fra EU er på vei, men vi har ikke funnet en norsk frist.",
+   "text": "Flere enn i landet er knyttet til anlegg der rensekravet ikke er oppfylt, målt i andel av innbyggerne. Avløpsnettet fornyes også saktere enn i landet. Forslaget har penger til mer kapasitet på Osnes i 2027 og 2028, men hovedplanen for avløp er satt opp først i 2030. Strengere krav fra EU er på vei.",
    "facts": [
     "ikkerens",
     "ror",
     "k-avlopplan",
-    "avlop"
+    "avlop",
+    "k-osnes"
    ]
   }
  ],
@@ -157,7 +157,7 @@
    "when": "Før budsjettet for 2028",
    "why": {
     "kind": "analyse",
-    "text": "Omsorgsboligene og svømmehallen kommer tett, i 2029 og 2030. Da går gjelden over taket.",
+    "text": "Omsorgsboligene og svømmehallen kommer tett, i 2029 og 2030. I 2030 går gjelden over taket.",
     "facts": [
      "k-bolig",
      "k-basseng",
@@ -257,7 +257,7 @@
      "field": "Folkestyre",
      "title": "Svar at Etne vil bestå, og vis hvordan tjenestene skal bemannes",
      "gives": "Kan gi innbyggerne en tydelig plan å ta stilling til.",
-     "costs": "Dere må finne ansatte selv når færre er i arbeidsfør alder.",
+     "costs": "Dere må finne ansatte selv, og SSB venter færre innbyggere i arbeidsfør alder.",
      "facts": [
       "nou12",
       "pop:19-66:2026",
@@ -285,7 +285,7 @@
  "own_facts": {
   "k-finans": {
    "source": "s-tal",
-   "statement": "Netto renter og avdrag er ventet å øke fra 2026 til 2030, med langt over halvparten.",
+   "statement": "Netto renter og avdrag er ventet å øke fra 2026 til 2030, med over halvparten.",
    "quotes": [
     " | Rekneskap 2025 | Opph. bud. i fjor 2026 | Rev. bud. i fjor 2026 | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
     "Netto finansinntekter/finansutgifter | 16 581 | 29 079 | 27 019 | 37 224 | 39 123 | 40 071 | 44 899"
@@ -347,16 +347,9 @@
   },
   "k-salg": {
    "source": "s-over",
-   "statement": "I budsjettet for overordnet oppvekst står nær samme sum som salgsinntekter i 2029 og 2030. Der er det ingen salgsinntekter i 2027 og 2028.",
+   "statement": "I budsjettet for overordnet oppvekst står samme sum som salgsinntekter i 2030, og nær samme sum i 2029. Der er det ingen salgsinntekter i 2027 og 2028.",
    "quotes": [
     "Salgsinntekter | -4 | 0 | 0 | 0 | 0 | -5 659 | -8 100"
-   ]
-  },
-  "k-lonn": {
-   "source": "s-skule",
-   "statement": "Budsjettet for lønn i skolene øker hvert år fra 2027 til 2030.",
-   "quotes": [
-    "Lønn | 74 167 | 76 236 | 78 426 | 78 979 | 79 183 | 80 168 | 81 235"
    ]
   },
   "k-skoler": {
@@ -384,7 +377,7 @@
   },
   "k-bolig": {
    "source": "s-inv",
-   "statement": "Planen har nye omsorgsboliger med døgnbemanning i Etne sentrum, for over åtti millioner kroner. Nesten alt faller i 2029 og 2030. Kolonnen for driftskonsekvens sier nei.",
+   "statement": "Planen har nye omsorgsboliger med døgnbemanning i Etne sentrum, for over åtti millioner kroner. Nesten alt faller i 2029 og 2030. Kolonnen for driftskonsekvens sier nei, som for alle prosjektene i tabellen.",
    "quotes": [
     "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30 | Driftskonsekvens",
     "Omsorgsbustader med heildøgnsbemanning i Etne sentrumLenke åpnes i Sprettoppvindu | 1 000 | 2 000 | 40 000 | 40 000 | 83 000 | Nei"
@@ -448,6 +441,22 @@
    "statement": "Helse og omsorg har alt samarbeid med andre kommuner, blant annet om legevakt.",
    "quotes": [
     "Kommunalsjefen har i tillegg ansvar for oppfølging av fleire interkommunale samarbeid og vertskommuneavtalar, som mellom anna innan NAV, legevakt, øyeblikkeleg hjelp døgntilbod"
+   ]
+  },
+  "k-osnes": {
+   "source": "s-inv",
+   "statement": "Forslaget setter av penger i 2027 og 2028 til å øke kapasiteten på avløpsanlegget på Osnes.",
+   "quotes": [
+    "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30 | Driftskonsekvens",
+    "Auka kapasitet for kloakkreinsing Osnes Lenke åpnes i Sprettoppvindu | 1 000 | 1 000 | 0 | 0 | 2 000 | Nei",
+    "Det er behov for å auke kapasiteten på avlaupsanlegget for å handtere større avlaupsmengder og sikre stabil og forsvarleg drift."
+   ]
+  },
+  "k-gevinstbruk": {
+   "source": "s-inn",
+   "statement": "Kommunedirektøren skriver at gevinstene fra flere år med innsparinger går til økte behov hos innbyggere som trenger mye hjelp, og ikke gir rom for nye satsinger i 2027.",
+   "quotes": [
+    "Kostnadsauken knytt til særleg ressurskrevjande tenestemottakarar bind opp handlingsrommet me har bygd opp gjennom fleire år med omstilling og innsparingar. Gevinstane frå dette arbeidet gjev dermed ikkje rom for nye satsingar i 2027, men vert nytta til å møta auka tenestebehov."
    ]
   }
  },

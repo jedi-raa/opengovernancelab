@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "formannskapets felles budsjettforslag og kommunedirektørens utkast til økonomiplan",
@@ -12,7 +12,7 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Planen gir minus i tre år, og gjelden er på vei over kommunens eget tak.",
+  "text": "Forslaget gir minus i tre år, og gjelden er på vei over kommunens eget tak.",
   "facts": [
    "k-gjeld",
    "k-minus"
@@ -54,10 +54,12 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "I kommunedirektørens utkast er gjelden over kommunens eget tak fra 2027. Renter og avdrag øker med rundt nitti millioner kroner fra 2025 til 2030.",
+    "text": "I kommunedirektørens utkast er gjelden over kommunens eget tak fra 2027. Renter og avdrag øker med rundt nitti millioner kroner fra 2025 til 2030. Omsorgsbygget Albertatunet er rundt halvparten av investeringene i 2027. Der falt en del av ytterveggen ned i gata 30. november 2026, uten at noen ble skadd.",
     "facts": [
      "k-gjeld",
-     "k-renteavdrag"
+     "k-renteavdrag",
+     "k-albert",
+     "k-vegg"
     ]
    },
    "here": {
@@ -108,7 +110,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Kinn er i den nest minst sentrale klassen. Kommunen kutter samtidig i bemanningen på SFO og i tilbudet i feriene. Regn ut om bemanningen holder hvis flere melder seg på.",
+    "text": "Kinn er i den nest minst sentrale klassen. Kommunen kutter samtidig i bemanningen på SFO og i tilbudet i feriene.",
     "facts": [
      "tf",
      "k-sfo"
@@ -118,9 +120,9 @@
  ],
  "patterns": [
   {
-   "title": "Fondet varer lenger fordi inntektene er satt høyere, ikke ved kutt",
+   "title": "Fondet varer lenger på høyere anslag, ikke på kutt i tjenestene",
    "kind": "analyse",
-   "text": "I kommunedirektørens utkast var fondet nesten tomt i 2030. Formannskapets forslag bruker mindre av fondet fra 2028. Forskjellen kommer av høyere anslag for skatt og rammetilskudd og lavere netto renter. Tjenestene får samlet mer, ikke mindre. Blir skatten eller renten dårligere enn anslått, er problemet tilbake.",
+   "text": "I kommunedirektørens utkast var fondet nesten tomt i 2030. Formannskapets forslag bruker mindre av fondet fra 2028. Det meste av forskjellen kommer av høyere anslag for skatt og rammetilskudd og lavere netto renter. Tjenestene får samlet mer, ikke mindre. Blir skatten lavere eller renten høyere enn anslått, kan fondet tømmes raskere.",
    "facts": [
     "k-tomt",
     "k-minus",
@@ -157,7 +159,7 @@
    "when": "Før revidert budsjett 2027",
    "why": {
     "kind": "analyse",
-    "text": "Fondet skal også betale nær tjue millioner kroner til en fotballhall i 2027. Det gir en mindre reserve hvis renten stiger.",
+    "text": "Fondet skal også betale nær tjue millioner kroner til en fotballhall i 2027. Det gir en mindre reserve.",
     "facts": [
      "k-hall",
      "k-minus"
@@ -446,6 +448,21 @@
    "quotes": [
     "Bruk av lån\t0\t19 446\t-745 091\t20 000\t-313 127\t20 000\t-97 864\t20 000\t-120 947"
    ]
+  },
+  "k-albert": {
+   "source": "s-inv",
+   "statement": "Albertatunet, som står under pleie og omsorg, er rundt halvparten av kommunens investeringer i 2027 i utkastet.",
+   "quotes": [
+    "AlbertatunetLenke åpnes i Sprettoppvindu | 587 895 | 63 039 | 0 | 0 | 650 934",
+    "Sum finansieringsbehov | 1 141 437 | 449 019 | 196 794 | 193 798"
+   ]
+  },
+  "k-vegg": {
+   "source": "s-alb",
+   "statement": "30. november 2026 falt en del av ytterveggen på Albertatunet ned i gata. Ingen ble skadd. Kommunen og entreprenøren kartlegger årsakene.",
+   "quotes": [
+    "Måndag 30. november fall ein del av ytterveggen på Albertatunet ned i Torggata i Florø. Ingen personar vart skadde i hendinga. Kinn kommune og entreprenør jobbar med å kartlegge årsakene og sikre at slike hendingar ikkje skjer igjen."
+   ]
   }
  },
  "own_sources": {
@@ -531,6 +548,12 @@
    "publisher": "Stortinget",
    "title": "Innst. 11 S (2026–2027) om helse- og omsorgsbudsjettet for 2027",
    "url": "https://www.stortinget.no/globalassets/pdf/innstillinger/stortinget/2026-2027/inns-202627-011s.pdf",
+   "read_on": "2026-12-30"
+  },
+  "s-alb": {
+   "publisher": "Kinn kommune",
+   "title": "Følger opp alvorlig hendelse på Albertatunet",
+   "url": "https://www.kinn.kommune.no/aktuelt/folgjer-opp-alvorleg-hending-pa-albertatunet.27471.aspx",
    "read_on": "2026-12-30"
   }
  }
