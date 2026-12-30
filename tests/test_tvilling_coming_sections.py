@@ -40,9 +40,10 @@ def test_each_row_ends_with_the_title_of_the_act_and_the_parts_in_lovdatas_words
         row("law:2026-06-19-40", ACT, [part("§ 5-4", title="Virksomhet i filial"), part("§ 14-2", title="Beregningsgrunnlag"), part("§ 14-2", change="add", title="Beregningsgrunnlag")]),
         row("law:2026-06-19-41", None, [part("§ 43", title="§ 43"), part("II. Felles regler", stands_under="chapter", title="Ikke en paragraf")]),
     ]))
-    assert got[0] == [day("2027-01-01"), 0, "law:2026-06-19-40", ["add", "change"], "2027-01-01", ACT, [["§ 5-4", "Virksomhet i filial"], ["§ 14-2", "Beregningsgrunnlag"]]]
+    assert got[0] == [day("2027-01-01"), 0, "law:2026-06-19-40", ["add", "change"], "2027-01-01", ACT,
+                      [["§ 5-4", "Virksomhet i filial", ["change"]], ["§ 14-2", "Beregningsgrunnlag", ["add", "change"]]]]
     assert got[0][:5] == [day("2027-01-01"), 0, "law:2026-06-19-40", ["add", "change"], "2027-01-01"], "the first five fields are as before, so the page reads them as before"
-    assert got[1][5:] == ["", [["§ 43", None], ["II. Felles regler", None]]], "no title is made up: a section named by its number alone, and a chapter, have none"
+    assert got[1][5:] == ["", [["§ 43", None, ["change"]], ["II. Felles regler", None, ["change"]]]], "no title is made up: a section named by its number alone, and a chapter, have none"
     assert got[0][6] != got[1][6]
 
 
