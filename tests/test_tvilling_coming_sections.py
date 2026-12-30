@@ -75,7 +75,7 @@ console.log(JSON.stringify([secsShort(many), secsLong(many), secsShort(none), se
 """)
     assert got == ["§ 1, § 2, § 3 og 2 til", "§ 1 Formål; § 2; § 3; § 4; § 5", "Ikke oppgitt", "Ingen paragraf er nevnt", "–"]
     code = (SRC / "flater.js").read_text("utf-8")
-    assert '{ h: "Paragrafer", v: (r) => secsShort(r) }' in code
+    assert '{ h: "Paragrafer", wd: 170, v: (r) => secsShort(r) }' in code
     assert ('["Tittel på endringen", r.actTitle || (r.act ? "Ikke i dataene våre: endringen er ikke i Lovdatas åpne filer vi leser" : "Ikke oppgitt")], '
             '["Paragrafer", secsLong(r)]') in code, "an act without a title is one the packs do not hold; Lovdata's note is not said to leave it out"
     assert "Ikke oppgitt i Lovdatas notat" not in code

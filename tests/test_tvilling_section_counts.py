@@ -4,6 +4,7 @@ AIF-loven (law:2014-06-20-28) on 1 January 2027 in the export of 30 December 202
 from __future__ import annotations
 
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -54,7 +55,7 @@ def test_a_row_without_parts_or_kinds_says_nothing_rather_than_a_guess():
 
 def test_the_list_shows_the_count_in_a_column_and_in_the_details():
     code = (SRC / "flater.js").read_text("utf-8")
-    assert '{ h: "Hvor mange", v: (r) => (r.secs ? howMany(r.secs) || "–" : "–") }' in code
+    assert '{ h: "Hvor mange", wd: 184, v: (r) => (r.secs ? howMany(r.secs) || "–" : "–") }' in code
     assert '[["Hvor mange", howMany(r.secs)]]' in code
 
 
