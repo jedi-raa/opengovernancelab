@@ -830,7 +830,7 @@ const LEV2 = {
   ],
   MEA = [
     ["share", "Arbeid i helse og omsorg", "% av alt arbeid", (a) => a.share, 1],
-    ["gap", "Statsbudsjettet mot handlingsregelen", "", (a) => a.gap, 1],
+    ["gap", "Mangler i statsbudsjettet (under null er penger til overs)", "", (a) => a.gap, 1],
     ["fundpp", "Oljefondet per innbygger", "mill. kr", (a) => a.fundpp, 1],
     ["room", "Igjen etter skatt per innbygger", "tusen kr", (a) => a.room, 0],
     ["bal", "Kraft til overs", "TWh i et vanlig år", (a) => a.bal, 0],
@@ -853,8 +853,19 @@ const LEV2 = {
     ["trade_war", "Handelskrig"],
     ["warmer", "Varmere verden"],
   ];
-/* Above nought the state uses more than the rule for the oil fund allows, below it less. The words say which, so no minus sign is needed. */
-const gapWord = (v) => (v > 0 ? "over" : "under") + " det handlingsregelen tillater";
+/* Above nought money is missing in the state budget once the rule's share of the oil fund is spent, below it money is left over (as on #simnorge,
+   sim_view.js). The words say which, so no minus sign is needed. The sign is read as the figure is shown, so 0,0 is never "til overs". */
+const gapSign = (v) => Math.sign(Math.round(v * 10)),
+  gapWord = (v) => (gapSign(v) < 0 ? "er til overs i statsbudsjettet" : "mangler i statsbudsjettet"),
+  gapRule = () => {
+    const r = SIX.sim.assumptions.flatMap((a) => a.values || []).find((x) => x.key === "fund_return")?.value;
+    return Number.isFinite(r) ? ", når " + nf(r, r % 1 ? 1 : 0) + " prosent av oljefondet er brukt" : "";
+  },
+  /* The key figure: "4,3 %" and what it means in that year */
+  gapSay = (v, y) =>
+    gapSign(v)
+      ? "av fastlandsøkonomien " + gapWord(v) + " i " + y + gapRule()
+      : "av fastlandsøkonomien: statsbudsjettet går opp i " + y + gapRule();
 const simSt = () => (store.sim ||= { plan: "base", world: "", event: "", mine: null });
 let simHeld = {};
 function simRun() {
@@ -996,11 +1007,8 @@ function simSurface() {
         one("share", "av alt arbeid går til helse og omsorg", "svc"),
         [
           pc(v),
-          "av økonomien " +
-            gapWord(v) +
-            " i " +
-            (START + i) +
-            (Math.abs(v - b) > 1e-9 ? ". Dagens kurs: " + pc(b) + (b > 0 ? " over" : " under") : ""),
+          gapSay(v, START + i) +
+            (Math.abs(v - b) > 1e-9 ? ". Dagens kurs: " + pc(b) + (gapSign(b) ? " " + gapWord(b) : "") : ""),
           path.map((a) => a.gap),
           "in",
           i,

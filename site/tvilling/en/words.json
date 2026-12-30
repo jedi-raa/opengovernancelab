@@ -196,7 +196,6 @@
 " departementer": " ministries",
 " departementer eier over halvparten av reglene": " ministries own more than half of the rules",
 " departementer får minst 10 % mer": " ministries get at least 10% more",
-" det handlingsregelen tillater": " what the fiscal rule allows",
 " det viktigste om ": " the main points about ",
 " dokumenter": " documents",
 " dokumenter bygger på den": " documents build on it",
@@ -3830,7 +3829,6 @@
 "Statsbudsjettet": "The state budget",
 "Statsbudsjettet 2027": "The state budget 2027",
 "Statsbudsjettet i tidligere år, slik Stortinget vedtok det": "The state budget in earlier years, as the Storting adopted it",
-"Statsbudsjettet mot handlingsregelen": "State budget against the fiscal rule",
 "Statsforvalteren kan legge rundskrivet til grunn i tilsyn. Få en jurist til å se på det først.": "The County Governor can rely on the circular in supervision. Have a lawyer look at it first.",
 "Steder folk bruker": "Places people use",
 "Steder å melde fra": "Places to notify",
@@ -4942,7 +4940,16 @@
 "Ingenting er sendt eller satt i gang.": "Nothing has been sent or started.",
 "I en ekte løsning ville du nå fått ": "In a real solution you would now get ",
 ", og beskjed ett sted.": ", and be told in one place.",
-"Organene som ville startet": "The bodies that would start"
+"Organene som ville startet": "The bodies that would start",
+"Mangler i statsbudsjettet (under null er penger til overs)": "Missing in the state budget (below zero is money left over)",
+"er til overs i statsbudsjettet": "is left over in the state budget",
+"mangler i statsbudsjettet": "is missing in the state budget",
+", når ": ", when ",
+" prosent av oljefondet er brukt": " per cent of the oil fund is spent",
+"av fastlandsøkonomien ": "of the mainland economy ",
+"av fastlandsøkonomien: statsbudsjettet går opp i ": "of the mainland economy: the state budget balances in ",
+" % av fastlandsøkonomien ": " % of the mainland economy ",
+"% av fastlandsøkonomien ": "% of the mainland economy "
 },
 "shown": {
 "Paragrafer": "Sections",

@@ -189,6 +189,32 @@ def test_every_service_of_a_life_says_what_it_asks_and_every_event_has_a_way_out
             assert question.endswith("?") and len(answers) > 1 and {s for _, starts in answers for s in starts} <= set(e["s"]), e["id"]
 
 
+def test_what_most_must_send_in_is_of_each_event_and_not_of_every_event():
+    """Issue #1392: AAP was usual for long illness, and so it was counted for every adult in psychiatric care as well. The yearly count now takes only the event's own marks."""
+    program = _events() + "const WD = { tj: {} }, RG = { slug: new Map() }, bodiesOf = () => [];\n" + _part("liv-byrde.js", "const /* The middle time", "  /* The time so many forms").rstrip().rstrip(",") + """;
+const at = (id) => LIV.findIndex((e) => e.at === id);
+console.log(JSON.stringify([...["psykisk-helse-og-rus", "langvarig-sykdom"].map((id) => [LIV[at(id)].us, burden(at(id), 1).forms]), [...MOST],
+  Object.fromEntries(LIV.map((e) => [e.at, e.u ?? null])), Object.fromEntries(Object.entries(EVD).map(([at, [, more]]) => [at, more?.u ?? null]))]));"""
+    (psyk, psyk_forms), (ill, _), most, words, own = _run(program)
+    aap = "stat-arbeidsavklaringspenger-aap"
+    assert aap in ill and aap in most and aap not in psyk, "usual for long illness, and not for every adult in psychiatric care"
+    assert 0 < psyk_forms <= len(psyk)
+    # QA on #1415: the words after an event's figure (u, from EVD) stay as they were, and are never the list of services
+    assert words == {at: own[at] for at in words}, "every event keeps the words the page gives it"
+    assert len([w for w in words.values() if w]) >= 14 and all(w is None or isinstance(w, str) for w in words.values())
+    assert words["psykisk-helse-og-rus"] == "pasienter i psykisk helsevern"
+
+
+def test_a_yearly_count_of_what_most_do_is_never_called_the_most():
+    """Issue #1392: the counts from burden(i, 1) are what KI thinks most people do. «opptil» and «på det meste» are for the most one person can meet."""
+    for name in ("forbedring.js", "forbedring-sak.js"):
+        for line in (SRC / name).read_text("utf-8").splitlines():
+            if re.search(r"\b(r\.year|hrs|r\.hours|r\.over)\b", line) and '"' in line:
+                assert "opptil" not in line and "på det meste" not in line, (name, line.strip())
+    assert "hvis de fleste gjør det KI mener er vanlig" in (SRC / "forbedring.js").read_text("utf-8")
+    assert '" hendelsene med tall, slik KI teller: det KI mener de fleste må gjøre, ganget med SSBs tall"' in (SRC / "borger.js").read_text("utf-8")
+
+
 def test_the_burden_counts_what_is_instead_of_each_other_once():
     """Two forms that are instead of each other are one. What is said again and what is checked twice is counted from what the services ask for."""
     program = "const SIX = {skjema: [[0, 0, 0, 0, 10], [0, 0, 0, 0, 30], [0, 0, 0, 0, 20], [0, 0, 0, 0, null]]}, nf = String, KNOWN = {P: 1, I: 1}, A = (how, alt, ...know) => ({how, alt, know}), ASKS = {a: A('s', '1', 'P', 'I'), b: A('s', '1', 'P'), c: A('s', '', 'P'), d: A('s', '', 'P', 'I'), e: A('t', ''), f: A('k', '')};\n" + _part(

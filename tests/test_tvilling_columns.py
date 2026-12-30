@@ -846,7 +846,7 @@ def test_an_old_rule_without_a_day_of_change_is_counted_and_one_that_waits_is_no
 def test_the_choices_in_sim_norge_say_when_they_change_and_can_be_put_back():
     model = (SRC.parents[1] / "portal" / "src" / "sim_model.js").read_text("utf-8")
     terms = re.search(r"const TERMS = (\[.*?\]);", model)[1]
-    words = _upto("strommer.js", "const gapWord =", "const simSt =") + _upto("strommer.js", "const planWord =", "function simSurface()")
+    words = _upto("strommer.js", "const gapSign =", "const simSt =") + _upto("strommer.js", "const planWord =", "function simSurface()")
     said = _run(f"const simModel = {{ TERMS: {terms} }}, LEV2 = {{ power: ['', 1, ' TWh'] }}, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), nf = String;\n"
                  "const MRD = ' mrd. kr i året', mrdYear = String, levWord = (k, v) => nf(v) + LEV2[k][2], base = () => simModel.TERMS.map((y) => ({ power: y >= 2038 ? 1.2 : 2.4 }));\n"
                  "const SM = { base, reach: () => [0, 9], codeOf: (p) => JSON.stringify(p) }, st = { plan: 'base', mine: null }, simSt = () => st, simNew = () => {};\n"
@@ -854,7 +854,29 @@ def test_the_choices_in_sim_norge_say_when_they_change_and_can_be_put_back():
                  + words + _upto("strommer.js", "function simSet(", "function simNew(") +
                  "const out = [planWord('power')]; simSet('power', 1.3); out.push(st.plan, planWord('power')); simSet('power', 1.2); out.push(st.plan, planWord('power'));\n"
                  "console.log(JSON.stringify([...out, gapWord(0.5), gapWord(-4.3)]))")
-    assert said == ["2.4 TWh, 1.2 fra 2038", "mine", "1.3 TWh", "base", "2.4 TWh, 1.2 fra 2038", "over det handlingsregelen tillater", "under det handlingsregelen tillater"]
+    assert said == ["2.4 TWh, 1.2 fra 2038", "mine", "1.3 TWh", "base", "2.4 TWh, 1.2 fra 2038", "mangler i statsbudsjettet", "er til overs i statsbudsjettet"]
+
+
+def test_sim_norge_says_a_surplus_as_a_surplus_of_the_mainland_economy_after_the_rule():
+    """Issue #1319: a figure below zero stood as "−4,3 % av økonomien mangler". Below zero is money left over, of the mainland economy,
+    once the rule's share of the oil fund is spent, as the old #simnorge says beside the same figure (sim_view.js)."""
+    words = _upto("strommer.js", "const gapSign =", "const simSt =")
+    kpi = _upto("strommer.js", "        [v, b] = [path[i].gap, base[i].gap],", "        one(\"fundpp\"")
+    def said(gap, base, rule=3):
+        return _run(f"const nf = (v, d = 0) => v.toFixed(d).replace('.', ','), SIX = {{ sim: {{ assumptions: [{{ values: [{{ key: 'fund_return', value: {rule} }}] }}] }} }};\n"
+                    + words + f"const START = 2026, i = 0, path = [{{ gap: {gap} }}], base = [{{ gap: {base} }}], one = () => null;\nlet" + kpi.replace("      return [", "const _ = [") +
+                    "];\nconsole.log(JSON.stringify(_[1].slice(0, 2)))")
+    below, nought, above = said(-4.3, -4.3), said(0, 0), said(2, -4.3)
+    assert below == ["4,3 %", "av fastlandsøkonomien er til overs i statsbudsjettet i 2026, når 3 prosent av oljefondet er brukt"]
+    assert nought == ["0,0 %", "av fastlandsøkonomien: statsbudsjettet går opp i 2026, når 3 prosent av oljefondet er brukt"]
+    assert above == ["2,0 %", "av fastlandsøkonomien mangler i statsbudsjettet i 2026, når 3 prosent av oljefondet er brukt. Dagens kurs: 4,3 % er til overs i statsbudsjettet"]
+    assert said(-0.04, -0.04)[1].startswith("av fastlandsøkonomien: statsbudsjettet går opp"), "0,0 is never called money left over"
+    assert "når 3,5 prosent" in said(1, 1, 3.5)[1], "the share of the fund follows the rule in the model"
+    for text in below + nought + above:
+        assert "−" not in text and "-" not in text
+    assert '["gap", "Mangler i statsbudsjettet (under null er penger til overs)", ' in _code("strommer.js")
+    tile = _code("flere-valg.js")
+    assert '" % av fastlandsøkonomien " + gapWord(x)' in tile and '"% av fastlandsøkonomien ") + gapWord(v)' in tile and '"over" : "under"' not in tile
 
 
 def test_a_problem_is_marked_as_here_only_in_a_year_that_has_it():

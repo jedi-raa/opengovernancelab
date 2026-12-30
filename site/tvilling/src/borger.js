@@ -73,7 +73,12 @@ function lifeSurface() {
         T
           ? [
               about(yr("sum")(T)),
-              "steg i året har alle til sammen " + (T.e.id === "dod" ? "ved " : "når de ") + low(T.name) + ". Det er flest, slik KI teller",
+              "steg i året har alle til sammen " +
+                (T.e.id === "dod" ? "ved " : "når de ") +
+                low(T.name) +
+                ". Det er flest av de " +
+                nf(L.length) +
+                " hendelsene med tall, slik KI teller: det KI mener de fleste må gjøre, ganget med SSBs tall",
               null,
               "form",
             ]
