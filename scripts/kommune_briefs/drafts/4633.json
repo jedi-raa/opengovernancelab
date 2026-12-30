@@ -1,0 +1,480 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "kommunedirektørens forslag til budsjett for 2027 og økonomiplan 2027–2030",
+  "dated": "2026-11-11"
+ },
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Et svært lite overskudd i 2027 hviler på tilskudd som Fedje må søke om.",
+  "facts": [
+   "f-res",
+   "f-sok"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunedirektøren foreslo innsparinger fordi inntektene vokser mindre enn lønn og priser. To ledige stillinger i administrasjonen er ikke lyst ut, og det kuttes litt i årsverk i flere sektorer.",
+   "facts": [
+    "f-realfall",
+    "f-stillinger"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Kommunedirektøren venter et lite pluss i 2027 og mer i årene etter. Budsjettet for 2026 har et stort underskudd som mest dekkes av reserven.",
+   "facts": [
+    "f-res",
+    "f-fond26"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "I 2027 må dere avgjøre hva som skal vike hvis pengene ikke kommer, og hva dere vil gjøre med de kommunale boligene. Innen 2. februar 2027 kan dere svare om små kommuners framtid.",
+   "facts": [
+    "f-sok",
+    "f-bolig",
+    "nou12",
+    "nou-frist"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Forslag om færre ansatte",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren skriver at kuttene kan gi mindre service og lengre ventetid. Forslaget gir også pleie og omsorg mindre penger i 2027 enn i 2026.",
+    "facts": [
+     "f-folge",
+     "f-pleie"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030 og {pop:80+:2040} i 2040, mot {pop:80+:2026} i 2026. Behovet for omsorg kan øke samtidig som dere kutter.",
+    "facts": [
+     "pop:80+:2030",
+     "pop:80+:2040",
+     "pop:80+:2026",
+     "f-pleie"
+    ]
+   }
+  },
+  {
+   "title": "Forslag om mer eiendomsskatt",
+   "when": "Fra 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Høsten 2026 startet kommunen ny taksering. Strømnettet skal få eiendomsskatt for første gang. Halvparten av økningen kommer fra ny takst og halvparten fra nye skatteobjekter.",
+    "facts": [
+     "f-skatt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Økningen er flere ganger større enn overskuddet i 2027. Uten den ville forslaget gått i minus.",
+    "facts": [
+     "f-skattetall",
+     "f-res"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Utvalget bak NOU 2026: 12 mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg. Det anbefaler også å flytte legevakten til spesialisthelsetjenesten.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Fedje har {pop:all:2026} innbyggere og egne leger på legevakt hele døgnet. Ferja er eneste vei til fastlandet. Begge deler bør med i et svar.",
+    "facts": [
+     "pop:all:2026",
+     "f-legevakt",
+     "f-ferje"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Planen tåler få overraskelser",
+   "kind": "analyse",
+   "text": "Forslaget har ført opp et tilskudd til Fedje-modellen i 2027 og 2028 som er flere ganger større enn overskuddet i hvert av årene. Kommunen skal søke om pengene. Årsmeldingen for 2025 sier at en uventet kostnad rammer en liten kommune hardere enn en stor.",
+   "facts": [
+    "f-sok",
+    "f-res",
+    "f-sarbar"
+   ]
+  },
+  {
+   "title": "Kommunen trenger vekst, men veksten er usikker",
+   "kind": "analyse",
+   "text": "SSB venter {pop:all:2030} innbyggere i 2030, mot {pop:all:2026} ved starten av 2026. Forslaget viser at folketallet gikk ned i første halvår 2026. Kommunedirektøren vil ikke regne med at nye flyktninger gir samme vekst som før.",
+   "facts": [
+    "pop:all:2030",
+    "pop:all:2026",
+    "f-folk",
+    "f-flykt"
+   ]
+  },
+  {
+   "title": "Skolen sparer på fravær som den kan få mer av",
+   "kind": "analyse",
+   "text": "Forslaget lar stillinger på skolen stå ledige ved fravær i 2027. Kommunen skriver selv at det kan gi mer fravær og at skolens budsjett kan sprekke. Sykefraværet var allerede over kommunens mål i 2025.",
+   "facts": [
+    "f-skole",
+    "f-sprekk",
+    "f-syk"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva skal vike hvis tilskuddene ikke kommer?",
+   "when": "Når svarene på søknadene er klare",
+   "why": {
+    "kind": "analyse",
+    "text": "Reserven var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Dere har noe å gå på, men pengene kan brukes én gang.",
+    "facts": [
+     "key:free_reserve:2025",
+     "land:free_reserve:2025",
+     "f-sok"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "La større styrkerom vente til dere vet om dere får tippemidler",
+     "gives": "Kan gi lavere lån og mindre å betale i renter og avdrag.",
+     "costs": "De som bruker hallen, må vente. Kommunestyret har alt bedt om at det bygges.",
+     "facts": [
+      "f-styrke"
+     ]
+    },
+    {
+     "field": "Personell",
+     "title": "Sett av en egen sum til vikarer på skolen",
+     "gives": "Kan gi elevene timene de har rett til, og lette arbeidet for de ansatte.",
+     "costs": "Pengene må tas fra noe annet eller fra fondet.",
+     "facts": [
+      "f-sprekk",
+      "f-skole"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Gjør faste kontoroppgaver digitale der stillinger står ledige",
+     "gives": "Kan frigjøre tid til saker og service.",
+     "costs": "Opplæring tar tid, og mye av utstyret er gammelt og må byttes.",
+     "facts": [
+      "f-digital",
+      "f-utstyr",
+      "f-stillinger"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal dere gjøre med de kommunale boligene?",
+   "when": "I 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen eier tjueåtte boliger som leies ut. Kommunedirektøren vil lage et boligfond og peker på salg av boliger som en måte å få det til på.",
+    "facts": [
+     "f-bolig",
+     "f-fondbolig"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bolig",
+     "title": "Selg noen boliger og bruk pengene i et boligfond",
+     "gives": "Kan gi penger til nye boliger uten å låne mer.",
+     "costs": "Færre boliger å leie ut kan gjøre det vanskeligere å flytte til Fedje.",
+     "facts": [
+      "f-fondbolig",
+      "f-bolig"
+     ]
+    },
+    {
+     "field": "Næring",
+     "title": "Inviter private til å bygge små leiligheter i sentrum",
+     "gives": "Kan gi boliger til unge og til folk som pendler.",
+     "costs": "Det er ikke sikkert at noen vil bygge når folketallet er usikkert.",
+     "facts": [
+      "f-leilighet",
+      "f-folk"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal Fedje svare om små kommuners framtid?",
+   "when": "Innen 2. februar 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Årsmeldingen for 2025 sier at staten viser til samarbeid og sammenslåing som løsninger. Dere har i dag både egne leger og faste avtaler med naboene.",
+    "facts": [
+     "f-stat",
+     "f-legevakt",
+     "f-ppt",
+     "nou-frist"
+    ]
+   },
+   "options": [
+    {
+     "field": "Samarbeid",
+     "title": "Foreslå flere faste avtaler med nabokommunene",
+     "gives": "Kan gi større fagmiljøer og la Fedje fortsette som egen kommune.",
+     "costs": "Dere styrer mindre selv, og avtaler kan sies opp.",
+     "facts": [
+      "f-ppt",
+      "nou12"
+     ]
+    },
+    {
+     "field": "Organisering",
+     "title": "Be om en åpen utredning av å slå seg sammen med naboer",
+     "gives": "Kan vise innbyggerne hva de vinner og taper.",
+     "costs": "Kan skape uro og ta tid fra en liten administrasjon.",
+     "facts": [
+      "nou12",
+      "f-stillinger"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kommunestyret skulle behandle budsjettet 10. desember 2026. Vi har ikke funnet vedtaket og vet ikke hva som ble endret.",
+  "SSB viser overskudd i 2025. Kommunedirektøren skriver at kommunen leverte feil tall, og at året gikk litt i minus. Vi bruker ikke SSBs tall her.",
+  "Vi har ikke funnet om Helsedirektoratet har svart på søknaden, eller en forklaring på hva Fedje-modellen er.",
+  "Forslaget ble laget før Stortinget vedtok statsbudsjettet. Vi har ikke sett tallene regnet på nytt etterpå."
+ ],
+ "own_facts": {
+  "f-realfall": {
+   "source": "bud",
+   "statement": "De frie inntektene øker i kommunedirektørens forslag mindre enn lønn og priser i 2027. Kommunedirektøren kaller det en reell nedgang.",
+   "quotes": [
+    "Fedje kommune får ein reell nedgang i dei frie inntektene på om lag 2 prosent."
+   ]
+  },
+  "f-stillinger": {
+   "source": "bud",
+   "statement": "To ledige administrative stillinger er ikke lyst ut. Det er også mindre kutt i årsverk i flere sektorer.",
+   "quotes": [
+    "To heile vakante administrative stillingar er ikkje lyste ut. I tillegg er det gjort mindre reduksjonar i årsverk innan fleire sektorar."
+   ]
+  },
+  "f-folge": {
+   "source": "bud",
+   "statement": "Kommunedirektøren skriver at innbyggerne kan merke mindre kapasitet og service, og at saker kan ta lengre tid.",
+   "quotes": [
+    "Det må forventast at kommunen får mindre kapasitet til utviklingsarbeid, saksførebuing, oppfølging og service.",
+    "På enkelte område kan det også føre til at tenestene vert mindre robuste og at saker tek lengre tid å handsame."
+   ]
+  },
+  "f-res": {
+   "source": "bud",
+   "statement": "Netto driftsresultat er et underskudd i budsjettet for 2026. I forslaget er det et lite overskudd i 2027, som øker hvert år til 2030.",
+   "quotes": [
+    "Netto driftsresultat                 -5 037          303          605          1 551     2 549"
+   ]
+  },
+  "f-fond26": {
+   "source": "bud",
+   "statement": "Underskuddet i budsjettet for 2026 dekkes i hovedsak av disposisjonsfondet.",
+   "quotes": [
+    "Bruk av disposisjonsfond                              5 195        70"
+   ]
+  },
+  "f-pleie": {
+   "source": "bud",
+   "statement": "Pleie og omsorg får i forslaget mindre penger i 2027 enn i budsjettet for 2026. Fra 2029 er summen høyere enn i 2026.",
+   "quotes": [
+    "Pleie og omsorg                           20 929     20 022     20 593     21 170     21 658"
+   ]
+  },
+  "f-skatt": {
+   "source": "bud",
+   "statement": "Høsten 2026 startet ny taksering for eiendomsskatt. Strømnettet får eiendomsskatt for første gang. Økningen er delt likt mellom ny takst og nye skatteobjekter.",
+   "quotes": [
+    "i tillegg vert det for første gong også skrive ut eigedomskatt på kraftnettet i kommunen.",
+    "fordelt på 50 % ny takst og 50 % nye skatteobjekt."
+   ]
+  },
+  "f-skattetall": {
+   "source": "bud",
+   "statement": "Eiendomsskatten øker i forslaget med rundt halvannen million kroner fra 2026 til 2027.",
+   "quotes": [
+    "Eigedomsskatt                         2 250        3 796         3 796         3 796     3 796"
+   ]
+  },
+  "f-sok": {
+   "source": "bud",
+   "statement": "Forslaget har ført opp tilskudd som kommunen skal søke om, blant annet til Fedje-modellen fra Helsedirektoratet i 2027 og 2028.",
+   "quotes": [
+    "2. Søke tilskot Helsedirektoratet til    -1 800 000        -1 800 000",
+    "Søke på midlar frå Helsedirektoratet for å styrke og sikre stabilitet i legetenesta"
+   ]
+  },
+  "f-folk": {
+   "source": "bud",
+   "statement": "Folketallet gikk ned med åtte personer i første halvår 2026.",
+   "quotes": [
+    "Frå årsskiftet 2025–2026 til 30. juni 2026 gjekk folketalet ned med åtte personar."
+   ]
+  },
+  "f-flykt": {
+   "source": "bud",
+   "statement": "Kommunedirektøren skriver at tidligere bosetting av flyktninger ikke kan brukes til å regne med lik vekst framover.",
+   "quotes": [
+    "Vi kan ikkje legge til grunn at tidlegare busetting av flyktningar gir tilsvarande vekst framover."
+   ]
+  },
+  "f-skole": {
+   "source": "bud",
+   "statement": "Forslaget sparer penger på skolen i 2027 ved å la stillinger stå ledige ved midlertidig fravær.",
+   "quotes": [
+    "Vakante stillingar Fedje skule, både lærar og fagarbeidarstillingar, som det ikkje vert rekruttert i vil spare vikarutgifter."
+   ]
+  },
+  "f-sprekk": {
+   "source": "bud",
+   "statement": "Kommunen skriver at tiltaket på skolen kan gi mer fravær, at budsjettet kan sprekke, og at skolen må velge mellom lovpålagte oppgaver.",
+   "quotes": [
+    "noko som kan føre til at budsjettet for 2027 ikkje går i balanse.",
+    "Skulen vil med ein slik reduksjon måtte stå i ein situasjon der ein må velge mellom kva lovpålagte oppgåver som skal utførast.",
+    "i ytterste konsekvens kan føre til meir fråvær."
+   ]
+  },
+  "f-styrke": {
+   "source": "bud",
+   "statement": "Kommunestyret har bedt om at styrkerommet i hallen utvides. Forslaget har ført opp dette som den største investeringen i 2027. Det er mulig å søke tippemidler.",
+   "quotes": [
+    "det er mogleg å søke tippemidlar til prosjektet. Etter vedtak i kommunestyret har kommunedirektøren fått i oppdrag å gjennomføre denne investeringa."
+   ]
+  },
+  "f-digital": {
+   "source": "bud",
+   "statement": "Kommunen har som mål å gjøre internkontroll og rutiner digitale.",
+   "quotes": [
+    "Digitalisere internkontroll og rutinar"
+   ]
+  },
+  "f-utstyr": {
+   "source": "bud",
+   "statement": "Kommunen har mye gammelt datautstyr som må byttes.",
+   "quotes": [
+    "Per i dag har vi mykje gamalt utstyr som er modent for utskifting"
+   ]
+  },
+  "f-bolig": {
+   "source": "bud",
+   "statement": "Kommunen eier tjueåtte boliger som leies ut.",
+   "quotes": [
+    "kommunen eig per i dag 28 einingar som vert leigd ut."
+   ]
+  },
+  "f-fondbolig": {
+   "source": "bud",
+   "statement": "Kommunedirektøren vil lage et boligfond i 2027. Det kan skje ved å selge kommunale boliger.",
+   "quotes": [
+    "Etablere eit bustadfond i Fedje kommune.",
+    "Bustadfond kan etablerast ved sal av kommunale bustader."
+   ]
+  },
+  "f-leilighet": {
+   "source": "bud",
+   "statement": "Det trengs nye leiligheter, særlig i sentrum. Kommunedirektøren vil gjerne samarbeide med private om boliger for unge og pendlere.",
+   "quotes": [
+    "Det er behov for nybygg av leilegheiter, og spesielt i sentrum.",
+    "å utforske løysningar som “frå leige til eige” for å få unge inn på bustadmarknaden, og til “prøvebu”/pendlarbustader."
+   ]
+  },
+  "f-ppt": {
+   "source": "bud",
+   "statement": "Fedje kjøper pedagogisk-psykologisk tjeneste gjennom Fensfjorden PPT og samarbeider med naboene om barnehage og skole.",
+   "quotes": [
+    "Fedje kommune kjøper tenester frå Fensfjorden PPT, som omfattar tenester til barn, unge og vaksne."
+   ]
+  },
+  "f-sarbar": {
+   "source": "am",
+   "statement": "Årsmeldingen for 2025 sier at en uventet kostnad kan få større følger i små kommuner enn i store.",
+   "quotes": [
+    "Økonomien i små kommunar er meir sårbar, fordi ein uventa kostnad eller behov for ekstra ressursar kan få mykje større konsekvensar enn i større kommunar."
+   ]
+  },
+  "f-stat": {
+   "source": "am",
+   "statement": "Årsmeldingen for 2025 sier at staten viser til samarbeid og sammenslåing av kommuner for at de skal klare oppgavene sine.",
+   "quotes": [
+    "Staten visar til kommunesamarbeid og kommunesamanslåing for at kommunane skal klare å løyse oppgåvene dei har ansvar for."
+   ]
+  },
+  "f-syk": {
+   "source": "am",
+   "statement": "Sykefraværet i 2025 var høyere enn kommunens mål.",
+   "quotes": [
+    "Kommunen er likevel framleis eit stykke frå målet om maksimalt 5 prosent sjukefråvær."
+   ]
+  },
+  "f-legevakt": {
+   "source": "am",
+   "statement": "Fedje har legevakt hele døgnet, bemannet med kommunens egne faste leger. Den samarbeider med legevaktsentralen i Nordhordland.",
+   "quotes": [
+    "Tenesta har ansvar for å tilby legevakttenester til alle som oppheld seg på Fedje heile døgnet alle dagar i året.",
+    "Det er ein styrke for legevakta at denne er bemanna med dei faste legane på Fedje"
+   ]
+  },
+  "f-ferje": {
+   "source": "ferje",
+   "statement": "Ferja er den eneste veien til fastlandet for innbyggerne på Fedje, skriver kommunen.",
+   "quotes": [
+    "Ho er den einaste vegen vår til fastlandet, me har ikkje eit alternativ."
+   ]
+  }
+ },
+ "own_sources": {
+  "bud": {
+   "publisher": "Fedje kommune",
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030",
+   "url": "https://aimblob.blob.core.windows.net/aimfiles/46d21df1-0588-4d8f-a495-6c2a6fdc8672.pdf",
+   "read_on": "2026-12-30"
+  },
+  "am": {
+   "publisher": "Fedje kommune",
+   "title": "Årsmelding 2025",
+   "url": "https://aimblob.blob.core.windows.net/aimfiles/aa95b884-4c6a-4839-a209-8c158381ea77.pdf",
+   "read_on": "2026-12-30"
+  },
+  "ferje": {
+   "publisher": "Fedje kommune",
+   "title": "Melding fra ordføreren om innstilt ferje, 30. november 2026",
+   "url": "https://www.fedje.kommune.no/nyhet/06f35e0b-736e-417f-b8b5-507914ab3fa9",
+   "read_on": "2026-12-30"
+  }
+ }
+}

@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "council",
  "written_on": "2026-12-30",
  "generated_by": {
@@ -8,7 +8,7 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Kraftsalg gir pluss i 2027. Fra 2028 viser planen minus og gjeld over egen grense.",
+  "text": "Pluss i 2027 med mye kraftsalg. Fra 2028 viser planen minus og gjeld over egen handlingsregel.",
   "facts": [
    "v-kraft",
    "v-resultat",
@@ -26,7 +26,7 @@
   },
   {
    "kind": "fakta",
-   "text": "Planen bruker nesten seksti millioner kroner av disposisjonsfondet, altså sparepengene, fra 2028 til 2030. Fondet var på {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet.",
+   "text": "Budsjettet tar mer ut av disposisjonsfondet, altså sparepengene, enn det setter inn i 2027. Fra 2028 til 2030 bruker planen nesten seksti millioner kroner til. Fondet var på {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet.",
    "facts": [
     "v-fond",
     "key:free_reserve:2025",
@@ -35,7 +35,7 @@
   },
   {
    "kind": "analyse",
-   "text": "Dere har altså en buffer, men den er ikke en varig inntekt. Våren 2027 må dere ta stilling til hvilke utgifter som skal ned, og hva færre elever og flere eldre, som SSB venter, skal bety for tilbudet.",
+   "text": "Fondet er en buffer, ikke en varig inntekt. Våren 2027 må dere ta stilling til hvilke utgifter som skal ned, og hva færre elever og flere eldre, som SSB venter, skal bety for tilbudet.",
    "facts": [
     "key:free_reserve:2025",
     "v-omstilling",
@@ -83,6 +83,7 @@
     "kind": "analyse",
     "text": "Budsjettet bygger på regjeringens forslag til statsbudsjett. Kommunestyret har bedt om en sak om hva det endelige statsbudsjettet betyr for dere, også gratis SFO på fjerde trinn.",
     "facts": [
+     "v-grunnlag",
      "v-framlegg",
      "v-stat"
     ]
@@ -134,9 +135,9 @@
  ],
  "patterns": [
   {
-   "title": "Gjelden vokser forbi kommunens egen grense",
+   "title": "Planen viser gjeld over kommunens egen handlingsregel",
    "kind": "analyse",
-   "text": "I 2025 var netto lånegjeld {key:net_loan_debt:2025} prosent av inntektene, lavere enn landets {land:net_loan_debt:2025}. Planen viser gjeld over kommunens egen grense fra 2028. I de samme årene viser den minus i driften.",
+   "text": "I 2025 var netto lånegjeld {key:net_loan_debt:2025} prosent av inntektene, lavere enn landets {land:net_loan_debt:2025}. Planen viser gjeld over handlingsregelen fra 2028. I de samme årene viser den minus i driften.",
    "facts": [
     "key:net_loan_debt:2025",
     "land:net_loan_debt:2025",
@@ -147,18 +148,19 @@
   {
    "title": "Mye areal, færre elever og nye bygg",
    "kind": "analyse",
-   "text": "Kommunen skriver at den driver mer areal enn nødvendig. SSB venter {pop:6-15:2040} barn fra 6 til 15 år i 2040, mot {pop:6-15:2026} i 2026. Samtidig planlegger kommunen ny barnehage på Dale og oppveksttun på Stanghelle. Tallet på barn i barnehagealder venter SSB at øker litt.",
+   "text": "Kommunen skriver at den driver mer areal enn nødvendig, og at planlagt vedlikehold blir utsatt for å holde budsjettet. SSB venter {pop:6-15:2040} barn fra 6 til 15 år i 2040, mot {pop:6-15:2026} i 2026. Samtidig planlegger kommunen ny barnehage på Dale og oppveksttun på Stanghelle. Tallet på barn i barnehagealder venter SSB at øker litt.",
    "facts": [
     "v-areal",
     "pop:6-15:2040",
     "pop:6-15:2026",
     "v-bygg",
     "pop:1-5:2026",
-    "pop:1-5:2040"
+    "pop:1-5:2040",
+    "v-etterslep"
    ]
   },
   {
-   "title": "Mer vann lekker ut enn i landet, og rørene fornyes saktere",
+   "title": "En større andel av vannet lekker ut enn i landet, og rørene fornyes saktere",
    "kind": "analyse",
    "text": "Andelen vann som lekker ut, var høyere enn i landet i 2025. Andelen vannledninger som ble fornyet, var lavere. Kommunens egen hovedplan viser at fornyingen må gå raskere.",
    "facts": [
@@ -178,7 +180,8 @@
     "facts": [
      "v-resultat",
      "v-fond",
-     "v-kraft"
+     "v-kraft",
+     "v-svinger"
     ]
    },
    "options": [
@@ -274,7 +277,7 @@
      "field": "Teknologi",
      "title": "Bruk byttet av journalsystem til å ta bort dobbeltarbeid",
      "gives": "Kan gi mer tid til pasientene når systemet er på plass.",
-     "costs": "Byttet krever mye tid av de ansatte i 2027.",
+     "costs": "Byttet krever mye forberedelse, og de fleste ansatte blir med i arbeidet.",
      "facts": [
       "v-journal"
      ]
@@ -284,7 +287,7 @@
  ],
  "unsure": [
   "Vi har lest kommunens digitale budsjett med vedtaket, men ikke møteprotokollen eller vedleggene. Tabellene kan mangle noe av det kommunestyret la til.",
-  "Tabellen over gjeld har ikke egen overskrift i teksten vi leste. Vi forstår den ut fra tallene for tidligere år.",
+  "Tabellen over gjeld mangler overskrift i teksten vi leste. Vi forstår den ut fra tallene for tidligere år.",
   "Vi vet ikke hvilke innsparinger omstillingsprosjektet vil foreslå."
  ],
  "own_facts": {
@@ -292,6 +295,7 @@
    "source": "k-vedtak",
    "statement": "Kommunestyret vedtok 17. desember 2026 kommunedirektørens budsjettforslag med endringer fra Sp, Ap og SV.",
    "quotes": [
+    "Budsjettvedtak Kommunestyret 17.12.2026",
     "Kommunestyret godkjenner kommunedirektøren sitt framlegg til vedtak, med dei endringane i årsbudsjett 2027 og økonomiplan 2027–2030 som går fram av vedlagde budsjettframlegg frå SP, AP og SV."
    ]
   },
@@ -339,7 +343,7 @@
   },
   "v-gjeld": {
    "source": "k-utv",
-   "statement": "Tabellen over netto gjeld i økonomiplanen viser at gjelden går over kommunens egen grense fra 2028.",
+   "statement": "Tabellen over netto gjeld i økonomiplanen viser at gjelden går over kommunens egen handlingsregel fra 2028.",
    "quotes": [
     "Netto gjeld viser kor stor del av investeringane som er lånefinansierte.",
     "Tabell | KOSTRA 2022 | KOSTRA 2023 | KOSTRA 2024 | KOSTRA 2025 | Budsjett 2026 | Økplan 2027 | Økplan 2028 | Økplan 2029 | Økplan 2030\nVaksdal | 114,4 % | 66,1 % | 83,9 % | 77,6 % | 80,6 % | 81,9 % | 95,6 % | 101,0 % | 105,6 %\nHandlingsregel | 90,0 % | 90,0 % | 90,0 % | 90,0 % | 90,0 % | 90,0 % | 90,0 % | 90,0 % | 90,0 %"
@@ -347,8 +351,9 @@
   },
   "v-fond": {
    "source": "k-hov",
-   "statement": "Fra 2028 til 2030 bruker økonomiplanen nesten seksti millioner kroner av disposisjonsfondet.",
+   "statement": "Budsjettet for 2027 tar mer ut av disposisjonsfondet enn det setter inn. Fra 2028 til 2030 bruker økonomiplanen nesten seksti millioner kroner av fondet.",
    "quotes": [
+    "Det vert dermed ein netto bruk av disposisjonsfondet i 2027 på 13,5 millionar kroner.",
     "Frå 2028 til 2030 vert det dermed nytta omlag 59 millionar kroner av disposisjonsfondet."
    ]
   },
@@ -383,9 +388,10 @@
   },
   "v-journal": {
    "source": "k-helse",
-   "statement": "Kommunen skal bytte journalsystem i pleie og omsorg i løpet av 2027, sammen med flere andre kommuner. Den venter at personellbesparende teknologi blir nødvendig.",
+   "statement": "Kommunen skal bytte journalsystem i pleie og omsorg i løpet av 2027, sammen med flere andre kommuner. Det krever mye forberedelse, og de fleste ansatte blir involvert. Den venter at personellbesparende teknologi blir nødvendig.",
    "quotes": [
     "Kommunen skal òg, saman med fleire andre kommunar, byte ut pasientjournalsystemet i pleie- og omsorgstenestene i løpet av 2027.",
+    "Dette er eit stort løft som krev omfattande førebuing og ressursbruk, der dei fleste tilsette vil bli involverte.",
     "Innføring av personellbesparande teknologi blir òg nødvendig for å møte aukande behov og avgrensa tilgang på arbeidskraft."
    ]
   },
@@ -408,6 +414,7 @@
    "source": "k-dis",
    "statement": "Kommunen må kjøpe mer hjelp utenfra på grunn av vei- og baneprosjektet, og det gir ekstra kostnader i hele perioden.",
    "quotes": [
+    "Vaksdal kommune har behov for å styrka kapasiteten for å handtere oppgåvene kommunen har inn mot det store samferdselsprosjektet.",
     "Dette medfører utvida kjøp av ekstern kompetanse og kapasitet som supplerer våre lokale ressursar. Det vil påføre kommunen ekstra kostnader gjennom heile perioden."
    ]
   },
@@ -422,7 +429,7 @@
   },
   "v-ki": {
    "source": "k-ki",
-   "statement": "Vaksdal tok i juni 2026 i bruk KI-assistenten Veten sammen med fjorten andre kommuner. De ansatte får opplæring.",
+   "statement": "Vaksdal har tatt i bruk KI-assistenten Veten sammen med fjorten andre kommuner. De ansatte får opplæring.",
    "quotes": [
     "Vaksdal er ein av 15 kommunar på Vestlandet som no tek i bruk den eigenutvikla KI-plattforma Veten.",
     "I samband med innføringa av Veten får tilsette opplæring i trygg, rett og god bruk av kunstig intelligens."
@@ -435,6 +442,27 @@
     "2027 Bygging av anleggstunnelar, fjellsjaktar, riggområder og midlertidige kryss startar",
     "2029 Bygging av veg- og jernbanetunneler startar\n 2039 Ny E16 og dobbeltspor på jernbane mellom Arna–Stanghelle opnar for trafikk",
     "Første tunnelkontrakt i Fellesprosjektet Arna–Stanghelle er signert"
+   ]
+  },
+  "v-etterslep": {
+   "source": "k-dis",
+   "statement": "Kommunen skriver at planlagt vedlikehold må utsettes for å holde budsjettet, og at etterslepet utvikler seg.",
+   "quotes": [
+    "Etterslep på vedlikehald fører til fleire akutte hendingar/skader som må utbetrast. Konsekvensen er at planlagt vedlikehald må utsetjast for å halde budsjettet. Vedlikehald vert salderingspost og etterslepet utviklar seg."
+   ]
+  },
+  "v-svinger": {
+   "source": "k-hov",
+   "statement": "Inntekten fra konsesjonskraft er satt ned for 2028–2030 fordi den varierer svært mye.",
+   "quotes": [
+    "Konsesjonskrafta er budsjettert med ei nettoinntekt på 60,2 millionar kroner i 2027, men er sett ned i perioden 2028–2030, sidan dette er ei svært varierande inntekt."
+   ]
+  },
+  "v-grunnlag": {
+   "source": "k-hov",
+   "statement": "Budsjettforslaget bruker rammetilskudd og skatt fra statsbudsjettet, samme beløp som i forslaget til statsbudsjett.",
+   "quotes": [
+    "Vaksdal kommune legg rammetilskot og skatt frå statsbudsjettet til grunn for budsjettforslaget. Desse er budsjettert med 371 millionar koner, sm er ei auke på 3,8%."
    ]
   }
  },

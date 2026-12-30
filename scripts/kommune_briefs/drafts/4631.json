@@ -1,0 +1,519 @@
+{
+ "state": "unread",
+ "rests_on": "council",
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Vedtaket går i minus i 2027 og 2028, og sparer på et sykehjemsgrep dere ikke har avgjort.",
+  "facts": [
+   "a-res",
+   "a-lindas",
+   "a-stilling"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret vedtok budsjettet 17. desember 2026. Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Det er budsjettert med underskudd i 2027 og 2028 og overskudd i 2029 og 2030.",
+   "facts": [
+    "a-vedtak",
+    "a-res"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret vedtok også at Eikanger skule skal legges ned fra 1. august 2027. Budsjettet utsetter kuttene i lærerårsverk utover normen til 2029.",
+   "facts": [
+    "a-eik",
+    "a-larar"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "I 2027 må dere avgjøre hva Lindås bu- og servicesenter skal brukes til. Dere må også vite hva dere gjør hvis innsparingene svikter.",
+   "facts": [
+    "a-stilling",
+    "a-studie",
+    "a-usikker"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Eikanger skule legges ned",
+   "when": "1. august 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Elevene skal høre til Ostereidet barneskule. De andre forslagene som var på høring, blir ikke gjennomført.",
+    "facts": [
+     "a-eik",
+     "a-krins"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunestyret krever nok ressurser på begge mottaksskolene. SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. Spørsmålet om skolebygg kan komme tilbake.",
+    "facts": [
+     "a-mottak",
+     "pop:6-15:2030",
+     "pop:6-15:2026"
+    ]
+   }
+  },
+  {
+   "title": "Kuttet i lærerårsverk utsettes",
+   "when": "Til 2029",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo å kutte årsverk utover normen fra 2027. Kommunestyret bruker blant annet det skolesammenslåingen sparer, til å vente til 2029.",
+    "facts": [
+     "a-larar"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren mente at sparingen fra skolestrukturen burde styrke driftsresultatet og ikke brukes til noe annet. Dere valgte å bruke den på lærere.",
+    "facts": [
+     "a-advarsel",
+     "a-larar"
+    ]
+   }
+  },
+  {
+   "title": "Forslag om store lån til vann og avløp",
+   "when": "2027 til 2030",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "I kommunedirektørens plan går over en milliard kroner til vann og avløp fra 2027 til 2030. Kommunedirektøren venter at lånene som betales med gebyrer, vokser med over to tredeler fra slutten av 2026 til slutten av 2030.",
+    "facts": [
+     "a-va",
+     "a-valan"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Årsgebyrene for vann og avløp var høyere enn i landet i 2025. Innbyggerne bør få vite hva de nye lånene betyr for regningen.",
+    "facts": [
+     "vanngebyr",
+     "gebyr",
+     "a-valan"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Planen regner med en sparing dere ikke har vedtatt grunnlaget for",
+   "kind": "analyse",
+   "text": "Planen har ført opp lavere utgifter fra 2029 ved å legge om tilbudet på Lindås bu- og servicesenter. Kommunestyret vil først ta stilling til bruken av bygget når en mulighetsstudie er klar. Sier dere nei, må pengene finnes et annet sted.",
+   "facts": [
+    "a-lindas",
+    "a-stilling"
+   ]
+  },
+  {
+   "title": "Kunstig intelligens har så langt ikke gitt sparingen planen regner med",
+   "kind": "analyse",
+   "text": "I oppvekst har det ikke vært mulig å hente ut en økonomisk effekt. I helse og omsorg ble et krav for 2026 ikke nådd. Kommunestyret har likevel lagt sparekravet i helse og omsorg inn igjen fra 2028.",
+   "facts": [
+    "a-ki",
+    "a-kihelse"
+   ]
+  },
+  {
+   "title": "Små reserver møter høye renter",
+   "kind": "analyse",
+   "text": "Fondet er i kommunedirektørens forslag rundt en tredel av nivået i kommunens egen regel.. Budsjettet for 2027 har mye høyere renteutgifter enn regnskapet for 2025. SSB viser en reserve på {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet.",
+   "facts": [
+    "a-fond",
+    "a-rente",
+    "key:free_reserve:2025",
+    "land:free_reserve:2025"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva skal Lindås bu- og servicesenter brukes til?",
+   "when": "Når mulighetsstudien er klar, etter planen våren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren foreslo å avvikle sykehjemsdriften der når Omsorg pluss i Knarvik er klart. SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026.",
+    "facts": [
+     "a-avvikle",
+     "a-studie",
+     "pop:80+:2030",
+     "pop:80+:2026"
+    ]
+   },
+   "options": [
+    {
+     "field": "Tjenester",
+     "title": "Avvikle sykehjemsdriften først når nye plasser er i bruk",
+     "gives": "Kan samle fagfolk og gi lavere utgifter.",
+     "costs": "Beboere og pårørende på Lindås kan få lengre vei. Økonomien i Knarvik-prosjektet er usikker.",
+     "facts": [
+      "a-avvikle",
+      "a-knarvik"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Bruk deler av bygget til legekontor og omsorgsboliger",
+     "gives": "Kan holde tjenester på Lindås og spare leie.",
+     "costs": "Ombyggingen koster penger før den kan gi lavere utgifter.",
+     "facts": [
+      "a-legekontor"
+     ]
+    },
+    {
+     "field": "Personell",
+     "title": "Behold sykehjemmet og prøv å få flere fast ansatte dit",
+     "gives": "Kan gi trygghet for beboerne og mindre bruk av vikarbyrå.",
+     "costs": "Det har lenge vært vanskelig å få folk dit, og sparingen i planen må dekkes på annen måte.",
+     "facts": [
+      "a-vikar",
+      "a-lindas"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva gjør dere hvis innsparingene ikke holder?",
+   "when": "Etter første tertial 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren skriver at flere tiltak er usikre, både i tid og virkning. Kommunestyret skriver selv at fondet kan bli tomt innen kort tid hvis driften fortsetter som før.",
+    "facts": [
+     "a-usikker",
+     "a-tomt"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Lag takst for boliger i 2027, men ta stilling til skatten senere",
+     "gives": "Kan gi en ny inntekt fra 2028 hvis dere trenger den.",
+     "costs": "Taksering koster penger. Flertallet har sagt nei til skatt på hus og hytter, og den rammer også dem med lav inntekt.",
+     "facts": [
+      "a-skatt",
+      "a-neiskatt"
+     ]
+    },
+    {
+     "field": "Organisering",
+     "title": "Velg reservetiltak allerede våren 2027",
+     "gives": "Kan hindre raske kutt midt i året.",
+     "costs": "Ansatte kan bli urolige uten grunn.",
+     "facts": [
+      "a-usikker"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Mål gevinsten av kunstig intelligens før den føres i budsjettet",
+     "gives": "Kan vise hvilke verktøy som faktisk sparer tid.",
+     "costs": "Sparekravet må dekkes av noe annet så lenge.",
+     "facts": [
+      "a-ki",
+      "a-kihelse"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvor mye skal dere pusse opp i Sæbø barnehage og Meland ungdomsskule?",
+   "when": "Innen mars 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunestyret har bedt om en nøktern ramme for begge byggene. Planer om flere nye skolebygg er stoppet.",
+    "facts": [
+     "a-saebo",
+     "a-stoppet"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Gjør det som er nødvendig nå",
+     "gives": "Kan gi lavere lån på kort sikt.",
+     "costs": "Mer kan måtte gjøres senere, og det kan bli dyrere.",
+     "facts": [
+      "a-saebo"
+     ]
+    },
+    {
+     "field": "Skole",
+     "title": "Se begge byggene sammen med ventet barnetall",
+     "gives": "Kan hindre at dere pusser opp plasser som ikke trengs.",
+     "costs": "Arbeidet kan ta lengre tid, og barna får vente.",
+     "facts": [
+      "a-saebo",
+      "pop:6-15:2030"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har lest fellesframlegget kommunen viser til som vedtatt, men ikke møteprotokollen. Den ligger i en saksportal vi ikke leser.",
+  "Vi har ikke funnet at vedtaket endrer sparingen kommunedirektøren førte opp for Lindås fra 2029.",
+  "Fondet, vann og avløp er fortalt fra kommunedirektørens forslag. Vi har ikke sett tallene regnet på nytt etter vedtaket.",
+  "Vi har ikke funnet hva lånene til vann og avløp betyr for gebyrene etter 2027."
+ ],
+ "own_facts": {
+  "a-vedtak": {
+   "source": "ny",
+   "statement": "Kommunestyret vedtok budsjett og økonomi- og handlingsplan i møtet 17. desember 2026. Fellesframlegget fra sju partier fikk flertall.",
+   "quotes": [
+    "Politikarane har vedtatt budsjett og økonomi- og handlingsplan for 2027-2030",
+    "Høgre, Kristeleg folkeparti, Framstegspartiet, Arbeidarpartiet, Senterpartiet, Venstre og Velferds- og innovasjonspartiet fekk fleirtal for sitt forslag.",
+    "Opptak frå kommunestyremøtet 17. desember"
+   ]
+  },
+  "a-res": {
+   "source": "ks",
+   "statement": "Netto driftsresultat er i vedtaket et underskudd i 2027 og 2028 på under ti millioner kroner hvert år. Det er overskudd i 2029 og et større overskudd i 2030.",
+   "quotes": [
+    "Netto driftsresultat\t5 590\t694\t6 284\t3 600\t5 751\t9 351\t19 544\t-25 528\t-5 984\t-38 942\t-2 423\t-41 365"
+   ]
+  },
+  "a-tomt": {
+   "source": "ks",
+   "statement": "Flertallet skriver at fondet vil være tomt innen kort tid hvis kommunen fortsetter som før.",
+   "quotes": [
+    "Alver kommune driv dyrare enn det inntektene tilseier, og om vi held fram som før vil vi framover bruka så mykje meir pengar at disposisjonsfondet vil vera tømt innan kort tid."
+   ]
+  },
+  "a-neiskatt": {
+   "source": "ks",
+   "statement": "Kommunestyret vil ikke innføre eiendomsskatt på hus og hytter.",
+   "quotes": [
+    "Vidare meiner vi at det ikkje er riktig å overføra rekninga til innbyggjarane gjennom eigedomsskatt på hus og hytter."
+   ]
+  },
+  "a-larar": {
+   "source": "ks",
+   "statement": "Årsverk til lærere utover normen skal ikke kuttes før i 2029. Pengene kommer blant annet fra det endringer i skolestrukturen skal spare.",
+   "quotes": [
+    "Vi vil bruka midlane vi sparer frå endringar i skulestruktur til å redusera nedtrekk i lærarårsverk utover norm.",
+    "Samla gjer dette at kommunen ikkje skal ta ned lærarårsverk frå tiltaket \"Skule - Årsverk utover norm (2027-2030)\" før i 2029."
+   ]
+  },
+  "a-mottak": {
+   "source": "ks",
+   "statement": "Kommunestyret krever nok ressurser til Ostereidet og Leiknes skoler, som skal ta imot elevene fra Eikanger.",
+   "quotes": [
+    "Kommunestyret føreset at kommunedirektøren vil sikra tilstrekkelege ressursar til Ostereidet og Leiknes skular som mottaksskular for elevar frå Eikanger."
+   ]
+  },
+  "a-stilling": {
+   "source": "ks",
+   "statement": "Kommunestyret vil ta endelig stilling til bruken av Lindås bu- og servicesenter når mulighetsstudien behandles.",
+   "quotes": [
+    "Kommunestyret viser til bustadplan og vil ta endeleg stilling til den framtidige bruken av Lindås bu- og servicesenter i samband med handsaming av moglegheitsstudiet."
+   ]
+  },
+  "a-kihelse": {
+   "source": "ks",
+   "statement": "Kommunedirektøren hadde tatt ut et sparekrav i helse og omsorg fra kunstig intelligens fordi det ikke ble nådd i 2026. Kommunestyret la det inn igjen fra 2028.",
+   "quotes": [
+    "Felles - Ikkje realisert KI innsparing 2026 (2027-2030)",
+    "Vi ser at innsparingar knytt til auka bruka av KI er reversert for Helse og omsorg for heile perioden. Sjølv om tiltaket kanskje tek litt lenger tid, ønskjer vi likevel å ha det med frå 2028"
+   ]
+  },
+  "a-eik": {
+   "source": "sk",
+   "statement": "Kommunestyret vedtok høsten 2026 å legge ned Eikanger skule fra 1. august 2027. De andre strukturtiltakene på høring blir ikke gjennomført.",
+   "quotes": [
+    "Eikanger skule blir lagt ned frå 1. august 2027.",
+    "Dei andre strukturtiltaka som har vore på høyring blir ikkje gjennomførte."
+   ]
+  },
+  "a-krins": {
+   "source": "sk",
+   "statement": "Eikanger skolekrets blir en del av kretsen til Ostereidet barneskule. Elevene kan søke om plass på Leiknes skule hvis det er kapasitet.",
+   "quotes": [
+    "Forskrift for skulekrinsar i Alver kommune blir endra, slik at Eikanger barneskulekrins blir inkludert i Ostereidet barneskulekrins.",
+    "Elevar frå Eikanger barneskulekrins kan, etter søknad og om det er kapasitet, få plass på Leiknes skule."
+   ]
+  },
+  "a-saebo": {
+   "source": "sk",
+   "statement": "Oppgradering av Sæbø barnehage og Meland ungdomsskule skal behandles politisk innen mars 2027, med en nøktern ramme.",
+   "quotes": [
+    "Oppgradering av Sæbø barnehage og Meland ungdomsskule skal leggjast fram for politisk handsaming innan mars 2027, med fokus på minimumsbehov og ei nøktern ramme til utbetringar."
+   ]
+  },
+  "a-stoppet": {
+   "source": "sk",
+   "statement": "Flere investeringsprosjekter og mulighetsstudier for skolebygg er stoppet, blant dem ny skole på Eikanger/Fyllingsnes og ny ungdomsskole på Frekhaug.",
+   "quotes": [
+    "Følgande investeringsprosjekt og moglegheitsstudiar blir stoppa:",
+    "Tiltak 12: Ny ungdomsskule på Frekhaug"
+   ]
+  },
+  "a-lindas": {
+   "source": "ho",
+   "statement": "Planen har ført opp lavere utgifter fra 2029 ved å legge om tilbudet ved Lindås bu- og servicesenter: nær ti millioner kroner i 2029 og nær tjue millioner i 2030.",
+   "quotes": [
+    "Sjukeheimar - Omlegging av tjenestetiltbudet ved Lindås bu og servicesenter (2027-2030).Lenke åpnes i sprettoppvindu | 0 | 0 | -9 500 | -19 000",
+    "Beskriving tiltak | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030"
+   ]
+  },
+  "a-avvikle": {
+   "source": "kd",
+   "statement": "Kommunedirektøren foreslo å avvikle sykehjemsdriften på Lindås når Omsorg pluss i Knarvik står klart, etter en foreløpig plan i 2029.",
+   "quotes": [
+    "Kommunedirektøren føreslår derfor i denne budsjett og økonomiplanen å avvikle sjukeheimsdrifta ved Lindås bu- og servicesenter når det planlagde Omsorg pluss-tilbodet i Knarvik står klart, etter den førebelse framdriftsplanen i 2029."
+   ]
+  },
+  "a-studie": {
+   "source": "kd",
+   "statement": "En mulighetsstudie av framtidig sykehjemsstruktur skal etter planen være ferdig våren 2027.",
+   "quotes": [
+    "Studien skal etter planen vere ferdig våren 2027."
+   ]
+  },
+  "a-knarvik": {
+   "source": "kd",
+   "statement": "Omsorg pluss i Knarvik er planlagt med heldøgns omsorgsboliger. Økonomien i prosjektet er usikker.",
+   "quotes": [
+    "Heildøgns omsorgsbustader i Knarvik er under utvikling med om lag 64 planlagde leilegheiter.",
+    "Det er usikkerheit knytt til økonomien i prosjektet."
+   ]
+  },
+  "a-legekontor": {
+   "source": "kd",
+   "statement": "Kommunedirektøren ser for seg at den ene delen av bygget på Lindås kan bli legekontor og den andre omsorgsboliger. Det kan spare leie.",
+   "quotes": [
+    "Kommunedirektøren ser for seg at den eine delen av bygget kan vurderast bygd om til legekontor. Dette kan frigjere leigekostnader kommunen i dag har i Lindås senter",
+    "Den andre delen av bygget kan vurderast bygd om til seks til åtte omsorgsbustader som får tenester frå heimetenesta."
+   ]
+  },
+  "a-vikar": {
+   "source": "kd",
+   "statement": "Bemanningsbyrå dekker i perioder en stor del av behovet på Lindås. Det har over tid vært vanskelig å finne varige løsninger noen steder.",
+   "quotes": [
+    "Ved Lindås bu- og servicesenter blir ein stor del av bemanningsbehovet i periodar dekt av bemanningsbyrå.",
+    "Likevel har det over tid vore vanskeleg å finne varige løysingar ved nokre lokasjonar."
+   ]
+  },
+  "a-usikker": {
+   "source": "kd",
+   "statement": "Kommunedirektøren skriver at flere av de nye tiltakene er usikre, både i tid og i økonomisk virkning.",
+   "quotes": [
+    "250 millionar kroner i nye tiltak på kort tid er særdeles utfordrande, og fleire av tiltaka er usikre med omsyn til tid til gjennomføring og økonomisk effekt."
+   ]
+  },
+  "a-advarsel": {
+   "source": "kd",
+   "statement": "Kommunedirektøren mente at det endret skolestruktur sparer, bare skulle styrke driftsresultatet.",
+   "quotes": [
+    "Den økonomiske innsparinga av tiltaka som blir føreslått i skulestruktursaka må etter kommunedirektøren sitt syn ikkje brukast til noko anna enn å styrkje kommunen sitt driftsresultat."
+   ]
+  },
+  "a-skatt": {
+   "source": "kd",
+   "statement": "Kommunedirektøren rådet kommunestyret til å taksere i 2027 og innføre eiendomsskatt fra 2028.",
+   "quotes": [
+    "tilrådinga er å gjennomføre taksering i 2027 og innføre eigedomsskatt frå 2028 med ein skattesats på 1 promille, med gradvis auke til 4 promille i 2031."
+   ]
+  },
+  "a-rente": {
+   "source": "kd",
+   "statement": "Rentekostnadene er i kommunedirektørens forslag nær sytti millioner kroner høyere i 2027 enn i regnskapet for 2025.",
+   "quotes": [
+    "Berre frå rekneskap 2025 til budsjett 2027 er det ei auke i rentekostnader på 69 millionar kroner."
+   ]
+  },
+  "a-fond": {
+   "source": "ut",
+   "statement": "Disposisjonsfondet var i kommunedirektørens forslag beregnet til rundt en tredel av nivået i kommunens egen regel i hele perioden.",
+   "quotes": [
+    "Disposisjonsfondet er redusert betydeleg dei siste åra og ligg langt under kommunen si handlingsregel på 15 prosent. Med tala i økonomiplanen er fondet venta å liggje mellom 4,4 og 5,7 prosent av dei frie inntektene i perioden 2027–2030."
+   ]
+  },
+  "a-valan": {
+   "source": "ut",
+   "statement": "Lån til vann og avløp som betales med gebyrer, vokser i kommunedirektørens plan fra godt over en milliard kroner ved slutten av 2026 til godt over to milliarder ved slutten av 2030.",
+   "quotes": [
+    "Lån til VA-investeringar finansiert med gebyrinntekter | -1 297 \n | -1 780 \n | -1 966 \n | -2 097 \n | -2 190"
+   ]
+  },
+  "a-va": {
+   "source": "inv",
+   "statement": "Investeringene i vann og avløp er i kommunedirektørens forslag over en milliard kroner fra 2027 til 2030.",
+   "quotes": [
+    "Av dette er investeringar innan vatn og avløp på 1 018,2 millionar kroner."
+   ]
+  },
+  "a-ki": {
+   "source": "op",
+   "statement": "Kommunen skriver at det ikke har vært mulig å hente ut en økonomisk effekt av kunstig intelligens i oppvekst, og at det er lite sannsynlig i 2027.",
+   "quotes": [
+    "Det har ikkje vore mogleg å hente ut ein økonomisk effekt av innføring av KI i sektoren, og det er lite sannsynleg at dette lar seg gjere i 2027 heller."
+   ]
+  }
+ },
+ "own_sources": {
+  "ks": {
+   "publisher": "Alver kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunestyrets vedtak 17. desember 2026 (fellesframlegget)",
+   "url": "https://pub.framsikt.net/2027/alver/ps-2027-fellesframlegg_til_%C3%B8konomiplan_2027-2030/#/polsim/politicalsimulation/",
+   "read_on": "2026-12-30"
+  },
+  "ny": {
+   "publisher": "Alver kommune",
+   "title": "Politikerne har vedtatt budsjett og økonomi- og handlingsplan for 2027–2030, kommunens egen omtale",
+   "url": "https://www.alver.kommune.no/nyhet/e74ae236-93eb-4d27-a498-d68402dc1112",
+   "read_on": "2026-12-30"
+  },
+  "sk": {
+   "publisher": "Alver kommune",
+   "title": "Barnehage- og skolebruksplan, vedtatt høsten 2026",
+   "url": "https://www.alver.kommune.no/artikkel/barnehage--og-skulebruksplan",
+   "read_on": "2026-12-30"
+  },
+  "kd": {
+   "publisher": "Alver kommune",
+   "title": "Kommunedirektørens forslag til økonomi- og handlingsplan 2027–2030, innledning",
+   "url": "https://pub.framsikt.net/2027/alver/bm-2027-ok_plan_27_30_alver_kommune#/generic/summary/feca9374-6ca1-4b4a-a889-55716c68d0a4-cn",
+   "read_on": "2026-12-30"
+  },
+  "ho": {
+   "publisher": "Alver kommune",
+   "title": "Kommunedirektørens forslag til økonomi- og handlingsplan 2027–2030, helse og omsorg",
+   "url": "https://pub.framsikt.net/2027/alver/bm-2027-ok_plan_27_30_alver_kommune#/budsa/orgstructuremain/50",
+   "read_on": "2026-12-30"
+  },
+  "op": {
+   "publisher": "Alver kommune",
+   "title": "Kommunedirektørens forslag til økonomi- og handlingsplan 2027–2030, oppvekst",
+   "url": "https://pub.framsikt.net/2027/alver/bm-2027-ok_plan_27_30_alver_kommune#/budsa/orgstructuremain/60",
+   "read_on": "2026-12-30"
+  },
+  "inv": {
+   "publisher": "Alver kommune",
+   "title": "Kommunedirektørens forslag til økonomi- og handlingsplan 2027–2030, investeringer",
+   "url": "https://pub.framsikt.net/2027/alver/bm-2027-ok_plan_27_30_alver_kommune#/generic/summary/investmentplan",
+   "read_on": "2026-12-30"
+  },
+  "ut": {
+   "publisher": "Alver kommune",
+   "title": "Kommunedirektørens forslag til økonomi- og handlingsplan 2027–2030, økonomisk utvikling",
+   "url": "https://pub.framsikt.net/2027/alver/bm-2027-ok_plan_27_30_alver_kommune#/generic/summary/prfrev",
+   "read_on": "2026-12-30"
+  }
+ }
+}

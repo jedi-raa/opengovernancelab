@@ -1,8 +1,8 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
-  "read": "rådmannens saksframlegg og formannskapets innstilling til budsjett for 2027",
+  "read": "formannskapets innstilling til budsjett og økonomiplan",
   "dated": "2026-11-24"
  },
  "written_on": "2026-12-30",
@@ -12,11 +12,9 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Budsjettforslaget gir nesten ikke overskudd, og fondet er på kommunens egen minstegrense.",
+  "text": "Budsjettforslaget lar fondet falle under kommunens egen minstegrense fra 2028.",
   "facts": [
-   "m-resultat",
-   "m-fond",
-   "m-mal"
+   "m-under"
   ]
  },
  "summary": [
@@ -30,19 +28,18 @@
   },
   {
    "kind": "fakta",
-   "text": "Formannskapet gikk inn for forslaget 24. november 2026. Det gir et disposisjonsfond, altså sparepenger, på ti prosent av inntektene ved utgangen av 2027. Det er akkurat kommunens minstemål.",
+   "text": "Formannskapet gikk inn for forslaget 24. november 2026. Disposisjonsfondet, altså sparepengene, er på kommunens minstemål på ti prosent av inntektene i 2027. Det er under målet i 2028, 2029 og 2030.",
    "facts": [
     "m-innst",
-    "m-fond",
-    "m-mal"
+    "m-under"
    ]
   },
   {
    "kind": "analyse",
-   "text": "Dere må ta stilling til hvor mye av fondet driften kan bruke fram til 2028. Da venter rådmannen at eiendomsskatten begynner å øke. Dere må også avklare hva dere vil svare om små kommuners framtid.",
+   "text": "Driften går i pluss, men ikke nok til å betale investeringene. Dere må ta stilling til om fondet skal ta forskjellen, eller om noe skal koste mindre. Dere må også avklare hva dere vil svare om små kommuners framtid.",
    "facts": [
-    "m-strammere",
-    "m-trafo",
+    "m-hvorfor",
+    "m-under",
     "nou12",
     "nou-frist"
    ]
@@ -73,22 +70,42 @@
   {
    "title": "Ny transformatorstasjon i Krossdalen",
    "when": "Eiendomsskatt ventet fra 2028",
-   "status": "ventet",
+   "status": "pågår",
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Statnett har fått de godkjenningene som trengs for å bygge. Rådmannen venter gradvis mer eiendomsskatt fra 2028, og at det siste året i planen blir det beste.",
+    "text": "Statnett har startet arbeidet, og stasjonen er ventet ferdig i 2030. Kommunen venter mer eiendomsskatt fra 2028.",
     "facts": [
-     "m-statnett",
      "m-trafo"
     ]
    },
    "here": {
     "kind": "analyse",
-    "text": "Blir anlegget forsinket, kan pengene komme senere enn planen regner med. Da må fondet eller tjenestene ta forskjellen.",
+    "text": "Kommer skatten senere enn planen regner med, kan fondet bli enda mindre.",
     "facts": [
      "m-trafo",
-     "m-strammere"
+     "m-under"
+    ]
+   }
+  },
+  {
+   "title": "Dyrere vann",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Forslaget øker vanngebyret med omtrent førti prosent.",
+    "facts": [
+     "m-vann"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "I 2025 var vanngebyret lavere enn i landet. Innbyggerne bør få vite hvorfor det øker så mye på én gang.",
+    "facts": [
+     "vanngebyr",
+     "m-vann"
     ]
    }
   },
@@ -118,19 +135,19 @@
  ],
  "patterns": [
   {
-   "title": "Fondet skulle vokse, men nå venter rådmannen at det minker",
+   "title": "Fondet skulle vokse, men nå er det ventet å minke",
    "kind": "analyse",
-   "text": "Planen fra desember 2025 regnet med at disposisjonsfondet skulle vokse fram til 2029. Et år senere skriver rådmannen at det blir mindre. Ved utgangen av 2025 var det {key:free_reserve:2025} prosent av inntektene, ifølge SSB.",
+   "text": "Planen fra desember 2025 regnet med at disposisjonsfondet skulle vokse fram til 2029. Et år senere venter kommunen at det minker. Ved utgangen av 2025 var det {key:free_reserve:2025} prosent av inntektene, ifølge SSB.",
    "facts": [
     "m-planfond",
-    "m-strammere",
+    "m-hvorfor",
     "key:free_reserve:2025"
    ]
   },
   {
-   "title": "Sykehjemmet har langt flere plasser enn dere brukte",
+   "title": "Sykehjemmet har langt flere plasser enn dere bruker",
    "kind": "analyse",
-   "text": "Modalstunet har seksten plasser. I desember 2025 skrev kommunen at fire til seks var i bruk. SSB viser at hvert døgn på institusjon kostet mer enn i landet i 2025. Faste utgifter fordelt på få beboere kan være en del av forklaringen.",
+   "text": "Modalstunet har seksten plasser. Kommunen skriver at fem til sju har vært i bruk. SSB viser at hvert døgn på institusjon kostet mer enn i landet i 2025. Faste utgifter fordelt på få beboere kan være en del av forklaringen.",
    "facts": [
     "m-tunet",
     "dogn"
@@ -139,8 +156,9 @@
   {
    "title": "Færre barn og en skoleavtale som gjelder ett år om gangen",
    "kind": "analyse",
-   "text": "SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. På Mo skule går også elever fra Eidslandet i Vaksdal. Den avtalen kan begge kommunene si opp.",
+   "text": "Kommunen venter tretten barn i barnehagen fra høsten 2027, mot tjue i 2026–2027. SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. På Mo skule går også elever fra Eidslandet i Vaksdal. Den avtalen kan begge kommunene si opp.",
    "facts": [
+    "m-barn",
     "pop:6-15:2030",
     "pop:6-15:2026",
     "m-elev"
@@ -149,15 +167,14 @@
  ],
  "decisions": [
   {
-   "title": "Hvordan skal dere holde fondet over minstegrensen?",
-   "when": "Første økonomirapport i 2027",
+   "title": "Hvordan skal fondet holdes over minstegrensen?",
+   "when": "Før budsjettet for 2028",
    "why": {
     "kind": "analyse",
-    "text": "Fondet er på minstemålet ved utgangen av 2027 i forslaget. Rådmannen venter at det minker i planperioden.",
+    "text": "Fondet er under minstemålet fra 2028 i forslaget. Kommunen regner også med at integreringstilskuddet tar slutt etter 2028.",
     "facts": [
-     "m-fond",
-     "m-mal",
-     "m-strammere"
+     "m-under",
+     "m-flykt"
     ]
    },
    "options": [
@@ -168,13 +185,13 @@
      "costs": "Mindre til nye tiltak, og ingen hjelp i år med lav pris.",
      "facts": [
       "m-kraft",
-      "m-fond"
+      "m-under"
      ]
     },
     {
      "field": "Tjenester",
      "title": "Ta fram listen over kutt som ikke ble gjennomført",
-     "gives": "Kan gi varig lavere utgifter fra 2028.",
+     "gives": "Kan gi bedre driftsresultat.",
      "costs": "Noen innbyggere kan miste tilbud eller støtte de har i dag.",
      "facts": [
       "m-kutt"
@@ -186,8 +203,8 @@
      "gives": "Kan spare fondet for uttak de første årene.",
      "costs": "Vedlikehold som utsettes, kan bli dyrere.",
      "facts": [
-      "m-trafo",
-      "m-strammere"
+      "m-invest",
+      "m-trafo"
      ]
     }
    ]
@@ -209,7 +226,7 @@
      "field": "Samarbeid",
      "title": "Tilby nabokommuner faste plasser med avtale over flere år",
      "gives": "Kan gi inntekt og holde på fagfolk.",
-     "costs": "Budsjettet for 2026 regnet med slik inntekt før det fantes en avtale. Det kan være vanskelig å finne en partner.",
+     "costs": "Det var ikke etterspørsel i 2026, så inntekten er usikker.",
      "facts": [
       "m-leie",
       "m-tunet"
@@ -227,11 +244,12 @@
     },
     {
      "field": "Teknologi",
-     "title": "Velg et nytt varslingsanlegg som også kan brukes hjemme hos folk",
-     "gives": "Kan gi trygghet både på sykehjemmet og hjemme.",
+     "title": "Se nytt varslingsanlegg på Modalstunet og nye trygghetsalarmer hjemme under ett",
+     "gives": "Kan gi ett opplegg for varsling på sykehjemmet og hjemme.",
      "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
      "facts": [
       "m-signal",
+      "m-alarm",
       "m-hjem"
      ]
     }
@@ -273,8 +291,7 @@
  ],
  "unsure": [
   "Kommunestyret skulle behandle budsjettet 17. desember 2026. Vi har ikke funnet vedtaket, og tallene kan være endret.",
-  "Selve budsjettdokumentet for 2027 var ikke mulig å åpne for oss. Vi har lest saksframlegget og formannskapets protokoll. Det som står om sykehjem og skole, er fra planen for 2026.",
-  "Vi vet ikke hvor mange plasser på Modalstunet som er i bruk nå."
+  "Teksten og tabellen i budsjettdokumentet viser ulik økning i eiendomsskatten fra 2028. Vi vet ikke hva som er riktig."
  ],
  "own_facts": {
   "m-innst": {
@@ -286,25 +303,18 @@
    ]
   },
   "m-resultat": {
-   "source": "m-sak",
-   "statement": "Forslaget har et netto driftsresultat på en halv million kroner i 2027, under en halv prosent av inntektene. Alle årene i planen ligger under kommunens mål på tre prosent.",
+   "source": "m-bud",
+   "statement": "Forslaget har et netto driftsresultat på omtrent en halv million kroner i 2027, under en halv prosent av inntektene. Alle årene i planen ligger under kommunens mål på tre prosent.",
    "quotes": [
-    "Framlegget til budsjett og økonomiplan er saldert med netto driftsresultat under 3 % for alle\nåra i planperioden. I budsjettframlegget for 2027 utgjer netto driftsresultat kr 0,5 millionar,\nnoko som utgjer om lag 0,4 % av samla driftsinntekt.",
-    "0,4 % som er mykje under vedteken målsetjing på minst 3 %."
-   ]
-  },
-  "m-strammere": {
-   "source": "m-sak",
-   "statement": "Rådmannen skriver at handlingsrommet blir gradvis svakere i planperioden fordi disposisjonsfondet blir mindre.",
-   "quotes": [
-    "Utgiftsauke som ikkje vert dekka gjennom tilsvarande inntektsauke gjer at økonomien igjen\nsyner ein tilstramming og den økonomiske handlefridomen vert gradvis svakare i\nplanperioden gjennom at disposisjonsfonda vert redusert."
+    "Netto driftsresultat er i budsjettinnstillinga venta å verte omlag kr 0,5 millionar i 2027, noko\nsom utgjer 0,4 % av driftsinntekta.",
+    "I innstillinga til budsjett/økonomiplan er netto driftsresultat under måltalet på min. 3 % alle\nåra i planperioden."
    ]
   },
   "m-trafo": {
-   "source": "m-sak",
-   "statement": "Rådmannen venter mer eiendomsskatt fra en ny transformatorstasjon gradvis fra 2028, og at det siste året i planen blir det beste.",
+   "source": "m-bud",
+   "statement": "Statnett har startet arbeidet med ny transformatorstasjon i Krossdalen. Den er ventet ferdig i 2030. Kommunen venter mer eiendomsskatt fra 2028.",
    "quotes": [
-    "På den andre sida er det venta\ninntektsauke frå eigedomsskatt på ny transformatorstasjon som vert gradvis innfasa frå\n2028, som gjer at siste året i planperioden er venta å bli det beste økonomisk sett."
+    "Vidare\nhar Statnett igangsett arbeidet med ny transformatorstasjon i Krossdalen i Modalen kommune.\nDenne er venta å verte ferdig i 2030, men vil truleg kunne gje auka eigedomsskatteinntekt frå\n2028."
    ]
   },
   "m-kraft": {
@@ -312,21 +322,6 @@
    "statement": "Forslaget regner med ti millioner kroner fra salg av konsesjonskraft i 2027. Det er omtrent to millioner mindre enn i det justerte budsjettet for 2026.",
    "quotes": [
     "Kommunestyret gjorde i møte i september vedtak om fortsatt sal av konsesjonskraft i 2027.\nInntekt frå slikt sal er budsjettert med kr 10 millionar, som er om lag kr 2,0 millionar lågare\nenn budsjettert inntekt frå konsesjonskraft i 2026 etter justering av budsjettet."
-   ]
-  },
-  "m-fond": {
-   "source": "m-prot",
-   "statement": "Budsjettforslaget gir et disposisjonsfond på ti prosent av inntektene ved utgangen av 2027. Næringsfondet er regnet med i beløpet.",
-   "quotes": [
-    "Budsjettet legg opp til eit disposisjonsfond (10 %) og ei lånegjeld (36,4 %)\ninnanfor finansielle måltal.",
-    "Disp.fond per 31.12.2027: kr 14,2 mill. (inkl. næringsfond)"
-   ]
-  },
-  "m-mal": {
-   "source": "m-plan",
-   "statement": "Kommunens mål er et disposisjonsfond på minst ti prosent av de årlige inntektene.",
-   "quotes": [
-    "Disposisjonsfond – mål: minst 10 % av årleg driftsinntekt"
    ]
   },
   "m-planfond": {
@@ -337,42 +332,44 @@
    ]
   },
   "m-kutt": {
-   "source": "m-plan",
-   "statement": "Planen fra desember 2025 har en liste over mulige kutt som ikke ble gjennomført. Den viser hva som kunne vært aktuelt uten inntektene fra kraftsalg.",
+   "source": "m-bud",
+   "statement": "Innstillingen har en liste over mulige kutt som ikke er tatt med i budsjettet. De ville gitt bedre driftsresultat.",
    "quotes": [
-    "Dei er vist her for å synleggjere aktuelle tiltak som kunne vore aktuelle om ikkje inntekta\nhadde auka som følgje av sal av konsesjonskraft."
+    "I tabellen under er det lista opp moglege tiltak som ikkje har\nvorte gjennomført og heller ikkje i år har vorte tatt med i salderinga av budsjettet.",
+    "Eventuell iverksetjing av tiltaka under vil auka venta\ndriftsresultat."
    ]
   },
   "m-tunet": {
-   "source": "m-plan",
-   "statement": "Modalstunet har seksten sykehjemsplasser. I desember 2025 skrev kommunen at fire til seks var i bruk gjennom året.",
+   "source": "m-bud",
+   "statement": "Modalstunet har seksten sykehjemsplasser. Fem til sju har vært i bruk gjennom året, med korttidsplasser og avlastning.",
    "quotes": [
-    "Modalstunet har totalt 16 sjukeheimsplassar. Drifta har stabilisert seg på 4-6 plasser gjennom\nåret inkludert korttidsplassar /avlastning/1 stk. leigeplass frå 01.01.25 – 22.09.25."
+    "Modalstunet har totalt 16 sjukeheimsplassar. Drifta har stabilisert seg på 5-7 plasser gjennom\nåret inkludert korttidsplassar /avlastning."
    ]
   },
   "m-leie": {
-   "source": "m-plan",
-   "statement": "Budsjettet for 2026 regnet med inntekt fra å leie ut en plass til andre kommuner, men kommunen hadde ikke fått noen avtale.",
+   "source": "m-bud",
+   "statement": "Budsjettet for 2027 har ingen inntekt fra å leie ut plass til andre kommuner, fordi det ikke var etterspørsel i 2026.",
    "quotes": [
-    "Såleis er det lagt til grunn inntekt, sjølv om me førebels ikkje har fått avtale med andre\nkommunar om leigeplass."
+    "I budsjettet for 2027 er det ikkje lagt inn inntekter\nfor leigeplass frå andre kommunar då det ikkje har vore etterspurnad i 2026."
    ]
   },
   "m-hjem": {
-   "source": "m-plan",
+   "source": "m-bud",
    "statement": "Kommunen venter behov for mer hjemmetjeneste og praktisk hjelp når flere eldre bor hjemme.",
    "quotes": [
-    "Ved at fleire eldre bur heime, vil det verte behov for auke i heimeteneste og\npraktisk bistand."
+    "Ved at fleire eldre bur heime, vil det verte behov for auke i heimeteneste\nog praktisk bistand."
    ]
   },
   "m-signal": {
-   "source": "m-plan",
-   "statement": "Varslingsanlegget på Modalstunet er fra 1985 og har vært ustabilt. Kommunen skrev i desember 2025 at det er stort behov for et nytt.",
+   "source": "m-bud",
+   "statement": "Varslingsanlegget på Modalstunet er fra 1985 og har vært ustabilt. Et forprosjekt for et nytt er lagt inn i 2027.",
    "quotes": [
-    "Signalanlegget på Modalstunet- er frå huset var nytt i 1985 og har vore ustabilt fleire gonger.\nDet er stort behov for å skaffe nytt anlegg som kan nyttast på ein trygg måte."
+    "Signalanlegget på Modalstunet er frå huset var nytt i 1985 og har vore ustabilt fleire gonger.\nDet er stort behov for å skaffe nytt anlegg som kan nyttast på ein trygg måte.",
+    "Budsjettert kostnad 2027 til forprosjekt             kr 125 000"
    ]
   },
   "m-elev": {
-   "source": "m-plan",
+   "source": "m-bud",
    "statement": "Elever fra Eidslandet i Vaksdal går på Mo skule. Avtalen gjelder for ett år om gangen til en av partene sier den opp.",
    "quotes": [
     "Alle elevar frå Eidslandet i Vaksdal kommune går framleis på Mo skule. Avtalen gjeld for eit\når om gongen fram til den vert sagt opp av ein av partane."
@@ -401,11 +398,54 @@
     "Saka har vore utgreidd etter eit innbyggjarinitiativ."
    ]
   },
-  "m-statnett": {
-   "source": "m-st",
-   "statement": "Statnett har fått både konsesjon og detaljplan godkjent for Krossdalen transformatorstasjon og kan starte byggingen.",
+  "m-under": {
+   "source": "m-bud",
+   "statement": "I innstillingen er disposisjonsfondet på kommunens minstemål på ti prosent av inntektene i 2027 og under målet i 2028, 2029 og 2030.",
    "quotes": [
-    "Med både konsesjon og detaljplan no godkjent, er alle nødvendige vedtak i konsesjonsprosessen på plass. Statnett kan dermed starta sjølve byggjearbeida."
+    "Disposisjonsfond – mål: minst 10 % av årleg driftsinntekt",
+    "I innstillinga til budsjett/økonomiplan er samla disposisjonsfondsmidlar i tråd med måltalet på\nminimum 10 % i 2027, og under måltalet dei 3 siste åra i planperioden."
+   ]
+  },
+  "m-hvorfor": {
+   "source": "m-bud",
+   "statement": "Innstillingen venter overskudd i driften, men ikke nok til å betale investeringene og styrke disposisjonsfondet. Fondet er ventet å minke.",
+   "quotes": [
+    "Det er såleis venta positive driftsresultat men ikkje store nok til å eigenfinansiere\ninvesteringane og setje av midlar til å styrke disposisjonsfonda gjennom planperioden. Det er\nventa ein reduksjon i disposisjonsfond i perioden samla sett."
+   ]
+  },
+  "m-vann": {
+   "source": "m-bud",
+   "statement": "Innstillingen øker vanngebyret med omtrent førti prosent.",
+   "quotes": [
+    "framlegg om auka vassgebyr med om lag 40 %"
+   ]
+  },
+  "m-flykt": {
+   "source": "m-bud",
+   "statement": "Integreringstilskuddet for flyktninger faller bort. 2028 er siste året kommunen får det.",
+   "quotes": [
+    "Det er òg lagt til grunn\nnedgang/avvikling av integreringstilskotet, både nominelt og reelt, der 2028 er siste året me\nmottek integreringstilskot."
+   ]
+  },
+  "m-invest": {
+   "source": "m-bud",
+   "statement": "Investeringene i planen er foreslått betalt med egne midler og momskompensasjon.",
+   "quotes": [
+    "Investeringsutgiftene i planen er foreslått finansiert med eigne\nmidlar og mva-kompensasjon."
+   ]
+  },
+  "m-alarm": {
+   "source": "m-bud",
+   "statement": "Kommunen skal kjøpe nye trygghetsalarmer i 2027 fordi et eldre mobilnett legges ned.",
+   "quotes": [
+    "innkjøp av nye tryggleiksalarmar\nmed tilbehør i 2027. Årsak er at 2G nettet vert lagt ned frå 31.12.2027."
+   ]
+  },
+  "m-barn": {
+   "source": "m-bud",
+   "statement": "Barnehagen har tjue barn i 2026–2027. Kommunen venter tretten fra høsten 2027.",
+   "quotes": [
+    "Det er 20 barn og 30 barnehageplassar i barnehageåret 2026–2027. Fem av barna kjem frå\nandre kommunar. Prognosane for hausten 2027, barnehageåret 2027–2028, viser ein nedgang\ntil 13 barn."
    ]
   }
  },
@@ -440,10 +480,10 @@
    "url": "https://www.modalen.kommune.no/nyhet/216675a9-946e-4c90-a95f-9ffc76c2bd0a",
    "read_on": "2026-12-30"
   },
-  "m-st": {
+  "m-bud": {
    "publisher": "Modalen kommune",
-   "title": "Invitasjon til opent informasjonsmøte i samband med Statnetts prosjekt i Modalen og Vaksdal kommune",
-   "url": "https://www.modalen.kommune.no/nyhet/948dd8d9-d243-4671-9fa8-9151692a17ca",
+   "title": "Budsjett og økonomiplan 2027–2030, formannskapets innstilling 24. november 2026",
+   "url": "https://aimblob.blob.core.windows.net/aimfiles/ad6a2e9d-ccb4-4b5d-9f95-adc94083806a.pdf",
    "read_on": "2026-12-30"
   }
  }

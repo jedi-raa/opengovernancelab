@@ -1,0 +1,554 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "forslaget til budsjett for 2027 og økonomiplan 2027–2030 som formannskapet la ut på høring",
+  "dated": "2026-11-05"
+ },
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Dere går videre med tjue omsorgsboliger, men rammen til helse vokser ikke etter 2027.",
+  "facts": [
+   "a-coop",
+   "a-ramme"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret vedtok budsjettet 10. desember 2026, men kommunens omtale sier ikke hva som ble vedtatt. Vi har lest forslaget som var på høring. Der er rammen til helse og velferd den samme hvert år fra 2027 til 2030.",
+   "facts": [
+    "a-vedtak",
+    "a-horing",
+    "a-ramme"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. SSB viser {key:net_operating_result:2025} prosent av inntektene i 2025. Forslaget har overskudd alle fire år, men det blir mindre etter 2027.",
+   "facts": [
+    "key:net_operating_result:2025",
+    "a-res"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "I 2027 må dere avgjøre om leieavtalen for omsorgsboligene skal signeres. Dere må også ha en plan hvis inntektene svikter.",
+   "facts": [
+    "a-avtale",
+    "a-skattevekst",
+    "a-utbytte"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Austrheim vil leie tjue omsorgsboliger av Coop",
+   "when": "Før en bindende avtale",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret sa 8. oktober 2026 ja til å gå videre med tilbudet. Leieavtalen skal legges fram til politisk godkjenning før den blir bindende.",
+    "facts": [
+     "a-coop",
+     "a-avtale"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Boligene kan møte et økende behov, men leie og ansatte må få plass i budsjettet.",
+    "facts": [
+     "pop:80+:2030",
+     "pop:80+:2026",
+     "a-coop",
+     "a-ramme"
+    ]
+   }
+  },
+  {
+   "title": "Forslag om mer eiendomsskatt",
+   "when": "Fra 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Forslaget øker inntekten fra eiendomsskatt med halvparten fra 2026 til 2027. Kommunen takserer eiendommer på nytt. Skatten gjelder næringseiendommer og petroleumsanlegg.",
+    "facts": [
+     "a-eskatt",
+     "a-takst"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Den nye inntekten er nesten like stor som hele overskuddet i forslaget for 2027. Hvis taksten blir lavere, forsvinner mye av overskuddet.",
+    "facts": [
+     "a-eskatt",
+     "a-res"
+    ]
+   }
+  },
+  {
+   "title": "Tilskuddet for flyktninger faller",
+   "when": "2027 til 2029",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "I 2026 har kommunen budsjettert med en netto inntekt på flyktninger og integrering. Forslaget gjør den til en netto utgift fra 2028. Nye bosettinger er ikke regnet med.",
+    "facts": [
+     "a-flykt",
+     "a-tilskudd"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Noen utgifter fortsetter når tilskuddet går ned. Arbeid til flere flyktninger blir viktig for økonomien, også fordi kommunen melder om høyere sosialhjelp til flyktninger fra Ukraina.",
+    "facts": [
+     "a-tilskudd",
+     "a-sosial"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Overskuddet hviler på inntekter som kan svikte",
+   "kind": "analyse",
+   "text": "Forslaget regner med høyere vekst i skatt og rammetilskudd enn Statsforvalteren har beregnet. Det regner også med mye mer utbytte enn i 2026. Reserven var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Det er lite å ta av.",
+   "facts": [
+    "a-skattevekst",
+    "a-utbytte",
+    "key:free_reserve:2025",
+    "land:free_reserve:2025"
+   ]
+  },
+  {
+   "title": "Hjemmehjelpen kan bli sjeldnere mens flere blir gamle",
+   "kind": "analyse",
+   "text": "Forslaget kutter ledige stillinger i hjemmetjenesten, på sykehjemmet og i psykisk helse og rus. Samtidig venter SSB {diff:80+:2026:2030} flere innbyggere på 80 år og eldre fram til 2030. Andelen i denne gruppen som bruker hjemmetjenester, var lavere enn i landet i 2025.",
+   "facts": [
+    "a-kutt",
+    "a-hjelp",
+    "diff:80+:2026:2030",
+    "hjemme"
+   ]
+  },
+  {
+   "title": "Høye gebyrer, og vannet lekker likevel",
+   "kind": "analyse",
+   "text": "I 2025 lakk en større andel av vannet ut enn i landet, og gebyrene for vann og avløp var høyere. Vannledningene fornyes saktere enn i landet. Forslaget låner til vann og avløp hvert år fram til 2030, og gebyrene skal dekke det.",
+   "facts": [
+    "lekk",
+    "vanngebyr",
+    "gebyr",
+    "vannror",
+    "a-va",
+    "a-gebyr"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Skal dere signere leieavtalen for omsorgsboligene?",
+   "when": "Når avtalen legges fram",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen skal ha tjueseks sykehjemsplasser og tjue omsorgsboliger med døgnbemanning. Rammen til helse og velferd øker ikke etter 2027 i forslaget.",
+    "facts": [
+     "a-plasser",
+     "a-ramme"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Krev et regnestykke for leie og drift før dere signerer",
+     "gives": "Kan vise hva boligene koster hvert år, også med ansatte.",
+     "costs": "Byggingen kan bli forsinket mens dere regner.",
+     "facts": [
+      "a-avtale",
+      "a-ramme"
+     ]
+    },
+    {
+     "field": "Personell",
+     "title": "Planlegg felles nattjeneste for boligene, sykehjemmet og hjemmetjenesten",
+     "gives": "Kan gi færre sårbare vakter om natten.",
+     "costs": "Risiko og kapasitet må vurderes først, og ansatte får nye vakter.",
+     "facts": [
+      "a-natt",
+      "a-plasser"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Ta med trygghetsalarmer og sensorer i avtalen",
+     "gives": "Kan gi beboerne trygghet og spare unødige turer.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "a-alarm",
+      "a-plasser"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva gjør dere hvis inntektene blir lavere enn forslaget regner med?",
+   "when": "Etter første tertial 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Reserven er liten, og overskuddet i forslaget blir mindre etter 2027. Helse og velferd skriver at det er lite igjen å spare uten at tjenestene merker det.",
+    "facts": [
+     "key:free_reserve:2025",
+     "a-res",
+     "a-lite"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Selg bygg som er lite i bruk",
+     "gives": "Kan gi penger og lavere utgifter til drift og vedlikehold.",
+     "costs": "Lag og innbyggere kan miste lokaler.",
+     "facts": [
+      "a-salg"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "Bruk mer av innsatsen på å få flyktninger i arbeid",
+     "gives": "Kan gi flere skattebetalere og mindre sosialhjelp.",
+     "costs": "Det tar tid, og kommunen trenger arbeidsgivere som vil være med.",
+     "facts": [
+      "a-arbeid",
+      "a-sosial"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Velg på forhånd hva som skal vente hvis skatten svikter",
+     "gives": "Kan hindre raske kutt midt i året.",
+     "costs": "Veier og bygg som må vente, kan bli dyrere å sette i stand.",
+     "facts": [
+      "a-skattevekst",
+      "a-etterslep"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Innen 2. februar 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Utvalget bak NOU 2026: 12 mener at små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg. Austrheim har {pop:all:2026} innbyggere og bør si hva dere mener.",
+    "facts": [
+     "nou12",
+     "nou-frist",
+     "pop:all:2026"
+    ]
+   },
+   "options": [
+    {
+     "field": "Organisering",
+     "title": "Svar at Austrheim vil løse mer sammen med naboene",
+     "gives": "Kan bygge på samarbeid dere har om legevakt, barnevern og NAV.",
+     "costs": "Kommunen styrer mindre selv når flere deler på tjenestene.",
+     "facts": [
+      "a-legevakt",
+      "a-barnevern",
+      "a-nav",
+      "nou12"
+     ]
+    },
+    {
+     "field": "Lokaldemokrati",
+     "title": "Be om en åpen utredning av å slå seg sammen med naboer",
+     "gives": "Kan vise innbyggerne hva de vinner og taper.",
+     "costs": "Kan skape uro og ta tid fra en liten administrasjon.",
+     "facts": [
+      "nou12"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke funnet hva kommunestyret endret 10. desember 2026. Tallene fra forslaget kan være endret, også etter Stortingets budsjettvedtak.",
+  "Vi har ikke sett hva omsorgsboligene vil koste i leie og drift, eller når de kan stå ferdige.",
+  "Forslaget sier ett tall for overskuddet i teksten og et lavere i tabellen. Vi har brukt tabellen.",
+  "Vi vet ikke hva den nye takseringen gir i skatt. Forslaget sier at arbeidet fortsatt pågår."
+ ],
+ "own_facts": {
+  "a-vedtak": {
+   "source": "ny",
+   "statement": "Kommunestyret vedtok budsjettet for 2027 i møtet 10. desember 2026. Omtalen sier ikke hva som ble vedtatt.",
+   "quotes": [
+    "I møte 10. desember vedtok kommunestyret budsjettet for neste år, les meir om det her:"
+   ]
+  },
+  "a-horing": {
+   "source": "hor",
+   "statement": "Formannskapet la forslaget til budsjett for 2027 og økonomiplan for 2027–2030 ut på høring 5. november 2026.",
+   "quotes": [
+    "Framlegget til årsbudsjett for 2027 og økonomiplan for 2027-2030 er lagt ut på høyring av formannskapet, etter vedtak i møtet torsdag 5. november."
+   ]
+  },
+  "a-coop": {
+   "source": "coop",
+   "statement": "Kommunestyret sa 8. oktober 2026 ja til å gå videre med et tilbud fra Coop om å bygge tjue omsorgsboliger med heldøgns omsorg, som kommunen skal leie.",
+   "quotes": [
+    "Kommunestyret i Austrheim sa torsdag 8. oktober ja til å gå vidare med Coop Hordaland/ Boligsenteret sitt tilbod om å bygga 20 omsorgsbustader med heildøgns omsorgstilbod.",
+    "Det er lagt opp til at kommunen skal leiga dei 20 omsorgsbustadene frå Coop/Boligsenteret"
+   ]
+  },
+  "a-avtale": {
+   "source": "coop",
+   "statement": "Grunnlaget for leieavtalen skal legges fram til politisk godkjenning før den blir bindende.",
+   "quotes": [
+    "Før bindande langsiktig leigeavtale vert inngått, skal endeleg økonomisk og kontraktsmessig grunnlag leggjast fram til politisk godkjenning."
+   ]
+  },
+  "a-plasser": {
+   "source": "coop",
+   "statement": "Kommunestyret vedtok at Austrheim skal ha tjueseks sykehjemsplasser og tjue omsorgsboliger med heldøgns omsorg.",
+   "quotes": [
+    "Som del av vedtaket 8. oktober seier kommunestyret at Austrheim skal ha 46 heildøgnsplassar, fordelt på 26 sjukeheimsplassar og 20 omsorgsbustader med heildøgns omsorg."
+   ]
+  },
+  "a-ramme": {
+   "source": "sum",
+   "statement": "Forslaget gir helse og velferd den samme rammen hvert år fra 2027 til 2030.",
+   "quotes": [
+    "Helse og velferd\t99 174\t105 932\t109 584\t109 875\t109 875\t109 875\t109 875"
+   ]
+  },
+  "a-res": {
+   "source": "utv",
+   "statement": "Forslaget har et positivt netto driftsresultat hvert år fra 2027 til 2030. Det er høyest i 2027 og lavest i 2029.",
+   "quotes": [
+    "Netto resultat\t-5 409\t-6 620\t-4 827\t-2 524\t-3 559",
+    "Netto resultat i prosent av sum inntekter\t1,4 %\t1,6 %\t1,2 %\t0,6 %\t0,9 %"
+   ]
+  },
+  "a-eskatt": {
+   "source": "sum",
+   "statement": "Forslaget øker eiendomsskatten med halvparten fra 2026 til 2027, og holder den der til 2030.",
+   "quotes": [
+    "Eiendomsskatt\t-11 619\t-12 000\t-12 000\t-18 000\t-18 000\t-18 000\t-18 000"
+   ]
+  },
+  "a-takst": {
+   "source": "sum",
+   "statement": "Kommunen takserer eiendommer på nytt. Skatten er lagt inn for næringseiendommer og petroleumsanlegg.",
+   "quotes": [
+    "Kommunen held på med retaksering av eigedommar som vil gje auka inntekter på eigedomsskatt frå 2027 og framover.",
+    "Eigedomsskatten er lagt inn med 7 promille på næringseigedommar og på anlegg omfatta av særskattereglane for petroleum."
+   ]
+  },
+  "a-utbytte": {
+   "source": "sum",
+   "statement": "Forslaget har over dobbelt så mye utbytte i 2027 som i budsjettet for 2026. Det går ned igjen etterpå.",
+   "quotes": [
+    "Utbytte og eieruttak\t-4 569\t-3 000\t-3 000\t-8 000\t-6 000\t-5 000\t-5 000"
+   ]
+  },
+  "a-skattevekst": {
+   "source": "for",
+   "statement": "Administrasjonen har lagt til grunn høyere vekst i skatt og rammetilskudd enn Statsforvalteren beregnet, fordi skatten til og med september 2026 var høyere enn året før.",
+   "quotes": [
+    "Statsforvaltaren har berekna ein vekst i frie inntekter for Austrheim kommune på 2,2 prosent",
+    "har administrasjonen valt å leggje til grunn ein vekst i dei frie inntektene på 3,9 prosent."
+   ]
+  },
+  "a-etterslep": {
+   "source": "for",
+   "statement": "Forslaget sier at kommunen har et betydelig etterslep på vedlikehold av bygg, anlegg og infrastruktur.",
+   "quotes": [
+    "Samstundes står kommunen overfor eit betydeleg vedlikehaldsetterslep på bygg, anlegg og infrastruktur"
+   ]
+  },
+  "a-flykt": {
+   "source": "opp",
+   "statement": "Flyktninger og integrering er budsjettert med en netto inntekt i 2026. I forslaget er den mye mindre i 2027, og fra 2028 er det en netto utgift.",
+   "quotes": [
+    "FLYKTNINGAR OG INTEGRERING\t-11 046\t-5 793\t-5 760\t-1 753\t2 247\t4 047\t4 047"
+   ]
+  },
+  "a-tilskudd": {
+   "source": "opp",
+   "statement": "Uten nye bosettinger venter kommunen en tydelig nedgang i tilskuddene, mens noen utgifter fortsetter. Nye bosettinger i 2027 er ikke regnet med.",
+   "quotes": [
+    "Utan nye busettingar er det venta ein tydeleg nedgang i tilskota gjennom økonomiplanperioden, medan nokre kommunale utgifter vil halde fram.",
+    "Eventuelle nye busettingar i 2027, som ikkje er politisk avklarte, er ikkje lagde inn med inntekter eller kostnader."
+   ]
+  },
+  "a-arbeid": {
+   "source": "opp",
+   "statement": "Kommunen vil arbeide for flere praksisplasser og koble norskopplæring med arbeidstrening.",
+   "quotes": [
+    "Vi vil arbeide for fleire relevante praksisplassar, kombinere norskopplæring med arbeidstrening og vurdere yrkesretta kvalifisering i samarbeid med arbeidsgjevarar."
+   ]
+  },
+  "a-barnevern": {
+   "source": "opp",
+   "statement": "Austrheim får barnevernstjenester gjennom et samarbeid med Alver.",
+   "quotes": [
+    "Austrheim kommune får barnevernstenester gjennom det interkommunale samarbeidet med Alver barnevernsteneste."
+   ]
+  },
+  "a-sosial": {
+   "source": "hel",
+   "statement": "Per oktober 2026 er utbetalingene til unge voksne meldt å gå ned, mens de har økt mye for flyktninger fra Ukraina.",
+   "quotes": [
+    "Per oktober 2026 er det meldt nedgang i utbetalingar til unge vaksne, samstundes som utbetalingane til flyktningar frå Ukraina har auka monaleg."
+   ]
+  },
+  "a-kutt": {
+   "source": "hel",
+   "statement": "Forslaget kutter ledige stillinger ved sykehjemmet Nordliheimen, i hjemmetjenesten og i psykisk helse og rus.",
+   "quotes": [
+    "Reduksjonar i vakante stillingar ved Nordliheimen, heimetenesta og psykisk helse og rus er lagde inn i budsjettframlegget."
+   ]
+  },
+  "a-hjelp": {
+   "source": "hel",
+   "statement": "Forslaget nevner sjeldnere praktisk hjelp og mer arbeid for pårørende som mulige følger av mindre hjemmehjelp.",
+   "quotes": [
+    "Praktisk bistand sjeldnare; meir sårbar drift og mogleg større pårørandebelastning"
+   ]
+  },
+  "a-lite": {
+   "source": "hel",
+   "statement": "Helse og velferd skriver at det er begrenset hva som kan spares uten følger for kapasitet, kvalitet og tilbud.",
+   "quotes": [
+    "Moglegheitene for ytterlegare innsparingar utan konsekvensar for kapasitet, kvalitet og tenestetilbod er difor avgrensa."
+   ]
+  },
+  "a-natt": {
+   "source": "hel",
+   "statement": "En felles nattjeneste er til vurdering. Den er ikke vedtatt og krever at risiko og kapasitet vurderes.",
+   "quotes": [
+    "Ei mogeleg felles natteneste er framleis til vurdering.",
+    "Ikkje vedteke; krev risiko- og kapasitetsvurdering"
+   ]
+  },
+  "a-legevakt": {
+   "source": "hel",
+   "statement": "Nordhordland legevakt tar kveld, natt og helg for Austrheim.",
+   "quotes": [
+    "Nordhordland legevakt ivaretek kveld, natt og helg."
+   ]
+  },
+  "a-nav": {
+   "source": "hel",
+   "statement": "Austrheim har NAV-tjenester sammen med andre kommuner, med Masfjorden som vertskommune.",
+   "quotes": [
+    "NAV sosiale tenester vert ivaretekne gjennom NAV Fensfjorden, der Masfjorden kommune er vertskommune."
+   ]
+  },
+  "a-alarm": {
+   "source": "bud",
+   "statement": "Forslaget har satt av penger i 2027 til nye trygghetsalarmer og en ny sentral.",
+   "quotes": [
+    "Nye tryggleiksalarmar inkl ny styringssentral\t0\t0\t0\t0\t250\t250\t0\t0\t0\t250"
+   ]
+  },
+  "a-va": {
+   "source": "inv",
+   "statement": "Forslaget har like mye til vann og avløp hvert år fra 2027 til 2030, og mest til pumpestasjoner for kloakk.",
+   "quotes": [
+    "Sum Sjølvkost\t17 000\t17 000\t17 000\t17 000\t68 000"
+   ]
+  },
+  "a-gebyr": {
+   "source": "sam",
+   "statement": "Forslaget sier at gebyrene må justeres for å dekke de faktiske kostnadene til vann og avløp, og at store deler av ledningsnettet blir gammelt.",
+   "quotes": [
+    "Store delar av leidningsnettet er aldrande, og lekkasjar og vedlikehald er kostnadskrevjande. Gebyrnivået må justerast for å dekke reelle kostnader"
+   ]
+  },
+  "a-salg": {
+   "source": "sam",
+   "statement": "Forslaget vil vurdere salg av bygg som er lite i bruk. Det kan gi dårligere tilgang til noen lokaler.",
+   "quotes": [
+    "Vurdere sal/avhending av bygg med låg bruk/nytte",
+    "Kan innebere redusert tilgang til enkelte lokale dersom alternativa ikkje er på plass"
+   ]
+  }
+ },
+ "own_sources": {
+  "ny": {
+   "publisher": "Austrheim kommune",
+   "title": "Kommunestyret har vedtatt budsjett for 2027, nyhet",
+   "url": "https://www.austrheim.kommune.no/nyhet/9b997f8e-935f-4ac2-b2b4-b3339ea095dc",
+   "read_on": "2026-12-30"
+  },
+  "hor": {
+   "publisher": "Austrheim kommune",
+   "title": "Budsjett 2027 er lagt ut på høring, nyhet",
+   "url": "https://www.austrheim.kommune.no/nyhet/9bedebe8-c575-4305-8e5b-da92257f0c73",
+   "read_on": "2026-12-30"
+  },
+  "coop": {
+   "publisher": "Austrheim kommune",
+   "title": "Austrheim satser på omsorgsboliger i regi av Coop, nyhet",
+   "url": "https://www.austrheim.kommune.no/nyhet/58717d46-dd06-4646-942e-904c9df452a1",
+   "read_on": "2026-12-30"
+  },
+  "sum": {
+   "publisher": "Austrheim kommune",
+   "title": "Forslag til handlings- og økonomiplan 2027–2030, hovedtallene",
+   "url": "https://apppublishframsikt-staging.azurewebsites.net/2027/austrheim/9ab58cf1-f718-45bb-a530-c5b1d8b14832/bm-2027-hp_2027_til_2030#/generic/summary/budsum",
+   "read_on": "2026-12-30"
+  },
+  "bud": {
+   "publisher": "Austrheim kommune",
+   "title": "Forslag til handlings- og økonomiplan 2027–2030, budsjettvedtak med tabeller",
+   "url": "https://apppublishframsikt-staging.azurewebsites.net/2027/austrheim/9ab58cf1-f718-45bb-a530-c5b1d8b14832/bm-2027-hp_2027_til_2030#/generic/summary/budprp",
+   "read_on": "2026-12-30"
+  },
+  "utv": {
+   "publisher": "Austrheim kommune",
+   "title": "Forslag til handlings- og økonomiplan 2027–2030, økonomisk utvikling",
+   "url": "https://apppublishframsikt-staging.azurewebsites.net/2027/austrheim/9ab58cf1-f718-45bb-a530-c5b1d8b14832/bm-2027-hp_2027_til_2030#/generic/summary/prfrev",
+   "read_on": "2026-12-30"
+  },
+  "for": {
+   "publisher": "Austrheim kommune",
+   "title": "Forslag til handlings- og økonomiplan 2027–2030, økonomiske forutsetninger",
+   "url": "https://apppublishframsikt-staging.azurewebsites.net/2027/austrheim/9ab58cf1-f718-45bb-a530-c5b1d8b14832/bm-2027-hp_2027_til_2030#/generic/summary/a1ed7d62-73e7-4edb-9ddc-fc5ac3bcf46b-cn",
+   "read_on": "2026-12-30"
+  },
+  "inv": {
+   "publisher": "Austrheim kommune",
+   "title": "Forslag til handlings- og økonomiplan 2027–2030, investeringer",
+   "url": "https://apppublishframsikt-staging.azurewebsites.net/2027/austrheim/9ab58cf1-f718-45bb-a530-c5b1d8b14832/bm-2027-hp_2027_til_2030#/generic/summary/investmentplan",
+   "read_on": "2026-12-30"
+  },
+  "opp": {
+   "publisher": "Austrheim kommune",
+   "title": "Forslag til handlings- og økonomiplan 2027–2030, oppvekst og integrering",
+   "url": "https://apppublishframsikt-staging.azurewebsites.net/2027/austrheim/9ab58cf1-f718-45bb-a530-c5b1d8b14832/bm-2027-hp_2027_til_2030#/budsa/orgstructuremain/20",
+   "read_on": "2026-12-30"
+  },
+  "hel": {
+   "publisher": "Austrheim kommune",
+   "title": "Forslag til handlings- og økonomiplan 2027–2030, helse og velferd",
+   "url": "https://apppublishframsikt-staging.azurewebsites.net/2027/austrheim/9ab58cf1-f718-45bb-a530-c5b1d8b14832/bm-2027-hp_2027_til_2030#/budsa/orgstructuremain/30",
+   "read_on": "2026-12-30"
+  },
+  "sam": {
+   "publisher": "Austrheim kommune",
+   "title": "Forslag til handlings- og økonomiplan 2027–2030, samfunn",
+   "url": "https://apppublishframsikt-staging.azurewebsites.net/2027/austrheim/9ab58cf1-f718-45bb-a530-c5b1d8b14832/bm-2027-hp_2027_til_2030#/budsa/orgstructuremain/40",
+   "read_on": "2026-12-30"
+  }
+ }
+}
