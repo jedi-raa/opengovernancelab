@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "written_on": "2026-12-30",
  "generated_by": {
   "model": "Claude Opus",
@@ -12,7 +12,7 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Kommunedirektøren spør om ungdomsskoleelevene bør gå i Skien. I planen krymper fondet hvert år.",
+  "text": "Kommunedirektøren spør om Skien på sikt bør ta ungdomsskolen. I planen krymper fondet hvert år.",
   "facts": [
    "uskole",
    "fondbruk"
@@ -59,7 +59,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kommunedirektøren foreslo tre årsverk mer våren 2027, og fire færre fra august. Grunnen er at det ventes få fødsler i 2026.",
+    "text": "Kommunedirektøren foreslo tre årsverk mer våren 2027, og fire færre fra august. Grunnen er at kommunen venter få fødsler i 2026.",
     "facts": [
      "bhg-opp",
      "bhg-ned"
@@ -67,7 +67,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Kommunen skriver at bemanningen ikke når normen i alle timene barnehagene er åpne. Den største barnehagen har måttet stenge tidlig flere ganger.",
+    "text": "Kommunen skriver at den oppfyller bemanningsnormen, men ikke i litt over to timer hver dag. Den største barnehagen har måttet stenge tidlig flere ganger.",
     "facts": [
      "bhg-norm",
      "bhg-stengt"
@@ -81,18 +81,18 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Byggingen skulle etter planen starte mot slutten av 2026. Kommunen skal leie omsorgsboligene på lange kontrakter.",
+    "text": "Kommunen meldte 8. desember 2026 at byggingen er i gang. Kommunen skal leie omsorgsboligene på lange kontrakter.",
     "facts": [
      "boliger",
-     "leie"
+     "leie",
+     "i-gang"
     ]
    },
    "here": {
     "kind": "analyse",
-    "text": "Utkastet bruker det meste av det som er igjen i investeringsfondet, i hovedsak på dette bygget. Leien blir en fast utgift.",
+    "text": "Utkastet bruker det meste av det som er igjen i investeringsfondet, i hovedsak på dette bygget.",
     "facts": [
      "invfond",
-     "leie",
      "sentrum"
     ]
    }
@@ -104,7 +104,7 @@
    "until": "2027-02-02",
    "fact": {
     "kind": "fakta",
-    "text": "Utvalget bak NOU 2026: 12 mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg. Det vil også flytte legevakten til spesialisthelsetjenesten.",
+    "text": "Utvalget bak NOU 2026: 12 mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg. Det anbefaler også å flytte legevakten til spesialisthelsetjenesten.",
     "facts": [
      "nou12",
      "nou-frist"
@@ -124,7 +124,7 @@
   {
    "title": "Målet er senket, og utkastet når det likevel ikke",
    "kind": "analyse",
-   "text": "I juni 2026 satte kommunestyret målet for resultatet litt over null. I utkastet til budsjett er målet satt til null, og resultatet er under. Formannskapet ville så bruke mer av fondet, og beholde språkpedagogen, en lærerstilling og Inn på tunet.",
+   "text": "I juni 2026 satte kommunestyret målet for resultatet litt over null. I utkastet til budsjett er målet satt til null, og resultatet er under. Formannskapet ville så bruke mer av fondet, og beholde språkpedagogen, det meste av en lærerstilling og Inn på tunet.",
    "facts": [
     "maal-plan",
     "maal-bud",
@@ -135,7 +135,7 @@
   {
    "title": "Fire årsverk hviler på ett år med få fødsler",
    "kind": "analyse",
-   "text": "Kommunedirektøren venter færre barn fra høsten 2027. SSB venter at tallet på barn fra 1 til 5 år er nesten uendret, {pop:1-5:2026} i 2026 og {pop:1-5:2030} i 2030. Er det SSB som får rett, kan kuttet måtte tas tilbake.",
+   "text": "Kommunedirektøren venter færre barn fra høsten 2027. SSB venter at tallet på barn fra 1 til 5 år er nesten uendret, {pop:1-5:2026} i 2026 og {pop:1-5:2030} i 2030. Holder barnetallet seg, kan kuttet måtte tas tilbake.",
    "facts": [
     "bhg-ned",
     "pop:1-5:2026",
@@ -143,9 +143,9 @@
    ]
   },
   {
-   "title": "Samarbeid gir tryggere tjenester, ikke nødvendigvis lavere utgifter",
+   "title": "Samarbeid gir mindre sårbare tjenester, ikke nødvendigvis lavere utgifter",
    "kind": "analyse",
-   "text": "Siljan er med i flere titalls samarbeid i Grenland. Kommunedirektøren vil ha flere, men skriver at erfaringen ikke viser lavere kostnader. Gevinsten er at tjenestene blir mindre sårbare. Budsjettet for 2027 viser lite slik sparing.",
+   "text": "Grenlandssamarbeidet har flere titalls samarbeidstiltak. Kommunedirektøren vil ha flere, men skriver at erfaringen ikke viser lavere kostnader. Gevinsten er at tjenestene blir mindre sårbare. Budsjettet for 2027 viser lite slik sparing.",
    "facts": [
     "samarbeid",
     "ikkespar"
@@ -169,7 +169,7 @@
      "field": "Samarbeid",
      "title": "Be Skien om pris og plass før dere bestemmer dere",
      "gives": "Kan gi større fagmiljø og flere valg for elevene.",
-     "costs": "Lengre skolevei, og bygda kan miste en viktig møteplass. Prisen er ikke kjent.",
+     "costs": "Lengre skolevei, og bygda kan miste en viktig møteplass. Utkastet oppgir ingen pris.",
      "facts": [
       "uskole",
       "ufolge"
@@ -179,7 +179,7 @@
      "field": "Skole",
      "title": "Driv barneskolen og ungdomsskolen som én skole",
      "gives": "Kan gjøre at lærere og rom brukes bedre, uten lengre skolevei.",
-     "costs": "Sparer trolig mindre enn å legge ned. Lærerne må undervise på flere trinn.",
+     "costs": "Hva det sparer, er ikke regnet ut i utkastet. Lærerne må undervise på flere trinn.",
      "facts": [
       "uskole"
      ]
@@ -201,9 +201,10 @@
    "when": "2027",
    "why": {
     "kind": "analyse",
-    "text": "Belegget på sykehjemmet har gått ned, og kommunen får inn mindre i betaling. I 2027 skal sykehjemmet og hjemmetjenesten gjennomgås. SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030 og {pop:80+:2040} i 2040.",
+    "text": "Belegget på sykehjemmet har gått ned, og kommunen får inn mindre i betaling. Utkastet flytter flere millioner kroner fra sykehjemmet til andre tjenester. I 2027 skal sykehjemmet og hjemmetjenesten gjennomgås. SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030 og {pop:80+:2040} i 2040.",
     "facts": [
      "belegg",
+     "flytt-syk",
      "gjennomgang",
      "pop:80+:2026",
      "pop:80+:2030",
@@ -213,7 +214,7 @@
    "options": [
     {
      "field": "Omsorg",
-     "title": "Flytt flere ansatte fra sykehjemmet til hjemmetjenesten",
+     "title": "Flytt ansatte fra sykehjemmet til hjemmetjenesten",
      "gives": "Kan hjelpe flere til å bo hjemme.",
      "costs": "Det kan bli vanskelig å bygge opp igjen sykehjemmet når behovet øker.",
      "facts": [
@@ -226,7 +227,7 @@
      "field": "Økonomi",
      "title": "Tilby ledige rom til nabokommuner i noen år",
      "gives": "Kan gi inntekter og holde på fagfolkene.",
-     "costs": "Rommene er opptatt hvis egne innbyggere trenger dem. Ingen nabo har sagt ja.",
+     "costs": "Rommene er opptatt hvis egne innbyggere trenger dem. En nabokommune må ønske det.",
      "facts": [
       "belegg",
       "rom"
@@ -236,7 +237,7 @@
      "field": "Helse",
      "title": "Bruk ledige rom til korte opphold og opptrening",
      "gives": "Kan gi flere eldre kreftene tilbake, så de klarer seg hjemme.",
-     "costs": "Krever fysioterapeuter og sykepleiere, og gir mindre inntekt enn faste plasser.",
+     "costs": "Krever tid fra fysioterapeuter og sykepleiere.",
      "facts": [
       "rom",
       "rehab"
@@ -248,7 +249,7 @@
  "unsure": [
   "Kommunestyrets vedtak om budsjettet for 2027 lå ikke på kommunens sider da vi leste dem 30. desember 2026. Tiltakene kan være endret.",
   "Utkastet ble laget før Stortinget vedtok statsbudsjettet. Tilskuddet fra staten kan være endret.",
-  "Endelig avtale om kulturhuset var ikke klar i utkastet. Vi vet ikke hva leien blir. Kostnaden til legevakten kan også øke, men beløpet var ikke avklart."
+  "Endelig avtale om kulturhuset var ikke klar i utkastet fra november 2026. Vi vet ikke hva leien blir. Kostnaden til legevakten kan også øke, men beløpet var ikke avklart."
  ],
  "own_facts": {
   "utkast": {
@@ -260,7 +261,7 @@
   },
   "fsk": {
    "source": "fsk",
-   "statement": "Formannskapet sluttet seg til utkastet, men ville beholde språkpedagog, lærer og Inn på tunet, og bruke mer av disposisjonsfondet.",
+   "statement": "Formannskapet sluttet seg til utkastet, men ville beholde språkpedagog, det meste av en lærerstilling og Inn på tunet, og bruke mer av disposisjonsfondet.",
    "quotes": [
     "Kommunedirektørens utkast til Budsjett 2027 er formannskapets innstilling med disse endringene; Språkpedagog i styrket barnehage 50 % økes med kr. 170 000 Pedagog i barneskolen 70 % økes med kr.190 000 Inn på Tunet økes med kr. 120 000",
     "Bruk av disposisjonsfond økes med kr. 360.000"
@@ -364,8 +365,9 @@
   },
   "bhg-norm": {
    "source": "b27",
-   "statement": "Kommunen skriver at normkravet til bemanning ikke er oppfylt i litt over to timer hver dag.",
+   "statement": "Kommunen skriver at den oppfyller bemanningsnormen, men at normkravet ikke er oppfylt i litt over to timer hver dag.",
    "quotes": [
+    "Siljan kommune oppfyller både bemanningsnormen og pedagognormen.",
     "innebærer dagens bemanning at normkravet ikke er oppfylt i om lag 2 timer og 15 minutter hver dag."
    ]
   },
@@ -382,8 +384,7 @@
    "statement": "Det ble vedtatt i 2026 å bygge tjue omsorgsboliger, bibliotek og samfunnshus. Kulturhuset kan tidligst være i drift høsten 2028.",
    "quotes": [
     "I 2026 ble det vedtatt igangsetting av prosjektet med bygging av 20 omsorgsboliger, og bibliotek og samfunnshus på kommunens eiendom i nærheten av sykehjemmet.",
-    "Det knytter seg forventninger til drift av nytt folkebibliotek og kulturhus, men dette vil tidligst være i drift høsten 2028.",
-    "Byggingen av 20 nye omsorgsboliger planlegges igangsa"
+    "Det knytter seg forventninger til drift av nytt folkebibliotek og kulturhus, men dette vil tidligst være i drift høsten 2028."
    ]
   },
   "leie": {
@@ -450,6 +451,21 @@
    "quotes": [
     "Siljan kommune har god dekning av ergo- og fysioterapitjenester, med en fysioterapidekning over"
    ]
+  },
+  "i-gang": {
+   "source": "bygg",
+   "statement": "Kommunen meldte 8. desember 2026 at byggearbeidene på omsorgsboligene og kulturhuset er i gang.",
+   "quotes": [
+    "Bygning for omsorgsboliger er et fire etasjer høyt bygg bestående av 20 omsorgsboliger med tilhørende fellesarealer.",
+    "Adkomsten videre inn mot sentrum er nå stengt grunnet byggearbeidene."
+   ]
+  },
+  "flytt-syk": {
+   "source": "b27",
+   "statement": "Utkastet flytter flere millioner kroner fra sykehjemmet til miljøarbeidertjenesten.",
+   "quotes": [
+    "Det omdisponeres 3,5 mill. kroner fra sykehjemmet"
+   ]
   }
  },
  "own_sources": {
@@ -469,6 +485,12 @@
    "publisher": "Siljan kommune",
    "title": "Plan for økonomi 2027–2030, kommunestyrets vedtak 16. juni 2026",
    "url": "https://www.siljan.kommune.no/globalassets/dokumenter/politikk/planer-og-dokumenter/plan-for-okonomi-2027-30.pdf",
+   "read_on": "2026-12-30"
+  },
+  "bygg": {
+   "publisher": "Siljan kommune",
+   "title": "Siljan omsorgsboliger og kulturhus, 8. desember 2026",
+   "url": "https://www.siljan.kommune.no/aktuelt/siljan-omsorgsboliger-og-kulturhus/",
    "read_on": "2026-12-30"
   }
  }

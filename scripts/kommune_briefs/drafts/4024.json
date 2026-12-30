@@ -1,0 +1,542 @@
+{
+ "state": "unread",
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "kommunedirektørens forslag til budsjett for 2027 og økonomiplan til 2030",
+  "dated": "2026-10-24"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Budsjettforslaget for 2027 er avhengig av at nitti hytter til kobler seg på vann og avløp.",
+  "facts": [
+   "effekt",
+   "maal",
+   "minus"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Vi har ikke funnet kommunestyrets budsjettvedtak. Vi bygger på kommunedirektørens forslag fra 24. oktober 2026.",
+   "facts": [
+    "forslag"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Netto lånegjeld var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {key:net_loan_debt:2024} i 2024. Kommunen overtok gjelden til Russmarken VA, selskapet som bygde ut vann og avløp for hyttene i Fjellet.",
+   "facts": [
+    "key:net_loan_debt:2024",
+    "key:net_loan_debt:2025",
+    "gjeld",
+    "bygd"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, var {key:net_operating_result:2025} prosent i 2025. I landet var det {land:net_operating_result:2025}.",
+   "facts": [
+    "key:net_operating_result:2025",
+    "land:net_operating_result:2025"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "De store valgene gjelder hva dere gjør hvis hyttene ikke kobler seg til, og hvordan omsorgen skal klare flere eldre med færre plasser.",
+   "facts": [
+    "plikt",
+    "kutt",
+    "pop:80+:2026",
+    "pop:80+:2030"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Rabatt til hytter som kobler seg til vann og avløp",
+   "when": "2026 til 2028",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret vedtok planen 9. desember 2026. Hytter kan få tre firedeler av tilkoblingsgebyret i rabatt i 2027 og halvparten i 2028.",
+    "facts": [
+     "plan",
+     "rabatt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Rabattene betales med kommunens frie inntekter. De er beregnet til nær sytten millioner kroner i 2027.",
+    "facts": [
+     "rabatt",
+     "kost"
+    ]
+   }
+  },
+  {
+   "title": "Færre plasser og årsverk i omsorgen",
+   "when": "Fra 2028",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen varsler færre plasser og færre faste årsverk. Temaplanen peker på om lag tjueto plasser med heldøgns omsorg.",
+    "facts": [
+     "kutt",
+     "plasser"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunen hadde ledige plasser og høy overtid samtidig i 2026. Nye turnuser må virke før plassene blir færre.",
+    "facts": [
+     "ledig",
+     "kutt"
+    ]
+   }
+  },
+  {
+   "title": "Dyrere legevakt når to kommuner går ut",
+   "when": "Fra 1. januar 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Seljord og Kviteseid går ut av samarbeidet. Kommunene som er igjen, må dele utgiftene.",
+    "facts": [
+     "lege"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Forslaget regner med å spare om lag to millioner kroner fra 2028 ved å bytte til legevakten i Seljord og Kviteseid. Det er noe kommunen vurderer.",
+    "facts": [
+     "lege28"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Utvalget bak NOU 2026: 12 mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg. Det anbefaler også å flytte legevakten til spesialisthelsetjenesten.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Hjartdal har {pop:all:2026} innbyggere. Forslaget gjelder både omsorgen og legevakten, som dere skal ta valg om.",
+    "facts": [
+     "pop:all:2026",
+     "nou12",
+     "lege28",
+     "kutt"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Pengene fra hyttene er regnet med før hyttene har koblet seg til",
+   "kind": "analyse",
+   "text": "Forslaget regner med over tjue millioner kroner fra nitti nye tilkoblinger i 2027. Likevel viser det et lite minus. Tidligere har færre koblet seg til enn ventet. Disposisjonsfondet, kommunens frie sparepenger, var {key:free_reserve:2025} prosent av inntektene i 2025. Kommunestyrets mål er en femdel.",
+   "facts": [
+    "effekt",
+    "minus",
+    "bygd",
+    "fond",
+    "key:free_reserve:2025"
+   ]
+  },
+  {
+   "title": "Rentene tar mer enn i landet, og lånene har flytende rente",
+   "kind": "analyse",
+   "text": "Netto renter tok {key:net_interest:2025} prosent av inntektene i 2025, mot {land:net_interest:2025} i landet. Lånene har flytende rente. Kommunedirektøren foreslår å heve taket for gjelden. Et høyere tak gjør ikke rentene mindre.",
+   "facts": [
+    "key:net_interest:2025",
+    "land:net_interest:2025",
+    "rente",
+    "gjeld"
+   ]
+  },
+  {
+   "title": "Omsorgen skal ned mens tallet på eldre går opp",
+   "kind": "analyse",
+   "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Kommunens egen plan sier at kapasiteten er mer enn stor nok til 2035. Samtidig har flere trengt hjelp hjemme, og budsjettet har ikke rom for en stor økning.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "hoy",
+    "behov"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva gjør dere hvis for få hytter kobler seg til?",
+   "when": "Ved den første halvårsvurderingen i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Målet er nitti i 2027. Bestem på forhånd hvor få som er for få, og hva som da skal skje.",
+    "facts": [
+     "maal",
+     "plikt"
+    ]
+   },
+   "options": [
+    {
+     "field": "Vann og avløp",
+     "title": "Vurder pålagt tilkobling",
+     "gives": "Kan gi flere som deler på utgiftene.",
+     "costs": "Hver tomt må vurderes for seg, og konfliktnivået er høyt fra før.",
+     "facts": [
+      "plikt",
+      "bygd"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Ha klare en liste over kutt og utsettelser",
+     "gives": "Kan hindre at fondet må dekke hullet.",
+     "costs": "Kan ramme tjenester til innbyggere som ikke har hytte.",
+     "facts": [
+      "fond",
+      "effekt"
+     ]
+    },
+    {
+     "field": "Skatt",
+     "title": "Vurder høyere eiendomsskatt",
+     "gives": "Kan gi om lag tre millioner kroner mer.",
+     "costs": "Er langt mindre enn det tilkoblingene skal gi, og kommunedirektøren foreslår det ikke.",
+     "facts": [
+      "skatt",
+      "effekt"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal flere eldre få hjelp med færre plasser?",
+   "when": "Før ny turnus fra 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Etter august 2026 ventet kommunen at helse og omsorg ville bruke nær fem millioner kroner for mye i 2026.",
+    "facts": [
+     "over"
+    ]
+   },
+   "options": [
+    {
+     "field": "Omsorg",
+     "title": "Flytt årsverk fra sykehjemmet til hjemmetjenesten",
+     "gives": "Kan gi hjelp til flere som bor hjemme.",
+     "costs": "Gir mindre sparing, og lange avstander tar arbeidstid.",
+     "facts": [
+      "kutt",
+      "behov",
+      "avst"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Ta bort plasser først når overtiden er nede",
+     "gives": "Kan gi trygghet for at tilbudet holder.",
+     "costs": "Sparingen fra 2028 kan komme senere.",
+     "facts": [
+      "ledig",
+      "plasser"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Bruk digitalt tilsyn og medisindispensere hos flere",
+     "gives": "Kan gi færre kjøreturer.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "tekn",
+      "avst"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvilken legevakt skal Hjartdal høre til?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Sparingen er alt lagt inn i forslaget fra 2028.",
+    "facts": [
+     "lege28"
+    ]
+   },
+   "options": [
+    {
+     "field": "Helse",
+     "title": "Bli med Seljord og Kviteseid",
+     "gives": "Kan gi lavere utgifter.",
+     "costs": "Noen innbyggere kan få lengre vei.",
+     "facts": [
+      "lege28"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Bli i samarbeidet med Notodden",
+     "gives": "Kan gi ro mens staten avgjør hvem som skal ha legevakten.",
+     "costs": "Sparingen må finnes et annet sted.",
+     "facts": [
+      "lege",
+      "lege28",
+      "nou12"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kommunestyrets budsjettvedtak lå ikke på kommunens nettsider 30. desember 2026. Tiltak og tall kan være endret.",
+  "Vi har ikke lest selve hovedplanen for vann og avløp slik den ble vedtatt, bare kommunens egne sider om den.",
+  "Vi har ikke funnet hvor mange hytter som har koblet seg til i 2026."
+ ],
+ "own_facts": {
+  "forslag": {
+   "source": "inn",
+   "statement": "Kommunedirektøren la fram forslaget 24. oktober 2026. Høringsforslaget om vann og avløp er lagt til grunn i budsjettet.",
+   "quotes": [
+    "Høyringsforslaget er lagt til grunn for vatn og avløp i fjellet i budsjettforslaget.",
+    "Sauland 24.10.2026\nKommunedirektør"
+   ]
+  },
+  "plan": {
+   "source": "regl",
+   "statement": "Kommunestyret vedtok ny hovedplan for vann og avløp 9. desember 2026.",
+   "quotes": [
+    "Ny hovudplan vatn og avløp blei vedteken av kommunestyret 9. desember 2026."
+   ]
+  },
+  "rabatt": {
+   "source": "rab",
+   "statement": "Hytter kan få tre firedeler av tilkoblingsgebyret i rabatt i 2027 og halvparten i 2028. Kommunen betaler med sine frie inntekter.",
+   "quotes": [
+    "75 % rabatt på tilkoplingsgebyr for «lågstandardhytter» i 2026 og 2027.",
+    "50 % rabatt på tilkoplingsgebyr for «lågstandardhytter» i 2028.",
+    "Rabattane blir finansierte gjennom kommunen sine frie inntekter."
+   ]
+  },
+  "maal": {
+   "source": "rab",
+   "statement": "Målet er minst nitti nye tilkoblinger i 2027. Kommunen skal vurdere utviklingen hvert halvår.",
+   "quotes": [
+    "målet minst 90 nye tilkoplingar i 2027 og til saman minst 165 innan utgangen av 2028.",
+    "Kommunen vil evaluere utviklinga kvart halvår."
+   ]
+  },
+  "plikt": {
+   "source": "regl",
+   "statement": "Kommer det for få tilkoblinger, kan pålagt tilkobling bli vurdert. Da må hver hyttetomt vurderes for seg.",
+   "quotes": [
+    "då kan pålagt tilkopling bli vurdert som ei alternativ løysing.",
+    "må kommunen gjøre individuell vurdering for kvar hyttetomt."
+   ]
+  },
+  "gjeld": {
+   "source": "utv",
+   "statement": "Gjelden økte kraftig da kommunen overtok gjelden til Russmarken VA. Kommunedirektøren foreslår å heve taket for gjelden.",
+   "quotes": [
+    "Etter overtaking av gjelda til Russmarken VA er det ikke realistisk å ha gjeldsgraden på 80%.",
+    "å auke gjeldsgraden til maks 140 prosent i økonomiplanperioden."
+   ]
+  },
+  "rente": {
+   "source": "drift",
+   "statement": "Lånene har flytende rente.",
+   "quotes": [
+    "Kommunens lån er tatt opp i p.t. rente betingelser."
+   ]
+  },
+  "bygd": {
+   "source": "sjo",
+   "statement": "Anleggene i Fjellet ble bygd ut for at hyttebyggingen skulle kunne fortsette. Færre har koblet seg til enn ventet.",
+   "quotes": [
+    "kom på 2000-talet som eit krav frå Statsforvaltaren, for å kunne fortsette hyttebygging som næring i kommunen.",
+    "Lågare takt på tilkopling av nye abonnentar enn føresett, samt auka rente og høgt konfliktnivå har gitt store økonomiske utfordringar for kommunen."
+   ]
+  },
+  "effekt": {
+   "source": "sjo",
+   "statement": "Budsjettforslaget regner med over tjue millioner kroner i 2027 fra nitti nye tilkoblinger.",
+   "quotes": [
+    "Effekt av VA-plan 90 tilkoplinger i 2027Lenke åpnes i sprettoppvindu | -21 451 | -1 914 | -1 914 | -1 914"
+   ]
+  },
+  "kost": {
+   "source": "inn",
+   "statement": "Rabattene skal koste nær sytten millioner kroner i 2027.",
+   "quotes": [
+    "Samla utgjer desse insentivene på tilkopling vatn og avløpt 16,8 millionar kroner i 2027, og 9,3 millonar kroner i 2028."
+   ]
+  },
+  "minus": {
+   "source": "ved",
+   "statement": "Forslaget har et lite minus i 2027 og overskudd fra 2028.",
+   "quotes": [
+    "Netto driftsresultat | 10 323 | 5 523 | 826 | -8 799 | -5 164 | -7 118"
+   ]
+  },
+  "fond": {
+   "source": "utv",
+   "statement": "Kommunestyrets mål er et disposisjonsfond på en femdel av inntektene. Forslaget når ikke målet i perioden.",
+   "quotes": [
+    "Kommunestyret har vedteke ei målsetting om at disposisjonsfondet bør vere på 20% av brutto driftsinntekter.",
+    "Hjartdal | 19,6 % | 17,8 % | 14,1 % | 10,3 % | 9,3 % | 8,3 % | 11,5 % | 14,0 % | 16,6 %"
+   ]
+  },
+  "over": {
+   "source": "drift",
+   "statement": "Etter august 2026 ventet kommunen at helse og omsorg ville bruke nær fem millioner kroner mer enn budsjettet i 2026.",
+   "quotes": [
+    "Prognose 2. tertial tilseier eit negativt avvik på 4,9 mill kr ved årets slutt."
+   ]
+  },
+  "ledig": {
+   "source": "sam",
+   "statement": "Sykehjemmet og omsorgsboligene hadde ledige plasser i 2026, samtidig som overtiden var høy.",
+   "quotes": [
+    "Det har vore ledig kapasitet på sjukeheimen og omsorgsbustader i 2026.",
+    "Sektoren har samstundes høgt forbruk og overforbruk på overtid, både på sjukeheimen og heimetenesta."
+   ]
+  },
+  "kutt": {
+   "source": "drift",
+   "statement": "Kommunen varsler færre plasser og færre faste årsverk i omsorgen fra 2028.",
+   "quotes": [
+    "Det vil i praksis bety færre plassar og færre faste årsverk frå 2028."
+   ]
+  },
+  "plasser": {
+   "source": "helse",
+   "statement": "Temaplanen peker på om lag tjueto plasser med heldøgns omsorg. Forslaget sparer to og en halv million kroner i året på omstillingen fra 2028.",
+   "quotes": [
+    "peikar på nivå for heildøgns omsorg (institusjon og heildøgnsomsorgsplass) på omlag 22 plassar.",
+    "Omstilling i tråd med temaplan for helse og meistring i planperiodenLenke åpnes i sprettoppvindu | 0 | -2 500 | -2 500 | -2 500"
+   ]
+  },
+  "behov": {
+   "source": "helse",
+   "statement": "Flere har hatt behov for hjelp hjemme. Budsjettet har ikke rom for en stor økning.",
+   "quotes": [
+    "Det er ikkje tatt høgde for stor auke i tenestebehov. Det har vore ein auke i brukarar med behov for heimebaserte tenester."
+   ]
+  },
+  "hoy": {
+   "source": "inn",
+   "statement": "Planen for helse og omsorg sier at kommunen har mer enn nok kapasitet fram til 2035.",
+   "quotes": [
+    "Planen visar at Hjartdal kommmune har god, og meir enn tilstrekkeleg kapasitet fram mot 2035."
+   ]
+  },
+  "avst": {
+   "source": "helse",
+   "statement": "Hjartdal har store avstander, og ansatte bruker mye tid i bil.",
+   "quotes": [
+    "Hjartdal er ein geografisk stor kommune med 3 bygder og store avstandar. Ein brukar mykje tid i bil for å yte tenester til innbyggjarane."
+   ]
+  },
+  "lege": {
+   "source": "helse",
+   "statement": "Seljord og Kviteseid går ut av legevaktsamarbeidet 1. januar 2027. Da blir det dyrere for kommunene som er igjen.",
+   "quotes": [
+    "Seljord og Kviteseid går ut av legevaktssamarbeidet frå 01.01.2027, og desse kostnadene må fordelast på dei øvrige kommunane."
+   ]
+  },
+  "lege28": {
+   "source": "helse",
+   "statement": "Kommunen vurderer å gå til legevakten i Seljord og Kviteseid fra 2028. Forslaget regner med å spare om lag to millioner kroner på det.",
+   "quotes": [
+    "da kommunen vurderer legevaktssamarbeid med Seljord og Kviteseid istaden for Notodden interkommunale legevakt. Det vil gje ein kostnadsreduksjon på omlag 2 millionar."
+   ]
+  },
+  "tekn": {
+   "source": "helse",
+   "statement": "Kommunen vil bruke mer velferdsteknologi. Responssenteret sier at det virker best når arbeidsmåtene endres samtidig.",
+   "quotes": [
+    "Responssenteret peikar på at teknologi fungerer best når ein samstundes endrar arbeidsflyt og tenestepraksis."
+   ]
+  },
+  "skatt": {
+   "source": "inn",
+   "statement": "Kommunedirektøren foreslår ikke å endre eiendomsskatten, men ser rom for om lag tre millioner kroner mer.",
+   "quotes": [
+    "Potensiale i eigedomsskatten er på ca. 3 millonar kroner."
+   ]
+  }
+ },
+ "own_sources": {
+  "inn": {
+   "publisher": "Hjartdal kommune",
+   "title": "Økonomi- og handlingsprogram 2027–2030, kommunedirektørens forslag, innledning",
+   "url": "https://pub.framsikt.net/2027/hjartdal/bm-2027-budsjett_2027_2030#/generic/summary/introduction/944c3fd9-e386-4041-972c-436cd1de7189-cn",
+   "read_on": "2026-12-30"
+  },
+  "utv": {
+   "publisher": "Hjartdal kommune",
+   "title": "Økonomi- og handlingsprogram 2027–2030, kommunedirektørens forslag, økonomisk utvikling",
+   "url": "https://pub.framsikt.net/2027/hjartdal/bm-2027-budsjett_2027_2030#/generic/summary/prfrev",
+   "read_on": "2026-12-30"
+  },
+  "ved": {
+   "publisher": "Hjartdal kommune",
+   "title": "Økonomi- og handlingsprogram 2027–2030, kommunedirektørens forslag, budsjettvedtak",
+   "url": "https://pub.framsikt.net/2027/hjartdal/bm-2027-budsjett_2027_2030#/generic/summary/budprp",
+   "read_on": "2026-12-30"
+  },
+  "helse": {
+   "publisher": "Hjartdal kommune",
+   "title": "Økonomi- og handlingsprogram 2027–2030, kommunedirektørens forslag, helse og meistring",
+   "url": "https://pub.framsikt.net/2027/hjartdal/bm-2027-budsjett_2027_2030#/budsa/orgstructuremain/40",
+   "read_on": "2026-12-30"
+  },
+  "sjo": {
+   "publisher": "Hjartdal kommune",
+   "title": "Økonomi- og handlingsprogram 2027–2030, kommunedirektørens forslag, sjølvkost",
+   "url": "https://pub.framsikt.net/2027/hjartdal/bm-2027-budsjett_2027_2030#/budsa/orgstructuremain/60",
+   "read_on": "2026-12-30"
+  },
+  "sam": {
+   "publisher": "Hjartdal kommune",
+   "title": "Statusrapport 2. tertial 2026, sammendrag",
+   "url": "https://pub.framsikt.net/2026/hjartdal/mr-202608-tertialrapport_2-2026#/generic/summary/foreword-2",
+   "read_on": "2026-12-30"
+  },
+  "drift": {
+   "publisher": "Hjartdal kommune",
+   "title": "Statusrapport 2. tertial 2026, økonomirapportering drift",
+   "url": "https://pub.framsikt.net/2026/hjartdal/mr-202608-tertialrapport_2-2026#/generic/summary/centralstatusandintroduction",
+   "read_on": "2026-12-30"
+  },
+  "rab": {
+   "publisher": "Hjartdal kommune",
+   "title": "Slik får du rabatt på tilkopling til kommunalt vass- og avløpsanlegg i Fjellet",
+   "url": "https://www.hjartdal.kommune.no/artikkel/insentivmodellen-kort-forklart",
+   "read_on": "2026-12-30"
+  },
+  "regl": {
+   "publisher": "Hjartdal kommune",
+   "title": "Vatn og avløp i Russmarken–Kovstulheia, tilknyting og regelverk",
+   "url": "https://www.hjartdal.kommune.no/artikkel/tilkople-hytte-til-russmarken-kovstulheia-reinsedistrikt",
+   "read_on": "2026-12-30"
+  }
+ }
+}

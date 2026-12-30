@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "written_on": "2026-12-30",
  "generated_by": {
   "model": "Claude Opus",
@@ -51,7 +51,7 @@
  ],
  "changes": [
   {
-   "title": "Tolv nye omsorgsboliger får ikke driftspenger i 2027",
+   "title": "Tolv nye omsorgsplasser får ikke driftspenger i 2027",
    "when": "2027 til 2030",
    "status": "foreslått",
    "until": null,
@@ -66,7 +66,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Kommunedirektøren skriver selv at presset på hjemmetjenesten kan øke hvis plassene ikke brukes fra 2027.",
+    "text": "Kommunedirektøren skriver at presset på hjemmetjenesten kan øke hvis plassene ikke brukes fra 2027.",
     "facts": [
      "vb-press"
     ]
@@ -79,7 +79,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kommunedirektøren foreslo å øke satsen for næring i to trinn, i 2028 og 2029, til den høyeste som er lov. Boligsatsen var foreslått uendret for 2027.",
+    "text": "Kommunedirektøren foreslo å øke satsen for næring i to trinn, i 2028 og 2029, til den høyeste som er lov.",
     "facts": [
      "eskatt",
      "eskatt-maks"
@@ -87,7 +87,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Planen regner med pengene fra 2028. Sier dere nei, mangler de.",
+    "text": "Planen regner med pengene fra 2028.",
     "facts": [
      "eskatt",
      "eskatt-maks"
@@ -140,7 +140,7 @@
  ],
  "patterns": [
   {
-   "title": "Målene er nye, men planen når dem ikke",
+   "title": "Kravet til sparepenger er høyere, men planen når det ikke",
    "kind": "analyse",
    "text": "Kommunestyret vedtok nye regler for økonomien i september 2026. Målet for disposisjonsfondet er høyere enn i planen fra året før. Forslaget når ikke målene for resultat, fond og gjeld i noen av de fire årene.",
    "facts": [
@@ -152,23 +152,23 @@
   {
    "title": "Finansutgiftene øker mer enn driften bedres",
    "kind": "analyse",
-   "text": "Inntektene øker særlig fra gebyrer og eiendomsskatt. Finansutgiftene øker mer enn driften blir bedre, og utbyttet fra Skagerak Energi er ventet å bli om lag halvert fra 2028. Sparekravet for Velferd fra 2026 er bare delvis erstattet. Netto renter tok i 2025 en større del av inntektene enn i landet.",
+   "text": "I planen øker inntektene særlig fra gebyrer og eiendomsskatt, men gebyrene gir ikke mer til andre tjenester. Finansutgiftene øker mer enn driften blir bedre, og kommunedirektøren venter om lag halvert utbytte fra Skagerak Energi fra 2028. Netto renter tok i 2025 en større del av inntektene enn i landet.",
    "facts": [
     "inntektsvekst",
     "finansvekst",
     "utbytte",
-    "sparekrav",
     "key:net_interest:2025",
     "land:net_interest:2025"
    ]
   },
   {
-   "title": "Hjemmetjenesten får og mister like mye",
+   "title": "Hjemmetjenesten får penger, men skal spare mer enn den får",
    "kind": "analyse",
-   "text": "Forslaget gir hjemmetjenesten penger til tre fagarbeidere. Strengere tildeling av timer skal spare nøyaktig samme beløp hvert år til 2030. SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030.",
+   "text": "Forslaget gir hjemmetjenesten penger til tre fagarbeidere. Strengere tildeling av timer skal spare like mye som de koster, hvert år til 2030. I tillegg skal hjemmetjenestene spare på ny oppgavedeling, mindre innleie og digital teknologi. SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030.",
    "facts": [
     "hj-opp",
     "hj-ned",
+    "hj-eff",
     "pop:80+:2026",
     "pop:80+:2030"
    ]
@@ -203,7 +203,7 @@
      "field": "Omsorg",
      "title": "Åpne de nye plassene i Vest-Bamble før dere bygger mer",
      "gives": "Kan avlaste hjemmetjenesten i et bygg som snart er ferdig.",
-     "costs": "Koster drift fra første dag, og krever ansatte som er vanskelige å få tak i.",
+     "costs": "Koster drift tidligere enn i forslaget, og krever ansatte som er vanskelige å få tak i.",
      "facts": [
       "vb-vent",
       "vb-press",
@@ -227,9 +227,11 @@
    "when": "2027",
    "why": {
     "kind": "analyse",
-    "text": "Kommunens utredning anbefalte å samle elevene fra Herre og Rønholt på Rugtvedt. Budsjettforslaget legger tilbake kuttene for færre elever fra 2028, og kommunedirektøren skriver at skolene bare klarer en del av dem. SSB venter {pop:6-15:2030} innbyggere fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026.",
+    "text": "Kommunens utredning anbefalte å samle elevene fra Herre og Rønholt på Rugtvedt. Saken skulle til kommunestyret 22. oktober 2026, og vi vet ikke hva som ble vedtatt. Kommunedirektøren skriver at skolene ikke vil klare å drive etter loven med dagens struktur. Budsjettforslaget legger tilbake kuttene for færre elever fra 2028. SSB venter {pop:6-15:2030} innbyggere fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026.",
     "facts": [
      "skole-anb",
+     "skole-dato",
+     "skole-lov",
      "tilbakefor",
      "pop:6-15:2026",
      "pop:6-15:2030"
@@ -282,7 +284,7 @@
      "field": "Økonomi",
      "title": "Sett et tak for nye lån hvert år",
      "gives": "Kan tvinge fram en rekkefølge mellom prosjektene.",
-     "costs": "Noen prosjekter må vente, også slike som er planlagt.",
+     "costs": "Noen planlagte prosjekter må vente.",
      "facts": [
       "utsett",
       "ikkebaere"
@@ -303,7 +305,7 @@
  ],
  "unsure": [
   "Vedtaket om budsjettet lå ikke på kommunens budsjettside 30. desember 2026. Tiltakene kan være endret.",
-  "Skolestrukturen skulle opp i kommunestyret 22. oktober 2026. Vi har ikke funnet vedtaket. Saken kan være avgjort.",
+  "Skolestrukturen skulle opp i kommunestyret 22. oktober 2026. Vi har ikke funnet vedtaket på kommunens åpne sider.",
   "Forslaget ble laget før Stortinget vedtok statsbudsjettet. Tilskuddet fra staten kan være endret."
  ],
  "own_facts": {
@@ -316,7 +318,7 @@
   },
   "maal": {
    "source": "ok",
-   "statement": "Kommunestyret vedtok i september 2026 nye mål for resultat, disposisjonsfond, gjeld og finansiering av investeringer.",
+   "statement": "Kommunestyret vedtok i september 2026 et nytt økonomireglement med måltall for resultat, disposisjonsfond, gjeld og finansiering av investeringer.",
    "quotes": [
     "Kommunestyret vedtok 10. september 2026 nytt økonomireglement med finansielle måltall for netto driftsresultat, disposisjonsfond, gjeld og finansiering av investeringer."
    ]
@@ -332,7 +334,7 @@
   },
   "gjeldvekst": {
    "source": "ok",
-   "statement": "Gjelden er i planen ventet å vokse fra litt over to milliarder kroner ved inngangen til 2027 til over tre milliarder ved slutten av 2030, hvis alt bygges.",
+   "statement": "Kommunedirektøren venter at gjelden vokser fra litt over to milliarder kroner ved inngangen til 2027 til over tre milliarder ved slutten av 2030, hvis alt bygges.",
    "quotes": [
     "Ved inngangen til 2027 vil kommunen ha omlag 2,1 mrd. kroner i bruttogjeld.",
     "2027 | 2 220 325 347 | 1 601 575 347 | 618 750 000 | 4,9113% | 2028 | 2 366 680 591 | 1 149 430 591 | 1 217 250 000 | 5,0088% | 2029 | 2 717 779 250 | 911 029 250 | 1 806 750 000 | 5,0147% | 2030 | 3 223 630 144"
@@ -373,27 +375,18 @@
     "Forbedringen i driften blir mer enn oppveid av økte netto finansutgifter, som stiger med om lag 56 mill. kroner gjennom perioden."
    ]
   },
-  "sparekrav": {
-   "source": "velf",
-   "statement": "Sparekravet for Velferd fra 2026 er nullet ut, og mer konkrete tiltak er lagt inn. De nye tiltakene sparer mindre enn kravet som er tatt bort.",
-   "quotes": [
-    "For å få oversikt er innsparing fra 2026 nullet ut, lag tinn igjen med mer konkrete tiltak for resten av plan perioden.",
-    "Tilbakeføring innsparingskrav Velferd fra 2026Lenke åpnes i sprettoppvindu |  | 30 133 | 30 133 | 30 133 | 30 133"
-   ]
-  },
   "utbytte": {
    "source": "ok",
-   "statement": "Utbyttet fra Skagerak Energi er ventet å bli om lag halvert fra 2028.",
+   "statement": "Kommunedirektøren venter at utbyttet fra Skagerak Energi blir om lag halvert fra 2028.",
    "quotes": [
     "I tillegg reduseres forventet utbytte fra Skagerak Energi fra 36 mill. kroner i 2027 til 18,8 mill. kroner fra 2028."
    ]
   },
   "eskatt": {
    "source": "vedt",
-   "statement": "Kommunedirektøren foreslo høyere eiendomsskatt for næring i 2028 og 2029, og samme sats for boliger og fritidsboliger i 2027.",
+   "statement": "Kommunedirektøren foreslo høyere eiendomsskatt for næring i 2028 og 2029.",
    "quotes": [
-    "Det foreslås økning i skattesatsen for næring fra 5 til 6 promille fra 2028, og økning fra 6 til 7 promille fra 2029.",
-    "settes til 3,9 promille."
+    "Det foreslås økning i skattesatsen for næring fra 5 til 6 promille fra 2028, og økning fra 6 til 7 promille fra 2029."
    ]
   },
   "eskatt-maks": {
@@ -479,7 +472,7 @@
   },
   "legevakt": {
    "source": "velf",
-   "statement": "Bamble og Porsgrunn skal ha felles legevakt med Porsgrunn som vertskommune. Den er ventet tidligst i 2028.",
+   "statement": "Bamble og Porsgrunn skal ha felles legevakt med Porsgrunn som vertskommune. Kommunen venter den tidligst i 2028.",
    "quotes": [
     "den interkommunale legevakten organiseres som et vertskommunesamarbeid med Porsgrunn som vertskommune.",
     "Ettersom etableringen av interkommunal legevakt tidligst forventes i 2028"
@@ -558,6 +551,28 @@
    "statement": "Kommunens renseanlegg må oppfylle strengere rensekrav fra 2028.",
    "quotes": [
     "Bamble kommunes renseanlegg har en utslippstillatelse med krav om å innfri sekundærrensekravet for organisk stoff fra 01.01.2028."
+   ]
+  },
+  "skole-dato": {
+   "source": "skole",
+   "statement": "Skolestrukturen skulle behandles i kommunestyret 22. oktober 2026.",
+   "quotes": [
+    "22. oktober 2026 Saken behandles i kommunestyret"
+   ]
+  },
+  "skole-lov": {
+   "source": "oppv",
+   "statement": "Kommunedirektøren skriver at skolene ikke vil klare å drive etter loven med dagens skolestruktur.",
+   "quotes": [
+    "Skolene i Bamble vil ikke klare å drifte i henhold til loven med dagens skolestruktur."
+   ]
+  },
+  "hj-eff": {
+   "source": "velf",
+   "statement": "Hjemmetjenestene skal i tillegg spare hvert år fra 2027 til 2030 på ny oppgavedeling, mindre innleie og mer digital teknologi.",
+   "quotes": [
+    "Beskrivelse tiltak | Tiltak | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Effektivisere hjemmetjenestene gjennom endret oppgavedeling, redusert innleie og økt bruk av digital teknologiLenke åpnes i sprettoppvindu |  | -2 600 | -3 750 | -3 750 | -3 750"
    ]
   }
  },

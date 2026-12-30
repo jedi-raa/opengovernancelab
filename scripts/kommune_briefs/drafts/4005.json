@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "written_on": "2026-12-30",
  "generated_by": {
   "model": "Claude Opus",
@@ -38,7 +38,7 @@
   },
   {
    "kind": "analyse",
-   "text": "Rådmannen skriver at driften må ned. Etter forslaget når dere ikke kommunestyrets eget mål for resultatet i noen av årene til 2030. Fondet er ventet å falle til rødt nivå, det laveste på kommunens egen skala, i 2028.",
+   "text": "Rådmannen skriver at driften må ned. Etter forslaget når dere ikke kommunestyrets eget mål for resultatet i noen av årene til 2030. I forslaget faller fondet til rødt nivå, det laveste på kommunens egen skala, i 2028.",
    "facts": [
     "ikkebk",
     "maal",
@@ -83,7 +83,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Tilskuddet for flyktninger er også ventet å falle hvert år til 2030. Forslaget bygger på at kommunen ikke bosetter flyktninger fra 2027.",
+    "text": "Rådmannen venter også at tilskuddet for flyktninger faller hvert år til 2030. Forslaget bygger på at kommunen ikke bosetter flyktninger fra 2027.",
     "facts": [
      "integr",
      "ingenbos"
@@ -126,16 +126,16 @@
    ]
   },
   {
-   "title": "Renten tar mer enn to tiltak rådmannen helst ville hatt",
+   "title": "Økte renter tar mer enn to tiltak rådmannen helst ville hatt",
    "kind": "analyse",
-   "text": "Ventede renteutgifter for 2027 er mye høyere enn i planen fra året før. Økningen er større enn det bedre bemanning på Grosvold og et eget sykepleierteam i hjemmetjenesten ville kostet til sammen. Rådmannen fant ikke rom for dem, men kalte dem første prioritet.",
+   "text": "Ventede renteutgifter for 2027 er mye høyere enn i planen fra året før. Økningen er større enn det bedre bemanning på Grosvold og et eget sykepleierteam i hjemmetjenesten ville kostet til sammen. Rådmannen fant ikke rom for dem, men kalte dem første prioritet. En del av renteøkningen kan dekkes av gebyrer for vann og avløp.",
    "facts": [
     "rente",
     "prio"
    ]
   },
   {
-   "title": "Eldre trenger pengene før skolene har spart dem",
+   "title": "Omsorgen trenger pengene før skolene har spart dem, mener rådmannen",
    "kind": "analyse",
    "text": "SSB venter {diff:80+:2026:2030} flere på 80 år og eldre i 2030 enn i 2026, og {diff:6-15:2026:2030} færre barn fra 6 til 15 år. Rådmannen vil flytte penger fra barnehage og skole til omsorg, men skriver at innsparingen kommer noe senere enn behovet øker.",
    "facts": [
@@ -172,7 +172,7 @@
      "field": "Eierskap",
      "title": "Be om høyere utbytte fra Notodden Energi",
      "gives": "Kan dekke tjenester uten høyere skatt. Rådmannen mener utbyttet er svært lavt mot verdiene.",
-     "costs": "Krever ny eierstrategi. Selskapet får mindre til egne formål.",
+     "costs": "Krever endringer i eierstrategien. Selskapet får mindre til egne formål.",
      "facts": [
       "utbytte"
      ]
@@ -224,9 +224,9 @@
     },
     {
      "field": "Teknologi",
-     "title": "Gi velferdsteknologien egne driftspenger",
+     "title": "Sett av penger til å drifte velferdsteknologien",
      "gives": "Kan gjøre at flere bor trygt hjemme lenger, og at ansatte kjører mindre.",
-     "costs": "Forslaget har ikke egne driftspenger til dette. Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "costs": "I forslaget står driftspengene som et ønske, mens penger til innkjøp er med. Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
      "facts": [
       "veltek"
      ]
@@ -250,7 +250,7 @@
      "field": "Helse",
      "title": "Start sykepleierteamet i hjemmetjenesten",
      "gives": "Kan gi tryggere hjelp til dem som er sykest hjemme.",
-     "costs": "Er en fast utgift hvert år, og sykepleiere er vanskelige å få tak i.",
+     "costs": "Er en fast utgift hvert år, og kommunen mangler helsepersonell.",
      "facts": [
       "prio",
       "folk"
@@ -285,18 +285,19 @@
   },
   "fond": {
    "source": "utv",
-   "statement": "Forslaget bruker av disposisjonsfondet hvert år fra 2027 til 2030. Fondet er ventet å komme på rødt nivå, det laveste på kommunens skala, i 2028.",
+   "statement": "Forslaget bruker av disposisjonsfondet hvert år fra 2027 til 2030. I forslaget kommer fondet på rødt nivå, det laveste på kommunens skala, i 2028.",
    "quotes": [
     "For å opprettholde planlagt egenfinansiering av kommunens investeringer fra økonomiplan 2027-29, må det hvert år i økonomiplanperioden 2027-30 brukes av disposisjonsfond.",
     "Netto driftsresultat ligger på rødt nivå hele kommende økonomiplanperiode, mens bruk av disposisjonsfond både i revidert driftsbudsjett 2026 og i hvert av årene i økonomiplanperioden 2027-30 bringer kommunens disposisjonsfond ned på rødt nivå i 2028."
    ]
   },
   "maal": {
-   "source": "pres",
-   "statement": "Kommunestyrets mål er delt i rødt, gult og grønt nivå. Netto driftsresultat ligger på rødt nivå, under målet, alle årene i forslaget.",
+   "source": "utv",
+   "statement": "Kommunestyret har vedtatt mål for netto driftsresultat. I forslaget ligger resultatet på rødt nivå alle årene, og driften i 2027 er flere titalls millioner kroner for dyr til å nå målet.",
    "quotes": [
-    "Netto driftsresultat er på rødt nivå alle år i økonomiplanperioden.",
-    "< 1,25 % 1,25 %-1,75% > 1,75 %"
+    "Notodden kommunestyre har vedtatt følgende finansielle måltall:",
+    "Foreslåtte driftsbevilgninger i 2027 ligger om lag 27,2 mill. kr. for høyt til å oppnå grønt nivå.",
+    "Netto driftsresultat ligger på rødt nivå hele kommende økonomiplanperiode"
    ]
   },
   "ikkebk": {
@@ -359,7 +360,7 @@
   },
   "integr": {
    "source": "hoved",
-   "statement": "Integreringstilskuddet er ventet å falle hvert år fra 2027 til 2030.",
+   "statement": "I forslaget faller integreringstilskuddet hvert år fra 2027 til 2030.",
    "quotes": [
     "| Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 Rammetilskudd",
     "Integreringstilskudd flyktninger | -29 728 | -15 455 | -7 492 | -4 352"
@@ -507,9 +508,10 @@
   },
   "veltek": {
    "source": "ho",
-   "statement": "Drift av velferdsteknologi står på listen over ønskede tiltak, ikke i rammen.",
+   "statement": "Drift av velferdsteknologi står på listen over ønskede tiltak. Penger til investering i velferdsteknologi er med hvert år.",
    "quotes": [
-    "Ønskede tiltak Beløp i 1000 | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 Drift av velferdsteknologiLenke åpnes i Sprettoppvindu | 2 000 | 2 000 | 2 000 | 2 000"
+    "Ønskede tiltak Beløp i 1000 | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 Drift av velferdsteknologiLenke åpnes i Sprettoppvindu | 2 000 | 2 000 | 2 000 | 2 000",
+    "Velferdsteknologi/digitale verktøy i helse og omsorgLenke åpnes i sprettoppvindu | 700 | 700 | 700 | 700 | 2 800"
    ]
   },
   "folk": {

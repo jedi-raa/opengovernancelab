@@ -1,0 +1,522 @@
+{
+ "state": "unread",
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "rests_on": "council",
+ "headline": {
+  "kind": "analyse",
+  "text": "Reserven er i stor grad brukt opp, og flere av kuttene i planen har ennå ikke fått et innhold.",
+  "facts": [
+   "buffer",
+   "ukonkret"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret har vedtatt budsjettet for 2027. Hovedmålet i planen er balanse, og å unngå ROBEK, registeret over kommuner i økonomisk ubalanse.",
+   "facts": [
+    "vedtak",
+    "robekrisk"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Disposisjonsfondet, kommunens frie sparepenger, falt fra {key:free_reserve:2023} prosent av inntektene i 2023 til {key:free_reserve:2025} i 2025. I landet var det {land:free_reserve:2025}. Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, var {key:net_operating_result:2025} prosent i 2025, mot {land:net_operating_result:2025} i landet.",
+   "facts": [
+    "key:free_reserve:2023",
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "key:net_operating_result:2025",
+    "land:net_operating_result:2025"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere må velge hvor de varige innsparingene skal tas, og avklare hva som skal bygges på Bjervatun. Kommunedirektøren skrev at fondet ikke når kommunens egne mål i hele planperioden.",
+   "facts": [
+    "omst",
+    "bjalt",
+    "maal"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Kommunen skal finne varige innsparinger",
+   "when": "Varig balanse fra 2028",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret vil ha varige forbedringer på mer enn tjuefem millioner kroner. Forslagene skal tilbake til kommunestyret for endelig vedtak.",
+    "facts": [
+     "omst"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Flere rammekutt i planen er ikke fordelt på tiltak. Valgene er altså utsatt, ikke tatt.",
+    "facts": [
+     "ukonkret",
+     "omst"
+    ]
+   }
+  },
+  {
+   "title": "Dagsentrene stenger én dag i uken",
+   "when": "2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Det gjelder Actus, for personer med funksjonsnedsettelser, og dagtilbudet for eldre. Budsjettet regner med et halvt års virkning i 2027.",
+    "facts": [
+     "dag"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Dette er et kutt innbyggerne kan merke allerede i 2027. For eldre som bor hjemme, blir tilbudet mindre.",
+    "facts": [
+     "dag"
+    ]
+   }
+  },
+  {
+   "title": "Ulefoss Jernverk skal avvikles",
+   "when": "Innen tre år",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen kaller jernverket en hjørnesteinsbedrift og søker om status som omstillingskommune.",
+    "facts": [
+     "jern",
+     "omstatus"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Får dere statusen, må dere selv betale en egenandel hvert år.",
+    "facts": [
+     "omstatus"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Utvalget bak NOU 2026: 12 mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg. Legevakten vil det flytte til spesialisthelsetjenesten.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Nome omtaler selv sammenslåing som en mulighet på lengre sikt, men har ikke regnet med noen effekt i planen.",
+    "facts": [
+     "sammen"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Budsjettet for sykehusdøgn har ikke strukket til",
+   "kind": "analyse",
+   "text": "Kommunen budsjetterer med tre ganger så mange døgn for ferdigbehandlede pasienter på sykehus i 2027 som i 2026. Budsjettet har ikke dekket utgiftene etter at plasser ble lagt ned. SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Likevel er rammen for helse og omsorg lavere i 2030 enn i 2027.",
+   "facts": [
+    "over",
+    "hramme",
+    "pop:80+:2026",
+    "pop:80+:2030"
+   ]
+  },
+  {
+   "title": "Midlertidige penger gjorde 2026 bedre enn driften",
+   "kind": "analyse",
+   "text": "Tjenestene lå an til et merforbruk på om lag tolv millioner kroner i 2026. Høyere kraftinntekter enn budsjettert, et forsikringsoppgjør og utsatte lån dempet virkningen. Netto driftsresultat var under null også i 2024, med {key:net_operating_result:2024} prosent. Fra 2028 regner planen med mindre vertskommunetilskudd, og integreringstilskuddet faller.",
+   "facts": [
+    "merf",
+    "hvpu",
+    "flykt",
+    "key:net_operating_result:2024"
+   ]
+  },
+  {
+   "title": "Skolekuttet bygger på færre elever, men SSB venter liten nedgang",
+   "kind": "analyse",
+   "text": "Skolene får mindre penger fordi kommunen venter færre elever. SSB venter {pop:6-15:2030} innbyggere fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. Kommunestyret vil samtidig prioritere tiårig skole både i Lunde og på Ulefoss. Da blir det vanskeligere å spare på færre skoler.",
+   "facts": [
+    "skolekutt",
+    "skolepri",
+    "pop:6-15:2026",
+    "pop:6-15:2030"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvor skal de varige innsparingene tas?",
+   "when": "Når omstillingsarbeidet legges fram",
+   "why": {
+    "kind": "analyse",
+    "text": "Kuttene i flere rammer mangler innhold, og reserven er liten hvis de ikke lykkes.",
+    "facts": [
+     "ukonkret",
+     "buffer"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Bruk færre bygg",
+     "gives": "Kan gi lavere utgifter til drift og vedlikehold, der vedlikeholdet lenge har vært lavere enn behovet.",
+     "costs": "Noen mister et lokale i nærheten, og det kan ta tid å selge.",
+     "facts": [
+      "bygg",
+      "etterslep"
+     ]
+    },
+    {
+     "field": "Skole",
+     "title": "La skolene dele lærere og fag",
+     "gives": "Kan holde på tiårig skole begge steder.",
+     "costs": "Gir trolig mindre sparing enn å slå sammen, og noen må reise mellom skolene.",
+     "facts": [
+      "skolepri",
+      "skolekutt"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Utred sammenslåing med en nabokommune",
+     "gives": "Kan gi lavere kostnader til ledelse og administrasjon over tid.",
+     "costs": "Effekten er usikker, og innbyggerne kan få lengre vei til dem som bestemmer.",
+     "facts": [
+      "sammen"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal Bjervatun bygges uten at renten tar bufferen?",
+   "when": "Før byggingen settes i gang",
+   "why": {
+    "kind": "analyse",
+    "text": "Bjervatun er den klart største investeringen i planen. Stiger renten ett prosentpoeng, koster det etter kommunens egen beregning mer i 2028 enn det dere setter av til fondet det året.",
+    "facts": [
+     "bjerv",
+     "rente",
+     "avsett"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Bind renten på en del av de nye lånene",
+     "gives": "Kan gjøre utgiftene lettere å planlegge.",
+     "costs": "Faller renten, kan dere betale mer enn nødvendig.",
+     "facts": [
+      "rente",
+      "laan"
+     ]
+    },
+    {
+     "field": "Omsorg",
+     "title": "Behold sykehjemsplassene til de nye boligene virker",
+     "gives": "Kan gi færre døgn å betale for på sykehuset.",
+     "costs": "Sparingen ved sykehjemmet kommer senere.",
+     "facts": [
+      "plasser",
+      "over"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Bruk den nye avtalen om velferdsteknologi til å støtte flere hjemme",
+     "gives": "Kan gjøre at flere klarer seg hjemme lenger.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "tekno"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har lest kommunestyrets vedtak i kommunens digitale budsjett, ikke møteprotokollen. Datoen for vedtaket står ikke der.",
+  "Mange kapitler er kommunedirektørens tekst fra november 2026. Vi vet ikke om alternativet for Bjervatun er valgt etter det.",
+  "Nedtrappingen av vertskommunetilskuddet bygger på regjeringens forslag. Kommunen skriver selv at den ikke kjenner fordelingen mellom årene."
+ ],
+ "own_facts": {
+  "vedtak": {
+   "source": "vedt",
+   "statement": "Kommunestyret har vedtatt budsjettet for 2027 og økonomiplanen til 2030.",
+   "quotes": [
+    "Kommunestyrets vedtak",
+    "a. Økonomiske oppstillinger etter § 5-4 og § 5-5 vedtas som kommunens budsjett og økonomiplan for perioden 2027-2030."
+   ]
+  },
+  "avsett": {
+   "source": "vedt",
+   "statement": "Kommunestyret vedtok å sette av nær seks millioner kroner til disposisjonsfondet i 2027, og under tre millioner i 2028.",
+   "quotes": [
+    "Det avsettes til disposisjonsfond med 5 919 000 kroner i 2027.",
+    "Avsetninger til disposisjonsfond | 0\n | 4 325\n | 5 919\n | 2 643\n | 5 889\n | 7 270"
+   ]
+  },
+  "omst": {
+   "source": "vedt",
+   "statement": "Kommunestyret vil ha et omstillingsarbeid som gir varig balanse fra 2028 og varige forbedringer på mer enn tjuefem millioner kroner. Resultatet skal tilbake til kommunestyret.",
+   "quotes": [
+    "Kommunestyret ber kommunedirektøren igangsette et helhetlig omstillingsarbeid med sikte på varig økonomisk balanse fra 2028.",
+    "Omstillingsarbeidet skal identifisere varige resultatforbedringer på minst 25,6 millioner kroner.",
+    "Resultat av arbeidet legges fram for kommunestyret for endelig vedtak."
+   ]
+  },
+  "skolepri": {
+   "source": "vedt",
+   "statement": "Kommunestyret vil at tiårig skole både i Lunde og på Ulefoss skal være en førsteprioritet, og ber om en vurdering av mer samarbeid mellom skolene.",
+   "quotes": [
+    "Kommunestyret mener det skal være en førsteprioritet å opprettholde et 10-årig skoletilbud både i Lunde og på Ulefoss.",
+    "vurdere hvordan økt samarbeid mellom skolene kan bidra til god kvalitet, effektiv ressursbruk og et bærekraftig skoletilbud i en situasjon med synkende elevtall."
+   ]
+  },
+  "laan": {
+   "source": "vedt",
+   "statement": "Kommunen kan låne over hundre og femti millioner kroner til investeringer i 2027.",
+   "quotes": [
+    "Nome kommune tar opp lån inntil 154 504 000 kroner"
+   ]
+  },
+  "buffer": {
+   "source": "utf",
+   "statement": "Kommunen skriver at reserven i stor grad er brukt opp. Fondet er ventet å falle videre i 2026.",
+   "quotes": [
+    "Utviklingen de siste årene viser at kommunens økonomiske buffer nå i stor grad er brukt opp.",
+    "fondet er forventet ytterligere redusert i 2026 til ca. 1,0 prosent av driftsinntektene."
+   ]
+  },
+  "maal": {
+   "source": "ram",
+   "statement": "Kommunedirektøren skrev at avsetningene i forslaget ikke var nok til å nå kommunens egne mål i hele planperioden.",
+   "quotes": [
+    "Avsetningene og utviklingen i fondet vil likevel ikke være tilstrekkelige til at de vedtatte måltallene nås i hele planperioden."
+   ]
+  },
+  "ukonkret": {
+   "source": "ris",
+   "statement": "Flere av rammekuttene i planen er ikke konkretisert. Kommunedirektøren kaller det en vesentlig risiko.",
+   "quotes": [
+    "Flere av rammekuttene er foreløpig ikke konkretisert, noe som innebærer en vesentlig risiko i økonomiplanen."
+   ]
+  },
+  "merf": {
+   "source": "ris",
+   "statement": "Prognosen for 2026 viser et merforbruk i tjenestene på om lag tolv millioner kroner. Midlertidige forhold gjør at det samlede resultatet blir bedre.",
+   "quotes": [
+    "Prognosen viser et merforbruk i tjenestene på ca. 12 mill. kroner sammenlignet med vedtatt budsjett.",
+    "skyldes flere midlertidige og ekstraordinære forhold.",
+    "høyere konsesjonsinntekter enn budsjettert, et forsikringsoppgjør knyttet til utgifter belastet tidligere år og lavere renteutgifter som følge av lavere investeringsaktivitet og utsatt låneopptak."
+   ]
+  },
+  "rente": {
+   "source": "ris",
+   "statement": "Kommunen har regnet ut at ett prosentpoeng høyere rente koster om lag seks millioner kroner i 2027 og rundt ni millioner i året fra 2028.",
+   "quotes": [
+    "En renteøkning på 1 prosentpoeng gir en beregnet merkostnad på ca. 6 mill. kroner i 2027 og rundt 9 mill. kroner årlig fra 2028."
+   ]
+  },
+  "robekrisk": {
+   "source": "ris",
+   "statement": "Hovedmålet i planen er å sikre balanse og unngå ROBEK, registeret over kommuner i økonomisk ubalanse.",
+   "quotes": [
+    "Hovedmålet er å sikre økonomisk balanse og unngå en utvikling som kan føre til registrering i ROBEK."
+   ]
+  },
+  "hvpu": {
+   "source": "ram",
+   "statement": "Kommunen regner med at vertskommunetilskuddet trappes ned fra 2028, etter regjeringens forslag til statsbudsjett.",
+   "quotes": [
+    "For kommunene som fortsatt omfattes av ordningen, herunder Nome, videreføres tilskuddet i 2027 før det trappes ned fra 2028.",
+    "Dette er innarbeidet i økonomiplanen og innebærer et betydelig inntektsbortfall for Nome gjennom planperioden."
+   ]
+  },
+  "flykt": {
+   "source": "ram",
+   "statement": "Kommunen regner med stor nedgang i integreringstilskuddet, og at utgiftene kan falle senere enn inntektene.",
+   "quotes": [
+    "Dette medfører en betydelig reduksjon i integreringstilskuddet gjennom økonomiplanperioden.",
+    "Det kan være en tidsforskyvning mellom bortfallet av statlige inntekter og muligheten til å redusere kommunens kostnader."
+   ]
+  },
+  "dag": {
+   "source": "helse",
+   "statement": "Dagsenteret Actus og dagtilbudet for eldre skal stenge én dag i uken. Budsjettet regner med virkning i et halvt år i 2027.",
+   "quotes": [
+    "Actus dagsenter stenges én dag per uke. Tiltaket reduserer tilbudet til personer med funksjonsnedsettelser",
+    "Dagtilbudet for eldre stenges én dag per uke. Tiltaket innebærer en reduksjon i tilbudet til hjemmeboende eldre. Det er lagt inn halvårseffekt i 2027 og helårseffekt i 2028."
+   ]
+  },
+  "over": {
+   "source": "helse",
+   "statement": "Kommunen budsjetterer med tre ganger så mange døgn for ferdigbehandlede pasienter på sykehus i 2027 som i 2026. Budsjettet har ikke dekket utgiftene etter at Bjervatun alderspensjonat ble lagt ned og sykehjemsplasser ble avviklet.",
+   "quotes": [
+    "det har ikke vært tilstrekkelig etter nedleggelsen av Bjervatun alderspensjonat og avvikling av sykehjemsplasser ved Nome sjukeheim.",
+    "For 2026 har vi hatt budsjett til ca. 42 overliggerdøgn, men for 2027 er det behov for å øke til 126 overliggerdøgn"
+   ]
+  },
+  "hramme": {
+   "source": "helse",
+   "statement": "Rammen for helse og omsorg er lavere i 2030 enn i 2027, og et rammekutt fra 2028 er ikke fordelt på tiltak.",
+   "quotes": [
+    "Ramme 2027-2030 | 252 433 | 250 522 | 246 562 | 246 962",
+    "Rammekutt Helse- og omsorgLenke åpnes i sprettoppvindu | 0 | -2 000 | -3 800 | -3 800",
+    "Rammekuttet er innarbeidet i økonomiplanen, men er foreløpig ikke fordelt på konkrete tiltak."
+   ]
+  },
+  "plasser": {
+   "source": "helse",
+   "statement": "Kommunen har vedtatt å ta bort fem sykehjemsplasser til når nye Bjervatun åpner. Begge deler er utsatt i åtte måneder.",
+   "quotes": [
+    "ble det vedtatt å redusere med ytterligere 5 institusjonsplasser i 2028, da det ville være mulig med kapasitetsøkningen som vil følge helårseffekten av nye Bjervatun.",
+    "Ved en utsettelse på kapasitetsøkningen på 8 måneder, vil reduksjonen ved sykehjemmet utsettes"
+   ]
+  },
+  "tekno": {
+   "source": "helse",
+   "statement": "Avtalen om velferdsteknologi går ut i 2027. Kommunen må inngå en ny for alarmer, sykesignal og annen trygghetsteknologi.",
+   "quotes": [
+    "Dagens avtale går ut i 2027, og kommunen må inngå ny avtale for all velferdsteknologi."
+   ]
+  },
+  "bjerv": {
+   "source": "inv",
+   "statement": "Bjervatun er den klart største investeringen i planen, med like store beløp i 2027 og 2028.",
+   "quotes": [
+    "Prosjektkode | Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30",
+    "MP-8 | Bjervatun alternativ 1Lenke åpnes i Sprettoppvindu | 113 250 | 113 250 | 0 | 0 | 226 500",
+    "| Sum Investering | 143 281 | 136 916 | 20 416 | 20 356 | 320 969"
+   ]
+  },
+  "bjalt": {
+   "source": "inv",
+   "statement": "Beløpet gjelder ett av flere alternativer. Kommunedirektøren skrev at alternativet ikke var valgt, og at inventar kommer i tillegg.",
+   "quotes": [
+    "Midler til inventar er ikke inkludert da man ikke ennå har vedtatt hvilket alternativ som velges."
+   ]
+  },
+  "skolekutt": {
+   "source": "opp",
+   "statement": "Skolene får mindre penger fordi kommunen venter færre elever. I tillegg er et rammekutt for oppvekst fra 2028 ikke fordelt på tiltak.",
+   "quotes": [
+    "færre elever i grunnskolen gir grunnlag for en nedjustering av skolens budsjettramme.",
+    "Rammekuttet er innarbeidet i økonomiplanen, men er foreløpig ikke fordelt på konkrete tiltak. For å realisere innsparingen må rammeområdet vurdere strukturelle og organisatoriske tilpasninger innenfor oppvekstområdet."
+   ]
+  },
+  "jern": {
+   "source": "sam",
+   "statement": "Ulefoss Jernverk er besluttet avviklet innen tre år. Kommunen kaller det en hjørnesteinsbedrift.",
+   "quotes": [
+    "Ulefoss Jernverk, en av kommunens hjørnesteinsbedrifter, er besluttet avviklet innen tre år."
+   ]
+  },
+  "omstatus": {
+   "source": "sam",
+   "statement": "Kommunen søker om status som omstillingskommune. Det krever en egenandel.",
+   "quotes": [
+    "Nome kommune søker om omstillingsstatus gjennom ordningen Regional omstilling.",
+    "Det innebærer en egenandel på 0,5-1,0 million kroner i året."
+   ]
+  },
+  "bygg": {
+   "source": "sam",
+   "statement": "Kommunen peker på mindre areal og færre bygg som aktuelle grep for å spare.",
+   "quotes": [
+    "Aktuelle hovedgrep er arealeffektivisering, redusert bygningsmasse, målrettede energitiltak og endringer i organisering, bemanning og oppgaveutførelse."
+   ]
+  },
+  "etterslep": {
+   "source": "sam",
+   "statement": "Vedlikeholdet av kommunale bygg har over tid vært lavere enn behovet.",
+   "quotes": [
+    "Vedlikeholdsnivået for kommunale bygg har over tid vært lavere enn behovet."
+   ]
+  },
+  "sammen": {
+   "source": "utover",
+   "statement": "Kommunen skriver at en sammenslåing over tid kan gi lavere kostnader, og at effekten avhenger av hvem som er med og hvordan kommunen organiseres. Planen regner ikke med noen effekt.",
+   "quotes": [
+    "En kommunesammenslåing kan over tid gi mulighet for lavere kostnader gjennom en større kommuneorganisasjon",
+    "Den faktiske økonomiske effekten av en kommunesammenslåing vil avhenge av hvilke kommuner som inngår",
+    "Det er ikke lagt inn noen økonomisk effekt av kommunesammenslåing i økonomiplanen."
+   ]
+  }
+ },
+ "own_sources": {
+  "vedt": {
+   "publisher": "Nome kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunestyrets vedtak",
+   "url": "https://pub.framsikt.net/2027/nome/bm-2027-budsjett2027okonomiplan20272030#/generic/summary/budprp",
+   "read_on": "2026-12-30"
+  },
+  "utf": {
+   "publisher": "Nome kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, utfordringsbildet",
+   "url": "https://pub.framsikt.net/2027/nome/bm-2027-budsjett2027okonomiplan20272030#/generic/summary/a7bb7bad-39b4-4f27-838c-1361dc4f104f-cn",
+   "read_on": "2026-12-30"
+  },
+  "ram": {
+   "publisher": "Nome kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, økonomiske rammer og hovedtall",
+   "url": "https://pub.framsikt.net/2027/nome/bm-2027-budsjett2027okonomiplan20272030#/generic/summary/d1d867f4-14b9-4d9a-97a5-8055846a0870-cn",
+   "read_on": "2026-12-30"
+  },
+  "ris": {
+   "publisher": "Nome kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, risikovurdering",
+   "url": "https://pub.framsikt.net/2027/nome/bm-2027-budsjett2027okonomiplan20272030#/generic/summary/6a8589bb-5501-4a04-8821-a1d9a9f55344-cn",
+   "read_on": "2026-12-30"
+  },
+  "inv": {
+   "publisher": "Nome kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, investeringer",
+   "url": "https://pub.framsikt.net/2027/nome/bm-2027-budsjett2027okonomiplan20272030#/generic/summary/investmentplan",
+   "read_on": "2026-12-30"
+  },
+  "utover": {
+   "publisher": "Nome kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, tiltak som kan gi effekt utover perioden",
+   "url": "https://pub.framsikt.net/2027/nome/bm-2027-budsjett2027okonomiplan20272030#/generic/summary/24d56f7a-15e5-4b23-a29f-db5b166cc352-cn",
+   "read_on": "2026-12-30"
+  },
+  "helse": {
+   "publisher": "Nome kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, helse og omsorg",
+   "url": "https://pub.framsikt.net/2027/nome/bm-2027-budsjett2027okonomiplan20272030#/budsa/orgstructuremain/F",
+   "read_on": "2026-12-30"
+  },
+  "opp": {
+   "publisher": "Nome kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, oppvekst",
+   "url": "https://pub.framsikt.net/2027/nome/bm-2027-budsjett2027okonomiplan20272030#/budsa/orgstructuremain/E",
+   "read_on": "2026-12-30"
+  },
+  "sam": {
+   "publisher": "Nome kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, samfunnsutvikling",
+   "url": "https://pub.framsikt.net/2027/nome/bm-2027-budsjett2027okonomiplan20272030#/budsa/orgstructuremain/H",
+   "read_on": "2026-12-30"
+  }
+ }
+}
