@@ -511,7 +511,9 @@ def test_robek_is_said_only_with_the_day_of_the_list():
     assert 'ROBEKBY = "Kommunal- og distriktsdepartementets liste";' in begins and 'ROBEKBY + ", lest fra kopien hos " + DATA.kom.robek_from[0]' in begins
     assert 'out(DATA.kom.robek_from[2], ROBEKBY), ", lest fra ", out(DATA.kom.robek_from[1], "kopien hos "' in begins, "the ministry's own list first, then the copy"
     said = [(name, m[0]) for name, text in code.items() for m in re.finditer(r"ROBEK-listen[^,;]{0,14}", text)]
-    assert len(said) == 3 and all("rbOn()" in words or name == "kommune.js" for name, words in said), said
+    assert len(said) == 4 and all("rbOn()" in words or name in ("kommune.js", "krav.js") for name, words in said), said
+    # «Krav fra staten» with a kommune locked says it as the desk does (issue #1356)
+    assert "M?.rb == null || !rbOn()" in code["krav.js"] and '"ROBEK-listen per " + rbOn() + ": "' in code["krav.js"] and code["krav.js"].count("rbLink()") == 1
     assert not re.search(r"ubalanse|står (?:ikke )?på (?:listen|ROBEK)|\"ROBEK\",", " ".join(code.values()))
 
 
@@ -618,7 +620,7 @@ def test_a_file_that_did_not_come_is_said():
 
 # How many times each part says in words, where it stands, that AI made something. One that goes is a mark that is lost.
 SAID = {
-    "krav.js": 2,
+    "krav.js": 3,
     "forbedring-sak.js": 1,
     "detaljer.js": 3,
     "flere-bilder.js": 5,

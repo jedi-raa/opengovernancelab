@@ -562,6 +562,9 @@ One line per table, route or export, so that pull requests that add one touch di
     and it links the service's page in the portal, which shows the basis whole.
     No service is given a basis the data does not mark. The surface Tjenester links once to `#build-basis` in the portal.
   - `kom.json`, `kom-lenker.json`, `km.json`, `km-COUNTY.json` and `lok-COUNTY.json` are the figures, services, topics and own regulations of the kommuner.
+    In `km-COUNTY.json` a kommune's `g` is its grant from `state_grants`, in 1,000 kroner:
+    `[rammetilskudd, change, per_resident, page_url, changes, annex_url]`, where `changes` are the seven of the annex in the order `km.json` `gk` names them.
+    Every place is null in a build without the annex.
     Whether a kommune is on ROBEK (`rb`, and the fifth column of `kom.rows` in `data.json`) is null when the register was not read.
     `kom.robek_on` is the day the list is of, and `kom.robek_from` where it was read (the name and address of the copy, and the address of the register itself);
     both are null too then. `kom.duty` has, for each law and regulation by its number, the sections that may put a duty on a kommune from both lists:
@@ -609,6 +612,11 @@ One line per table, route or export, so that pull requests that add one touch di
       `cs`, the circulars, and `cm`, the models that read them and the last day one did;
       `r`, the reports in the state's register. One duty can be on several of the lists, so they are never added together.
       A build without `data/state_demands.json` has no such file, and the page no such surface.
+      With one kommune locked, the surface first shows that kommune's own, from files it already has (issue #1356):
+      the demands are the same for all, and how many of the new or stricter ones hold for all kommuner;
+      its grant and the ministry's changes to it (`km-COUNTY.json` `g`), with the annex and the circular;
+      and three figures of its economy from KOSTRA (`driftsresultat`, `sparepenger`, `gjeld`) beside kommuner of its size, each with SSB's table, and ROBEK.
+      Nothing is reckoned there. What a demand costs the kommune is not in the data, and the page says so; a change of nought is named, not left out.
   - `export --tvilling-pack FOLDER` brings what is not in the build, from sources outside it:
     `pack.json` (`read_on`, `sources`, `parts`, `ai`) and the page's own files `base.json`,
     `krets-COUNTY.json`, `lag-LAYER.json` (in `lag-kabel.json`, `by` is who gave the flow, by name and address, and `since` the day the shares and the highest flow are counted from when that is less than a year),
