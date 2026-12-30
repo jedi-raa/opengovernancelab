@@ -623,3 +623,28 @@ def test_what_grows_most_says_who_is_counted_and_not_the_verb_of_the_event():
     assert say("null", "nursing_home") == "flere på sykehjem i 2056, hvis det er like vanlig på hver alder som i dag. Det vokser mest"
     assert say("[]", "x").startswith("flytter på sykehjem, fram til 2056, hvis")
 
+
+def test_the_way_to_the_real_service_stands_in_the_window_and_at_the_end_of_a_prototype():
+    """Issue #1397: the main button of nine events opened SSB's article, and nothing pointed to where one applies."""
+    steps, full, short, table = ((SRC / name).read_text("utf-8") for name in ("liv-byrde.js", "liv-full.js", "liv-proto.js", "borger.js"))
+    code = _part("liv-byrde.js", "const realOf = ", "const burdenFacts = ")
+    got = _run("""const el = (t, a, ...k) => ({ t, k: k.flat(3).filter((x) => x != null) }), out = (u, w) => [w, u], nf = String, hostOf = (s) => (s === "stat-dagpenger" ? "Nav" : "");
+const names = ["Dagpenger", "Meldekort", "Separasjon", "Skjema", "Sosialhjelp", "Kurs", "A", "B", "C", "D"], slugs = ["stat-dagpenger", "stat-meldekort", "stat-separasjon", "stat-skjema", "sosialhjelp", "kurs", "stat-a", "stat-b", "stat-c", "stat-d"];
+const own = (u) => ({ src: [["x", u, "own_page"]] }), nav = (p) => own("https://www.nav.no/" + p);
+const DATA = { services: names.map((n) => [n]) }, RG = { slug: new Map(slugs.map((s, i) => [s, i])) }, WD = { tj: [
+  { src: [["x", "https://example.org/katalog", "catalogue_service"], ["x", "https://www.nav.no/dagpenger", "own_page"]] }, nav("send-meldekort"), own("https://www.statsforvalteren.no/nb/agder/separasjon"),
+  { src: [["x", "https://example.org/skjema", "form"]] }, { src: [["x", "https://example.org/liste", "regelide_kommune"]] }, { src: [] }, nav("a"), nav("b"), nav("c"), nav("d")] };
+const LIV = [{ s: ["stat-meldekort", "stat-separasjon", "stat-skjema", "sosialhjelp", "kurs", "stat-a", "stat-b", "stat-c", "stat-d", "stat-dagpenger"], us: ["stat-dagpenger"] }, { s: ["stat-skjema"], us: [] }];
+""" + code + """
+const flat = (n) => (n && n.k ? n.k.map(flat).flat() : [n]).filter((x) => x !== " " && x !== "");
+console.log(JSON.stringify([slugs.map(realOf), flat(realNow(0)), flat(realNow(0, 1)), realNow(1), realBox(1), realBox(0)[0].k]));""")
+    page = "https://www.nav.no/"
+    assert got[0] == [page + "dagpenger", page + "send-meldekort", None, None, None, None, page + "a", page + "b", page + "c", page + "d"], "only a body's own page, and not one county's"
+    assert got[1][:3] == ["Dagpenger", page + "dagpenger", "Nav"], "what most people use stands first"
+    assert "Og 1 til under «Tjenester man møter»." in got[1] and got[1][-3:] == ["Hos kommunen din:", "Sosialhjelp", "Kurs"]
+    assert page + "d" in got[2] and not [x for x in got[2] if str(x).startswith("Og ")], "a prototype has no list to lead on to, so it shows them all"
+    assert got[3] is None and got[4] == [] and got[5] == ["Er dette deg nå? Gå til de ekte tjenestene"]
+    assert "[REALH, realNow(r.liv)]" in table and "...realBox(i)" in short and "...realBox(PRO.i)" in full and "realOf(r.slug) ?" in full
+    assert "links: [null, null]" in table and 'out(NEGU, "SSB om hvor mange, "' in table and "NEGU : null" not in table, "SSB's article is a source, and no main button"
+    assert "const REALH" in steps
+
