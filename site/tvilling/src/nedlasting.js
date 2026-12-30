@@ -293,6 +293,9 @@ const under1 = () => {
     if (typeof o.doc === "number") L.push(o.doc);
     else if (o.doc?.i != null) L.push(o.doc.i);
     for (const k of o.base2 || []) L.push(...(surf("tjenester").rows[k]?.base || []));
+    // In Min kommune a law or a regulation keeps its document as di, and a service the row of the service as svc (issue #1322)
+    if (typeof o.di === "number") L.push(o.di);
+    L.push(...(o.svc?.base || []));
     const i = o.i ?? (o.owner ? formAt(o) : null);
     if (i != null) isRule(i) ? L.push(i) : L.push(...(under1().up.get(i) || []));
     return [...new Set(L)].filter(isRule);

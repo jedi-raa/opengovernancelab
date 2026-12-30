@@ -125,13 +125,16 @@ function protoDraw() {
           el("button", { type: "button", class: "ppg", onclick: go(last) }, "Ja, sett i gang"),
         ];
       return [
-        el("div", { class: "ppi ok" }, "✓"),
-        el("h3", { tabindex: "-1" }, "Ferdig"),
-        el("p", {}, "Du er ferdig. " + times(on.length, "tjeneste", "tjenester") + " er i gang, og du får beskjed ett sted."),
-        el("p", { class: "soft" }, "Er du uenig i et svar, kan du klage. Knappen står ved svaret."),
+        el("h3", { tabindex: "-1" }, "Slik kunne det blitt"),
+        el("p", {}, "Ingenting er sendt eller satt i gang."),
+        on.length
+          ? el("p", {}, "I en ekte løsning ville du nå fått " + times(on.length, "tjeneste", "tjenester") + ", og beskjed ett sted.")
+          : null,
         el("button", { type: "button", class: "ppg", onclick: go(0) }, "Prøv en gang til"),
       ];
     },
+    /* First on the first screen, and right under the heading of every other, where the page rolls to: whoever answers in earnest that they are not safe, has the numbers in sight before and after */
+    withHelp = (L) => (st ? L : [helpNow(e.id), ...L]).flatMap((x) => (st && x?.localName === "h3" ? [x, helpNow(e.id)] : [x])),
     who = new Map();
   for (const s of on) who.has(hostOf(s)) ? who.get(hostOf(s)).push(s) : who.set(hostOf(s), [s]);
   const done = st >= last,
@@ -161,7 +164,7 @@ function protoDraw() {
           { class: "ppt", "aria-hidden": "true" },
           Array.from({ length: last + 1 }, (_, k) => el("i", { class: k <= st ? "on" : "" })),
         ),
-        el("div", { class: "pph", "aria-live": "polite" }, page()),
+        el("div", { class: "pph", "aria-live": "polite" }, withHelp(page())),
         st ? el("button", { type: "button", class: "ppr", onclick: go(st - 1) }, "Tilbake") : null,
       ),
       el(
@@ -187,7 +190,7 @@ function protoDraw() {
             el("span", { class: st >= (fresh ? 2 : 1) ? "on" : "" }, el("b", {}, KNOWN[c][0]), fresh ? null : el("small", {}, KNOWN[c][1])),
           ),
         ),
-        el("h4", {}, done ? "Organene er i gang" : "Organene som står klare"),
+        el("h4", {}, done ? "Organene som ville startet" : "Organene som står klare"),
         el(
           "ol",
           { class: "ppl" },

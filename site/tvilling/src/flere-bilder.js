@@ -1126,6 +1126,11 @@ function drawMoneyBars() {
       });
   });
 }
+/* «Arbeidet» needs SSB's hours and årsverk for one year to turn hours into work years (issue #1316). Without them it is not offered. */
+const hasWork = () => {
+  const T = SIX && SIX.hours;
+  return !!(T && T.per && T.hours && T.fte && Object.keys(T.hours).length && Object.keys(T.fte).length && add(Object.values(T.fte)) > 0);
+};
 /* Which surface has the data for which picture */
 function moreViews() {
   const V = {
@@ -1151,19 +1156,20 @@ function moreViews() {
       for (const k of folk || [])
         if (!u.views.some((v) => v[1] === k)) u.views.push(u.measures || u.sim ? (k === "work" ? V[k].slice() : own(k)) : V[k].slice());
     },
-    all = ["weave", "rooms", "land", "calc", "cross"];
+    all = ["weave", "rooms", "land", "calc", "cross"],
+    work = hasWork() ? ["work"] : [];
   V.calendar = ["Kalender", "calendar", "Hvert tegn er en rad som er endret. Det står på måneden for den siste endringen."];
   V.who = ["Hvem gjør hva", "who", ""];
   V.groups = ["Grupper", "groups", "Hver prikk er en rad i tabellen."];
   V.bars = ["Fordeling", "bars", "Hvor mange det er i hver gruppe."];
   V.bubbles = ["Størrelse", "bubbles", "Størrelsen på sirklene er hvor stort hvert departement er."];
-  add2("tvillingen", ["stream", "stack", "calendar"], [...all, "work"]);
+  add2("tvillingen", ["stream", "stack", "calendar"], [...all, ...work]);
   add2("lover", ["calendar"], ["weave"]);
   add2("lovendringer", ["tree"]);
   add2("stortinget", ["bars"]);
   add2("lovlab", ["groups", "tree"]);
   add2("skjemaer", ["groups"]);
-  add2("departement", ["groups"], [...all, "work"]);
+  add2("departement", ["groups"], [...all, ...work]);
   add2("kommune", ["tree"]);
   add2("lover", ["stream", "stack", "tree"]);
   add2("lovendringer", ["stream"]);
@@ -1177,7 +1183,7 @@ function moreViews() {
     if (u.id !== "simnorge" && u.id !== "borgerreisen") u.views.push(...RSTYLE.map(([k, w]) => [w, "reise", "", "life", k]));
   const sim = surf("simnorge");
   sim.views.splice(1, 0, ["Problemene", "ills", ""]);
-  sim.views.push(["Arbeidet", "work", "", "work"]);
+  if (work.length) sim.views.push(["Arbeidet", "work", "", "work"]);
   for (const u of U)
     if (u.dept) {
       add2(u.id, ["stream", "stack"]);

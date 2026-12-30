@@ -498,11 +498,17 @@ const bornOf = (r) => {
   // Made or last changed more than 30 years ago. Where Lovdata gives no day for a change, the day it was made counts, and the words say so.
   unchanged30 = (r) => (r.changed ?? bornOf(r) ?? OLD) < OLD,
   NODAY = ". Der ingen endring er oppgitt, teller dagen den ble laget.",
-  // Not the laws and regulations that are adopted and wait to begin
+  // Not the laws and regulations that are adopted and wait to begin: those with a day for it after t, and those Lovdata's own field calls not in force (DATA.nif), unless
+  // a day for it comes before t. A law that is not in force today did not apply on any day before today either (issue #1308).
   begun = (t) => {
-    const wait = new Set(DATA.coming.filter((c) => c[3].includes("starts") && (c[0] == null || c[0] > t)).map((c) => c[1]));
+    const starts = DATA.coming.filter((c) => c[3].includes("starts")),
+      wait = new Set(starts.filter((c) => c[0] == null || c[0] > t).map((c) => c[1])),
+      on = new Set(starts.filter((c) => c[0] != null && c[0] > TODAY && c[0] <= t).map((c) => c[1]));
+    (DATA.nif || []).forEach((i) => on.has(i) || wait.add(i));
     return (r) => !wait.has(r.i);
   },
+  // Laws whose names say they only change, repeal or start other laws, by the build's own rule (DATA.chg). The page says it is read from the name.
+  amends = (r) => r.kind === 0 && (amends.s ||= new Set(DATA.chg || [])).has(r.i),
   longW = () => !A.yearly && S.to - S.from > 1500,
   fresh2 = (r) => (longW() ? r.hits.some((h) => h > S.t - 240 && h <= S.t) : timedLit(r)),
   depShort = (i) =>

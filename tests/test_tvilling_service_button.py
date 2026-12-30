@@ -110,3 +110,20 @@ def test_the_portal_opens_one_service_at_the_address_the_button_gives():
     assert 'name === "service-type" ? serviceTypeView(args[0])' in portal
     assert 'P + "service-type/" + encodeURIComponent("service_type:" + t.id)' in (SRC / "vindu-innhold.js").read_text("utf-8")
     assert 'slug, state, description = service["id"].split(":")[1]' in (SRC.parents[2] / "core" / "publish" / "ogl_publish" / "tvilling" / "lists.py").read_text("utf-8")
+
+
+def test_the_source_of_a_row_in_the_services_table_opens_that_service_and_a_program_still_gets_its_plain_page():
+    """Issue #1349: «Kilde: Portalen» opened the list of all services. The row's address and the one a program copies are run on the page's own code."""
+    if not shutil.which("node"):
+        pytest.skip("no node")
+    table = (SRC / "flater.js").read_text("utf-8")
+    rows = table[table.index("const svRows = DATA.services.map("):]
+    link = re.search(r"^ +links: (\[.*\]),$", rows, re.M).group(1)  # type: ignore[union-attr]
+    copied = (SRC / "pyramide.js").read_text("utf-8")
+    part = copied[copied.index("const openLink ="): copied.index("function context()")]
+    program = (f'const P = "{PORTAL}", LES = "https://forvaltningstvilling.no/les/dokument/", DATA = {{docs: []}}, s = [0, 0, 0, 0, "syke-hjem_2"];\n{part}\n'
+               f"const links = {link};\nconsole.log(JSON.stringify([links[0], openLink({{links}})]));")
+    done = run_node(program, timeout=30)
+    assert done.returncode == 0, done.stderr[-800:]
+    program_page = "https://forvaltningstvilling.no/les/tjeneste/syke-hjem_2"
+    assert json.loads(done.stdout) == [PORTAL + "service-type/service_type%3Asyke-hjem_2", program_page]

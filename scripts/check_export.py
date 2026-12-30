@@ -6,7 +6,7 @@
 Runs ``site/portal/reader.js`` in Node over the exported folder and compares with the API on the same database
 file: a document, its sections, the references to a much-referred section, the documents of an EU act, the list of last changes, the forms
 when the build has them, what the outside links answered (issue #424: no dead one may be offered as a link), and
-word and title searches with and without a star. The list of outside links and what they answered are held against the parts they name (issues #1109 and #1056),
+word and title searches with and without a star. The list of outside links and what they answered are held against the parts they name (issues #1109 and #1056), the parts of the large files against their index and the whole file (issue #1332),
 and every file the page at /tvilling/ asks for is there or named as missing (issue #1153). It also asks the reader for every route of the API but those
 in ``LOCAL_ONLY``, and stops when the reader has none. Exits 1 with the differences if any is found. The hard
 checks in the build look at the tables; this looks at what a reader of the published site would get.
@@ -28,7 +28,7 @@ from urllib.parse import urlencode
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "core" / "publish"))
 
-from ogl_publish import outsidelinks  # noqa: E402
+from ogl_publish import outsidelinks, splits  # noqa: E402
 from ogl_publish.api import ROUTES, Api, all_section_ways, link_status_of  # noqa: E402
 from ogl_publish.tvilling import check as tvilling_check  # noqa: E402
 
@@ -131,6 +131,37 @@ def parts_not_as_named(dist: Path, index: str = outsidelinks.FILE, folder: str =
         wrong.append(f"the parts hold {len(urls)} links, and {index} says {total}")
     if len(set(urls)) != len(urls):
         wrong.append(f"{len(urls) - len(set(urls))} links stand more than once in the parts of {index}")
+    return wrong
+
+
+def splits_not_whole(dist: Path) -> list[str]:
+    """Where the parts of a large file are not what their index says, or do not hold the whole file's rows, row for row (issue #1332).
+
+    A whole file that is not in the folder has no parts either: the build had no such rows."""
+    wrong: list[str] = []
+    for whole, split in splits.SPLIT.items():
+        folder = split.folder
+        index = folder + splits.INDEX
+        if not (dist / whole).is_file():
+            if (dist / folder).exists():
+                wrong.append(f"{folder} is in the folder, and {whole} is not")
+            continue
+        try:
+            said = json.loads((dist / index).read_text("utf-8"))
+            rows = splits.joined(said, lambda name: (dist / name).read_bytes())
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            wrong.append(f"{index} and its parts could not be read whole: {type(error).__name__}: {error}")
+            continue
+        named = {part["file"] for part in said["parts"]}
+        there = {path.relative_to(dist).as_posix() for path in (dist / folder).rglob("*") if path.is_file()} - {index}
+        wrong += [f"{name} is in the folder, and {index} does not name it" for name in sorted(there - named)]
+        wrong += [f"{part['file']} is {part['bytes']} bytes; the limit for a part is {splits.PART_BYTES}"
+                  for part in said["parts"] if part["bytes"] > splits.PART_BYTES and part["rows"] != 1]   # a single larger row has a part alone
+        value = json.loads((dist / whole).read_text("utf-8"))
+        if not splits.same_rows(splits.rows_of(whole, value), rows):
+            wrong.append(f"the parts of {whole} do not hold its rows, row for row")
+        if split.rows_in and said.get("rest") != {k: v for k, v in value.items() if k != split.rows_in}:
+            wrong.append(f"{index} does not have what {whole} has beside its rows")
     return wrong
 
 
@@ -350,6 +381,7 @@ def main(argv: list[str]) -> int:
     answers, outside = lines[:-1], lines[-1]["fetched_outside_the_folder"]
     wrong: list[str] = dead_links_offered(dist, db) + answers_not_kept(dist, db) if with_links else []
     wrong += parts_not_as_named(dist)
+    wrong += splits_not_whole(dist)
     wrong += tvilling_check.faults(dist, ROOT / "site" / "tvilling")[:20]
     wrong += routes_without_answer(probes, answers[len(requests):])
     if outside:

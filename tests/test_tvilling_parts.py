@@ -80,11 +80,12 @@ def test_what_ai_made_says_so_in_words_with_the_model_and_the_date():
     assert 'kiWords = (when = "28. desember 2026", model = OPUS) => "Laget av KI (" + model + ", " + when + "). Ikke validert"' in marks
     kib = 'kib = (what, when, model, from) => el("span", { class: "kig" }, kiSign(what, when, model, from), el("small", { class: "kiw" }, kiWords(when, model))),'
     assert marks.count(kib) == 1
-    assert 'el("div", { class: "aih" }, kib(), el("h2", {}, on ? "Hva nå? KI foreslår" : "KI-hypoteser"))' in marks, "the suggestions begin with the mark"
+    assert 'el("div", { class: "aih" }, kib(null, L[0]?.when), el("h2", {}, on ? "Hva nå? KI foreslår" : "KI-hypoteser"))' in marks, "the suggestions begin with the mark"
     assert sum(text.count("kiSign") for text in code.values()) == 2, "kiSign is defined once and used once, in kib"
     # The drawing itself: in kiSign, and in the table in a heading, in a row and in the words under it.
     drawn = {name: len(re.findall(r"\bkim\(", text)) for name, text in code.items() if re.search(r"\bkim\(", text)}
-    assert drawn == {"forslag.js": 1, "tabell.js": 5}   # and in the words of a surface that is AI's, and of a column that says itself who found it (issue #1264)
+    assert drawn == {"forslag.js": 1, "tabell.js": 6}   # and in the words of a surface that is AI's, and of a column that says itself who found it (issue #1264)
+    assert 'el("small", { class: "nbt" }, kim(), r.nb, el("span", {}, r.nbm))' in table, "and beside a Norwegian working title, with its mark in the same place (issue #1366)"
     assert [name for name, text in code.items() if '"#kim"' in text or "#kim'" in text] == ["forslag.js"]
     # The words under the table are there whenever a heading or a row has the sign, and name the columns.
     assert "c?.ki ? kim() : null" in table and "r.ai && !A.mark ? kim() : " in table

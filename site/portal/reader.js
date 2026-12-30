@@ -786,6 +786,7 @@ async function staticApi(path, params) {
     const none = missing("Dette bygget har ingen forhåndsvisninger av skjemaer");
     return envelope(await (parts[1] ? file("form_preview/" + fileName(parts[1]) + ".json") : file("form_previews.json")).catch(none), "form_previews");
   }
+  if (parts[0] === "state-demands") return envelope(await file("state_demands.json").catch(missing("Dette bygget har ingen liste over endrede krav")), "state_demands");
   if (parts[0] === "life-events") return envelope(await file("life_events.json").catch(missing("Dette bygget har ingen livshendelser")), "life_events");
   if (parts[0] === "service-prototypes") return envelope(await file("service_prototypes.json").catch(missing("Dette bygget har ingen demoer")), "service_prototypes");  // demos of services, built by a language model
   if (parts[0] === "change-alternatives") return envelope(await file("change_alternatives.json").catch(missing("Dette bygget har ingen tekst om alternativer")), "change_alternatives");  // for and against each kind of alternative to a change in the law, by a language model
@@ -805,6 +806,7 @@ async function staticApi(path, params) {
     return envelope(await file("kostra_functions.json").catch(missing("Dette bygget har ingen KOSTRA-funksjoner")), "kostra_functions");
   }
   // The topics a member of a kommunestyre can choose: all of them, one kommune by kommune, or one kommune topic by topic.
+  if (parts[0] === "simplification") return envelope(await file("simplification.json").catch(missing("Dette bygget har ikke lett etter regler som kan bli enklere")), "simplification");
   if (parts[0] === "lab-cases") return envelope(await file("lab_cases.json").catch(missing("Dette bygget har ingen saker i Lovlab")), "lab_cases");
   if (parts[0] === "scenario-laws") return envelope(await file("scenario_laws.json").catch(missing("Dette bygget har ingen valg fra simulatoren")), "scenario_laws");
   if (parts[0] === "budget-ties") return envelope(await file("budget_ties.json").catch(missing("Dette bygget har ingen koblinger mellom lov og statsbudsjett")), "budget_ties");

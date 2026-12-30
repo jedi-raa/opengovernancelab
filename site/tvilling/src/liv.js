@@ -384,9 +384,10 @@ function tellLiv(id, lev) {
         { class: "rne" },
         e.b.map((w) => el("li", {}, w)),
       );
-    if (lev === 1) return [el("small", {}, "Det jeg trenger"), need, chainB(n, "h"), burdenFacts(n), chosenBy(e), kib(HOWB, LDAY)];
+    if (lev === 1) return [helpNow(e.id), el("small", {}, "Det jeg trenger"), need, chainB(n, "h"), burdenFacts(n), chosenBy(e), kib(HOWB, LDAY)];
     if (lev === 2)
       return [
+        helpNow(e.id),
         chosenBy(e),
         el("small", {}, "Det jeg trenger"),
         need,
@@ -408,6 +409,7 @@ function tellLiv(id, lev) {
         kib(HOWE, LDAY),
       ];
     return [
+      helpNow(e.id),
       el("h4", {}, "Det det krever"),
       burdenFacts(n),
       ...f.who.map(([w, K]) =>

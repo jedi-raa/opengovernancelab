@@ -135,14 +135,16 @@ async function everyRow(path, params) {
 function formRows(forms, links) {
   const stated = new Map();
   for (const l of links) {
-    const row = stated.get(l.form_id) || stated.set(l.form_id, { found: new Set(), missing: new Set(), unsure: new Set(), documents: new Set() }).get(l.form_id);
+    const row = stated.get(l.form_id) || stated.set(l.form_id, { found: new Set(), missing: new Set(), unsure: new Set(), clash: new Set(), documents: new Set() }).get(l.form_id);
     // One not in the data stands with the act the register leads to: an act of today may have the same name.
     const name = l.title_as_written || l.reference_as_written, act = statedAct(l);
     if (name) (l.in_build ? row.found : act.sure ? row.missing : row.unsure).add(name + (l.in_build ? "" : act.words ? ", " + act.words : " (vi klarte ikke å lese henvisningen)"));
+    // The title and the code name two acts (issue #1013): told as that, and the data does not say which is wrong.
+    if (l.title_names_another_document && l.title_as_written && l.to_id) row.clash.add("Registeret skriver «" + l.title_as_written + "», men koden viser til " + docName(l.to_document_title, l.to_document_short_title));
     if (l.to_document_id) row.documents.add(l.to_document_id);
   }
-  return forms.map(f => { const s = stated.get(f.id) || { found: new Set(), missing: new Set(), unsure: new Set(), documents: new Set() };
-    return { ...f, found: [...s.found].sort().join("; "), missing: [...s.missing].sort().join("; "), unsure: [...s.unsure].sort().join("; "), documents: s.documents }; });
+  return forms.map(f => { const s = stated.get(f.id) || { found: new Set(), missing: new Set(), unsure: new Set(), clash: new Set(), documents: new Set() };
+    return { ...f, found: [...s.found].sort().join("; "), missing: [...s.missing].sort().join("; "), unsure: [...s.unsure].sort().join("; "), clash: [...s.clash].sort().join("; "), documents: s.documents }; });
 }
 // What the forms take and ask for, counted over the rows on the page: by body, and by the register's kinds of information.
 function formsAnalysis(rows) {

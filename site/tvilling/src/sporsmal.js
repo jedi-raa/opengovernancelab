@@ -257,22 +257,6 @@ const QS = {
         "Departement",
       ],
     },
-    {
-      id: "gamle",
-      n: "Kan forenkles",
-      t: "Hvilke regler er gamle og kan ryddes bort?",
-      who: "Statlig styring",
-      a: "Forskrifter som ikke er endret på 30 år. De eldste står øverst. Spør departementet om de fortsatt trengs.",
-      view: "Departement",
-      focus: ["gamle"],
-      get span() {
-        return [iso(Y10), iso(TODAY)];
-      },
-      sort: "Sist endret",
-      asc: 1,
-      cols: ["Sist endret", "Ord", "Tjenester", "Skjemaer", "Kommuner som bruker den", "Veiledere", "Departement"],
-      act: ["gamle"],
-    },
   ],
   lovendringer: [
     {
@@ -292,6 +276,7 @@ const QS = {
       sort: "Dag",
       cols: [
         "Hva skjer",
+        "Paragrafer",
         "Endret av",
         "Departement",
         "Type",
@@ -319,10 +304,10 @@ const QS = {
     },
     {
       id: "eu",
-      n: "EU som venter",
-      t: "Hvilke EU-regler venter på Norge?",
+      n: "Nye EU-regler",
+      t: "Hvilke nye EU-regler er ikke nevnt i norske regler?",
       who: "Regelutvikling",
-      a: "EU-regler fra {EU} til nå som ingen norsk regel viser til ennå. Noen kan være uten betydning for Norge. Titlene er på engelsk, så søk med engelske ord eller nummeret.",
+      a: "EU-regler fra {EU} til nå som ingen norsk regel viser til ennå. Noen kan være uten betydning for Norge. Titlene er EUs egne, på engelsk. Noen har også en norsk arbeidstittel som KI har oversatt, og som ikke er validert. Søk med norske eller engelske ord, eller nummeret.",
       view: "Departement",
       kinds: ["Nye EU-regler"],
       sort: "Vedtatt i EU",

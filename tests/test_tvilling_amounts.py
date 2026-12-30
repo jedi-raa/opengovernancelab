@@ -107,7 +107,7 @@ def test_what_has_no_date_is_not_given_one():
     if (SRC / "pyramide.js").is_file():
         code = _code("pyramide.js")
         assert "sessionOf()" not in code and "const L = D2.filter((d) => d != null).sort((p, z) => p - z); return { name, L, none: D2.length - L.length," in code
-        assert "r.bill?.ev[0]?.[1] ?? null)" in code and "return m ? num(m[1]) : null;" in code and 'if (q.none) write(nf(q.none) + " uten dato"' in code
+        assert "r.bill?.ev[0]?.[1] ?? null)" in code and "return m ? num(m[1]) : null;" in code and 'if (isE && q.none) write(nf(q.none) + " uten dato"' in code
         assert "map((r) => r.adopted ?? null)" in code
     if (SRC / "lovstabel.js").is_file():
         code = _code("lovstabel.js")
@@ -129,3 +129,48 @@ console.log(JSON.stringify([of("tax_people"), of("tax_companies"), of("vat"), Ob
     for name in ("detaljer.js", "flere-bilder.js", "trykk.js"):
         assert "before(r, " in _code(name) and not re.search(r"r\.a\[[ik] - 1\]", _code(name)), f"{name}: the year before is asked for in one place"
     assert '["Siden " + y[n0], sg((r.a[n] / r.a[n0] - 1) * 100, 0) + " %"]' in _code("trykk.js"), "a long change begins the first year that holds the same thing"
+
+
+def _drift(data: dict, dep: str, call: str) -> object:
+    """The ``drift`` card of flater.js, run on ``data`` with ministry ``dep`` chosen ("" for none)."""
+    text = (SRC / "flater.js").read_text("utf-8")
+    posts = text[text.index("const driftPosts = "): text.index("const PLACE = ")]
+    begins = text.index('id: "drift",')
+    card = text[begins: text.index("\n", text.index('ask: "Sammenlign', begins))]
+    names = sorted(data)
+    return _run(_numbers() + posts + f"""const DATA = {{ depadm: {json.dumps(data)} }}, NAMES = {json.dumps(names)}, S = {{ dep: {json.dumps(str(names.index(dep)) if dep else "")} }},
+  bY = (x) => x, depN = () => NAMES.length, depName = (i) => NAMES[i], out = (u, w) => ({{ a: u, w }}), el = (tag, attrs, ...kids) => ({{ tag, kids: kids.flat() }});
+const card = {{ {card} }};
+console.log(JSON.stringify({call}));""")
+
+
+DEPADM = {"Finansdepartementet": [500, 520, 30000, 38600, 1, "https://www.stortinget.no/fin", [["1633", "Nettoordning for moms", 1, "Driftsutgifter, overslagsbevilgning", 14500.0], ["2309", "Tilfeldige utgifter", 1, "Driftsutgifter", 6300.0]]],
+          "Forsvarsdepartementet": [200, 210, 1, 40000, 1, "https://www.stortinget.no/fd", [["1750", "Ukraina", 21, "Spesielle driftsutgifter, kan overføres", 40050.0]]],
+          "Kulturdepartementet": [100, 110, 1, 900, 1, None, []]}
+
+
+def test_the_running_costs_under_a_ministry_are_not_all_called_the_agencies():
+    """Issue #1310: "Etatene under har 338 milliarder til drift" counted military support to Ukraine, VAT and the state's pension fund as the agencies'."""
+    fin = _drift(DEPADM, "Finansdepartementet", "card.fact()")
+    assert "Etatene under har" not in fin and "I resten av departementets budsjett er det satt av 38,1 milliarder til drift. Ikke alt går til etater." in fin
+    assert "De største postene er Nettoordning for moms med 14,5 milliarder og Tilfeldige utgifter med 6,3 milliarder." in fin
+    assert "Den største posten er Ukraina (Spesielle driftsutgifter) med 40,1 milliarder." in _drift(DEPADM, "Forsvarsdepartementet", "card.fact()")
+    every = _drift(DEPADM, "", "card.fact()")
+    assert "Etatene under har" not in every and "Under departementene er det satt av 79 milliarder til drift i statsbudsjettet." in every
+    assert ("De største postene er Ukraina (Spesielle driftsutgifter) med 40,1 milliarder, Nettoordning for moms med 14,5 milliarder"
+            " og Tilfeldige utgifter med 6,3 milliarder.") in every
+    assert "Den største posten" not in _drift(DEPADM, "Kulturdepartementet", "card.fact()")
+    assert "men posten kan også ha annet" in _drift(DEPADM, "", "card.read")
+
+
+def test_each_ministry_links_its_own_decision():
+    """Issue #1310: one decision of Stortinget, for one ministry's chapter, was the source of all sixteen, whichever ministry was chosen."""
+    assert _drift(DEPADM, "Finansdepartementet", "card.src()") == {"a": "https://www.stortinget.no/fin", "w": "Vedtaket for Finansdepartementet"}
+    assert _drift(DEPADM, "Forsvarsdepartementet", "card.src()") == {"a": "https://www.stortinget.no/fd", "w": "Vedtaket for Forsvarsdepartementet"}
+    assert "mangler i dataene" in json.dumps(_drift(DEPADM, "Kulturdepartementet", "card.src()"), ensure_ascii=False)
+    every = _drift(DEPADM, "", "card.src()")
+    assert every["tag"] == "details" and every["kids"][0]["kids"] == ["Summen er lagt sammen fra 2 vedtak i Stortinget. For ett departement mangler vedtaket i dataene."]
+    assert [li["kids"][0] for li in every["kids"][1]["kids"]] == [{"a": "https://www.stortinget.no/fin", "w": "Finansdepartementet"}, {"a": "https://www.stortinget.no/fd", "w": "Forsvarsdepartementet"}]
+    whole = {**DEPADM, "Kulturdepartementet": [*DEPADM["Kulturdepartementet"][:5], "https://www.stortinget.no/kud", []]}
+    assert _drift(whole, "", "card.src()")["kids"][0]["kids"] == ["Summen er lagt sammen fra 3 vedtak i Stortinget, ett for hvert departement."]
+    assert "did=" not in (SRC / "flater.js").read_text("utf-8")

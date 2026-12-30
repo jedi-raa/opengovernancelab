@@ -249,8 +249,8 @@ Object.assign(WT2, {
             ["I bruk", nf(sumY) + " i alt"],
           ]
         : [
-            ["Med dato", nf(dated.length)],
-            ["Uten dato", nf(und.length)],
+            ["Vedtatt, dagen er bestemt", nf(dated.length)],
+            ["Vedtatt, dagen er ikke bestemt", nf(und.length)],
             ["Forslag", nf(W3.length)],
           ],
       go: [["Vis alle i Lovverk", "lovendringer"]],

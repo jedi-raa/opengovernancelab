@@ -179,14 +179,19 @@ class PackRegulationIndex(PackSectionIndex):
     FILE_RE = re.compile(r"(?:^|/)(\w+)/sf-(\d{4})(\d{2})(\d{2})-(\d+)\.xml$")
 
 
-_TITLE_WORD_RE = re.compile(r"[a-zæøåéèöäü]{4,}")
+_TITLE_WORD_RE = re.compile(r"[a-zæøå]{4,}")
 # Words nearly every law title has. Two titles that share only these do not name the same law.
 _TITLE_COMMON = {"lova", "loven", "forskrift", "forskriften", "endring", "endringer", "endringar", "visse", "andre",
                  "enkelte", "samt", "eller", "under", "etter", "over", "fra", "med", "til", "mellom", "midlertidig"}
 
 
+# A letter with an accent is read as the letter without it, so the register's «Fôrvareforskriften» meets the pack's
+# «Forvareforskriften» (issue #1013). Æ, ø and å are letters of their own and stay.
+_ACCENTS = str.maketrans("ôòóâàáêèéëîìíïûùúüöä", "oooaaaeeeeiiiiuuuuoa")
+
+
 def _title_words(title: str | None) -> set[str]:
-    return {w[:7] for w in _TITLE_WORD_RE.findall((title or "").lower())} - {w[:7] for w in _TITLE_COMMON}
+    return {w[:7] for w in _TITLE_WORD_RE.findall((title or "").lower().translate(_ACCENTS))} - {w[:7] for w in _TITLE_COMMON}
 
 
 def title_names_another_document(title_as_written: str | None, title_of_target: str | None) -> bool | None:

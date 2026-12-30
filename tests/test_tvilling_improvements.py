@@ -28,7 +28,7 @@ const EN = false, DATA = { services: [["A", 0, 0, 0, "plass"], ["B", 0, 0, 0, "s
     losninger: { rows: [{ sol: { ref: "liv", v: "begynner-i-barnehagen" }, base2: [0] }, { sol: { ref: "demo", v: "d" }, base2: [0] }] },
     feil: { rows: [{ doc: { i: 0 }, w: 2, dep: 3, wrong: "galt", fix: "rett", b: "ny" }, { doc: { i: 0 }, w: 1, dep: 3, wrong: "verst", fix: "rett" }, { doc: { i: 1 }, w: 3, dep: 4, wrong: "x", b: "ny" }] },
     lovlab: { rows: [{ kind: 0, name: "Loven § 1", doc: { i: 0 }, pro: "for", con: "mot", b: "ny tekst" }, { kind: 1, name: "Kan stå" }] },
-    lover: { rows: [{ i: 0 }], actions: [{ id: "nyttar", rows: () => true }, { id: "gamle", rows: () => true, name: (L) => L.length + " gamle", fact: () => "f", read: "r", ask: "a" }] } },
+    lover: { rows: [{ i: 0 }], actions: [{ id: "nyttar", rows: () => true }, { id: "gamle", rows: () => true, name: () => "old", fact: () => "f", read: "r", ask: "a" }, { id: "bredt", rows: () => true, name: (L) => L.length + " brede", fact: () => "f", read: "r", ask: "a" }] } },
   store = {}, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), formMin = () => 30, asks = () => ({ how: "s" }), times = (n, a, b) => n + " " + (n === 1 ? a : b),
   specOf = () => null, SOURCE = {}, lawUrl = String,
   U = [], surf = (id) => S1[id], depName = String, nodeId = (r) => r.n;
@@ -66,7 +66,7 @@ def test_an_improvement_knows_what_it_touches():
     assert event["deps"] == [5, 3] and event["docs"] == [0] and event["svc"] == [0] and event["err"] == [0] and event["sol"] == 1 and event["sign"]
     assert law["n"] == "Rett 2 mulige feil i Loven" and law["ev"] == [0] and law["forms"] == [7] and law["svc"] == [0], "tidying of a law is tied to the event it governs"
     assert demo["ev"] == [0] and demo["sol"] == 1 and lab["docs"] == [0]
-    assert regulation["n"] == "Rett 1 mulig feil i Forskriften" and idea["n"] == "1 gamle", "what only happens on a day is no improvement"
+    assert regulation["n"] == "Rett 1 mulig feil i Forskriften" and idea["n"] == "1 brede", "what only happens on a day, or is only old, is no improvement"
 
 
 def test_how_far_it_has_come_is_not_said_to_be_more_than_it_is():

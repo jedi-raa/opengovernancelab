@@ -67,6 +67,16 @@ def rests_on(decision: Mapping[str, Any], brief: Mapping[str, Any]) -> list[list
     return list(out.values())
 
 
+def grounds(said: Mapping[str, Any] | None, brief: Mapping[str, Any]) -> list[list[Any]]:
+    """``[statement, publisher, title, address]`` for each fact a sentence of the brief rests on, in the sentence's own order (issue #1367).
+
+    The statement is the fact in words, with its figure. A claim such as "there will be fewer pupils" is then shown with how many and by whose count.
+    """
+    facts = {f["id"]: f for f in brief.get("facts", [])}
+    held = [facts[name] for name in (said or {}).get("facts", []) if name in facts and facts[name].get("url")]
+    return [[f["statement"].replace("\u00a0", " "), f.get("publisher") or "", f.get("title") or "", f["url"]] for f in held]
+
+
 AUDITOR = "Riksrevisjonen"
 
 

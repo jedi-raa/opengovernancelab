@@ -436,6 +436,33 @@ def test_the_ministrys_row_in_the_twin_carries_the_source_of_each_decision(serve
     assert [k[4] for k in row["k"]] == [[["Riksrevisjonen", "Prøve", "https://example.no/rapport"]]]
 
 
+def test_the_ministrys_row_in_the_twin_carries_what_its_headline_and_each_decision_rest_on(served):
+    """Issue #1367: the page shows only what the row holds, so the row is held here, word for word."""
+    from ogl_publish.tvilling.common import Source
+    from ogl_publish.tvilling.lists import _ministries
+
+    row = next(m for m in _ministries(Source(served[0])) if m["n"] == HOD)
+    assert row["hs"] == [["Døgn pasienter ligger på sykehus: 1 060 døgn i 2025 og 1 450 døgn i 2035, hvis like stor del av hver aldersgruppe bruker tjenesten som i dag. Regnet ut av prosjektet, ikke en prognose.",
+                          "Forvaltningstvilling Norge", "Regnestykke: Døgn pasienter ligger på sykehus", f"https://forvaltningstvilling.no/#departementer/{HOD}/brukere"]]
+    assert [k[5:] for k in row["k"]] == [[[["Ventetiden er for lang.", "Riksrevisjonen", "Prøve", "https://example.no/rapport"]]]]   # the decision's own reason, not the headline's
+
+
+def test_every_sentence_at_the_top_of_a_ministrys_page_has_what_it_rests_on_in_words():
+    """Issue #1367: «Det blir færre elever» stood without how many, and without whose count it is."""
+    from ogl_publish.ministrybrief import grounds
+    from ogl_publish.tvilling.lists import _grounds
+
+    for b in shown_briefs():
+        for said in (b["headline"], *(d["why"] for d in b["decisions"])):
+            assert len(grounds(said, b)) == len(said["facts"]) > 0 and all(row[3] for row in grounds(said, b)), (b["ministry"], said["text"])
+    said = {"facts": ["tall", "borte", "rr"]}
+    held = {"facts": [{"id": "rr", "statement": "Riksrevisjonen fant det.", "publisher": "Riksrevisjonen", "title": "Dokument 3:1", "url": "https://www.stortinget.no/rr"},
+                      {"id": "tall", "statement": "Elever: 621\u00a0708 i 2025.", "publisher": "Forvaltningstvilling Norge", "title": "Regnestykke", "url": f"#departementer/{HOD}/brukere"}]}
+    assert _grounds(said, held) == [["Elever: 621 708 i 2025.", "Forvaltningstvilling Norge", "Regnestykke", f"https://forvaltningstvilling.no/#departementer/{HOD}/brukere"],
+                                    ["Riksrevisjonen fant det.", "Riksrevisjonen", "Dokument 3:1", "https://www.stortinget.no/rr"]]
+    assert _grounds(None, held) == []
+
+
 def test_a_figure_of_the_build_comes_after_an_outside_source_and_its_link_is_a_whole_address():
     """Issue #1312: the order decides the link, and the portal's own «#departementer/…» must open the portal, not /tvilling/."""
     from ogl_publish.tvilling.lists import _on_the_web
@@ -462,10 +489,11 @@ def test_the_page_links_a_suggestion_to_its_own_first_source_and_not_to_the_newe
     m = {"a": [["Den nyeste rapporten", "https://www.stortinget.no/nyeste", "Funn."]]}
     own = ["Riksrevisjonen", "Riksrevisjonen: Dokument 3:16", "https://www.stortinget.no/egen"]
     cases = [own, ["SSB", "Tabell 07459: Innbyggere", "https://www.ssb.no/statbank/table/07459"]]
-    program = f"const m = {json.dumps(m)};\nconsole.log(JSON.stringify([{json.dumps([[c] for c in cases] + [[]])}].flat().map((s) => ((q) => ({expression}))([0, 0, 0, 0, s]))));"
+    program = (f"const m = {json.dumps(m)};\nconsole.log(JSON.stringify([{json.dumps([[c] for c in cases] + [[]])}].flat().map((s) => ((q) => ({expression}))([0, 0, 0, 0, s]))"
+               f".concat([((q) => ({expression}))([0, 0, 0, 0])])));")   # data from before #1348: a decision with four items
     done = run_node(program, timeout=30)
     assert done.returncode == 0, done.stderr[-800:]
-    assert json.loads(done.stdout) == [["Riksrevisjonen: Dokument 3:16", "https://www.stortinget.no/egen"], ["SSB: Tabell 07459: Innbyggere", "https://www.ssb.no/statbank/table/07459"], None]
+    assert json.loads(done.stdout) == [["Riksrevisjonen: Dokument 3:16", "https://www.stortinget.no/egen"], ["SSB: Tabell 07459: Innbyggere", "https://www.ssb.no/statbank/table/07459"], None, None]
 
 # --- the view ----------------------------------------------------------------------------------------------------
 

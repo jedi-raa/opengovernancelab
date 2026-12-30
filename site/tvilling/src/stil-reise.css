@@ -2134,3 +2134,38 @@
   flex: none;
   max-width: 100%;
 }
+/* The numbers to call, in sight where an event may be the reader's own (issue #1389). Its own colours, the same on the light page and the dark picture: the id is
+   there so that no card, window or screen colours them otherwise. */
+:is(#app, body) .helpnow {
+  flex: none;
+  margin: 0 0 10px;
+  padding: 10px 14px;
+  border: 2px solid #b3261e;
+  border-radius: 13px;
+  background: #fff4f2;
+  font-size: var(--t3);
+  line-height: 1.4;
+}
+:is(#app, body) .helpnow ul {
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 0;
+}
+:is(#app, body) .helpnow li {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 8px;
+  margin: 0;
+  padding: 3px 0;
+  border: 0;
+}
+:is(#app #rpro, #app, body) .helpnow :is(b, li, span) {
+  color: #3b0f0b;
+}
+:is(#app #rpro, #app, body) .helpnow a {
+  color: #8c1d18;
+  text-decoration: underline;
+}
+:is(#app, body) .helpnow a[href^="tel:"] {
+  font-weight: 750;
+}

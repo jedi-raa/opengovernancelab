@@ -60,7 +60,7 @@ const PARTI = {
       beredskap: ["Vær", "cloud"],
     },
     tjenester: { levere: ["Kommunen", "home"], klage: ["Klage", "scale"], nytt: ["Nye regler", "cal"], kost: ["Kostnad", "coin"] },
-    lover: { berort: ["Berørte", "aud"], plikt: ["Plikter", "check"], penger: ["Penger", "coin"], gamle: ["Forenkle", "broom"] },
+    lover: { berort: ["Berørte", "aud"], plikt: ["Plikter", "check"], penger: ["Penger", "coin"] },
     lovendringer: { kommer: ["Kommer", "cal"], ti: ["Siste ti år", "clock"], eu: ["Fra EU", "star"] },
     skjemaer: { tid: ["Tidsbruk", "clock"], papir: ["På papir", "doc"] },
     departement: { penger: ["Penger", "coin"], forenkle: ["Forenkle", "broom"], krav: ["Krav", "check"] },

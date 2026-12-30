@@ -21,6 +21,7 @@ This module writes the same build as ordinary pages under ``les/``, linked from 
     les/rapportering.html, les/plikter.html, les/endringer.html, les/kommende-endringer.html, les/lovendringer.html,
     les/om-dataene.html,
     les/om-prosjektet.html, les/slik-er-det-bygget.html
+    les/<path>.md                  the Markdown twin of each page above, made from the page itself (issue #1331)
 
 It reads the JSON files ``export`` has just written and nothing else, so a page cannot say something else than the data
 does. No model is asked anything here: the texts one has written about the coming changes are in the data, and stand here with
@@ -43,6 +44,7 @@ from urllib.parse import quote, unquote, urldefrag
 from .api import section_head, section_own_title
 from .build import NOT_PROTECTED, OPEN_DOCUMENTS, PUBLIC_STATEMENTS, SHORT_QUOTES, licence_stated
 from .issuefacts import told
+from .plainmarkdown import page as markdown_twin
 from .steps.stategrants import CHANGES as GRANT_CHANGES
 
 FOLDER = "les"
@@ -311,13 +313,19 @@ class _Pages:
         text = "\n".join([
             "<!doctype html>", '<html lang="nb">', "<head>", '<meta charset="utf-8">', '<meta name="viewport" content="width=device-width, initial-scale=1">',
             f'<script src="{"../" * here.count("/")}portal.js"></script>',
-            f'<link rel="icon" href="{"../" * (here.count("/") + 1)}favicon.svg" type="image/svg+xml">', f"<title>{escape(title)} – Forvaltningstvilling Norge</title>", f"<style>{STYLE}</style>", "</head>", "<body>", self.intro(here),
+            f'<link rel="icon" href="{"../" * (here.count("/") + 1)}favicon.svg" type="image/svg+xml">', self.twin_link(here), f"<title>{escape(title)} – Forvaltningstvilling Norge</title>", f"<style>{STYLE}</style>", "</head>", "<body>", self.intro(here),
             "<nav>" + a(top, "Forvaltningstvilling Norge") + " · " + self.to(here, "index.html", "Innholdet som vanlige sider") + "</nav>",
             "<main>", f"<h1>{escape(title)}</h1>", *(b for b in body if b), "</main>", "<footer>", *foot, "</footer>", "</body>", "</html>", ""])
         self.anchors[here] = set(re.findall(r' id="([^"]+)"', text))
         path = self.root / here
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(outward(text), "utf-8")
+        path.with_suffix(".md").write_text(markdown_twin(text, here), "utf-8")  # the same page as Markdown (issue #1331)
+
+    @staticmethod
+    def twin_link(here: str) -> str:
+        """Where the page's Markdown twin is, in its head (issue #1331)."""
+        return f'<link rel="alternate" type="text/markdown" href="{escape(Path(here).with_suffix(".md").name)}">'
 
     def intro(self, here: str) -> str:
         """The plain intro of these pages, in one line (issue #1330). The footer says the rest."""
@@ -1915,6 +1923,11 @@ def not_found() -> str:
         "</main>", "</body>", "</html>", ""])
 
 
+def twin(name: str) -> str:
+    """``kommune/0301.html`` -> ``kommune/0301.md``: the Markdown twin of a plain page (issue #1331)."""
+    return name[: -len(".html")] + ".md"
+
+
 def write(out: Path, site_url: str | None = None) -> int:
     """Write ``les/``, ``404.html``, ``robots.txt`` and, with an address, ``sitemap.xml`` in a folder that has ``data/``. Gives the number of files."""
     pages = _Pages(out)
@@ -1944,9 +1957,9 @@ def write(out: Path, site_url: str | None = None) -> int:
     if site_url:
         base = site_url.rstrip("/")
         robots += f"\nSitemap: {base}/sitemap.xml\n"
-        places = [f"{base}/", *(f"{base}/{FOLDER}/{name}" for name in sorted(pages.anchors))]
+        places = [f"{base}/", *(f"{base}/{FOLDER}/{name}" for name in sorted(pages.anchors)), *(f"{base}/{FOLDER}/{twin(name)}" for name in sorted(pages.anchors))]
         (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                          + "".join(f"<url><loc>{escape(x)}</loc></url>\n" for x in places) + "</urlset>\n", "utf-8")
     (out / "robots.txt").write_text(robots, "utf-8")
     (out / "404.html").write_text(not_found(), "utf-8")
-    return len(pages.anchors) + 3 + bool(site_url)
+    return 2 * len(pages.anchors) + 3 + bool(site_url)  # each page and its Markdown twin

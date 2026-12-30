@@ -1505,6 +1505,25 @@ dialog::backdrop {
   vertical-align: -3px;
   margin-right: 6px;
 }
+#rows .nm .nbt {
+  display: block;
+  margin: 3px 0 0 19px;
+  font-size: var(--t2);
+  line-height: 1.35;
+  color: var(--ink);
+}
+#rows .nm .nbt .kim {
+  display: inline-block;
+  vertical-align: -3px;
+  width: 21px;
+  height: 14px;
+  margin-right: 6px;
+}
+#rows .nm .nbt span {
+  display: block;
+  color: var(--mute);
+  font-size: var(--t1);
+}
 #rows tr:hover .nm .lnk {
   color: var(--accent);
 }
@@ -2801,4 +2820,39 @@ dialog h2 {
   margin: 8px 0 2px;
   font-size: var(--t3);
   line-height: 1.4;
+}
+/* What a sentence by KI rests on (issue #1367) */
+.rests {
+  flex: 1 0 100%;
+  margin: 2px 0 6px;
+  font-size: var(--t2);
+}
+.rests summary {
+  width: fit-content;
+  min-height: 24px;
+  color: var(--accent);
+  cursor: pointer;
+}
+.rests ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+.rests li {
+  margin: 0 0 6px;
+  padding: 0;
+  border: 0;
+}
+/* A ministry's reports and budget, in the rail from the start (issue #1312) */
+#rail #dfa h3 {
+  font-size: var(--t4);
+  margin: 14px 0 6px;
+}
+#rail #dfa ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: var(--t3);
+  line-height: 1.4;
+}
+#rail #dfa li {
+  margin: 0 0 6px;
 }

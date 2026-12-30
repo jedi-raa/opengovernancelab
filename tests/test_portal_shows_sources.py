@@ -18,9 +18,11 @@ from ogl_publish.build import Table
 
 SRC = Path(__file__).resolve().parents[1] / "site" / "portal" / "src"
 NOT_SHOWN = {
+    "/v1/state-demands": "shown on the front page, under Kommune: the build writes it into tvilling/krav.json (issue #1356)",
     "/v1/life-events": "waits for Borgerreisen on the new front page, the next pull request of the life events",
     "/v1/documents/{id}/eu-act-mentions": "each single mention, for machines; the document's page shows them per act from /v1/documents/{id}/eu-acts",
     "/v1/lookup": "for machines that have an address or a citation; the page's search answers a reader",
+    "/v1/simplification": "shown on the new surfaces under /tvilling/ (Lovverk, Forenkle), which read tvilling/forenkling.json made from the same rows; this test reads only site/portal",
     "/v1/simulator-map": "waits for the pages of SIM Norge on the map, the last parts of issue #1181",
 }
 
@@ -29,9 +31,17 @@ _ID = "an id or a file name that ties rows together, for machines"
 _VERSION = "which version of this project's reader made the row; the build is stopped when it is not the version that was measured"
 _ANOTHER = "the page shows the same fact from another column or from the answer that joins it"
 NOT_NAMED = {
+    **{(table, name): "shown on the front page, under Kommune, from tvilling/krav.json (issue #1356)" for table, names in {
+        "state_demand": ("act_year", "act_url", "words_stand", "falls_on", "force_from", "label_nb", "money_says", "money_quote", "money_source", "money_url", "objection_nb",),
+        "state_grant_change": ("source_title",),
+    }.items() for name in names},
+    **{(f"simplification_{table}", name): "shown on the new surfaces under /tvilling/ (Lovverk, Forenkle); this test reads only site/portal"
+       for table, name in (("finding", "section_ids"), ("finding", "guards"), ("finding", "lane"), ("sign", "lane"), ("rule_proposal", "lane"))},
+    ("simplification_finding", "method_version"): "which version of the program found it, for machines",
     **{(table, name): "waits for Borgerreisen on the new front page, the next pull request of the life events" for table, name in (
         ("life_event", "priority_list"), ("life_event", "short_label"), ("life_event", "typical_age"), ("life_event_link", "by_section"), ("life_event_service", "instead_of_group"))},
     **{(table, "life_event_id"): _ID for table in ("life_event_count", "life_event_link", "life_event_service", "simplification_proposal")}, ("life_event_count", "count_id"): _ID,
+    ("eu_title_no", "english"): "the EU's own English words, which the page shows already as the official title; the build only checks the translation against them (issue #1366)",
     ("service_cost", "users_that_year"): "the cost for one is the sum divided by these, and the page shows the cost for one with its year",
     **dict.fromkeys((("work_hours", "hours_a_week"), ("work_hours", "million_hours")), "waits for a view of the freed hours in SIM Norge (issue #933)"),
     ("topic_figure", "topic_id"): _ID, ("topic_figure_kommune", "topic_id"): _ID, ("topic_figure_kommune", "figure_id"): _ID, ("topic_figure_size", "figure_id"): _ID,

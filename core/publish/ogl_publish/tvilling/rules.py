@@ -14,6 +14,7 @@ FIRST_CHANGE = "2006-12-29"  # changes are shown for twenty years
 STACK_FROM = 2013
 STACK_DAY_ZERO = date(2001, 1, 1)  # law_stack.json counts days from here
 CELEX = re.compile(r"3(\d{4})([a-z*])(\d+)\*?")
+LANGUAGE_ONLY = re.compile(r"\bcorrect\w*\b.*\blanguage versions?\b of", re.IGNORECASE)  # an act that only corrects a translation changes no rule
 SHELF = {LAW: "NL", REGULATION: "SF"}  # where at Lovdata most laws and regulations stand; another shelf is written on the row
 
 
@@ -37,6 +38,19 @@ def documents(source: Source, texts: Documents) -> list[list[Any]]:
     return out
 
 
+def not_in_force(source: Source) -> list[int]:
+    """The laws and regulations that are passed and have not begun to apply, by Lovdata's own field in the pack (``in_force_state``). The page counts them apart
+    from those that apply and marks their rows (issue #1308)."""
+    return [i for i, node in enumerate(source.nodes) if KINDS[node["t"]] <= REGULATION and node.get("in_force_state") == "not_in_force"]
+
+
+def acting_on_others(source: Source) -> list[int]:
+    """The laws whose names say they only change, repeal or start other laws, by the rule the stack of laws leaves them out by (``steps/lawstack.py``)."""
+    from ..steps.lawstack import acts_on_others  # here, since the build's steps import this package through ``privacy``
+
+    return [i for i, node in enumerate(source.nodes) if node["t"] == "law" and acts_on_others(node["name"])]
+
+
 def changes(source: Source, texts: Documents) -> list[list[Any]]:
     """``[day, document, act, where the act came from, how the day was read]``. From 2014 as the build counts them. Before that only the notes under
     the sections are read, and the day is the day the act was passed."""
@@ -52,8 +66,23 @@ def changes(source: Source, texts: Documents) -> list[list[Any]]:
 
 
 def coming(source: Source) -> list[list[Any]]:
-    return [[day(row["date"]) if row["date"] else None, source.number[row["document_id"]], row["act_id"] or "", sorted({part["change"] for part in row["parts"]}), row["date"]]
+    """``[day, document, act, kinds of change, date, title of the act, parts]``. The title of the amending act is its own title in Lovdata's packs, "" when
+    the act is not in this build's packs or no act is named (``act_title`` is null then, ``steps/comingchanges.py``; issue #1365). ``parts`` is ``[part, title of the section]`` for each part the act changes, in the document's order and once each, as Lovdata names
+    them ("§ 7-5 a", a chapter's heading, "Tittelen"); the title is null when the part is no section or the section has no title of its own. A header that
+    only says when the document begins or ends names no part, and the list is then empty: no part is guessed."""
+    return [[day(row["date"]) if row["date"] else None, source.number[row["document_id"]], row["act_id"] or "", sorted({part["change"] for part in row["parts"]}), row["date"],
+             row.get("act_title") or "", _parts(row["parts"])]
             for row in source.read("coming_changes.json")["rows"] if row["document_id"] in source.number]
+
+
+def _parts(parts: list[dict[str, Any]]) -> list[list[str | None]]:
+    out: dict[str, str | None] = {}
+    for part in parts:
+        name = (part.get("part") or "").strip()
+        if name and name not in out:
+            title = part.get("section_title") if part.get("stands_under") == "section" else None
+            out[name] = title if title and title.strip() != name else None
+    return [[name, title] for name, title in out.items()]
 
 
 def services(source: Source) -> list[list[Any]]:
@@ -91,8 +120,12 @@ def stack(source: Source) -> list[list[Any]]:
 
 
 def eu_waiting(source: Source) -> dict[str, Any]:
-    acts = source.read("eu_changes.json")["acts"] if source.has("eu_changes.json") else []
-    return {"eu": [[act["designation"], act["subject"], day(act["adopted"]), act["url"], [source.number[i] for i in act["documents"] if i in source.number]] for act in acts],
+    """The new EU acts no Norwegian rule names, but for those that only correct the words of one or more languages (issue #1307).
+    The sixth field is 1 when a decision of the EEA Joint Committee names the act, and 0 when none we have found does. A seventh, ``[words, mark]``, is there when the act has a
+    Norwegian working title an AI model translated (issue #1366): the page shows it beside the official title, with the mark, and finds the act by it."""
+    acts = [act for act in (source.read("eu_changes.json")["acts"] if source.has("eu_changes.json") else []) if not LANGUAGE_ONLY.search(act["subject"] or "")]
+    return {"eu": [[act["designation"], act["subject"], day(act["adopted"]), act["url"], [source.number[i] for i in act["documents"] if i in source.number], int(bool(act["decisions"]))]
+                   + ([[no["text"], no["mark"]]] if (no := act.get("norwegian_title")) else []) for act in acts],
             "euj": sum(1 for act in acts if act["decisions"])}
 
 
@@ -145,5 +178,5 @@ def notes(source: Source, texts: Documents) -> list[tuple[int, int]]:
 
 def parts(source: Source, texts: Documents) -> dict[str, Any]:
     assert DAY_ZERO.year == 2014  # the page's own first day
-    return {"dep": short_ministries(source), "docs": documents(source, texts), "links": source.pyramid["links"], "changes": changes(source, texts), "coming": coming(source),
+    return {"dep": short_ministries(source), "docs": documents(source, texts), "links": source.pyramid["links"], "changes": changes(source, texts), "coming": coming(source), "nif": not_in_force(source), "chg": acting_on_others(source),
             "services": services(source), "stack": stack(source), **eu_waiting(source), "euin": eu_by_year(source), "bills": bills(source), "rund": circulars(source), "wc": words(source, texts), "nc": notes(source, texts)}

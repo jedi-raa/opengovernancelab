@@ -110,7 +110,26 @@ def test_the_duties_of_a_kommune_are_counted_from_both_lists_and_the_page_is_tol
 
 
 def test_a_ministry_has_its_own_running_costs_apart_from_its_agencies(tmp_path: Path):
-    assert money.ministries(budget(tmp_path))["depadm"] == {"Arbeidsdepartementet": [1, 2, 2, 7, 16]}
+    assert money.ministries(budget(tmp_path))["depadm"] == {"Arbeidsdepartementet": [1, 2, 2, 7, 16, "https://www.stortinget.no/a", [["601", "Etaten", 1, "Driftsutgifter", 5.0]]]}
+
+
+def test_a_ministry_names_its_own_decision_and_the_largest_posts_besides_its_own(tmp_path: Path):
+    """Issue #1310: the page linked one decision for all ministries, and called every post for running costs the agencies'."""
+    line = {"chapter": "1600", "chapter_title": "Finansdepartementet", "post": 1, "post_title": "Driftsutgifter", "post_group": "operations", "ministry": "Finansdepartementet",
+            "receiver": "state", "source": "stortinget", "source_url": "https://www.stortinget.no/fin", "before": 1, "now": 400_000_000}
+    lines = [line, {**line, "chapter": "1633", "chapter_title": "Nettoordning, statlig betalt merverdiavgift", "source_url": "https://www.stortinget.no/other", "now": 14_500_000_000},
+             {**line, "chapter": "2309", "chapter_title": "Tilfeldige utgifter", "now": 6_300_000_000}, {**line, "chapter": "1602", "chapter_title": "Finanstilsynet", "now": 500_000_000},
+             {**line, "chapter": "1605", "chapter_title": "Direktoratet for forvaltning og økonomistyring", "post": 22, "post_title": "Fellesføringer", "now": 600_000_000},
+             {**line, "chapter": "1610", "chapter_title": "Tolletaten", "now": None},
+             {**line, "chapter": "1700", "chapter_title": "Forsvarsdepartementet", "ministry": "Forsvarsdepartementet", "source": "other", "now": 9},
+             {**line, "chapter": "1650", "chapter_title": "Statsgjeld", "post": 89, "post_group": "other", "now": 99_000_000_000}]
+    put(tmp_path / "data", "state_budget.json", {"spending_lines": lines, "income_lines": []})
+    put(tmp_path / "data", "pyramid.json", {"ministries": ["Finansdepartementet"], "budget": {"amounts": [1]}, "nodes": []})
+    said = money.ministries(Source(tmp_path))["depadm"]
+    assert said["Finansdepartementet"][5] == "https://www.stortinget.no/fin"
+    assert said["Finansdepartementet"][6] == [["1633", "Nettoordning, statlig betalt merverdiavgift", 1, "Driftsutgifter", 14500.0], ["2309", "Tilfeldige utgifter", 1, "Driftsutgifter", 6300.0],
+                                              ["1605", "Direktoratet for forvaltning og økonomistyring", 22, "Fellesføringer", 600.0]]
+    assert said["Forsvarsdepartementet"][5:] == [None, []], "a line that is not Stortinget's own gives no address"
 
 
 def test_a_budget_line_is_counted_once_for_a_law(tmp_path: Path):
@@ -133,6 +152,22 @@ def test_a_law_without_text_is_not_a_law_of_no_length(tmp_path: Path):
     day_2014 = 4750  # after 31 December 2013, counted from 2001
     put(tmp_path / "data", "law_stack.json", {"laws": [["law:2000-01-01-1", "A", 0, None, [["1", None, 0, 100, day_2014, 150], ["2", day_2014, 0, 40]]], ["law:x", "B", 0, None, []], ["law:y", "C", 9999, None, []]]})
     assert rules.stack(Source(tmp_path)) == [[0, "A", [140, 150], [2, 1]], [-1, "B", [-1, -1], [0, 0]]]
+
+
+# --- the new EU acts (issue #1307)
+
+def test_an_eu_act_that_only_corrects_a_language_version_is_not_counted_and_each_act_says_if_a_decision_names_it(tmp_path: Path):
+    put(tmp_path / "data", "twin_time.json", {"to": "2014-06-30"})
+    put(tmp_path / "data", "pyramid.json", {"nodes": [{"id": "law:2000-01-01-1", "t": "law"}]})
+    act = {"designation": "Forordning (EU) 2024/1", "adopted": "2024-01-10", "url": "https://eur-lex.europa.eu/a", "documents": ["law:2000-01-01-1"]}
+    put(tmp_path / "data", "eu_changes.json", {"acts": [
+        {**act, "subject": "correcting the Czech language version of Regulation (EU) 2022/720", "decisions": ["d"]},
+        {**act, "subject": "correcting certain language versions of Implementing Regulation (EU) 2019/773", "decisions": []},
+        {**act, "subject": "amending Regulation (EU) 2019/773", "decisions": ["d"]},
+        {**act, "subject": "on the language versions to be used in procedures", "decisions": []}]})
+    got = rules.eu_waiting(Source(tmp_path))
+    assert [(e[1], e[5]) for e in got["eu"]] == [("amending Regulation (EU) 2019/773", 1), ("on the language versions to be used in procedures", 0)]
+    assert got["euj"] == 1
 
 
 # --- the map
@@ -481,3 +516,13 @@ def test_a_hazard_stands_under_preparedness_and_a_missing_figure_says_why():
     one = _one(SimpleNamespace(source=source, own={"4032": {"outlook": outlook, "state_grants": None, "buildings": None, "robek": None}}), "4032", [], measures)
     assert [(name, measures[name][2]) for name in measures] == [("nve-flood-warning-days", 14), ("ssb-flood-zone-buildings", 14), ("climate-temperature", 12), ("dsb-ku-plan", 14)]
     assert [row[1:3] for row in one["o"]] == [[0, "2021–2025"], ["Kanskje ikke kartlagt", "2026"], [3.0, "2071–2100"], ["Ja", "2026"]]
+
+
+def test_the_first_list_of_duties_has_its_place(tmp_path: Path):
+    """QA's gate on 3133e98: krav.json p began to read data/duties.json (#1359), whose rows a program found and nobody has reviewed."""
+    put(tmp_path / "data", "duties.json", [{"id": "d1", "method": "rules", "review_status": "unreviewed"}])
+    source = Source(tmp_path)
+    source.read("duties.json")
+    said = {"ai": marks.of(source), "read": sorted(source.seen)}
+    assert marks.faults(tmp_path / "data", said) == []
+    assert [(r["file"], r["part"], r["generated_by"]) for r in said["ai"] if r["from"] == "data/duties.json[]"] == [("krav.json", "p", [marks.PROGRAM])]

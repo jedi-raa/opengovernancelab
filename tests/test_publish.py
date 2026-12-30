@@ -165,9 +165,9 @@ def form_link(n: int, form: str, to: str | None, document: str | None, status: s
 
 
 FORM_LINKS = [
-    form_link(1, FORM, S1, LAW, "current", "1"), form_link(2, FORM, LAW, LAW, "current"),
+    form_link(1, FORM, S1, LAW, "current", "1", title_as_written_names_another_document=False), form_link(2, FORM, LAW, LAW, "current"),
     form_link(3, FORM, "law:1985-06-21-78", "law:1985-06-21-78", "not_in_current_pack", "4-1"),
-    form_link(4, FORM2, S1, LAW, "current", "1"), form_link(5, FORM2, REG, REG, "current"), form_link(6, FORM2, None, None, "unresolved"),
+    form_link(4, FORM2, S1, LAW, "current", "1", title_as_written="Lov om noe helt annet", title_as_written_names_another_document=True), form_link(5, FORM2, REG, REG, "current"), form_link(6, FORM2, None, None, "unresolved"),
 ]
 
 
@@ -840,9 +840,11 @@ NO_SUCH_TABLE = (
     "/v1/service-types/{id}/appeal",
     "/v1/service-types/{id}/kommune-pages",
     "/v1/service-use",
+    "/v1/simplification",
     "/v1/simulator",
     "/v1/simulator-map",
     "/v1/state-budget",
+    "/v1/state-demands",
     "/v1/state-services",
 )
 
@@ -2355,6 +2357,15 @@ def test_a_form_with_what_it_states_and_a_basis_not_in_the_packs_is_not_called_r
     assert "repealed" not in json.dumps(outside["data"]) and "opphevet" not in json.dumps(outside["data"])
     unresolved = [r for r in get(api, f"/v1/forms/{FORM2}")["data"]["legal_basis"] if r["target_status"] == "unresolved"]
     assert len(unresolved) == 1 and unresolved[0]["to_id"] is None
+
+
+def test_a_basis_whose_title_and_code_name_two_acts_keeps_the_mark_through_the_build(api: Api):
+    """The resolver marks it; the build dropped the mark for forms, so the workbench said the basis was in the data (issue #1013)."""
+    marks = {r["id"][-1]: r["title_names_another_document"] for r in get(api, "/v1/form-links")["data"]}
+    assert marks == {"1": False, "2": None, "3": None, "4": True, "5": None, "6": None}
+    (basis,) = [r for r in get(api, f"/v1/forms/{FORM2}")["data"]["legal_basis"] if r["to_id"] == S1]
+    assert basis["title_names_another_document"] is True and basis["title_as_written"] == "Lov om noe helt annet"
+    assert [r["title_names_another_document"] for r in get(api, f"/v1/sections/{S1}/forms")["data"]] == [False, True]
 
 
 def test_a_service_says_what_it_is_unless_the_words_only_repeat_its_name(api: Api):

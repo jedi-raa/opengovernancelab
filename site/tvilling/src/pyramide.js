@@ -152,24 +152,32 @@ function coneLay(rows, top, sm, jump) {
         cx - dx,
         "law",
       ),
-      q(
-        "Stortinget",
-        [
-          ...E.filter((r) => r.wait && r.kind === 3).map((r) => r.bill?.ev[0]?.[1] ?? null), // the first day Stortinget has for the bill
-          ...DATA.coming
-            .filter((c) => DATA.docs[c[1]][1] === 0 && (c[0] == null || c[0] > TODAY))
-            .map((c) => {
-              const m = /(\d{4}-\d\d-\d\d)/.exec(c[2] || "");
-              return m ? num(m[1]) : null; // the day the act was made
-            }),
-        ],
-        cx + dx,
-        "dep",
-      ),
+      stortingWait(q, E, cx + dx),
     ];
   }
   if (money) coneMoney(cx, half, top, sm, y0, y1);
 }
+/* Stortinget's circle holds two things, and says them apart (issue #1308): changes of laws Stortinget has passed that do not apply yet, by the day the act was made,
+   and bills it has before it, by the first day it has for them. One row is one law and one act. */
+const stortingWait = (q, E, x) => {
+    const passed = DATA.coming
+        .filter((c) => DATA.docs[c[1]][1] === 0 && (c[0] == null || c[0] > TODAY))
+        .map((c) => {
+          const m = /(\d{4}-\d\d-\d\d)/.exec(c[2] || "");
+          return m ? num(m[1]) : null; // the day the act was made
+        }),
+      bills = E.filter((r) => r.wait && r.kind === 3).map((r) => r.bill?.ev[0]?.[1] ?? null), // the first day Stortinget has for the bill
+      w = q("Stortinget", [...bills, ...passed], x, "dep");
+    w.parts = [q("", passed, x, "dep"), q("", bills, x, "dep")];
+    return w;
+  },
+  /* How many of each are there on a day. Those without a day of their own are there on the last day, since they are in the data then. */
+  stortingAt = (w, t) => w.parts.map((p) => seen2(p.L, t) + (t >= TODAY - 1 ? p.none : 0)),
+  /* The words under the circle: whole when there is room, short when not */
+  stortingWords = ([a, b], room, wide) =>
+    wide(nf(a) + " endringer er vedtatt, men gjelder ikke ennå") <= room && wide(nf(b) + " forslag er til behandling") <= room
+      ? [nf(a) + " endringer er vedtatt, men gjelder ikke ennå", nf(b) + " forslag er til behandling"]
+      : [nf(a) + " vedtatt", nf(b) + " forslag"];
 /* The state's money: in on the left, out on the right, in the same groups and the same order as on the portal's budget page. A band is as thick as its amount. */
 const pctW = (a, b) => {
     const q = b / a - 1;
@@ -533,8 +541,13 @@ function coneFront(e) {
           c: early ? null : "dep",
           soft: early,
         });
-      } else write(nf(n) + " venter", q.x, q.y + q.R + 38, { al: "center", z: 13, b: 1, c: "dep" });
-      if (q.none) write(nf(q.none) + " uten dato", q.x, q.y + q.R + (isE ? 71 : 54), { al: "center", z: 12, soft: 1 });
+      } else {
+        g.font = "700 13px system-ui,sans-serif";
+        const [w1, w2] = stortingWords(stortingAt(q, tt), q.R * 2 + 40, (t) => g.measureText(t).width);
+        write(w1, q.x, q.y + q.R + 38, { al: "center", z: 13, b: 1, c: "dep" });
+        write(w2, q.x, q.y + q.R + 55, { al: "center", z: 13, b: 1 });
+      }
+      if (isE && q.none) write(nf(q.none) + " uten dato", q.x, q.y + q.R + 71, { al: "center", z: 12, soft: 1 });
       cone.hits.push([
         q.x - q.R,
         q.y - q.R,
@@ -557,11 +570,11 @@ function coneFront(e) {
                 : nf(n) + " nye regler venter, for ingen norsk regel viser til dem ennå.") +
               " Trykk for detaljer."
             : "Stortinget: " +
-              nf(n) +
-              " av " +
-              nf(q.L.length) +
-              " lovendringer og forslag som ikke gjelder ennå, var kommet til på denne dagen." +
-              (q.none ? " I tillegg er " + nf(q.none) + " uten dato i kilden." : "") +
+              (([a, b]) =>
+                nf(a) + " lovendringer er vedtatt, men gjelder ikke ennå, og " + nf(b) + " forslag er til behandling, på denne dagen.")(stortingAt(q, tt)) +
+              " En rad er én lov og én endringslov." +
+              (q.parts[0].none ? " For " + nf(q.parts[0].none) + " vet vi ikke hvilken dag loven ble vedtatt." : "") +
+              (q.parts[1].none ? " For " + nf(q.parts[1].none) + " av forslagene har Stortinget ingen dag." : "") +
               " Trykk for detaljer.",
         },
       ]);
@@ -918,7 +931,7 @@ const openLink = (r) => {
   const u = r.links?.find(Boolean) || "",
     m = /#(lov|forskrift)\/([\d-]+)$/.exec(u),
     d = DATA.docs[(r.o || r).i],
-    s = /#service-types\/([\w-]+)$/.exec(u) || (!u && d?.[1] === 3 && /^service_type:([\w-]+)$/.exec(d[4]));
+    s = /#service-type\/service_type%3A([\w-]+)$/.exec(u) || (!u && d?.[1] === 3 && /^service_type:([\w-]+)$/.exec(d[4]));
   return m ? LES + (m[1] === "lov" ? "law-" : "forskrift-") + m[2] : s ? LES.replace("dokument/", "tjeneste/") + s[1] : u;
 };
 function context() {
@@ -930,26 +943,8 @@ function context() {
       String(x ?? "")
         .replace(/\|/g, "/")
         .replace(/\s+/g, " "),
-    f = [
-      ["Periode", say(S.from) + " til " + say(S.t)],
-      ["Departement", S.dep === "" ? "alle" : depName(+S.dep)],
-      ["Typer", [...S.kinds].map((i) => A.kinds[i][0]).join(", ")],
-      ["Søk", S.q || "ingen"],
-      ...A.cols
-        .filter((c) => !c.role || (c.role === "dep" && S.dep === "") || c.role === "area")
-        .map((c) => [c, fOf(c)])
-        .filter((x) => x[1])
-        .map(([c, f]) => ["Filter på " + c.h.toLowerCase(), f.in ? f.in.join(", ") : fWords(c, f)]),
-      ...(A.measures
-        ? [["Tallet på kartet", A.measure().name + ", " + iso(S.t).slice(0, 4) + ". " + A.measure().note + " Kilde: " + A.measure().src[0]]]
-        : []),
-      ...focus().map((a) => [
-        "Forslag fra KI som er fulgt opp (ikke validert)",
-        a.name(actOf(a)) + ". " + a.fact(actOf(a)) + " KI foreslår: " + a.ask,
-      ]),
-      ...(A.mark ? [["Hele flaten", A.mark[1] + " " + kiWords(A.mark[2] || undefined, A.mark[3])]] : []),
-      ["Rader", nf(L.length) + (checked.size ? ", valgt for hånd" : ", hele utvalget")],
-    ];
+    f = chosen(L),
+    T = V.filter(tipOf);
   return [
     A.id,
     "# " +
@@ -964,8 +959,9 @@ function context() {
       A.src +
       "\n- Det KI har foreslått eller sortert, er laget av språkmodeller (" +
       MIXED +
-      ") og ikke validert av et menneske.\n- Tomme felt betyr at kilden ikke sier det, ikke at det er null." +
+      ") og ikke validert av et menneske.\n- Tomme felt og «–» betyr at kilden ikke sier det eller at det ikke gjelder raden, ikke at det er null. 0 i en telling betyr at vi ikke har funnet noen i dataene våre, ikke at det ikke finnes noen." +
       refText() +
+      (T.length ? "\n\n## Kolonnene\n" + T.map((c) => "- " + headW(c, L) + ": " + cell(tipOf(c))).join("\n") : "") +
       "\n\n## Rader\n| Navn | " +
       V.map((c) => headW(c, L))
         .concat("Lenke")
@@ -976,13 +972,41 @@ function context() {
       L.map(
         (r) =>
           "| " +
-          [r.name + (r.ai && !A.mark ? BYAI : ""), ...V.map((c) => (c.f ? c.f(r) : c.v(r))), openLink(r)].map(cell).join(" | ") +
+          [r.name + (r.ai && !A.mark ? BYAI : ""), ...V.map((c) => (c.zero && c.v(r) === 0 ? 0 : c.f ? c.f(r) : c.v(r))), openLink(r)].map(cell).join(" | ") +
           " |",
       ).join("\n") +
       "\n",
     L.length,
   ];
 }
+/* What the reader has chosen, and when, for both files (issue #1322): the period where the surface has one, the filters, the figure on the map and the rows. */
+function chosen(L) {
+  return [
+    ["Lastet ned", say(num(new Date().toISOString().slice(0, 10)))],
+    // A surface without a timeline has no period: its rows are as they stand now, and the day of the download is said on its own line.
+    // A surface that goes by the year says the years.
+    ...(A.notime && !A.clk ? [] : [["Periode", A.yearly && A.yr ? A.yr(S.from) + " til " + A.yr(S.t) : say(S.from) + " til " + say(S.t)]]),
+    ["Departement", S.dep === "" ? "alle" : depName(+S.dep)],
+    ["Typer", [...S.kinds].map((i) => A.kinds[i][0]).join(", ")],
+    ["Søk", S.q || "ingen"],
+    ...A.cols
+      .filter((c) => !c.role || (c.role === "dep" && S.dep === "") || c.role === "area")
+      .map((c) => [c, fOf(c)])
+      .filter((x) => x[1])
+      .map(([c, f]) => ["Filter på " + c.h.toLowerCase(), f.in ? f.in.join(", ") : fWords(c, f)]),
+    ...(A.measures
+      ? [["Tallet på kartet", A.measure().name + ", " + iso(S.t).slice(0, 4) + ". " + A.measure().note + " Kilde: " + A.measure().src[0]]]
+      : []),
+    ...focus().map((a) => [
+      "Forslag fra KI som er fulgt opp (ikke validert)",
+      a.name(actOf(a)) + ". " + a.fact(actOf(a)) + " KI foreslår: " + a.ask,
+    ]),
+    ...(A.mark ? [["Hele flaten", A.mark[1] + " " + kiWords(A.mark[2] || undefined, A.mark[3])]] : []),
+    ["Rader", nf(L.length) + (checked.size ? ", valgt for hånd" : ", hele utvalget")],
+  ];
+}
+/* What a column says of itself in its heading's tip: what it is, the year and the table. A column whose figure changes with the choice says it from that. */
+const tipOf = (c) => (c.ft ? c.ft() : typeof c.tip === "string" && c.tip ? c.tip : null);
 /* ---- Views with a name, and views to share. A view is what the reader has chosen: filters, columns, order, picture and period. It is kept in this browser, and it can be sent as a link. ---- */
 const HOMEURL = location.href.split("#")[0],
   FKEYS = ["kinds", "dep", "area", "q", "only", "place", "city", "cf", "focus"],
@@ -1002,15 +1026,44 @@ const pack64 = async (o) => {
       s = await new Response(z).text();
     if (s.length > 2e5) throw 0;
     const o = JSON.parse(s);
-    if (!o || typeof o !== "object" || !surf(o.i) || typeof o.s !== "object") throw 0;
+    if (!o || typeof o !== "object" || typeof o.i !== "string" || !o.s || typeof o.s !== "object") throw 0;
     return o;
+  },
+  /* The surfaces that are loaded late (the journey, the workbench, the simplifications) are made first, then the view is checked against them.
+     A fresh browser has none of them yet (issue #1391). */
+  viewGate = async (o) => {
+    if (o.i === EASY) await readyEasy();
+    if (o.i === "borgerreisen") await lifeGate();
+    if (isImp(o.i)) await impGate(o.i);
+    if (!(kOk(o) || surf(o.i))) throw 0;
+    return o;
+  },
+  /* A view of Min kommune names its kommune or kommuner by number, so that it is the same for whoever opens it (issue #1301) */
+  kOk = (o) =>
+    o.i === "min" &&
+    Array.isArray(o.k) &&
+    o.k.length > 0 &&
+    o.k.length <= MAXK &&
+    o.k.every((c) => typeof c === "string" && komAt(c) >= 0),
+  /* What a link can carry: at most LINKMAX ticked rows. Without them it does not ask for "Bare de valgte", which would give the receiver an
+     empty table (issue #1301). The second is what the sender is told. A saved view stays in the browser and keeps them all. */
+  LINKMAX = 150,
+  forLink = (o) => {
+    const t = o.s?.ticked || [],
+      q = { ...o, s: { ...o.s } };
+    let say = "";
+    if (t.length > LINKMAX) {
+      delete q.s.ticked;
+      say = "Du har valgt " + nf(t.length) + " rader. En lenke kan ha " + LINKMAX + ", så den viser alle radene som passer med filtrene.";
+    }
+    if (q.s.only === "checked" && !q.s.ticked?.length) delete q.s.only;
+    return [q, say];
   };
 function viewNow(only) {
   const s = snapV(),
     o = { i: A.id, s: {} };
-  if (s.ticked.length > 150) s.ticked = [];
   for (const [k, v] of Object.entries(s)) {
-    if (only && !FKEYS.includes(k)) continue;
+    if (only && (!FKEYS.includes(k) || (k === "only" && v === "checked"))) continue;
     if (
       v == null ||
       v === "" ||
@@ -1026,6 +1079,7 @@ function viewNow(only) {
     if (A.sim) o.sim = store.sim;
     o.s.money = s.money;
   } else o.f = 1;
+  if (A.id === "min" && minAt) o.k = minAt.split(",");
   return o;
 }
 const filterW = () =>
@@ -1075,19 +1129,21 @@ async function copy(text, done) {
     a.select();
   }
 }
-async function share(o, name, words, n) {
-  const code = await pack64(o),
-    url = HOMEURL + "#" + code;
+async function share(o0, name, words, n) {
+  const [o, say] = forLink(o0),
+    code = await pack64(o),
+    url = HOMEURL + "#" + code,
+    where = surfN(o.i) + (kOk(o) ? ": " + nameOf(o.k) : "");
   await copy(
     [
-      name ? name + " (" + surfN(o.i) + ")" : surfN(o.i),
+      name ? name + " (" + where + ")" : where,
       words.length ? words.join("; ") : null,
-      n != null ? nf(n) + " rader i Forvaltningstvilling" : null,
+      n != null && o.s.only === o0.s.only && !say ? nf(n) + " rader i Forvaltningstvilling" : null,
       url,
     ]
       .filter(Boolean)
       .join("\n"),
-    "Kopiert. Lim den inn i Teams, Slack eller en e-post.",
+    (say ? say + " " : "") + "Kopiert. Lim den inn i Teams, Slack eller en e-post.",
   );
 }
 /* Put a view on. What the reader had is kept, so that it can be brought back. */
@@ -1119,6 +1175,7 @@ function putView(o, name, mine) {
       mine: o.sim.mine ? String(o.sim.mine) : null,
     };
   CTX = ctx0();
+  if (kOk(o) && o.k.length === 1) CTX.place = o.k[0];
   for (const k of WK4) {
     const v = store.s[id][k];
     if (v && (k !== "place" || komAt(v) >= 0) && (k !== "org" || orgAt(v) >= 0)) CTX[k] = v;
@@ -1138,14 +1195,21 @@ function putView(o, name, mine) {
   open.shared = 1;
   (async () => {
     if (id === "min") {
-      if (surf("min")?.codes && !store.lock) await putMany(places());
+      /* The kommune of the link, without touching the one the receiver has chosen: "Angre" brings that back */
+      if (kOk(o)) {
+        if (o.k.length > 1) await putMany(o.k);
+        else {
+          await putMin(o.k[0]);
+          minName();
+        }
+      } else if (surf("min")?.codes && !store.lock) await putMany(places());
       else await readyMin();
     }
     if (location.hash.slice(1) === id) open(id);
     else location.hash = id;
   })();
   toast(
-    mine ? "Du ser «" + name + "»." : "Du ser en visning noen har delt med deg.",
+    mine ? "Du ser «" + name + "»." : "Du ser en visning noen har delt med deg" + (kOk(o) ? ": " + nameOf(o.k) : "") + ".",
     ...(mine
       ? []
       : [
@@ -1165,11 +1229,19 @@ function putView(o, name, mine) {
       "button",
       {
         type: "button",
-        onclick: () => {
+        onclick: async () => {
           if (was) store.s[id] = was;
           else delete store.s[id];
           store.sim = sim;
-          open(id, !was);
+          if (kOk(o)) {
+            CTX = ctx0();
+            if (minAt !== (store.lock || "")) await putMin("");
+            if (store.lock) {
+              await putMin(store.lock);
+              minName();
+            } else await readyMin();
+          }
+          open(surf(id) ? id : "kommune", !was);
           toast("Du er tilbake der du var.");
         },
       },
@@ -1181,16 +1253,20 @@ async function route() {
   const h = location.hash.slice(1);
   if (h.startsWith("v-")) {
     try {
-      const o = await unpack64(h);
-      if (o.i === "borgerreisen") await lifeGate();
-      if (isImp(o.i || "")) await impGate(o.i);
+      const o = await viewGate(await unpack64(h));
       if (!A) open(o.i);
       putView(o);
     } catch {
       open("tvillingen");
       toast("Lenken til visningen virker ikke. Be om å få den på nytt.");
     }
+  } else if (h === "min" && !surf("min")) {
+    /* Min kommune is the reader's own choice; the address alone does not say which kommune (issue #1301) */
+    history.replaceState(null, "", "#kommune");
+    open("kommune");
+    toast("Velg en kommune, så ser du det som gjelder den.");
   } else {
+    if (h === EASY) await readyEasy();
     if (h === "borgerreisen") await lifeGate();
     if (isImp(h) && !(await impGate(h))) return void (location.hash = h.startsWith("sak-") && IMPROVE ? "forbedring" : "tvillingen");
     open(h);
@@ -1217,7 +1293,7 @@ function viewsMenu() {
       placeholder: "Lim inn lenken her",
       oninput: async (e) => {
         try {
-          const o = await unpack64(e.target.value);
+          const o = await viewGate(await unpack64(e.target.value));
           p.hidePopover();
           putView(o);
         } catch {
@@ -1336,7 +1412,7 @@ function shareMenu() {
       );
   p.replaceChildren(
     b("link", "Del visningen", "Filtre, kolonner, bilde og periode", () => share(viewNow(), "", filterW(), vis.length)),
-    b("filter", "Del bare filtrene", "Mottakeren beholder sine egne kolonner", () => share(viewNow(1), "", filterW(), vis.length)),
+    b("filter", "Del bare filtrene", "Mottakeren beholder sine egne kolonner", () => share(viewNow(1), "", filterW(), S.only === "checked" ? null : vis.length)),
     el("p", { class: "soft pad" }, "Lenken blir kopiert. Lim den inn i Teams, Slack eller en e-post."),
   );
 }
@@ -1410,6 +1486,15 @@ function sheet() {
         : V.some((c) => c.ki) || L.some((r) => r.ai)
           ? [["Det som er merket KI: " + kiWords(WHEN, MIXED)]]
           : []),
+      // Under the rows, after an empty line, so that a spreadsheet still reads the first line as the headings (issue #1322)
+      [],
+      ["Om filen"],
+      ["Flate", surfN(A.id) + ": " + A.title],
+      ["Adresse", HOMEURL + "#" + A.id],
+      ["Hentet", readOn(A.src) || "Vi mangler dato for når opplysningene ble hentet."],
+      ...chosen(L),
+      ["Kilder", A.src],
+      ...(V.some(tipOf) ? [[], ["Kolonnene"], ...V.filter(tipOf).map((c) => [headW(c, L), tipOf(c)])] : []),
     ]
       .map((l) => l.map(q).join(";"))
       .join("\r\n")
@@ -1946,7 +2031,7 @@ const fit = new ResizeObserver((E) => {
 const NAV = [
     ["Tvillingen", ["tvillingen"]],
     ["Borgerreisen", ["borgerreisen"]],
-    ["Lovverk", ["lover", "lovendringer", "stortinget", "forbedring", "feil", "prototyper", "lovlab"]],
+    ["Lovverk", ["lover", "lovendringer", "stortinget", "forbedring", "feil", "forenkling", "prototyper", "lovlab"]],
     ["Tjenester", ["tjenester", "skjemaer", "losninger"]],
     ["Forvaltningen", ["departement"]],
     ["Kommune", ["kommune"]],
@@ -1957,6 +2042,7 @@ const NAV = [
     lovendringer: "Endringer",
     stortinget: "I Stortinget",
     feil: "Feil",
+    forenkling: "Forenkle",
     lovlab: "Lovlab",
     tjenester: "Tjenester",
     skjemaer: "Skjemaer",

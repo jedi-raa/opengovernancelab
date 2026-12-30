@@ -241,6 +241,27 @@ def test_the_owners_own_address_stands_in_the_contact_window_and_nowhere_else(tm
         assert any("holds an e-mail address" in f for f in faults(elsewhere, text)), elsewhere
 
 
+def test_a_markdown_twin_is_read_as_its_page_is_and_lets_through_only_what_its_page_may(tmp_path: Path):
+    """The twins of /les/ (issue #1331): an address in one is refused, but in the twins of the pages that may quote an official text."""
+    own = privacy.OWN_ADDRESS["tvilling/index.html"]
+
+    def faults(where: str, text: str) -> list[str]:
+        path = tmp_path / where
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, "utf-8")
+        found = privacy.folder_faults(tmp_path)
+        path.unlink()
+        return found
+
+    for where in ("les/index.md", "les/kommune/0301.md", "les/departement/x.md", "les/tjenester.md", "les/mulige-feil.md"):
+        for text in ("Skriv til kari@example.org.", f"[{own}](mailto:{own})", "kari%40example.org"):
+            assert any("holds an e-mail address" in f for f in faults(where, text)), (where, text)
+    for where in ("les/dokument/law-2005-06-17-64.md", "les/tjeneste/x.md", "les/skjemaer/974760673.md", "les/utdaterte-henvisninger-forskrifter-2.md", "les/rapportering.md"):
+        assert privacy.place_of(where) in privacy.ADDRESSES, where
+        assert faults(where, "Søknaden sendes til postmottak@example.no.") == [], where
+    assert any("national id" in f for f in faults("les/dokument/law-1.md", synthetic_id())), "a twin is read for national ids too"
+
+
 def test_a_large_folder_is_read_whole_by_several_processes(tmp_path: Path, monkeypatch):
     for n in range(80):
         (tmp_path / f"{n}.json").write_text('{"first_name": "x"}' if n in (3, 70) else '{"id": 1}', "utf-8")

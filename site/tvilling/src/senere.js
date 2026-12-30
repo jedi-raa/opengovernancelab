@@ -76,6 +76,7 @@ const IMPWAY = {
     lovendringer: 1,
     stortinget: 1,
     feil: 1,
+    forenkling: 1,
     lovlab: 1,
     tjenester: 2,
     skjemaer: 2,

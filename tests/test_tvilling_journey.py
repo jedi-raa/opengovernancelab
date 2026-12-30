@@ -194,7 +194,8 @@ console.log(JSON.stringify([at({}), at({other: 15}), at({other: 31}), at({other:
     assert plain["pleie"] == ["ja", "100 % pleiepenger"] and part["pleie"] == ["ja", "60 % pleiepenger"]
     assert much["pleie"][0] == "nei", "less than 20 per cent is not paid"
     assert night["pleie"] == ["ja", "100 % pleiepenger"], "the night makes an exception from the hours"
-    assert grown["pleie"][0] == grown["forh"][0] == "nei" and grown["omsorg"][0] == "vurder"
+    assert grown["pleie"][0] == "vurder", "section 9-10, third paragraph: a person must see whether the age limit holds"
+    assert grown["forh"][0] == "nei" and grown["omsorg"][0] == "vurder"
     assert plain["koord"] == ["ja", "Én barnekoordinator og én plan"]
     assert grown["koord"] == ["ja", "Én koordinator og én plan. Barnekoordinatoren gjelder til 18 år"], "only the child's own coordinator ends at 18"
     assert plain["omsorg"][1].startswith("20 dager") and alone["omsorg"][1].startswith("50 dager") and unsure["omsorg"][1].startswith("10 dager")
@@ -202,6 +203,23 @@ console.log(JSON.stringify([at({}), at({other: 15}), at({other: 31}), at({other:
     assert unsent["pleie"][0] == "vurder" and teen["omsorg"][0] == "nei" and alone_wish["koord"][0] == "nei"
     assert plain["hjelp"][0] == "vurder", "what must be judged is never said to be met"
     assert "Barnet er tenkt, og ingenting blir sendt eller lagret." in code and "localStorage" not in code
+
+
+def test_pleiepenger_at_18_quotes_the_paragraph_that_lifts_the_age_limit():
+    """Issue #1396. The words are folketrygdloven § 9-10, third paragraph, in Lovdata's pack gjeldende-lover, read on 30 December 2026."""
+    third = ("Til et medlem som har omsorg for en person med utviklingshemming som har behov for kontinuerlig tilsyn og pleie på grunn av "
+             "en livstruende eller annen svært alvorlig sykdom eller skade, ytes det pleiepenger uten hensyn til aldersgrensen på 18 år.")
+    code = (SRC / "liv-sykt.js").read_text("utf-8")
+    program = _part("liv-full.js", "const ruleOf", "const FULL") + code[code.index("const FTRL"): code.index("FULL.syktbarn =")] + """
+const at = (o) => sykRules({...SYK0, sent: true, last: true, two: false, ...o})[0];
+console.log(JSON.stringify([at({age: 17}), at({age: 18}), at({age: 18, care: false})]));"""
+    child, grown, no_care = _run(program)
+    assert [child["fit"], grown["fit"], no_care["fit"]] == ["ja", "vurder", "nei"]
+    assert child["cond"][0] == {"ok": True, "w": "Barnet er under 18 år", "l": "l1997-02-28-19", "p": "9-10"}
+    age = grown["cond"][0]
+    assert (age["ok"], age["l"], age["p"]) == (None, "l1997-02-28-19", "9-10") and "(tredje ledd)" in age["w"]
+    quoted = re.findall(r"«([^»]+)»", age["w"])
+    assert len(quoted) == 2 and all(q in third for q in quoted)
 
 
 def test_borgerreisen_is_one_table_with_what_two_boards_had():
@@ -319,7 +337,33 @@ console.log(JSON.stringify([at({}), at({way: "selv", debt: false}), at({way: "us
     assert child["uskifte"] == child["omstill"] == "nei" and child["skatt"] == "vurder" and alone["skatt"] == "ja", "a spouse may look for 60 days without a paper (section 92)"
     assert late["attest"] == "vurder" and alone["bolig"] == "vurder" and given["bolig"] == "ja", "the home waits for the court's paper"
     assert young["omstill"] == young["barn"] == "ja" and unsure["omstill"] == "vurder" and first["omstill"] == "nei"
-    assert early == ["10", "117"] and later == ["117", "102"]
+    assert early == ["12", "12", "22-13", "117"] and later == ["12", "22-13", "117", "102"]
+
+
+def test_a_death_names_every_time_limit_and_that_uskifte_takes_over_the_debts():
+    """Issue 1390: gravplassloven § 12, folketrygdloven § 22-13 and arveloven §§ 18, 20 and 35, read in Lovdata's open pack."""
+    code = (SRC / "liv-dod.js").read_text("utf-8")
+    program = _part("liv-full.js", "const ruleOf", "const FULL") + 'const FTRL = "f";' + code[code.index("const ARV"): code.index("FULL.dod =")] + """
+const by = (o) => Object.fromEntries(dodRules({...DOD0, ...o}).map((r) => [r.id, r]));
+console.log(JSON.stringify([dodDays({...DOD0, day: 2}), dodDays({...DOD0, day: 14, way: "uskifte", debt: false}), dodDays({...DOD0, day: 200}),
+  by({way: "uskifte", debt: false}), by({who: "samboer", way: "uskifte", debt: false}), by({way: "uskifte", debt: true}), by({way: "retten", debt: false})]));"""
+    early, fortnight, half, kept, cohab, known, court = _run(program)
+    burial, urn, aid = early[0], early[1], early[2]
+    assert burial[0] == "Begravelse eller kremasjon" and (burial[3], burial[4], burial[6]) == ("l1996-06-07-32", "12", "10") and "10 virkedager" in burial[2]
+    assert urn[4] == "12" and "6 måneder" in urn[2] and (aid[3], aid[4]) == ("f", "22-13") and "gravferdsstønad" in aid[0]
+    assert fortnight[0][2] == "Fristen er i disse dager", "ten working days have run out or nearly so at day 14"
+    assert [d[4] for d in fortnight][-1] == "102", "the creditors' six weeks hold for uskifte too"
+    assert [d[4] for d in half] == ["117"], "the six months are over"
+    assert kept["proklama"]["fit"] == "ja" and kept["proklama"]["cond"][0]["p"] == "20" and cohab["proklama"]["cond"][0]["p"] == "35"
+    assert known["proklama"]["fit"] == "nei" and court["proklama"]["fit"] == "nei"
+    debt = [c for c in kept["uskifte"]["cond"] if "gjelden" in c["w"]]
+    assert debt and debt[0]["p"] == "20" and debt[0]["ok"] is True
+    assert [c["p"] for c in cohab["uskifte"]["cond"] if "gjelden" in c["w"]] == ["35"]
+    assert any(c["p"] == "18" and c["ok"] is None for c in kept["uskifte"]["cond"]), "one's own debts can take the right away; a person must judge it"
+    assert kept["uskifte"]["gives"] == "Du beholder felleseiet, og deler senere"
+    page = code[code.index("FULL.dod ="):]
+    assert "Vi passer på dagene" not in page and "Begravelsen har en frist. Resten kan vente litt." in page
+    assert 's.way === "selv" || s.way === "uskifte"\n        ? pick(\n            "Vet dere hvor stor gjelden er?"' in page, "the debt is asked about for uskifte too"
 
 
 def test_aids_follow_the_ages_the_law_sets():

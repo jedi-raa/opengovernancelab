@@ -125,6 +125,7 @@ function tellFix(id, lev) {
     go = el("div", { class: "racts" }, el("button", { type: "button", class: "rgo2", onclick: () => protoOpen(i) }, "Prøv prototypen"));
   if (id[0] === "w")
     return [
+      helpNow(e.id),
       el("p", { class: "big" }, f[1]),
       chainB(i, "w"),
       go,
@@ -139,6 +140,7 @@ function tellFix(id, lev) {
       kib("KI har laget prototypen. Den sender ikke noe, og den bruker ingen personopplysninger.", LDAY),
     ];
   return [
+    helpNow(e.id),
     el("p", { class: "big" }, f[1]),
     beforeAfter(i),
     chainB(i, "a"),

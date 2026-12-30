@@ -553,24 +553,25 @@ function subRail() {
   B2.hidden = !B2.children.length;
 }
 function deptCard() {
-  const d = A.dept,
-    m = d.m;
+  const m = A.dept.m;
+  return [el("h2", {}, m.n), ...deptRoles(m), ...deptFacts(m)];
+}
+/* What Riksrevisjonen has pointed out, every report, and what the money goes to: in the rail of a ministry from the start, and in its card (issue #1312) */
+function deptFacts(m) {
   return [
-    el("h2", {}, m.n),
-    ...deptRoles(m),
     m.a.length ? el("h3", {}, "Dette har Riksrevisjonen pekt på") : null,
     m.a.length
       ? el(
           "ul",
           {},
-          m.a.slice(0, 5).map((a) => el("li", {}, out(a[1], a[0]))),
+          m.a.map((a) => el("li", {}, out(a[1], a[0]))),
         )
       : null,
     el("h3", {}, "Hva pengene går til"),
     el(
       "ul",
       {},
-      m.g
+      [...m.g]
         .sort((a, b) => b[2] - a[2])
         .filter((x) => x[2])
         .map((x) =>
@@ -618,8 +619,8 @@ const MK = ["Tall", "Tjeneste", "Egen forskrift", "Lov og forskrift", "Utsikt", 
     "Bydeler og grunnkretser",
   ],
   MSET = {
-    "": ["Slags", "Tema", "Hos kommunen", "Midten", "Skiller seg ut", "Endres neste gang", "KI spør"],
-    0: ["Tema", "Hos kommunen", "Midten", "Landet", "Avvik fra midten", "Skiller seg ut", "Endring over tid", "KI spør"],
+    "": ["Slags", "Tema", "Hos kommunen", "År", "Midten", "Skiller seg ut", "Endres neste gang", "KI spør"],
+    0: ["Tema", "Hos kommunen", "År", "Midten", "Landet", "Avvik fra midten", "Skiller seg ut", "Endring over tid", "KI spør"],
     1: ["Tema", "Hos kommunen", "Regler", "Viktigste lov", "Endres neste gang", "Klage til", "Tilsyn", "Hvem er den for"],
     2: ["Tema", "Kunngjort", "Bygger på"],
     3: ["Tema", "Hos kommunen", "Egne forskrifter", "Tjenester bak", "Mulige plikter", "Endres neste gang", "Sist endret", "Departement"],

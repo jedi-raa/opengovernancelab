@@ -27,7 +27,8 @@ const exploreView = (() => {
   const $ = id => document.getElementById("xp-" + id);
   // An act's id names its kind, its date and its number: forskrift:2026-12-15-2813.
   const actOf = id => { const m = /^(law|forskrift):(\d{4}-\d{2}-\d{2})-(\d+)$/.exec(id || ""); return m ? { act: id, kind: m[1], date: m[2], no: m[3] } : { act: id }; };
-  const actName = a => (a.date ? TYPE[a.kind].toLowerCase() + " " + day(a.date) + " nr. " + a.no : a.act || "");
+  // An act with no number in Lovdata's packs has an id that ends in "-0": it is named by its date only, never "nr. 0" (issue #1336).
+  const actName = a => (a.date ? TYPE[a.kind].toLowerCase() + " " + day(a.date) + (Number(a.no) > 0 ? " nr. " + Number(a.no) : "") : a.act || "");
   const hrefOf = a => String(a.act || "").replace(/^law:/, "lov/").replace(/^forskrift:/, "forskrift/");
   const seeIn = (id, words) => el("button", { type: "button", class: "lnk", "data-go": id }, words);
 
@@ -337,5 +338,5 @@ const exploreView = (() => {
     document.documentElement.style.overflow = "";
     if (pageTitle) document.title = pageTitle;
   }
-  return { open, close, basisOf, seeIn, window: modal };
+  return { open, close, basisOf, seeIn, window: modal, actName: id => actName(actOf(id)) };
 })();

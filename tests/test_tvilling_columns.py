@@ -14,7 +14,8 @@ from node_script import run_node
 SRC = Path(__file__).resolve().parents[1] / "site" / "tvilling" / "src"
 # file: the headings whose column AI filled ("ki") or a program found ("pr"), as they stand in the code, and how many times.
 AI = {
-    "borger.js": {'"Valgt av"': 1, '"Byrde for én"': 1, '"Byrde i året"': 1, '"Livsfase"': 1, '"Lite fornøyd med livet"': 1},
+    "krav.js": {'"Hvor fast er kravet?"': 1, '"Hva som er annerledes"': 1},
+    "borger.js": {'"Lite fornøyd med livet"': 1, '"Feil funnet av KI"': 1},
     "flater.js": {'bY("Kroner i {Y}")': 1, '"Tjenester"': 1},
     "temaer.js": {'"Mulige plikter for kommuner"': 2, '"Største brukergruppe"': 2, '"Brukere til 2040"': 2, '"Området koster"': 1, '"Regnskapsområde"': 1, '"Tjenester på nettsiden"': 1, "s": 1},
     "samme-tid.js": {'"Tema"': 1, '"Tjenester bak"': 1, '"Mulige plikter"': 1, '"KI spør"': 1},
@@ -26,12 +27,15 @@ AI = {
 }
 # AI's own words and scores on a surface that is AI's: under the table they have the model and the day of that surface, not those of the whole page.
 OWN = {
+    # Issue #1399: the counts the burden is made of, the hours and the proposal stood without a mark beside sums that had one.
+    "borger.js": {f'"{h}"': 1 for h in ("Livsfase", "Valgt av", "Byrde for én", "Forslaget", "Skjemaer", "Organer", "Oppgis på nytt", "Sjekkes dobbelt", "Byrde i året", "Timer i året", "Koordineringer",
+                                        "Skjemaer i året", "Overleveringer i året", "Dobbeltsjekk i året", "Tjenester", "Lover og forskrifter")},
     "forbedring.js": {'"Steg i året"': 1, '"Vekt"': 1},
     "forbedring-sak.js": {'"Hvordan den henger sammen"': 1},
     "strommer.js": {'"Hva saken er"': 1},
 }
 FOUND = {"flater.js": {'"Departement"': 1}, "strommer.js": {'"Kan angå kommuner"': 1}, "temaer.js": {'"Mulige plikter for kommuner"': 2}, "samme-tid.js": {'"Mulige plikter"': 1},
-         "rader.js": {'"Endrer"': 1, '"Kan angå kommuner"': 1}, "hvem-hvor.js": {'"Brukergrupper"': 1}}
+         "rader.js": {'"Endrer"': 1, '"Kan angå kommuner"': 1}, "hvem-hvor.js": {'"Brukergrupper"': 1}, "forenkling.js": {'"Hva er funnet"': 1, '"Tegn på samme regel"': 1}}
 
 
 def _code(name: str) -> str:
@@ -89,9 +93,8 @@ YEARS = {
         '" årsverk i stat, fylker og kommuner i 2025. All administrasjon koster "',
         # where the occupations are from, and which years
         '"SSB tabell 11418 og 09174, 2023–2025. Kronene per yrke er vårt regnestykke: lønnskostnaden i staten og i kommunene er delt på yrkene etter årsverk og gjennomsnittslønn. SSB holder tilbake små yrker, så årsverkene er litt for få. SSB merker de siste årene i 09174 som foreløpige. KI har sortert yrkene i grupper."',
-        # when AI wrote it, and the name of a source with its address
-        '"29. desember 2026"', '"Statsbudsjettet 2027"',
-        '"https://www.stortinget.no/no/Saker-og-publikasjoner/Vedtak/Vedtak/Sak/?did=40037588&p=200447"',
+        # when AI wrote it (each ministry's decision in Stortinget comes from the data: issue #1310)
+        '"29. desember 2026"',
     },
     # Statistics Norway's population: registered in 2026, projected after it
     "temaer.js": {
@@ -100,6 +103,13 @@ YEARS = {
         '"Endringen i den samme gruppen fram til 2040, hvis hver alder bruker tjenesten som i dag. SSBs framskriving."',
         '"Den største gruppen som bruker en tjeneste loven regulerer, i 2026. SSBs brukertall, og bare for noen store tjenester. Samme person kan være talt flere '
         'ganger på sykehus. KI har koblet lovene til tjenestene."',
+    },
+    "krav.js": {
+        # the acts are read from this year on (docs/contract), the day AI wrote the rows, and the editions of the ministry's table that could not be fetched
+        '"30. desember 2026"',
+        '"Krav i lov, forskrift og rundskriv, rapportering til staten, og det som er endret siden 2024."',
+        '"Tabellen viser alle krav Stortinget har endret siden 2024, de nyeste først. Trykk på en stolpe i bildet for å se kravene bak den."',
+        '"Tabellene for 2025 og 2026 er ikke med, fordi vi ikke har fått hentet dem."',
     },
     "start.js": set(), "detaljer.js": set(), "bildet.js": set(), "grunn.js": set(),
     "kart-tall.js": {
@@ -167,6 +177,7 @@ YEARS = {
     "flere-bilder.js": {f'"{number}"' for number in (
         "2005-06-17-64", "2023-06-09-30", "2003-07-04-84", "2024-03-08-9", "2021-06-18-97", "2011-06-24-30", "1999-07-02-63", "1999-07-02-61", "1999-07-02-62")},
     "kart-filter.js": set(),
+    "forenkling.js": {'"29. desember 2026"'},   # when AI wrote the proposals
     "sprak.js": {'" (Claude Opus 5.6, December 2026). Not validated, and some texts are still in Norwegian. The Norwegian text applies."'},   # when AI translated the page
     # the same column names, and the day AI wrote the questions
     "sporsmal.js": {
@@ -543,7 +554,7 @@ def test_the_marks_get_their_models_and_dates_from_the_data():
     read, years, surfaces = (start.index(what) for what in ('[WHEN, MIXED] = madeBy("data.json services", WHEN, MIXED);', "[QS, GMAP, ASET, ASRT].forEach(fillYears);", "U = surfaces()"))
     assert start.index("ABOUT = await aboutFile; if (ABOUT?.law_read_to) setToday(ABOUT.law_read_to);") < read < years < surfaces, "the day, the marks and the years are there before the first surface"
     asked = {part for path in SRC.glob("*.js") for part in re.findall(r'madeBy\( ?"([^"]+)"', _code(path.name))}
-    assert asked == {"data.json services", "six.json feil", "six.json lab.laws", "six.json sim.assumptions", "six.json sol", "win.json tj.app", "lag-kabel.json links", "kom.json duty", "data.json occupations"}
+    assert asked == {"data.json services", "six.json feil", "six.json lab.laws", "six.json sim.assumptions", "six.json sol", "win.json tj.app", "lag-kabel.json links", "kom.json duty", "data.json occupations", "krav.json ", "forenkling.json proposals", "forenkling.json signs"}
     if not shutil.which("node"):
         pytest.skip("no node")
     source = (SRC / "forslag.js").read_text("utf-8")
@@ -602,10 +613,12 @@ def test_a_file_that_did_not_come_is_said():
 
 # How many times each part says in words, where it stands, that AI made something. One that goes is a mark that is lost.
 SAID = {
+    "krav.js": 2,
     "forbedring-sak.js": 1,
     "detaljer.js": 3,
     "flere-bilder.js": 5,
     "flere-valg.js": 3,
+    "forenkling.js": 1,   # one function that makes the mark over the analysis and over the proposal
     "forslag.js": 4,
     "kommune.js": 12,
     "om.js": 3,
@@ -800,12 +813,14 @@ def test_an_old_rule_without_a_day_of_change_is_counted_and_one_that_waits_is_no
     docs = [["", 1, 0, None, "1982-04-23-777"], ["", 1, 0, None, "2020-01-01-1"], ["", 0, 0, None, "2025-06-20-81"]]
     begins = _upto("roller.js", "const bornOf =", "  longW =").rstrip().rstrip(",")
     said = _run(f"const DATA = {{ docs: {json.dumps(docs)}, coming: [[null, 2, '', ['starts']], [50, 1, '', ['starts']], [null, 0, '', ['change']]] }},\n"
-                 "  num = (x) => Date.parse(x) / 864e5, OLD = num('1997-01-01');\n" + begins + ";\n"
+                 "  num = (x) => Date.parse(x) / 864e5, OLD = num('1997-01-01'), TODAY = 30;\n" + begins + ";\n"
                  "console.log(JSON.stringify([[{ i: 0, changed: null }, { i: 0, changed: OLD + 9 }, { i: 1, changed: null }, { changed: null }].map(unchanged30),"
                  " [0, 1, 2].map((i) => begun(40)({ i })), begun(60)({ i: 1 })]))")
     assert said == [[True, False, False, False], [True, False, False], True]
-    for name, times in (("flater.js", 1), ("rader.js", 1), ("strommer.js", 2)):
-        assert _code(name).count("unchanged30") == times and "< OLD" not in _code(name), name
+    # One shared rule in every place, and no own "< OLD": since #1307 the hypotheses go by isOld and oldNone in flater.js, built on unchanged30
+    assert _code("flater.js").count("unchanged30") == 2
+    for name in ("flater.js", "rader.js", "strommer.js"):
+        assert "< OLD" not in _code(name) and ("unchanged30" in _code(name) or "isOld" in _code(name)), name
 
 
 def test_the_choices_in_sim_norge_say_when_they_change_and_can_be_put_back():
@@ -825,3 +840,12 @@ def test_the_choices_in_sim_norge_say_when_they_change_and_can_be_put_back():
 def test_a_problem_is_marked_as_here_only_in_a_year_that_has_it():
     code = _code("flere-bilder.js")
     assert "j >= yi && v > least" in code and 'o.from <= yi ? ["Nå"' in code
+
+
+def test_no_column_on_borgerreisen_shows_what_ai_counted_or_wrote_without_its_mark():
+    """Issue #1399: a new column made of AI's count is caught here also when nobody writes it in the lists above."""
+    made = re.compile(r"\b(?:one|all|yr|burden|handOvers|fixAt)\(|\bev\(r\)")
+    cols = _code("borger.js")
+    cols = cols[cols.index(" cols: ["): cols.index(" sort: 6")]
+    found = [(name, said) for name, said in _columns(cols) if made.search(said)]
+    assert len(found) >= 14 and [name for name, said in found if not re.search(r"\bki: [12]\b", said)] == []

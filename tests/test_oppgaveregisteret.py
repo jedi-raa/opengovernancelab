@@ -298,6 +298,10 @@ def test_a_title_that_names_another_law_than_the_code_is_marked_and_the_target_i
     assert title_names_another_document("Statistikkloven", "Lov om folkeregistrering (folkeregisterloven)") is True
     assert title_names_another_document("Lov om folkeregistrering", "Lov om folkeregistrering (folkeregisterloven)") is False
     assert title_names_another_document(None, "Lov om noe") is None and title_names_another_document("Lov om", "Lov om noe") is None
+    # The short title counts, and an accent is read as the letter without it (issue #1013): the register's own words for forms EW and 16GP.
+    assert title_names_another_document("Salærforskriften", "Forskrift om salær fra det offentlige til advokater m.v. Salærforskriften") is False
+    assert title_names_another_document("Fôrvareforskriften", "Forskrift om fôrvarer Forvareforskriften – forforskriften") is False
+    assert title_names_another_document("Lov om matproduksjon og mattrygghet mv. (matloven)", "Lov om behandling av personopplysninger (personopplysningsloven) Personopplysningsloven") is True
 
 
 def test_links_from_a_source_without_titles_are_not_compared():

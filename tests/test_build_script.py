@@ -248,15 +248,28 @@ def _recorded(tmp_path, fails: str = "", packs: bool = True, python_code: str | 
     return run, calls.read_text("utf-8").splitlines()
 
 
+# A stand-in waits for a line another command writes in $CALLS, and for no fixed time (issue #1186). After 20 seconds it goes
+# on, and so does every later wait, so that a script which runs the two one after the other fails the test and does not hang.
+AWAIT = """await() {
+  local until=$((SECONDS + 20))
+  while [ ! -e "$CALLS.gave-up" ] && ! grep -qxF "$1" "$CALLS"; do
+    if [ "$SECONDS" -ge "$until" ]; then : > "$CALLS.gave-up"; else sleep 0.05; fi
+  done
+}
+"""
+
+
 needs_bash = pytest.mark.skipif(shutil.which("bash") is None or shutil.which("sha256sum") is None, reason="needs bash and sha256sum")
 
 
 @needs_bash
 def test_the_sources_are_asked_while_the_law_graph_is_made_and_all_are_there_before_the_build(tmp_path):
-    run, calls = _recorded(tmp_path)
+    held = ("stortinget law-cases", "oppgaveregisteret forms", "ssb_pxweb population", "helsedirektoratet commentaries")
+    waits = AWAIT + 'case "$what" in\n  ' + "|".join(f'"{what}"' for what in held) + ') await "start build_corpus_graph.py" ;;\nesac\n'   # they end after the graph has begun, however slow the machine is
+    run, calls = _recorded(tmp_path, python_code=RECORDING_PYTHON.replace('case "$2" in', waits + 'case "$2" in', 1))
     assert run.returncode == 7, run.stderr  # it came as far as the build
     graph = calls.index("start build_corpus_graph.py")
-    for first in ("stortinget law-cases", "oppgaveregisteret forms", "ssb_pxweb population", "helsedirektoratet commentaries"):
+    for first in held:
         assert calls.index(f"start {first}") < calls.index(f"end {first}") and calls.index(f"end {first}") > graph, first
     build = calls.index("start ogl_publish build")
     for what in ASKED:
@@ -617,15 +630,6 @@ BESIDE = {"run_asserted.py": "The legal bases of the forms and of the duties in 
 FAILS_BESIDE = RECORDING_PYTHON.replace('case "$2" in', 'if [ "$what" = "$FAILS" ]; then echo "a stand-in failure of $what"; exit 2; fi\ncase "$2" in', 1)
 
 
-# A stand-in waits for a line another command writes in $CALLS, and for no fixed time (issue #1186). After 20 seconds it goes
-# on, and so does every later wait, so that a script which runs the two one after the other fails the test and does not hang.
-AWAIT = """await() {
-  local until=$((SECONDS + 20))
-  while [ ! -e "$CALLS.gave-up" ] && ! grep -qxF "$1" "$CALLS"; do
-    if [ "$SECONDS" -ge "$until" ]; then : > "$CALLS.gave-up"; else sleep 0.05; fi
-  done
-}
-"""
 MADE_BESIDE = ("lovtidend repeals", "lovtidend origin", "lovtidend changes", "lovtidend in-force", "lovtidend local", "lexifina check")
 
 

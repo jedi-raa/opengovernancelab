@@ -196,3 +196,11 @@ def test_a_range_is_said_as_a_range_and_a_law_without_text_says_so():
     assert "Vi har ikke teksten" in said(2, 0, 100) and "Endret 1 gang i perioden. Teksten vi har målt, er 50 % lengre." in said(0, 0, 4500) and "Vi fant ingen endring i perioden." in said(0, 0, 100) and "Åpne loven" in said(0, 0, 100) and "Opphevet 10. september 2014." in said(1, 0, 2000)
     unsure = {**DATA, "laws": [[*DATA["laws"][2], "2008-06-13"]]}
     assert "Opphevet ved vedtak av 13. juni 2008. Vi vet ikke sikkert" in text(render("(d => { const m = lawStack.read(d); return el('div', {}, lawStack.sayLaw(m, m.laws[0], 0, 100)); })", {"__args": [unsure]}))
+
+
+@needs_node
+def test_a_law_with_no_title_and_no_number_in_the_packs_is_named_by_its_date_only():
+    """The parser ends the id of a law that has no number in Lovdata's packs in "-0" (issue #1336): the page never writes "nr. 0"."""
+    laws = [[law_id, None, -7000, None, None] for law_id in ("law:1967-02-10-0", "law:1967-02-10", "law:1980-06-13-24")]
+    named = json.loads(text(render("(d => el('p', {}, JSON.stringify(lawStack.read(d).laws.map(l => l.name))))", {"__args": [{**DATA, "laws": laws}]})))
+    assert named == ["Lov 10. februar 1967", "Lov 10. februar 1967", "Lov 13. juni 1980 nr. 24"]

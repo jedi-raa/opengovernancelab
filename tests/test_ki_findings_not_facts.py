@@ -26,14 +26,15 @@ def _box(case: str) -> list:
         pytest.skip("no node")
     code = _file("forslag.js")
     suggest = code[code.index("function suggest(one) {"): code.index("// The choices at left")]
+    rests = code[code.index("function restsOn(L) {"): code.index("function next() {")]
     is_ki = re.search(r"^  isKI = .*?;$", code, re.M).group(0).strip()
     program = (
         "const el = (t, a, ...k) => ({ t, c: (a && a.class) || '', k: k.flat(9).filter((x) => x != null && x !== false) }),\n"
         "  kib = (...w) => ({ t: 'kib', c: '', k: [], w }), out = (u, w) => ({ t: 'a', c: '', k: [w] }), nf = String, S = { focus: new Set() },\n"
         "  dlg = { replaceChildren(...k) { this.k = k; }, showModal() {}, close() {} }, $ = (id) => (id === 'dlg' ? dlg : { scrollIntoView() {} }),\n"
-        "  actOf = () => [], follow = () => {};\n"
+        "  actOf = () => [], follow = () => {}, langOf = () => null;\n"
         "const " + is_ki.removesuffix(";") + ";\n"
-        + case + "\nconst acts = () => ACTS;\n" + suggest + "\nsuggest();\nconsole.log(JSON.stringify(dlg.k));"
+        + case + "\nconst acts = () => ACTS;\n" + rests + suggest + "\nsuggest();\nconsole.log(JSON.stringify(dlg.k));"
     )
     done = run_node(program, timeout=30)
     assert done.returncode == 0, done.stderr[-800:]

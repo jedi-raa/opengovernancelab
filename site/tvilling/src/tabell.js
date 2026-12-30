@@ -636,6 +636,7 @@ function table() {
               r.name,
             ),
           ),
+          r.nb && !EN ? el("small", { class: "nbt" }, kim(), r.nb, el("span", {}, r.nbm)) : null,
         ),
         I.map((i) => cell(A.cols[i], r, i === S.sort ? top : 0)),
         el("td", { class: "fil" }),
@@ -735,6 +736,7 @@ function table() {
           el(
             "div",
             { class: "empty" },
+            helpFor(S.q),
             el("b", {}, "Ingen rader passer med filtrene"),
             ...(S.q
               ? [A.rows.filter(finder(S.q)).length].filter(Boolean).map((n) =>

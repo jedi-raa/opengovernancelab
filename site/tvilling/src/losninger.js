@@ -351,8 +351,13 @@ function addForms() {
     if (t) t.by = f.by;
   });
   X.rows.push(...F.map((x) => ({ ...x, kind: 0, area2: "Skjemaer" })));
-  T.rows.push(...F.filter((f) => !f.in));
+  const out = F.filter((f) => !f.in);
+  T.rows.push(...out);
+  // The count of forms on the front page is short of these, and its caveat says so (issue #1308)
+  if (out.length && T.src && !T.src.includes(" ikke som skjemaer.")) T.src += " " + formsOutWords(out.length, F.length);
 }
+const formsOutWords = (n, all) =>
+  nf(n) + " av " + nf(all) + " skjemaer bygger ikke på en lov eller forskrift i dataene våre. De står i tabellen som løsninger, ikke som skjemaer.";
 /* The window for a solution the state has, one of Digdir's common ones, or a prototype of an event */
 function solWin(o, Z) {
   const e = o.sol.ref === "liv" ? EVF.e.find((x) => x.id === o.sol.v) : null,

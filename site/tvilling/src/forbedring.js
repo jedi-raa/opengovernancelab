@@ -181,9 +181,9 @@ function impRows() {
   }
   for (const [u, way] of Object.entries(IMPWAY)) {
     const s = surf(u);
-    if (!s || /^(feil|lovlab|stortinget|min|borgerreisen)$/.test(u)) continue;
+    if (!s || /^(feil|lovlab|stortinget|min|borgerreisen|forenkling)$/.test(u)) continue;
     for (const a of s.actions || []) {
-      if (/^(nyttar|proto|vokser|eldre|b-.*)$/.test(a.id)) continue; // worth knowing, but nothing one can make better
+      if (/^(nyttar|gamle|proto|vokser|eldre|b-.*)$/.test(a.id)) continue; // worth knowing, but nothing one can make better
       const L = a.idea ? [] : s.rows.filter(a.rows);
       if (!a.idea && !L.length && a.id !== "drift" && a.id !== "stotte") continue;
       put("ide", {

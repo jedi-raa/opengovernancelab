@@ -84,6 +84,23 @@ const F0 = (w, go) => {
   $("foc").replaceChildren(el("span", {}, w), el("button", { type: "button", class: "btn", onclick: go }, "Vis alt igjen"));
 };
 const arrived = () => !playing && (S.t >= S.to || (A.id !== "tvillingen" && S.t === nowT())) && (!A.notime || !!A.clk);
+/* What a sentence by KI rests on: each fact in words, with its figure and its source, one press away. L: [[statement, publisher, title, address]] */
+function restsOn(L) {
+  return L?.length
+    ? el(
+        "details",
+        { class: "rests" },
+        el("summary", {}, "Bygger på " + nf(L.length) + (L.length === 1 ? " opplysning" : " opplysninger")),
+        el(
+          "ul",
+          {},
+          L.map(([said, who, title, at]) =>
+            el("li", {}, el("span", { lang: langOf(said) }, said), " ", out(at, title.startsWith(who) ? title : who + ": " + title)),
+          ),
+        ),
+      )
+    : null;
+}
 function next() {
   const on = arrived();
   if ($("app").classList.contains("arr") === on) return;
@@ -98,7 +115,7 @@ function act() {
   $("hva").hidden = !on || !L.length;
   $("hvan").textContent = innerWidth < 761 ? "Hva nå?" : "Hva nå? " + L.length + " forslag fra KI";
   $("act").replaceChildren(
-    el("div", { class: "aih" }, kib(), el("h2", {}, on ? "Hva nå? KI foreslår" : "KI-hypoteser")),
+    el("div", { class: "aih" }, kib(null, L[0]?.when), el("h2", {}, on ? "Hva nå? KI foreslår" : "KI-hypoteser")),
     ...(on ? [el("p", { class: "soft" }, "Dette tror KI er verdt å undersøke. Du bestemmer.")] : []),
     ...(me
       ? [
@@ -180,7 +197,7 @@ function suggest(one) {
   say2();
   const tick = acts().some((a) => !a.idea);
   $("dlg").replaceChildren(
-    el("div", { class: "aih" }, kib(), el("h2", {}, "KI-hypoteser")),
+    el("div", { class: "aih" }, kib(null, picks[0]?.[0].when), el("h2", {}, "KI-hypoteser")),
     el(
       "p",
       { class: "soft" },
@@ -209,7 +226,7 @@ function suggest(one) {
                   {},
                   a.fact(L),
                   " ",
-                  a.src ? out(a.src[1], a.src[0]) : a.model ? null : el("span", { class: "soft" }, "Talt i dataene på siden."),
+                  a.src ? (typeof a.src === "function" ? a.src() : out(a.src[1], a.src[0])) : a.model ? null : el("span", { class: "soft" }, "Talt i dataene på siden."),
                 ),
               )
             : null,
@@ -229,8 +246,11 @@ function suggest(one) {
               ),
               el("h3", {}, mine ? "Hva KI har funnet" : "Hvorfor det betyr noe"),
             ),
-            mine ? [el("p", {}, a.fact(L), " ", el("span", { class: "soft" }, "Ikke validert.")), el("h3", {}, "Hvorfor det betyr noe")] : null,
+            mine
+              ? [el("p", {}, a.fact(L), " ", el("span", { class: "soft" }, "Ikke validert.")), el("h3", {}, "Hvorfor det betyr noe")]
+              : null,
             el("p", {}, a.read),
+            restsOn(a.on),
             a.alts
               ? [
                   el("h3", {}, "Alternativer"),

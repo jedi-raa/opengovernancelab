@@ -378,10 +378,13 @@ function open(id, clean) {
   $("abt").textContent = A.about;
   $("abt").hidden = !A.about;
   $("lead").hidden = !A.lead;
+  $("dfa").hidden = !A.dept?.m;
+  $("dfa").replaceChildren(...(A.dept?.m ? deptFacts(A.dept.m) : []));
   if (A.lead)
     $("lead").replaceChildren(
       kib("KI har lest budsjettet, tallene og rapportene fra Riksrevisjonen og skrevet dette.", A.when),
       el("span", {}, A.lead),
+      restsOn(A.leadOn),
       A.dept?.m
         ? el(
             "button",
@@ -621,7 +624,7 @@ const servicesOf = (r) => {
     return r.e.s.map((s) => bySlug.get(s));
   },
   wordsIn = (r) => {
-    const L = [r.name, r.area, r.who, r.e?.k, ...servicesOf(r)].filter(Boolean);
+    const L = [r.name, r.nb, r.area, r.who, r.e?.k, ...servicesOf(r)].filter(Boolean);
     return (EN ? [...L, ...L.map(asShown)] : L).join("\n").toLowerCase();
   },
   // Every word has to be there, in any order

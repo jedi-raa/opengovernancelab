@@ -64,7 +64,7 @@ function omBody(t) {
           [nf(DATA.services.length), "offentlige tjenester"],
           [nf(cnt(4)), "skjemaer"],
           [nf(DATA.kom.rows.length), "kommuner"],
-          [nf(DATA.eu.length), "EU-regler som venter"],
+          [nf(DATA.eu.length), "nye EU-regler som ingen norsk regel nevner"],
         ].map(([a, w]) => el("li", {}, el("b", {}, a), el("span", {}, w))),
       ),
       h("Slik leser du merkene"),
@@ -909,9 +909,11 @@ function setDay() {
       b2 = await getF("bydel2.json");
     } catch {}
     moreMeas(b2);
+    await addKrav();
     addBills();
     addWho();
     addAlts();
+    if (ABOUT?.missing?.some((m) => m.file === "forenkling.json")) for (const n of NAV) n[1] = n[1].filter((id) => id !== EASY);
     if (store.lock) await putMin(store.lock);
     else if (store.last?.Kommune === "min") await readyMin();
   } catch (e) {
@@ -979,10 +981,11 @@ function setDay() {
     } catch {
       fit.observe(c); // Safari does not have it
     }
-  // A part of the page is a script, and may be left without an answer too: the surface is shown, and says itself what it waits for
-  await Promise.race([route(), new Promise((r) => setTimeout(() => r((lost = true)), 2 * GIVEUP))]);
+  // A part of the page is a script, and may be left without an answer too, or be long on its way: the page is shown, and says that it waits. What is still coming is not called lost.
+  const late = await Promise.race([route().then(() => false), new Promise((r) => setTimeout(() => r(true), 2 * GIVEUP))]);
   $("load").remove();
   if (lost) toast("Noe av innholdet kom ikke fram. Last siden på nytt.");
+  else if (late) toast("Noe er fortsatt på vei. Det vises når det kommer.");
   addEventListener("hashchange", route);
   new MutationObserver(() => {
     setDay();

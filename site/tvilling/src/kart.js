@@ -42,7 +42,7 @@ let MAP = null,
   asked = false,
   panels = [];
 const gs = () =>
-    sel?.level ? sel : S.place || (A.id === "min" && store.lock) ? KS.rows.find((r) => r.id === "k" + (S.place || store.lock)) : null,
+    sel?.level ? sel : S.place || (A.id === "min" && minC()) ? KS.rows.find((r) => r.id === "k" + (S.place || minC())) : null,
   gb = () => (A.measures ? base : KS.rows.filter((r) => r.level === KS.measure().level)),
   far = () => A.views[S.view][1] === "map",
   ring = (p, r) => {

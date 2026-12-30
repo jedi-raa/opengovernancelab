@@ -23,6 +23,14 @@ const ownP = () => (A?.clk === "life" && S.own ? S.own : S),
     },
     l: (r) => r.links[1] || r.links[0],
   };
+// The largest posts for running costs that a ministry's own chapter does not have (issue #1310): [chapter, chapter title, post, post title, millions now].
+const driftPosts = (L) => {
+  const w = L.map(
+    ([, t, , pt, m], _, __, q = (pt || "").split(",")[0].trim()) => // the words after a comma are the budget's terms ("overslagsbevilgning", "kan overføres")
+      t + (q && !/^driftsutgifter$/i.test(q) ? " (" + q + ")" : "") + " med " + (m >= 1000 ? nf(m / 1000, 1) + " milliarder" : nf(m) + " millioner"),
+  );
+  return w.length > 1 ? w.slice(0, -1).join(", ") + " og " + w.at(-1) : w[0];
+};
 const PLACE = (i) => {
     const n = DATA.geo.named[i],
       l = DATA.geo.local[i];
@@ -37,6 +45,68 @@ const PLACE = (i) => {
     return m;
   },
   COSTS = () => DATA.geo.fn.map((f) => "f" + f[0]);
+/* "Hvorfor se på denne" says only what is written for the one row; an action's advice for its whole list is not repeated there (issue #1307) */
+const whyOf = (r) =>
+    A.actions
+      .filter((a) => (a.one || a.why) && actOf(a).includes(r))
+      .map((a) => (a.one ? a.one(r) : [asShown(a.why(r)) + " ", a.ask]))
+      .filter((w) => w?.length),
+  /* The new EU acts that change an EU act this law or regulation refers to, each with its source and whether a decision of the EEA Joint Committee names it */
+  euOne = (i) => {
+    const L = DATA.eu.filter((e) => e[4].includes(i));
+    if (!L.length) return null;
+    return [
+      (L.length === 1 ? "Én ny EU-regel endrer" : nf(L.length) + " nye EU-regler endrer") +
+        " en EU-regel som denne viser til. Ingen norsk regel nevner " +
+        (L.length === 1 ? "den" : "dem") +
+        " ennå: ",
+      ...L.slice(0, 5).flatMap((e, k) => [
+        k ? "; " : "",
+        out(e[3], e[0]),
+        e[5] ? " (EØS-komiteen har tatt en beslutning)" : " (ingen beslutning i EØS-komiteen funnet)",
+      ]),
+      L.length > 5 ? " og " + nf(L.length - 5) + " til." : ".",
+      " Spør departementet om denne regelen må endres.",
+    ];
+  },
+  /* Regulations last changed before OLD. Those made before it with no change in the data are not among them, and are named beside them: no change
+     in the data does not prove that none was made (issue #1307). Both go by unchanged30, where a regulation with no day of change counts from the day it was made. */
+  oldY = () => +iso(OLD).slice(0, 4),
+  isOld = (r) => r.kind === 1 && r.changed != null && unchanged30(r),
+  oldNone = (r) => r.kind === 1 && r.changed == null && unchanged30(r),
+  oldName = (n) => nf(n) + (n === 1 ? " forskrift" : " forskrifter") + " ble sist endret før " + oldY(),
+  oldFact = (n, of) => {
+    const m = actOf({ rows: oldNone }).length;
+    return (
+      (of == null ? oldName(n) : nf(n) + " av " + nf(of) + " forskrifter ble sist endret før " + oldY()) +
+      "." +
+      (m
+        ? " " +
+          nf(m) +
+          (m === 1 ? " annen er laget" : " andre er laget") +
+          " før " +
+          oldY() +
+          ", men dataene viser ingen endring av " +
+          (m === 1 ? "den" : "dem") +
+          ". Enten er " +
+          (m === 1 ? "den aldri endret" : "de aldri endret") +
+          ", eller så mangler endringen i dataene."
+        : "")
+    );
+  },
+  /* Of the laws and regulations with something on 1 January, those that only begin to apply that day: every part of theirs then is "starts" or
+     "starts_in_part" (issue #1307). The others are changed, repealed in part, or are acts that change others. */
+  nyStarts = (L) => {
+    const k = new Map();
+    for (const c of DATA.coming)
+      if (c[0] === NY) k.set(c[1], (k.get(c[1]) ?? true) && c[3].every((x) => x === "starts" || x === "starts_in_part"));
+    return L.filter((r) => k.get(r.i)).length;
+  },
+  nyName = (L, what) => nf(L.length) + " " + what + (nyStarts(L) ? " endres eller begynner å gjelde 1. januar" : " endres 1. januar"),
+  nyFact = (L, what) => {
+    const s = nyStarts(L);
+    return nf(L.length - s) + " " + what + " blir endret " + NYW() + "." + (s ? " " + nf(s) + " begynner å gjelde den dagen." : "");
+  };
 /* The ministry of an EU rule is a program's guess, and that of a law is not: the column has the mark only where a row with a guess is shown */
 const DEPG = {
   h: "Departement",
@@ -51,7 +121,9 @@ const changedNY = (r) =>
     .map((j) => docRow(j).name)
     .join(", ");
 /* A law or regulation that is adopted and not in force: its row in "coming", where the day may be missing */
-const notYet = (i) => DATA.coming.find((c) => c[1] === i && c[3].includes("starts") && (c[0] == null || c[0] > TODAY)),
+const notYet = (i) =>
+    DATA.coming.find((c) => c[1] === i && c[3].includes("starts") && (c[0] == null || c[0] > TODAY)) ||
+    ((DATA.nif || []).includes(i) ? [null, i, "", ["starts"], null] : undefined),
   // A newer law with the same name that is not in force: [document, day]. The data does not say that it replaces this one, so the page says "samme navn".
   nextLaw = (i) => {
     const d = DATA.docs[i];
@@ -74,8 +146,14 @@ function surfaces() {
   const same = new Map();
   D.forEach((d) => d[1] === 0 && same.set(d[0], (same.get(d[0]) || 0) + 1));
   // Two laws with one name are told apart by the year
-  const nameOf = (d, i) =>
-    d[1] === 0 && same.get(d[0]) > 1 ? d[0] + " (" + d[4].slice(0, 4) + (notYet(i) ? ", ikke i kraft" : "") + ")" : d[0];
+  // A law or regulation that is passed and has not begun to apply says so in its row (issue #1308)
+  const nif = new Set(DATA.nif || []),
+    nameOf = (d, i) =>
+      d[1] === 0 && same.get(d[0]) > 1
+        ? d[0] + " (" + d[4].slice(0, 4) + (notYet(i) ? ", vedtatt, ikke i kraft" : "") + ")"
+        : nif.has(i)
+          ? d[0] + " (vedtatt, ikke i kraft)"
+          : d[0];
   const docRows = D.map((d, i) => ({
     id: "d" + i,
     i,
@@ -98,6 +176,9 @@ function surfaces() {
   DATA.eu.forEach((e) => e[4].forEach((i) => soon[i]++));
   DATA.bills.forEach((b) => b[2].forEach((i) => soon[i]++));
   const under = (r, ...k) => (r.i == null ? null : down[r.i].reduce((n, j) => n + (k.includes(D[j][1]) ? 1 : 0), 0)),
+    // A count of what we have linked to a law (issue #1322). Nought is a count, and the files write it as 0; the table shows "–" for it.
+    // Only a row that is no law or regulation (r.i == null) has nothing counted, and is left empty.
+    count0 = (v) => ({ v, zero: 1, f: (r) => (v(r) ? nf(v(r)) : "–") }),
     kr = (r) => (r.a ? r.a.at(-1) : r.pay ? r.pay[0][1] || r.pay[1][1] : null),
     kr0 = (r) => (r.a ? r.a.at(-2) : r.pay ? (r.pay[0][1] ? r.pay[0][0] : r.pay[1][0]) : null);
   const inP = (r, s) => r.hits.some((h) => h >= s.from && h <= s.t),
@@ -118,6 +199,11 @@ function surfaces() {
     return a;
   };
   const change = (a, b) => (b >= a ? "+" : "−") + nf(Math.abs(b / a - 1) * 100, 0) + " %";
+  // What a coming change is to, in Lovdata's words: the column has the first three, the details all of them with the section's title
+  const secsShort = (r) =>
+      !r.secs ? "–" : !r.secs.length ? "Ikke oppgitt" : r.secs.slice(0, 3).map((p) => p[0]).join(", ") + (r.secs.length > 3 ? " og " + nf(r.secs.length - 3) + " til" : ""),
+    secsLong = (r) =>
+      !r.secs.length ? "Ingen paragraf er nevnt" : r.secs.map((p) => (p[1] ? p[0] + " " + p[1] : p[0])).join("; ");
   const evRows = [
     ...DATA.changes.map((c, k) => [c[0], c[1], c[2], c[3], "Endret"]),
     ...DATA.coming
@@ -128,6 +214,8 @@ function surfaces() {
         c[2],
         null,
         c[3].includes("ends") ? "Slutter å gjelde" : c[3].includes("repealed") ? "Oppheves" : "Vedtatt endring",
+        c[5],
+        c[6],
       ]),
   ].map((c, k) => {
     const d = D[c[1]];
@@ -142,6 +230,8 @@ function surfaces() {
       origin: c[3],
       what: c[4],
       act: c[2],
+      actTitle: c[5] || "",
+      secs: c[6] || null, // the parts the act changes, in Lovdata's words (issue #1365); null for a change that is in force
       links: hrefs(d),
       doc: c[1],
       size: 0,
@@ -152,6 +242,8 @@ function surfaces() {
     ...DATA.eu.map((e, k) => ({
       id: "w" + k,
       name: e[0] + ": " + e[1],
+      nb: e[6]?.[0], // a Norwegian working title AI translated, with its mark (issue #1366); the official title stays the name
+      nbm: e[6]?.[1],
       kind: 2,
       dep: new Set(e[4].map((i) => D[i][2])).size === 1 ? D[e[4][0]][2] : -1,
       guess: 1, // the ministry
@@ -160,7 +252,7 @@ function surfaces() {
       hits: [],
       color: "guide",
       origin: 2,
-      what: "Ny EU-regel, ingen norsk regel nevner den",
+      what: "Ny EU-regel, ingen norsk regel nevner den. " + (e[5] ? "EØS-komiteen har tatt en beslutning om den" : "Ingen beslutning i EØS-komiteen funnet"),
       links: [null, e[3]],
       wait: 1,
       size: 0,
@@ -198,7 +290,7 @@ function surfaces() {
     hits: [...new Set(s[3].flatMap((i) => hits[i]))].sort((a, b) => a - b),
     color: LC[s[2]],
     size: s[3].length,
-    links: [P + "service-types/" + s[4]],
+    links: [P + "service-type/" + encodeURIComponent("service_type:" + s[4])],
     ai: 1,
   }));
   svRows.forEach((r) => (r.changed = r.hits.filter((h) => h <= TODAY).pop() ?? null));
@@ -329,7 +421,7 @@ function surfaces() {
             return [
               [
                 nf(e.n),
-                "EU-regler fra " + (e.y0 === e.y1 ? e.y0 : e.y0 + " til " + e.y1) + " er i bruk: en norsk regel viser til dem",
+                "EU-regler fra " + (e.y0 === e.y1 ? e.y0 : e.y0 + " til " + e.y1) + " er nevnt i en norsk regel",
                 e.Y.map((y) => DATA.euin[y] || 0),
                 "guide",
                 at,
@@ -337,8 +429,8 @@ function surfaces() {
               [
                 yearOf(s.t) < euFrom() ? "–" : nf(e.w),
                 yearOf(s.t) < euFrom()
-                  ? bY("EU-regler som venter er bare sjekket fra {EU}")
-                  : "nye EU-regler venter. Ingen norsk regel viser til dem ennå",
+                  ? bY("Nye EU-regler er bare sjekket fra {EU}")
+                  : "nye EU-regler er ikke nevnt i noen norsk regel ennå",
                 e.Y.map((y) => DATA.eu.filter((q) => q[2] != null && yearOf(q[2]) === y).length),
                 "dep",
                 at,
@@ -368,25 +460,25 @@ function surfaces() {
           f: (r) => (kr(r) && kr0(r) ? (kr(r) >= kr0(r) ? "+" : "−") + nf(Math.abs(kr(r) / kr0(r) - 1) * 100, 1) + " %" : "–"),
         },
         { h: "Endringer", n: 1, wd: 120, v: (r) => (r.i == null ? null : inPeriod(r)) },
-        { h: "Venter", n: 1, wd: 102, v: (r) => (r.i == null ? null : soon[r.i] || null) },
+        { h: "Venter", n: 1, wd: 102, ...count0((r) => (r.i == null ? null : soon[r.i])) },
         { h: "Sist endret", n: 1, wd: 134, v: (r) => r.changed, f: (r) => (r.changed == null ? "–" : say(r.changed)) },
-        { h: "Forskrifter", n: 1, wd: 122, v: (r) => under(r, 1) || null },
-        { h: "Veiledere", n: 1, wd: 118, v: (r) => under(r, 2) || null },
+        { h: "Forskrifter", n: 1, wd: 122, ...count0((r) => under(r, 1)) },
+        { h: "Veiledere", n: 1, wd: 118, ...count0((r) => under(r, 2)) },
         {
           h: "Tjenester",
           ki: 1,
           n: 1,
           wd: 118,
-          v: (r) => {
+          ...count0((r) => {
             if (r.i == null) return null;
             if (!depCol.n) {
               depCol.n = D.map(() => 0);
               surf("tjenester").rows.forEach((s) => new Set(s.base).forEach((i) => depCol.n[i]++));
             }
-            return depCol.n[r.i] || null;
-          },
+            return depCol.n[r.i];
+          }),
         },
-        { h: "Skjemaer", n: 1, wd: 114, v: (r) => under(r, 4) || null },
+        { h: "Skjemaer", n: 1, wd: 114, ...count0((r) => under(r, 4)) },
         { h: "Ord", n: 1, wd: 98, v: (r) => (r.i != null && DATA.wc[r.i]) || null },
         { h: "Departement", v: (r) => (r.a ? "–" : depName(r.dep)) },
         { h: "Står under", n: 1, off: 1, v: (r) => r.size },
@@ -406,6 +498,7 @@ function surfaces() {
       group: (r) => depName(r.dep),
       facts: (r) => [
         ["Type", KIND[r.kind][0]],
+        ...(r.i != null && nif.has(r.i) ? [["Gjelder", "Vedtatt, ikke i kraft"]] : []),
         ...(nextLaw(r.i) ? [["Ny lov med samme navn", "Vedtatt, men ikke i kraft"]] : []),
         ["Departement", depName(r.dep)],
         ["Står under", nf(r.size) + " dokumenter"],
@@ -419,7 +512,7 @@ function surfaces() {
       actions: [
         {
           id: "euv",
-          name: () => nf(DATA.eu.length) + " EU-regler venter på Norge",
+          name: () => nf(DATA.eu.length) + " nye EU-regler er ikke nevnt i norske regler",
           rows: (r) => r.i != null && (euBase.s ||= new Set(DATA.eu.flatMap((e) => e[4]))).has(r.i),
           fact: (L) =>
             nf(DATA.eu.length) +
@@ -427,9 +520,10 @@ function surfaces() {
             nf(L.length) +
             " norske lover og forskrifter. " +
             nf(DATA.euj) +
-            " av dem er tatt opp i en beslutning i EØS-komiteen.",
+            " av dem er tatt opp i en beslutning i EØS-komiteen. For de andre fant vi ingen beslutning i EØS-komiteen. Da vet vi ikke om de skal gjelde i Norge.",
           read: "Når EU endrer en regel Norge har tatt inn, blir den norske regelen gammel til den også endres. Noen av reglene kan være uten betydning for Norge.",
-          ask: "Start med de " + nf(DATA.euj) + " som EØS-komiteen har behandlet, og spør departementet når den norske regelen endres.",
+          ask: "Start med de " + nf(DATA.euj) + " som EØS-komiteen har tatt en beslutning om. Spør departementet om den norske regelen må endres.",
+          one: (r) => euOne(r.i),
         },
         {
           id: "bredt",
@@ -444,19 +538,18 @@ function surfaces() {
         },
         {
           id: "gamle",
-          name: (L) => nf(L.length) + " forskrifter er ikke endret på 30 år",
-          rows: (r) => r.kind === 1 && unchanged30(r),
-          fact: (L) =>
-            nf(L.length) + " forskrifter som fortsatt ligger hos Lovdata, ble laget eller sist endret før " + iso(OLD).slice(0, 4) + NODAY,
-          read: "Mange kan være fullført eller ute av bruk. Det gjør regelverket større enn det trenger å være.",
-          ask: "Be departementet si hvilke som fortsatt trengs. Vi vet ikke om de er i bruk.",
+          name: (L) => oldName(L.length),
+          rows: isOld,
+          fact: (L) => oldFact(L.length),
+          read: "Alder er ingen grunn til å ta bort en regel. Mange av de viktigste har stått urørt lenge.",
+          ask: "Se under Forenkle i Lovverk. Der er det andre tegn som teller.",
         },
         {
           id: "nyttar",
-          name: (L) => nf(L.length) + " lover og forskrifter endres 1. januar",
+          name: (L) => nyName(L, "lover og forskrifter"),
           rows: (r) => r.hits.includes(NY),
           span: [YA, NY + 30],
-          fact: (L) => nf(L.length) + " lover og forskrifter har vedtatte endringer som gjelder fra " + NYW() + ".",
+          fact: (L) => nyFact(L, "lover og forskrifter"),
           read: topDay ? "Ingen annen dag framover i dataene har så mange." : "Mange regler skifter samtidig ved årsskiftet.",
           ask: "Filtrer på departementet ditt, og merk det som angår dere.",
         },
@@ -482,9 +575,10 @@ function surfaces() {
                   nf(o[0]) +
                   bY(" i {Y-1}.") +
                   (n.startsWith("Utenriks") ? " Ambassadene er med." : "") +
-                  " Etatene under har " +
+                  " I resten av departementets budsjett er det satt av " +
                   nf((o[3] - o[1]) / 1000, 1) +
-                  " milliarder til drift."
+                  " milliarder til drift. Ikke alt går til etater." +
+                  (o[6]?.length ? (o[6].length > 1 ? " De største postene er " : " Den største posten er ") + driftPosts(o[6]) + "." : "")
               : "Det er driften av de " +
                   depN() +
                   bY(" departementene i {Y}. ") +
@@ -495,12 +589,45 @@ function surfaces() {
                       n + " står for " + nf((x[1] / all) * 100) + " prosent" + (n.startsWith("Utenriks") ? ", med ambassadene. " : ". ")
                     );
                   })() +
-                  "Etatene under har " +
+                  "Under departementene er det satt av " +
                   nf(Object.values(DATA.depadm).reduce((n, x) => n + x[3] - x[1], 0) / 1000) +
-                  " milliarder til drift. Velg et departement for å se tallene der.";
+                  " milliarder til drift i statsbudsjettet. Ikke alt går til etater." +
+                  (() => {
+                    // Issue #1310: the three largest posts in the sum, read from the build, so that the reader sees what else is in it.
+                    const top = Object.values(DATA.depadm)
+                      .flatMap((x) => x[6] || [])
+                      .sort((a, b) => b[4] - a[4])
+                      .slice(0, 3);
+                    return top.length ? " De største postene er " + driftPosts(top) + "." : "";
+                  })() +
+                  " Velg et departement for å se tallene der.";
           },
-          src: ["Statsbudsjettet 2027", "https://www.stortinget.no/no/Saker-og-publikasjoner/Vedtak/Vedtak/Sak/?did=40037588&p=200447"],
-          read: "Drift er lønn, lokaler og IT. Noe av det er likt arbeid i alle virksomheter. Summen er et sted å lete, ikke en mulig innsparing.",
+          // Issue #1310: each ministry's own decision in Stortinget, never one address for all of them.
+          src: () => {
+            const n = S.dep === "" ? "" : depName(+S.dep),
+              o = DATA.depadm[n];
+            if (o) return o[5] ? out(o[5], "Vedtaket for " + n) : el("span", { class: "soft" }, "Vedtaket for " + n + " mangler i dataene.");
+            const L = Object.entries(DATA.depadm).filter(([, x]) => x[5]),
+              m = Object.keys(DATA.depadm).length - L.length;
+            return el(
+              "details",
+              {},
+              el(
+                "summary",
+                {},
+                "Summen er lagt sammen fra " +
+                  nf(new Set(L.map(([, x]) => x[5])).size) +
+                  " vedtak i Stortinget" +
+                  (m ? ". For " + (m === 1 ? "ett departement" : nf(m) + " departementer") + " mangler vedtaket i dataene." : ", ett for hvert departement."),
+              ),
+              el(
+                "ul",
+                {},
+                L.map(([d, x]) => el("li", {}, out(x[5], d))),
+              ),
+            );
+          },
+          read: "Drift er mest lønn, lokaler og IT, men posten kan også ha annet. Noe av det er likt arbeid i alle virksomheter. Summen er et sted å lete, ikke en mulig innsparing.",
           ask: "Sammenlign to eller tre like etater, og se hvem som løser det samme med mindre arbeid.",
         },
       ],
@@ -535,7 +662,7 @@ function surfaces() {
         const q = Math.min(A.length - 1, k + 1);
         return [
           [nf(rows.filter((r) => inP(r, s)).length), "endringer siden " + say(s.from), py, "reg", Math.min(py.length - 1, k)],
-          [nf(ok(q)), "lover gjaldt ved slutten av " + (y0 + q) + ", " + change(ok(0), ok(q)) + " siden " + y0, A.map(ok), "law", q],
+          [nf(ok(q)), "lover gjaldt ved slutten av " + (y0 + q) + ", " + change(ok(0), ok(q)) + " siden " + y0 + ". Lover som bare endrer andre lover, midlertidige lover og lover som ikke gjelder ennå, er ikke med", A.map(ok), "law", q],
           ["minst " + nf(sec(q)), "paragrafer, i lover vi har teksten til", A.map(sec), "guide", q],
         ];
       },
@@ -546,6 +673,7 @@ function surfaces() {
         { h: "Endringen kom fra", v: (r) => (r.origin == null ? "–" : FROM[r.origin]) },
         { h: "Dag", n: 1, v: (r) => r.changed, f: (r) => (r.changed == null ? "Venter" : say(r.changed)) },
         { h: "Endret av", off: 1, v: (r) => (r.act ? r.act.replace("law:", "lov ").replace("forskrift:", "forskrift ") : "–") },
+        { h: "Paragrafer", v: (r) => secsShort(r) },
         { h: "Vedtatt i EU", n: 1, off: 1, v: (r) => r.adopted ?? null, f: (r) => (r.adopted == null ? "–" : say(r.adopted)) },
         SOURCE,
       ],
@@ -565,10 +693,12 @@ function surfaces() {
       group: (r) => depName(r.dep),
       facts: (r) => [
         ["Hva skjer", r.what],
+        ...(r.nb && !EN ? [[r.nbm, r.nb]] : []),
         ["Dag", r.wait ? (r.adopted ? "Vedtatt i EU " + say(r.adopted) : "Ikke vedtatt") : say(r.changed)],
         ["Departement", depName(r.dep) + (r.guess && r.dep >= 0 ? " (gjettet av et program)" : "")],
         ["Kom fra", r.origin == null ? "Ikke lest" : FROM[r.origin]],
         ["Endret av", r.wait ? "Venter" : r.act ? r.act.replace("law:", "lov ").replace("forskrift:", "forskrift ") : "Ikke oppgitt"],
+        ...(r.secs ? [["Tittel på endringen", r.actTitle || (r.act ? "Ikke i dataene våre: endringen er ikke i Lovdatas åpne filer vi leser" : "Ikke oppgitt")], ["Paragrafer", secsLong(r)]] : []),
       ],
       lists: (r) =>
         r.wait
@@ -593,7 +723,7 @@ function surfaces() {
         },
         {
           id: "eu",
-          name: (L) => nf(L.length) + " EU-regler har ventet i over et halvt år",
+          name: (L) => nf(L.length) + " EU-regler ble vedtatt for over et halvt år siden og er ikke nevnt i norske regler",
           rows: (r) => r.wait && r.kind === 2 && r.adopted < TODAY - 180,
           fact: (L) =>
             nf(L.length) +

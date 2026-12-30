@@ -343,11 +343,11 @@ function addAlts() {
         },
         {
           id: "gamle",
-          name: (L2) => nf(L2.length) + (L2.length === 1 ? " forskrift" : " forskrifter") + " er ikke endret på 30 år",
-          rows: (r) => r.kind === 1 && unchanged30(r),
-          fact: (L2) => nf(L2.length) + " forskrifter i utvalget ble laget eller sist endret før " + iso(OLD).slice(0, 4) + NODAY,
-          read: "Noen kan være fullført eller ute av bruk. Det vet vi ikke.",
-          ask: "Spør departementet hvilke som fortsatt trengs.",
+          name: (L2) => oldName(L2.length),
+          rows: isOld,
+          fact: (L2) => oldFact(L2.length),
+          read: "Alder er ingen grunn til å ta bort en regel. Mange av de viktigste har stått urørt lenge.",
+          ask: "Se under Forenkle i Lovverk. Der er det andre tegn som teller.",
         },
       ],
     });
