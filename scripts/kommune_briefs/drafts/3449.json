@@ -1,18 +1,14 @@
 {
- "state": "unread",
+ "state": "judged",
  "written_on": "2026-12-30",
  "generated_by": {
   "model": "Claude Opus",
   "version": "5.6"
  },
- "rests_on": "proposal",
- "council_unread": {
-  "read": "økonomi- og handlingsplanen på Framsikt, med punkter som er lagt til under behandlingen",
-  "dated": null
- },
+ "rests_on": "council",
  "headline": {
   "kind": "analyse",
-  "text": "Planen når ingen av de tre målene for økonomien i 2027. En ny ungdomsskole haster.",
+  "text": "Planen når ingen av de tre økonomimålene i 2027. Forsikringspenger til skole har frist i 2028.",
   "facts": [
    "mal",
    "frist",
@@ -22,12 +18,13 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "Kommunedirektøren foreslo et budsjett for 2027 der resultatet er under null, sparepengene er under målet og gjelden er over kommunens eget tak. Det tar også rundt tre og en halv million kroner fra sparepengene. Kommunen må spare rundt elleve millioner kroner, og skriver at det kan svare til fjorten årsverk.",
+   "text": "Kommunestyret vedtok 10. desember 2026 et budsjett der resultatet er under null, sparepengene er under målet og gjelden er over kommunens eget tak. Det tar også rundt tre og en halv million kroner fra sparepengene. Kommunen setter utfordringen til rundt elleve millioner kroner, og skriver at det kan svare til fjorten årsverk.",
    "facts": [
     "mal",
     "fondbruk",
     "elleve",
-    "forslag"
+    "vedtak",
+    "dag"
    ]
   },
   {
@@ -77,22 +74,22 @@
   {
    "title": "Høyere eiendomsskatt på boliger og hytter",
    "when": "2027",
-   "status": "foreslått",
+   "status": "vedtatt",
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Satsen er foreslått økt med en halv promille. Det skal gi rundt to og en halv million kroner mer.",
+    "text": "Satsen øker med en halv promille. Det skal gi rundt to og en halv million kroner mer.",
     "facts": [
-     "eskatt"
+     "eskatt",
+     "esats"
     ]
    },
    "here": {
     "kind": "analyse",
-    "text": "Hele skatten skal gå til drift. Den dekker altså en del av det kommunen mangler, men langt fra alt.",
+    "text": "Hele skatten skal gå til drift.",
     "facts": [
      "eskatt",
-     "edrift",
-     "elleve"
+     "edrift"
     ]
    }
   },
@@ -123,7 +120,7 @@
   {
    "title": "Den nye skolen kan få mange ledige plasser",
    "kind": "analyse",
-   "text": "Kommunestyret vedtok at skolen skal ha plass til nitti elever. Administrasjonen ventet i februar 2026 mellom sekstifire og sekstiåtte elever fram til 2030, og under førti i 2033 og 2034. Kommunen skriver samtidig at det er mulig å endre strukturen for ungdomstrinnet mer.",
+   "text": "Kommunestyret vedtok at skolen skal ha plass til nitti elever. Administrasjonen ventet i februar 2026 mellom sekstifire og sekstiåtte elever fram til 2030, og under førti i 2033 og 2034. Deretter stiger tallet igjen. Kommunen skriver samtidig at det er mulig å endre strukturen for ungdomstrinnet mer.",
    "facts": [
     "nitti",
     "elevtall",
@@ -133,7 +130,7 @@
   {
    "title": "Mye av sparingen er ikke funnet ennå",
    "kind": "analyse",
-   "text": "Helse og omsorg skulle finne fire millioner kroner for 2027. Planen har tiltak for under halvparten av det. For hele kommunen er det ikke avklart hvor store kutt hver sektor skal ta. Oppvekst får nær seks millioner kroner ekstra i året i 2027 og 2028, men ikke fra 2029. SSB venter {diff:6-15:2026:2030} færre barn fra 6 til 15 år i 2030 enn i 2026.",
+   "text": "Helse og omsorg skulle lage en plan for å spare fire millioner kroner i 2027. Sparetiltakene i planen er på litt over halvannen million, og sektoren får nær fem millioner til nye tiltak samme år. For hele kommunen er det ikke avklart hvor store kutt hver sektor skal ta. Oppvekst får nær seks millioner kroner ekstra i året i 2027 og 2028, men ikke fra 2029. SSB venter {diff:6-15:2026:2030} færre barn fra 6 til 15 år i 2030 enn i 2026.",
    "facts": [
     "fire",
     "tiltak",
@@ -156,11 +153,11 @@
  ],
  "decisions": [
   {
-   "title": "Hvor skal de elleve millionene tas?",
+   "title": "Hvor skal dere spare?",
    "when": "Våren 2027, før neste budsjett",
    "why": {
     "kind": "analyse",
-    "text": "Kommunestyret bes om å skjerme skole og barnehage mest mulig. SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Begge deler gjør valget vanskeligere.",
+    "text": "Kommunestyret vil skjerme skole og barnehage mest mulig. SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026.",
     "facts": [
      "skjerm",
      "pop:80+:2030",
@@ -172,18 +169,19 @@
      "field": "Skole",
      "title": "Utred ett felles ungdomstrinn i den nye skolen",
      "gives": "Kan gi større elevgrupper og bruke ledige plasser i Bagn.",
-     "costs": "Elevene i Hedalen kan få lengre vei, og bygda kan miste ungdomstrinnet.",
+     "costs": "Elevene i Hedalen kan få lengre vei, bygda kan miste ungdomstrinnet, og kommunestyret vil skjerme skolen.",
      "facts": [
       "struktur",
       "nitti",
       "elevtall",
-      "hedalen"
+      "hedalen",
+      "skjerm"
      ]
     },
     {
      "field": "Organisering",
-     "title": "La bofellesskap dele bemanning mellom husene",
-     "gives": "Kommunen har anslått at dette kan spare noe over halve stillinger to steder.",
+     "title": "La flere bofellesskap dele bemanning",
+     "gives": "Kommunen anslår at to slike tiltak kan spare noe over en halv stilling hver.",
      "costs": "Beboerne kan møte flere ansatte, og hjelpen kan være lenger unna om natten.",
      "facts": [
       "bofelles"
@@ -206,7 +204,7 @@
    "when": "Når planen for vann og avløp er klar",
    "why": {
     "kind": "analyse",
-    "text": "Beredskapssenteret tar det meste av investeringene i 2027. Etterpå venter både brannstasjon i sør og tiltak for vann og avløp.",
+    "text": "Beredskapssenteret tar det meste av investeringene i 2027. Kommunen utreder også brannstasjon i sør og lager ny plan for vann og avløp.",
     "facts": [
      "senter",
      "sor",
@@ -218,7 +216,7 @@
      "field": "Vann",
      "title": "Ta sikringen av drikkevannet først",
      "gives": "Kan gjøre forsyningen tryggere.",
-     "costs": "Gebyrene kan øke mer, og de er alt høye.",
+     "costs": "Gebyrene kan øke mer, og vanngebyret er alt høyere enn i landet.",
      "facts": [
       "hovedplan",
       "vanngebyr"
@@ -228,7 +226,7 @@
      "field": "Beredskap",
      "title": "Velg én felles brannstasjon i sør",
      "gives": "Ett bygg kan koste mindre enn flere.",
-     "costs": "Noen kan få lengre vei for brannbilen. Beredskapen må vurderes først.",
+     "costs": "Noen kan få lengre vei for brannbilen.",
      "facts": [
       "sor"
      ]
@@ -250,7 +248,7 @@
    "when": "Før 2. februar 2027",
    "why": {
     "kind": "analyse",
-    "text": "Kommunen løser alt flere helsetjenester sammen med andre, blant annet legevakt og barnevern.",
+    "text": "Kommunen løser alt flere tjenester sammen med andre, blant annet legevakt og barnevern.",
     "facts": [
      "samarbeid",
      "nou12",
@@ -261,7 +259,7 @@
     {
      "field": "Samarbeid",
      "title": "Svar at Valdres kan løse mer sammen",
-     "gives": "Bygger på noe som finnes, og kan gi større fagmiljøer.",
+     "gives": "Kan gi større fagmiljøer.",
      "costs": "Hver kommune får mindre å si alene.",
      "facts": [
       "samarbeid"
@@ -281,9 +279,10 @@
   }
  ],
  "unsure": [
-  "Vi har ikke funnet noe som bekrefter at kommunestyret har vedtatt planen, eller når. Planen har to punkter merket som endret og lagt til under behandlingen.",
-  "Tallene for forsikring og elever er fra en presentasjon fra administrasjonen i februar 2026. Vi leste en kopi på nettstedet hedalen.no.",
-  "Vi har ikke funnet hva kommunestyret bestemte om entreprenøren."
+  "Hedalen.no skriver at kommunestyret ikke stemte over budsjettet samlet til slutt. Vi har ikke lest møteprotokollen.",
+  "Tallene for forsikring og elever er fra en presentasjon fra administrasjonen i februar 2026.",
+  "Vi har ikke funnet hva kommunestyret bestemte om entreprenøren.",
+  "Planens egen tabell viser et netto driftsresultat under null i 2025, mens SSB viser et pluss. Vi har ikke funnet hvorfor."
  ],
  "own_facts": {
   "status": {
@@ -291,13 +290,6 @@
    "statement": "Planen er skrevet som et forslag til kommunestyret, med punkter som er endret og lagt til under behandlingen.",
    "quotes": [
     "Punkt som ble endret og lagt til under behandlingen av økonomiplanen."
-   ]
-  },
-  "forslag": {
-   "source": "bv",
-   "statement": "Budsjettet bygger på kommunedirektørens forslag av 9. november 2026.",
-   "quotes": [
-    "Kommunestyret vedtar fremlagt forslag til årsbudsjett for 2027 og økonomi og handlingsplan for 2027–2030 slik det fremgår i kommunedirektørens forslag av 09.11.2026"
    ]
   },
   "mal": {
@@ -325,7 +317,7 @@
   },
   "elleve": {
    "source": "sam",
-   "statement": "Kommunen må spare rundt elleve millioner kroner. Det kan svare til rundt fjorten årsverk.",
+   "statement": "Kommunen anslår utfordringen i økonomien til rundt elleve millioner kroner. Det kan svare til rundt fjorten færre årsverk.",
    "quotes": [
     "Utfordringsbilde i kroner og øre tilsvarer er på ca 11 millioner, noe som kan tilsvarer en reduksjon på som ca 14 årsverk."
    ]
@@ -375,7 +367,7 @@
   },
   "skjerm": {
    "source": "ved",
-   "statement": "Et punkt lagt til under behandlingen ber administrasjonen skjerme skole og barnehage mest mulig i det videre arbeidet.",
+   "statement": "Kommunestyret ber administrasjonen skjerme skole og barnehage mest mulig i det videre budsjettarbeidet.",
    "quotes": [
     "12. Kommunestyret ber administrasjonen skjerme skole og barnehage mest mulig i det videre budsjettarbeidet."
    ]
@@ -449,11 +441,11 @@
   },
   "elevtall": {
    "source": "pres",
-   "statement": "Administrasjonen ventet i februar 2026 mellom sekstifire og sekstiåtte elever på ungdomsskolen hvert skoleår fram til 2030, og trettisju og trettiseks i skoleårene fra 2033 og 2034.",
+   "statement": "Administrasjonen ventet i februar 2026 mellom sekstifire og sekstiåtte elever på ungdomsskolen hvert skoleår fram til 2030, og trettisju og trettiseks i skoleårene fra 2033 og 2034. Deretter stiger tallet igjen, til sekstisju i skoleåret fra 2037.",
    "quotes": [
     "2026/2027              15          24           28         67",
-    "2033/2034              6           16           15         37",
-    "2034/2035              14          6            16         36"
+    "2033/2034              6           16           15         37\n2034/2035              14          6            16         36",
+    "2037/2038 22 21 24 67"
    ]
   },
   "fire": {
@@ -466,10 +458,11 @@
   },
   "tiltak": {
    "source": "helse",
-   "statement": "Tiltakene i helse og omsorg er satt til å spare litt over halvannen million kroner i 2027.",
+   "statement": "Innsparingstiltakene i helse og omsorg er på litt over halvannen million kroner i 2027. Sektoren får samtidig nær fem millioner kroner til nye tiltak.",
    "quotes": [
     "Beskrivelse tiltak | Tiltakstype | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
-    "Sum Innsparingstiltak |  | -1 640 | -3 280 | -3 280 | -3 280"
+    "Sum Innsparingstiltak |  | -1 640 | -3 280 | -3 280 | -3 280",
+    "Sum Nye tiltak |  | 4 775 | 700 | 700 | 700"
    ]
   },
   "bofelles": {
@@ -516,18 +509,41 @@
     "Beskrivelse tiltak | Tiltakstype | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
     "Behov for økte rammerLenke åpnes i sprettoppvindu | Nye tiltak | 5 980 | 5 980 | 0 | 0"
    ]
+  },
+  "vedtak": {
+   "source": "bv",
+   "statement": "Budsjettet for 2027 er vedtatt slik det sto i kommunedirektørens forslag av 9. november 2026, med to tekstpunkter i tillegg.",
+   "quotes": [
+    "Kommunestyret vedtar fremlagt forslag til årsbudsjett for 2027 og økonomi og handlingsplan for 2027–2030 slik det fremgår i kommunedirektørens forslag av 09.11.2026",
+    "Kommunestyret ber administrasjonen skjerme skole og barnehage mest mulig i det videre budsjettarbeidet."
+   ]
+  },
+  "dag": {
+   "source": "hed",
+   "statement": "Kommunestyret behandlet budsjettet 10. desember 2026. Hedalen.no skriver at de tolv punktene ble stemt over i fire avstemninger, uten en samlet til slutt.",
+   "quotes": [
+    "Da kommunestyret i Sør-Aurdal torsdag 10. desember behandlet årsbudsjettet for 2027 og økonomi- og handlingsplanen for 2027–2030, ble det ikke gjennomført en avsluttende, samlet votering.",
+    "Punkt 1–10 i formannskapets innstilling ble enstemmig vedtatt."
+   ]
+  },
+  "esats": {
+   "source": "bv",
+   "statement": "Kommunestyret vedtok en skattesats på fire promille for boliger og fritidseiendommer i 2027.",
+   "quotes": [
+    "Skattesatsen settes til 4,0 ‰ for bolig- og fritidseiendommer og 7,0 ‰ for øvrige skattepliktige eiendommer, jf. §§ 11 og 12."
+   ]
   }
  },
  "own_sources": {
   "bv": {
    "publisher": "Sør-Aurdal kommune",
-   "title": "Økonomi- og handlingsplan 2027–2030: budsjettvedtak (forslag)",
+   "title": "Økonomi- og handlingsplan 2027–2030 med budsjett 2027: budsjettvedtaket i tolv punkter, kommunestyret 10. desember 2026",
    "url": "https://pub.framsikt.net/2027/soraurdal/bm-2027-handlingsplan_2027_til_2030#/generic/summary/budprp",
    "read_on": "2026-12-30"
   },
   "ved": {
    "publisher": "Sør-Aurdal kommune",
-   "title": "Økonomi- og handlingsplan 2027–2030: verbalvedtak",
+   "title": "Økonomi- og handlingsplan 2027–2030: punktene 11 og 12, endret og lagt til under behandlingen",
    "url": "https://pub.framsikt.net/2027/soraurdal/bm-2027-handlingsplan_2027_til_2030#/generic/summary/finplanassignmentsummary",
    "read_on": "2026-12-30"
   },
@@ -571,6 +587,12 @@
    "publisher": "Sør-Aurdal kommune (kopi på hedalen.no)",
    "title": "Økonomiske utfordringer etter Hans 2023, brev til departementet 18. august 2025",
    "url": "https://hedalen.no/wp-content/uploads/2025/09/Okonomiske-utfordringer-etter-Hans-2023-1.pdf",
+   "read_on": "2026-12-30"
+  },
+  "hed": {
+   "publisher": "Hedalen.no",
+   "title": "Er budsjettet for Sør-Aurdal lovlig vedtatt? (12. desember 2026)",
+   "url": "https://hedalen.no/2026/12/12/er-budsjettet-for-sor-aurdal-lovlig-vedtatt/",
    "read_on": "2026-12-30"
   }
  }

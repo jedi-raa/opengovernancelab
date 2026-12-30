@@ -1,0 +1,498 @@
+{
+ "state": "unread",
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "kommunedirektørens forslag til budsjett og økonomiplan",
+  "dated": null
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Fondet er mer enn halvert på tre år. Forslaget for 2027 bruker litt til.",
+  "facts": [
+   "fall",
+   "minus"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunedirektøren foreslo et budsjett for 2027 med underskudd på rundt to og en halv million kroner. Det dekkes i hovedsak fra disposisjonsfondet, som er kommunens sparepenger. Fra 2028 viser planen overskudd.",
+   "facts": [
+    "minus"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Det var {key:net_operating_result:2025} prosent av inntektene i 2025, mot {land:net_operating_result:2025} i landet.",
+   "facts": [
+    "key:net_operating_result:2025",
+    "land:net_operating_result:2025"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Tre valg står foran dere: hvordan driften skal nå kommunens eget mål, hvordan omsorgen skal møte flere eldre, og om Fagernes barnehage skal pusses opp eller bygges ny.",
+   "facts": [
+    "restab",
+    "pop:80+:2030",
+    "pop:80+:2026",
+    "fagbhg"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Flere ansatte i barnehagene, færre i skolen",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Forslaget gir åtte nye årsverk til to nye barnehageavdelinger, i Fagernes og Skrautvål. Barneskolen mister en avdelingsleder, og ungdomsskolen halvannet årsverk.",
+    "facts": [
+     "nybhg",
+     "barnesk",
+     "ungsk"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "SSB venter {pop:1-5:2030} barn fra 1 til 5 år i 2030, nesten som i 2026. Tallet på barn fra 6 til 15 år ventes å gå ned fra {pop:6-15:2026} til {pop:6-15:2030}.",
+    "facts": [
+     "pop:1-5:2030",
+     "pop:1-5:2026",
+     "pop:6-15:2026",
+     "pop:6-15:2030"
+    ]
+   }
+  },
+  {
+   "title": "Mindre tilskudd til tilrettelagte tjenester",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Forslaget regner med rundt to og en halv million kroner mindre i vertskommunetilskudd. Tilrettelagte tjenester skal også spare tre millioner på fire årsverk.",
+    "facts": [
+     "tilrett2"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Budsjettavtalen på Stortinget halverer tilskuddet i 2027 for kommuner som var foreslått kuttet helt. Vi vet ikke om dere er blant dem. Sjekk om beløpet stemmer.",
+    "facts": [
+     "halv",
+     "tilrett2"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Et utvalg mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg. Det anbefaler også å flytte legevakten til spesialisthelsetjenesten.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Dere er vertskommune for legevakten i Valdres. Et svar kan si hva en flytting vil bety for ansatte og naboer.",
+    "facts": [
+     "vert",
+     "nou12",
+     "nou-frist"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Forslaget bruker av et fond som alt er under kommunens grense",
+   "kind": "analyse",
+   "text": "Kommunestyrets regel er at fondet minst skal være ti prosent av inntektene, og at budsjettet ikke skal bruke av det under den grensen. Kommunens tabell viser under åtte prosent i 2027 og ni prosent i 2030. SSB har et høyere tall for 2025, {key:free_reserve:2025} prosent.",
+   "facts": [
+    "regel",
+    "minus",
+    "fondtab",
+    "key:free_reserve:2025"
+   ]
+  },
+  {
+   "title": "Flere eldre, men samme ramme hvert år",
+   "kind": "analyse",
+   "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Forslaget gir hjemmetjenester og institusjoner samme ramme hvert år fra 2027 til 2030. Trenger flere hjelp, må de samme pengene rekke til flere.",
+   "facts": [
+    "pop:80+:2030",
+    "pop:80+:2026",
+    "flat"
+   ]
+  },
+  {
+   "title": "Vann og avløp koster mer enn i landet, og prisen skal opp",
+   "kind": "analyse",
+   "text": "Gebyrene for vann og avløp var høyere enn i landet i 2025. Forslaget øker dem i 2027 for å dekke gamle underskudd på rundt tjuefem millioner kroner. Samtidig lekker det mer vann enn i landet, og rørene fornyes saktere.",
+   "facts": [
+    "gebyr",
+    "vanngebyr",
+    "va",
+    "lekk",
+    "vannror",
+    "ror"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan skal driften nå kommunens eget mål?",
+   "when": "I 2027, før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Målet er et netto driftsresultat på tre prosent. Kommunens tabell viser under én prosent hvert år fram til 2030.",
+    "facts": [
+     "restab"
+    ]
+   },
+   "options": [
+    {
+     "field": "Arbeidsmiljø",
+     "title": "Sett ett mål for lavere sykefravær i hver virksomhet",
+     "gives": "Kan gi mindre bruk av vikarer og roligere drift.",
+     "costs": "Krever tid fra ledere, og virkningen er usikker.",
+     "facts": [
+      "syk"
+     ]
+    },
+    {
+     "field": "Samferdsel",
+     "title": "Vurder å gjøre noen kommunale veier private",
+     "gives": "Kan senke utgiftene til vedlikehold og brøyting.",
+     "costs": "De som bor langs veien, må betale og ordne mer selv.",
+     "facts": [
+      "vei"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Legg ekstra kraftinntekter fra 2026 i fondet",
+     "gives": "Fondet kan komme nærmere grensen.",
+     "costs": "Mindre til tjenester i 2027. Utgiftene til drift blir ikke lavere av det.",
+     "facts": [
+      "kraft",
+      "regel"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal omsorgen møte flere eldre?",
+   "when": "I 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren skriver at det oppleves mindre rom for å effektivisere slik tjenestene er bygd opp. SSB venter {diff:80+:2026:2030} flere innbyggere på 80 år og eldre fra 2026 til 2030.",
+    "facts": [
+     "rom",
+     "diff:80+:2026:2030"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Prøv digitalt tilsyn om natten hjemme hos dem som ønsker det",
+     "gives": "Kan spare kjøring og gi roligere netter.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "rom"
+     ]
+    },
+    {
+     "field": "Bolig",
+     "title": "Utred boliger der flere kan få hjelp på samme sted",
+     "gives": "Kan bruke de ansattes tid bedre.",
+     "costs": "Krever lån, og bygg tar flere år.",
+     "facts": [
+      "tekbolig"
+     ]
+    },
+    {
+     "field": "Fordeling",
+     "title": "Flytt penger fra skole til omsorg når elevtallet synker",
+     "gives": "Kan gi omsorgen mer uten å øke budsjettet.",
+     "costs": "Skolen får mindre. Færre elever gir ikke nødvendigvis færre klasser.",
+     "facts": [
+      "pop:6-15:2030",
+      "pop:6-15:2026",
+      "diff:80+:2026:2030"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Skal Fagernes barnehage pusses opp eller bygges ny?",
+   "when": "Politisk sak i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Førti millioner kroner i 2028 er lagt inn som et eksempel på kostnaden. Fem andre store byggetiltak er beskrevet, men ikke lagt inn.",
+    "facts": [
+     "fagbhg",
+     "seks"
+    ]
+   },
+   "options": [
+    {
+     "field": "Oppvekst",
+     "title": "Tell ledige plasser i barnehagene først",
+     "gives": "Kan vise om dere trenger flere plasser, og hvor.",
+     "costs": "Barn og ansatte må vente lenger i dagens bygg.",
+     "facts": [
+      "plasser",
+      "pop:1-5:2030",
+      "pop:1-5:2026"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Puss opp i flere trinn",
+     "gives": "Kan spre utgiftene over tid.",
+     "costs": "Støy og flytting mens barna er der, og samlet pris kan bli høyere.",
+     "facts": [
+      "fagbhg"
+     ]
+    },
+    {
+     "field": "Samlet plan",
+     "title": "Sett de seks byggetiltakene opp mot hverandre før noe låses",
+     "gives": "Kan vise hva barnehagen fortrenger.",
+     "costs": "Avgjørelsen kan ta lengre tid.",
+     "facts": [
+      "seks",
+      "fagbhg"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke funnet hva kommunestyret vedtok i møtet 10. desember 2026. Planen kommunen lenker til, er skrevet som kommunedirektørens forslag.",
+  "Ett sted i planen står det at resultatet ventes positivt fra 2027. Tabellen og oppsummeringen viser minus i 2027. Vi følger tabellen.",
+  "Vi vet ikke hvorfor SSBs tall for fondet i 2025 er høyere enn kommunens eget.",
+  "Vedlegget om de store byggetiltakene er ikke lest."
+ ],
+ "own_facts": {
+  "minus": {
+   "source": "opp",
+   "statement": "Kommunedirektøren foreslo et budsjett for 2027 med underskudd på rundt to og en halv million kroner. Det dekkes i hovedsak fra disposisjonsfondet. Planen viser overskudd fra 2028 til 2030.",
+   "quotes": [
+    "Underskudd på netto driftsresultat på kr 2,599 millioner, som medfører bruk av disposisjonsfond med kr 2,4 millioner. Videre i økonomiplanen fra 2028 til 2030 viser netto driftsresultat overskudd på hhv kr 3,3 millioner, kr 3,7 millioner og kr 7 millioner, med tilsvarende avsetning til disposisjonsfond."
+   ]
+  },
+  "fall": {
+   "source": "opp",
+   "statement": "Kommunedirektøren skriver at underskuddene i 2023, 2024 og 2025 har tæret kraftig på disposisjonsfondet. Det er mer enn halvert siden utgangen av 2022, til rundt nitti millioner kroner.",
+   "quotes": [
+    "Underskuddene i 2023, 2024 og 2025 har tæret kraftig på disposisjonsfondet, som nå er på kr 90 milI. mot kr 232 mill. pr 31.12.2022."
+   ]
+  },
+  "regel": {
+   "source": "opp",
+   "statement": "Kommunestyrets regel er at fondet minst skal være ti prosent av driftsinntektene. Det skal ikke budsjetteres med bruk av fondet hvis det da kommer under ti prosent.",
+   "quotes": [
+    "Disposisjonsfondet skal minimum være på 10% av sum driftsinntekter og målet er 15%. Det skal ikke budsjetteres med bruk av disposisjonsfond hvis dette bringer fondet til under 10%.",
+    "Disposisjonsfondet var pr. 1.1.2026 på kr 90 mill., som er 10 mill. lavere enn måltallet på kr 100 mill. (10%)."
+   ]
+  },
+  "fondtab": {
+   "source": "mal",
+   "statement": "Kommunens egen tabell viser et disposisjonsfond på under åtte prosent i 2027 og ni prosent i 2030.",
+   "quotes": [
+    "Tabell | KOSTRA 2022 | KOSTRA 2023 | KOSTRA 2024 | KOSTRA 2025 | Budsjett 2026 | Økplan 2027 | Økplan 2028 | Økplan 2029 | Økplan 2030",
+    "Nord-Aurdal | 24,5 % | 17,4 % | 10,5 % | 8,6 % | 8,5 % | 7,7 % | 8,0 % | 8,3 % | 9,0 %"
+   ]
+  },
+  "restab": {
+   "source": "mal",
+   "statement": "Kommunens mål er et netto driftsresultat på tre prosent. Egen tabell viser under én prosent i alle årene fram til 2030.",
+   "quotes": [
+    "Tabell | KOSTRA 2022 | KOSTRA 2023 | KOSTRA 2024 | KOSTRA 2025 | Budsjett 2026 | Økplan 2027 | Økplan 2028 | Økplan 2029 | Økplan 2030",
+    "Nord-Aurdal | 0,4 % | -5,3 % | -4,5 % | -1,3 % | -0,3 % | -0,2 % | 0,3 % | 0,3 % | 0,6 %",
+    "Handlingsregel | 3,0 % | 3,0 % | 3,0 % | 3,0 % | 3,0 % | 3,0 % | 3,0 % | 3,0 % | 3,0 %"
+   ]
+  },
+  "flat": {
+   "source": "tab",
+   "statement": "Forslaget gir hjemmetjenester og institusjonstjenester samme netto ramme hvert år fra 2027 til 2030.",
+   "quotes": [
+    "Beløp i 1000\n | Regnskap 2025 | Oppr. budsjett 2026 | Rev. budsjett 2026 | Øk.plan 2027 | Øk.plan 2028 | Øk.plan 2029 | Øk.plan 2030",
+    "Institusjonstjenester | 52 012 | 53 611 | 53 611 | 57 790 | 57 790 | 57 790 | 57 790",
+    "Hjemmetjenester | 70 007 | 74 145 | 74 145 | 78 021 | 78 021 | 78 021 | 78 021"
+   ]
+  },
+  "nybhg": {
+   "source": "opp",
+   "statement": "Forslaget gir fire årsverk til en ny avdeling i Fagernes barnehage og fire til en ny avdeling i Skrautvål barnehage i 2027.",
+   "quotes": [
+    "kr 2,9 mill. økte utgifter, 4 årsverk til ny avdeling Fagernes barnehage fra 1.1.2027",
+    "kr 1,2 mill. økte utgifter, 4 årsverk til ny avdeling Skrautvål barnehage i løpet av 1.halvår 2027"
+   ]
+  },
+  "barnesk": {
+   "source": "opp",
+   "statement": "Forslaget sparer inn en avdelingsleder på barneskolen.",
+   "quotes": [
+    "kr 1,3 mill. innsparing, reduksjon med en avdelingsleder"
+   ]
+  },
+  "ungsk": {
+   "source": "us",
+   "statement": "Forslaget sparer inn halvannet årsverk på ungdomsskolen.",
+   "quotes": [
+    "Innsparing-reduksjon i årsverk. 1,5 åv"
+   ]
+  },
+  "fagbhg": {
+   "source": "opp",
+   "statement": "Kommunedirektøren vil ha en politisk sak i 2027 om å rehabilitere Fagernes barnehage eller bygge ny. Førti millioner kroner i 2028 er lagt inn som et eksempel på kostnaden.",
+   "quotes": [
+    "Vi har lagt inn prosjekterings- og investeringsmidler til rehabilitering/eller nybygg av Fagernes barnehage. Dette mener vi må utredes og legges frem som en politisk sak for 2027.",
+    "Vi har lagt inn kr 40 mill. i 2028 - dette må ansees som en eksempelsum som indikerer at dette uansett har en stor kostnad."
+   ]
+  },
+  "plasser": {
+   "source": "opp",
+   "statement": "Kommunedirektøren mener det først bør avklares hvor mange barnehageplasser det er i dagens bygg.",
+   "quotes": [
+    "Rehabilitering av Fagernes barnehage eller bygge helt ny barnehage. I helhet en økt kommunal utgift, som tilsier at det først bør avklares hvor mange plasser vi har i dagens bygningsmasse."
+   ]
+  },
+  "seks": {
+   "source": "opp",
+   "statement": "Planen beskriver seks store byggetiltak. Bare Fagernes barnehage er lagt inn. Samlet kan de koste over to hundre millioner kroner.",
+   "quotes": [
+    "Men, vi har beskrevet seks store investeringstiltak under vedlegg til økonomiplanen, der bare tiltak på Fagernes barnehage er prioritert inn i økonomiplanen ut fra at driftsøkonomien er stram.",
+    "Dette er tiltak som kan passere kr 200 millioner samlet, men flere av prosjektene kan og bør utsettes."
+   ]
+  },
+  "tilrett2": {
+   "source": "opp",
+   "statement": "Tilrettelagte tjenester får rundt to og en halv million kroner mindre i vertskommunetilskudd, og skal spare tre millioner på fire årsverk.",
+   "quotes": [
+    "kr 2,6 mill. reduksjon inntekt vertskommunetilskudd",
+    "kr 3 mill. innsparing, reduksjon lønnsutgifter 4 årsverk"
+   ]
+  },
+  "halv": {
+   "source": "innst",
+   "statement": "Etter budsjettavtalen på Stortinget får kommunene som var foreslått kuttet helt, halvert tilskuddet i 2027.",
+   "quotes": [
+    "viser til budsjettavtalen der kuttet i vertskommunetilskuddet delvis reverseres, ved at de kommunene som har blitt foreslått kuttet helt i 2027, får halvert sitt tilskudd i 2027."
+   ]
+  },
+  "va": {
+   "source": "opp",
+   "statement": "Vann og avløp hadde ved utgangen av 2025 underskudd fra tidligere år på til sammen rundt tjuefem millioner kroner. Forslaget øker gebyrene i 2027 for å dekke dem.",
+   "quotes": [
+    "Dette medførte at fremførbart underskudd pr 31.12.2025 på vann ble redusert til kr 8,6 mill. og på avløp økte det til kr 16,5 mill.",
+    "I budsjettet for 2027 legger vi inn en økning i gebyrene på hhv vann og avløp med ca. 5% og 8% fra 2026 til 2027, som skal gi overskudd for inndekning av fremførbare underskudd på både vann og avløp."
+   ]
+  },
+  "vert": {
+   "source": "helse",
+   "statement": "Nord-Aurdal er vertskommune for flere samarbeid i Valdres, blant annet Valdres lokalmedisinske senter med legevakt.",
+   "quotes": [
+    "Kommunalområdet omfatter også flere interkommunale samarbeid i Valdres der Nord-Aurdal kommune er vertskommune, blant annet Interkommunal barneverntjeneste i Valdres og Valdres lokalmedisinske senter (VLMS).",
+    "Ved VLMS drives blant annet interkommunal intermediæravdeling med kommunale akutte døgnplasser, legevakt og desentraliserte spesialisthelsetjenester i samarbeid med Sykehuset Innlandet."
+   ]
+  },
+  "rom": {
+   "source": "helse",
+   "statement": "Kommunedirektøren skriver at det oppleves mindre rom for å effektivisere helse og omsorg slik tjenestene er bygd opp. Nye innsparinger vil i større grad kreve at tjenestene organiseres på andre måter.",
+   "quotes": [
+    "Handlingsrommet for ytterligere effektivisering innenfor dagens tjenestestruktur oppleves mindre. Nye driftstilpasninger vil derfor i større grad kreve endringer i hvordan tjenestene organiseres og leveres, hvilket omfang kommunen kan tilby, og hvilket tjenestenivå som kan opprettholdes."
+   ]
+  },
+  "syk": {
+   "source": "org",
+   "statement": "Kommunens mål er et sykefravær under sju prosent. Da må det ned rundt tre prosentpoeng.",
+   "quotes": [
+    "Målet er at det samlede sykefraværet er under 7 %, som tilsier at sykefraværet må ned ca. 3%-poeng."
+   ]
+  },
+  "vei": {
+   "source": "opp",
+   "statement": "Kommunedirektøren skriver at kommunestyret bør vurdere å gjøre kommunale veier om til private hvis vedlikeholdet skal koste mindre.",
+   "quotes": [
+    "skal en oppnå ytterligere reduksjon på vedlikeholdskostnader så bør kommunestyret vurdere å ta opp igjen saken om nedklassifisering av kommunale veier til private veier."
+   ]
+  },
+  "tekbolig": {
+   "source": "opp",
+   "statement": "Kommunedirektøren skriver at det bør utredes nye boliger i tilrettelagte tjenester. Egnede boliger med velferdsteknologi kan gi mer effektiv bruk av de ansatte.",
+   "quotes": [
+    "Det er behov for å utrede etablering av nye boliger for brukere i Tilrettelagte tjenester.",
+    "Nye boliger med hensiktsmessig utforming og bruk av velferdsteknologi gir normalt bedre bo- og livskvalitet for brukerne, bedre arbeidsforhold for medarbeiderne og legger til rette for mer effektiv bruk av kommunens personellressurser."
+   ]
+  },
+  "kraft": {
+   "source": "opp",
+   "statement": "Kommunedirektøren skriver at høye kraftinntekter høsten 2026 kan gi et bedre resultat for 2026 enn ventet, men at utgiftene likevel må ned eller inntektene opp.",
+   "quotes": [
+    "Prognosen for 2026 er at vi får et mindre underskudd (merforbruk) ihht budsjett på kr 4 mill., men kraftinntektene fra andels- og konsesjonskraft i høst har vært høye og kan medføre et mer positivt resultat for 2026.",
+    "Om kraftinntektene medfører at vi kan avslutte 2026 med et overskudd (mindreforbruk), så må vi allikevel fortsette med å redusere utgiftene eller øke inntektene."
+   ]
+  }
+ },
+ "own_sources": {
+  "opp": {
+   "publisher": "Nord-Aurdal kommune",
+   "title": "Kommunedirektørens forslag til økonomiplan 2027–2030: kommunedirektørens oppsummering",
+   "url": "https://pub.framsikt.net/2027/nordaurdal/bm-2027-nak_okonomiplan_2027_-_2030#/generic/summary/6b890fef-36db-4006-bc96-19dbf8760fb3-cn",
+   "read_on": "2026-12-30"
+  },
+  "tab": {
+   "publisher": "Nord-Aurdal kommune",
+   "title": "Kommunedirektørens forslag til økonomiplan 2027–2030: driftsbudsjettet",
+   "url": "https://pub.framsikt.net/2027/nordaurdal/bm-2027-nak_okonomiplan_2027_-_2030#/generic/summary/budprp",
+   "read_on": "2026-12-30"
+  },
+  "mal": {
+   "publisher": "Nord-Aurdal kommune",
+   "title": "Kommunedirektørens forslag til økonomiplan 2027–2030: økonomisk utvikling i planperioden",
+   "url": "https://pub.framsikt.net/2027/nordaurdal/bm-2027-nak_okonomiplan_2027_-_2030#/generic/summary/prfrev",
+   "read_on": "2026-12-30"
+  },
+  "us": {
+   "publisher": "Nord-Aurdal kommune",
+   "title": "Kommunedirektørens forslag til økonomiplan 2027–2030: ungdomsskole",
+   "url": "https://pub.framsikt.net/2027/nordaurdal/bm-2027-nak_okonomiplan_2027_-_2030#/generic/orgstructuremain/2/35",
+   "read_on": "2026-12-30"
+  },
+  "helse": {
+   "publisher": "Nord-Aurdal kommune",
+   "title": "Kommunedirektørens forslag til økonomiplan 2027–2030: helse og omsorg",
+   "url": "https://pub.framsikt.net/2027/nordaurdal/bm-2027-nak_okonomiplan_2027_-_2030#/budsa/orgstructuremain/4",
+   "read_on": "2026-12-30"
+  },
+  "org": {
+   "publisher": "Nord-Aurdal kommune",
+   "title": "Kommunedirektørens forslag til økonomiplan 2027–2030: organisasjon og medarbeidere",
+   "url": "https://pub.framsikt.net/2027/nordaurdal/bm-2027-nak_okonomiplan_2027_-_2030#/generic/summary/a9030b46-7630-44af-acd4-7117bafcea64-cn",
+   "read_on": "2026-12-30"
+  },
+  "innst": {
+   "publisher": "Stortinget",
+   "title": "Innst. 11 S (2026–2027) om helse- og omsorgsbudsjettet for 2027",
+   "url": "https://www.stortinget.no/globalassets/pdf/innstillinger/stortinget/2026-2027/inns-202627-011s.pdf",
+   "read_on": "2026-12-30"
+  }
+ }
+}

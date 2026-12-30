@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "written_on": "2026-12-30",
  "generated_by": {
   "model": "Claude Opus",
@@ -12,7 +12,7 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Omsorgen er foreslått å spare tretten millioner. Hva flomsikring koster, er uavklart.",
+  "text": "Omsorgen er foreslått å spare tretten millioner. Kommunens utgift til flomsikring er uavklart.",
   "facts": [
    "fsk",
    "spar",
@@ -22,7 +22,7 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "Tjenestene har brukt mer enn de har penger til. I 2026 var kommunens anslag for underskuddet rundt atten millioner kroner. Formannskapet foreslo 24. november 2026 et budsjett der omsorgen får det største sparekravet.",
+   "text": "Tjenestene har brukt mer enn budsjettet de siste årene. For 2026 anslår kommunen underskuddet til rundt atten millioner kroner, uten ekstra penger gitt underveis. Formannskapet foreslo 24. november 2026 et budsjett der omsorgen får det største sparekravet.",
    "facts": [
     "under",
     "fsk",
@@ -58,7 +58,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Forslaget er å redusere årsverk i turnus og ta bort fem plasser på Landmo. Samtidig får omsorgen nær åtte millioner kroner for å dekke et merforbruk fra før.",
+    "text": "Forslaget er å redusere årsverk i turnus og ta bort fem plasser på Landmo. Samtidig får omsorgen nær åtte millioner kroner for å dekke merforbruket fra 2025.",
     "facts": [
      "spar",
      "plasser",
@@ -67,11 +67,11 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Omsorgen må altså både spare og holde et budsjett den ikke har klart de siste årene. For 2028 er det lagt inn et nytt sparekrav på drøyt fire millioner kroner.",
+    "text": "Merforbruket fra 2026, rundt sju millioner kroner, kommer i tillegg til sparekravet. For 2028 er det lagt inn et nytt sparekrav på drøyt fire millioner kroner.",
     "facts": [
-     "under24",
      "spar28",
-     "spar"
+     "spar",
+     "sju"
     ]
    }
   },
@@ -90,11 +90,32 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Kommunen har foreløpig satt sin del til tretti millioner kroner. Tillegg som turveier og bruer vil øke den.",
+    "text": "Kommunen har foreløpig satt sin del til tretti millioner kroner. Den øker hvis dere også vedtar tillegg, for eksempel turveier og bruer.",
     "facts": [
      "flompris",
      "mer",
      "merhva"
+    ]
+   }
+  },
+  {
+   "title": "Dokka videregående skole er vedtatt lagt ned",
+   "when": "Fylkeskommunen behandler et nytt tilbud i 2027",
+   "status": "uavklart",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Fylkeskommunen har vedtatt nedleggelsen. Kommunen har levert en utredning om et nytt tilbud på Dokka, kalt Landmodellen.",
+    "facts": [
+     "vgs",
+     "landm"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunen ville ha tilbudet klart til høsten 2027. Den skriver at sjansen for det blir mindre jo lenger saken tar.",
+    "facts": [
+     "landm"
     ]
    }
   },
@@ -125,17 +146,19 @@
   {
    "title": "Planen for 2028 krever mye mer lån enn driften er lagt opp til",
    "kind": "analyse",
-   "text": "Driftsbudsjettet bygger på rundt førti millioner kroner i nye lån hvert år, utenom vann, avløp og startlån. Regner vi likt på investeringstabellen, blir det nær tre ganger så mye i 2028. Da er brannstasjonen satt opp, og flomsikringen har sannsynlig byggestart.",
+   "text": "Driftsbudsjettet bygger på rundt førti millioner kroner i nye lån hvert år, utenom vann, avløp og startlån. Regner vi likt på investeringstabellen, blir det nær tre ganger så mye i 2028. Da er brannstasjonen satt opp, og flomsikringen har sannsynlig byggestart. Planen når heller aldri kommunens mål om å betale minst tretti prosent av investeringene uten lån.",
    "facts": [
     "laan40",
     "inv28",
-    "tid"
+    "tid",
+    "sum28",
+    "egen"
    ]
   },
   {
    "title": "Sparepengene er mindre enn SSBs tall kan tyde på",
    "kind": "analyse",
-   "text": "SSB viser et disposisjonsfond på {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Den delen kommunen selv kaller generelt fond, var på under seks prosent. Målet er ti prosent innen utgangen av 2028. Målet er skjøvet på flere ganger, og planen forutsetter at fondet ikke blir brukt underveis.",
+   "text": "SSB viser et disposisjonsfond på {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Den delen kommunen selv kaller generelt fond, var på under seks prosent etter 2025. Målet er ti prosent innen utgangen av 2028, og planen forutsetter at fondet ikke blir brukt underveis.",
    "facts": [
     "key:free_reserve:2025",
     "land:free_reserve:2025",
@@ -145,12 +168,11 @@
    ]
   },
   {
-   "title": "Omsorgen skal ha færre årsverk, men mangler alt folk",
+   "title": "Omsorgen er foreslått å kutte årsverk, men mangler fagfolk",
    "kind": "analyse",
-   "text": "Kommunen peker på mangel på kvalifiserte folk som hovedårsak til merforbruket i omsorgen. Faste ansatte tar ekstravakter, ofte med overtid. SSB venter at det i 2030 er {per80:2030} innbyggere fra 19 til 66 år for hver på 80 år og eldre, mot {per80:2026} i 2026.",
+   "text": "Kommunen peker på mangel på kvalifiserte folk som hovedårsak til merforbruket i omsorgen. SSB venter at det i 2030 er {per80:2030} innbyggere fra 19 til 66 år for hver på 80 år og eldre, mot {per80:2026} i 2026.",
    "facts": [
     "mangel",
-    "overtid",
     "per80:2030",
     "per80:2026",
     "spar"
@@ -163,7 +185,7 @@
    "when": "Ved første økonomirapport i 2027",
    "why": {
     "kind": "analyse",
-    "text": "Konsulentene mente at omsorgen kan spare fra vel ti til nær tjuetre millioner kroner. Tre år på rad har området fått ekstra penger underveis.",
+    "text": "Konsulentene mente at omsorgen kan spare fra vel ti til nær tjuetre millioner kroner. De siste tre årene har området fått store tillegg underveis.",
     "facts": [
      "potensial",
      "under24"
@@ -224,7 +246,7 @@
     {
      "field": "Byutvikling",
      "title": "Vedta turveier og bruer hver for seg, med egen pris",
-     "gives": "Dere ser hva selve sikringen koster, og kan velge bort resten.",
+     "gives": "Kan vise hva selve sikringen koster, og gjøre det lettere å velge bort resten.",
      "costs": "Det kan bli dyrere å bygge dem senere enn sammen med sikringen.",
      "facts": [
       "mer",
@@ -238,7 +260,7 @@
    "when": "Før 2. februar 2027",
    "why": {
     "kind": "analyse",
-    "text": "Kommunen samarbeider alt med andre om legevakt og barnevern, og skriver at mer samarbeid er nødvendig.",
+    "text": "Kommunen samarbeider alt med andre om legevakt og barnevern, og skriver at samarbeid med naboene er nødvendig.",
     "facts": [
      "samarbeid",
      "iks",
@@ -250,7 +272,7 @@
     {
      "field": "Samarbeid",
      "title": "Svar at dere vil løse mer sammen med naboene",
-     "gives": "Kan gi større fagmiljøer uten å flytte styringen.",
+     "gives": "Kan gi større fagmiljøer uten å slå seg sammen.",
      "costs": "Hver kommune får mindre å si alene, og avtaler tar tid.",
      "facts": [
       "samarbeid",
@@ -271,9 +293,8 @@
   }
  ],
  "unsure": [
-  "Vi har ikke funnet hva kommunestyret vedtok i desember 2026. Høringen av forslaget varte til 9. desember.",
-  "Lånene i 2028 har vi regnet ut fra investeringstabellen, uten startlån, vann og avløp. Kommunen har ikke skrevet dette tallet selv.",
-  "SSB viser at få innbyggere er knyttet til anlegg som oppfyller rensekravet. Vi har ikke funnet en forklaring i planen."
+  "Vi har ikke funnet hva kommunestyret vedtok i desember 2026.",
+  "Lånene i 2028 har vi regnet ut fra investeringstabellen, uten startlån, vann og avløp."
  ],
  "own_facts": {
   "fsk": {
@@ -286,10 +307,11 @@
   },
   "under": {
    "source": "plan",
-   "statement": "Tjenestene har brukt mer enn budsjettet i flere år. Underskuddet i den styrbare driften var tjuefem millioner kroner i 2025 og er anslått til rundt atten millioner i 2026.",
+   "statement": "Tjenestene har brukt mer enn budsjettet i flere år. Underskuddet i den styrbare driften var tjuefem millioner kroner i 2025 og er anslått til rundt atten millioner i 2026. Styrbar drift er regnet uten ekstra penger gitt i økonomirapportene.",
    "quotes": [
     "Nordre Land kommune har de siste årene hatt merforbruk i den styrbare driften.",
-    "25 mill. i 2025. For 2026 er underskudd i styrbar drift estimert til ca. kr. 18 mill."
+    "25 mill. i 2025. For 2026 er underskudd i styrbar drift estimert til ca. kr. 18 mill.",
+    "Økonomisk forbruks-% som presenteres er styrbar drift for virksomheten eksklusive tilførsel i tertialrapporter som følge av merforbruk."
    ]
   },
   "spar": {
@@ -485,6 +507,47 @@
     "Kommunalt finansieringsvedtak og bevilgninger",
     "2028 Sannsynlig byggestart"
    ]
+  },
+  "sju": {
+   "source": "plan",
+   "statement": "Omsorgen tar også med seg et merforbruk fra 2026 på rundt sju millioner kroner inn i 2027. Det kommer i tillegg til sparekravet.",
+   "quotes": [
+    "I tillegg til innsparing på 13 mill vil 24+ ha med seg en «høyere fart»/merforbruk fra 2026 inn i 2027 som utgjør om lag 7 mill som kommer i tillegg."
+   ]
+  },
+  "sum28": {
+   "source": "plan",
+   "statement": "I 2028 er startlån satt opp med tretti millioner kroner, vann og avløp på Dokka med rundt elleve og i Synnfjell med rundt femtisju.",
+   "quotes": [
+    "Startlån - husbanklån                                    30 000      30 000     30 000    30 000",
+    "Sum investeringer VA Dokka                               11 200      11 200     12 800     9 800",
+    "Sum investeringer VA Synnfjell                             8 300     56 500     45 000         0"
+   ]
+  },
+  "egen": {
+   "source": "plan",
+   "statement": "Kommunen har som mål at minst tretti prosent av investeringene betales uten lån, utenom vann, avløp og startlån. Planen når ikke målet i noen av årene 2027 til 2030. Flomsikringen er ikke regnet med.",
+   "quotes": [
+    "Nordre Land kommune skal ha en egenfinansiering av investeringer på minst 30 %.",
+    "Finansiering av investeringsbudsjettet utover bruk av lån kalles egenfinansiering.",
+    "2027        2028        2029        2030\n Egenfinansiering\n Mål                         30 %        30 %         30 %      30 %\n Måloppnåelse i %         20,59 %     23,16 %      26.50 %   26.50 %\n Måloppnåelse                 Nei         Nei          Nei       Nei"
+   ]
+  },
+  "vgs": {
+   "source": "plan",
+   "statement": "Fylkeskommunen har vedtatt å legge ned Dokka videregående skole. Kommunen mener vedtaket svekker grunnlaget for en god utvikling.",
+   "quotes": [
+    "Fylkeskommunens vedtak om nedleggelse av Dokka videregående skole har ytterligere svekket grunnlaget for en positiv utvikling."
+   ]
+  },
+  "landm": {
+   "source": "landmodell",
+   "statement": "Kommunen har levert en utredning om et nytt videregående tilbud på Dokka, Landmodellen, og ville ha det på plass høsten 2027. Fylkeskommunen har opplyst at saken skal behandles politisk i 2027.",
+   "quotes": [
+    "Dermed startet arbeidet med en utredning som skal danne grunnlaget for politisk behandling av det videregående opplæringstilbudet på Dokka.",
+    "Ambisjonen har hele tiden vært å få Landmodellen på plass til skolestart høsten 2027. Fylkeskommunen har imidlertid opplyst at saken skal behandles politisk i 2027, noe kommunen har reagert sterkt på.",
+    "Jo lenger prosessen trekker ut, desto mindre blir muligheten for at Landmodellen kan bli et reelt alternativ for ungdommene allerede høsten 2027."
+   ]
   }
  },
  "own_sources": {
@@ -510,6 +573,12 @@
    "publisher": "Nordre Land kommune",
    "title": "Flomsikring: Tidslinje",
    "url": "https://www.nordre-land.kommune.no/saker-og-prosjekter/arkiv-for-saker-og-prosjekter/2026-09-14-flomsikring/tidslinje",
+   "read_on": "2026-12-30"
+  },
+  "landmodell": {
+   "publisher": "Nordre Land kommune",
+   "title": "Hva skjer med Landmodellen?",
+   "url": "https://www.nordre-land.kommune.no/nyhetsarkiv/nyheter/2026-12-23-hva-skjer-med-landmodellen",
    "read_on": "2026-12-30"
   }
  }

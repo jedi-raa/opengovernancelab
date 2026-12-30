@@ -1,0 +1,508 @@
+{
+ "state": "unread",
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "rests_on": "council",
+ "headline": {
+  "kind": "analyse",
+  "text": "Budsjettet for 2027 bruker av et fond som kommunedirektøren kaller urovekkende lavt.",
+  "facts": [
+   "bruk",
+   "lavt"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret vedtok budsjettet 17. desember 2026. Det bruker nesten sju millioner kroner av disposisjonsfondet, som er kommunens sparepenger. Innsparingene er på rundt elleve millioner. Samtidig venter kommunen at barnevernet koster nesten sju millioner mer i året.",
+   "facts": [
+    "vedtak",
+    "bruk",
+    "spar",
+    "barnevern"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat er inntektene minus drift, renter og avdrag. Kommunen skriver at det er positivt i 2027 på grunn av kraft og gebyrområder. Resten av driften går i minus. Kommunens egen regel for resultatet blir ikke nådd i 2027.",
+   "facts": [
+    "plussgrunn",
+    "maal"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Tre valg står foran dere: hvordan fondet skal bygges opp, hvor avløpet skal renses, og hva dere svarer staten om små kommuner.",
+   "facts": [
+    "mangler",
+    "felles",
+    "nou12",
+    "nou-frist"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Nye takster for eiendomsskatten",
+   "when": "Fra 2028",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Eiendommene i kommunen takseres på nytt i 2026 og 2027. Planen regner med rundt ni millioner kroner mer i eiendomsskatt i 2028 enn i 2027.",
+    "facts": [
+     "takst",
+     "skatt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Bedringen i økonomien fra 2028 forutsetter at skatten øker. Hvor mye den øker, avhenger av de nye takstene.",
+    "facts": [
+     "forutsatt",
+     "skatt"
+    ]
+   }
+  },
+  {
+   "title": "To færre lærerårsverk på ungdomsskolen",
+   "when": "Fra høsten 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Ungdomsskolen skal ha to færre lærerårsverk. Kommunen mener at to av trinnene ikke trenger å deles i to klasser.",
+    "facts": [
+     "larere"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. I 2040 venter SSB {pop:6-15:2040}. Nedgangen kan altså være midlertidig.",
+    "facts": [
+     "pop:6-15:2030",
+     "pop:6-15:2026",
+     "pop:6-15:2040"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Et utvalg mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg. Det anbefaler også å flytte legevakten til spesialisthelsetjenesten.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Øystre Slidre har {pop:all:2026} innbyggere i 2026. SSB venter omtrent like mange i 2030.",
+    "facts": [
+     "pop:all:2026",
+     "pop:all:2030"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Fondet er over landet hos SSB, men under kommunens egen regel",
+   "kind": "analyse",
+   "text": "SSB viser et disposisjonsfond på {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Kommunen holder kraftfondet utenfor når den måler mot egen regel. Da mangler det rundt femtini millioner kroner i 2027, og fortsatt over førti millioner i 2030.",
+   "facts": [
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "mangler"
+   ]
+  },
+  {
+   "title": "Tilskuddet for flyktninger faller før utgiftene",
+   "kind": "analyse",
+   "text": "Kommunen er bedt om å bosette ni færre flyktninger i 2027 enn i 2026. Tilskuddet faller med over tre millioner kroner, og det tar lengre tid å få ned utgiftene. Planen regner med lavere sosialhjelp. Våren 2026 brukte kommunen rundt to millioner mer på den enn budsjettert.",
+   "facts": [
+    "flykt",
+    "tregt",
+    "sosialkutt",
+    "sosial"
+   ]
+  },
+  {
+   "title": "Kommunen og SSB sier ulike ting om rensingen",
+   "kind": "analyse",
+   "text": "Kommunen skriver at renseanleggene overholdt kravene i 2025. SSB viser at andelen innbyggere på anlegg der kravet ikke er oppfylt, var høyere enn i landet. Finn ut hvorfor før dere bestemmer hvor mye som skal bygges.",
+   "facts": [
+    "overholdt",
+    "ikkerens"
+   ]
+  },
+  {
+   "title": "Rom stenges før det blir flere eldre",
+   "kind": "analyse",
+   "text": "Kommunen stenger tre rom på korttidsavdelingen og skriver at det har vært ledig plass. SSB venter {pop:80+:2030} innbyggere som er 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. I 2040 venter SSB {pop:80+:2040}. Rommene kan bli nødvendige senere.",
+   "facts": [
+    "rom",
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "pop:80+:2040"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan skal fondet bygges opp?",
+   "when": "I 2027, før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Fondet er under kommunens egen regel i hele perioden. Blir eiendomsskatten lavere enn ventet, svekkes også bedringen fra 2028.",
+    "facts": [
+     "mangler",
+     "forutsatt"
+    ]
+   },
+   "options": [
+    {
+     "field": "Næring",
+     "title": "Bruk mindre av eiendomsskatten på næring i noen år",
+     "gives": "Kan gi mer til drift og fond. Regelen tillater det.",
+     "costs": "Løyper, landbruk og reiseliv kan få mindre.",
+     "facts": [
+      "naring"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "Hjelp flere flyktninger raskere ut i jobb",
+     "gives": "Kan gi lavere sosialhjelp og flere arbeidstakere.",
+     "costs": "Krever ansatte samtidig som dere skal ta ned stillinger.",
+     "facts": [
+      "sosialkutt",
+      "tregt",
+      "larere"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Bruk digital hjemmeoppfølging til flere enn psykisk helse",
+     "gives": "Kan gi færre besøk og tidligere hjelp.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "digital"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvor skal avløpet renses, og hvor mye kan bygges?",
+   "when": "I 2027, når utredningen er ferdig",
+   "why": {
+    "kind": "analyse",
+    "text": "Beito renseanlegg bygges ut for femti millioner kroner. Planen setter foreløpig av over hundre og tretti millioner til mer rensing. Arealplanen åpner for mange nye enheter ved Øyangen, hvis vannet og anlegget tåler det.",
+    "facts": [
+     "beito",
+     "rens132",
+     "hytter"
+    ]
+   },
+   "options": [
+    {
+     "field": "Samarbeid",
+     "title": "Gå for et felles renseanlegg med naboene",
+     "gives": "Kan gi flere å dele kostnader og fagfolk med.",
+     "costs": "Tre kommuner må bli enige, og det kan ta tid.",
+     "facts": [
+      "felles"
+     ]
+    },
+    {
+     "field": "Arealbruk",
+     "title": "Vent med nye hyttefelt til rensingen er på plass",
+     "gives": "Kan skåne vannet og gi bedre tid til å velge anlegg.",
+     "costs": "Kan gi færre oppdrag for byggebransjen og mindre i gebyrer.",
+     "facts": [
+      "hytter",
+      "overholdt"
+     ]
+    },
+    {
+     "field": "Vannforsyning",
+     "title": "Tett lekkasjer før dere henter mer vann",
+     "gives": "Kan senke uttaket fra Olevatnet, som er større enn konsesjonen tillater.",
+     "costs": "Å grave opp rør koster, og det kan trengs mer vann likevel.",
+     "facts": [
+      "olevatn",
+      "lekkasje"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal dere svare om små kommuner?",
+   "when": "Før 2. februar 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Dere bruker alt Valdres lokalmedisinske senter, og har vedtatt å endre samarbeidet i regionen.",
+    "facts": [
+     "vlms",
+     "valdres",
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "options": [
+    {
+     "field": "Samarbeid",
+     "title": "Svar at Valdres kan løse mer sammen",
+     "gives": "Kan bygge videre på samarbeid som finnes.",
+     "costs": "Hver kommune får mindre å si alene.",
+     "facts": [
+      "vlms",
+      "valdres"
+     ]
+    },
+    {
+     "field": "Kommunestruktur",
+     "title": "Be om en utredning av sammenslåing",
+     "gives": "Kan vise hva innbyggerne vinner og taper.",
+     "costs": "Tar tid og penger, og blir neppe ferdig før fristen.",
+     "facts": [
+      "nou12",
+      "nou-frist"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi vet ikke hvorfor SSB og kommunen har ulik beskrivelse av rensingen i 2025.",
+  "Vedtaket viser til et notat og til endringer gjort i møtet. Dem har vi ikke lest hver for seg.",
+  "Vi har ikke funnet når NVE avgjør søknaden om Olevatnet."
+ ],
+ "own_facts": {
+  "vedtak": {
+   "source": "os",
+   "statement": "Kommunestyret vedtok økonomiplanen for 2027–2030 med budsjett for 2027 den 17. desember 2026.",
+   "quotes": [
+    "Vedteke av kommunestyret 17.12.2026 i sak 83/26",
+    "Kommunestyret vedtek økonomiplan 2027-2030 med årsbudsjett for 2027"
+   ]
+  },
+  "lavt": {
+   "source": "os",
+   "statement": "Kommunedirektøren skriver at kommunen har et urovekkende lavt disposisjonsfond etter flere år med underskudd i driften.",
+   "quotes": [
+    "Etter ﬂeire år med underskot i drifta har kommunen eit urovekkande lågt disposisjonsfond."
+   ]
+  },
+  "bruk": {
+   "source": "os",
+   "statement": "Planen bruker nesten sju millioner kroner av disposisjonsfondet i 2027. Fra 2028 til 2030 settes det av penger igjen.",
+   "quotes": [
+    "Økonomiplanen er balansert ved å bruke av disposisjonsfond i 2027 med 6.812`. Etter det er det ført tilbake til fondet 1.156`, 4.550` og 4.132`i 2028-2030, totalt i planperioden er det budsjettert avsett til fondet 3.026`."
+   ]
+  },
+  "spar": {
+   "source": "os",
+   "statement": "Planen har innsparinger på rundt elleve millioner kroner i 2027 og nesten tolv millioner hvert av de neste årene.",
+   "quotes": [
+    "lagt inn innsparingar på 11,3 mill. i 2027 og ca. 11,8 mill. årleg i resten av økonomiplanperioden."
+   ]
+  },
+  "plussgrunn": {
+   "source": "os",
+   "statement": "Resultatet for 2027 er positivt på grunn av overskudd på kraft og gebyrområder. Resten av driften går i minus.",
+   "quotes": [
+    "At resultatet er positivt (med 1,5 mill.), og ikkje negativt, skuldast overskot på kraftforvaltning (3,2 mill.) og sjølvkostområde (0,56 mill.) med netto avsetning til fond. Generaløkonomien elles viser negativt resultat."
+   ]
+  },
+  "maal": {
+   "source": "os",
+   "statement": "Kommunen skriver at den ikke klarer å holde sin egen regel for netto driftsresultat i 2027.",
+   "quotes": [
+    "Vi klarer ikkje å halde kommunen sin handlingsregel for netto driftsresultat i 2027."
+   ]
+  },
+  "mangler": {
+   "source": "os",
+   "statement": "Kommunens regel er at fondene uten kraftfondet skal ha en viss størrelse i forhold til inntektene. I 2027 mangler det nesten seksti millioner kroner, og i 2030 over førti millioner.",
+   "quotes": [
+    "Kommunen har som handlingsregel at disposisjonsfonda utanom kraftfond skal utgjera minst 15% av sum driftsinntekter.",
+    "Kommunen manglar ca. 59 mill. på fond i 2027, 72 mill. i 2028, 59 mill. i 2029 og 44 mill. i 2030 i forhold til handlingsregelen."
+   ]
+  },
+  "barnevern": {
+   "source": "os",
+   "statement": "Kommunen venter at barnevernet koster nesten sju millioner kroner mer i året enn i budsjettet for 2026.",
+   "quotes": [
+    "Utgiftene innan barnevern er auka med 6,8 mill. årleg."
+   ]
+  },
+  "takst": {
+   "source": "os",
+   "statement": "Alle eiendommer i kommunen skal takseres på nytt i 2026 og 2027. De nye takstene gjelder fra skatteåret 2028.",
+   "quotes": [
+    "det skal gjennomførast ny alminneleg taksering av alle eigedomar i Øystre Slidre kommune i 2026-2027, og nye takstar skal ha verknad frå og med skatteåret 2028."
+   ]
+  },
+  "skatt": {
+   "source": "os",
+   "statement": "Planen regner med rundt ni millioner kroner mer i eiendomsskatt i 2028 enn i 2027.",
+   "quotes": [
+    "Budsjett Regnskap (end) Budsjett Budsjett Budsjett Budsjett 2025 2026 2027 2028 2029 2030",
+    "3 Eigedomsskatt 32 110 32 101 32 570 41 563 41 563 41 563"
+   ]
+  },
+  "forutsatt": {
+   "source": "os",
+   "statement": "Kommunen skriver at bedringen fra 2028 forutsetter at eiendomsskatten øker etter takseringen.",
+   "quotes": [
+    "Nedgangen i underdekning frå 2028 er under forutsetning av at eigedomsskatteinntektene aukar etter omtakseringa i 2027."
+   ]
+  },
+  "naring": {
+   "source": "os",
+   "statement": "Kommunens regel er at over halvparten av eiendomsskatten fra boliger og fritidsboliger går til næringsutvikling. Det omfatter blant annet løyper, landbruk og reiseliv. Planen kan bruke mer eller mindre det enkelte år.",
+   "quotes": [
+    "Eigedomsskatten frå bustader/fritidsbustader skal nyttast slik: 40% til kommunal drift og investering og 60% til næringsutvikling i heile kommunen.",
+    "tiltak innan landbruk og reiseliv og regionale utviklingstiltak. Kommunen kan i økonomiplanen bruke meir/mindre det enkelte år ut frå ei vurdering av den økonomiske situasjonen."
+   ]
+  },
+  "larere": {
+   "source": "os",
+   "statement": "Ungdomsskolen skal ha to færre lærerårsverk. Kommunen vurderer at to av trinnene ikke trenger å deles i to klasser.",
+   "quotes": [
+    "Tiltaket inneber å redusere bemanninga i ungdomsskulen med 200% stilling.",
+    "Vi vurderer at 8. og 10. trinn ikkje treng å delast på to klasser."
+   ]
+  },
+  "flykt": {
+   "source": "os",
+   "statement": "Kommunen er bedt om å bosette ni færre flyktninger i 2027 enn i 2026. Den venter over tre millioner kroner mindre i tilskudd fra staten.",
+   "quotes": [
+    "Vi er oppmoda om å busette 16 personar i 2027. Dette er 9 færre enn i 2026 (20 ordinære og 5 einslege mindreårige ﬂyktningar).",
+    "I forhold til budsjett for 2026 vil vi i 2027 få 3,3 mill. mindre tilskot frå staten."
+   ]
+  },
+  "tregt": {
+   "source": "os",
+   "statement": "Budsjettet for flyktningarbeidet har et underskudd på rundt fem millioner kroner. Kommunen skriver at det tar lengre tid å få ned tjenestene og utgiftene.",
+   "quotes": [
+    "Flyktningøkonomien viser underskot på ca. 5,1 mill., bl.a. etter nedjustering av talet på busette og tilskotsinntekter. Det tek lengre tid å skalere ned tenestene og utgifter."
+   ]
+  },
+  "sosial": {
+   "source": "ik",
+   "statement": "De fire første månedene i 2026 brukte Øystre Slidre rundt to millioner kroner mer på økonomisk sosialhjelp enn budsjettert.",
+   "quotes": [
+    "Øystre Slidre kommune",
+    "På økonomisk sosialhjelp er det et merforbruk på kr 2 260.000,- i forhold til budsjett."
+   ]
+  },
+  "sosialkutt": {
+   "source": "os",
+   "statement": "Planen regner med å få sosialhjelpen ned med halvannen million kroner i 2027 og to millioner i året fra 2028.",
+   "quotes": [
+    "Felles HO Ta ned sosialstønad ved tiltak i NAV 1 500 2 000 2 000 2 000"
+   ]
+  },
+  "overholdt": {
+   "source": "os",
+   "statement": "Kommunen skriver at renseanleggene overholdt rensekravene i 2025. Den skriver også at Beito renseanlegg i perioder er helt oppe mot grensen for hva det kan ta imot.",
+   "quotes": [
+    "Drifta av avløpsreinseanlegga var samla sett god i 2025, og anlegga overheldt reinsekrava.",
+    "Belastninga varierer mykje gjennom året som følgje av turisttrafikken, og anlegget er i periodar heilt opp mot dimensjonert kapasitet."
+   ]
+  },
+  "beito": {
+   "source": "os",
+   "statement": "Kommunen skal bygge ut Beito renseanlegg for femti millioner kroner i 2027 og 2028.",
+   "quotes": [
+    "Utvide Beito RA med ei ny reinseline i 2027 og 2028 for å auke reinsekapasiteten ved Beito RA. Det vert sett av 50 mill. kr. til tiltaket."
+   ]
+  },
+  "felles": {
+   "source": "os",
+   "statement": "Et felles renseanlegg med Nord-Aurdal og Vestre Slidre skal utredes i 2027.",
+   "quotes": [
+    "Greie ut eit felles reinseanlegg for kommunane Nord-Aurdal kommune, Vestre Slidre kommune og Øystre Slidre kommune, Valdres RA, i 2027."
+   ]
+  },
+  "rens132": {
+   "source": "os",
+   "statement": "Planen setter foreløpig av over hundre og tretti millioner kroner til større rensekapasitet, i tillegg til Beito.",
+   "quotes": [
+    "Det er førebels sett av 132 mill. til tiltak for auka reinsekapasitet i økonomiplanen i tillegg til 50 mill. til utbygging av Beito RA."
+   ]
+  },
+  "olevatn": {
+   "source": "os",
+   "statement": "Kommunen tar ut mer vann fra Olevatnet enn konsesjonen tillater. Den har søkt NVE om nye vilkår.",
+   "quotes": [
+    "Kommunen overheld ikkje gjeldande konsesjonsvilkår for uttak av vatn frå Olevatnet. Søknad om revisjon av konsesjonsvilkåra er sendt til NVE og er under behandling."
+   ]
+  },
+  "lekkasje": {
+   "source": "os",
+   "statement": "Kommunen skriver at det er viktig å redusere lekkasjer for å bruke mindre vann fra Ole vassverk.",
+   "quotes": [
+    "Det vil framleis vere viktig å redusere lekkasjar på leidningsnettet for å redusere vassforbruket frå Ole vassverk."
+   ]
+  },
+  "hytter": {
+   "source": "os",
+   "statement": "Arealplanen åpner for mange nye enheter i området som drenerer til Øyangen, hvis vannet og avløpsanlegget tåler det.",
+   "quotes": [
+    "kommunen, dersom resipienten og det kommunale avløpsanlegget har kapasitet til det, etablere inntil 4855 PE som utgjer 971 nye einingar."
+   ]
+  },
+  "rom": {
+   "source": "os",
+   "statement": "Kommunen stenger tre rom på korttidsavdelingen. Den skriver at det over tid har vært ledig plass i institusjon og hjemmetjeneste.",
+   "quotes": [
+    "Det har over tid vore ledig kapasitet i institusjon- og heimetenesta. I tillegg til tiltaket med å stenge tre rom på korttidsavdelinga vil tenesta arbeide med å tilpasse ressursbruken til behovet"
+   ]
+  },
+  "digital": {
+   "source": "os",
+   "statement": "Digital hjemmeoppfølging gikk fra to aktive brukere i mars 2026 til nesten tretti i september. Det meste av økningen er i psykisk helse.",
+   "quotes": [
+    "Innanfor digital heimeoppfølging har vi auka frå to aktive brukarar i mars 26 til 27 aktive brukarar i september 26. Det er hovudsakeleg innanfor psykisk helse vi har auka (96%)."
+   ]
+  },
+  "valdres": {
+   "source": "os",
+   "statement": "Øystre Slidre har vedtatt å legge ned Valdres natur- og kulturpark og flytte oppgaver til Regionrådet i Valdres.",
+   "quotes": [
+    "Kommunestyre har i sak 75/26 gjort vedtak om at VNK vert lagt ned og at det vert verksemdsoverført eit årsverk til Regionrådet i Valdres IPR."
+   ]
+  },
+  "vlms": {
+   "source": "os",
+   "statement": "Kommunen skriver at den har gode erfaringer med Valdres lokalmedisinske senter.",
+   "quotes": [
+    "Vi har gode erfaringar med bruk av Valdres lokalmedisinske senter, og vi har god kompetanse og tenestetilbod lokalt."
+   ]
+  }
+ },
+ "own_sources": {
+  "os": {
+   "publisher": "Øystre Slidre kommune",
+   "title": "Årsbudsjett 2027 og økonomiplan 2027–2030, kommunestyrets vedtak 17. desember 2026",
+   "url": "https://www.oystre-slidre.kommune.no/_f/p1/ia0c1fff7-6c38-496e-84ce-8db6326c9c26/okonomiplan-2027-2030-osk-k-styrevedt-20261217.pdf",
+   "read_on": "2026-12-30"
+  },
+  "ik": {
+   "publisher": "Nord-Aurdal kommune",
+   "title": "Økonomirapport for interkommunale samarbeid, første tertial 2026 (publisert av Vang kommune)",
+   "url": "https://www.vang.kommune.no/_f/p1/i98942782-88ab-4623-b0df-0390041272c9/intkom-samarbeid-1tertial-2026-1.pdf",
+   "read_on": "2026-12-30"
+  }
+ }
+}

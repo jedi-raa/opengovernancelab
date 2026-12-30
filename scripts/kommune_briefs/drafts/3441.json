@@ -1,5 +1,5 @@
 {
- "state": "read",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "formannskapets innstilling til handlings- og økonomiplan med årsbudsjett",
@@ -145,14 +145,15 @@
   {
    "title": "Sparepengene har flere oppgaver på en gang",
    "kind": "analyse",
-   "text": "Sparepengene i disposisjonsfondet falt fra {key:free_reserve:2023} prosent av inntektene i 2023 til {key:free_reserve:2025} prosent i 2025. Fondet har lånt ut penger til vann og avløp. Det skal også betale for bredbånd. Samtidig er skattesaken ikke avgjort. Fondet er det eneste kommunen har til uventede utgifter, og det er litt under kommunens eget mål i hele planen.",
+   "text": "Sparepengene i disposisjonsfondet falt fra {key:free_reserve:2023} prosent av inntektene i 2023 til {key:free_reserve:2025} prosent i 2025. Fondet har lånt ut penger til vann og avløp. Pengene skulle tilbake, men kommunedirektøren tok ut mesteparten av disse avsetningene for å få budsjettet i balanse. Samtidig er skattesaken ikke avgjort. Fondet er det eneste kommunen har til uventede utgifter, og det er litt under kommunens eget mål i hele planen.",
    "facts": [
     "key:free_reserve:2023",
     "key:free_reserve:2025",
     "o-va",
     "o-fond",
     "o-regler",
-    "o-anke"
+    "o-anke",
+    "o-revers"
    ]
   }
  ],
@@ -401,6 +402,15 @@
     "Kommunen har en ubalanse mellom inntekter og utgifter i budsjettet og økonomiplanen. Beløpet for det enkelte år framkommer her:\n År 2027 | År 2028 | År 2029 | År 2030 | \n13.178 | 14.503 | 13.052 | 17.392 |",
     "Det er derfor ytterligere behov for å saldere budsjettet og økonomiplanen."
    ]
+  },
+  "o-revers": {
+   "source": "o-gen",
+   "statement": "Pengene vann og avløp har brukt, skulle tilbake til disposisjonsfondet innen utgangen av 2030. Kommunedirektøren tok ut mesteparten av disse avsetningene fordi driftsbudsjettet ikke gikk i balanse.",
+   "quotes": [
+    "Det er lagt inn en plan for at selvkostunderskuddene skal “tilbakebetales” innen utgangen av 2030. Som følge av at driftsbudsjettet ikke balanserte, har kommunedirektøren reversert denne avsetning til disposisjonsfond.",
+    "Tilbakeføring til disposisjonsfond fra selvkost-områdene vann og avløpLenke åpnes i sprettoppvindu | 4 697 | 9 766 | 14 232 | 3 772",
+    "Tilbakeføring til disposisjonsfond fra selvkost-områdene vann og avløpLenke åpnes i sprettoppvindu | -4 697 | -8 217 | -6 116 | -3 772"
+   ]
   }
  },
  "own_sources": {
@@ -456,6 +466,12 @@
    "publisher": "Gausdal kommune",
    "title": "Dom om eiendomsskatt behandles i kommunestyret",
    "url": "https://gausdal.kommune.no/nyheter/dom-om-eiendomsskatt-behandles-i-kommunestyret.28881.aspx",
+   "read_on": "2026-12-30"
+  },
+  "o-gen": {
+   "publisher": "Gausdal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030 med årsbudsjett 2027, formannskapets innstilling: generelle utgifter og inntekter",
+   "url": "https://pub.framsikt.net/2027/gausdal/bm-2027-ha_oek_2027-2030_fsk#/budsa/orgstructuremain/13",
    "read_on": "2026-12-30"
   }
  }
