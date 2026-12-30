@@ -231,3 +231,19 @@ def test_the_climate_is_told_in_words_and_only_which_way_the_figure_points(monke
     assert "ikke stiger" in told["climate-sea-level"]["statement"] and told["climate-sea-level"]["behind"] == "2100: -3 centimeter"
     assert "flere døgn" in told["climate-heavy-rain-days"]["statement"] and told["climate-heavy-rain-days"]["behind"].startswith("1991-2020: 6")
     assert not any(ch.isdigit() for r in told.values() for ch in r["statement"].replace("2100", ""))
+
+
+STILL_SAY_SAVING = set("1508 1520 3212 3336 4014 4020 4032 4613 4647 5001 5026 5605 5610".split())   # live before the rule was settled; issue #1445 rewords them, and takes them out of here
+
+
+def test_no_summary_calls_a_lower_figure_a_saving():
+    """AGENTS.md rule 5, as settled on #1438: the model says «kutt» or «lavere ramme». The source's own word may stand in «»."""
+    briefs = [d for line in brief.LINES.read_text("utf-8").splitlines() if line.strip() and (d := json.loads(line))["kind"] == "kommune_brief"]
+    said = {d["region_code"]: [w for text in [*(t for _, _, t, _ in brief.sentences(d)), *(f["statement"] for f in d["facts"].values())] for w in brief.called_saving(text)] for d in briefs}
+    assert {code: words for code, words in said.items() if words and code not in STILL_SAY_SAVING} == {}
+
+
+@pytest.mark.parametrize(("text", "words"), [("Innsparingen kommer i 2028.", 1), ("Planen skal spare to millioner.", 1), ("Et sparetiltak er tatt ut.", 1), ("Kommunen kaller det «innsparing».", 0),
+                                             ("Sparepengene er snart brukt opp.", 0), ("Budsjettet kutter fire millioner i 2027.", 0)])
+def test_the_words_for_a_saving_are_found_outside_a_quote(text, words):
+    assert len(brief.called_saving(text)) == words

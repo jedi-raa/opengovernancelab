@@ -422,6 +422,14 @@ def line_of(draft: Mapping[str, Any], code: str, figures: Figures, everything: M
     return line, faults
 
 
+_SAVING = re.compile(r"\b(?:\w*innspar\w*|\w*bespar\w*|spar(?:e|er|es|te|t|ing|inga|ingen|inger|ingene)\b|spar(?:e|ings)(?=tiltak|krav|mål|plan|forslag|kutt)\w*)", re.IGNORECASE)
+
+
+def called_saving(text: str) -> list[str]:
+    """The words that call a lower figure a saving, outside the source's own words in «» (AGENTS.md rule 5). A reserve may still be called «sparepenger»."""
+    return _SAVING.findall(re.sub(r"«[^»]*»", "«»", text))
+
+
 def author_faults(draft: Mapping[str, Any], robek: Mapping[str, Any]) -> tuple[list[str], list[str]]:
     """What an author must mend, and what a reader must look at."""
     faults, look = [], []
@@ -433,6 +441,8 @@ def author_faults(draft: Mapping[str, Any], robek: Mapping[str, Any]) -> tuple[l
             faults.append(f"{where}: a word or sign we do not use, «{m[0]}»: {text[:80]}")
         if (_AHEAD.search(text) or (_WILL.search(text) and re.search(r"\b20[3-9]\d\b", re.sub(r"\{[^}]*\}", "", text)))) and not _WHOSE.search(text):
             faults.append(f"{where}: a projection told as fact. Say whose it is («SSB venter»): {text[:110]}")
+        if words_used := called_saving(text):
+            faults.append(f"{where}: a lower figure is never called a saving, «{words_used[0]}». Say «kutt», «reduksjon» or «lavere ramme»: {text[:110]}")
         if m := _LOOK.search(text):
             look.append(f"{where}: does the source carry «{m[0]}»? {text[:110]}")
         if _GRANT.search(text):
@@ -441,6 +451,7 @@ def author_faults(draft: Mapping[str, Any], robek: Mapping[str, Any]) -> tuple[l
             look.append(f"{where}: SSB counts those who are 80 as well. Say «80 år og eldre»: {text[:110]}")
         if where.endswith("gives") and not re.search(r"\bkan\b", text, re.IGNORECASE):
             look.append(f"{where}: a possible effect told as certain? {text[:110]}")
+    faults += [f"{name}: a lower figure is never called a saving, «{w[0]}»: {f['statement'][:110]}" for name, f in draft["own_facts"].items() if (w := called_saving(f["statement"]))]
     if not any(o["field"] == "Teknologi" for d in draft["decisions"] for o in d["options"]):
         faults.append("no alternative with the field «Teknologi»: one of the decisions must offer a way with technology")
     if not WORDS[0] <= words <= WORDS[1]:
