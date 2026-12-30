@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "kommunedirektørens budsjettforslag med formannskapets endringer, slik det ligger i kommunens budsjettutgave",
@@ -17,14 +17,14 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "Budsjettforslaget når ingen av kommunens tre mål for økonomien i 2027. Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, er for lavt. Gjelden er for høy, og fondet er for lite.",
+   "text": "Budsjettforslaget når ingen av kommunens tre mål for økonomien i 2027. Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, er ventet under målet. Gjelden er over målet, og fondet er under.",
    "facts": [
     "f-maal"
    ]
   },
   {
    "kind": "fakta",
-   "text": "I 2026 skulle kommunen spare. I stedet må den bruke av fondet. Høyere renter, dyrere energi og problemer med å få nok folk i helse og omsorg er grunnene kommunen gir.",
+   "text": "I 2026 skulle kommunen spare. I stedet måtte den bruke av fondet, skrev kommunedirektøren i budsjettforslaget. Høyere renter, dyrere energi og problemer med å få nok folk i helse og omsorg er grunnene kommunen gir.",
    "facts": [
     "f-2026"
    ]
@@ -129,9 +129,9 @@
    ]
   },
   {
-   "title": "SSB venter flere eldre, mens tjenestene skal ned",
+   "title": "SSB venter flere eldre, mens tjenestenivået er foreslått lavere",
    "kind": "analyse",
-   "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. I helse og omsorg skal strengere tildeling spare en halv million kroner i 2027 og tre ganger så mye fra 2028. Terskelen for å få hjelp kan bli høyere mens flere trenger den.",
+   "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. I helse og omsorg skal nye kriterier og et lavere tjenestenivå spare en halv million kroner i 2027 og tre ganger så mye fra 2028. Terskelen for å få hjelp kan bli høyere mens flere trenger den.",
    "facts": [
     "pop:80+:2026",
     "pop:80+:2030",
@@ -145,7 +145,7 @@
    "when": "I god tid før budsjettet for 2028 behandles",
    "why": {
     "kind": "analyse",
-    "text": "Kommunen har mange bygg, og noen står delvis tomme. Å sette Follvang i stand er anslått til om lag tjuetre millioner kroner.",
+    "text": "Kommunen har en stor bygningsmasse, og en del av den står ubrukt. Å sette Follvang i stand er anslått til om lag tjuetre millioner kroner.",
     "facts": [
      "f-tomt",
      "f-follv"
@@ -155,11 +155,12 @@
     {
      "field": "Eiendom",
      "title": "Gi fra dere Follvang, og finn nye lokaler til aktivitetene",
-     "gives": "Kan gi lavere utgifter hvert år og et mindre lån.",
-     "costs": "Kinoen er foreslått avviklet, og bygda mister et kjent samlingssted.",
+     "gives": "Kan gi lavere utgifter hvert år, og dere kan slippe å låne til oppussing.",
+     "costs": "Kinoen og de andre aktivitetene mister lokalet sitt. Flertallet i formannskapet ønsket å sikre kino og drift av Follvang i 2027.",
      "facts": [
       "f-follv",
-      "f-verb"
+      "f-verb",
+      "f-fsk"
      ]
     },
     {
@@ -256,6 +257,10 @@
   "Kommunen har to tabeller med ulike tall for gjelden og fondet etter 2027. Vi har brukt tabellen over økonomisk utvikling. I begge er målene for gjeld og fond ikke nådd i 2030.",
   "Forslaget bygger på statsbudsjettet fra oktober. Stortinget vedtok endringer i desember, så inntektene kan bli andre."
  ],
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
  "own_facts": {
   "f-maal": {
    "source": "f-utv",
@@ -298,7 +303,8 @@
    "source": "f-inv",
    "statement": "Et fortau og boligfelt er foreslått utsatt på grunn av økonomien.",
    "quotes": [
-    "Som følge av kommunens økonomiske situasjon og prioritering av andre investeringstiltak foreslås prosjektet fortsatt utsatt.",
+    "FortauRutebilst - Egne hjem Forankret i kommunens trafikksikkerhetsplan.",
+    "Endelig løsning og kostnad må utredes nærmere- Som følge av kommunens økonomiske situasjon og prioritering av andre investeringstiltak foreslås prosjektet fortsatt utsatt.",
     "Videreført fra økonomiplanen, men foreslås fortsatt utsatt som følge av kommunens økonomiske situasjon og prioritering av andre investeringstiltak. Investeringen omfatter nødvendige grunnlagsinvesteringer knyttet til gjennomføring av vedtatt reguleringsplan."
    ]
   },
@@ -353,7 +359,7 @@
   },
   "f-niva": {
    "source": "f-helse",
-   "statement": "Nye kriterier for tildeling av helse- og omsorgstjenester skal spare en halv million kroner i 2027 og en og en halv million i året fra 2028.",
+   "statement": "Et lavere tjenestenivå, som følge av nye kriterier for tildeling av helse- og omsorgstjenester, skal spare en halv million kroner i 2027 og en og en halv million i året fra 2028.",
    "quotes": [
     "Beskrivelse tiltak | Tiltak | Avdeling | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
     "| Helse, rehabilitering og omsorg | -500 | -1 500 | -1 500 | -1 500",
@@ -391,7 +397,7 @@
   },
   "f-spar": {
    "source": "f-drift",
-   "statement": "Planen regner med lavere utgifter til kommunale veger og bygg fra 2028.",
+   "statement": "Planen legger til grunn at om lag halvparten av de kommunale vegene privatiseres, og regner med lavere utgifter til veger og bygg fra 2028.",
    "quotes": [
     "Beskrivelse tiltak | Tiltak | Avdeling | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
     "I forslaget er det lagt til grunn at ca halvparten av dette privatiseres",
@@ -409,7 +415,7 @@
   },
   "f-follv": {
    "source": "f-drift",
-   "statement": "Administrasjonen anbefaler å avhende Follvang og avvikle kinoen. Å ruste opp bygget er anslått til om lag tjuetre millioner kroner.",
+   "statement": "Administrasjonen anbefalte å avhende Follvang og avvikle kinoen. Å ruste opp bygget er anslått til om lag tjuetre millioner kroner.",
    "quotes": [
     "Administrasjonen anbefaler avhending av Follvang",
     "Oppgradering til godkjent standard er anslått til om lag 23 mill. kroner",
@@ -429,6 +435,14 @@
    "statement": "Kommunen mangler en samlet kartlegging av hva bygg og infrastruktur trenger av vedlikehold.",
    "quotes": [
     "Kommunen mangler en samlet kartlegging av vedlikeholdsbehov og vedlikeholdsetterslep for"
+   ]
+  },
+  "f-fsk": {
+   "source": "f-ordf",
+   "statement": "Flertallet i formannskapet ønsket at kinotilbudet og driften av Follvang sikres i 2027, og at bruken av de kommunale byggene vurderes samlet.",
+   "quotes": [
+    "Formannskapet kom med noen endringer. Dette forslaget ligger nå ute til høring.",
+    "Flertallet av oss ønsket at tilbudet om kino og drift av Follvang sikres i 2027, samt at en må se på bruk av kommunale bygg samla."
    ]
   }
  },
@@ -498,10 +512,12 @@
    "title": "Forvaltningsrevisjon av økonomisk bærekraft i Folldal, sak til kontrollutvalget",
    "url": "https://www.konsek.no/wp-content/uploads/2026/01/0006-45_26-Forvaltningsrevisjon-okonomisk-baerekraft-behandling-av-rapporten.pdf",
    "read_on": "2026-12-30"
+  },
+  "f-ordf": {
+   "publisher": "Folldal kommune",
+   "title": "Ordførerinfo 27. november 2026, om formannskapets behandling av budsjettet",
+   "url": "https://www.folldal.kommune.no/aktuelt/ordforerinfo-27-11-26.10135.aspx",
+   "read_on": "2026-12-30"
   }
- },
- "generated_by": {
-  "model": "Claude Opus",
-  "version": "5.6"
  }
 }

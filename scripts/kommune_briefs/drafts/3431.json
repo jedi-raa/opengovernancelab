@@ -1,10 +1,10 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "council",
  "written_on": "2026-12-30",
  "headline": {
   "kind": "analyse",
-  "text": "Dovre har et stort fond, men bruker av det, og tilskuddet for flyktninger faller.",
+  "text": "Dovre har et stort fond, men bruker av det, og tilskuddet for flyktninger er ventet å falle.",
   "facts": [
    "key:free_reserve:2025",
    "land:free_reserve:2025",
@@ -24,7 +24,7 @@
   },
   {
    "kind": "fakta",
-   "text": "Fondet falt fra over hundre millioner kroner ved starten av 2026 til under åtti millioner. Pengene gikk til å innfri lån og til trafikksikring.",
+   "text": "Fondet falt fra over hundre millioner kroner ved starten av 2026 til under åtti millioner da budsjettet ble skrevet. Pengene gikk til å innfri lån og til trafikksikring.",
    "facts": [
     "d-fond"
    ]
@@ -47,7 +47,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Budsjettet setter av tretti millioner kroner til å renovere Helsehuset i 2027. Fondet skal betale.",
+    "text": "Budsjettet setter av tretti millioner kroner til å renovere Helsehuset i 2027. Teksten sier at fondet skal betale.",
     "facts": [
      "d-hus"
     ]
@@ -74,7 +74,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Budsjettet kutter også i introduksjonsordningen og voksenopplæringen. Kommunen viser til at det kommer færre flyktninger.",
+    "text": "Budsjettet kutter også i introduksjonsordningen og voksenopplæringen. For voksenopplæringen viser kommunen til færre flyktninger.",
     "facts": [
      "d-intro",
      "d-voksen"
@@ -118,7 +118,7 @@
   {
    "title": "SSB venter ikke mange flere skolebarn, men barneskolen er trang",
    "kind": "analyse",
-   "text": "SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030 og {pop:6-15:2040} i 2040, mot {pop:6-15:2026} i 2026. Barneskolen har for liten plass, mens ungdomsskolen har ledige rom. Problemet er altså mer hvor plassen er, enn hvor mange elever som kommer.",
+   "text": "SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030 og {pop:6-15:2040} i 2040, mot {pop:6-15:2026} i 2026. Barneskolen har for liten plass, mens ungdomsskolen har ledige rom.",
    "facts": [
     "pop:6-15:2026",
     "pop:6-15:2030",
@@ -127,7 +127,7 @@
    ]
   },
   {
-   "title": "Flere eldre, og hjemmetjenesten har det travelt nå",
+   "title": "SSB venter flere eldre, og hjemmetjenesten trenger flere folk nå",
    "kind": "analyse",
    "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030 og {pop:80+:2040} i 2040, mot {pop:80+:2026} i 2026. Kommunen skriver at én ansatt ikke er nok for tjue boliger med døgnbemanning. Budsjettet gir penger til mer hjelp på dagtid fire dager i uka.",
    "facts": [
@@ -145,7 +145,7 @@
    "when": "Når utredningen er ferdig",
    "why": {
     "kind": "analyse",
-    "text": "Budsjettet har én million kroner til å utrede skolestrukturen. To klasser skal flytte midlertidig til ungdomsskolen.",
+    "text": "Budsjettet har én million kroner til å utrede skolestrukturen. Det har også penger til å flytte to klasser midlertidig til ungdomsskolen.",
     "facts": [
      "d-utred",
      "d-flytt"
@@ -156,7 +156,7 @@
      "field": "Skole",
      "title": "Bruk ledig plass i ungdomsskolen for flere trinn",
      "gives": "Kan gi barneskolen bedre plass uten et nytt bygg.",
-     "costs": "Ungdomsskolen må trolig bygges om, og yngre barn får en ny skolehverdag.",
+     "costs": "Ungdomsskolen kan trenge ombygging, og yngre barn får en ny skolehverdag.",
      "facts": [
       "d-skole"
      ]
@@ -165,7 +165,7 @@
      "field": "Eiendom",
      "title": "Utvid barneskolen",
      "gives": "Kan gi rom som passer for de yngste.",
-     "costs": "Det krever et nytt lån eller mer av fondet, mens rom i ungdomsskolen blir stående ledige.",
+     "costs": "Det kan kreve et nytt lån eller mer av fondet, og rom i ungdomsskolen kan bli stående ledige.",
      "facts": [
       "d-skole",
       "d-gjeld"
@@ -178,9 +178,10 @@
    "when": "Før arbeidet på Helsehuset settes i gang",
    "why": {
     "kind": "analyse",
-    "text": "Fondet er fortsatt godt over kommunens eget minstekrav. Men renoveringen tar mye av det i ett år, og gjelden øker.",
+    "text": "Fondet er fortsatt godt over kommunens eget minstekrav. Men budsjettet bruker mer av fondet enn det setter av i 2027, og gjelden øker.",
     "facts": [
      "d-fondmaal",
+     "d-minst",
      "d-fond27",
      "d-gjeld"
     ]
@@ -200,7 +201,7 @@
      "field": "Samferdsel",
      "title": "Sett av mer til vedlikehold av vegene",
      "gives": "Kan gi mindre slitasje og færre dyre reparasjoner.",
-     "costs": "Det er en utgift hvert år, og den kan ikke dekkes av fondet i lengden.",
+     "costs": "Det er en utgift hvert år.",
      "facts": [
       "d-veg"
      ]
@@ -222,7 +223,7 @@
    "options": [
     {
      "field": "Teknologi",
-     "title": "Mål nytten av kameratilsyn på Fredheim før dere utvider",
+     "title": "Mål nytten av kameratilsynet på Fredheim mens det innføres",
      "gives": "Kan gi færre forstyrrelser om natten og mer tid til dem som trenger hjelp.",
      "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
      "facts": [
@@ -242,7 +243,7 @@
      "field": "Bemanning",
      "title": "Bruk serviceverter til oppgaver uten krav om helsefag",
      "gives": "Kan gi helsepersonell mer tid til pasientene.",
-     "costs": "Oppgavene må deles tydelig, og lønnen kommer i tillegg.",
+     "costs": "Oppgavene må deles tydelig mellom serviceverten og helsepersonellet.",
      "facts": [
       "d-hjemme"
      ]
@@ -252,10 +253,14 @@
  ],
  "unsure": [
   "Vi har ikke lest møteboka fra kommunestyret. Kommunen skriver at budsjettet er vedtatt og publisert. Tekstene i budsjettutgaven er fortsatt rådmannens forslag.",
+  "Budsjettet bruker mindre av fondet i 2027 enn Helsehuset er satt opp med. Vi vet ikke hvor resten skal komme fra. Kommunen oppgir også ulike tall for hvor stort fondet blir.",
   "Budsjettet bygger på regjeringens forslag fra oktober. Stortinget vedtok endringer i desember, så inntektene kan bli andre.",
-  "Kommunen oppgir to ulike regler for hvor høy gjelden kan være. Gjelden i planen er under begge grensene.",
-  "Vi vet ikke når utredningen om skolene blir ferdig."
+  "Kommunen oppgir to ulike regler for hvor høy gjelden kan være. Gjelden i planen er under begge grensene. Vi vet ikke når utredningen om skolene blir ferdig."
  ],
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
  "own_facts": {
   "d-vedtak": {
    "source": "d-nyhet",
@@ -272,10 +277,11 @@
    ]
   },
   "d-fondmaal": {
-   "source": "d-utv",
-   "statement": "Fondet er ventet å bli om lag tjuefire prosent av inntektene i 2027. Minstekravet er ti prosent.",
+   "source": "d-nokkel",
+   "statement": "Budsjettet for 2027 oppgir et disposisjonsfond på om lag sytti millioner kroner og driftsinntekter på nesten fire hundre millioner.",
    "quotes": [
-    "Dovre | 19,2 % | 20,8 % | 21,9 % | 25,5 % | 28,6 % | 24,4 % | 25,9 % | 27,1 % | 28,4 % Handlingsregel | 10,0 %"
+    "Totale driftsinntekter | 397 555",
+    "Netto finans og avdrag i % av brutto driftsinntekter | 3,0 % Disposisjonsfond | 70 495"
    ]
   },
   "d-fond": {
@@ -320,7 +326,7 @@
   },
   "d-hus": {
    "source": "d-inv",
-   "statement": "Budsjettet setter av tretti millioner kroner til renovering av Helsehuset i 2027. Kostnaden var under beregning, og fondet skal betale.",
+   "statement": "Budsjettet setter av tretti millioner kroner til renovering av Helsehuset i 2027. Kostnaden var under beregning, og teksten sier at fondet skal betale.",
    "quotes": [
     "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30",
     "Helsehuset - renoveringLenke åpnes i Sprettoppvindu | 30 000 | 0 | 0 | 0 | 30 000",
@@ -331,7 +337,8 @@
    "source": "d-inv",
    "statement": "Kommunen har ikke råd til å sette av nok til vedlikehold av vegene, og standarden er blitt veldig dårlig. Den investerer i bedre veg for å trenge mindre vedlikehold senere.",
    "quotes": [
-    "Grunnet stram driftssituasjon har ikke kommunen råd til å sette av nødvendige midler til vedlikehold av veiene i Dovre kommune. Dette har ført til veldig dårlig veistandard etter hvert, der vanlig vedlikehold har mindre effekt."
+    "Grunnet stram driftssituasjon har ikke kommunen råd til å sette av nødvendige midler til vedlikehold av veiene i Dovre kommune. Dette har ført til veldig dårlig veistandard etter hvert, der vanlig vedlikehold har mindre effekt.",
+    "Rådmannen viderefører en opptrappingsplan for investering i bedre vei, og på den måten redusere vedlikeholdsbehovet innenfor drift fremover."
    ]
   },
   "d-skole": {
@@ -410,6 +417,13 @@
    "quotes": [
     "Mål for 2027 er installerte kameratilsyn på samtlige rom og dørlåser på gul avdeling."
    ]
+  },
+  "d-minst": {
+   "source": "d-forut",
+   "statement": "Kommunens eget krav er at disposisjonsfondet skal være minst ti prosent av driftsinntektene.",
+   "quotes": [
+    "Målet er å holde disposisjonsfondet på nivå i henhold til vedtatt måltall (min. 10 % av driftsinntektene) og ha en solid buffer."
+   ]
   }
  },
  "own_sources": {
@@ -460,10 +474,12 @@
    "title": "Årsbudsjett 2027 og økonomiplan 2027–2030, institusjon",
    "url": "https://pub.framsikt.net/2027/dovre/bm-2027-okonomiplan_20272030#/generic/orgstructuremain/30/302",
    "read_on": "2026-12-30"
+  },
+  "d-nokkel": {
+   "publisher": "Dovre kommune",
+   "title": "Årsbudsjett 2027 og økonomiplan 2027–2030, nøkkeltall",
+   "url": "https://pub.framsikt.net/2027/dovre/bm-2027-okonomiplan_20272030#/generic/summary/intro",
+   "read_on": "2026-12-30"
   }
- },
- "generated_by": {
-  "model": "Claude Opus",
-  "version": "5.6"
  }
 }

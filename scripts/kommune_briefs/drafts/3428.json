@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "formannskapets innstilling til budsjett og økonomiplan",
@@ -8,7 +8,7 @@
  "written_on": "2026-12-30",
  "headline": {
   "kind": "analyse",
-  "text": "I Alvdal er gjelden på vei langt over egen grense, og resultatet når ikke målet.",
+  "text": "I Alvdal er gjelden på vei langt over anbefalt grense, og resultatet når ikke målet.",
   "facts": [
    "a-gjeld",
    "a-res"
@@ -17,14 +17,14 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "Med budsjettforslaget blir gjelden større enn inntektene fra 2029. I 2030 er den over hundre og tretti prosent av inntektene. Kommunen anbefaler høyst åttifem prosent.",
+   "text": "Med budsjettforslaget ventes gjelden å bli større enn inntektene fra 2029. I 2030 ventes den å bli over hundre og tretti prosent av inntektene. Anbefalt grense er åttifem prosent.",
    "facts": [
     "a-gjeld"
    ]
   },
   {
    "kind": "analyse",
-   "text": "Over halvparten av de nye lånene gjelder vann og avløp. Dem skal innbyggerne betale gjennom gebyrene. Resten må betales over driften, og der synker resultatet mot null i 2029.",
+   "text": "Over halvparten av de nye lånene gjelder vann og avløp. Dem skal innbyggerne betale gjennom gebyrene. Resultatet av driften ventes å bli litt under null i 2029.",
    "facts": [
     "a-laan",
     "a-res"
@@ -55,7 +55,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Samtidig foreslås de samlede gebyrene for vann, avløp, renovasjon og slam økt med drøyt sju prosent. Vann øker mest. Mange får altså to økninger samme år.",
+    "text": "Samtidig foreslås de samlede gebyrene for vann, avløp, renovasjon og slam økt med drøyt sju prosent. Vann øker mest.",
     "facts": [
      "a-skatt",
      "a-gebyr"
@@ -69,7 +69,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Barneskolen skal spare én million kroner på færre årsverk i 2027, og mer fra 2028. Ungdomsskolen går ned med ett årsverk.",
+    "text": "Etter forslaget skal barneskolen spare én million kroner på færre årsverk i 2027, og mer fra 2028. Ungdomsskolen går ned med ett årsverk.",
     "facts": [
      "a-bskole",
      "a-uskole"
@@ -84,21 +84,22 @@
    }
   },
   {
-   "title": "Mulig konkurs i Alvdal Handelslag",
-   "when": "Kjent fra desember 2026",
-   "status": "uavklart",
+   "title": "Mindre tilskudd for flyktninger",
+   "when": "Fra 2027",
+   "status": "ventet",
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kommunen fikk i desember vite at det kan gå mot oppbud for handelslaget. Biblioteket leier lokaler i bygget. Kommunen regner med at tilbudet fortsetter.",
+    "text": "Kommunen venter knapt ti millioner kroner i integreringstilskudd i 2027, mot om lag tretten i 2026. I 2030 venter den om lag åtte.",
     "facts": [
-     "a-handel"
+     "a-tils"
     ]
    },
    "here": {
     "kind": "analyse",
-    "text": "Kommunen venter heller ikke utbytte fra Alvdal Skurlag i 2027 og 2028.",
+    "text": "Forslaget holder likevel på bemanningen i flyktningetjenesten. Kommunen regner heller ikke med utbytte fra Alvdal Skurlag i 2027 og 2028.",
     "facts": [
+     "a-tils",
      "a-skur"
     ]
    }
@@ -129,9 +130,9 @@
  ],
  "patterns": [
   {
-   "title": "De største byggene kommer samtidig",
+   "title": "De store byggene kommer tett",
    "kind": "analyse",
-   "text": "Brannstasjon og reservevann er lagt til 2029, og det meste av renseanlegget til 2030 og 2031. Renteutgiftene er ventet å bli mer enn doblet fra 2026 til 2030. Resultatet er svakest i 2029. Fondet er ventet å holde seg over atten prosent, så dere har noe å gå på.",
+   "text": "Brannstasjon og reservevann er lagt til 2029, og det meste av renseanlegget til 2030 og 2031. Renteutgiftene er ventet å bli mer enn doblet fra 2026 til 2030. Resultatet er svakest i 2029. Fondet er ventet å holde seg over atten prosent av inntektene.",
    "facts": [
     "a-fond",
     "a-rens",
@@ -142,7 +143,7 @@
    ]
   },
   {
-   "title": "SSB venter færre skolebarn, men lærerbehovet følger ikke helt etter",
+   "title": "SSB venter færre skolebarn, men behovet for lærere har ikke sunket like mye",
    "kind": "analyse",
    "text": "SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. I 2040 venter SSB {pop:6-15:2040}. Kommunen skriver at behovet for lærertimer ikke har gått like mye ned som elevtallet.",
    "facts": [
@@ -155,7 +156,7 @@
   {
    "title": "Flere eldre møter en omsorg med få ledige plasser",
    "kind": "analyse",
-   "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030 og {pop:80+:2040} i 2040, mot {pop:80+:2026} i 2026. Omsorgsboligene er fulle, og det er få ledige langtidsplasser. Forslaget holder tallet på institusjonsplasser uendret. Flere må da få hjelp hjemme.",
+   "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030 og {pop:80+:2040} i 2040, mot {pop:80+:2026} i 2026. Omsorgsboligene er fulle, og det er ikke lenger mange ledige langtidsplasser. Forslaget holder tallet på institusjonsplasser uendret. Kommunen skriver at eldre må belage seg på å bo hjemme lenger.",
    "facts": [
     "pop:80+:2026",
     "pop:80+:2030",
@@ -226,7 +227,8 @@
      "gives": "Kan gi en roligere nedtrapping.",
      "costs": "Tjenester som er styrket med tilskuddet, blir mindre.",
      "facts": [
-      "a-flykt"
+      "a-flykt",
+      "a-tils"
      ]
     }
    ]
@@ -268,9 +270,12 @@
  ],
  "unsure": [
   "Kommunestyret skulle vedta budsjettet 10. desember 2026. Vi fant ikke vedtaket. Det kan ha endret tallene.",
-  "Forslaget bygger på statsbudsjettet fra oktober. Stortinget vedtok endringer i desember, så inntektene kan bli andre.",
-  "Vi vet ikke hvordan det har gått med Alvdal Handelslag etter 11. desember 2026."
+  "Forslaget bygger på statsbudsjettet fra oktober. Stortinget vedtok endringer i desember, så inntektene kan bli andre."
  ],
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
  "own_facts": {
   "a-gjeld": {
    "source": "a-sak",
@@ -283,7 +288,7 @@
   },
   "a-res": {
    "source": "a-sak",
-   "statement": "Netto driftsresultat er ventet å bli under to prosent i 2027 og 2028, litt under null i 2029 og en halv prosent i 2030. Målet på tre prosent nås ikke.",
+   "statement": "Netto driftsresultat er ventet å bli en komma sju prosent i 2027, halvannen prosent i 2028, litt under null i 2029 og en halv prosent i 2030. Målet på tre prosent nås ikke.",
    "quotes": [
     "Netto driftsresultat i prosent 1,7% 1,5% -0,1% 0,5%",
     "År pr. 31.12 2027 2028 2029 2030",
@@ -421,9 +426,10 @@
   },
   "a-fullt": {
    "source": "a-forslag",
-   "statement": "Kommunen har ikke lenger mange ledige langtidsplasser, og alle omsorgsboligene er i bruk.",
+   "statement": "Kommunen har ikke lenger mange ledige langtidsplasser, og alle omsorgsboligene er i bruk. Eldre må belage seg på å bo hjemme lenger.",
    "quotes": [
-    "Kommunen har ikke lenger mye ledige langtidsplasser i institusjon, og begrenset kapasitet på korttidsplasser. Alle omsorgsboliger er bosatt"
+    "Kommunen har ikke lenger mye ledige langtidsplasser i institusjon, og begrenset kapasitet på korttidsplasser. Alle omsorgsboliger er bosatt",
+    "Den eldre befolkningen vil måtte belage seg på å bo hjemme lengre, og hjemmetjenesten vil se en økning i antall og kompleksitet i tjenestene framover."
    ]
   },
   "a-solb": {
@@ -464,13 +470,12 @@
     "Likevel har nye krav fra det offentlige pålagt oss å ruste opp renseanlegget."
    ]
   },
-  "a-handel": {
-   "source": "a-hand",
-   "statement": "Kommunen fikk i desember 2026 vite at det kan gå mot et mulig oppbud for Alvdal Handelslag. Biblioteket er en av leietakerne i bygget og skal etter det kommunen vet, fortsette som i dag.",
+  "a-tils": {
+   "source": "a-forslag",
+   "statement": "Integreringstilskuddet er beregnet å falle fra om lag tretten millioner kroner i 2026 til knapt ti millioner i 2027 og om lag åtte i 2030. Bemanningen i flyktningetjenesten er foreslått uendret.",
    "quotes": [
-    "Alvdal kommune er denne uken gjort kjent med at det kan gå mot et mulig oppbud for Alvdal Handelslag AS.",
-    "kommunens folkebibliotek er jo bare en av flere leietakere i bygget",
-    "Alvdal kommunes bibliotektilbud vil derfor bli opprettholdt som i dag, forutsatt at det ikke oppstår noe vi i dag ikke har oversikt over."
+    "Med de forutsetningene som er lagt til grunn i beregningen, reduseres integreringstilskuddet fra om lag kr. 13 mill i 2026 til kr. 9,8 mill. i 2027. Ved videre bosetting av 10 personer årlig er tilskuddet beregnet til om lag kr. 8,1 mill. i 2030.",
+    "Selv om integreringstilskuddet reduseres, legges det ikke opp til ytterligere reduksjon i bemanningen."
    ]
   }
  },
@@ -492,16 +497,6 @@
    "title": "Budsjett på høring: få endringer i 2027, men i 2028 blir det trangere",
    "url": "https://www.alvdal.kommune.no/aktuelt/budsjett-pa-horing-fa-endringer-i-2027-men-i-2028-blir-det-trangere.36760.aspx",
    "read_on": "2026-12-30"
-  },
-  "a-hand": {
-   "publisher": "Alvdal kommune",
-   "title": "Orientering om et eventuelt oppbud for Alvdal Handelslag AS",
-   "url": "https://www.alvdal.kommune.no/aktuelt/orientering-vedrorende-et-eventuelt-oppbud-for-alvdal-handelslag-as.36783.aspx",
-   "read_on": "2026-12-30"
   }
- },
- "generated_by": {
-  "model": "Claude Opus",
-  "version": "5.6"
  }
 }
