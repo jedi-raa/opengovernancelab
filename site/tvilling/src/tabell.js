@@ -770,6 +770,15 @@ function table() {
                 )
               : []),
             el("button", { type: "button", class: "btn", onclick: clearAll }, "Nullstill"),
+            // The portal's own search reads the words of every section, which this table does not (issue #1302)
+            S.q && !EN
+              ? el(
+                  "p",
+                  {},
+                  out(P + "search/alt/" + encodeURIComponent(S.q), "Søk etter «" + S.q + "» i hele portalen"),
+                  " – i teksten til lovene og forskriftene, i tjenestene og i kommunene.",
+                )
+              : null,
           ),
         ]),
   );
@@ -784,7 +793,8 @@ function table() {
     air = !A.mark && T.some((r) => r.ai);
   $("nodep").textContent = noDepBills();
   $("nodep").hidden = !$("nodep").textContent;
-  $("kin").hidden = !(kis.length || prs.length || air || own.length || kws.length);
+  const said = S.q ? [...viaList] : []; // words the list of everyday words linked to a row (issue #1302)
+  $("kin").hidden = !(kis.length || prs.length || air || own.length || kws.length || said.length);
   $("kin").replaceChildren(
     ...(kis.length || air
       ? [
@@ -806,6 +816,17 @@ function table() {
       .filter((c) => c.prIf)
       .map((c) => " " + c.tip)
       .join(""),
+    ...(said.length
+      ? [
+          " ",
+          kim(),
+          " Søket koblet " +
+            said.map((w) => "«" + w + "»").join(" og ") +
+            " til rader som heter noe annet, med en liste over hverdagsord laget av KI i " +
+            new Date(WORD_LISTS.written_on).toLocaleDateString("nb-NO", { month: "long", year: "numeric" }) +
+            ". Ikke validert.",
+        ]
+      : []),
   );
   head2(all, some);
   cols2();
