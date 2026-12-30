@@ -13,7 +13,8 @@ as long as its robots.txt asks for. When the site resets the connection, the add
 
 **A source that does not answer stops nothing.** With ``OGL_KEPT_DIR`` (the build's cache) what was read is kept. It is used for
 ``KEPT_DAYS`` days without asking again, and for ``MOST_DAYS`` when the source does not answer, always with the day it was read. After that the fact stands
-without proof, and the page says so. The same goes for a source that no longer has the words.
+without proof, and the page says so. A source that was read and no longer has the words, or never had them, is told apart: its line has ``why``
+``not_found`` and the fragments in ``missing``, and for a row of ``core/publish/sources`` the build stops (issue #1287).
 
 Exit codes: 0 every place gave its words; 1 at least one did not (the file is written, and the log names them).
 """
@@ -161,7 +162,8 @@ def run(wanted: Mapping[str, tuple[str, Mapping[str, Any]]], today: date, folder
                 words = factwords.words_at(wanted[k][1], *text) if text else None
                 if text and not words:
                     print(f"[words] {url} does not have all of {wanted[k][1].get('words', [])} {wanted[k][1].get('rows', [])}")
-                found[k] = {"key": k, "url": url, "words": words, "read_on": today.isoformat() if words else None, "why": None if words else why} if words or text or k not in held else held[k]
+                found[k] = {"key": k, "url": url, "words": words, "read_on": today.isoformat() if words else None, "why": None if words else why,
+                            **({"missing": factwords.missing_at(wanted[k][1], *text)} if text and not words else {})} if words or text or k not in held else held[k]
 
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(ask, sites.values()))

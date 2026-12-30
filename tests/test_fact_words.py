@@ -295,7 +295,14 @@ def test_a_source_that_does_not_answer_leaves_a_reason_and_what_was_read_before_
 def test_a_source_that_has_changed_its_words_is_not_quoted_from_before(tmp_path: Path):
     fact_words.run(places(), date(2026, 12, 1), str(tmp_path), lambda _: PAGE)
     row = fact_words.run(places(), date(2026, 12, 10), str(tmp_path), lambda _: b"<html><p>Bygget er utsatt.</p></html>")[0]
-    assert (row["words"], row["why"], row["read_on"]) == (None, "not_found", None)
+    assert (row["words"], row["why"], row["read_on"], row["missing"]) == (None, "not_found", None, ["vedtar et nytt bygg"])
+
+
+def test_the_fragment_that_fits_no_place_is_named_and_one_that_fits_is_not():
+    place = {"words": ["vedtar et nytt bygg", "vedtar et nyt bygg"], "rows": ["12 | Bygg", "13 | Bygg"]}
+    assert factwords.missing_at(place, [SAID, "12 | Bygg | 4"]) == ["vedtar et nyt bygg", "13 | Bygg"]
+    assert factwords.missing_at(PLACE, [SAID, SAID.replace(".", " i år.")]) == ["vedtar et nytt bygg"], "two sentences that differ: no one place"
+    assert "missing" not in fact_words.run(places(), date(2026, 12, 1), get=_refuses, pause=0)[0], "a source that did not answer says nothing of the fragments"
 
 
 @pytest.fixture

@@ -21,7 +21,7 @@ from ..modeltext import REVIEW_STATUS, mark
 from ..tables import Column, Table
 from . import publishedguidance
 from .kommunebrief import words_of
-from .ministryissue import FACTS
+from .ministryissue import FACTS, unmatched
 from .modeltext import INPUT, drafts_of
 
 MINISTRY_WORK = Table(
@@ -55,6 +55,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     facts = publishedguidance.rows_of(build.input(FACTS).path)
     build.check_none("ministry work: every figure or quote has its source and address, and says where its words stand or why not", [f"{r['id']}: {fault}" for r in facts for fault in row_faults(r)])
     found = words_of(build)
+    build.check_none("ministry work: every fragment a figure or quote looks for fits one place in its source, when the source was read", unmatched(found, facts))
     rows, refused = rows_of([d for d in drafts if d.get("ministry") in MINISTRIES], Facts(facts, found))
     build.add(replace(MINISTRY_WORK, sources=(*MINISTRY_WORK.sources, factwords.INPUT)) if found.read else MINISTRY_WORK, rows)
     # Read again, apart from the code that let them in.
