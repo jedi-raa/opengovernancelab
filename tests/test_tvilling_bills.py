@@ -24,7 +24,9 @@ SIX_BILLS = [
     [HOLY, "Prop. 34 L (2026-2027)", [["FREMMET", "2026-12-11", "Lovforslag"], ["REFS", "2026-12-14", "Lovforslag"], ["SENDT", "2026-12-14", "Komitebehandling"],
                                       ["HOERFRIST", "2027-01-15", "Komitebehandling"], ["HOER", "2027-01-15", "Komitebehandling"]],
      False, "https://www.stortinget.no/no/Saker-og-publikasjoner/Saker/Sak/?p=200585", "in_storting"],
-    [NAV, "Prop. 32 L (2026-2027)", [["FREMMET", "2026-12-11", "Lovforslag"]], False, "https://www.stortinget.no/no/Saker-og-publikasjoner/Saker/Sak/?p=200558", "in_storting"],
+    [NAV, "Prop. 32 L (2026–2027)", [["FREMMET", "2026-11-27", "Lovforslag"], ["REFS", "2026-12-01", "Lovforslag"], ["SENDT", "2026-12-01", "Komitebehandling"],
+                                     ["HOERFRIST", "2026-12-16", "Komitebehandling"], ["HOER", "2026-12-16", "Komitebehandling"], ["AVGFRIST", "2027-02-09", "Komitebehandling"]],
+     False, "https://www.stortinget.no/no/Saker-og-publikasjoner/Saker/Sak/?p=200558", "in_storting"],
 ]
 # data.json: the law [short title, kind, ministry, ...] and the bill [title, link, laws the build tied it to]
 DOCS = [["Helligdagsfredloven", 0, 1, 2708, "1995-02-24-12"], ["Nav-loven", 0, 0, 4383, "2006-06-16-20"]]
@@ -99,11 +101,37 @@ def test_two_steps_on_one_day_keep_each_its_own_name():
 
 
 def test_under_a_ministry_filter_the_table_says_how_many_bills_have_no_ministry():
-    """Prop. 32 L has no ministry in the data. With a ministry chosen the filter cannot show it, so the table says that one bill is left out
-    for that reason; with no ministry chosen it says nothing. The count follows the other filters (here they let every row through)."""
+    """Prop. 32 L has no ministry in the data of 29 December. With a ministry chosen the filter cannot show it, so the line under the table
+    says how many bills are left out for that reason; with no ministry chosen, or none to count, the line is hidden.
+
+    The page's own ``through`` decides which rows the other filters let through. Beside the two real bills stand three rows made for the
+    test and never shown: a bill of ministry 0 (Arbeids- og inkluderingsdepartementet is 0, so it has a ministry), a row with no ministry that
+    is not a bill, and a bill with no ministry of a kind the kind filter leaves out. None of the three may be counted."""
     told = _between("tabell.js", "function noDepBills() {", "const valW =")
-    said = _run(f"const A = E, through = () => true, nf = (n) => String(n);\n{told}\n"
-                'S.dep = ""; const out = [noDepBills()]; S.dep = "1"; out.push(noDepBills());\nconsole.log(JSON.stringify(out));')
-    assert said == ["", "1 lovforslag har ikke noe departement i dataene, så de vises ikke når du velger departement. "]
-    page, table = (SRC / "page.html").read_text("utf-8"), (SRC / "tabell.js").read_text("utf-8")
-    assert '<p id="nodep" hidden></p>' in page and '$("nodep").textContent = noDepBills();' in table
+    through = _between("tabell.js", "function through(r, skip) {", "/* Under a ministry filter")
+    table = (SRC / "tabell.js").read_text("utf-8")
+    shown = "\n".join(line for line in table.splitlines() if '$("nodep")' in line)
+    assert shown.count("\n") == 1, "the two lines that fill the line under the table and hide it when it is empty"
+    said = _run(f"""const A = E, whoOk = () => true, fltOk = () => true, nf = (n) => String(n), line = {{ textContent: "", hidden: true }}, $ = (id) => line;
+{through}
+{told}
+E.rows.push({{ id: "t0", bill: {{}}, kind: 3, dep: 0 }}, {{ id: "t1", kind: 3, dep: -1 }}, {{ id: "t2", bill: {{}}, kind: 1, dep: -1 }});
+Object.assign(S, {{ kinds: new Set([3]), cf: {{}}, city: "" }});
+const out = [];
+for (const dep of ["", "1", "0"]) {{
+  S.dep = dep;
+  {shown}
+  out.push([dep, line.textContent, line.hidden, E.rows.filter((r) => through(r)).map((r) => r.id)]);
+}}
+E.rows = E.rows.filter((r) => r.dep >= 0);
+S.dep = "1";
+{shown}
+out.push(["1, no bill without a ministry", line.textContent, line.hidden]);
+console.log(JSON.stringify(out));""")
+    one = "1 lovforslag har ikke noe departement i dataene, så de vises ikke når du velger departement. "
+    assert said == [["", "", True, ["b0", "b1", "t0", "t1"]],
+                    ["1", one, False, ["b0"]],
+                    ["0", one, False, ["t0"]],
+                    ["1, no bill without a ministry", "", True]]
+    page = (SRC / "page.html").read_text("utf-8")
+    assert '<p id="nodep" hidden></p>' in page
