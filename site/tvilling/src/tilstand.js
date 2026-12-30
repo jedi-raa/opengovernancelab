@@ -378,6 +378,7 @@ function open(id, clean) {
   $("app").classList.add("nodet");
   $("app").classList.remove("det");
   $("ttl").textContent = A.title;
+  document.title = titled();
   $("abt").textContent = A.about;
   // ``go``: one link to a page of the portal, in its own line, since the questions of a surface write over the one above (issue #1421)
   $("ago").replaceChildren(...(A.go ? [out(A.go[1], A.go[0])] : []));
