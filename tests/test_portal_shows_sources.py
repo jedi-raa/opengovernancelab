@@ -117,6 +117,7 @@ NOT_NAMED = {
     ("ministry_work", "position"): "the page keeps the order of the answer, and says that it is no ranking",
     ("ministry_issue", "position"): "the page puts the issues in order by the same rule, so that a reader can turn a sign off",
     ("perspective_figure", "position"): "the order the page shows the figures in", ("perspective_figure", "data_url"): _ID,
+    ("quality_of_life", "data_url"): _ID,
     ("ministry_line", "bands"): "the age groups behind the arithmetic, for one who wants to do it again; the page says how it is done",
     ("ministry_audit", "ministries_from"): "which part of the text named the ministry; the caveat on the page says it in words",
     ("ministry_audit", "grades_of"): "the page shows the part that is about its own ministry, as own_grades",

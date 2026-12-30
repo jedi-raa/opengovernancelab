@@ -83,6 +83,7 @@ def _build(args: argparse.Namespace) -> int:
         pendingbills,
         perspectives,
         publishedguidance,
+        qualityoflife,
         referenceseries,
         regelide,
         regelidekommune,
@@ -461,6 +462,7 @@ def _build(args: argparse.Namespace) -> int:
         steps.append(appealrules.run)  # after the services and the references to law that is gone, which its words are held against
     if args.state_services:
         steps.append(serviceuse.run)  # who uses the services, by age: SSB's figures travel in the same file as the ministries'
+        steps.append(qualityoflife.run)  # how people say they are doing (issue #1276): the same file; the ties to ministries come with the drafts
     if args.reference_series:
         for held in referenceseries.sources_in(args.reference_series):   # one input for each publisher: each states its own terms, or none
             terms = held["licence"]
