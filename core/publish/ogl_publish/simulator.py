@@ -437,9 +437,9 @@ def numbers_in(*texts: Any) -> set[str]:
 
 
 def _figures_not_said(text: Any, passages: list[str]) -> set[str]:
-    """The figures in a text, years left out, that none of the passages has. Norwegian and English writing are one: 300 000 and 300,000, 239,2 and 239.2."""
+    """The figures in a text, years and names such as 1X and DHIS2 left out, that none of the passages has. Norwegian and English writing are one: 300 000 and 300,000, 239,2 and 239.2."""
     plain = re.sub(r"(?<=\d)[ \u00a0](?=\d{3}(?!\d))", "", str(text or ""))
-    figures = {n for n in re.findall(r"\d+(?:,\d+)?", plain) if not re.fullmatch(r"(?:19|20)\d\d|2100", n)}
+    figures = {n for n in re.findall(r"(?<!\w)\d+(?:,\d+)?(?!\w)", plain) if not re.fullmatch(r"(?:19|20)\d\d|2100", n)}
     said = " | ".join(str(p) for p in passages)
 
     def written(figure: str) -> str:
@@ -459,9 +459,9 @@ def _map_words(line: Mapping[str, Any]) -> list[Any]:
             watch.get("averted"), *(law.get("why") for law in line.get("laws", []))]
 
 
-def _linked(link: Mapping[str, Any]) -> bool:
-    """True when a link has words and leads to a page, not to a front page."""
-    return bool(link.get("words") and str(link.get("url")).startswith("https://") and (urlsplit(link["url"]).path.strip("/") or urlsplit(link["url"]).query))
+def _linked(link: Mapping[str, Any], front: bool = False) -> bool:
+    """True when a link has words and leads to a page. A front page will do only where the words quoted from it are given, since they are looked up there."""
+    return bool(link.get("words") and str(link.get("url")).startswith("https://") and (front or urlsplit(link["url"]).path.strip("/") or urlsplit(link["url"]).query))
 
 
 def _measure_faults(line: Mapping[str, Any], ways_of: Mapping[str, int], floor: Container[str] | None) -> list[str]:
@@ -491,8 +491,10 @@ def _measure_faults(line: Mapping[str, Any], ways_of: Mapping[str, int], floor: 
     for v in values:
         if not isinstance(v.get("value"), (int, float)) or not all(v.get(k) for k in ("key", "what", "unit", "how")) or v.get("rests_on") not in RESTS_ON:
             found.append(f"{name}: {v.get('key')} does not say what it is, its unit or what it rests on")
-        elif v["rests_on"] in ("source", "reckoned") and not v.get("links") or not all(_linked(x) for x in v.get("links", [])):
+        elif v["rests_on"] in ("source", "reckoned") and not v.get("links"):
             found.append(f"{name}: {v['key']} is said to be reckoned from a source, and does not link to it")
+        elif not all(_linked(x) for x in v.get("links", [])):
+            found.append(f"{name}: {v['key']} has a link that leads to no page")
     found += [f"{name}: {key} is no effect of a measure" for key in shape.get("effects") or {} if key not in MAP_MEASURE_EFFECTS]
     return found
 
@@ -503,7 +505,7 @@ def map_faults(lines: Iterable[Mapping[str, Any]], floor: Container[str] | None 
     found = [f"{key} is there twice" for key, n in Counter((line.get("about"), line.get("key")) for line in lines).items() if n > 1]
     challenges = {line.get("key") for line in lines if line.get("about") == "challenge"}
     ways_of = {line.get("key"): len((line.get("shape") or {}).get("ways") or []) for line in lines if line.get("about") == "challenge"}
-    linked = lambda k: bool(k.get("text") and k.get("links") and all(_linked(x) for x in k["links"]))  # noqa: E731
+    linked = lambda k: bool(k.get("text") and k.get("links") and all(_linked(x, front=bool(k.get("passages"))) for x in k["links"]))  # noqa: E731
     for line in lines:
         name, about, shape = str(line.get("id")), line.get("about"), line.get("shape") or {}
         if about not in MAP_ABOUT or shape.get("sort") not in MAP_SORTS.get(about, (None,)) or not isinstance(shape.get("order"), int):
