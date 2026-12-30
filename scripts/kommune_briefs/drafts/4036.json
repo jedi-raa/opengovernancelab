@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "council",
  "written_on": "2026-12-30",
  "headline": {
@@ -32,19 +32,22 @@
   },
   {
    "kind": "fakta",
-   "text": "Planen venter en rest over kommunens eget mål hvert år og et større fond i 2030. Den regner med store kraftinntekter og lavere kostnader.",
+   "text": "Planen venter en rest over kommunens eget mål hvert år og et større fond i 2030. Den regner med store kraftinntekter og at tjenestene bruker over femti millioner kroner mindre i 2030 enn i 2027. Næringsfondet synker i samme tid.",
    "facts": [
     "vi-malres",
     "vi-fond",
-    "vi-bygger"
+    "vi-kraft",
+    "vi-kutt",
+    "vi-naering"
    ]
   },
   {
    "kind": "analyse",
-   "text": "I 2027 må dere avgjøre hvor legetjenesten kan spare, og hvor mye av sjukeheimen dere skal låne til.",
+   "text": "I 2027 får dere en sak om sparing i legetjenesten. Dere bør også vurdere hvor mye dere vil låne til sjukeheimen.",
    "facts": [
     "vi-legespar",
-    "vi-omsorg"
+    "vi-omsorg",
+    "vi-omsorgpeng"
    ]
   }
  ],
@@ -82,12 +85,13 @@
     "text": "Kommunestyret tok ut forslaget om å samle legekontorene. Helse og meistring skal også legge fram en sak om hvordan de kan spare to millioner kroner til på legetjenesten uten at førstelinjen blir svakere.",
     "facts": [
      "vi-lege",
-     "vi-legespar"
+     "vi-legespar",
+     "vi-kriterier"
     ]
    },
    "here": {
     "kind": "analyse",
-    "text": "Pengene kommer foreløpig fra disposisjonsfondet. Det var ved utgangen av 2025 mindre enn i landet, målt mot inntektene.",
+    "text": "Pengene kommer fra disposisjonsfondet. Det var ved utgangen av 2025 mindre enn i landet, målt mot inntektene.",
     "facts": [
      "vi-lege",
      "key:free_reserve:2025",
@@ -126,6 +130,7 @@
    "kind": "analyse",
    "text": "Kommunedirektøren skriver at det er mangel på ansatte, ikke penger, som er utfordringen, og at omsorgen trenger over femti flere årsverk i 2040 hvis kommunen ikke jobber smartere. SSB venter {pop:19-66:2040} innbyggere fra 19 til 66 år i 2040, mot {pop:19-66:2026} i 2026, og {pop:80+:2040} på 80 år og eldre, mot {pop:80+:2026}.",
    "facts": [
+    "vi-omsorg",
     "vi-folk",
     "pop:19-66:2026",
     "pop:19-66:2040",
@@ -136,9 +141,10 @@
   {
    "title": "Helse og omsorg skal spare mens SSB venter flere eldre",
    "kind": "analyse",
-   "text": "Helse og meistring skal spare om lag åtte millioner kroner i 2027 og tretten millioner i 2030, når legekontorene holdes utenfor. Ett av tiltakene gjelder vilkårene for å få tjenester. SSB venter {diff:80+:2026:2030} flere innbyggere på 80 år og eldre fra 2026 til 2030. Alt i dag bor en mindre andel av dem på institusjon enn i landet, og en større andel bruker hjemmetjenester.",
+   "text": "Helse og meistring skal spare om lag åtte millioner kroner i 2027 og tretten millioner i 2030, når legekontorene holdes utenfor. Rammen øker likevel i 2027, før den synker hvert år til 2030. Ett av tiltakene gjelder vilkårene for å få tjenester. SSB venter {diff:80+:2026:2030} flere innbyggere på 80 år og eldre fra 2026 til 2030. I 2025 bodde en mindre andel av dem på institusjon enn i landet, og en større andel brukte hjemmetjenester.",
    "facts": [
     "vi-kriterier",
+    "vi-ramme",
     "diff:80+:2026:2030",
     "inst",
     "hjemme"
@@ -147,7 +153,7 @@
   {
    "title": "Planen gir to svar på om gjelden blir for høy",
    "kind": "analyse",
-   "text": "Kommunen vil at netto lånegjeld skal være under hundre prosent av inntektene. Teksten i planen sier at gjelden går over dette i 2030. Tabellen i samme plan viser at den holder seg under. Ved utgangen av 2025 var gjelden {key:net_loan_debt:2025} prosent ifølge SSB.",
+   "text": "Kommunen vil at netto lånegjeld skal være under hundre prosent av inntektene. Teksten i planen sier at gjelden går over dette i 2030. Tabellen i planen viser at den holder seg under. Ved utgangen av 2025 var gjelden {key:net_loan_debt:2025} prosent ifølge SSB.",
    "facts": [
     "vi-gjeldtekst",
     "vi-gjeldtabell",
@@ -164,7 +170,8 @@
     "text": "Kommunestyret vil ha saken før rapporten for årets første fire måneder. Å beholde kontorene koster penger hvert år, og fondet dekker det nå.",
     "facts": [
      "vi-legespar",
-     "vi-lege"
+     "vi-lege",
+     "vi-kriterier"
     ]
    },
    "options": [
@@ -172,7 +179,7 @@
      "field": "Teknologi",
      "title": "Ta mer av kontakten med legen på video og digitale skjema",
      "gives": "Kan spare reiser og la ett kontor hjelpe et annet.",
-     "costs": "De som ikke er vant til digitale løsninger, trenger hjelp. Personvern må avklares først.",
+     "costs": "De som ikke er vant til digitale løsninger, kan trenge hjelp. Personvern må avklares først.",
      "facts": [
       "vi-digital",
       "vi-legespar"
@@ -192,7 +199,7 @@
      "field": "Åpningstid",
      "title": "Behold kontorene, men ha åpent færre dager",
      "gives": "Kan bevare et tilbud nær folk til lavere kostnad.",
-     "costs": "Noen må reise lenger når det haster.",
+     "costs": "Kommunestyret vedtok å beholde kontorene som i dag, så vedtaket må i så fall endres. Noen kan få lengre reise når det haster.",
      "facts": [
       "vi-lege",
       "vi-legespar"
@@ -238,8 +245,8 @@
     {
      "field": "Bolig",
      "title": "Bygg flere omsorgsboliger og færre sykehjemsplasser",
-     "gives": "Kan la flere bo i egen bolig og kreve færre ansatte om natten.",
-     "costs": "De som trenger mest hjelp, kan bli stående i kø.",
+     "gives": "Kan la flere bo i egen bolig.",
+     "costs": "Noen kan måtte vente på sykehjemsplass.",
      "facts": [
       "vi-omsorg",
       "vi-folk"
@@ -251,7 +258,7 @@
  "unsure": [
   "To kapitler i planen har ulike beløp for det Husbanken ventes å dekke av sjukeheimen. Vi vet ikke hvilket som gjelder.",
   "Vi vet ikke om teksten eller tabellen om gjelden er riktig. Teksten sier også at gjelden er lavere når vann og avløp og lån til Husbanken holdes utenfor.",
-  "Vi har lest planen på nettstedet kommunen lenker til. Møteboka har vi ikke lest."
+  "Vi har ikke lest møteboka fra budsjettmøtet."
  ],
  "own_facts": {
   "vi-vedtatt": {
@@ -264,7 +271,7 @@
   },
   "vi-lege": {
    "source": "vi-vedtak",
-   "statement": "Kommunestyret beholdt legekontorene på Rauland og Edland. Pengene kommer fra disposisjonsfondet.",
+   "statement": "Kommunestyret beholdt legekontorene på Rauland og Edland som i dag. Pengene kommer fra disposisjonsfondet.",
    "quotes": [
     "Sparepakke 19 skal ut av budsjettet. Legekontora skal behaldast på Rauland og Edland som i dag. Med inndekning frå disposisjonsfondet."
    ]
@@ -320,13 +327,6 @@
     "Sikringsgraden er høgast for dei næraste leveringsåra, med om lag 62 prosent av volumet sikra i 2027, 25 prosent i 2028 og 13 prosent i 2029. For 2030 er det ikkje inngått sikringsavtalar."
    ]
   },
-  "vi-bygger": {
-   "source": "vi-utsikt",
-   "statement": "Planen setter av penger til disposisjonsfondet i hele perioden. Hovedårsaken er store kraftinntekter og lavere kostnader.",
-   "quotes": [
-    "Økonomiplanen legg opp til at det blir avsett midlar til disposisjonfond i heile planperioden. Hovudårsaka er store kraftinntekter og reduksjon i kostnadar som følje av kommunekompasprosessen."
-   ]
-  },
   "vi-fond": {
    "source": "vi-utsikt",
    "statement": "Disposisjonsfondet ventes å øke fra nær tjue millioner kroner ved inngangen til 2027 til nær hundre millioner ved utgangen av 2030.",
@@ -370,6 +370,30 @@
    "quotes": [
     "Samarbeid med frivillig sektor, førebyggande og tverrfagleg arbeid er, saman med innføring av digitale løysingar og velferdsteknologi sentrale satsingsområde for å sikre berekraftige og framtidsretta helse og omsorgstenester."
    ]
+  },
+  "vi-kutt": {
+   "source": "vi-hovudtal",
+   "statement": "Tjenesteområdene er satt opp med over femti millioner kroner mindre i 2030 enn i 2027.",
+   "quotes": [
+    "Beløp i 1000\nDriftsutgifter per tenesteområde (1B)\nØkonomiplan\n2027 2028 2029 2030",
+    "Driftsutgifter per tenesteområde 556 703 519 844 508 301 501 128"
+   ]
+  },
+  "vi-naering": {
+   "source": "vi-utsikt",
+   "statement": "Planen bruker mer enn tretti millioner kroner i året fra næringsfondet til driften. Fondet ventes å falle fra om lag tretti millioner kroner ved utgangen av 2027 til om lag åtte millioner ved utgangen av 2030.",
+   "quotes": [
+    "I denne økonomiplanperioden er det lagt til grunn å bruke kr 35,84 mill. til finansieringa av drifta i 2027, kr 32,34 mill. i 2028, kr 30,34 mill. i 2029 og kr 32,84 mill. i 2030.",
+    "Disponibelt 31.12 15089 30 282 24 867 19 424 8 169"
+   ]
+  },
+  "vi-ramme": {
+   "source": "vi-helse",
+   "statement": "Rammen for helse og meistring er høyere i 2027 enn i det vedtatte budsjettet planen bygger på. Den synker hvert år fra 2027 til 2030.",
+   "quotes": [
+    "Beskriving tiltak 2027 2028 2029 2030\nVedtatt budsjett 215 484 215 484 215 484 215 484",
+    "Ramme 2027-2030 231 393 223 198 221 388 219 358"
+   ]
   }
  },
  "own_sources": {
@@ -407,6 +431,12 @@
    "publisher": "Vinje kommune",
    "title": "Handlings- og økonomiplan 2027–2030, vedtatt 15. desember 2026: Helse og meistring",
    "url": "https://apppublishframsikt-staging.azurewebsites.net/2027/vinje_gmltenant/d9d10bd1-19b7-4d51-88ca-00ec9035a69c/bm-2027-vedtak_k#/budsa/orgstructuremain/4",
+   "read_on": "2026-12-30"
+  },
+  "vi-hovudtal": {
+   "publisher": "Vinje kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, vedtatt 15. desember 2026: hovedtall",
+   "url": "https://apppublishframsikt-staging.azurewebsites.net/2027/vinje_gmltenant/d9d10bd1-19b7-4d51-88ca-00ec9035a69c/bm-2027-vedtak_k#/generic/summary/budsum",
    "read_on": "2026-12-30"
   }
  }

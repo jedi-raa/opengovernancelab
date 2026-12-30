@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "kommunedirektørens forslag til handlingsprogram og økonomiplan",
@@ -37,15 +37,16 @@
   },
   {
    "kind": "fakta",
-   "text": "Kommunedirektøren venter svake resultater til og med 2030. Forslaget hadde minus i 2028. I møtet i oktober viste kommunedirektøren at en feil i et skjema flytter kostnader mellom årene. Når feilen rettes, venter kommunedirektøren et lite pluss i 2028 og svakere resultater i 2029 og 2030 enn forslaget viser.",
+   "text": "Kommunedirektøren venter svake resultater til og med 2030. Forslaget hadde minus i 2028. I møtet i oktober viste kommunedirektøren at en feil i et skjema flytter kostnader mellom årene. Rettet gir planen et lite pluss i 2028, men svakere resultater i 2029 og 2030. Kommunedirektøren venter også at tilskuddet for flyktninger halveres fra 2026 til 2030.",
    "facts": [
     "ri-svak",
-    "ri-feil"
+    "ri-feil",
+    "ri-flykt"
    ]
   },
   {
    "kind": "analyse",
-   "text": "Tidlig i 2027 skal dere få en endelig pris på ungdomsskolen. Da må dere veie skolen mot omsorgsboligene, som ikke hadde penger i forslaget.",
+   "text": "Tidlig i 2027 skal dere få en endelig pris på ungdomsskolen. Da bør dere også se på omsorgsboligene ved sykehjemmet, som ikke hadde penger til bygging i forslaget.",
    "facts": [
     "ri-tidlig",
     "ri-bolig"
@@ -92,11 +93,11 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Kommunedirektøren venter at økningen i 2027 gir under to millioner kroner i året. Det er lite mot det skolen er anslått å koste i renter og avdrag. Vi vet ikke hva kommunestyret vedtok.",
+    "text": "Kommunedirektøren venter at økningen i 2027 gir under to millioner kroner i året. Fra 2029 venter kommunedirektøren over fem millioner til fra ny taksering og næring. Skolen er anslått å koste mer i renter og avdrag.",
     "facts": [
      "ri-skattgir",
-     "ri-skolekost",
-     "ri-behandlet"
+     "ri-skatt29",
+     "ri-skolekost"
     ]
    }
   },
@@ -127,21 +128,21 @@
  ],
  "patterns": [
   {
-   "title": "Flere eldre, men ingen penger til boligene",
+   "title": "Flere eldre, men få nye omsorgsboliger i forslaget",
    "kind": "analyse",
-   "text": "Kommunen har beregnet et framtidig behov for over førti omsorgsboliger. Forslaget hadde ikke penger til å bygge dem i perioden til og med 2030. SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Det er venteliste hos alle fastlegene.",
+   "text": "Kommunen har beregnet et framtidig behov for over førti omsorgsboliger. Forslaget hadde penger til tre i 2027, men ikke til å bygge flere ved sykehjemmet i perioden til og med 2030. SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026.",
    "facts": [
     "ri-behov",
     "ri-bolig",
     "pop:80+:2026",
     "pop:80+:2030",
-    "ri-fastlege"
+    "ri-hus3"
    ]
   },
   {
    "title": "Færre elever gir ikke den sparingen kommunen regnet med",
    "kind": "analyse",
-   "text": "Kommunedirektøren skriver at sparingen i grunnskolen ikke kan nås med dagens fire skoler. Færre elever fordeler seg på ti trinn. SSB venter {pop:6-15:2030} innbyggere fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. Den nye ungdomsskolen kommer i tillegg.",
+   "text": "Kommunedirektøren skriver at sparingen i grunnskolen ikke kan nås med dagens fire skoler. Færre elever fordeler seg på ti trinn. SSB venter {pop:6-15:2030} innbyggere fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. Renter og avdrag på ungdomsskolen kommer i tillegg.",
    "facts": [
     "ri-spar",
     "pop:6-15:2026",
@@ -152,11 +153,12 @@
   {
    "title": "Mye vann lekker ut, og en ny plan kan bli dyr",
    "kind": "analyse",
-   "text": "I 2025 var andelen vann som lekker ut fra ledningene, høyere enn i landet. Andelen ledninger som fornyes, var lavere. Kommunedirektøren arbeider med en ny plan for vann og avløp og venter at den kan kreve store investeringer på lengre sikt. De er ikke regnet med i planen.",
+   "text": "I 2025 var andelen vann som lekker ut fra ledningene, høyere enn i landet, men lavere enn i 2024. Andelen ledninger som fornyes, var lavere. Kommunedirektøren arbeider med en ny plan for vann og avløp og venter at den kan kreve store investeringer på lengre sikt. De er ikke regnet med i planen, og hører til selvkostområdet, der gebyrene betaler.",
    "facts": [
     "lekk",
     "vannror",
-    "ri-vann"
+    "ri-vann",
+    "ri-selvkost"
    ]
   }
  ],
@@ -177,7 +179,7 @@
      "field": "Bygg",
      "title": "Kutt i areal og standard til dere når rammen",
      "gives": "Kan gi lavere renter og avdrag i mange år.",
-     "costs": "Skolen kan bli trang eller mindre fleksibel, og ny tegning tar tid.",
+     "costs": "Skolen kan bli trang eller mindre fleksibel, og ny tegning kan ta tid.",
      "facts": [
       "ri-ramme",
       "ri-regel"
@@ -187,7 +189,7 @@
      "field": "Skole",
      "title": "Se ungdomsskolen og barneskolene i sammenheng",
      "gives": "Kan gi færre bygg å drive og rom for sparing.",
-     "costs": "Noen barn får lengre vei, og en bygd kan miste skolen sin.",
+     "costs": "Noen barn kan få lengre vei, og en bygd kan miste skolen sin.",
      "facts": [
       "ri-spar",
       "ri-skole"
@@ -197,12 +199,11 @@
      "field": "Økonomi",
      "title": "Bygg som foreslått og si nei til andre store lån til 2030",
      "gives": "Kan gi elevene et bedre læringsmiljø.",
-     "costs": "Omsorgsboliger og ledningsnett kan måtte vente.",
+     "costs": "Flere omsorgsboliger kan måtte vente.",
      "facts": [
       "ri-skole",
       "ri-gjeld",
-      "ri-bolig",
-      "ri-vann"
+      "ri-bolig"
      ]
     }
    ]
@@ -222,8 +223,8 @@
    "options": [
     {
      "field": "Teknologi",
-     "title": "Ta i bruk digital hjemmesykepleie med tilsyn og samtaler på skjerm",
-     "gives": "Kan spare reisetid og utsette behovet for plass på sykehjem.",
+     "title": "Innfør digital hjemmesykepleie raskere, med tilsyn og samtaler på skjerm",
+     "gives": "Kan utsette behovet for mer omfattende tjenester.",
      "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
      "facts": [
       "ri-digital"
@@ -254,7 +255,7 @@
  ],
  "unsure": [
   "Kommunens liste over vedtak viser til møteboka fra 17. desember 2026, uten å si hva som ble vedtatt om budsjettet. Skatten, skolen og fondet kan være endret.",
-  "Kommunen har lagt ut forslag fra flere partier. Vi har lest forslagene fra Arbeiderpartiet og fra Høyre, Venstre og Frp, ikke forslaget fra Rødt.",
+  "Vi vet ikke om noe av partienes forslag ble vedtatt.",
   "Forslaget bygger på statens anslag fra før budsjettet for 2027 ble vedtatt. Rammetilskuddet til Risør ble noe høyere etter Stortingets vedtak enn i statens forslag."
  ],
  "own_facts": {
@@ -393,13 +394,6 @@
     "Det er beregnet et fremtidig behov for ca 45 omsorgsboliger i Risør\nkommune"
    ]
   },
-  "ri-fastlege": {
-   "source": "ri-forslag",
-   "statement": "Det er venteliste hos alle fastlegene i kommunen.",
-   "quotes": [
-    "Det er pr i dag venteliste hos alle våre fastleger."
-   ]
-  },
   "ri-spar": {
    "source": "ri-forslag",
    "statement": "Kommunedirektøren skriver at sparingen i grunnskolen ikke kan nås med dagens skoler. Færre elever fordeler seg på ti trinn og fire skoler.",
@@ -435,6 +429,38 @@
    "statement": "Halvparten av de fast ansatte i kommunen er 50 år og eldre.",
    "quotes": [
     "Nøyaktig halvparten (50 %) av kommunens 579 fast ansatte medarbeidere er 50 år og\neldre."
+   ]
+  },
+  "ri-hus3": {
+   "source": "ri-forslag",
+   "statement": "Investeringsplanen i forslaget har seksten millioner kroner i 2027 til å bygge om et kommunalt hus til tre omsorgsboliger.",
+   "quotes": [
+    "Investeringsplanen som legges frem for 2027-30 kan vises fordelt på prosjekt og med\nfinansiering som følger.",
+    "Ombygging av Hus 3 til\n3 omsorgsboliger 16 000 -3 200 -6 000 -6 800"
+   ]
+  },
+  "ri-skatt29": {
+   "source": "ri-forslag",
+   "statement": "Kommunedirektøren venter over fem millioner kroner mer i eiendomsskatt i året fra 2029, fra ny taksering av fritidsboliger og fra næring og kraftanlegg.",
+   "quotes": [
+    "Av forsiktighetshensyn legges det opp til at effekten av\ntakseringen ikke legges inn i økonomiplanen før i 2029 og utover.",
+    "er det lagt inn en forsiktig forventet positiv effekt på fritidsboliger med 2,15 mill.",
+    "kommunedirektøren forventer en forsiktig anslått\ninntektspotensial på 3,45 mill årlig."
+   ]
+  },
+  "ri-flykt": {
+   "source": "ri-orient",
+   "statement": "Kommunedirektøren venter at integreringstilskuddet, statens tilskudd for bosatte flyktninger, faller med over femten millioner kroner fra 2026 til 2030.",
+   "quotes": [
+    "Sum integreringstilskudd 33 909 700 26 457 000 20 769 200 17 198 000 16 533 200",
+    "Endring i tilskudd akkumulert -7 452 700 -13 140 500 -16 711 700 -17 376 500"
+   ]
+  },
+  "ri-selvkost": {
+   "source": "ri-forslag",
+   "statement": "Kommunedirektøren skriver at vann og avløp hører til selvkostområdene.",
+   "quotes": [
+    "vil den synliggjøre nødvendige behov for investeringer innenfor\nselvkostområdene."
    ]
   }
  },

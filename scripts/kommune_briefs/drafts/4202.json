@@ -1,0 +1,556 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "kommunedirektørens forslag til budsjett for 2027",
+  "dated": "2026-10-28"
+ },
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "I planen passerer gjelden kommunens egen grense i 2029. Da bygges sykehjem og renseanlegg.",
+  "facts": [
+   "gjeld",
+   "bygg"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunedirektøren skriver at økonomien er bedre enn for ett år siden. Renter, avdrag og drift av store bygg vil likevel gi den vanskeligste situasjonen på flere tiår.",
+   "facts": [
+    "vanskelig"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. I planen ligger det under kommunens mål hvert år, og under null i 2029 og 2030. Disposisjonsfondet holder seg over målet.",
+   "facts": [
+    "resultat",
+    "fond"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "I 2027 må dere ta stilling til tre ting: hvor stort sykehjemmet skal være, om renseanlegget skal bygges sammen med Lillesand, og hvordan omsorgen skal holde budsjettet.",
+   "facts": [
+    "anslag",
+    "lillesand",
+    "merforbruk"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Nytt anslag for universitetssykehjemmet",
+   "when": "Trolig våren 2027",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen planlegger å ta første byggetrinn i bruk i 2031. Tallene er foreløpig svært overordnede, og et bedre anslag er ventet i andre kvartal 2027. Ny svømmehall er tatt ut av investeringsprogrammet.",
+    "facts": [
+     "trinn",
+     "anslag",
+     "svom"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Regningen for driften kommer etter at planen er slutt. Kommunedirektøren venter at det må finnes flere titalls millioner til i 2031, med nye kutt eller høyere eiendomsskatt.",
+    "facts": [
+     "etter31"
+    ]
+   }
+  },
+  {
+   "title": "Avløpsgebyret kan bli nesten tredoblet",
+   "when": "Fra 2027 til 2031",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren venter at gebyret nesten tredobles fra 2027 til 2031. Hovedgrunnen er et nytt renseanlegg.",
+    "facts": [
+     "gebyrvekst"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Gebyret var lavere enn i landet i 2025. Innbyggerne betaler for renseanlegget over gebyret, så det tar ikke av pengene til skole og omsorg.",
+    "facts": [
+     "gebyr",
+     "selvkost"
+    ]
+   }
+  },
+  {
+   "title": "Færre voksne i skolen og SFO",
+   "when": "Fra 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kutt i skolen som er vedtatt tidligere, gjelder fra 2027. Det blir færre miljøarbeidere, og bemanningen i SFO skal endres.",
+    "facts": [
+     "skolekutt",
+     "sfokutt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunen skriver selv at skolene kan få mindre rom til å hjelpe elever med sammensatte behov. SSB venter {diff:6-15:2026:2030} færre barn fra 6 til 15 år i 2030 enn i 2026.",
+    "facts": [
+     "skolekutt",
+     "diff:6-15:2026:2030"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Omsorgen bruker for mye før den største veksten",
+   "kind": "analyse",
+   "text": "Helse og omsorg styrer mot merforbruk i 2026. SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Sektoren må altså få ned utgiftene mens flere kan trenge hjelp.",
+   "facts": [
+    "merforbruk",
+    "pop:80+:2026",
+    "pop:80+:2030"
+   ]
+  },
+  {
+   "title": "De store innsparingene kommer sent",
+   "kind": "analyse",
+   "text": "I 2027 er innsparingene små. I 2030 skal de være mange ganger større. En del av dem hviler på kunstig intelligens og et nytt journalsystem. Telemarksforsking venter samtidig at behovet i pleie og omsorg vokser hvert år til 2030. Blir teknologien forsinket, må pengene finnes et annet sted.",
+   "facts": [
+    "spar",
+    "ki",
+    "demografi"
+   ]
+  },
+  {
+   "title": "Samme husstand kan få to regninger",
+   "kind": "analyse",
+   "text": "Sykehjemmet må betales over kommunens budsjett. Renseanlegget betales over gebyret, som var høyere i 2025 enn i 2024. Kommunedirektøren regner også med mer eiendomsskatt fra 2029, etter ny taksering. Dere bør vise innbyggerne summen, ikke én sak om gangen.",
+   "facts": [
+    "selvkost",
+    "gebyr",
+    "takst"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvor stort skal første byggetrinn av sykehjemmet være?",
+   "when": "Når det nye anslaget er klart i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Antall plasser er ikke endelig. Kommunen har beregnet at den trenger flere heldøgnsplasser i 2030, 2035 og 2040.",
+    "facts": [
+     "plasser",
+     "behov"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Start med færre plasser, og gjør det lett å bygge ut",
+     "gives": "Kan gi mindre lån og lavere driftsutgifter i starten.",
+     "costs": "Det kan bli for få plasser, og flere byggetrinn kan bli dyrere samlet.",
+     "facts": [
+      "plasser",
+      "behov"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Bygg ut digitalt tilsyn og medisinhjelp hjemme først",
+     "gives": "Kan la flere bo trygt hjemme lenger og dempe behovet for plasser.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "digital"
+     ]
+    },
+    {
+     "field": "Bolig",
+     "title": "Få fram flere boliger som passer for eldre",
+     "gives": "Kan gi flere et sted å bo mellom egen enebolig og sykehjem.",
+     "costs": "Tar tid, og kommunen styrer ikke alene hva private bygger.",
+     "facts": [
+      "bolig"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Skal renseanlegget bygges sammen med Lillesand?",
+   "when": "Før investeringen etter planen skal avgjøres i juni 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "De to kommunene lager et felles forprosjekt. Samlet kostnad er bare grovt anslått, med stor usikkerhet.",
+    "facts": [
+     "lillesand",
+     "bp3"
+    ]
+   },
+   "options": [
+    {
+     "field": "Samarbeid",
+     "title": "Bygg ett anlegg for begge kommunene",
+     "gives": "Kan gi lavere kostnad for hver enn to egne anlegg. Det er målet for forprosjektet.",
+     "costs": "Krever pumpestasjoner og lange ledninger, og to kommuner må bli enige.",
+     "facts": [
+      "lillesand"
+     ]
+    },
+    {
+     "field": "Egen regi",
+     "title": "Bygg eget anlegg på Østerhus",
+     "gives": "Kan gi full styring og en tomt som alt er pekt ut politisk.",
+     "costs": "Grimstad må bære hele kostnaden og risikoen alene.",
+     "facts": [
+      "osterhus"
+     ]
+    },
+    {
+     "field": "Miljø",
+     "title": "Finn og stans vann som lekker inn i rørene",
+     "gives": "Kan gi mindre vann å rense og lavere driftsutgifter.",
+     "costs": "Koster penger nå, og fjerner ikke behovet for et nytt anlegg.",
+     "facts": [
+      "innlekk",
+      "osterhus"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva gjør dere hvis innsparingene i omsorgen ikke kommer?",
+   "when": "Våren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren advarer mot å øke utgiftene ut over forslaget. Da kan kuttene i 2029 og 2030 bli enda større.",
+    "facts": [
+     "advarsel"
+    ]
+   },
+   "options": [
+    {
+     "field": "Arbeid",
+     "title": "Sett inn mer for å få ned sykefraværet",
+     "gives": "Kan gi mindre vikarbruk og mer stabil hjelp. Fraværet har gått ned i 2026, men er over målet.",
+     "costs": "Krever ledere med tid, og virkningen er usikker.",
+     "facts": [
+      "syke"
+     ]
+    },
+    {
+     "field": "Eiendom",
+     "title": "Selg flere bygg dere ikke trenger",
+     "gives": "Kan gi lavere driftsutgifter og mindre behov for lån.",
+     "costs": "Salg tar tid, og lokalsamfunn kan miste møteplasser.",
+     "facts": [
+      "salg"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Avgjør nå hva som skal utsettes først",
+     "gives": "Kan gi ro og gjøre raske kutt mindre tilfeldige.",
+     "costs": "Noen får vite tidlig at deres sak må vente.",
+     "facts": [
+      "advarsel",
+      "spar"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke funnet kommunestyrets vedtak om budsjettet for 2027. Kommunens budsjettside viste kommunedirektørens forslag 30. desember 2026.",
+  "Et valg av hovedløsning for renseanlegget var planlagt i desember 2026. Vi har ikke funnet ut om det er tatt.",
+  "Budsjettet bygger på statsbudsjettet slik regjeringen la det fram i oktober 2026."
+ ],
+ "own_facts": {
+  "vanskelig": {
+   "source": "g-inn",
+   "statement": "Kommunedirektøren skriver at Grimstad er i en bedre økonomisk situasjon enn for ett år siden, men at investeringene vil gi den vanskeligste situasjonen på flere tiår.",
+   "quotes": [
+    "Grimstad kommune er i dag i en bedre økonomisk situasjon enn for ett år siden.",
+    "Økte renter, avdrag og driftskostnader som følger av investeringene vil stille kommunen i den vanskeligste økonomiske situasjonen på flere tiår."
+   ]
+  },
+  "gjeld": {
+   "source": "g-utv",
+   "statement": "Netto lånegjeld går over kommunens egen grense i 2029, etter kommunedirektørens plan.",
+   "quotes": [
+    "Netto lånegjeld i % av brutto driftsinntekter | 120,0 % | 83,4 % | 134,7 %",
+    "Grimstad | 60,1 % | 63,3 % | 63,4 % | 66,4 % | 83,7 % | 83,4 % | 91,8 % | 129,3 % | 134,7 %",
+    "Tabell | KOSTRA 2022 | KOSTRA 2023 | KOSTRA 2024 | KOSTRA 2025 | Budsjett 2026 | Økplan 2027 | Økplan 2028 | Økplan 2029 | Økplan 2030"
+   ]
+  },
+  "bygg": {
+   "source": "g-inv",
+   "statement": "De største beløpene til universitetssykehjem og nytt renseanlegg ligger i 2029 og 2030.",
+   "quotes": [
+    "Universitetssykehjem Campus Grimstad | 3 169 | 7 500 | 20 010 | 30 015 | 450 225 | 485 250 | 985 500",
+    "Avløp, nytt kloakkrenseanlegg | 5 066 | 15 000 | 25 000 | 200 000 | 825 000 | 91 790 | 1 141 790"
+   ]
+  },
+  "resultat": {
+   "source": "g-utv",
+   "statement": "Netto driftsresultat ligger under kommunens mål hvert år i planen, og under null i 2029 og 2030.",
+   "quotes": [
+    "Grimstad | 1,3 % | -0,5 % | -1,5 % | 2,0 % | 0,2 % | 0,3 % | 0,0 % | -0,6 % | -0,6 %",
+    "Netto driftsresultat i % av brutto driftsinntekter | 0,5 % | 0,3 % | -0,6 %"
+   ]
+  },
+  "fond": {
+   "source": "g-utv",
+   "statement": "Disposisjonsfondet ligger over kommunens mål gjennom hele planen.",
+   "quotes": [
+    "Grimstad | 13,5 % | 11,9 % | 9,1 % | 9,3 % | 10,0 % | 10,0 % | 10,0 % | 9,4 % | 8,8 %",
+    "Disposisjonsfond i % av brutto driftsinntekter | 7,0 % | 10,0 % | 8,8 %"
+   ]
+  },
+  "trinn": {
+   "source": "g-inv",
+   "statement": "Første byggetrinn av universitetssykehjemmet skal etter planen være ferdig mot slutten av 2030 og i drift fra 2031.",
+   "quotes": [
+    "Første byggetrinn er forutsatt ferdigstilt mot slutten av 2030 og driftsstart 2031."
+   ]
+  },
+  "anslag": {
+   "source": "g-inv",
+   "statement": "Anslagene for universitetssykehjemmet er svært overordnede. Et mer presist anslag er ventet i andre kvartal 2027.",
+   "quotes": [
+    "Tallene og forutsetningen i budsjettestimatene er fremdeles på et svært overordnet og noe sjablonmessig nivå, og videre konfigurering og prosjektopimalisering gjenstår.",
+    "Dette innebærer mye usikkerhet, og et mer presist estimat vil først foreligge ved beslutningspunkt 2 (BP2), tentativt i løpet av Q2 2027."
+   ]
+  },
+  "svom": {
+   "source": "g-sam",
+   "statement": "Penger til ny svømmehall er tatt ut av investeringsprogrammet i forslaget.",
+   "quotes": [
+    "Investeringsmidler til ny svømmehall, som tidligere lå inne i investeringsprogrammet, er nå tatt ut."
+   ]
+  },
+  "etter31": {
+   "source": "g-utv",
+   "statement": "Kommunedirektøren anslår at det må finnes ytterligere tretti til førti millioner kroner i 2031, med nye kutt eller høyere eiendomsskatt.",
+   "quotes": [
+    "Det er derfor naturlig å anslå at det må finnes rom til ytterligere ca 30-40 mill kroner i 2031. Å finne rom til dette vil kreve ytterligere kutt i tjenestene og eller ytterligere økning i eiendomskatten."
+   ]
+  },
+  "gebyrvekst": {
+   "source": "g-utv",
+   "statement": "Kommunedirektøren venter at avløpsgebyret nesten tredobles fra 2027 til 2031, i hovedsak på grunn av nytt renseanlegg.",
+   "quotes": [
+    "I samme periode vil de kommunale avgiftene økes betraktelig i hovedsak knyttet til bygging av nytt kloakkrenseanlegg. Avløpsgebyret vil nærmere tredoble seg fra 2027 (5287,-) til 2031 (14.687,-)."
+   ]
+  },
+  "selvkost": {
+   "source": "g-sam",
+   "statement": "Vanlige bygg betales over kommunens budsjett. Anlegg for vann og avløp betales av innbyggerne og belaster ikke driftsresultatet.",
+   "quotes": [
+    "For ordinære prosjekter bærer kommunen alle kostandene knyttet til låneopptak og drift på egen bunnlinje. For VA-anlegg viderebelastes alle kostnadene til innbyggerne og de belastes ikke kommunens driftsresultat."
+   ]
+  },
+  "skolekutt": {
+   "source": "g-opp",
+   "statement": "Et tidligere vedtatt kutt i miljøarbeidere gjelder fra 2027. Kommunen skriver at det kan gi mindre fleksibilitet overfor elever med sammensatte behov.",
+   "quotes": [
+    "A. Tidligere vedtatte kutt gjeldende fra 2027",
+    "Skole – reduksjon av miljøarbeidere",
+    "Færre voksne tilgjengelig for sosial, praktisk og forebyggende oppfølging. Kan redusere skolenes fleksibilitet overfor elever med sammensatte behov og øke belastningen på øvrig personale."
+   ]
+  },
+  "sfokutt": {
+   "source": "g-opp",
+   "statement": "Bemanningen i SFO endres fra 2027. Kommunen skriver at det kan gi færre voksne per barn.",
+   "quotes": [
+    "A. Tidligere vedtatte kutt gjeldende fra 2027",
+    "SFO – endret bemanningsnorm Kr. 800 000 | Redusert voksentetthet kan gi mindre kapasitet til oppfølging, aktiviteter og tilrettelegging, særlig for barn med behov for tett voksenstøtte."
+   ]
+  },
+  "merforbruk": {
+   "source": "g-hel",
+   "statement": "Helse og omsorg styrer mot et merforbruk i 2026.",
+   "quotes": [
+    "Sektoren styrer mot et merforbruk i 2026, et merforbruk det jobbes målrettet med å få kontroll på."
+   ]
+  },
+  "spar": {
+   "source": "g-tal",
+   "statement": "Innsparingene i forslaget vokser hvert år og er mange ganger større i 2030 enn i 2027.",
+   "quotes": [
+    "Innsparingstiltak | -5 868 | -26 980 | -34 903 | -45 113",
+    "Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030"
+   ]
+  },
+  "ki": {
+   "source": "g-hel",
+   "statement": "Helse og omsorg regner med innsparing fra kunstig intelligens i administrasjonen og fra et nytt journalsystem.",
+   "quotes": [
+    "Innføring av KI og mer automatiserte prosesser vil føre til arbeidsbesparing i administrative oppgaver.",
+    "Det forventes at dette journalsystemet vil medføre bespart tid med mer effektive prosesser. Innsparing er lagt inn fra 2029 og ut økonomiplanperioden."
+   ]
+  },
+  "demografi": {
+   "source": "g-tf",
+   "statement": "Telemarksforsking har beregnet at behovet i pleie og omsorg vokser hvert år fra 2027 til 2030.",
+   "quotes": [
+    "Pleie og omsorg 18 717 16 998 19 729 13 726 69 170",
+    "Årskolonnene viser endring i beregnet utgiftsbehov fra året før. Positive beløp betyr økt behov, negative redusert behov."
+   ]
+  },
+  "takst": {
+   "source": "g-sam",
+   "statement": "Kommunedirektøren regner med høyere eiendomsskatt fra 2029, etter en ny taksering i 2028.",
+   "quotes": [
+    "Fra 2029 er det lagt opp til en økning på 5 mill. kroner etter retaksering av eiendomsmassen i kommunen som foreslås gjennomført i 2028."
+   ]
+  },
+  "plasser": {
+   "source": "g-inv",
+   "statement": "Antall plasser i universitetssykehjemmet er ikke endelig.",
+   "quotes": [
+    "Antall plasser er ikke endelig og vil bli kvalitetssikret med ferske fremskrivningstall."
+   ]
+  },
+  "behov": {
+   "source": "g-hel",
+   "statement": "Kommunen har beregnet at behovet for heldøgnsplasser øker fram mot 2050.",
+   "quotes": [
+    "Heldøgns-omsorg 2026 | Økt produktivitet | Faktor saktere aldring | 2030 økning i plasser | 2035 økning i plasser | 2040 økning i plasser | 2045 økning i plasser | 2050 økning i plasser",
+    "I april 2026 (sak 26/55), ble det lagt frem en dimensjoneringssak som omhandler framtidig behov for sykehjemsplasser fram mot 2050."
+   ]
+  },
+  "digital": {
+   "source": "g-hel",
+   "statement": "Kommunen vil bruke mer digitalt tilsyn og elektronisk hjelp til medisiner.",
+   "quotes": [
+    "Digitalt tilsyn, elektronisk medisineringsstøtte og annen helseteknologi skal videreutvikles der løsningene kan bidra til bedre kvalitet, økt mestring, bedre ressursutnyttelse, frigjort arbeidstid eller redusert personellbehov."
+   ]
+  },
+  "bolig": {
+   "source": "g-hel",
+   "statement": "Kommunen skriver at flere boligtyper, både kommunale og private, trengs for at flere skal kunne bo hjemme.",
+   "quotes": [
+    "Dette krever et aldersvennlig samfunn og et variert boligtilbud, både i kommunal og privat regi."
+   ]
+  },
+  "lillesand": {
+   "source": "g-inv",
+   "statement": "Grimstad og Lillesand lager et felles forprosjekt for et mulig felles renseanlegg. Kostnaden er grovt anslått.",
+   "quotes": [
+    "Grimstad og Lillesand utarbeider nå et felles forprosjekt for å vurdere et mulig samarbeid om et felles anlegg.",
+    "Målet er å finne en felles konseptløsning som vil gi begge kommunene gevinster og besparelser sammenlignet med å bygge egne anlegg. Prosjektet vil, utover det nye renseanlegget, omfatte to store pumpestasjoner og overførings- og utslippsledninger.",
+    "Det er i dette kostnadsestimatet tatt høyde for stor usikkerhetsmargin på kr 680 mill som vil kunne reduseres etterhvert som prosjektet modnes."
+   ]
+  },
+  "bp3": {
+   "source": "g-inv",
+   "statement": "Beslutningen om å investere i renseanlegget er planlagt i juni 2028.",
+   "quotes": [
+    "BP3 (Beslutningspunkt 3 - investeringsbeslutning) er planlagt i juni 2028."
+   ]
+  },
+  "osterhus": {
+   "source": "g-inv",
+   "statement": "Dagens renseanlegg nærmer seg slutten av levetiden. Et tidligere politisk vedtak legger det nye til Østerhus.",
+   "quotes": [
+    "Dagens renseanlegg på Groos går mot slutten av sin tekniske levetid, og har svært begrenset reservekapasitet.",
+    "Tidligere politisk vedtak fastsetter lokalisering av de nye renseanlegget på industriområdet på Østerhus."
+   ]
+  },
+  "innlekk": {
+   "source": "g-inv",
+   "statement": "Planen har penger til å finne og utbedre steder der vann lekker inn i avløpsrørene.",
+   "quotes": [
+    "Prosjektet vil i hovedsak ta for seg feilsøking for å avdekke hvor innlekk skjer og utbedringer av årsaker til innlekk."
+   ]
+  },
+  "advarsel": {
+   "source": "g-inn",
+   "statement": "Kommunedirektøren advarer sterkt mot å øke utgiftene vesentlig. Det vil gi enda større kutt i 2029 og 2030.",
+   "quotes": [
+    "Kommunedirektøren advarer sterkt mot å øke utgiftsnivået vesentlig utover budsjettforslaget. Det vil resultere i behov for enda større kutt i 2029 og 2030 enn det som er foreslått av kommunedirektøren."
+   ]
+  },
+  "syke": {
+   "source": "g-hel",
+   "statement": "Sykefraværet i helse og omsorg har gått ned i 2026, men er høyere enn målet.",
+   "quotes": [
+    "Sykefraværet er redusert med 0,6 prosentpoeng (10,7%) hittil i år sammenlignet med samme periode i 2025, men er fortsatt høyere enn måltallet på 10% for sektoren."
+   ]
+  },
+  "salg": {
+   "source": "g-tek",
+   "statement": "Forslaget regner med lavere driftsutgifter fra 2028 fordi bygg og eiendommer selges.",
+   "quotes": [
+    "Reduksjon av FDV-kostnader grunnet salg av bygg og eiendommerLenke åpnes i sprettoppvindu |  | Investering og teknisk drift | 0 | -500 | -1 000 | -1 500"
+   ]
+  }
+ },
+ "own_sources": {
+  "g-inn": {
+   "publisher": "Grimstad kommune",
+   "title": "Budsjett og økonomiplan 2027–2030, kommunedirektørens forslag: Kommunedirektørens innledning",
+   "url": "https://pub.framsikt.net/2027/grimstad/bm-2027-budsjettest_27#/generic/summary/introduction/47d380ac-4822-4c3c-aafe-c1b6d3f00eb4-cn",
+   "read_on": "2026-12-30"
+  },
+  "g-sam": {
+   "publisher": "Grimstad kommune",
+   "title": "Budsjett og økonomiplan 2027–2030, kommunedirektørens forslag: Sammendrag",
+   "url": "https://pub.framsikt.net/2027/grimstad/bm-2027-budsjettest_27#/generic/summary/introduction/add89f5c-4e64-4d26-9f56-b8d6c0db1705-cn",
+   "read_on": "2026-12-30"
+  },
+  "g-utv": {
+   "publisher": "Grimstad kommune",
+   "title": "Budsjett og økonomiplan 2027–2030, kommunedirektørens forslag: Økonomisk utvikling i planperioden",
+   "url": "https://pub.framsikt.net/2027/grimstad/bm-2027-budsjettest_27#/generic/summary/prfrev",
+   "read_on": "2026-12-30"
+  },
+  "g-inv": {
+   "publisher": "Grimstad kommune",
+   "title": "Budsjett og økonomiplan 2027–2030, kommunedirektørens forslag: Investeringer i økonomiplanen",
+   "url": "https://pub.framsikt.net/2027/grimstad/bm-2027-budsjettest_27#/generic/summary/investmentplan",
+   "read_on": "2026-12-30"
+  },
+  "g-tal": {
+   "publisher": "Grimstad kommune",
+   "title": "Budsjett og økonomiplan 2027–2030, kommunedirektørens forslag: Hovedtallene i budsjettforslaget",
+   "url": "https://pub.framsikt.net/2027/grimstad/bm-2027-budsjettest_27#/generic/summary/budsum",
+   "read_on": "2026-12-30"
+  },
+  "g-hel": {
+   "publisher": "Grimstad kommune",
+   "title": "Budsjett og økonomiplan 2027–2030, kommunedirektørens forslag: Helse og omsorg",
+   "url": "https://pub.framsikt.net/2027/grimstad/bm-2027-budsjettest_27#/budsa/orgstructuremain/800",
+   "read_on": "2026-12-30"
+  },
+  "g-opp": {
+   "publisher": "Grimstad kommune",
+   "title": "Budsjett og økonomiplan 2027–2030, kommunedirektørens forslag: Oppvekstsektoren",
+   "url": "https://pub.framsikt.net/2027/grimstad/bm-2027-budsjettest_27#/budsa/orgstructuremain/200",
+   "read_on": "2026-12-30"
+  },
+  "g-tek": {
+   "publisher": "Grimstad kommune",
+   "title": "Budsjett og økonomiplan 2027–2030, kommunedirektørens forslag: Investering og teknisk drift",
+   "url": "https://pub.framsikt.net/2027/grimstad/bm-2027-budsjettest_27#/budsa/orgstructuremain/400",
+   "read_on": "2026-12-30"
+  },
+  "g-tf": {
+   "publisher": "Telemarksforsking for Grimstad kommune",
+   "title": "Frie inntekter og demografikostnader for Grimstad 2027–2030",
+   "url": "https://www.grimstad.kommune.no/_f/p1/ib3735c82-d003-4af0-931a-940c0ab350ea/budsjettskriv_grimstad_2027-automatisk-gjenopprettet.pdf",
+   "read_on": "2026-12-30"
+  }
+ }
+}

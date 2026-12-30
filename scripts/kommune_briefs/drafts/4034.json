@@ -1,10 +1,10 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "council",
  "written_on": "2026-12-30",
  "headline": {
   "kind": "analyse",
-  "text": "Tokke får inn mer kraftpenger i budsjettet, men når ikke eget mål for driften i 2029 og 2030.",
+  "text": "Kommunestyret la inn mer kraftinntekt, men Tokke når ikke målet for driften i 2029 og 2030.",
   "facts": [
    "to-kraft",
    "to-mal"
@@ -31,25 +31,23 @@
   },
   {
    "kind": "analyse",
-   "text": "Fondet gir dere tid, men løser ikke driften. Kommunedirektøren peker på lavere utbytte og høyere renter og avdrag fram mot 2030.",
+   "text": "Kommunedirektøren skriver at driften må ned for å nå målet, og at hovedårsaken er lavere utbytte og høyere renter og avdrag fram mot 2030.",
    "facts": [
-    "key:free_reserve:2025",
     "to-finans"
    ]
   },
   {
    "kind": "analyse",
-   "text": "I 2027 må dere ta stilling til skissen for Tokke skule og til hva ekstra kraftinntekter skal gå til.",
+   "text": "Dere må ta stilling til skissen for Tokke skule. Kommunedirektøren anbefaler også en regel om å bruke sparepenger over en fast grense til å betale ned lån.",
    "facts": [
     "to-skule",
-    "to-noreg",
     "to-regel"
    ]
   }
  ],
  "changes": [
   {
-   "title": "Mer penger fra kraft er lagt inn i budsjettet",
+   "title": "Kommunestyret la inn mer kraftinntekt enn foreslått",
    "when": "2027 til 2030",
    "status": "vedtatt",
    "until": null,
@@ -62,8 +60,9 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Det ekstra beløpet faller etter 2027. Kommunedirektøren advarer mot å øke driften når kraftprisen er høy, fordi det kan gi større kutt når prisen faller.",
+    "text": "Selv med påslaget er de ventede kraftinntektene i 2027 lavere enn i det reviderte budsjettet for 2026. Kommunedirektøren advarer mot å øke driften når kraftprisen er høy, fordi det kan gi større kutt når prisen faller.",
     "facts": [
+     "to-kraftfall",
      "to-kraft",
      "to-advar"
     ]
@@ -84,7 +83,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "SSB venter {pop:6-15:2030} innbyggere fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. Skissen er en god anledning til å avgjøre hvor stor skolen skal være.",
+    "text": "I hele kommunen venter SSB {pop:6-15:2030} innbyggere fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. Hvor stor bør skolen være?",
     "facts": [
      "to-skulepeng",
      "to-skule",
@@ -134,18 +133,17 @@
   {
    "title": "Renseanlegget er dårlig, men pengene kommer sent",
    "kind": "analyse",
-   "text": "Kommunedirektøren skriver at Hallbjønnsekken renseanlegg er svært dårlig og ikke oppfyller dagens rensekrav. De store pengene står først i 2029. Tallene for 2025 viser at andelen innbyggere på anlegg som oppfyller rensekravet, er lavere enn i landet. Avløpsgebyret var alt høyere enn i landet.",
+   "text": "Kommunedirektøren skriver at Hallbjønnsekken renseanlegg er svært dårlig og ikke oppfyller dagens rensekrav. De store pengene står først i 2029. Tallene for 2025 viser at andelen innbyggere på anlegg som oppfyller rensekravet, er lavere enn i landet.",
    "facts": [
     "to-rens",
     "to-renspeng",
-    "rens",
-    "gebyr"
+    "rens"
    ]
   },
   {
-   "title": "Kommunen lever av kraft, og nå vil datasentre til Dalen",
+   "title": "Kraften gir inntekter, og selskaper har sett på Dalen for datasenter",
    "kind": "analyse",
-   "text": "Flere selskaper har vist interesse for datasenter på Dalen. Formannskapet sendte i mai 2026 regler for dette på høring. Kommunen får selv store inntekter av kraft, og de svinger med prisen. Et datasenter kan gi arbeidsplasser, men også støy og store bygg.",
+   "text": "Flere selskaper hadde i mai 2026 vist interesse for datasenter på Dalen. Formannskapet sendte da regler for dette på høring. Kommunen får selv store inntekter av kraft, og de svinger med prisen. Et datasenter kan gi arbeidsplasser, men også støy og store bygg.",
    "facts": [
     "to-data",
     "to-dataregel",
@@ -156,7 +154,7 @@
  ],
  "decisions": [
   {
-   "title": "Hva skal ekstra kraftinntekter gå til?",
+   "title": "Hvordan skal dere nå målet for driften?",
    "when": "2027",
    "why": {
     "kind": "analyse",
@@ -171,7 +169,7 @@
      "field": "Økonomi",
      "title": "Bruk fondet over en fast grense til å betale ned lån",
      "gives": "Kan gi lavere renter og avdrag når utbyttet faller.",
-     "costs": "Dere får mindre å gå på hvis kraftprisen faller eller noe uventet skjer.",
+     "costs": "Dere får mindre å gå på hvis kraftprisen faller.",
      "facts": [
       "to-regel",
       "to-finans"
@@ -179,9 +177,9 @@
     },
     {
      "field": "Drift",
-     "title": "Finn varige kutt alt nå og la kraftpengene ligge",
+     "title": "Finn varige kutt nå",
      "gives": "Kan gjøre at driften tåler år med lav kraftpris.",
-     "costs": "Noen tjenester blir mindre. Kommunen har alt tatt store kutt i 2026.",
+     "costs": "Noen tjenester blir mindre, etter store kutt i 2026.",
      "facts": [
       "to-spart",
       "to-usikker"
@@ -194,7 +192,7 @@
    "when": "2027 og 2028",
    "why": {
     "kind": "analyse",
-    "text": "Omsorgen har fått fem millioner kroner ekstra i året for å holde dagens drift. Kommunen venter også at nye fagfolk ikke er nok til å erstatte dem som går av med pensjon.",
+    "text": "Omsorgen har fått fem millioner kroner ekstra i året for å holde dagens drift. Budsjettet sier også at de som tar fagbrev, ikke er nok til å erstatte dem som går av med pensjon de neste årene.",
     "facts": [
      "to-omsorg",
      "to-pensjon"
@@ -204,10 +202,11 @@
     {
      "field": "Teknologi",
      "title": "Bygg ut digital hjemmesykepleie og trygghetsteknologi",
-     "gives": "Kan la flere bo trygt hjemme lenger og spare reisetid.",
+     "gives": "Kan la flere bo hjemme lenger.",
      "costs": "Utstyret er dyrt å kjøpe. Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
      "facts": [
-      "to-tek"
+      "to-tek",
+      "to-tekhjem"
      ]
     },
     {
@@ -224,11 +223,12 @@
      "field": "Omsorg",
      "title": "Lag en plan for å åpne sykehjemsplasser igjen",
      "gives": "Kan hindre kø når det blir flere på 80 år og eldre.",
-     "costs": "Hver plass krever ansatte døgnet rundt og gir høyere faste utgifter.",
+     "costs": "Sparingen fra 2026 går tapt, og fagfolk er vanskelige å finne.",
      "facts": [
       "to-plass",
       "to-plassbehov",
-      "diff:80+:2026:2030"
+      "diff:80+:2026:2030",
+      "to-pensjon"
      ]
     }
    ]
@@ -238,11 +238,10 @@
    "when": "2027",
    "why": {
     "kind": "analyse",
-    "text": "Planen betaler for skolen først og renseanlegget i 2029. Helsehuset får penger til et forprosjekt. Samlet gjeld øker med hundre millioner kroner i perioden.",
+    "text": "Planen betaler for skolen først og renseanlegget i 2029. Samlet gjeld øker med hundre millioner kroner i perioden. Om lag en firedel av økningen må betales med frie inntekter. Avløp betales med gebyrer.",
     "facts": [
      "to-skulepeng",
      "to-renspeng",
-     "to-helsehus",
      "to-gjeld"
     ]
    },
@@ -250,8 +249,8 @@
     {
      "field": "Miljø",
      "title": "Flytt renseanlegget fram",
-     "gives": "Kan gi renere vann og bedre arbeidsmiljø tidligere.",
-     "costs": "Gebyrene kan stige før, og de er alt høye.",
+     "gives": "Kan gi bedre rensing og bedre arbeidsmiljø tidligere.",
+     "costs": "Gebyrene kan stige før, og avløpsgebyret er alt høyere enn i landet.",
      "facts": [
       "to-rens",
       "to-renspeng",
@@ -262,7 +261,7 @@
      "field": "Skole",
      "title": "Bygg skolen i trinn",
      "gives": "Kan gi mindre lån de første årene og tid til å se elevtallet.",
-     "costs": "Elever og ansatte må leve lenger med byggearbeid, og prisen kan stige.",
+     "costs": "Elever og ansatte kan få lengre tid med byggearbeid, og prisen kan stige.",
      "facts": [
       "to-skulepeng",
       "to-skule",
@@ -273,9 +272,9 @@
   }
  ],
  "unsure": [
-  "Tabellen med mål i vedtaket viser at målet for driften nås i 2027, men ikke i 2028, 2029 og 2030. Den ser ut til å være laget før kommunestyret la inn mer kraftinntekt. Etter vår utregning nås målet da trolig også i 2028.",
+  "Tabellen med mål i vedtaket viser at målet for driften nås i 2027, men ikke i 2028, 2029 og 2030. Den ser ut til å være laget før kommunestyret la inn mer kraftinntekt. Med den nås målet trolig også i 2028.",
   "Vi fant ikke hva som skjedde med reglene for datasenter etter høringsfristen 15. juni 2026.",
-  "Vi har lest budsjettet slik kommunen la det ut etter vedtaket. Møteboka har vi ikke lest."
+  "Vi har ikke lest møteboka fra budsjettmøtet."
  ],
  "own_facts": {
   "to-vedtatt": {
@@ -382,9 +381,10 @@
   },
   "to-gjeld": {
    "source": "to-bud",
-   "statement": "Samlet lånegjeld øker med hundre millioner kroner i økonomiplanperioden. Om lag en firedel må kommunen betale med frie inntekter.",
+   "statement": "Samlet lånegjeld øker med hundre millioner kroner i økonomiplanperioden. Om lag en firedel av økningen må kommunen betale med frie inntekter. Gjelda til selvkostområdene betaler innbyggerne gjennom avgiftene.",
    "quotes": [
     "Samla lånegjeld vil auke med 100 mill. kr i økonomiplanperioden.",
+    "Av dette vil ca 43 mill. vera gjeld knytt til sjølvkost, som\nblir finansiert av innbyggjarane gjennom dei kommunale avgiftene.",
     "Det tyder at den delen av gjelda som kommunen må finansiere med frie inntekter\naukar med ca 25 mill. kr i planperioden."
    ]
   },
@@ -443,7 +443,7 @@
   },
   "to-dataregel": {
    "source": "to-datas",
-   "statement": "Formannskapet la 13. mai 2026 regler for datasenter på høring og krever en realistisk plan for å bruke spillvarmen. Kommunestyret tar den endelige avgjørelsen.",
+   "statement": "Formannskapet la 13. mai 2026 regler for datasenter på høring og krever en realistisk plan for å bruke spillvarmen.",
    "quotes": [
     "Formannskap si handsaming av sak 35/2026 i møtet den 13.05.2026",
     "Det er eit krav at verksemda legg fram ein realistisk plan for utnytting av\nspillvarme.",
@@ -456,6 +456,21 @@
    "quotes": [
     "Det er ofte store bygningar og det kan vere ulemper for omgjevnadene i form av støy og\nanna forureining.",
     "Det positive med denne verksemda er at det genererer mange arbeidsplassar særleg under\nutbygginga, men og i driftsfasen."
+   ]
+  },
+  "to-kraftfall": {
+   "source": "to-bud",
+   "statement": "Budsjetterte kraftinntekter er klart lavere i forslaget for 2027 enn i det reviderte budsjettet for 2026. Forskjellen er mer enn tjue millioner kroner.",
+   "quotes": [
+    "Kraftinntekter RB-2026 B-2027 B-2028 B-2029 B-2030",
+    "Totale kraftinntekter 138 633 114 100 113 600 113 600 113 600"
+   ]
+  },
+  "to-tekhjem": {
+   "source": "to-bud",
+   "statement": "Budsjettet sier at velferdsteknologi kan gjøre at flere bor trygt hjemme lenger.",
+   "quotes": [
+    "Gjennom bruk av digitale tryggleiksalarmar, elektroniske medisindispenserar, lokaliseringsteknologi\nog andre velferdsteknologiske løysingar kan fleire innbyggjarar meistre kvardagen og bu trygt heime lenger."
    ]
   }
  },
