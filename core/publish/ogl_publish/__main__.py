@@ -47,6 +47,7 @@ def _build(args: argparse.Namespace) -> int:
         euacts,
         euchanges,
         eutitles,
+        formcauses,
         formpreviews,
         formrepeals,
         forms,
@@ -494,6 +495,8 @@ def _build(args: argparse.Namespace) -> int:
         steps.append(changetexts.run)  # after the changes it writes about
     if args.repeals:
         steps.append(simplification.run)  # after the references that are gone, the forms and the court's decisions: where the law could be simpler (issue #1267)
+    if args.forms:
+        steps.append(formcauses.run)  # after the repeals, the origin of the acts and the local regulations: why a stated basis is not found (issue #1273)
     steps.append(rulepower.run)  # who the basis of each regulation lets make it
     steps.append(pastyear.run)  # what changed in the last twelve months, and where each change came from
     if any(i.name == lawstack.INPUT for i in inputs):

@@ -1001,7 +1001,8 @@ function chosen(L) {
     ["Lastet ned", say(num(new Date().toISOString().slice(0, 10)))],
     // A surface without a timeline has no period: its rows are as they stand now, and the day of the download is said on its own line.
     // A surface that goes by the year says the years.
-    ...(A.notime && !A.clk ? [] : [["Periode", A.yearly && A.yr ? A.yr(S.from) + " til " + A.yr(S.t) : say(S.from) + " til " + say(S.t)]]),
+    // Where the picture runs through years to come, the rows still go by the surface's own days.
+    ...(A.notime && !A.clk ? [] : [["Periode", A.yearly && A.yr && ownP() === S ? A.yr(S.from) + " til " + A.yr(S.t) : say(ownP().from) + " til " + say(ownP().t)]]),
     ...(hand
       ? []
       : [
@@ -1101,6 +1102,12 @@ function viewNow(only) {
     o.s.money = s.money;
   } else o.f = 1;
   if (A.id === "min" && minAt) o.k = minAt.split(",");
+  // A report names the kommuner that stand out in it, so that the receiver sees the same ones (analyse.js)
+  if (!only && isAna()) {
+    const L = anaNow().hi.map((r) => r.id);
+    if (L.length) o.s.hl = L;
+    o.s.th = qOf().id;
+  }
   /* The life event chosen in the picture of Borgerreisen (issue #1391). The part of the journey gives viewNow.ev when it comes (reise-rom.js). */
   const e = !only && A.id === "borgerreisen" && viewNow.ev?.now();
   if (e) o.e = e;
@@ -1129,7 +1136,7 @@ const filterW = (noPk) =>
     const w = filterW()
       .map((x) => x.replace(/^[^:]+: /, ""))
       .join(", ");
-    return (w || A.views[S.view][0]).slice(0, 60);
+    return (isAna() ? anaTitle() : w || A.views[S.view][0]).slice(0, 60);
   };
 function toast(...n) {
   let t = $("toast");
@@ -1458,7 +1465,9 @@ function shareMenu() {
   const gone = pkGone(),
     n = gone ? vis.length : tabRows().length;
   p.replaceChildren(
-    b("link", "Del visningen", "Filtre, kolonner, bilde og periode", () => share(viewNow(), "", filterW(gone), n)),
+    isAna()
+      ? b("link", "Del rapporten", "Y-aksen, X-aksen, året, figuren og kommunene som er uthevet", () => share(viewNow(), anaTitle(), anaWords(), null))
+      : b("link", "Del visningen", "Filtre, kolonner, bilde og periode", () => share(viewNow(), "", filterW(gone), n)),
     b("filter", "Del bare filtrene", "Mottakeren beholder sine egne kolonner", () => share(viewNow(1), "", filterW(gone), S.only === "checked" ? null : n)),
     gone
       ? el(
@@ -2124,8 +2133,8 @@ const NAV = [
     [
       "Kommune",
       [
-        ["Kommunalledelse", "kommune", "omsorg"],
-        ["Kommunalpolitikk", "kommune", "barn"],
+        ["Kommunalledelse", "kommune", "befolkning"],
+        ["Kommunalpolitikk", "kommune", "tjenester"],
         ["Juss og internkontroll", "lover", "plikt"],
       ],
     ],

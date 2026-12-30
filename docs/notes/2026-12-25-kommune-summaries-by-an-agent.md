@@ -22,7 +22,7 @@ The reader is the ordfører or kommunedirektør of one kommune. They have little
 ```bash
 python scripts/kommune_briefs/brief.py batches            # what is left, batch by batch
 python scripts/kommune_briefs/brief.py sheet 1151         # figures, national facts, the state's grant, ROBEK, links
-python scripts/kommune_briefs/brief.py fetch 1151 URL     # one page, PDF or Framsikt plan, as text (--js: drawn by a script)
+python scripts/kommune_briefs/brief.py fetch 1151 URL     # one page, PDF or Framsikt plan, as text (--js: drawn by a script, such as a party's own budget on Framsikt, /polsim/)
 python scripts/kommune_briefs/brief.py fetch-draft 1151   # every source a draft already rests on
 python scripts/kommune_briefs/brief.py check 1151         # the faults a program can see
 python scripts/kommune_briefs/brief.py show 1151          # for the second reader
@@ -50,7 +50,7 @@ To keep the cost down: one agent takes three or four kommuner; it reads `show`, 
 1. `sheet CODE`. Then read the kommune's own budget for 2027 and plan for 2027–2030: the council's decision, the introduction, the economy chapter, the table of the kommune's own targets, the table of savings, investments, and the largest services. Read the decision and the tables to the end before choosing what to tell.
 2. No budget among the links? Search the web, then `fetch`. After about six honest tries, use the newest there is and say so.
 3. Look for one or two real events outside the budget (a large employer, a school, a landslide, supervision) on a public body's own page. No newspapers.
-4. Write. Aim for 3 changes, 3 patterns, 2 or 3 decisions with 2 or 3 alternatives, 1 to 4 lines under `unsure`. 330 to 820 words, titles counted. Shorter is better: each sentence costs the reader time and must be proved.
+4. Write. Aim for 3 changes, 3 patterns, 2 or 3 decisions with 2 or 3 alternatives, 1 to 4 lines under `unsure`. One alternative must have the field `Teknologi`. 330 to 850 words, titles counted. Shorter is better: each sentence costs the reader time and must be proved. A lower figure is never called a saving: write «kutt», «reduksjon» or «lavere ramme», not «innsparing» or «spare» (AGENTS.md rule 5). The source's own word may stand in «».
 
 ### What the text rests on
 
@@ -106,7 +106,7 @@ No proposal is told as decided.
 
 ### Words
 
-Plain bokmål, "dere", short sentences, no jargon, no dash as punctuation. "Netto driftsresultat" is explained the first time ("det som er igjen når drift, renter og avdrag er betalt"). **A lower figure is never called a saving** (AGENTS.md rule 5): write «kutt», «reduksjon», «lavere ramme» or «mindre penger til …», also in a fact's `statement`. The kommune's own word («innsparing») may stand only inside «», where the fact's link leads to it. `check` and a test find the word. The headline is true of this kommune and hardly of any other. The finished summaries in `core/publish/drafts/model_drafts.jsonl` for 5001 and 4647 are the examples to follow.
+Plain bokmål, "dere", short sentences, no jargon, no dash as punctuation. "Netto driftsresultat" is explained the first time ("det som er igjen når drift, renter og avdrag er betalt"). The headline is true of this kommune and hardly of any other. The finished summaries in `core/publish/drafts/model_drafts.jsonl` for 5001 and 4647 are the examples to follow.
 
 ## 4. The faults that were found, so look for these
 

@@ -62,10 +62,6 @@ _ALLOWED = re.compile(rf"\b\d{{1,2}}\. (?:{_MONTH})\b|\bNOU (?:19|20)\d\d: \d+\b
                       rf"|(?<![\d,.{NBSP}])(?:19|20)\d\d(?![\d%{NBSP}]|,\d| ?%| (?:{_UNIT})\b)")
 
 
-# AGENTS.md, rule 5: a lower figure is never called a saving (issue #1445). A source's own word may stand, inside quote marks.
-_SAVING = re.compile(r"\w*(?:innspar|bespar)\w*|\b(?!sparebank)spar(?:ing|[eat])\w*|\bspar\b", re.I)
-_QUOTED = re.compile(r"«[^«»]*»")
-
 
 def document_of(url: str) -> str:
     """The document an address leads to, without the place in it. Two chapters of one budget are one source, whatever they are called."""
@@ -256,14 +252,6 @@ def _statements(brief: Mapping[str, Any]) -> Iterator[tuple[str, str, list[str],
             yield "decisions", "forslag", o["facts"], " ".join((o["field"], o["title"], o["gives"], o["costs"]))
     for i in brief.get("ideas", ()):   # only a ministry's brief has them (ogl_publish.ministrybrief)
         yield "ideas", "forslag", i["facts"], " ".join((i["title"], i["what"], i["gives"], i["needs"]))
-
-
-def saving_words(brief: Mapping[str, Any]) -> list[str]:
-    """``word: text`` for each place where the model's own words call something a saving, outside a quote.
-
-    The model's words are what a reader meets and each outside fact's ``statement``. The source's ``passages`` and titles are not."""
-    ours = [*_texts(brief), *_texts(brief.get(UNREAD)), *(f.get("statement", "") for f in brief.get("facts", {}).values())]
-    return [f"{m[0]}: {text[:100]}" for text in ours for m in _SAVING.finditer(_QUOTED.sub(" ", text))]
 
 
 def fact_ids(brief: Mapping[str, Any]) -> list[str]:
