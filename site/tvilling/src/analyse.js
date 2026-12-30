@@ -285,7 +285,7 @@ function anaNow() {
   return { Y, X: X2, x, y, xy, all, G, own, hi, figs, fig: figs.includes(S.fig) ? S.fig : figs[0], q, part: G.length < all.length };
 }
 const aval = (r, x, y) => DATA.kom.m[x.id]?.[r.code]?.[y] ?? null,
-  colOf = (n, r) => {
+  anaColOf = (n, r) => {
     if (r === n.own) return "svc";
     const C2 = ["guide", "reg", "sol", "form"];
     if (!ANA.col.has(r.id)) ANA.col.set(r.id, C2[ANA.col.size % C2.length]);
