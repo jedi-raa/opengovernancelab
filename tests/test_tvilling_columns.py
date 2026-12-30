@@ -277,7 +277,7 @@ WINDOWS = {
     # "": what is downloaded is a source's own figures and texts. What AI wrote or tied stands in the window with its own mark.
     "vindu-innhold.js": {"law": "", "svcid": "", "formid": "", "svc": "ki", "form": "", "feil": "ki", "bill": "", "sol": "ki", "lab": "ki", "qol": "lkWin", "row": "ki"},
     "forbedring.js": {"forb": "ki"},
-    "samme-tid.js": {"sted": "", "kret": "", "byd": "", "tall": "", "lok": "", "uts": ""},
+    "samme-tid.js": {"sted": "", "kret": "", "byd": "", "tall": "", "ramme": "", "lok": "", "uts": ""},
 }
 
 
@@ -336,7 +336,7 @@ def test_the_pictures_of_people_and_services_say_that_ai_chose_the_reckoning():
     more, folk = _code("flere-bilder.js"), _code("folk.js")
     assert 'sayMark = (what, how) => el("span", { class: "saym" }, kib(what), how ? el("small", { class: "kiw how" }, how) : null),' in more
     assert 'folkMark = () => (A.sim ? "" : sayMark("KI har valgt regnemåten. Tallene er SSBs.", HOW));' in more, "in SIM Norge the surface itself says it"
-    assert 'HOW = "KI har valgt regnemåten: hver alder bruker det samme som i hele landet i dag.",' in more, "what AI chose, in the words one sees"
+    assert 'HOW = "KI har valgt regnemåten: hver alder bruker det samme som i hele landet i dag, og én koster det samme som i snitt i hele landet.",' in more, "what AI chose, in the words one sees"
     said = {name: code[code.index(f"function {name}()"):] for name, code in (("drawCalc", more), ("drawCross", more), ("drawWeave", more), ("drawWork", more), ("folkLayout", folk))}
     marks = {"drawWeave": 'sayMark( "KI har koblet tjenestene til lovene og valgt regnemåten. Tallene er SSBs, og lovene er Lovdatas.", "KI har koblet lovene til tjenestene og valgt regnemåten.", ), );',
              "drawWork": 'sayMark( "KI har valgt regnemåten for årene etter " + last + ". Tallene fram til " + last + " er SSBs.", "KI har valgt regnemåten etter " + last + ".", )'}
@@ -538,7 +538,7 @@ def test_a_small_gap_to_the_others_is_not_nought():
     if not (SRC / "kommune.js").is_file():
         pytest.skip("comes with a later part")
     assert 'pc = (x) => sg(x) + " %",' in _code("samme-tid.js"), "sg goes through nf, which never writes nought for something"
-    assert 'g[1] == null ? "ikke oppgitt" : g[1] ? (g[1] > 0 ? "+" : "−") + krn(Math.abs(g[1]) * 1000) : "nei"' in _code("kommune.js")
+    assert 'g?.[1] == null ? "ikke oppgitt" : g[1] ? (g[1] > 0 ? "+" : "−") + krn(Math.abs(g[1]) * 1000) : "nei"' in _code("kommune.js")
 
 
 def test_the_grant_for_each_resident_is_the_grant_divided():

@@ -989,28 +989,36 @@ function context() {
 }
 /* What the reader has chosen, and when, for both files (issue #1322): the period where the surface has one, the filters, the figure on the map and the rows. */
 function chosen(L) {
+  // Rows ticked by hand are what they are, whatever the filters are now. A choice in the picture is named, and the count says it (issue #1323).
+  const hand = checked.size > 0,
+    pk = !hand && pkNow()?.ids;
   return [
     ["Lastet ned", say(num(new Date().toISOString().slice(0, 10)))],
     // A surface without a timeline has no period: its rows are as they stand now, and the day of the download is said on its own line.
     // A surface that goes by the year says the years.
     ...(A.notime && !A.clk ? [] : [["Periode", A.yearly && A.yr ? A.yr(S.from) + " til " + A.yr(S.t) : say(S.from) + " til " + say(S.t)]]),
-    ["Departement", S.dep === "" ? "alle" : depName(+S.dep)],
-    ["Typer", [...S.kinds].map((i) => A.kinds[i][0]).join(", ")],
-    ["Søk", S.q || "ingen"],
-    ...A.cols
-      .filter((c) => !c.role || (c.role === "dep" && S.dep === "") || c.role === "area")
-      .map((c) => [c, fOf(c)])
-      .filter((x) => x[1])
-      .map(([c, f]) => ["Filter på " + c.h.toLowerCase(), f.in ? f.in.join(", ") : fWords(c, f)]),
+    ...(hand
+      ? []
+      : [
+          ["Departement", S.dep === "" ? "alle" : depName(+S.dep)],
+          ["Typer", [...S.kinds].map((i) => A.kinds[i][0]).join(", ")],
+          ["Søk", S.q || "ingen"],
+          ...A.cols
+            .filter((c) => !c.role || (c.role === "dep" && S.dep === "") || c.role === "area")
+            .map((c) => [c, fOf(c)])
+            .filter((x) => x[1])
+            .map(([c, f]) => ["Filter på " + c.h.toLowerCase(), f.in ? f.in.join(", ") : fWords(c, f)]),
+        ]),
+    ...(pk ? [["Fra bildet", PK.w]] : []),
     ...(A.measures
       ? [["Tallet på kartet", A.measure().name + ", " + iso(S.t).slice(0, 4) + ". " + A.measure().note + " Kilde: " + A.measure().src[0]]]
       : []),
-    ...focus().map((a) => [
+    ...(hand ? [] : focus()).map((a) => [
       "Forslag fra KI som er fulgt opp (ikke validert)",
       a.name(actOf(a)) + ". " + a.fact(actOf(a)) + " KI foreslår: " + a.ask,
     ]),
     ...(A.mark ? [["Hele flaten", A.mark[1] + " " + kiWords(A.mark[2] || undefined, A.mark[3])]] : []),
-    ["Rader", nf(L.length) + (checked.size ? ", valgt for hånd" : ", hele utvalget")],
+    ["Rader", nf(L.length) + (hand ? ", valgt for hånd" : pk ? ", utvalget fra bildet" : ", hele utvalget")],
   ];
 }
 /* What a column says of itself in its heading's tip: what it is, the year and the table. A column whose figure changes with the choice says it from that. */
@@ -1091,9 +1099,15 @@ function viewNow(only) {
   /* The life event chosen in the picture of Borgerreisen (issue #1391). The part of the journey gives viewNow.ev when it comes (reise-rom.js). */
   const e = !only && A.id === "borgerreisen" && viewNow.ev?.now();
   if (e) o.e = e;
+  /* What was pressed in the picture, when it is a ministry or a service (issue #1323). Other choices in a picture do not follow the link, and the share menu says so. */
+  const pk = pkNow();
+  if (pk?.ids && pk.how) o.p = pk.how;
   return o;
 }
-const filterW = () =>
+/* A choice in the picture that a link or a saved view cannot carry */
+const pkGone = () => !!(pkNow()?.ids && !PK.how);
+/* noPk: leave out the choice in the picture, for a link it does not follow */
+const filterW = (noPk) =>
     [
       ...fltOn().map(([k, v]) => FN[k] + ": " + v.map((x) => fW(k, x)).join(", ")),
       ...A.cols
@@ -1103,6 +1117,7 @@ const filterW = () =>
       S.q ? "Søk: " + S.q : null,
       S.place ? "Kommune: " + (DATA.kom.rows.find((r) => r[0] === S.place)?.[1] || S.place) : null,
       S.only === "lit" ? "Endret i perioden" : null,
+      noPk ? null : pkW(),
       ...focus().map((a) => "KI-hypotese: " + a.name(actOf(a))),
     ].filter(Boolean),
   autoName = () => {
@@ -1203,6 +1218,8 @@ function putView(o, name, mine) {
     }
   }
   if (id === "borgerreisen" && typeof o.e === "string") viewNow.ev?.want(o.e);
+  // The choice in the picture is made when the table of the surface is drawn (issue #1323)
+  PKW = o.p && typeof o.p === "object" && !Array.isArray(o.p) ? { a: id, p: o.p } : null;
   putView.hold = 1;
   open.shared = 1;
   (async () => {
@@ -1292,7 +1309,7 @@ function viewsMenu() {
     save = () => {
       const n = nm.value.trim();
       if (!n) return nm.focus();
-      const o = { n, ...viewNow(), w: filterW().slice(0, 6) },
+      const o = { n, ...viewNow(), w: filterW(pkGone()).slice(0, 6) },
         i = L.findIndex((x) => x.n === n && x.i === A.id);
       i < 0 ? L.unshift(o) : (L[i] = o);
       keep();
@@ -1422,9 +1439,19 @@ function shareMenu() {
         ico(ic, 20),
         el("span", {}, el("b", {}, t), el("small", {}, s)),
       );
+  /* The count and the words are those the receiver will see: with the choice in the picture when the link carries it, without it when not (issue #1323) */
+  const gone = pkGone(),
+    n = gone ? vis.length : tabRows().length;
   p.replaceChildren(
-    b("link", "Del visningen", "Filtre, kolonner, bilde og periode", () => share(viewNow(), "", filterW(), vis.length)),
-    b("filter", "Del bare filtrene", "Mottakeren beholder sine egne kolonner", () => share(viewNow(1), "", filterW(), S.only === "checked" ? null : vis.length)),
+    b("link", "Del visningen", "Filtre, kolonner, bilde og periode", () => share(viewNow(), "", filterW(gone), n)),
+    b("filter", "Del bare filtrene", "Mottakeren beholder sine egne kolonner", () => share(viewNow(1), "", filterW(gone), S.only === "checked" ? null : n)),
+    gone
+      ? el(
+          "p",
+          { class: "soft pad" },
+          "Det du valgte i bildet («" + PK.w + "») følger ikke med lenken. Mottakeren ser alle " + nf(vis.length) + " radene som passer med filtrene.",
+        )
+      : null,
     el("p", { class: "soft pad" }, "Lenken blir kopiert. Lim den inn i Teams, Slack eller en e-post."),
   );
 }

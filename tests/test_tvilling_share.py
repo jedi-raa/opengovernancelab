@@ -23,7 +23,7 @@ def _between(code: str, begins: str, ends: str) -> str:
 CODE = (SRC / "pyramide.js").read_text("utf-8")
 PARTS = "\n".join([
     _between(CODE, "const pack64 = async (o) => {", "function viewNow(only) {"),
-    _between(CODE, "function viewNow(only) {", "const filterW = () =>"),
+    _between(CODE, "function viewNow(only) {", "/* A choice in the picture that a link"),
     _between(CODE, "async function share(o0, name, words, n) {", "async function route() {"),
     _between(CODE, "async function route() {", "/* ---- the menus ---- */"),
 ])
@@ -38,8 +38,8 @@ const KOMS = { "4227": "Kvinesdal", "5601": "Alta", "4228": "Sirdal" };
 const nf = (n) => String(n), MAXK = 100, FKEYS = %s, HOMEURL = "https://forvaltningstvilling.no/tvilling/",
   komAt = (c) => Object.keys(KOMS).indexOf(c), nameOf = (C) => C.map((c) => KOMS[c]).join(" og "),
   PART = { min: "Min kommune" }, partOf = (id) => id, WK4 = [], NAV = [], FG = {}, orgAt = () => -1, el = (t, o, ...k) => ({ t, o, k }), $ = () => null;
-let A = null, S = { only: "" }, U = [], minAt = "", store = { s: {} }, CTX = {}, said = [], copied = [], made = [], opened = [], snap = {};
-const surf = (id) => U.find((u) => u.id === id), surfN = (id) => PART[id] || id, ctx0 = () => (store.lock ? { place: store.lock } : {}),
+let PK = null, PKW = null, A = null, S = { only: "" }, U = [], minAt = "", store = { s: {} }, CTX = {}, said = [], copied = [], made = [], opened = [], snap = {};
+const pkNow = () => PK, surf = (id) => U.find((u) => u.id === id), surfN = (id) => PART[id] || id, ctx0 = () => (store.lock ? { place: store.lock } : {}),
   snapV = () => JSON.parse(JSON.stringify(snap)), keep = {}, places = () => [], readyMin = async () => made.push("ready"), minName = () => {},
   putMin = async (c) => { made.push(c); U = U.filter((u) => u.id !== "min"); if (c) U.push({ id: "min" }); minAt = c; },
   putMany = async (C) => { made.push(C.join()); minAt = C.join(); }, EASY = "forenkling", IMPROVE = 0,
