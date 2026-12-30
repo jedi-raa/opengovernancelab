@@ -1,0 +1,532 @@
+{
+ "state": "unread",
+ "rests_on": "council",
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Odnes skole legges ned i 2027, og et tilskudd på femtifem millioner kan bli borte.",
+  "facts": [
+   "odnes",
+   "august",
+   "vert"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret vedtok budsjettet 7. desember 2026. Odnes skole legges ned, og det blir eiendomsskatt i hele kommunen i 2027. Regjeringen har foreslått å fase ut vertskommunetilskuddet, med 2031 som siste år. Kommunen venter at den da må spare eller hente inn rundt seksti millioner kroner over fem år.",
+   "facts": [
+    "budsjett",
+    "odnes",
+    "eskatt",
+    "vert",
+    "seksti"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Det var {key:net_operating_result:2025} prosent av inntektene i 2025, mot {land:net_operating_result:2025} i landet. For 2027 er det budsjettert lavere enn kommunens eget mål. Sparepengene i disposisjonsfondet var {key:free_reserve:2025} prosent, mot {land:free_reserve:2025} i landet.",
+   "facts": [
+    "key:net_operating_result:2025",
+    "land:net_operating_result:2025",
+    "undermal",
+    "key:free_reserve:2025",
+    "land:free_reserve:2025"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Tre valg står foran dere: hva dere vil svare staten om små kommuner, hvilke tjenester som skal endres, og hvordan flere eldre skal få hjelp hjemme.",
+   "facts": [
+    "nou12",
+    "nou-frist",
+    "gjennomgang",
+    "tidlig"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Odnes skole legges ned",
+   "when": "Fra august 2027",
+   "status": "vedtatt",
+   "until": "2027-08-31",
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret vedtok å samle barneskoleelevene på Fryal. Det kaller lengre reisevei en ulempe, og lover trygg overgang, forsvarlig skyss og nok ansatte.",
+    "facts": [
+     "odnes",
+     "august",
+     "lover"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Skyss, plass og bemanning på Fryal må være klart til skolestart. Be om en plan tidlig i 2027.",
+    "facts": [
+     "lover",
+     "august"
+    ]
+   }
+  },
+  {
+   "title": "Vertskommunetilskuddet kan bli borte",
+   "when": "Trappes ned fra 2028, siste år 2031",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Tilskuddet går til tjenester for folk som bodde i en tidligere institusjon. Det er budsjettert med femtifem millioner kroner i 2027. Kommunen har fortsatt ansvaret for tjenestene hvis pengene blir borte.",
+    "facts": [
+     "vert"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunestyret regner med større fall enn kommunedirektøren gjorde. Det er forsiktig, men mer må spares fra 2028.",
+    "facts": [
+     "vertned"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Et utvalg mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg. Det vil også flytte legevakten til spesialisthelsetjenesten.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Søndre Land har {pop:all:2026} innbyggere i 2026, og omsorg tar en større del av utgiftene enn i landet, målt i 2025. Forslaget treffer en stor del av det dere driver med.",
+    "facts": [
+     "pop:all:2026",
+     "omsorgandel",
+     "nou12"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Gjelden går over taket selv om store bygg er utsatt",
+   "kind": "analyse",
+   "text": "Kommunen venter at gjelden er over dens eget tak hvert år fra 2028 til 2030. Da er ombyggingen av Hovlitunet og rehabiliteringen av svømmebassenget alt tatt ut av planen. Kommunen skriver at svømmehallen kan måtte stenge.",
+   "facts": [
+    "gjeldmal",
+    "gjeldopp",
+    "tatt",
+    "utsatt",
+    "svom"
+   ]
+  },
+  {
+   "title": "Kommunen venter et større fall i elevtallet enn SSB",
+   "kind": "analyse",
+   "text": "Kommunen venter rundt tretti færre elever fra 2026 til 2030. SSB venter {diff:6-15:2026:2030} færre barn fra 6 til 15 år. Tallene måler ikke helt det samme. Kommunen fant også feil i elevprognosene i rapporten om skolene, men KS Konsulent mener at anbefalingene står. Sjekk tallene før plassen på Fryal blir bestemt.",
+   "facts": [
+    "elever",
+    "diff:6-15:2026:2030",
+    "ksfeil",
+    "lover"
+   ]
+  },
+  {
+   "title": "Høye gebyrer, men rensingen holder ikke kravet for mange",
+   "kind": "analyse",
+   "text": "Gebyrene for vann og avløp var høyere enn i landet i 2025. Likevel oppfylte anleggene rensekravet for færre innbyggere enn i landet, målt i andel. Et nytt rensetrinn på Hov renseanlegg er tatt ut av 2027, og et annet prosjekt kommer i 2028. Gebyrene kan derfor øke mer.",
+   "facts": [
+    "gebyr",
+    "vanngebyr",
+    "rens",
+    "hov"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva skal dere svare om små kommuner?",
+   "when": "Før 2. februar 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren mener også at nye samarbeid må vurderes.",
+    "facts": [
+     "nou12",
+     "nou-frist",
+     "samarbeid"
+    ]
+   },
+   "options": [
+    {
+     "field": "Samarbeid",
+     "title": "Svar at dere vil løse mer sammen med nabokommunene",
+     "gives": "Kan gi større fagmiljøer uten å flytte styringen fra kommunen.",
+     "costs": "Avtaler tar tid, og hver kommune får mindre å si alene.",
+     "facts": [
+      "samarbeid",
+      "nou12"
+     ]
+    },
+    {
+     "field": "Kommunestruktur",
+     "title": "Be om en utredning av sammenslåing før dere svarer endelig",
+     "gives": "Kan vise hva innbyggerne vinner og taper.",
+     "costs": "Det krever tid og penger, og en utredning blir neppe ferdig før fristen.",
+     "facts": [
+      "nou12",
+      "nou-frist"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvilke tjenester skal endres når tilskuddet faller?",
+   "when": "Vinteren 2027, når saken kommer",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren vil gå gjennom hele organisasjonen. Tiltakene er ikke bestemt, så dere kan påvirke hva som blir utredet.",
+    "facts": [
+     "gjennomgang",
+     "tiltak",
+     "seksti"
+    ]
+   },
+   "options": [
+    {
+     "field": "Organisasjon",
+     "title": "Be om flere forslag med pris og følger for brukerne",
+     "gives": "Kan gi et bedre valg enn like store kutt overalt.",
+     "costs": "Det tar lengre tid, og usikkerheten varer lenger for de ansatte.",
+     "facts": [
+      "gjennomgang",
+      "tiltak"
+     ]
+    },
+    {
+     "field": "Skatt",
+     "title": "La eiendomsskatten dekke mer av fallet",
+     "gives": "Kan skjerme tjenester mot kutt.",
+     "costs": "Innbyggere og bedrifter betaler mer, og gebyrene er alt høye. Planen har alt lagt inn økt skatt fram til 2030.",
+     "facts": [
+      "eskattopp",
+      "gebyr",
+      "vanngebyr"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Styrk disposisjonsfondet før 2028",
+     "gives": "Kan gi tid til å endre tjenestene uten brå kutt.",
+     "costs": "Pengene må tas fra tjenester i 2027. Kommunestyret valgte å sette av mindre enn foreslått.",
+     "facts": [
+      "fondsakte",
+      "vertned"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal flere eldre få hjelp hjemme?",
+   "when": "I løpet av 2027, før neste budsjett",
+   "why": {
+    "kind": "analyse",
+    "text": "SSB venter {pop:80+:2040} innbyggere på 80 år og eldre i 2040, mot {pop:80+:2026} i 2026. En større andel av dem enn i landet bruker hjemmetjenester, målt i 2025. Helsepersonell er vanskelig å få tak i, skriver kommunen.",
+    "facts": [
+     "pop:80+:2040",
+     "pop:80+:2026",
+     "hjemme",
+     "folk"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Sett av mer til velferdsteknologi enn to hundre tusen kroner i året",
+     "gives": "Kan spare reiser og gi trygghet om natten.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "vtek",
+      "vtekmal"
+     ]
+    },
+    {
+     "field": "Forebygging",
+     "title": "Bruk de nye pengene på trening og aktivitet",
+     "gives": "Kan utsette behovet for hjelp.",
+     "costs": "Virkningen kommer sent. Tjenestens eget tiltak for mestring ble tatt ut i 2027.",
+     "facts": [
+      "tidlig",
+      "mestring"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Mange kapitler i den vedtatte planen er kommunedirektørens tekst fra før vedtaket.",
+  "Trevatn barnehage får fortsette hvis fjorten plasser blir fylt. Vi vet ikke om det skjer.",
+  "Vi har ikke funnet hva Stortinget har bestemt om vertskommunetilskuddet etter 2027."
+ ],
+ "own_facts": {
+  "budsjett": {
+   "source": "s-vedtak",
+   "statement": "Kommunestyret vedtok budsjettet for 2027 og økonomiplanen 7. desember 2026.",
+   "quotes": [
+    "Saken ble behandlet i kommunestyret 07.12.2026 i sak 92/26."
+   ]
+  },
+  "eskatt": {
+   "source": "s-vedtak",
+   "statement": "Det skal skrives ut eiendomsskatt i hele kommunen i 2027.",
+   "quotes": [
+    "Kommunestyret vedtar at for eiendomsskatteåret 2027 skal det skrives ut eiendomsskatt i hele kommunen"
+   ]
+  },
+  "eskattopp": {
+   "source": "s-tall",
+   "statement": "Planen har ingen eiendomsskatt i 2026. Inntekten er satt til fem millioner kroner i 2027 og sytten millioner i 2030.",
+   "quotes": [
+    "Eiendomsskatt | 0 | -5 000 | -10 000 | -15 000 | -17 000"
+   ]
+  },
+  "odnes": {
+   "source": "s-opp",
+   "statement": "Kommunestyret vedtok å legge ned Odnes skole og samle elevene på Fryal.",
+   "quotes": [
+    "Kommunestyret vedtar å legge ned Odnes skole og samle elevene på Fryal."
+   ]
+  },
+  "august": {
+   "source": "s-opp",
+   "statement": "Budsjettet bygger på at barneskoleelevene samles på Fryal fra august 2027.",
+   "quotes": [
+    "Dette forutsetter at samtlige barneskoleelever samles på Fryal fra august 2027."
+   ]
+  },
+  "lover": {
+   "source": "s-opp",
+   "statement": "Kommunestyret kaller lengre reisevei en ulempe. Det lover trygg overgang, forsvarlig skyss og nok ansatte på Fryal.",
+   "quotes": [
+    "Tapet av nærskolen og økt reisetid er ulemper som skal tas på alvor.",
+    "Vedtaket forplikter kommunen til å sikre en trygg overgang, forsvarlig skoleskyss og tilstrekkelig kapasitet og bemanning på Fryal."
+   ]
+  },
+  "elever": {
+   "source": "s-opp",
+   "statement": "Kommunen venter at tallet på elever i skolene faller med rundt tretti fra 2026 til 2030.",
+   "quotes": [
+    "År/skole | Fryal | Odnes | SLUS | SUM | \n2026 | 255 | 95 | 137 | 487 | \n2027 | 241 | 84 | 158 | 483 | \n2028 | 217 | 87 | 169 | 473 | \n2029 | 216 | 87 | 173 | 476 | \n2030 | 211 | 85 | 162 | 458 |",
+    "Prognosene tilsier også et sterkt synkende elevtall i årene etter kommende planperiode."
+   ]
+  },
+  "ksfeil": {
+   "source": "s-ks",
+   "statement": "Kommunen fant enkelte feil i rapporten om skolene, blant annet i elevprognosene. KS Konsulent mener at feilene ikke endrer anbefalingene.",
+   "quotes": [
+    "Det er avdekket enkelte feil og unøyaktigheter i rapporten, blant annet knyttet til elevtall (prognoser), paragrafhenvisninger og skrivefeil. KS Konsulent understreker at disse ikke påvirker rapportens faglige vurderinger eller anbefalinger."
+   ]
+  },
+  "vert": {
+   "source": "s-tall",
+   "statement": "Vertskommunetilskuddet er budsjettert med femtifem millioner kroner i 2027. 2031 er foreslått som siste år.",
+   "quotes": [
+    "i 2027 er det budsjettert med 55 millioner kroner",
+    "Fra 2028 foreslås tilskuddet trappet ned uavhengig av hvor mange av de tidligere institusjonsbeboerne som fortsatt lever.",
+    "2031 er foreslått som siste tilskuddsår. Kommunen vil fortsatt ha ansvar for nødvendige tjenester til dem som bor her."
+   ]
+  },
+  "vertned": {
+   "source": "s-tall",
+   "statement": "Kommunestyret regner med tolv millioner kroner mindre i tilskudd fra 2028. Det er to millioner lavere enn kommunedirektøren hadde regnet med i hvert av årene fra 2028 til 2030.",
+   "quotes": [
+    "I det tverrpolitiske forslaget øker vi nedtrekket til 12 mill. kroner. Det innebærer at vi budsjetterer med 2 mill. kroner lavere tilskuddsinntekt enn i kommunedirektørens forslag i hvert av årene 2028, 2029 og 2030."
+   ]
+  },
+  "seksti": {
+   "source": "s-inn",
+   "statement": "Hvis tilskuddet blir borte, må kommunen spare eller hente inn rundt seksti millioner kroner over fem år.",
+   "quotes": [
+    "Dersom dette vedtas, innebærer det et omstillingsbehov på om lag 60 millioner kroner over fem år."
+   ]
+  },
+  "gjennomgang": {
+   "source": "s-inn",
+   "statement": "Kommunedirektøren vil gå gjennom hele organisasjonen for å få ned utgiftene, og ser for seg en sak vinteren 2027.",
+   "quotes": [
+    "Kommunens situasjon tilsier et behov for å gå gjennom organisasjonen i sin helhet, med formål å redusere driftsutgiftene framover. Kommunedirektøren ser for seg å komme tilbake med en sak vinteren 2027."
+   ]
+  },
+  "samarbeid": {
+   "source": "s-inn",
+   "statement": "Kommunedirektøren mener det er nødvendig å vurdere nye samarbeid med andre kommuner.",
+   "quotes": [
+    "Det vil også være nødvendig å vurdere nye interkommunale samarbeid framover, for å sikre kvalitet og bruke ressurser best mulig."
+   ]
+  },
+  "tiltak": {
+   "source": "s-tverr",
+   "statement": "Tiltakene i omstillingen er ikke bestemt. De skal vurderes i et eget prosjekt.",
+   "quotes": [
+    "De konkrete tiltakene må vurderes i prosjektet."
+   ]
+  },
+  "gjeldmal": {
+   "source": "s-mal",
+   "statement": "Kommunens eget tak for netto lånegjeld er åtti prosent av inntektene fra 2027.",
+   "quotes": [
+    "Det langsiktige målet for netto lånegjeld er fra og med 2027 80 % av brutto driftsinntekter."
+   ]
+  },
+  "gjeldopp": {
+   "source": "s-mal",
+   "statement": "Kommunen venter at gjelden er like under taket i 2027 og over det hvert år fra 2028 til 2030.",
+   "quotes": [
+    "Søndre Land | 95,4 % | 91,4 % | 82,1 % | 81,4 % | 85,1 % | 79,1 % | 83,1 % | 86,3 % | 88,8 %"
+   ]
+  },
+  "undermal": {
+   "source": "s-mal",
+   "statement": "Netto driftsresultat i budsjettet for 2027 er lavere enn kommunens eget mål.",
+   "quotes": [
+    "For 2027 er det budsjettert med et netto driftsresultat på 1,7 prosent. Dette er lavere enn kommunens eget måltall"
+   ]
+  },
+  "fondsakte": {
+   "source": "s-tall",
+   "statement": "Kommunestyret setter av mindre til disposisjonsfondet enn foreslått. Fondet bygges opp saktere enn ønsket.",
+   "quotes": [
+    "Det innebærer at fondet bygges opp langsommere enn ønskelig."
+   ]
+  },
+  "utsatt": {
+   "source": "s-inv",
+   "statement": "Kommunestyret har utsatt noen større investeringer til etter 2030 for å låne mindre.",
+   "quotes": [
+    "Vi utsetter enkelte større investeringer til etter planperioden for å begrense lånebehovet og framtidige utgifter til renter og avdrag."
+   ]
+  },
+  "tatt": {
+   "source": "s-tverr",
+   "statement": "Ombyggingen av Hovlitunet og rehabiliteringen av svømmebassenget er tatt ut av 2030. Hovlitunet var satt opp med hundre og åtti millioner kroner og bassenget med åtti.",
+   "quotes": [
+    "Utbedring/ombygging av Hovlitunet\t0\t0\t0\t0\t0\t0\t0\t0\t0\t180 000\t-180 000\t0",
+    "Svømmebasseng (rehabilitering)\t0\t0\t0\t0\t0\t0\t0\t0\t0\t80 000\t-80 000\t0"
+   ]
+  },
+  "svom": {
+   "source": "s-inv",
+   "statement": "Kommunen skriver at det er fare for at svømmehallen må stenges.",
+   "quotes": [
+    "Risiko for at svømmehallen må stenges."
+   ]
+  },
+  "hov": {
+   "source": "s-inv",
+   "statement": "Et nytt biologisk rensetrinn på Hov renseanlegg var planlagt i 2027, men er tatt ut. I stedet kommer et prosjekt i 2028 på grunn av nye utslippskrav.",
+   "quotes": [
+    "Investering i nytt biologisk rensetrinn på Hov renseanlegg, som var opprinnelig planlagt i 2027, er foreslått å utgå. I stedet er det innarbeidet et prosjekt i 2028 for nødvendig oppgradering ift. nye utslippskrav fra Statsforvalter"
+   ]
+  },
+  "tidlig": {
+   "source": "s-tverr",
+   "statement": "Kommunestyret setter av en halv million kroner til arbeidet med at eldre skal kunne bo trygt hjemme. Beløpet øker til én million i løpet av planen.",
+   "quotes": [
+    "Vi prioriterer også arbeidet for at eldre skal kunne bo trygt hjemme lenger, og starter med å tilføre midler på 500.000 økende til 1 million gjennom perioden."
+   ]
+  },
+  "mestring": {
+   "source": "s-mov",
+   "statement": "Tjenesten fikk ikke plass i budsjettet for 2027 til et eget tiltak for aktivitet og mestring.",
+   "quotes": [
+    "Økt aktivitet og egenmestring bidrar til bedre helse, mindre utenforskap og større mulighet til å leve trygt og godt i eget hjem. Kommunalområdet kan ikke prioritere tiltaket i budsjett 2027 og velger derfor dette som et innsparingstiltak."
+   ]
+  },
+  "vtek": {
+   "source": "s-inv",
+   "statement": "Planen har to hundre tusen kroner i året til velferdsteknologi.",
+   "quotes": [
+    "Velferdsteknologi-investeringerLenke åpnes i Sprettoppvindu | 200 | 200 | 200 | 200 | 800"
+   ]
+  },
+  "vtekmal": {
+   "source": "s-mov",
+   "statement": "Kommunen vil bruke mer velferdsteknologi i tjenestene.",
+   "quotes": [
+    "Økt bruk av velferdsteknologi i alle tjenester er en viktig målsetting"
+   ]
+  },
+  "folk": {
+   "source": "s-mov",
+   "statement": "Kommunen skriver at det er vanskelig å få tak i helsepersonell.",
+   "quotes": [
+    "Utfordringer med å rekruttere helsepersonell som kan medføre misforhold mellom personer som har behov for tjenester og ansatte som skal yte tjenester"
+   ]
+  }
+ },
+ "own_sources": {
+  "s-vedtak": {
+   "publisher": "Søndre Land kommune",
+   "title": "Handlings- og økonomiplan 2027–2030 med budsjett 2027, kommunestyrets vedtak 7. desember 2026: budsjettvedtak",
+   "url": "https://pub.framsikt.net/2027/sondreland/bm-2027-hpsl27#/generic/summary/introduction/4b13bd4b-420c-4c05-95bd-1005041c2e13-cn",
+   "read_on": "2026-12-30"
+  },
+  "s-opp": {
+   "publisher": "Søndre Land kommune",
+   "title": "Handlings- og økonomiplan 2027–2030 med budsjett 2027, kommunestyrets vedtak 7. desember 2026: opplæring og inkludering",
+   "url": "https://pub.framsikt.net/2027/sondreland/bm-2027-hpsl27#/budsa/orgstructuremain/23",
+   "read_on": "2026-12-30"
+  },
+  "s-tall": {
+   "publisher": "Søndre Land kommune",
+   "title": "Handlings- og økonomiplan 2027–2030 med budsjett 2027, kommunestyrets vedtak 7. desember 2026: hovedtallene",
+   "url": "https://pub.framsikt.net/2027/sondreland/bm-2027-hpsl27#/generic/summary/budsum",
+   "read_on": "2026-12-30"
+  },
+  "s-mal": {
+   "publisher": "Søndre Land kommune",
+   "title": "Handlings- og økonomiplan 2027–2030 med budsjett 2027, kommunestyrets vedtak 7. desember 2026: økonomisk utvikling i planperioden",
+   "url": "https://pub.framsikt.net/2027/sondreland/bm-2027-hpsl27#/generic/summary/prfrev",
+   "read_on": "2026-12-30"
+  },
+  "s-inv": {
+   "publisher": "Søndre Land kommune",
+   "title": "Handlings- og økonomiplan 2027–2030 med budsjett 2027, kommunestyrets vedtak 7. desember 2026: investeringer",
+   "url": "https://pub.framsikt.net/2027/sondreland/bm-2027-hpsl27#/generic/summary/investmentplan",
+   "read_on": "2026-12-30"
+  },
+  "s-mov": {
+   "publisher": "Søndre Land kommune",
+   "title": "Handlings- og økonomiplan 2027–2030 med budsjett 2027, kommunestyrets vedtak 7. desember 2026: mestring og velferd",
+   "url": "https://pub.framsikt.net/2027/sondreland/bm-2027-hpsl27#/budsa/orgstructuremain/24",
+   "read_on": "2026-12-30"
+  },
+  "s-inn": {
+   "publisher": "Søndre Land kommune",
+   "title": "Handlings- og økonomiplan 2027–2030 med budsjett 2027, kommunestyrets vedtak 7. desember 2026: kommunedirektørens innledning",
+   "url": "https://pub.framsikt.net/2027/sondreland/bm-2027-hpsl27#/generic/summary/introduction/028b2ecf-268f-4b33-9578-7e21d0500bbb-cn",
+   "read_on": "2026-12-30"
+  },
+  "s-tverr": {
+   "publisher": "Søndre Land kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, tverrpolitisk forslag med endringer etter formannskapet",
+   "url": "https://pub.framsikt.net/2027/sondreland/ps-2027-handlings-_og_økonomiplan_2027-2030,_tverrpolitisk/#/polsim/politicalsimulation/",
+   "read_on": "2026-12-30"
+  },
+  "s-ks": {
+   "publisher": "Søndre Land kommune",
+   "title": "Søndre Land kommune har gjennomgått KS Konsulents rapport",
+   "url": "https://www.sondre-land.kommune.no/aktuelt/sondre-land-kommune-har-gjennomgatt-ks-konsulents-rapport/",
+   "read_on": "2026-12-30"
+  }
+ }
+}

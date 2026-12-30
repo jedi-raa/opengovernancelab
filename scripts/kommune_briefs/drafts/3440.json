@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "formannskapets innstilling og kommunedirektørens presentasjon av budsjettforslaget",
@@ -12,7 +12,7 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Færre plasser på helsehuset er foreslått, mens SSB venter flere eldre.",
+  "text": "I oktober 2026 foreslo kommunedirektøren færre plasser på helsehuset. SSB venter flere eldre.",
   "facts": [
    "o-plass",
    "pop:80+:2026",
@@ -22,18 +22,19 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "Kommunedirektøren foreslo innsparinger på rundt sytten millioner kroner i 2027. Forslaget kutter plasser på Øyer helsehus, legger ned seniorsenteret og flytter Granrudmoen barnehage. Ingen skulle sies opp.",
+   "text": "Kommunedirektøren la 29. oktober 2026 fram innsparinger på rundt sytten millioner kroner i 2027, og nye tiltak på rundt sju. Forslaget var å kutte plasser på Øyer helsehus, legge ned seniorsenteret og flytte Granrudmoen barnehage, uten oppsigelser. Vi vet ikke hvilke av kuttene formannskapet eller kommunestyret beholdt.",
    "facts": [
     "o-spar",
     "o-plass",
     "o-senter",
     "o-bhg",
-    "o-oppsig"
+    "o-oppsig",
+    "o-lavlan"
    ]
   },
   {
    "kind": "fakta",
-   "text": "Kommunestyret skulle vedta budsjettet 10. desember 2026. Formannskapet ba samtidig om en ny investeringsplan med lavere lån.",
+   "text": "Kommunestyret skulle vedta budsjettet 10. desember 2026. Formannskapet foreslo 1. desember at kommunestyret ber om en ny investeringsplan med lavere lån.",
    "facts": [
     "o-ks",
     "o-lavlan"
@@ -41,7 +42,7 @@
   },
   {
    "kind": "analyse",
-   "text": "Dere har to valg foran dere: hvordan omsorgen skal møte flere eldre, og hva som skal bygges først når planene kommer i mars 2027.",
+   "text": "Dere har to valg foran dere: hvordan omsorgen skal møte flere eldre, og hva som skal bygges først når temaplanene skal legges fram i mars 2027.",
    "facts": [
     "o-plass",
     "pop:80+:2030",
@@ -57,7 +58,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kommunen overtok Granrudmoen barnehage i august 2026. I oktober foreslo kommunedirektøren å flytte den til Vidarheim. Det skulle spare nær halvannen million kroner i 2027 og over tre millioner i året fra 2028.",
+    "text": "Kommunen overtok Granrudmoen barnehage i august 2026. I oktober 2026 foreslo kommunedirektøren å flytte den til Vidarheim. Det skulle spare nær halvannen million kroner i 2027 og over tre millioner i året fra 2028.",
     "facts": [
      "o-overtok",
      "o-bhg"
@@ -65,11 +66,12 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "SSB venter {pop:1-5:2030} barn fra 1 til 5 år i 2030, mot {pop:1-5:2026} i 2026. Foreldrene ba kommunestyret vente til mulighetsstudien for oppvekst er ferdig.",
+    "text": "SSB venter {pop:1-5:2030} barn fra 1 til 5 år i 2030, mot {pop:1-5:2026} i 2026. Foreldre skriver at avtalen om overtakelsen bygde på drift der ut 2029. De ba kommunestyret vente til mulighetsstudien for oppvekst er ferdig.",
     "facts": [
      "pop:1-5:2030",
      "pop:1-5:2026",
-     "o-foreldre"
+     "o-foreldre",
+     "o-avtale"
     ]
    }
   },
@@ -80,15 +82,16 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kommunestyret valgte i september 2026 å plassere den nye brua tett oppstrøms dagens bru. Den midlertidige brua kan brukes i inntil ti år fra 2023.",
+    "text": "Kommunestyret valgte i september 2026 å plassere den nye brua tett oppstrøms dagens bru. Kommunen skriver at andre plasseringer likevel kan bli vurdert. Den midlertidige brua kan brukes i inntil ti år fra 2023.",
     "facts": [
      "o-bruvalg",
-     "o-bru"
+     "o-bru",
+     "o-andre"
     ]
    },
    "here": {
     "kind": "analyse",
-    "text": "Elva er vernet på stedet, og det må gis dispensasjon før reguleringsplanen kan vedtas. Dere har sagt nei til løsninger uten bru i byggetiden.",
+    "text": "Trettenstryka er vernet, og det må gis dispensasjon før reguleringsplanen kan vedtas. Dere har sagt nei til løsninger uten bru i byggetiden.",
     "facts": [
      "o-vern",
      "o-bruvalg"
@@ -121,20 +124,21 @@
  ],
  "patterns": [
   {
-   "title": "Kutt i plasser når flere blir gamle",
+   "title": "Forslag om færre plasser når SSB venter flere eldre",
    "kind": "analyse",
-   "text": "Forslaget sparer to og en halv million kroner på færre plasser ved helsehuset i 2027, og fem millioner i året fra 2028. SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. I 2025 bodde en større andel av dem på institusjon enn i landet. Det kan tale for mer hjelp hjemme, men også der trengs det folk.",
+   "text": "Kommunedirektørens forslag skulle spare drøyt to og en halv million kroner på færre plasser ved helsehuset i 2027, og fem millioner i året fra 2028. SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. I 2025 var andelen på 80 år og eldre som bodde på institusjon, høyere enn i landet. Det var også andelen som brukte hjemmetjenester.",
    "facts": [
     "o-plass",
     "pop:80+:2030",
     "pop:80+:2026",
-    "inst"
+    "inst",
+    "hjemme"
    ]
   },
   {
-   "title": "Kommunen vil vokse, men avløpet bremser",
+   "title": "Mer penger til boligfelt mens avløpet mangler kapasitet",
    "kind": "analyse",
-   "text": "Forslaget har tretten millioner kroner mer til Trodalen boligfelt i 2027. Samtidig skriver kommunen at manglende kapasitet for avløp er en av grunnene til at arbeidet med private planer har gått ned. I 2025 var andelen innbyggere på anlegg som ikke oppfyller rensekravet, høyere enn i landet.",
+   "text": "Kommunedirektørens forslag hadde tretten millioner kroner mer til Trodalen boligfelt i 2027. Samtidig skriver kommunen at manglende kapasitet for avløp er en av grunnene til at arbeidet med private planer og oppmåling har gått ned. I 2025 var andelen innbyggere på anlegg som ikke oppfyller rensekravet, høyere enn i landet.",
    "facts": [
     "o-trodal",
     "o-avlop",
@@ -142,9 +146,9 @@
    ]
   },
   {
-   "title": "Ny ledelse skal gjennomføre krevende tiltak",
+   "title": "Ny ledelse kan få krevende tiltak å følge opp",
    "kind": "analyse",
-   "text": "Kommunen søker ny kommunedirektør, og kommunestyret skulle velge en midlertidig leder fra 1. januar 2027. Den nye ledelsen må følge opp tiltak som budsjettforslaget selv kaller krevende.",
+   "text": "Kommunen søkte i desember 2026 etter ny kommunedirektør, og kommunestyret skulle velge en midlertidig leder fra 1. januar 2027. Tiltakene i kommunedirektørens forslag blir der kalt krevende. Blir de vedtatt, må ny ledelse følge dem opp.",
    "facts": [
     "o-leder",
     "o-konst",
@@ -155,7 +159,7 @@
  "decisions": [
   {
    "title": "Hvordan skal omsorgen møte flere eldre?",
-   "when": "Før plassene på helsehuset kuttes videre i 2028",
+   "when": "I løpet av 2027",
    "why": {
     "kind": "analyse",
     "text": "For hver innbygger på 80 år og eldre er det {per80:2026} innbyggere fra 19 til 66 år i 2026. SSB venter {per80:2040} i 2040. Færre plasser kan gjøre at flere må få hjelp hjemme.",
@@ -168,7 +172,7 @@
    "options": [
     {
      "field": "Teknologi",
-     "title": "Ta med det digitale tilsynet fra helsehuset hjem til flere",
+     "title": "Prøv digitalt tilsyn også hjemme hos folk",
      "gives": "Kan gi roligere netter og færre unødige besøk. Helsehuset planla i 2026 et slikt system.",
      "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
      "facts": [
@@ -199,10 +203,10 @@
   },
   {
    "title": "Hva skal bygges først?",
-   "when": "Når planene legges fram i mars 2027",
+   "when": "Når planene skal legges fram, i mars 2027",
    "why": {
     "kind": "analyse",
-    "text": "Kommunedirektøren foreslo å utsette bygg til barnehage, skole og omsorg til temaplanene og mulighetsstudien er behandlet. Innstillingen har lån til investeringer på rundt hundre millioner kroner i 2027, og formannskapet ba om lavere lån i planperioden.",
+    "text": "Kommunedirektøren foreslo å utsette bygg til barnehage, skole og omsorg til temaplanene og mulighetsstudien er behandlet. Innstillingen har lån til investeringer på rundt hundre millioner kroner i 2027, og formannskapet foreslo å be om lavere lån i planperioden.",
     "facts": [
      "o-utsatt",
      "o-mars",
@@ -215,7 +219,7 @@
      "field": "Eiendom",
      "title": "Samle barnehage, skole og kultur i færre bygg",
      "gives": "Kan gi lavere drift og lavere lån over tid.",
-     "costs": "Noen barn får lengre vei, og et nærtilbud kan forsvinne.",
+     "costs": "Noen barn kan få lengre vei, og et nærtilbud kan forsvinne.",
      "facts": [
       "o-studie",
       "o-lavlan"
@@ -244,7 +248,7 @@
   }
  ],
  "unsure": [
-  "Vi har ikke lest kommunestyrets vedtak. Kommunens sider viser fortsatt formannskapets innstilling, så vi vet ikke om kuttene i helsehus, barnehage og seniorsenter ble vedtatt.",
+  "Vi har ikke lest kommunestyrets vedtak. Innstillingen fra formannskapet nevner ikke de enkelte kuttene, så vi vet ikke om helsehus, barnehage og seniorsenter ble skjermet.",
   "Sakspapirene ligger i en møteportal som vi ikke leser. Tallene for tiltakene er fra kommunedirektørens presentasjon i oktober 2026.",
   "Vi vet ikke hvor mange plasser på helsehuset forslaget gjelder."
  ],
@@ -330,7 +334,7 @@
   },
   "o-foreldre": {
    "source": "o-brev",
-   "statement": "Foreldrene i barnehagen ba kommunestyret vente med endringer til mulighetsstudien for oppvekst er ferdig.",
+   "statement": "Foreldre i barnehagen ba kommunestyret vente med endringer til mulighetsstudien for oppvekst er ferdig.",
    "quotes": [
     "Avventer konklusjon på igangsatt mulighetsstudie for oppvekst før det iverksettes nye\nendringer i kommunens barnehagestruktur."
    ]
@@ -359,7 +363,7 @@
   },
   "o-trodal": {
    "source": "o-pres",
-   "statement": "Forslaget har tretten millioner kroner mer til Trodalen boligfelt i 2027.",
+   "statement": "Kommunedirektørens forslag hadde tretten millioner kroner mer til Trodalen boligfelt i 2027.",
    "quotes": [
     "Nye investeringer 2027\nTiltak                                                                       Beløp (x1000)",
     "Trodalen boligfelt (økning)                                                       13100"
@@ -374,7 +378,7 @@
   },
   "o-leder": {
    "source": "o-lederside",
-   "statement": "Kommunen søker ny kommunedirektør. Søknadsfristen var 30. desember 2026.",
+   "statement": "Kommunen søkte etter ny kommunedirektør. Søknadsfristen var 30. desember 2026.",
    "quotes": [
     "Øyer kommune søker en engasjert og visjonær kommunedirektør til å lede og videreutvikle kommunen.",
     "Søknadsfristen er 30. desember."
@@ -435,6 +439,20 @@
    "statement": "Kommunen skrev i planen fra desember 2025 at nye takster kan gjelde fra 2028.",
    "quotes": [
     "Øyer kommune står foran mulig retaksering av eiendomsskattegrunnlaget i 2026/2027 (med virkning fra 2028)."
+   ]
+  },
+  "o-avtale": {
+   "source": "o-brev",
+   "statement": "Foreldre i Granrudmoen barnehage skriver at videre drift på eiendommen til og med 2029 var en betingelse i avtalen om overtakelsen.",
+   "quotes": [
+    "Forslaget er i strid med kommunens klare intensjoner i mai 2026 om å videreføre\nbarnehagedriften på eiendommen frem til og med 2029. Dette ble forankret i avtalen mellom\nØyer kommune og Granrudmoen barnehage SA som en betingelse for gjennomføring av\nkontrakten gjennom pkt. 3.3 Videre drift av barnehage på eiendommen."
+   ]
+  },
+  "o-andre": {
+   "source": "o-brusak",
+   "statement": "Kommunen skriver at andre plasseringer av ny bru på Tretten kan bli vurdert, selv om kommunestyret har valgt én.",
+   "quotes": [
+    "Selv om kommunestyret har valgt alternativ 1, betyr ikke det nødvendigvis at de andre alternativene er ute av prosessen."
    ]
   }
  },

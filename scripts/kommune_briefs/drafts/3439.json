@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "formannskapets innstilling til årsbudsjett for 2027 og utkastet til økonomiplan",
@@ -12,30 +12,30 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Endelig valg om nye skoler kommer rundt kommunevalget. Planen bryter egen gjeldsgrense.",
+  "text": "Endelig vedtak om nye skoler er planlagt i 2027. Planen bryter egen gjeldsgrense.",
   "facts": [
    "r-vedtak2",
-   "valg",
    "r-gjeld"
   ]
  },
  "summary": [
   {
    "kind": "fakta",
-   "text": "Ringebu planlegger ny skole i Ringebu og på Fåvang. Utkastet til økonomiplan hadde over en halv milliard kroner til skolebygg. Endelig vedtak om bygging og pris er ventet sommeren eller høsten 2027.",
+   "text": "Ringebu planlegger ny skole i Ringebu og på Fåvang. Utkastet til økonomiplan hadde over en halv milliard kroner til skolebygg.",
    "facts": [
     "r-skoler",
-    "r-skolekr",
-    "r-vedtak2"
+    "r-skolekr"
    ]
   },
   {
    "kind": "fakta",
-   "text": "Innstillingen fra formannskapet viser lån på over sju hundre millioner kroner fra 2027 til 2029, medregnet lån til vann og avløp. Den sier at kommunens egen grense for gjeld ikke holdes i planperioden.",
+   "text": "Innstillingen fra formannskapet viser lån på over sju hundre millioner kroner fra 2027 til 2029, medregnet lån til vann og avløp. Den sier at kommunens egen grense for gjeld ikke holdes i planperioden. Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, var {key:net_operating_result:2025} prosent av inntektene i 2025. For 2027 er det budsjettert med pluss.",
    "facts": [
     "r-lan",
     "r-selvkost",
-    "r-gjeld"
+    "r-gjeld",
+    "key:net_operating_result:2025",
+    "r-drift"
    ]
   },
   {
@@ -52,7 +52,7 @@
  "changes": [
   {
    "title": "Nye skoler i Ringebu og på Fåvang",
-   "when": "Endelig vedtak sommeren eller høsten 2027",
+   "when": "Etter planen endelig vedtak sommeren eller høsten 2027",
    "status": "ventet",
    "until": null,
    "fact": {
@@ -60,12 +60,13 @@
     "text": "Kommunestyret har vedtatt å bygge en skole i Ringebu, med barnetrinn og ungdomstrinn, og en barneskole på Fåvang. Kommunen sikter mot at de er ferdige i 2029.",
     "facts": [
      "r-skoler",
-     "r-ferdig"
+     "r-ferdig",
+     "r-vedtak2"
     ]
    },
    "here": {
     "kind": "analyse",
-    "text": "Formannskapet skrev at det er usikkert hva skolene vil koste i alt. Valgdagen er 13. september 2027, så vedtaket kan komme tett på valget.",
+    "text": "Innstillingen sier at det er usikkert hva skolene vil koste i alt. Valgdagen er 13. september 2027, så vedtaket kan komme tett på valget.",
     "facts": [
      "r-usikker",
      "valg",
@@ -99,9 +100,9 @@
  ],
  "patterns": [
   {
-   "title": "Elevtallet er ventet å gå opp og så ned",
+   "title": "SSB venter flere i skolealder først, så færre",
    "kind": "analyse",
-   "text": "SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. I 2040 venter SSB {pop:6-15:2040}. Kommunen skrev i september at behovet for areal i stor grad er regnet ut fra dagens elevtall og behov.",
+   "text": "SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. I 2040 venter SSB {pop:6-15:2040}. Kommunen skrev i september 2026 at den legger dagens elevtall og behov til grunn for arealet.",
    "facts": [
     "pop:6-15:2030",
     "pop:6-15:2026",
@@ -110,9 +111,9 @@
    ]
   },
   {
-   "title": "Renter og avdrag vokser, rammene til eldre flater ut",
+   "title": "Renter og avdrag vokser mer enn rammene til omsorg",
    "kind": "analyse",
-   "text": "I utkastet til økonomiplan øker renter og avdrag med rundt fjorten millioner kroner fra 2027 til 2029. Rammene til Linåkertunet og hjemmetjenestene øker i 2027, men er omtrent like store i 2030 som i 2027. SSB venter samtidig {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026.",
+   "text": "I utkastet til økonomiplan øker renter og avdrag med rundt fjorten millioner kroner fra 2027 til 2029. Rammene til Linåkertunet og hjemmetjenestene øker der i 2027, men er omtrent like store i 2030 som i 2027. SSB venter samtidig {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026.",
    "facts": [
     "r-rente",
     "r-eldre",
@@ -121,7 +122,7 @@
    ]
   },
   {
-   "title": "Vann blir dyrere mens fornyingen får pause",
+   "title": "Forslaget: dyrere vann og pause i fornyingen",
    "kind": "analyse",
    "text": "Budsjettforslaget har en markant økning i vanngebyret i 2027. Samtidig legges det opp til pause i arbeidet med de eldre ledningene, hovedsakelig for å hente inn et underskudd. I 2025 lakk det mindre vann enn i landet, og en større andel av vannledningene ble fornyet.",
    "facts": [
@@ -138,9 +139,8 @@
    "when": "Før endelig vedtak sommeren eller høsten 2027",
    "why": {
     "kind": "analyse",
-    "text": "Skolebygg sto med over en halv milliard kroner i utkastet til økonomiplan. Kommunens egen grense for gjeld er ventet brutt.",
+    "text": "Innstillingen sier at kommunens egen grense for gjeld ikke holdes.",
     "facts": [
-     "r-skolekr",
      "r-gjeld"
     ]
    },
@@ -149,7 +149,7 @@
      "field": "Bygg",
      "title": "Sett en øvre pris, og bygg rom som kan brukes til flere ting",
      "gives": "Kan holde gjelden nede og gjøre det lettere å bruke plassen når elevtallet endrer seg.",
-     "costs": "Skolene kan få mindre plass enn de ansatte ønsker, og det kan bli trangt rundt 2030.",
+     "costs": "Det kan bli trangt rundt 2030.",
      "facts": [
       "r-areal",
       "pop:6-15:2030",
@@ -159,8 +159,8 @@
     {
      "field": "Samarbeid",
      "title": "La elevene lære å svømme på Fron Badeland",
-     "gives": "Kan spare bygging av et nytt basseng, som ble anslått til litt over femti millioner kroner.",
-     "costs": "Administrasjonen mente at dette var dårligere enn et nytt basseng. Elevene må kjøres, og det tar tid fra undervisningen.",
+     "gives": "Kan spare et nytt basseng, som ble anslått til litt over femti millioner kroner før tilskudd.",
+     "costs": "Administrasjonen vurderte dette som mindre gunstig enn et nytt basseng. Elevene må kjøres, og det tar tid fra undervisningen.",
      "facts": [
       "r-basseng"
      ]
@@ -172,7 +172,7 @@
    "when": "Før økonomiplanen vedtas høsten 2027",
    "why": {
     "kind": "analyse",
-    "text": "Utkastet til økonomiplan bruker av disposisjonsfondet, altså sparepengene, for å gå i balanse. Beløpet er over fem millioner kroner i 2028 og nær sju i 2029 og 2030. Kommunedirektøren skrev at små kutt overalt ikke lenger er nok.",
+    "text": "Utkastet til økonomiplan bruker av disposisjonsfondet, altså sparepengene, for å gå i balanse. Beløpet er over fem millioner kroner i 2028 og nær sju i 2029 og 2030. Et mindre beløp settes av i de samme årene. Kommunedirektøren skrev at små kutt overalt ikke lenger er nok.",
     "facts": [
      "r-fond",
      "r-ost"
@@ -192,7 +192,7 @@
      "field": "Inntekter",
      "title": "Senk bunnfradraget i eiendomsskatten",
      "gives": "Kan gi inntekter hvert år. Formannskapet foreslo å holde satser og fradrag uendret i 2027.",
-     "costs": "Boligeiere og hytteeiere får høyere skatt, også de med billige boliger.",
+     "costs": "De fleste som eier bolig eller hytte, kan få høyere skatt, også de med billige boliger.",
      "facts": [
       "r-skatt"
      ]
@@ -214,18 +214,18 @@
    "options": [
     {
      "field": "Teknologi",
-     "title": "Bruk det nye journalsystemet til å prøve varsling og digitalt tilsyn hjemme",
-     "gives": "Kan gi færre unødige turer og la flere bo hjemme lenger. Nytt system kommer etter planen i mai 2027.",
-     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler. Innføringen krever tid fra de ansatte.",
+     "title": "Prøv varsling og digitalt tilsyn hjemme når det nye journalsystemet er på plass",
+     "gives": "Kan gi færre unødige turer og la flere bo hjemme lenger. Store deler av helse og omsorg skal etter planen få det nye systemet i mai 2027.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
      "facts": [
       "r-journal"
      ]
     },
     {
      "field": "Arbeid",
-     "title": "La stuevakter ta måltider og rydding også på Ringebu omsorgssenter",
+     "title": "La stuevakter ta måltider og oppvask på Ringebu omsorgssenter om kvelden",
      "gives": "Kan gi helsepersonell mer tid til pleie.",
-     "costs": "Tiltaket var ikke prioritert i utkastet til økonomiplan, så pengene må tas fra noe annet.",
+     "costs": "Tiltaket var ikke prioritert i utkastet til økonomiplan, så det må finnes penger til det.",
      "facts": [
       "r-stue"
      ]
@@ -315,9 +315,10 @@
   },
   "r-fond": {
    "source": "r-hoved",
-   "statement": "Utkastet til økonomiplan går i balanse ved å bruke av disposisjonsfondet: over fem millioner kroner i 2028 og nær sju millioner i hvert av årene 2029 og 2030.",
+   "statement": "Utkastet til økonomiplan går i balanse ved å bruke av disposisjonsfondet: over fem millioner kroner i 2028 og nær sju millioner i hvert av årene 2029 og 2030. Samtidig settes et mindre beløp av.",
    "quotes": [
     "Oversikt Drift\nBeløp i 1000\n | Regnskap 2025 | Rev. bud. i fjor 2026 | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Til ubundne avsetninger | 2 181 | 2 170 | 4 193 | 2 589 | 2 278 | 3 702",
     "Saldering økonomiplan mot disposisjonsfond | 0 | 0 | -678 | -5 275 | -6 905 | -6 905"
    ]
   },
@@ -392,6 +393,14 @@
    "quotes": [
     "Behovet for økt grunnbemanning i hjemmetjenesten i Ringebu og etablering av stuevakter på kveldstid ved Ringebu omsorgssenter er foreløpig ikke prioritert i økonomiplanen.",
     "Stuevaktene kan utføre praktiske oppgaver som servering av måltider, oppvask og annen tilrettelegging, slik at helsepersonell får frigjort tid til pleie- og omsorgsoppgaver som krever fagkompetanse."
+   ]
+  },
+  "r-drift": {
+   "source": "r-bhoved",
+   "statement": "Innstillingen har et netto driftsresultat i pluss i 2027. Regnskapet for 2025 viste minus.",
+   "quotes": [
+    "Hovedoversikt drift\n | Revidert budsjett | Revidert budsjett i fjor | Regnskap i fjor | \n | 2027 | 2026 | 2025 |",
+    "Netto driftsresultat | -8 409 | -6 799 | 26 388 |"
    ]
   }
  },
@@ -478,6 +487,12 @@
    "publisher": "Ringebu kommune",
    "title": "Skoleutbygging i Ringebu kommune, status per 10. september 2026",
    "url": "https://www.ringebu.kommune.no/_f/p26/i7576e5f6-15f5-4208-b65a-a4a9228c6591/10092026-f-skapsmote-og-kommunestyremote.pdf",
+   "read_on": "2026-12-30"
+  },
+  "r-bhoved": {
+   "publisher": "Ringebu kommune",
+   "title": "Årsbudsjett 2027, formannskapets innstilling 26. november 2026, hovedtallene",
+   "url": "https://pub.framsikt.net/2027/ringebu/bm-2027-budsjett#/generic/summary/budsum",
    "read_on": "2026-12-30"
   }
  }

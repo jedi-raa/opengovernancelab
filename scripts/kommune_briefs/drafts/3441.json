@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "formannskapets innstilling til handlings- og økonomiplan med årsbudsjett",
@@ -12,7 +12,7 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Skolene blir som i dag, mens gjelden vokser og en skattesak er uavklart.",
+  "text": "Dere planlegger for dagens skoler, mens planen øker gjelden og en skattesak er uavklart.",
   "facts": [
    "o-struktur",
    "o-gjeldopp",
@@ -23,10 +23,11 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "Budsjettet formannskapet innstilte på, når ikke kommunens egne mål i noen av årene fra 2027 til 2030. Det gjelder netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt. Det gjelder også sparepenger og gjeld.",
+   "text": "Kommunedirektøren måtte dekke et gap på rundt tretten millioner kroner for å få budsjettet for 2027 i balanse. Planen formannskapet innstilte på, når likevel ikke kommunens egne mål for netto driftsresultat, sparepenger og gjeld i noen av årene fra 2027 til 2030. Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. Sparepengene er nær målet.",
    "facts": [
     "o-regler",
-    "o-fsk"
+    "o-fsk",
+    "o-gap"
    ]
   },
   {
@@ -39,7 +40,7 @@
   },
   {
    "kind": "analyse",
-   "text": "Dere har to store valg foran dere: hvordan omsorgen skal møte flere eldre, og om kommunen skal be om en utredning av sammenslåing.",
+   "text": "Dere har to store valg foran dere: hvordan omsorgen skal møte flere eldre, og om kommunen skal ta initiativ til å utrede sammenslåing.",
    "facts": [
     "o-vegvalg",
     "pop:80+:2030",
@@ -64,7 +65,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Budsjettet venter rundt førtiåtte millioner kroner i eiendomsskatt i 2027. Vi fant ikke noe anslag for hva et tap i retten vil koste.",
+    "text": "Innstillingen har i alt rundt førtiåtte millioner kroner i eiendomsskatt i 2027. Vi fant ikke noe anslag for hva et tap i retten vil koste.",
     "facts": [
      "o-skatt",
      "o-anke"
@@ -72,13 +73,13 @@
    }
   },
   {
-   "title": "Skoler og barnehager blir der de er",
+   "title": "Planlegger for dagens skoler og barnehager",
    "when": "Forprosjektet pågår",
-   "status": "vedtatt",
+   "status": "pågår",
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kommunestyret valgte i mars 2026 å beholde dagens struktur. Barnehagene Forset og Kornhaug og Forset skole må da rustes opp. Kommunen anslår rundt tjue millioner kroner, men forprosjektet er ikke ferdig.",
+    "text": "Kommunestyret bestilte i mars 2026 et forprosjekt for å beholde dagens struktur. Det må da investeres i Forset og Kornhaug barnehager og Forset skole. En utredning anslo rundt tjue millioner kroner. Forprosjektet var ikke ferdig da planen ble lagt fram.",
     "facts": [
      "o-struktur",
      "o-bygg"
@@ -86,7 +87,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Det er {pop:6-15:2026} barn fra 6 til 15 år i 2026. SSB venter {pop:6-15:2030} i 2030. Dere bør se det ferdige forprosjektet før dere låser beløpet.",
+    "text": "Det er {pop:6-15:2026} barn fra 6 til 15 år i 2026. SSB venter {pop:6-15:2030} i 2030. Forprosjektet kan endre beløpet.",
     "facts": [
      "pop:6-15:2026",
      "pop:6-15:2030",
@@ -119,9 +120,9 @@
  ],
  "patterns": [
   {
-   "title": "Færre barn, like mange bygg og mer gjeld",
+   "title": "SSB venter færre barn, og planen gir mer gjeld",
    "kind": "analyse",
-   "text": "Kommunen beholder dagens struktur for skoler og barnehager. SSB venter {pop:1-5:2030} barn fra 1 til 5 år i 2030, mot {pop:1-5:2026} i 2026. Planen viser samtidig at gjelden vokser og er langt over kommunens eget mål. Byggene må altså betales av en kommune med færre barn og høyere lån.",
+   "text": "Kommunen planlegger for dagens struktur for skoler og barnehager. SSB venter {pop:1-5:2030} barn fra 1 til 5 år i 2030, mot {pop:1-5:2026} i 2026. Planen viser at gjelden vokser mer enn inntektene, og at den er over kommunens eget mål.",
    "facts": [
     "o-struktur",
     "pop:1-5:2030",
@@ -131,9 +132,9 @@
    ]
   },
   {
-   "title": "Flere eldre, men ikke rom for flere ansatte",
+   "title": "SSB venter flere eldre, men økt grunnbemanning ble tatt ut",
    "kind": "analyse",
-   "text": "Kommunedirektøren fant ikke rom for økt grunnbemanning, selv om pasientene har endrede behov. SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. I 2025 hadde en lavere andel av de ansatte i omsorgen helsefaglig utdanning enn i landet. Presset kan derfor bli størst der det er vanskeligst å finne folk.",
+   "text": "Kommunedirektøren fant ikke rom for økt grunnbemanning i omsorgen, som var meldt inn fordi pasientsammensetningen er endret. SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. I 2025 var andelen årsverk i omsorgen med helsefaglig utdanning lavere enn i landet.",
    "facts": [
     "o-bemanning",
     "pop:80+:2030",
@@ -144,7 +145,7 @@
   {
    "title": "Sparepengene har flere oppgaver på en gang",
    "kind": "analyse",
-   "text": "Sparepengene i disposisjonsfondet falt fra {key:free_reserve:2023} prosent av inntektene i 2023 til {key:free_reserve:2025} prosent i 2025. Fondet har lånt ut penger til vann og avløp, og de skal betales tilbake innen 2030. Det skal også betale for bredbånd. Samtidig er skattesaken ikke avgjort. Fondet er det eneste kommunen har til uventede utgifter, og det er under kommunens eget mål i hele planen.",
+   "text": "Sparepengene i disposisjonsfondet falt fra {key:free_reserve:2023} prosent av inntektene i 2023 til {key:free_reserve:2025} prosent i 2025. Fondet har lånt ut penger til vann og avløp, og de skal etter planen betales tilbake fra 2027 til 2030. Det skal også betale for bredbånd. Samtidig er skattesaken ikke avgjort. Fondet er det eneste kommunen har til uventede utgifter, og det er litt under kommunens eget mål i hele planen.",
    "facts": [
     "key:free_reserve:2023",
     "key:free_reserve:2025",
@@ -161,7 +162,7 @@
    "when": "Når saken om helse og omsorg kommer tidlig i 2027",
    "why": {
     "kind": "analyse",
-    "text": "For hver innbygger på 80 år og eldre er det {per80:2026} innbyggere fra 19 til 66 år i 2026. SSB venter {per80:2040} i 2040. Kommunedirektøren skal legge fram anbefalinger for hjelp hjemme og på sykehjem.",
+    "text": "For hver innbygger på 80 år og eldre er det {per80:2026} innbyggere fra 19 til 66 år i 2026. SSB venter {per80:2040} i 2040. Kommunedirektøren skal legge fram anbefalinger for hjelp hjemme og på institusjon.",
     "facts": [
      "per80:2026",
      "per80:2040",
@@ -172,8 +173,8 @@
     {
      "field": "Teknologi",
      "title": "Ta med det digitale tilsynet fra Follebutunet hjem til flere",
-     "gives": "Kan gi roligere netter og færre unødige besøk. Follebutunet får slikt utstyr på alle sykehjemsrom.",
-     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "gives": "Kan gi roligere netter og færre unødige besøk. Follebutunet får teknologi som gjør dette mulig på alle sykehjemsrom.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler. Kommunen skriver at kostnadene er betydelige.",
      "facts": [
       "o-tilsyn"
      ]
@@ -190,7 +191,7 @@
     },
     {
      "field": "Bemanning",
-     "title": "Prioriter fast grunnbemanning på sykehjemmet",
+     "title": "Prioriter økt grunnbemanning i omsorgen",
      "gives": "Kan gi tryggere pleie og mindre overtid.",
      "costs": "Det koster rundt en halv million kroner i året, som må tas fra noe annet.",
      "facts": [
@@ -205,7 +206,7 @@
    "when": "Før kommunevalget 13. september 2027",
    "why": {
     "kind": "analyse",
-    "text": "Kommunedirektøren spør om kommunen bør ta initiativ til en utredning i Lillehammer-regionen fra neste valgperiode. Planen viser at gjelden er over kommunens eget mål i alle årene.",
+    "text": "Kommunedirektøren spør om kommunen bør ta initiativ til en dialog om å utrede sammenslåing i egen region fra neste valgperiode. Planen viser at gjelden er over kommunens eget mål i alle årene.",
     "facts": [
      "o-sammen",
      "o-regler",
@@ -234,8 +235,8 @@
     {
      "field": "Økonomi",
      "title": "Sett et tak for nye lån til kommunen når sine egne mål",
-     "gives": "Kan holde renter og avdrag nede, uansett hva dere mener om sammenslåing.",
-     "costs": "Beredskapsstasjonen eller andre bygg må utsettes eller bli enklere.",
+     "gives": "Kan holde renter og avdrag nede.",
+     "costs": "Beredskapsstasjonen eller andre bygg kan bli utsatt eller enklere.",
      "facts": [
       "o-regler",
       "o-stasjon"
@@ -259,9 +260,10 @@
   },
   "o-regler": {
    "source": "o-reg",
-   "statement": "Planen når ikke kommunens egne mål for netto driftsresultat, disposisjonsfond og netto lånegjeld i noen av årene fra 2027 til 2030.",
+   "statement": "Planen når ikke kommunens egne mål for netto driftsresultat, disposisjonsfond og netto lånegjeld i noen av årene fra 2027 til 2030. Disposisjonsfondet er nær målet.",
    "quotes": [
     "Det er kun handlingsregelen knyttet til årlig låneopptak for årene 2029 og 2030 som innfris i økonomiplanperioden.",
+    "For handlingsregelen knyttet til disposisjonsfond er status temmelig nær målet på 8 %.",
     "Når det gjelder netto lånegjeld, er det en relativt stor differanse."
    ]
   },
@@ -364,9 +366,10 @@
   },
   "o-tilsyn": {
    "source": "o-oms",
-   "statement": "Follebutunet får teknologi som gjør digitalt tilsyn mulig på alle sykehjemsrom.",
+   "statement": "Follebutunet får teknologi som gjør digitalt tilsyn mulig på alle sykehjemsrom. Kommunen skriver at kostnadene er betydelige.",
    "quotes": [
-    "I forbindelse med de bygningsmessige utbedringene på Follebutunet installeres det teknologi, som gjør det mulig med digitalt tilsyn på alle sykehjemsrom."
+    "I forbindelse med de bygningsmessige utbedringene på Follebutunet installeres det teknologi, som gjør det mulig med digitalt tilsyn på alle sykehjemsrom.",
+    "Som nevnt er kostnadene betydelige, så det må settes av tilstrekkelige ressurser både i form av penger og personell til denne innføringen og videre drift av teknologien."
    ]
   },
   "o-dagsenter": {
@@ -389,6 +392,14 @@
    "quotes": [
     "av disposisjonsfondet for å finansiere utbygging av bredbånd i områder i kommunen der det ikke er grunnlag for kommersiell utbygging.",
     "Disposisjonsfondet er de eneste midlene kommunen har til å finansiere ekstra utgifter som påløper gjennom året"
+   ]
+  },
+  "o-gap": {
+   "source": "o-inn",
+   "statement": "Det var et gap mellom inntekter og utgifter på rundt tretten millioner kroner i 2027. Kommunedirektøren dekket det med innsparinger og andre grep.",
+   "quotes": [
+    "Kommunen har en ubalanse mellom inntekter og utgifter i budsjettet og økonomiplanen. Beløpet for det enkelte år framkommer her:\n År 2027 | År 2028 | År 2029 | År 2030 | \n13.178 | 14.503 | 13.052 | 17.392 |",
+    "Det er derfor ytterligere behov for å saldere budsjettet og økonomiplanen."
    ]
   }
  },
