@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "formannskapets innstilling til budsjett og økonomiplan",
@@ -8,7 +8,7 @@
  "written_on": "2026-12-30",
  "headline": {
   "kind": "analyse",
-  "text": "Gjelden er ventet å gå langt over kommunens egen grense, og kommunedirektøren vil selge aksjer.",
+  "text": "Kommunedirektøren venter en gjeld langt over kommunens egen grense, og vil selge aksjer.",
   "facts": [
    "h-gjeld",
    "h-aksjer"
@@ -25,7 +25,7 @@
   },
   {
    "kind": "fakta",
-   "text": "Formannskapet delte seg fire mot tre om budsjettet. Flertallet vil at et politisk utvalg skal se på framtidens helse- og omsorgstjenester fram til valget i 2027.",
+   "text": "Formannskapet vedtok endringer fra Ap, Frp og Halsalista med fire mot tre stemmer. De vil at et politisk utvalg skal se på framtidens helse- og omsorgstjenester fram til valget i 2027.",
    "facts": [
     "h-prot",
     "h-utvalg"
@@ -33,7 +33,7 @@
   },
   {
    "kind": "analyse",
-   "text": "SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} til {pop:80+:2030} i 2030. Samtidig skal Helse og mestring spare på bemanningen.",
+   "text": "SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} til {pop:80+:2030} i 2030. Kommunedirektøren vil samtidig spare på bemanningen i Helse og mestring.",
    "facts": [
     "pop:80+:2026",
     "pop:80+:2030",
@@ -49,7 +49,7 @@
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kommunedirektøren foreslo å selge aksjene i TrønderEnergi Vekst Holding. Salget er anslått til godt over hundre millioner kroner. Målet er å erstatte et tilskudd som trappes ned fra 2035.",
+    "text": "Kommunedirektøren foreslo å selge aksjene i TrønderEnergi Vekst Holding. Salget er anslått til godt over hundre millioner kroner. Målet er å erstatte hele eller deler av et tilskudd som trappes ned fra 2035.",
     "facts": [
      "h-aksjer",
      "h-inndel"
@@ -57,7 +57,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "I starten skal rentene brukes i driften. Da bygger de ikke opp noe som kan ta over når tilskuddet blir mindre.",
+    "text": "I starten skal avkastningen brukes i driften. I løpet av planperioden vil kommunedirektøren prøve å holde den utenfor, så den kan erstatte noe av tilskuddet.",
     "facts": [
      "h-inndel"
     ]
@@ -65,12 +65,12 @@
   },
   {
    "title": "En avdeling i trygdeboligene kan bli avviklet",
-   "when": "Innen 1. januar 2027",
+   "when": "1. januar 2027",
    "status": "foreslått",
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kommunedirektøren foreslo å avvikle en avdeling i trygdeboligene, med ni omsorgsboliger, og flytte plassene til lokalene til HIPS-avdelingen. Én av to stillinger som kommunepsykolog var også foreslått kuttet.",
+    "text": "Kommunedirektøren foreslo å avvikle en avdeling i trygdeboligene, med ni omsorgsboliger, og se på om plassene kunne flyttes til HIPS-avdelingen. Én av to stillinger som kommunepsykolog var også foreslått avviklet.",
     "facts": [
      "h-trygde",
      "h-psyk"
@@ -78,8 +78,9 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Plassene skal bestå, men driften i HIPS avvikles. Spør etter en oversikt over hvor brukerne fra begge stedene får hjelp.",
+    "text": "Kommunedirektøren skriver at bygget krever tiltak med en gang. Flyttes plassene, avvikles dagens drift i HIPS.",
     "facts": [
+     "h-bygget",
      "h-trygde"
     ]
    }
@@ -110,7 +111,7 @@
  ],
  "patterns": [
   {
-   "title": "Omsorgsboligene utredes to steder",
+   "title": "Omsorgsboligene kan bli utredet to steder",
    "kind": "analyse",
    "text": "Kommunedirektøren vil ha et forprosjekt for heldøgns omsorgsboliger i 2027. Formannskapet vil at et utvalg først skal avklare behov, bemanning og kapasitet. Uten en felles plan kan dere tegne et bygg før dere vet hva det skal romme.",
    "facts": [
@@ -120,9 +121,9 @@
    ]
   },
   {
-   "title": "Folketallet hviler på bosetting",
+   "title": "Bosetting har holdt folketallet oppe",
    "kind": "analyse",
-   "text": "Kommunedirektøren skriver at bosetting av flyktninger er den viktigste grunnen til at folketallet ikke har falt mer. SSB venter likevel {diff:all:2026:2030} færre innbyggere i 2030 enn i 2026. Budsjettet for introduksjonslønn lå langt under behovet, så forslaget setter av flere millioner kroner mer.",
+   "text": "Kommunedirektøren skriver at bosetting av flyktninger er den viktigste grunnen til at folketallet ikke har falt mer. SSB venter likevel {diff:all:2026:2030} færre innbyggere i 2030 enn i 2026. Budsjettet for introduksjonslønn lå langt under behovet, og kommunedirektøren foreslo flere millioner kroner mer.",
    "facts": [
     "h-folk",
     "diff:all:2026:2030",
@@ -130,7 +131,7 @@
    ]
   },
   {
-   "title": "Barnehagen er dyrere enn budsjettet viser",
+   "title": "Barnehagen er dyrere enn budsjettforslaget viser",
    "kind": "analyse",
    "text": "Byggingen av SolHeim barnehage er i gang. Kommunestyret økte rammen i oktober 2026, og merutgiften skal lånes. Den ble ikke tatt inn i budsjettforslaget, så lånet kan bli større enn forslaget viser.",
    "facts": [
@@ -145,10 +146,11 @@
    "when": "Første halvår 2027",
    "why": {
     "kind": "analyse",
-    "text": "Kommunedirektøren skriver at renter og avdrag vil ta en større del av inntektene. Halve fondet var bundet opp i oktober 2026, så det er lite å gå på hvis renten stiger.",
+    "text": "Kommunedirektøren skriver at renter og avdrag vil ta en større del av inntektene. Halve fondet var bundet opp i oktober 2026, og resten var like stort som kommunens eget minstemål. Nær halvparten av investeringene i 2027 er selvkost, det meste vann og avløp.",
     "facts": [
      "h-gjeldfolge",
-     "h-fond"
+     "h-fond",
+     "h-selv"
     ]
    },
    "options": [
@@ -167,7 +169,7 @@
      "field": "Bygg",
      "title": "Selg eller riv bygg dere ikke trenger",
      "gives": "Kan frigjøre penger til tjenester.",
-     "costs": "Noen grender kan miste et møtested.",
+     "costs": "Noen bygg kan ha en verdi for bygda som ikke synes i budsjettet.",
      "facts": [
       "h-bygg"
      ]
@@ -185,7 +187,7 @@
    ]
   },
   {
-   "title": "Hva skal utvalget for HelseHeim svare på først?",
+   "title": "Hva bør et utvalg for HelseHeim svare på først?",
    "when": "Før valget 13. september 2027",
    "why": {
     "kind": "analyse",
@@ -202,7 +204,7 @@
      "field": "Teknologi",
      "title": "Regn ut hva trygghetsteknologi kan gjøre før antallet plasser settes",
      "gives": "Kan gjøre at flere klarer seg lenger hjemme.",
-     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler. Penger til slik teknologi ble ikke prioritert.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler. Kommunedirektøren prioriterte ikke penger til slik teknologi.",
      "facts": [
       "h-tekn",
       "h-forst"
@@ -239,14 +241,15 @@
     "facts": [
      "nou12",
      "nou-frist",
-     "h-inndel"
+     "h-inndel",
+     "h-legevhalsa"
     ]
    },
    "options": [
     {
      "field": "Samfunn",
      "title": "Svar med egne erfaringer fra sammenslåingen",
-     "gives": "Kan gi høringen kunnskap få andre har.",
+     "gives": "Kan gi høringen kunnskap fra en kommune som har gjort det.",
      "costs": "Tar tid tett på fristen.",
      "facts": [
       "nou-frist",
@@ -303,7 +306,7 @@
   },
   "h-prot": {
    "source": "h-prot",
-   "statement": "Formannskapet innstilte på kommunedirektørens budsjett med endringer fra Ap, Frp og Halsalista. Det ble vedtatt med fire mot tre stemmer.",
+   "statement": "Formannskapet innstilte på kommunedirektørens budsjett med endringer fra Ap, Frp og Halsalista. Endringene ble vedtatt med fire mot tre stemmer.",
    "quotes": [
     "slik det foreligger fra kommunedirektøren med tilrådde endringer fra AP/FrP/HA.",
     "Forslaget ble vedtatt med 4 mot 3 stemmer."
@@ -326,10 +329,11 @@
   },
   "h-inndel": {
    "source": "h-komm",
-   "statement": "Kommunen får i 2027 flere titalls millioner kroner i tilskudd fordi den er slått sammen. Tilskuddet trappes ned fra 2035. Pengene fra aksjesalget skal i starten brukes i driften.",
+   "statement": "Kommunen får i 2027 flere titalls millioner kroner i inndelingstilskudd, som trappes ned fra 2035. Avkastningen fra aksjesalget skal i starten brukes i driften. I løpet av planperioden vil kommunedirektøren prøve å holde den utenfor, så den kan erstatte noe av tilskuddet.",
    "quotes": [
     "Dette utgjør i 2027 over 31 mill kroner, og det vil være viktig å få kompensert dette med en inntekt som helt eller delvis erstatter dette. Selv om tiltaket pr i dag innebærer at inntektene fra plasseringen settes i drift",
-    "Inndelingstilskuddet trappes fra 2035 ned med 20% pr år"
+    "Inndelingstilskuddet trappes fra 2035 ned med 20% pr år",
+    "vil det i løpet av økonomiplanperioden søkes holdt utenfor slik at det merkbart kan erstatte inntektsbortfallet."
    ]
   },
   "h-solramme": {
@@ -351,7 +355,7 @@
   },
   "h-trygde": {
    "source": "h-helse",
-   "statement": "Kommunedirektøren foreslo å avvikle en avdeling i trygdeboligene, med ni omsorgsboliger, innen 1. januar 2027. Plassene skal flyttes til lokalene til HIPS-avdelingen, som avvikles.",
+   "statement": "Kommunedirektøren foreslo å avvikle en avdeling i trygdeboligene, med ni omsorgsboliger, innen 1. januar 2027. Kommunen ser på om plassene kan flyttes til HIPS-avdelingen, og da avvikles dagens drift der.",
    "quotes": [
     "Trygdebolig 1 avvikles innen 1.januar 2027. Beboere og ansatte overføres til andre tjenester, i dialog med de ansatte selv og pårørende.",
     "Da det ikke synes å være forsvarlig å redusere kommunens samlede kapasitet med 9 hele omsorgsboligplasser er det igangsatt en dialogprosess med ansatte og tillitsvalgte for å se om kapasiteten kan flyttes til dagens HIPS-avdeling.",
@@ -442,6 +446,23 @@
     "Bosatte fra tidligere Hemne og Snillfjord kommuner har hatt dette som sin interkommunale legevakt i flere år.",
     "Ny legevaktordning for områdene i tidligere Halsa kommune fra 1. januar 2027"
    ]
+  },
+  "h-bygget": {
+   "source": "h-helse",
+   "statement": "Kommunedirektøren skriver at bygget til avdelingen er i en tilstand som krever tiltak med en gang, og at det ikke egner seg til dagens og framtidens drift.",
+   "quotes": [
+    "Trygdebolig 1 er av en bygningsmessig tilstand som krever umiddelbare tiltak.",
+    "da bygget ikke er egnet til dagens og fremtidens drift."
+   ]
+  },
+  "h-selv": {
+   "source": "h-tab",
+   "statement": "Nær halvparten av investeringene i bygg og anlegg i 2027 er selvkost, det meste vann og avløp.",
+   "quotes": [
+    "Regnskap 2025 | Oppr. budsjett 2026 | Øk.plan 2027 | Øk.plan 2028 | Øk.plan 2029 | Øk.plan 2030 | Øk.plan Sum 2027-2030",
+    "Sum Selvkost | 20 515 | 84 378 | 143 901 | 37 978 | 22 359 | 20 170 | 224 408",
+    "Investeringer i varige driftsmidler | 200 815 | 259 145 | 297 486 | 151 502 | 64 935 | 61 496 | 575 419"
+   ]
   }
  },
  "own_sources": {
@@ -497,6 +518,12 @@
    "publisher": "Heim kommune",
    "title": "Små spadetak for store framtidsplaner, 22. desember 2026",
    "url": "https://www.heim.kommune.no/nyhetsarkiv/nyheter-forside/2026-12-22-sma-spadetak-for-store-framtidsplaner",
+   "read_on": "2026-12-30"
+  },
+  "h-tab": {
+   "publisher": "Heim kommune",
+   "title": "Budsjett- og økonomiplan 2027–2030, kommunedirektørens forslag november 2026, budsjettabellene",
+   "url": "https://pub.framsikt.net/2027/heim/bm-2027-bud_2027-2030#/generic/summary/budprp",
    "read_on": "2026-12-30"
   }
  }

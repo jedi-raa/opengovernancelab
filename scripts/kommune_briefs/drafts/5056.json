@@ -1,12 +1,11 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "council",
  "written_on": "2026-12-30",
  "headline": {
   "kind": "analyse",
-  "text": "Havbruksfondet ga langt mindre enn ventet, og Hitra må kutte mye i 2027 for å unngå ROBEK.",
+  "text": "Kommunen skriver at den må klare et stort kutt i 2027 for å unngå ROBEK.",
   "facts": [
-   "i-havbruk",
    "i-kutt",
    "i-robek"
   ]
@@ -30,13 +29,11 @@
   },
   {
    "kind": "analyse",
-   "text": "Dere må avgjøre hvor kuttet skal tas, og hva dere gjør for mennesker med demens når ny avdeling er utsatt. SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026.",
+   "text": "Dere må avgjøre hvor kuttet skal tas, og hva dere gjør for mennesker med demens når ny avdeling er utsatt.",
    "facts": [
     "i-kutt",
-    "i-hvor",
-    "i-demens",
-    "pop:80+:2026",
-    "pop:80+:2030"
+    "i-gjennom",
+    "i-demens"
    ]
   }
  ],
@@ -65,28 +62,26 @@
   },
   {
    "title": "Demensavdeling og barnehage må vente",
-   "when": "Til etter 2030",
+   "when": "Ute av planen for 2027 til 2030",
    "status": "vedtatt",
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Kommunedirektøren foreslo å utsette ny demensavdeling og ny barnehage i Fillan. Etter vedtaket skriver kommunen at økonomien begrenser slike bygg også fram mot 2034.",
+    "text": "Ny demensavdeling og ny barnehage i Fillan er utsatt inntil videre og tatt ut av den vedtatte planen.",
     "facts": [
-     "i-demens",
-     "i-demensborte"
+     "i-demens"
     ]
    },
    "here": {
     "kind": "analyse",
-    "text": "Avdelingen ville kostet mange millioner kroner mer i drift hvert år. Eldrerådet mener at det også koster å vente, og at det ikke er med i budsjettforslaget.",
+    "text": "Kommunen anslo at avdelingen ville koste mange millioner kroner mer i året når den var i bruk.",
     "facts": [
-     "i-demenspris",
-     "i-eldre"
+     "i-demenspris"
     ]
    }
   },
   {
-   "title": "Ny brannstasjon på Sandstad er stanset",
+   "title": "Ikke mer penger til ny brannstasjon på Sandstad",
    "when": "Fra 2027",
    "status": "vedtatt",
    "until": null,
@@ -99,10 +94,9 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Kommunedirektøren skrev at den gamle stasjonen ikke var i god nok stand. Spør brannsjefen hva som mangler i det nye bygget før mannskapet flytter inn.",
+    "text": "Kommunedirektøren skrev at den gamle stasjonen ikke var i god nok stand, og så ikke andre muligheter enn å anbefale ombyggingen.",
     "facts": [
-     "i-brannstand",
-     "i-brann"
+     "i-brannstand"
     ]
    }
   }
@@ -111,7 +105,7 @@
   {
    "title": "Usikre penger betaler faste tjenester",
    "kind": "analyse",
-   "text": "Nesten alt fra havbruk går til daglig drift. For 2027 vedtok kommunestyret et høyere beløp fra Havbruksfondet enn kommunedirektøren hadde regnet med. Reserven er liten: SSB viser at fondet falt fra {key:free_reserve:2024} til {key:free_reserve:2025} prosent av inntektene på ett år.",
+   "text": "Kommunen skriver at nesten alt fra havbruk går til daglig drift. For 2027 vedtok kommunestyret et høyere beløp fra Havbruksfondet enn kommunedirektøren hadde regnet med. Reserven er liten: SSB viser at fondet falt fra {key:free_reserve:2024} til {key:free_reserve:2025} prosent av inntektene på ett år.",
    "facts": [
     "i-drift",
     "i-havbruk",
@@ -121,20 +115,21 @@
    ]
   },
   {
-   "title": "Flere barn, men ingen ny barnehage",
+   "title": "Flere skolebarn og flere eldre samtidig",
    "kind": "analyse",
-   "text": "SSB venter {pop:6-15:2030} barn fra 6 til 15 år på Hitra i 2030, mot {pop:6-15:2026} i 2026. Kommunen ser også vekst blant de yngste, men barnehagen i Fillan er utsatt. Spør hvor mange barn det er plass til.",
+   "text": "SSB venter {pop:6-15:2030} barn fra 6 til 15 år på Hitra i 2030, mot {pop:6-15:2026} i 2026, og {diff:80+:2026:2030} flere på 80 år og eldre. Kommunen regner med økte utgifter både i skolen og i omsorgen fram mot 2036. Den skriver at det er krevende å flytte penger fra oppvekst til omsorg.",
    "facts": [
     "pop:6-15:2026",
     "pop:6-15:2030",
-    "i-vekst",
-    "i-demens"
+    "diff:80+:2026:2030",
+    "i-behov",
+    "i-flytte"
    ]
   },
   {
    "title": "Renten kan spise av kuttet",
    "kind": "analyse",
-   "text": "Netto lånegjeld var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet. Kommunen venter at gjelden går ned til 2030. Stiger renten med ett prosentpoeng, går likevel flere millioner kroner av kuttet til renter.",
+   "text": "Netto lånegjeld var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet. Kommunen venter at gjelden går ned til 2030. Stiger renten med ett prosentpoeng, må kommunen likevel betale flere millioner kroner mer i året.",
    "facts": [
     "key:net_loan_debt:2025",
     "land:net_loan_debt:2025",
@@ -146,13 +141,13 @@
  "decisions": [
   {
    "title": "Hvor skal kuttet i 2027 tas?",
-   "when": "Tidlig i 2027",
+   "when": "Kommunestyret 11. februar 2027",
    "why": {
     "kind": "analyse",
-    "text": "Kommunedirektøren skulle komme tilbake med tiltakene. Kommer de sent, må mer spares på kortere tid.",
+    "text": "Kommunestyret bestemte en full gjennomgang av organisasjonen, og planen for omstillingen skal legges fram 11. februar 2027. Kommunen skriver at det blir nødvendig med færre årsverk.",
     "facts": [
-     "i-hvor",
-     "i-kutt"
+     "i-gjennom",
+     "i-aarsverk"
     ]
    },
    "options": [
@@ -160,10 +155,12 @@
      "field": "Skole",
      "title": "Vurder på nytt hvor mange skoler dere skal ha",
      "gives": "Kan samle lærere og elever i større miljøer.",
-     "costs": "Lengre skolevei for noen, og mindre av statens tilskudd per skole.",
+     "costs": "Lengre skolevei for noen, og mindre av statens tilskudd per skole. SSB venter også flere skolebarn.",
      "facts": [
       "i-skoler",
-      "i-skoletilskudd"
+      "i-skoletilskudd",
+      "pop:6-15:2026",
+      "pop:6-15:2030"
      ]
     },
     {
@@ -220,7 +217,7 @@
     },
     {
      "field": "Helse",
-     "title": "Lag et dagtilbud og mer avlastning",
+     "title": "Styrk dagtilbud og avlastning",
      "gives": "Kan gi pårørende hvile.",
      "costs": "Krever ansatte og penger i et år med store kutt.",
      "facts": [
@@ -235,9 +232,10 @@
    "when": "Før neste økonomiplan, høsten 2027",
    "why": {
     "kind": "analyse",
-    "text": "Kommunen venter at fondet er omtrent tomt fram til 2030. Uten mer eiendomsskatt tar det lengre tid å fylle det.",
+    "text": "Planens tabell viser et fond nær null fram til 2030. Kommunedirektøren anbefalte en strategi for å bygge opp økonomien, og skriver at den må fremmes på nytt. Uten mer eiendomsskatt tar det lengre tid å fylle fondet, skriver kommunen.",
     "facts": [
      "i-fond",
+     "i-strategi",
      "i-skatt"
     ]
    },
@@ -245,7 +243,7 @@
     {
      "field": "Økonomi",
      "title": "Sett alt over et forsiktig beløp fra Havbruksfondet på fond",
-     "gives": "Kan gjøre driften mindre avhengig av auksjoner.",
+     "gives": "Kan gjøre driften mindre avhengig av usikre penger.",
      "costs": "Det blir mindre til tjenester i gode år.",
      "facts": [
       "i-forsiktig",
@@ -276,9 +274,10 @@
   }
  ],
  "unsure": [
-  "Vi har ikke lest møteprotokollen fra 10. desember 2026. Siden for kommunestyrets endelige vedtak var tom 30. desember. Det vi skriver om vedtaket, bygger på kommunens egen omtale i den oppdaterte planen.",
+  "Vi har ikke lest møteprotokollen fra 10. desember 2026. Siden for kommunestyrets endelige vedtak var tom 30. desember. Det vi skriver om vedtaket, bygger på den oppdaterte planen. Det gjelder også at demensavdelingen og barnehagen er utsatt.",
   "Vi fant ikke om kommunestyret endret forslaget til hvordan kuttet skal fordeles.",
-  "Planen har ulike tall for hvor mye som er i disposisjonsfondet fram til 2030. De er langt under kommunens eget mål."
+  "Planen har ulike tall for hvor mye som er i disposisjonsfondet fram til 2030.",
+  "Vi vet ikke om kommunestyret sa nei til hele økonomistrategien eller ett punkt i den."
  ],
  "own_facts": {
   "i-kutt": {
@@ -322,13 +321,14 @@
    "source": "i-baere",
    "statement": "Kommunen brøt alle sine fire økonomiske regler i 2025. Ingen av dem er ventet å bli nådd i snitt for 2027–2030.",
    "quotes": [
+    "Vi hadde så sent som i 2024 tre av fire handlingsregler som var innenfor.",
     "Vi ser imidlertid at alle handlingsregler er brutt etter avleggelse av regnskapet for 2025.",
     "det er ikke ingen av handlingsreglene som i snitt over 4-års perioden forventes å være innenfor kravene."
    ]
   },
   "i-fond": {
    "source": "i-utv",
-   "statement": "Kommunen venter at disposisjonsfondet er omtrent tomt fra 2026 til 2030. Målet er femten prosent av inntektene.",
+   "statement": "Planens tabell viser et disposisjonsfond nær null fra 2026 til 2030. Målet er femten prosent av inntektene.",
    "quotes": [
     "Hitra kommune | 23,0 % | 17,2 % | 16,6 % | 7,1 % | 0,3 % | -0,4 % | 0,6 % | -1,0 % | 0,9 %",
     "Disposisjonsfond i % av brutto driftsinntekter | 15,0 % | -0,4 % | 0,9 %"
@@ -372,10 +372,11 @@
    ]
   },
   "i-demens": {
-   "source": "i-intro",
-   "statement": "Kommunedirektøren foreslo å utsette ny demensavdeling og ny barnehage i Fillan til etter 2030.",
+   "source": "i-baere",
+   "statement": "Den oppdaterte planen sier at bofellesskapet for demente og ny barnehage i Fillan er utsatt inntil videre og tatt bort fra planen for 2027–2030.",
    "quotes": [
-    "Prosjektene ny demensavdeling og ny barnehage Fillan utsettes og innarbeides ikke innenfor planperioden 2027-2030."
+    "Bofelleskap Demente utsettes inntil videre og er tatt bort fra HØP2027-2030",
+    "Ny barnehage Fillan utsettes inntil videre og er tatt bort fra HØP2027-2030"
    ]
   },
   "i-demenspris": {
@@ -384,13 +385,6 @@
    "quotes": [
     "Ny demensavdeling (estimert bruttokostnad: 160 mill. og låneopptak på ca. 104 mill.).",
     "Når bygget tas i bruk, er de årlige merutgiftene til drift, bemanning, FDV og finans anslått til mellom kr 16,5 mill. og kr 19 mill."
-   ]
-  },
-  "i-demensborte": {
-   "source": "i-baere",
-   "statement": "Etter vedtaket skriver kommunen at økonomien også fram mot 2034 begrenser muligheten til å bygge barnehage og demensavdeling.",
-   "quotes": [
-    "vil likevel legge begrensningen for realisering av investeringer innen blant annet barnehage og demensomsorg som var tiltenkt."
    ]
   },
   "i-eldre": {
@@ -417,9 +411,10 @@
   },
   "i-brannstand": {
    "source": "i-intro",
-   "statement": "Kommunedirektøren skrev at brannstasjonen mannskapet på Sandstad hadde, ikke var i god nok stand.",
+   "statement": "Kommunedirektøren skrev at brannstasjonen mannskapet på Sandstad hadde, ikke var i god nok stand, og så ikke andre muligheter enn å anbefale at ombyggingen ble gjennomført.",
    "quotes": [
-    "Dagens brannstasjon for mannskapet på Sandstad er som kjent ikke i tilfredsstillende stand."
+    "Dagens brannstasjon for mannskapet på Sandstad er som kjent ikke i tilfredsstillende stand.",
+    "så ser ikke kommunedirektøren andre muligheter enn å anbefale at denne gjennomføres."
    ]
   },
   "i-rente": {
@@ -434,13 +429,6 @@
    "statement": "Kommunen venter at gjelden går ned fram til 2030, men at den fortsatt er langt over inntektene i ett år.",
    "quotes": [
     "Netto lånegjeld i % av brutto driftsinntekter | 75,0 % | 164,7 % | 143,1 %"
-   ]
-  },
-  "i-vekst": {
-   "source": "i-baere",
-   "statement": "Kommunen skriver at tallet på barn også vokser på Hitra, i motsetning til i landet ellers.",
-   "quotes": [
-    "Utfordringen til Hitra kommune er at vi ikke nødvendigvis følger den nasjonale trenden da vi også vokser i den yngste delen av befolkningen gjennom fødselsoverskudd og økt tilflytting av både barn og voksne"
    ]
   },
   "i-skoler": {
@@ -477,6 +465,44 @@
    "statement": "Kommunen har satt av penger til velferdsteknologi i hjemmetjenestene hvert år fra 2027 til 2030.",
    "quotes": [
     "Velferdsteknologi - hjemmetjenesteneLenke åpnes i Sprettoppvindu | 750 | 750 | 750 | 750 | 3 000"
+   ]
+  },
+  "i-behov": {
+   "source": "i-baere",
+   "statement": "Kommunen regner med at befolkningen gir høyere utgiftsbehov både i pleie og omsorg og i grunnskolen fram mot 2036. Mange andre kommuner får ikke økt behov i grunnskolen.",
+   "quotes": [
+    "Det som gjør oss særegen i forholdt il mange andre kommuner er at demografien tilsier at vi også får et økt utgiftsbehov i grunnskolen (19,3 millioner).",
+    "Som i mange andre kommuner er det innenfor pleie og omsorg at utgiftsbehovet vil være størst fremover."
+   ]
+  },
+  "i-flytte": {
+   "source": "i-baere",
+   "statement": "Kommunen skriver at det er krevende å flytte penger fra oppvekst til omsorg når den vokser i begge ender av livsløpet.",
+   "quotes": [
+    "Staten har uttalt at kommunene må omprioritere midler og ressurser fra oppvekst til pleie- og omsorg, men dette er da utfordrende for oss gitt at vi skal vokse i begge ender av livsløpet."
+   ]
+  },
+  "i-gjennom": {
+   "source": "i-baere",
+   "statement": "Kommunestyret bestemte en full gjennomgang av organisasjonen. Planen for omstillingen skal legges fram for kommunestyret 11. februar 2027.",
+   "quotes": [
+    "Det ble i HØP-vedtaket besluttet en full organisasjonsgjennomgang, og planen for omstilling vil bli lagt frem i KST-møte den 11.02.2027."
+   ]
+  },
+  "i-aarsverk": {
+   "source": "i-baere",
+   "statement": "Kommunen skriver at den må se på strukturen i tjenestene, og at det blir nødvendig med færre årsverk.",
+   "quotes": [
+    "Det må også ses på strukturelle endringer i tjenestetilbudet og en reduksjon av årsverk vil være nødvendig."
+   ]
+  },
+  "i-strategi": {
+   "source": "i-baere",
+   "statement": "Kommunedirektøren anbefalte en strategi for å bygge opp økonomien fram til 2035, med mål for fondet. Den oppdaterte planen sier at «dette punktet» ikke ble vedtatt 10. desember 2026.",
+   "quotes": [
+    "Kommunestyret anbefales å vedta en økonomisk gjenoppbyggingsstrategi for perioden 2027–2035 med følgende hovedmål:",
+    "Disposisjonsfondet skal bygges opp til minimum 5 % innen 2031 og 15 % innen 2035.",
+    "NB! Dette punktet ble ikke vedtatt i kommunestyret den 10.12.26, men må fremmes igjen ved neste anledning."
    ]
   }
  },

@@ -1,0 +1,594 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "kommunedirektørens forslag til handlingsplan med budsjett",
+  "dated": null
+ },
+ "written_on": "2026-12-30",
+ "headline": {
+  "kind": "analyse",
+  "text": "Kommunedirektøren venter mye mer gjeld og høyere gebyrer. Helse får ikke det den trenger.",
+  "facts": [
+   "o-gjeld",
+   "o-gebyr",
+   "o-helse"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunedirektøren foreslo å bygge nytt helsetun på Orkdal og nytt renseanlegg på Orkanger. Lånegjelden er ventet å bli mye høyere fram til 2030, og den er alt over kommunens egen grense.",
+   "facts": [
+    "o-tun",
+    "o-rens",
+    "o-gjeld",
+    "o-over"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Kommunedirektøren fant ikke rom for å øke budsjettet til helse og mestring like mye som behovet. Hjemmetjenesten får et kutt i forslaget, og skolen får mindre penger.",
+   "facts": [
+    "o-helse",
+    "o-hjem",
+    "o-skole"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere har store sparepenger, men de løser ikke alt. Netto driftsresultat, det kommunen sitter igjen med etter drift, renter og avdrag, er lavere enn deres eget mål hvert år i planen.",
+   "facts": [
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "o-res"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Høyere gebyrer for vann og avløp foreslått",
+   "when": "2027 til 2030",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo at vanngebyret øker med en femdel i 2027. Avløpsgebyret er ventet å øke mye hvert år til og med 2030. Begge øker mer i 2027 enn forrige plan regnet med.",
+    "facts": [
+     "o-gebyr",
+     "o-gebyrtab"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Andelen innbyggere på anlegg som ikke oppfyller rensekravet, var høyere enn i landet i 2025. Renseanlegget er vanskelig å utsette. Si tidlig fra om hva det betyr for regningen.",
+    "facts": [
+     "ikkerens",
+     "o-rens",
+     "o-gebyr"
+    ]
+   }
+  },
+  {
+   "title": "Tilskudd til tidligere vertskommuner halveres",
+   "when": "2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren tok hele vertskommunetilskuddet ut av budsjettet for 2027. I budsjettavtalen på Stortinget får kommunene som var foreslått kuttet helt, halvparten i 2027.",
+    "facts": [
+     "o-vert",
+     "o-halv"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Dere kan få noe mer i 2027 enn forslaget regnet med. Kommunedirektøren vil da lette på kuttene, og hjemmetjenesten står høyt på listen. Ikke bygg faste utgifter på pengene.",
+    "facts": [
+     "o-vert",
+     "o-halv",
+     "o-revers"
+    ]
+   }
+  },
+  {
+   "title": "Slutt på barnehageopptak gjennom vinteren",
+   "when": "Full virkning fra 2028",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Orkland tar i dag inn barn født etter 1. desember gjennom vinteren og våren. Kommunedirektøren foreslo å avslutte ordningen. Opptaket for 2027 er alt gjort.",
+    "facts": [
+     "o-opptak",
+     "o-opptakslutt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunen slipper å skaffe ekstra ansatte hver vår. Noen familier må vente til august og finne en annen løsning.",
+    "facts": [
+     "o-opptakfolk",
+     "o-opptak",
+     "o-rett"
+    ]
+   }
+  },
+  {
+   "title": "Nye Orkdal helsetun",
+   "when": "Bygging 2027 til 2029",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren satte av over en milliard kroner. Kostnaden er svært usikker. Den avhenger av hvor stort dere bygger, og hvilke tjenester som skal være der.",
+    "facts": [
+     "o-tun",
+     "o-tunusikker"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Driften koster mer enn bygget over tid. Kommunedirektøren regner med at syv år med drift av hundre plasser koster like mye som hele byggerammen.",
+    "facts": [
+     "o-drift"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Mye penger på bok, og likevel mer lån",
+   "kind": "analyse",
+   "text": "SSB viser et disposisjonsfond, altså sparepenger, på {key:free_reserve:2025} prosent av inntektene i 2025. I landet var det {land:free_reserve:2025}. Kommunedirektøren vil bruke av fondet til helsetunet, men venter at gjelden likevel øker hvert år til 2030. Nesten halvparten av gjelden gjelder tjenester som innbyggerne betaler gebyr for. Den andre delen må betales av det vanlige budsjettet.",
+   "facts": [
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "o-fond",
+    "o-gjeldtab",
+    "o-selvkost"
+   ]
+  },
+  {
+   "title": "Flere eldre, men mindre til hjelp hjemme",
+   "kind": "analyse",
+   "text": "SSB venter {diff:80+:2026:2030} flere innbyggere på 80 år og eldre i 2030 enn i 2026. For hver av dem er det {per80:2026} innbyggere fra 19 til 66 år i 2026, og SSB venter {per80:2030} i 2030. Planen sier at flere skal bo hjemme lenger. Samtidig foreslo kommunedirektøren å kutte i hjemmetjenesten.",
+   "facts": [
+    "diff:80+:2026:2030",
+    "per80:2026",
+    "per80:2030",
+    "o-hjemme",
+    "o-hjem"
+   ]
+  },
+  {
+   "title": "Færre elever, men fullt på Orkanger",
+   "kind": "analyse",
+   "text": "SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. Skolene har samlet god plass, men ungdomsskolen på Orkanger er et unntak. I sentrum trengs det også flere barnehageplasser fra 2030. Pengene følger elevtallet ned.",
+   "facts": [
+    "pop:6-15:2030",
+    "pop:6-15:2026",
+    "o-plass",
+    "o-bhg",
+    "o-omfordel"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan skal dere styre gjelden mens dere bygger?",
+   "when": "Før helsetunet får endelig ramme",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren vil gå gjennom kommunens egne regler for økonomien i 2027. Samtidig er helsetunet og renseanlegget ventet å kreve mye lån.",
+    "facts": [
+     "o-regler",
+     "o-tun",
+     "o-rens",
+     "o-gjeld"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Sett én grense for vanlig gjeld og én for gebyrgjeld",
+     "gives": "Kan vise hva som tar penger fra tjenestene.",
+     "costs": "Gjelden blir ikke mindre av det, og gebyrene må følges for seg.",
+     "facts": [
+      "o-regler",
+      "o-selvkost"
+     ]
+    },
+    {
+     "field": "Eiendom",
+     "title": "Bygg helsetunet i trinn",
+     "gives": "Kan gi lavere lån i starten og rom for å endre planen.",
+     "costs": "Kan bli dyrere samlet, og noen tjenester må vente på å flytte sammen.",
+     "facts": [
+      "o-tunusikker",
+      "o-sam"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal flere eldre få hjelp?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren skriver at dagens måte å arbeide på ikke er nok. Det er vanskelig å få tak i nok fagfolk.",
+    "facts": [
+     "o-omstill"
+    ]
+   },
+   "options": [
+    {
+     "field": "Helse",
+     "title": "Bruk ekstra penger på hjemmetjenesten og avlastning",
+     "gives": "Kan gjøre at pårørende holder ut lenger, og at færre trenger sykehjem.",
+     "costs": "Mindre til andre kutt som også kan tas bort.",
+     "facts": [
+      "o-revers",
+      "o-avlast"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Bruk mer velferdsteknologi hjemme",
+     "gives": "Kan gi trygghet og spare reiser for de ansatte.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "o-omstill",
+      "o-hjemme"
+     ]
+    },
+    {
+     "field": "Bolig",
+     "title": "Legg til rette for boliger nær tjenestene",
+     "gives": "Kan gi kortere reiser og flere møteplasser.",
+     "costs": "Noen må flytte fra stedet de kjenner.",
+     "facts": [
+      "o-bolig"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal skolene tilpasses færre elever?",
+   "when": "Når planen for skolestruktur legges fram",
+   "why": {
+    "kind": "analyse",
+    "text": "Skolen får mindre penger i forslaget hvert år til 2030. Planen for skolestruktur er ikke ferdig behandlet.",
+    "facts": [
+     "o-skole",
+     "o-plan"
+    ]
+   },
+   "options": [
+    {
+     "field": "Oppvekst",
+     "title": "Samle elevene på færre skoler",
+     "gives": "Kan gi større fagmiljøer.",
+     "costs": "Noen barn får lengre skolevei, og bygda mister en møteplass.",
+     "facts": [
+      "o-plan",
+      "o-omfordel"
+     ]
+    },
+    {
+     "field": "Areal",
+     "title": "Se skoler og barnehager i sentrum under ett",
+     "gives": "Kan gi bedre bruk av rom der det er trangt.",
+     "costs": "Ombygging koster, og nye skolegrenser kan skape uro.",
+     "facts": [
+      "o-plass",
+      "o-bhg"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kommunestyret skulle vedta budsjettet 15. desember 2026. Vi fant ikke vedtaket på kommunens åpne sider 30. desember. Forslaget kan være endret.",
+  "Formannskapet behandlet budsjettet 1. desember 2026. Vi har ikke lest hva det endret.",
+  "Vi vet ikke hvor mye Orkland får av det halverte tilskuddet.",
+  "Kommunen og SSB kan regne gjeld på ulike måter."
+ ],
+ "own_facts": {
+  "o-gjeld": {
+   "source": "o-08",
+   "statement": "Kommunedirektøren venter at lånegjelden øker til over fire milliarder kroner ved utgangen av 2030.",
+   "quotes": [
+    "Lånegjelden vil øke til 4,3 milliarder kroner ved utgangen av 2030 og utgjøre 184 prosent av brutto driftsinntekter."
+   ]
+  },
+  "o-over": {
+   "source": "o-08",
+   "statement": "Gjelden er vesentlig høyere enn kommunens eget mål.",
+   "quotes": [
+    "Tabellen viser at kommunens langsiktige gjeld er høy, og vesentlig høyere enn måltallet på 100 prosent av brutto driftsinntekter."
+   ]
+  },
+  "o-gjeldtab": {
+   "source": "o-08",
+   "statement": "Kommunedirektøren venter at gjelden øker hvert år fra 2027 til 2030, både i kroner og som del av inntektene.",
+   "quotes": [
+    "Sum gjeld per 31.12. | 3 373 229 | 3 934 819 | 4 193 382 | 4 309 372"
+   ]
+  },
+  "o-selvkost": {
+   "source": "o-08",
+   "statement": "Nesten halvparten av den ventede gjelden i 2030 gjelder selvkosttjenester, som betales med gebyrer.",
+   "quotes": [
+    "Gjeld eksklusiv selvkost | 2 045 024 | 2 156 425 | 2 305 600 | 2 273 236",
+    "Gjeld selvkost | 1 328 206 | 1 778 395 | 1 887 782 | 2 036 136"
+   ]
+  },
+  "o-res": {
+   "source": "o-08",
+   "statement": "Netto driftsresultat ligger under kommunens egen handlingsregel i hele planperioden.",
+   "quotes": [
+    "Tabellen viser at netto driftsresultat ligger under handlingsregelen i hele perioden."
+   ]
+  },
+  "o-fond": {
+   "source": "o-08",
+   "statement": "Disposisjonsfondet går ned fram til 2028 når penger brukes til nytt sykehjem.",
+   "quotes": [
+    "Reduksjonen i disposisjonsfond fram til 2028 er knyttet til bruk av midler til nytt sykehjem."
+   ]
+  },
+  "o-regler": {
+   "source": "o-08",
+   "statement": "Kommunedirektøren anbefaler å gå gjennom kommunens handlingsregler i 2027 og kanskje endre måltallene.",
+   "quotes": [
+    "I 2027 anbefales det å utføre et internt analysearbeid av kommunens handlingsregler for å vurdere innholdet og eventuelt justere måltall."
+   ]
+  },
+  "o-vert": {
+   "source": "o-08",
+   "statement": "Kommunedirektøren tok vertskommunetilskuddet ut av budsjettet for 2027, etter at regjeringen foreslo å avvikle det for kommuner som Orkland.",
+   "quotes": [
+    "da regjeringen i sitt forslag til statsbudsjett for 2027 har foreslått å avvikle ordningen for kommuner med en mindre andel vertskommunebeboere.",
+    "Vertskommunetilskuddet er på bakgrunn av dette tatt ut av budsjettet for 2027."
+   ]
+  },
+  "o-helse": {
+   "source": "o-10",
+   "statement": "Kommunedirektøren fant ikke rom for å øke rammen til helse og mestring like mye som det ventede behovet.",
+   "quotes": [
+    "Det er ikke funnet rom for å øke ramma til helse- og mestringstjenestene tilsvarende det økte behovet som forventes, i henhold til befolkningsutviklingen med flere eldre og pleietrengende."
+   ]
+  },
+  "o-revers": {
+   "source": "o-10",
+   "statement": "Gir statsbudsjettet mer rom, vil kommunedirektøren først justere det generelle kuttet i rammene og så ta bort kuttet i hjemmetjenesten.",
+   "quotes": [
+    "Dersom endelig statsbudsjett gir rom for å reversere noen av innsparingstiltakene er det kommunedirektørens anbefaling at det generelle nedtrekket på rammene justeres og at følgende tiltak reverserer i henhold til prioriterte rekkefølge:",
+    "Reversere reduksjon på 1 million kroner til ramme hjemmetjeneste."
+   ]
+  },
+  "o-tun": {
+   "source": "o-09",
+   "statement": "Kommunedirektøren satte av over en milliard kroner til nye Orkdal helsetun, det aller meste fra 2027 til 2029.",
+   "quotes": [
+    "Det er avsatt 1,083 milliarder kroner for bygging av nye Orkdal helsetun."
+   ]
+  },
+  "o-tunusikker": {
+   "source": "o-09",
+   "statement": "Kostnaden for helsetunet er svært usikker og avhenger av tjenestene og størrelsen.",
+   "quotes": [
+    "Prosjektkostnaden er foreløpig svært usikker, så det vil komme justeringer. Kostnadene er avhengig av hvilke tjenester som legges inn og hvor stort en bygger."
+   ]
+  },
+  "o-rens": {
+   "source": "o-09",
+   "statement": "De største investeringene i avløp gjelder et nytt renseanlegg på Orkanger.",
+   "quotes": [
+    "De største investeringene er knyttet til nytt anlegg for rensing av avløp på Orkanger, som alene antas å koste 446 millioner kroner i perioden."
+   ]
+  },
+  "o-drift": {
+   "source": "o-07",
+   "statement": "Syv års drift av hundre institusjonsplasser tilsvarer hele styringsrammen for nytt helsetun.",
+   "quotes": [
+    "Med 100 plasser utgjør dette om lag 150 millioner kroner per år. Etter syv års drift tilsvarer dette hele styringsrammen for nytt helsetun."
+   ]
+  },
+  "o-sam": {
+   "source": "o-07",
+   "statement": "Helsetunet skal samle institusjon, hjemmetjenester, leger, legevakt og andre helsetjenester.",
+   "quotes": [
+    "Utviklingen av nye Orkdal helsetun skal legge til rette for samlokalisering av institusjon, hjemmetjenester, lege- og legevaktfunksjoner og andre helsetjenester."
+   ]
+  },
+  "o-omstill": {
+   "source": "o-07",
+   "statement": "Kommunedirektøren skriver at dagens arbeidsmåter ikke kan møte behovet, at det er begrenset tilgang på fagfolk, og at velferdsteknologi må styrkes.",
+   "quotes": [
+    "begrenset tilgang på kvalifisert arbeidskraft gjør at framtidens behov ikke kan møtes ved å videreføre dagens arbeidsmåter og tjenestestruktur.",
+    "Kommunen må styrke forebygging, rehabilitering, egenmestring og velferdsteknologi"
+   ]
+  },
+  "o-hjem": {
+   "source": "o-20",
+   "statement": "Kommunedirektøren foreslo et kutt i rammen til hjemmetjenesten. Tjenestene skal tilpasses lavere ressurser.",
+   "quotes": [
+    "For å saldere budsjettet foreslås et nedtrekk på ramme hjemmetjeneste. Tildelte tjenester forventes tilpasset lavere ressurstilgang."
+   ]
+  },
+  "o-hjemme": {
+   "source": "o-20",
+   "statement": "Hjemmetjenesten skal bidra til at innbyggerne kan bo hjemme lengst mulig, blant annet med velferdsteknologi.",
+   "quotes": [
+    "Tjenesten skal bidra til at innbyggerne kan bo hjemme lengst mulig gjennom rehabilitering, egenmestring, velferdsteknologiske løsninger og målrettede tjenester på riktig nivå."
+   ]
+  },
+  "o-bolig": {
+   "source": "o-20",
+   "statement": "Egnede boliger nær tjenester og møteplasser kan gi mer selvstendighet og bedre bruk av ressursene.",
+   "quotes": [
+    "Egnede boliger lokalisert nær tjenester, aktivitetstilbud og sosiale møteplasser kan bidra til økt selvstendighet for den enkelte og en mer bærekraftig bruk av helse- og omsorgsressursene."
+   ]
+  },
+  "o-avlast": {
+   "source": "o-21",
+   "statement": "Avlastningsposten på Orkdal helsetun skal gi pårørende avlastning og har gitt gode resultater.",
+   "quotes": [
+    "Tiltaket er ment å gi tilstrekkelig avlastning for pårørende i krevende omsorgssituasjoner slik at den hjelpetrengende kan bo lengst mulig i egen bolig. Tiltaket er ikke budsjettert fra oppstart høsten 2025, men har i perioden fram til nå vist gode resultater."
+   ]
+  },
+  "o-skole": {
+   "source": "o-17",
+   "statement": "Rammen til grunnskole og SFO går ned hvert år fra 2027 til 2030 i forslaget, også fra budsjettet før endringene.",
+   "quotes": [
+    "Opprinnelig budsjett | 275 044 | 275 044 | 275 044 | 275 044",
+    "Ramme 2027-2030 | 272 738 | 264 513 | 259 513 | 254 513"
+   ]
+  },
+  "o-plan": {
+   "source": "o-17",
+   "statement": "Arbeidet med plan for framtidig skolestruktur fortsetter og skal legges fram for politisk behandling.",
+   "quotes": [
+    "Arbeid med plan for framtidig skolestruktur fortsetter og legges fram for politisk behandling, i henhold til politisk vedtak."
+   ]
+  },
+  "o-plass": {
+   "source": "o-17",
+   "statement": "Skolene har samlet god plass, med unntak av Orkanger ungdomsskole og til dels Orkanger barneskole.",
+   "quotes": [
+    "Totalt sett har grunnskolen i Orkland kommune god fysisk kapasitet, med unntak av Orkanger ungdomsskole og til dels Orkanger barneskole."
+   ]
+  },
+  "o-omfordel": {
+   "source": "o-17",
+   "statement": "Staten overfører mindre penger når elevtallet synker, men skolestrukturen i Orkland er ikke endret.",
+   "quotes": [
+    "Utgiftsbehovet går da objektivt sett ned, og staten overfører mindre penger til grunnskole.",
+    "Det er ikke gjort noen strukturendringer i grunnskolen"
+   ]
+  },
+  "o-bhg": {
+   "source": "o-16",
+   "statement": "Fra 2030 er det behov for mer barnehagekapasitet i sentrum.",
+   "quotes": [
+    "Fra 2030 er det med andre ord behov for økt kapasitet i sentrum."
+   ]
+  },
+  "o-opptak": {
+   "source": "o-16",
+   "statement": "Orkland gir barn født etter 1. desember rett på barnehageplass gjennom vinteren og våren.",
+   "quotes": [
+    "Orkland kommune har en opptaksordning som gir barn født etter 1. desember rett på barnehageplass innen de fyller 13 måneder.",
+    "Barn som søkes inn på dette opptaket rulleres fortløpende inn fra desember til mai."
+   ]
+  },
+  "o-rett": {
+   "source": "o-16",
+   "statement": "Uten ordningen har barn som fyller ett år fra 1. desember, rett på plass i august året etter.",
+   "quotes": [
+    "Barn som fyller ett år fra 1. desember, har rett på barnehageplass august året etter."
+   ]
+  },
+  "o-opptakslutt": {
+   "source": "o-16",
+   "statement": "Kommunedirektøren foreslo å ta bort ordningen fra 2027. Opptaket for 2027 er gjort, og full virkning kommer i 2028.",
+   "quotes": [
+    "kommunedirektøren foreslår å ta bort ordningen fra 2027. Opptaket for 2027 er allerede foretatt, og tiltaket vil først ha helårsvirkning på 5,2 millioner kroner fra 01.01.28."
+   ]
+  },
+  "o-opptakfolk": {
+   "source": "o-16",
+   "statement": "Ordningen krever ekstra ansatte i vårhalvåret.",
+   "quotes": [
+    "Det vil si at Orklandsbarnehagen har behov for 15-20 ekstra ansatte i vårhalvåret for å håndtere rullerende opptak."
+   ]
+  },
+  "o-gebyr": {
+   "source": "o-24",
+   "statement": "Gebyrene for vann og avløp øker mer i 2027 enn forrige plan regnet med. Vanngebyret øker med en femdel.",
+   "quotes": [
+    "Den var estimert til 10,1 prosent, men blir 20 prosent.",
+    "Den var estimert til 10,3 prosent i HP 2026-2029, men blir 16 prosent."
+   ]
+  },
+  "o-gebyrtab": {
+   "source": "o-24",
+   "statement": "Avløpsgebyret er ventet å øke hvert år fra 2027 til 2030.",
+   "quotes": [
+    "Avløp - årsgebyr inklusiv mva. | 12 522 | 14 527 | 16 851 | 19 211 | Endring i gebyr fra året før (prosent) | 16 % | 16 % | 16 % | 14%"
+   ]
+  },
+  "o-halv": {
+   "source": "st-innst",
+   "statement": "Etter budsjettavtalen på Stortinget får kommunene som var foreslått kuttet helt, halvert tilskuddet i 2027.",
+   "quotes": [
+    "viser til budsjettavtalen der kuttet i vertskommunetilskuddet delvis reverseres, ved at de kommunene som har blitt foreslått kuttet helt i 2027, får halvert sitt tilskudd i 2027."
+   ]
+  }
+ },
+ "own_sources": {
+  "o-07": {
+   "publisher": "Orkland kommune",
+   "title": "Kommunedirektørens forslag til handlingsplan 2027–2030 med budsjett 2027: satsinger, utfordringer og muligheter",
+   "url": "https://pub.framsikt.net/2027/orkland/bm-2027-k-dir_forslag_hp27-30_med_sporsmal_og_svar#/generic/summary/2243aec8-bb0a-416a-a4a5-78b9f257e246-cn",
+   "read_on": "2026-12-30"
+  },
+  "o-08": {
+   "publisher": "Orkland kommune",
+   "title": "Kommunedirektørens forslag til handlingsplan 2027–2030 med budsjett 2027: hovedtallene i budsjettforslaget",
+   "url": "https://pub.framsikt.net/2027/orkland/bm-2027-k-dir_forslag_hp27-30_med_sporsmal_og_svar#/generic/summary/budsum",
+   "read_on": "2026-12-30"
+  },
+  "o-09": {
+   "publisher": "Orkland kommune",
+   "title": "Kommunedirektørens forslag til handlingsplan 2027–2030 med budsjett 2027: investeringer",
+   "url": "https://pub.framsikt.net/2027/orkland/bm-2027-k-dir_forslag_hp27-30_med_sporsmal_og_svar#/generic/summary/investmentplan",
+   "read_on": "2026-12-30"
+  },
+  "o-10": {
+   "publisher": "Orkland kommune",
+   "title": "Kommunedirektørens forslag til handlingsplan 2027–2030 med budsjett 2027: alternative tiltak",
+   "url": "https://pub.framsikt.net/2027/orkland/bm-2027-k-dir_forslag_hp27-30_med_sporsmal_og_svar#/generic/summary/524c979c-4cec-4cb2-910d-acbfffdff07d-cn",
+   "read_on": "2026-12-30"
+  },
+  "o-16": {
+   "publisher": "Orkland kommune",
+   "title": "Kommunedirektørens forslag til handlingsplan 2027–2030 med budsjett 2027: barnehage",
+   "url": "https://pub.framsikt.net/2027/orkland/bm-2027-k-dir_forslag_hp27-30_med_sporsmal_og_svar#/generic/orgstructuremain/2/20",
+   "read_on": "2026-12-30"
+  },
+  "o-17": {
+   "publisher": "Orkland kommune",
+   "title": "Kommunedirektørens forslag til handlingsplan 2027–2030 med budsjett 2027: grunnskole og SFO",
+   "url": "https://pub.framsikt.net/2027/orkland/bm-2027-k-dir_forslag_hp27-30_med_sporsmal_og_svar#/generic/orgstructuremain/2/21",
+   "read_on": "2026-12-30"
+  },
+  "o-20": {
+   "publisher": "Orkland kommune",
+   "title": "Kommunedirektørens forslag til handlingsplan 2027–2030 med budsjett 2027: hjemmebaserte tjenester",
+   "url": "https://pub.framsikt.net/2027/orkland/bm-2027-k-dir_forslag_hp27-30_med_sporsmal_og_svar#/generic/orgstructuremain/3/31",
+   "read_on": "2026-12-30"
+  },
+  "o-21": {
+   "publisher": "Orkland kommune",
+   "title": "Kommunedirektørens forslag til handlingsplan 2027–2030 med budsjett 2027: institusjon",
+   "url": "https://pub.framsikt.net/2027/orkland/bm-2027-k-dir_forslag_hp27-30_med_sporsmal_og_svar#/generic/orgstructuremain/3/32",
+   "read_on": "2026-12-30"
+  },
+  "o-24": {
+   "publisher": "Orkland kommune",
+   "title": "Kommunedirektørens forslag til handlingsplan 2027–2030 med budsjett 2027: avgiftsbelagte tjenester",
+   "url": "https://pub.framsikt.net/2027/orkland/bm-2027-k-dir_forslag_hp27-30_med_sporsmal_og_svar#/generic/orgstructuremain/4/90",
+   "read_on": "2026-12-30"
+  },
+  "st-innst": {
+   "publisher": "Stortinget",
+   "title": "Innst. 11 S (2026–2027) om helse- og omsorgsbudsjettet for 2027",
+   "url": "https://www.stortinget.no/globalassets/pdf/innstillinger/stortinget/2026-2027/inns-202627-011s.pdf",
+   "read_on": "2026-12-29"
+  }
+ }
+}

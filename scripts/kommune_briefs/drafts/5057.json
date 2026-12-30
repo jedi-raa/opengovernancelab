@@ -1,0 +1,551 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "kommunedirektørens forslag til budsjett og økonomi- og handlingsplan",
+  "dated": null
+ },
+ "written_on": "2026-12-30",
+ "headline": {
+  "kind": "analyse",
+  "text": "Kommunedirektøren foreslo eiendomsskatt på boliger og kutt i helse og barnehager.",
+  "facts": [
+   "o-skatt",
+   "o-helse",
+   "o-bhg"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Økte renter og avdrag og lavere inntekt fra havbruksfondet tar nesten hele inntektsveksten i 2027, skriver kommunedirektøren. Driften må ned med over tjue millioner kroner.",
+   "facts": [
+    "o-vekst",
+    "o-kutt"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Forslaget har et lite minus i netto driftsresultat i 2027, det som er igjen når drift, renter og avdrag er betalt. Kommunens mål er et overskudd. Sparepengene i disposisjonsfondet er også under målet.",
+   "facts": [
+    "o-res",
+    "o-maal",
+    "o-fond"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Tre valg venter: hva dere gjør hvis behovene vokser mer enn budsjettet, når barn får en varig avlastningsbolig, og om barnehager og SFO skal ha kortere åpning.",
+   "facts": [
+    "o-buffer",
+    "o-brakke",
+    "o-apning",
+    "o-sfo"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Eiendomsskatt på boliger og fritidsboliger",
+   "when": "Fra 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo én promille for boliger og fritidsboliger og sju promille for næring og energianlegg.",
+    "facts": [
+     "o-skatt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Forslaget regner med at tiltaket gir nesten tre ganger så mye i 2030 som i 2027. Uten skatten får planen et hull som vokser hvert år.",
+    "facts": [
+     "o-skattplan"
+    ]
+   }
+  },
+  {
+   "title": "Færre voksne i de kommunale barnehagene",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen har hatt flere ansatte i barnehagene enn loven krever siden 2022. Kommunedirektøren foreslo å gå tilbake til lovens minste krav.",
+    "facts": [
+     "o-bhg"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren skriver at det gir større sårbarhet ved sykdom og økt risiko for kortere åpningstid eller stenging når ansatte er borte.",
+    "facts": [
+     "o-bhgrisiko"
+    ]
+   }
+  },
+  {
+   "title": "Trygdepensjonatet og aktivitetsstua legges ned",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo å avvikle trygdepensjonatet og aktivitetsstua ved Bjugn helsesenter. Bemanningen skal ned i blant annet sykehjem og hjemmetjeneste.",
+    "facts": [
+     "o-helse"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "De som bor i trygdepensjonatet, må få et annet sted å bo. Kommunedirektøren skriver at lavere kapasitet over tid kan øke behovet for sykehus eller institusjonsplass.",
+    "facts": [
+     "o-pensjonat",
+     "o-forskyv"
+    ]
+   }
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-03",
+   "fact": {
+    "kind": "fakta",
+    "text": "Et utvalg vil flytte legevakten til spesialisthelsetjenesten. Det mener små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse og omsorg.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Ørland er selv slått sammen og får et eget tilskudd for det. Det er fullt til 2035 og trappes så ned.",
+    "facts": [
+     "o-inndel",
+     "nou12"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Forebygging skulle prioriteres, men får mindre rom",
+   "kind": "analyse",
+   "text": "I juni 2026 sa kommunestyret at forebygging i oppvekst og helse skal prioriteres. Forslaget kutter i helsestasjon med jordmor og i familie og forebygging. Kommunedirektøren skriver at mindre tidlig innsats øker risikoen for større behov senere.",
+   "facts": [
+    "o-juni",
+    "o-forebygg",
+    "o-forerisiko"
+   ]
+  },
+  {
+   "title": "Eldre blir flere før det nye helsebygget er klart",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} til {pop:80+:2030} i 2030. Kommunedirektøren skriver at dekningen av sykehjemsplasser er lav. Et nytt helsebygg er fortsatt under planlegging. I mars 2026 viste et kommunalt råd til 2032 som tidligste år. Samtidig foreslo kommunedirektøren færre ansatte i hjemmetjenesten og på sykehjem.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "o-dekning",
+    "o-bygg",
+    "o-2032",
+    "o-helse"
+   ]
+  },
+  {
+   "title": "Flystøy og nye bygg må sees sammen",
+   "kind": "analyse",
+   "text": "Kommunestyret har innført et midlertidig forbud mot nye boliger, skoler, barnehager og pleieinstitusjoner i den utvidede røde støysonen. Kommunen planlegger et helsebygg og skriver at den trenger ny Botngård barneskole. Sjekk tomtene mot støykartet tidlig.",
+   "facts": [
+    "o-stoy",
+    "o-bygg",
+    "o-skole"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva gjør dere hvis behovene blir større enn budsjettet?",
+   "when": "Første tertialrapport 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Forslaget gir ikke rom for en buffer i helse og familie. Budsjettet regner med en lavere egenandel for ressurskrevende tjenester enn den som ble anslått i 2026.",
+    "facts": [
+     "o-buffer",
+     "o-egen"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Bestem på forhånd hva fondet kan brukes til",
+     "gives": "Kan gi ro når en ny, stor utgift kommer.",
+     "costs": "Fondet kan bruke lengre tid på å nå målet.",
+     "facts": [
+      "o-fond",
+      "o-buffer"
+     ]
+    },
+    {
+     "field": "Helse",
+     "title": "Lag en liste over hvilke tilbud som skjermes, og hvilke som går først",
+     "gives": "Kan gjøre valgene mindre tilfeldige midt i året.",
+     "costs": "Noen brukere får vite at tilbudet deres er utsatt.",
+     "facts": [
+      "o-buffer",
+      "o-helse"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Start digitalt tilsyn i hjemmetjenesten i 2027, og mål tiden det sparer",
+     "gives": "Kan gi færre faste besøk om natten.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "o-digital"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvor lenge skal avlastningsboligen for barn være midlertidig?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Dagens løsning bygger blant annet på brakker. Kommunestyret valgte i mars 2026 å gjøre om avdelingen Havbris, med penger i 2032. Kommunedirektøren kaller behovet relativt akutt.",
+    "facts": [
+     "o-brakke",
+     "o-havbris",
+     "o-akutt"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Hold på Havbris, og gjør de midlertidige lokalene bedre imens",
+     "gives": "Kan gjøre det enklere, siden dere har bygget.",
+     "costs": "Barn og familier kan måtte vente i flere år.",
+     "facts": [
+      "o-havbris",
+      "o-brakke"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Flytt pengene fram, og la et annet bygg vente",
+     "gives": "Kan gi en varig løsning før 2032.",
+     "costs": "Mer lån tidlig, og et annet bygg får mindre.",
+     "facts": [
+      "o-havbris",
+      "o-laan"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Utred et privat samarbeid, slik utvalget for helse og familie ba om",
+     "gives": "Kan gi raskere bygging.",
+     "costs": "Dere kan bli bundet til leie i mange år.",
+     "facts": [
+      "o-ops"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Skal barnehager og SFO ha kortere åpning?",
+   "when": "Før august 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren foreslo ni timers åpningstid i barnehagene og SFO bare på vanlige skoledager. Begge deler krever høring og politisk behandling.",
+    "facts": [
+     "o-apning",
+     "o-sfo"
+    ]
+   },
+   "options": [
+    {
+     "field": "Oppvekst",
+     "title": "Behold feriene i SFO på én felles skole",
+     "gives": "Foreldre kan få et tilbud når skolen er stengt.",
+     "costs": "Noen får lengre vei, og kommunen sparer mindre.",
+     "facts": [
+      "o-sfo"
+     ]
+    },
+    {
+     "field": "Næring",
+     "title": "Spør foreldre og store arbeidsgivere om når de trenger tilbudet",
+     "gives": "Kan vise hvilke timer det haster å beholde.",
+     "costs": "Tar tid, og svarene kan sprike.",
+     "facts": [
+      "o-apning",
+      "o-tilflytt"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kommunestyret møttes 17. desember 2026. Vi fant ikke vedtaket om budsjettet for 2027 på kommunens åpne sider 30. desember. Forslaget kan være endret.",
+  "Forslaget er uten dato. Det er skrevet etter kommunestyrets møte 29. oktober 2026.",
+  "Vi fant ikke hva kommunestyret har bestemt om barnehage- og skolestrukturen etter høringen som gikk ut 1. februar 2026."
+ ],
+ "own_facts": {
+  "o-vekst": {
+   "source": "o-bud",
+   "statement": "Kommunedirektøren skriver at økte renter og avdrag og lavere ventet inntekt fra havbruksfondet tar nesten hele inntektsveksten i 2027.",
+   "quotes": [
+    "Dessverre så har økte finanskostnader grunnet høyere rentebane og økte avdrag, og lavere estimert inntekt fra havbruksfondet bidratt til at nesten hele økningen på ca. 45 mill. er blitt brukt til å dekke denne endringen."
+   ]
+  },
+  "o-skatt": {
+   "source": "o-bud",
+   "statement": "Kommunedirektøren foreslo eiendomsskatt for hele kommunen fra 2027, også for boliger og fritidsboliger.",
+   "quotes": [
+    "I budsjettforslaget for 2027 foreslår kommunedirektøren, som tidligere år, å innføre eiendomsskatt.",
+    "Det er lagt inn eiendomsskatt for hele kommunen fra 2027 med 1 promille for bolig og fritidsboliger og energianlegg og næringseiendom med 7 promille."
+   ]
+  },
+  "o-kutt": {
+   "source": "o-bud",
+   "statement": "Kommunedirektøren skriver at driften må tilpasses med over tjue millioner kroner i 2027.",
+   "quotes": [
+    "I tillegg er det nødvendig å tilpasse driften med om lag 24 millioner kroner."
+   ]
+  },
+  "o-skattplan": {
+   "source": "o-bud",
+   "statement": "Tiltaket eiendomsskatt er ventet å gi nesten tre ganger så mye i 2030 som i 2027.",
+   "quotes": [
+    "Tiltak 2027 2028 2029 2030",
+    "Eiendomsskatt 2027 -12 000 -19 000 -26 000 -33 000"
+   ]
+  },
+  "o-res": {
+   "source": "o-bud",
+   "statement": "Forslaget har et netto driftsresultat i 2027 med motsatt fortegn av budsjettet for 2026: et lite minus. I tabellen er overskudd skrevet med minus foran.",
+   "quotes": [
+    "Netto driftsresultat 1 934 -6 577 -6 577 14 513"
+   ]
+  },
+  "o-maal": {
+   "source": "o-bud",
+   "statement": "Kommunens mål er et overskudd i netto driftsresultat på nær to prosent, og et fritt disposisjonsfond på minst fem prosent av driftsinntektene.",
+   "quotes": [
+    "Driftsresultat: Netto driftsresultat på minst 1,75% av driftsinntektene",
+    "Disposisjonsfond: Fritt disposisjonsfond i prosent av driftsinntekter på minimum 5,0%."
+   ]
+  },
+  "o-fond": {
+   "source": "o-bud",
+   "statement": "Forslaget regner med at disposisjonsfondet vokser i 2027, men er under det kommunen selv regner som minste fond ved utgangen av året.",
+   "quotes": [
+    "Beholdning 31/12 52 655 70 616",
+    "Minimum fond 84 717 87 144"
+   ]
+  },
+  "o-buffer": {
+   "source": "o-bud",
+   "statement": "Forslaget har ikke rom for en buffer i helse og familie. Kommunedirektøren skriver at det øker risikoen for merforbruk.",
+   "quotes": [
+    "Budsjettet gir ikke rom for å sette av en økonomisk buffer som kan møte disse svingningene. Dette øker risikoen for merforbruk og gjør tjenestene sårbare dersom behovene blir større enn forutsatt."
+   ]
+  },
+  "o-egen": {
+   "source": "o-bud",
+   "statement": "Kommunens anslåtte egenandel for særlig ressurskrevende tjenester økte i 2026. Budsjettet for 2027 bygger på det lavere tallet.",
+   "quotes": [
+    "Etter fordelingen økte den anslåtte egenandelen til om lag 550 kroner per innbygger. Budsjettet for 2027 bygger på nytt på en forutsetning fra statsbudsjettet på 355 kroner per innbygger."
+   ]
+  },
+  "o-bhg": {
+   "source": "o-bud",
+   "statement": "Kommunen har hatt en grunnbemanning over lovkravet siden 2022. Kommunedirektøren mener den ikke kan fortsette innenfor rammen i 2027.",
+   "quotes": [
+    "Siden 2022 har kommunen hatt en grunnbemanning utover lovkravet, tilsvarende om lag 7,8 årsverk.",
+    "Innenfor foreslått budsjettramme kan den ikke videreføres. Barnehagene må derfor gå tilbake til lovpålagt minimumsbemanning."
+   ]
+  },
+  "o-bhgrisiko": {
+   "source": "o-bud",
+   "statement": "Kommunedirektøren skriver at endringen gir større sårbarhet ved sykefravær og økt risiko for kortere åpning eller stenging ved fravær.",
+   "quotes": [
+    "større sårbarhet ved sykefravær",
+    "økt risiko for redusert åpningstid eller midlertidig stenging ved fravær"
+   ]
+  },
+  "o-apning": {
+   "source": "o-bud",
+   "statement": "Kommunedirektøren foreslo å korte åpningstiden i barnehagene til ni timer. Det krever høring og politisk behandling og kan tidligst gjelde fra august 2027.",
+   "quotes": [
+    "redusere åpningstiden fra 9,5 til 9 timer per dag",
+    "Endringene krever høring og politisk behandling og kan tidligst tre i kraft fra august 2027."
+   ]
+  },
+  "o-sfo": {
+   "source": "o-bud",
+   "statement": "Kommunedirektøren foreslo at SFO fra august 2027 bare er åpen på ordinære skoledager. Det krever høring og politisk behandling.",
+   "quotes": [
+    "For å redusere belastningen på skolebudsjettet foreslås det at SFO fra august 2027 begrenses til ordinære skoledager.",
+    "Endringen krever høring og politisk behandling."
+   ]
+  },
+  "o-helse": {
+   "source": "o-bud",
+   "statement": "Trygdepensjonatet og aktivitetsstua ved Bjugn helsesenter er foreslått avviklet. Bemanningen skal ned i flere tjenester, blant dem hjemmetjenesten og sykehjemstjenesten.",
+   "quotes": [
+    "Trygdepensjonatet og aktivitetsstua ved Bjugn helsesenter foreslås avviklet, samtidig som bemanningen reduseres i hjemmetjenesten, sykehjemstjenesten, oppfølgingstjenesten, familiehelse og forebygging, legetjenesten, koordinerende enhet, kjøkken og renhold."
+   ]
+  },
+  "o-pensjonat": {
+   "source": "o-bud",
+   "statement": "Beboerne i trygdepensjonatet må få tilbud om et annet sted å bo.",
+   "quotes": [
+    "Ved avhending av trygdepensjonatet må berørte beboere kartlegges og tilbys andre forsvarlige og tilpassede botilbud."
+   ]
+  },
+  "o-forskyv": {
+   "source": "o-bud",
+   "statement": "Kommunedirektøren skriver at lavere kapasitet over tid kan øke behovet for sykehus eller institusjonsplass.",
+   "quotes": [
+    "Lavere kapasitet i hjemmetjenesten, korttidsavdelingen og sykehjemstjenesten kan over tid øke behovet for sykehusinnleggelser eller institusjonsplass"
+   ]
+  },
+  "o-forebygg": {
+   "source": "o-bud",
+   "statement": "Forslaget kutter i helsestasjon med jordmor og i familie og forebygging. Forebygging får mindre rom.",
+   "quotes": [
+    "Nedtak ved Helsestasjonen med jordmor 1,3 årsverk -898 -1 091 -1 219 -1 219",
+    "Nedtak 1 årsverk i familie og forebygging 2027 -653 -839 -839 -839",
+    "Lovpålagte og grunnleggende tjenester må prioriteres, mens kompetanseutvikling, forebygging, habilitering og utviklingsarbeid får mindre rom."
+   ]
+  },
+  "o-forerisiko": {
+   "source": "o-bud",
+   "statement": "Kommunedirektøren skriver at mindre forebygging og tidlig innsats øker risikoen for mer omfattende behov senere.",
+   "quotes": [
+    "Når kapasiteten til forebygging og tidlig innsats reduseres, øker risikoen for lengre ventetid og mer omfattende tjenestebehov senere i økonomiplanperioden."
+   ]
+  },
+  "o-dekning": {
+   "source": "o-bud",
+   "statement": "Kommunedirektøren skriver at dekningen av sykehjemsplasser er lav.",
+   "quotes": [
+    "Dekningsgraden for sykehjemsplasser blant innbyggere over 80 år er lav, samtidig som antallet personer med demens øker."
+   ]
+  },
+  "o-bygg": {
+   "source": "o-bud",
+   "statement": "Et nytt helsebygg med flere sykehjemsplasser er under planlegging, etter kommunestyrets vedtak 29. oktober 2026.",
+   "quotes": [
+    "Fremtidens helsebygg planlegges i tråd med kommunestyrets vedtak 29. oktober 2026. Det må i budsjettet for 2027 settes av midler til videre planlegging."
+   ]
+  },
+  "o-skole": {
+   "source": "o-bud",
+   "statement": "Kommunen skriver at det er behov for å bygge ny Botngård barneskole.",
+   "quotes": [
+    "Det er behov for bygging av ny Botngård barneskole."
+   ]
+  },
+  "o-brakke": {
+   "source": "o-bud",
+   "statement": "Den midlertidige avlastningsboligen for barn og unge bygger blant annet på brakker.",
+   "quotes": [
+    "Midlertidig løsning som er etablert baserer seg blant annet på brakker."
+   ]
+  },
+  "o-akutt": {
+   "source": "o-bud",
+   "statement": "Kommunen skriver at behovet for nye barne- og avlastningsboliger er størst og relativt akutt.",
+   "quotes": [
+    "Størst og relativt akutt behov for nye barne- og avlstingsboliger."
+   ]
+  },
+  "o-laan": {
+   "source": "o-bud",
+   "statement": "Kommunen har et eget tak for nye lån, målt mot avdragene i året.",
+   "quotes": [
+    "Nye låneopptak skal ligge på maksimalt 35% av avdragsbeløpet det enkelte år i planperioden."
+   ]
+  },
+  "o-digital": {
+   "source": "o-bud",
+   "statement": "Kommunen har fått midler til et prosjekt om digitalt tilsyn i hjemmetjenesten. Investeringen er flyttet fra 2026 til 2027.",
+   "quotes": [
+    "Ørland kommune har søkt og fått midler til et prosjekt digitale tilsyn i hjemmetjenesten. investering i 2026 er satt på vent til 2027 grunnet ny rammeavtale."
+   ]
+  },
+  "o-inndel": {
+   "source": "o-bud",
+   "statement": "Kommunen får fullt inndelingstilskudd etter sammenslåingen til 2035. Så trappes det ned over fem år.",
+   "quotes": [
+    "Den nye kommunen mottar fullt inndelingstilskudd i 15 år etter sammenslåingen (2035), før det deretter trappes ned over fem år."
+   ]
+  },
+  "o-tilflytt": {
+   "source": "o-bud",
+   "statement": "Kommunen skriver at unge familier flytter til, i hovedsak på grunn av jobber ved flystasjonen og i andre lokale næringer.",
+   "quotes": [
+    "Samtidig opplever Ørland kommune tilflytting av unge familier, som i hovedsak skyldes jobbmuligheter knyttet til Ørland hovedflystasjon og andre lokale næringer."
+   ]
+  },
+  "o-juni": {
+   "source": "o-ks6",
+   "statement": "Kommunestyret vedtok i juni 2026 at lovpålagte tjenester og forebygging i oppvekst og helse skal prioriteres i arbeidet med budsjettet for 2027.",
+   "quotes": [
+    "Lovpålagte tjenester og forebygging innen oppvekst og helse skal prioriteres"
+   ]
+  },
+  "o-stoy": {
+   "source": "o-ks3",
+   "statement": "Kommunestyret innførte i mars 2026 et midlertidig bygge- og deleforbud i den utvidede røde støysonen, fram til ny arealdel er vedtatt. Det gjelder nye boliger, pleieinstitusjoner, skoler og barnehager.",
+   "quotes": [
+    "å etablere midlertidig bygge- og deleforbudssone frem til vedtak av ny Kommuneplanens arealdel",
+    "I disse områdene tillates ikke oppføring av ny støyømfintlig bebyggelse (boliger, fritidsboliger, sykehus, pleieinstitusjoner, skoler eller barnehager)."
+   ]
+  },
+  "o-havbris": {
+   "source": "o-ks3",
+   "statement": "Kommunestyret vedtok i mars 2026 å bruke avdelingen Havbris om igjen som barne- og avlastningsbolig. Pengene er satt av i 2032.",
+   "quotes": [
+    "Kommunestyret i Ørland kommune vedtar gjenbruk av bygg som i dag benyttes til korttidsavdeling - Havbris ved Ørland medisinske senter som løsning for ny barn- og avlastningsbolig, med fremdrift i henhold til økonomiplan der det er avsatt 30 millioner i 2032."
+   ]
+  },
+  "o-2032": {
+   "source": "o-ks3",
+   "statement": "Kommunalt råd for mennesker med nedsatt funksjonsevne skrev i mars 2026 at nytt helsebygg var planlagt tidligst i 2032.",
+   "quotes": [
+    "Nytt helsebygg er foreløpig planlagt tidligst i 2032, og erfaringer tilsier at slike prosjekter kan bli ytterligere forsinket."
+   ]
+  },
+  "o-ops": {
+   "source": "o-ks3",
+   "statement": "Utvalg for helse og familie ba i mars 2026 om å utrede om offentlig og privat samarbeid kan gjøre et felles helsebygg med avlastningsbolig mulig.",
+   "quotes": [
+    "Utrede om OPS-samarbeid kan gjøre prosjektet økonomisk gjennomførbart"
+   ]
+  }
+ },
+ "own_sources": {
+  "o-bud": {
+   "publisher": "Ørland kommune",
+   "title": "Budsjett 2027 og økonomi- og handlingsplan 2027–2036, kommunedirektørens forslag",
+   "url": "https://www.orland.kommune.no/_f/p4/iba53aafb-8a97-4566-8745-ebbe06eda0ca/budsjett-2027-og-okonomi-og-handlingsplan-2027-2036.pdf",
+   "read_on": "2026-12-30"
+  },
+  "o-ks6": {
+   "publisher": "Ørland kommune, lagt ut av Konsek Trøndelag",
+   "title": "Møteprotokoll, kommunestyret 25. juni 2026",
+   "url": "https://www.konsek.no/wp-content/uploads/2025/10/0003-Vedlegg-Moteprotokoll-Kommunestyre-25_06_2026.pdf",
+   "read_on": "2026-12-30"
+  },
+  "o-ks3": {
+   "publisher": "Ørland kommune, lagt ut av Konsek Trøndelag",
+   "title": "Møteprotokoll, kommunestyret 19. mars 2026",
+   "url": "https://www.konsek.no/wp-content/uploads/2025/11/0004-Vedlegg-Moteprotokoll-Kommunestyre-19_03_2026.pdf",
+   "read_on": "2026-12-30"
+  }
+ }
+}
