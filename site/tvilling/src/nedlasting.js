@@ -399,6 +399,15 @@ async function fetchDoc(i) {
   GOT.set(i, docText(d, asks, loose, name));
 }
 async function pack() {
+  // The file holds what the table shows: a play that runs is ended first, at the last day, or at the year it has come to (issue #1299)
+  if (playing) {
+    if (A.yearly) {
+      playing = false;
+      held = true;
+      S.tf = null;
+    } else playOut();
+    settle();
+  }
   const L = picked(),
     n = L.length,
     rows = context()[1] + folkTable(),

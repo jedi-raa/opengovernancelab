@@ -1237,7 +1237,7 @@ function draw(now) {
       const every = !playing || yearOf(S.t) !== yearOf(was) || timed > (A.only ? 0.55 : 0.3);
       if (every) {
         timed = 0;
-        playing ? tick(now) : narrow();
+        playing ? tick(now) : settle();
       }
       if (playing) {
         runner();
