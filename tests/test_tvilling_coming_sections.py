@@ -102,6 +102,7 @@ console.log(JSON.stringify([
   say([one(0, ["repeal"], ["§ 70"]), one(2, ["change"], ["§ 52"])], [0, 2]),
   say([one(0, ["add", "change"], ["§ 70"], ["effect"])], [0], 1),
   say([one(0, ["change"], ["§ 1"]), one(0, ["add"], ["§ 2"], ["in_force"], "law:2026-06-19-41")], [0], 1, "law:2026-06-19-41"),
+  say([one(0, ["ends"], ["§ 9"])], [0], 1),
   say([one(0, ["change"], ["§ 1"])], [2], 1),
 ]));
 """)
@@ -112,6 +113,7 @@ console.log(JSON.stringify([
         ["Domstolloven", "§ 70 oppheves, og 1 regel til", lti, "Lov om endringer"],
         ["", "§ 70 får virkning", lti, "Lov om endringer"],
         ["", "§ 2 kommer til", "https://lovdata.no/dokument/LTI/lov/2026-06-19-41", "Lov om endringer"],
+        ["", "Siste dag for § 9", lti, "Lov om endringer"],
         None,
     ]
 

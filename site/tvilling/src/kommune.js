@@ -105,6 +105,18 @@ const relv = (i) => {
   }
   return RELV.has(i);
 };
+/* A rule with a passed change that begins before the end of January */
+const soonOf = (d) => (comeBy().get(d) || []).some((x) => x <= NY + 30),
+  /* The rules of a list (the rows of Min kommune) that change before the end of January, in two: those behind the kommune's services, as the
+     desk counts them under «Endres i januar», and the rest, which rest on no kommunal service (most hold a possible duty for kommuner). One count for both (issue #1320). */
+  janSplit = (c, L = []) => {
+    const svc = [...new Set(KMD.t.flatMap((_, k) => topic(k, c).com))].filter(soonOf),
+      on = new Set(svc);
+    return [svc, [...new Set(L)].filter((d) => soonOf(d) && !on.has(d))];
+  };
+/* The state's grant (rammetilskudd) to the kommune, in 1000 kr, and its change from the proposal in October, in words. The desk and the rows of Min kommune say the same (issue #1320). */
+const grantKr = (g) => (g?.[0] != null ? nf(g[0] / 1000, g[0] < 1e5 ? 1 : 0) + " mill. kr" : null),
+  grantChange = (g) => (g?.[1] == null ? "ikke oppgitt" : g[1] ? (g[1] > 0 ? "+" : "−") + krn(Math.abs(g[1]) * 1000) : "nei");
 function placeRow(r) {
   const L = r.i != null ? [r.i] : typeof r.doc === "number" ? [r.doc] : r.doc?.i != null ? [r.doc.i] : r.base || [];
   return L.some(relv) || !!r.places?.has(komAt(S.place));
@@ -130,15 +142,17 @@ function nextOf(L, day, own, act) {
     // The change is in force already, and counts for what happens from that day
     effect = mine.every((c) => c[7]?.length && c[7].every((t) => t === "effect")),
     does = effect ? "får virkning" : only("repeal") ? (which ? "oppheves" : "noe oppheves") : only("add") ? "kommer til" : "endres",
-    what = K.includes("ends")
+    what = mine.some((c) => c[3].includes("ends") && !c[6]?.length)
       ? "siste dag den gjelder"
-      : K.includes("starts") || only("amending_act")
-        ? "begynner å gjelde"
-        : only("starts_in_part")
-          ? "flere deler begynner å gjelde"
-          : which
-            ? which + " " + does
-            : does,
+      : only("ends")
+        ? "siste dag for " + which // only these parts end, not the whole rule
+        : K.includes("starts") || only("amending_act")
+          ? "begynner å gjelde"
+          : only("starts_in_part")
+            ? "flere deler begynner å gjelde"
+            : which
+              ? which + " " + does
+              : does,
     by = mine.find((c) => ltUrl(c[2]));
   return {
     name: own ? "" : lawN2(DATA.docs[i][0]),
@@ -323,11 +337,8 @@ function deskDraw() {
     svN = svcOf(i),
     own = new Map(hv),
     all = [...new Set(T2.flatMap((t) => t.com))].sort((a, b) => (own.get(b) || 0) - (own.get(a) || 0) || docRow(b).size - docRow(a).size),
-    nyt = all.filter((d) =>
-      comeBy()
-        .get(d)
-        .some((x) => x <= NY + 30),
-    ),
+    jan = janSplit(c)[0],
+    nyt = all.filter((d) => jan.includes(d)),
     near = nyt.length ? nyt : all,
     op = (k, tab) => openWin({ t: "tema", k, c, tab }),
     g = M.g;
@@ -432,7 +443,7 @@ function deskDraw() {
         "section",
         { class: "dkc" },
         el("h3", {}, bY("Penger fra staten i {Y}")),
-        g[0] != null ? el("p", { class: "big" }, nf(g[0] / 1000, g[0] < 1e5 ? 1 : 0) + " mill. kr") : el("p", {}, "Ikke i dataene."),
+        g[0] != null ? el("p", { class: "big" }, grantKr(g)) : el("p", {}, "Ikke i dataene."),
         g[0] != null
           ? el(
               "ul",
@@ -442,7 +453,7 @@ function deskDraw() {
                 "li",
                 {},
                 "Endret fra regjeringens forslag i oktober: ",
-                el("b", {}, g[1] == null ? "ikke oppgitt" : g[1] ? (g[1] > 0 ? "+" : "−") + krn(Math.abs(g[1]) * 1000) : "nei"),
+                el("b", {}, grantChange(g)),
               ),
               M.rb == null || !rbOn()
                 ? null // the register was not read: nothing is said

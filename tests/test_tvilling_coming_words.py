@@ -62,6 +62,15 @@ def test_a_repeal_of_more_or_of_another_part_never_says_that_the_whole_act_goes(
     assert not [word for word in said if "Loven" in word or word == "Oppheves"]
 
 
+def test_an_end_of_sections_names_what_ends_and_only_a_headers_end_is_bare():
+    """Real rows: § 1 of forskrift:2026-07-09-1544 and §§ 3 and 4 of forskrift:2006-07-06-883 end. A header that gives a last day names no part."""
+    assert _comes([["ends"]] * 3, [[["§ 1", None]], [["§ 3", None], ["§ 4", None]], []]) == [
+        "§ 1 slutter å gjelde",
+        "Paragrafer slutter å gjelde",
+        "Slutter å gjelde",
+    ]
+
+
 def test_the_list_and_the_window_of_a_law_use_these_words():
     assert "comes(c[3], c[6])," in (SRC / "flater.js").read_text("utf-8")
     window = (SRC / "vindu-innhold.js").read_text("utf-8")

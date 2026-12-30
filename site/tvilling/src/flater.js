@@ -141,16 +141,22 @@ const COMES = {
   ends: "Slutter å gjelde",
   amending_act: "Endrer andre lover eller forskrifter",
 };
-/* A row is named by its law, so a repeal says what goes: «Oppheves» alone would read as the whole law. The row's data does not tell that the whole act
-   goes, so that is never said. */
-const goes = (parts) => {
-  if (!parts?.length) return "Noe oppheves";
-  if (parts.every((p) => p[0].startsWith("§"))) return parts.length === 1 ? parts[0][0] + " oppheves" : "Paragrafer oppheves";
-  return parts.length === 1 ? "En del oppheves" : "Deler oppheves";
+/* A row is named by its law, so a repeal or an end says what goes: the bare words would read as the whole law. The data of a repeal never tells that
+   the whole act goes, so that is not said. An end that names no part is the document's own last day, from its header. */
+const which = (parts, [one, sections, part, more, none]) => {
+  if (!parts?.length) return none;
+  if (parts.every((p) => p[0].startsWith("§"))) return parts.length === 1 ? parts[0][0] + one : sections;
+  return parts.length === 1 ? part : more;
 };
+const goes = (parts) => which(parts, [" oppheves", "Paragrafer oppheves", "En del oppheves", "Deler oppheves", "Noe oppheves"]);
+const stops = (parts) =>
+  which(parts, [" slutter å gjelde", "Paragrafer slutter å gjelde", "En del slutter å gjelde", "Deler slutter å gjelde", "Slutter å gjelde"]);
 /* A row has every kind its parts have. With more than one, no single word is true of all of it, and a repeal of a part is still said. */
 const comes = (kinds, parts) => {
-  if (kinds.length === 1) return kinds[0] === "repeal" ? goes(parts) : COMES[kinds[0]] || "Vedtatt endring";
+  if (kinds.length === 1) {
+    if (kinds[0] === "repeal") return goes(parts);
+    return kinds[0] === "ends" ? stops(parts) : COMES[kinds[0]] || "Vedtatt endring";
+  }
   return kinds.includes("repeal") ? "Vedtatt endring, noe oppheves" : "Vedtatt endring";
 };
 function surfaces() {
