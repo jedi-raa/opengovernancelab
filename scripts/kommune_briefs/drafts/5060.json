@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "council",
  "written_on": "2026-12-30",
  "generated_by": {
@@ -8,7 +8,7 @@
  },
  "headline": {
   "kind": "analyse",
-  "text": "Budsjettet for 2027 går opp med fond. Uten omstilling kan pengene ta slutt tidlig i 2029.",
+  "text": "2027 går opp med fond. Uten omstilling er ledige penger borte i 2029, mener kommunedirektøren.",
   "facts": [
    "nr-fond",
    "nr-2029"
@@ -33,7 +33,7 @@
   },
   {
    "kind": "fakta",
-   "text": "Fondet var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, var {key:net_operating_result:2025} prosent. Landet hadde {land:net_operating_result:2025}.",
+   "text": "Fondet var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, var {key:net_operating_result:2025} prosent, mot {land:net_operating_result:2025}.",
    "facts": [
     "key:free_reserve:2025",
     "land:free_reserve:2025",
@@ -43,18 +43,17 @@
   },
   {
    "kind": "analyse",
-   "text": "Tre valg venter: hvor omstillingen skal tas fra 2028, hva helsebyggene skal brukes til, og hvilken skole som skal rustes opp først.",
+   "text": "Tre valg venter: hvor omstillingen skal tas fra 2028, hva helsebyggene skal brukes til, og når Nærøysundet skole skal rustes opp.",
    "facts": [
     "nr-omstilling",
     "nr-helsebygg",
-    "nr-naroysundet",
-    "nr-rorvik"
+    "nr-naroysundet"
    ]
   }
  ],
  "changes": [
   {
-   "title": "Omstillingen skal gi penger fra 2028",
+   "title": "Omstillingen er lagt inn i planen fra 2028",
    "when": "2028 til 2030",
    "status": "vedtatt",
    "until": null,
@@ -91,7 +90,7 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Fondet dekker inntekten som falt bort. Nye takster kan endre regningen for mange i 2028, også om satsen står stille.",
+    "text": "Fondet dekker inntekten som falt bort. Nye takster kan endre regningen i 2028, også om satsen står stille.",
     "facts": [
      "nr-eskatt",
      "nr-takst"
@@ -113,10 +112,33 @@
    },
    "here": {
     "kind": "analyse",
-    "text": "Kommunestyret vil ha en gjennomgang av hvordan NAV og Mangfolds- og kvalifiseringssenteret virker sammen, innen 1. juli 2027.",
+    "text": "Hele tilskuddet er lagt inn i den vanlige driften. Når det faller, må annet dekke gapet.",
     "facts": [
-     "nr-nav",
+     "nr-integr-drift",
      "nr-integrering"
+    ]
+   }
+  },
+  {
+   "title": "Stor oppgradering av renseanlegget på Finne",
+   "when": "2029 og 2030",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Investeringsplanen har store beløp til renseanlegget på Finne i 2029 og 2030. Renter og avdrag på vann og avløp skal dekkes av gebyrene.",
+    "facts": [
+     "nr-finne",
+     "nr-selvkost"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Andelen innbyggere på anlegg der rensekravet er oppfylt, var lavere enn i landet i 2025. Gebyrene kan øke.",
+    "facts": [
+     "rens",
+     "nr-finne",
+     "nr-selvkost"
     ]
    }
   }
@@ -125,7 +147,7 @@
   {
    "title": "Havbrukspengene går til drift, mens gjelden er høyere enn i landet",
    "kind": "analyse",
-   "text": "Kommunens egne regler sier at havbrukspengene skal betale ned gjeld og investeringer. Kommunedirektøren skriver at reglene ikke kan følges i planperioden, på grunn av det høye driftsnivået. SSB viser en netto lånegjeld på {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet.",
+   "text": "Kommunens egne regler sier at havbrukspengene skal betale ned gjeld og investeringer til gjelden er lav nok. Kommunedirektøren skriver at reglene ikke kan følges i planperioden, på grunn av det høye driftsnivået. SSB viser en netto lånegjeld på {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet.",
    "facts": [
     "nr-havbruk",
     "nr-havbruk-brudd",
@@ -134,25 +156,23 @@
    ]
   },
   {
-   "title": "Flere på første trinn nå, færre elever på sikt",
+   "title": "Planen regner med flere innbyggere, SSB venter færre",
    "kind": "analyse",
-   "text": "På Kolvereid skole blir første trinn omtrent dobbelt så stort fra august 2027. SSB venter likevel at tallet på barn fra 6 til 15 år går fra {pop:6-15:2026} i 2026 til {pop:6-15:2040} i 2040. Planen har store beløp til Rørvik skole i 2028 og 2029. Størrelsen bør passe til begge deler.",
+   "text": "Kommunestyret har lagt en årlig vekst i folketallet inn i økonomiplanen, og økt inntektene etter det. SSB venter at tallet på innbyggere går fra {pop:all:2026} i 2026 til {pop:all:2030} i 2030. Blir det som SSB venter, mangler planen inntekter den har regnet med.",
    "facts": [
-    "nr-kolvereid",
-    "pop:6-15:2026",
-    "pop:6-15:2040",
-    "nr-rorvik"
+    "nr-vekst",
+    "pop:all:2026",
+    "pop:all:2030"
    ]
   },
   {
    "title": "To sykehjem, og færre voksne for hver eldre",
    "kind": "analyse",
-   "text": "Kommunedirektøren skriver at to sykehjem ikke gir gunstig drift eller god bruk av de ansatte. I 2026 er det {per80:2026} innbyggere fra 19 til 66 år for hver på 80 år og eldre. SSB venter {per80:2040} i 2040. Kommunestyret vil samtidig vite hva eldre utenfor sentrene kan vente av hjelp hjemme.",
+   "text": "Kommunedirektøren skriver at to sykehjem ikke gir gunstig drift eller god bruk av de ansatte, men at driften må utvikles ut fra de to. I 2026 er det {per80:2026} innbyggere fra 19 til 66 år for hver på 80 år og eldre. SSB venter {per80:2040} i 2040.",
    "facts": [
     "nr-sykehjem",
     "per80:2026",
-    "per80:2040",
-    "nr-hjemme"
+    "per80:2040"
    ]
   }
  ],
@@ -173,7 +193,7 @@
      "field": "Organisering",
      "title": "Slå sammen tjenester som fortsatt drives som i to kommuner",
      "gives": "Kan gi større fagmiljøer og mindre dobbeltarbeid.",
-     "costs": "Noen får lengre vei, og ansatte må bytte arbeidssted.",
+     "costs": "Noen kan få lengre vei, og ansatte kan måtte bytte arbeidssted.",
      "facts": [
       "nr-tokommuner"
      ]
@@ -205,10 +225,9 @@
    "when": "Når kartleggingen er ferdig",
    "why": {
     "kind": "analyse",
-    "text": "I 2027 skal kommunen kartlegge helsebyggene, med mulig ombygging og nybygg fram mot 2030. Kommunestyret vil også ha vurdert hjemmetjenestene.",
+    "text": "I 2027 skal et prosjekt kartlegge helsebyggene og vurdere ombygging og nybygg fram mot 2030.",
     "facts": [
-     "nr-helsebygg",
-     "nr-hjemme"
+     "nr-helsebygg"
     ]
    },
    "options": [
@@ -216,7 +235,7 @@
      "field": "Bygg",
      "title": "Regn på å samle mer av døgnomsorgen i ett hus",
      "gives": "Kan gjøre vaktene lettere å fylle.",
-     "costs": "Pårørende kan få lengre vei, og ombygging krever lån.",
+     "costs": "Pårørende kan få lengre vei, og ombygging kan kreve lån.",
      "facts": [
       "nr-sykehjem",
       "nr-helsebygg"
@@ -231,26 +250,18 @@
       "nr-sykehjem",
       "nr-funksjon"
      ]
-    },
-    {
-     "field": "Bolig",
-     "title": "Bygg flere boliger som passer for eldre",
-     "gives": "Flere kan bo hjemme lenger.",
-     "costs": "Virker sent, og gjeld eller tomter må settes inn.",
-     "facts": [
-      "nr-bolig"
-     ]
     }
    ]
   },
   {
-   "title": "Hvilken skole skal rustes opp først?",
+   "title": "Når skal Nærøysundet skole rustes opp?",
    "when": "Mars 2027",
    "why": {
     "kind": "analyse",
-    "text": "Kommunestyret skal ha en sak om Nærøysundet skole i mars 2027. Samtidig har planen store beløp til Rørvik skole i 2028 og 2029.",
+    "text": "Kommunestyret vil ha en sak om skolen i mars 2027, og målet er å løse inngang og SFO før skolestart. I investeringsplanen står pengene til skolen i 2030, bortsett fra et lite beløp til brannvern i 2027. Rørvik skole har store beløp i 2028 og 2029.",
     "facts": [
      "nr-naroysundet",
+     "nr-naroysundet-2030",
      "nr-rorvik"
     ]
    },
@@ -259,16 +270,17 @@
      "field": "Bygg",
      "title": "Løs inngang og SFO på Nærøysundet før skolestart",
      "gives": "Elevene kan få det bedre fra høsten 2027.",
-     "costs": "Noe kan måtte gjøres på nytt ved en større oppgradering.",
+     "costs": "Pengene må finnes i 2027, og noe kan måtte gjøres på nytt senere.",
      "facts": [
-      "nr-naroysundet"
+      "nr-naroysundet",
+      "nr-naroysundet-2030"
      ]
     },
     {
      "field": "Skole",
-     "title": "Avklar skolestrukturen før Rørvik skole tegnes",
-     "gives": "Kan gi et bygg som passer elevtallet.",
-     "costs": "Tar tid og skaper uro i bygdene.",
+     "title": "Avklar skolestrukturen før de store byggene bestemmes",
+     "gives": "Kan gi bygg som passer elevtallet.",
+     "costs": "Tar tid, og kan skape uro.",
      "facts": [
       "nr-struktur",
       "nr-rorvik"
@@ -279,8 +291,8 @@
  ],
  "unsure": [
   "Budsjettet oppgir to beløp for bruken av fondet i 2027: ett i teksten og et lavere i tabellen. Begge er over hundre millioner kroner.",
-  "Det meste av teksten er kommunedirektørens forslag fra 4. november 2026.",
-  "Vi har ikke funnet den endelige rapporten fra omstillingsprogrammet. Kommunens nettside omtaler et utkast fra sommeren 2026."
+  "Det meste av budsjettdokumentet er kommunedirektørens forslag fra 4. november 2026.",
+  "Vi har ikke funnet den endelige rapporten fra omstillingsprogrammet."
  ],
  "own_facts": {
   "nr-vedtak": {
@@ -378,14 +390,6 @@
     "Siste års reduksjon i bosetting av flyktninger gir en reduksjon i integreringstilskudd fra 2026 til 2027 på 11,6 mill. kroner, som fordrer rask omstilling og tilpasning av driftsnivå."
    ]
   },
-  "nr-nav": {
-   "source": "nr-budsjett",
-   "statement": "Kommunestyret ber om en gjennomgang av NAV og Mangfolds- og kvalifiseringssenteret innen 1. juli 2027.",
-   "quotes": [
-    "Kommunedirektøren bes gjennomgå ytelsene og oppfølgingen fra NAV og Mangfolds- og kvalifiseringssenteret (MAKS) og se dem i sammenheng.",
-    "Gjennomgangen legges fram for kommunestyret innen 1.juli 2027."
-   ]
-  },
   "nr-havbruk": {
    "source": "nr-budsjett",
    "statement": "Kommunens regler sier at havbrukspengene skal brukes til å betale ned gjeld og investeringer til gjelden er lav nok.",
@@ -401,13 +405,6 @@
     "I dette ligger blant annet bruk av produksjonsavgift fra havbruksfond og vindkraft inn i ordinær drift."
    ]
   },
-  "nr-kolvereid": {
-   "source": "nr-budsjett",
-   "statement": "Første trinn på Kolvereid skole blir omtrent dobbelt så stort fra 1. august 2027.",
-   "quotes": [
-    "På Kolvereid skole økes elevtallet med 40 elever fra 1. august 2027, der økningen i antall elever er fordelt på 1. trinn som øker med 100 % fra 30 til 61 elever, og 8. trinn som øker fra 58 til 67 elever."
-   ]
-  },
   "nr-rorvik": {
    "source": "nr-budsjett",
    "statement": "Investeringsplanen har store beløp til Rørvik skole i 2028 og 2029.",
@@ -418,16 +415,9 @@
   },
   "nr-sykehjem": {
    "source": "nr-budsjett",
-   "statement": "Kommunedirektøren skriver at drift av to sykehjem ikke gir gunstig drift og bruk av de ansatte.",
+   "statement": "Kommunedirektøren skriver at drift av to sykehjem ikke gir gunstig drift og bruk av de ansatte, og at driften må utvikles med utgangspunkt i de to.",
    "quotes": [
-    "Det at vi fortsatt drifter to sykehjem gir ingen gunstig drift og utnyttelse av personalressursene."
-   ]
-  },
-  "nr-hjemme": {
-   "source": "nr-budsjett",
-   "statement": "Kommunestyret vil ha utredet et realistisk nivå for hjemmetjenester, også for eldre utenfor sentrene.",
-   "quotes": [
-    "Prosjektet bør derfor utrede et realistisk nivå for hjemmebaserte tjenester, også for eldre som bor utenfor kommunens sentra og ønsker å bli boende i sitt nærmiljø. Det må avklares hvilke tjenester hjemmeboende eldre kan forvente i framtiden."
+    "Det at vi fortsatt drifter to sykehjem gir ingen gunstig drift og utnyttelse av personalressursene. Det betyr at man innenfor helse må utvikle driften optimalt med utgangspunkt i dagens to institusjoner."
    ]
   },
   "nr-helsebygg": {
@@ -442,13 +432,6 @@
    "statement": "Kommunestyret vil at delingen av oppgaver mellom Nærøy bo- og behandlingssenter og Rørvik sykestue blir evaluert.",
    "quotes": [
     "Prosjektet bør også evaluere erfaringene med funksjonsdelingen mellom NBBS og Rørvik sykestue"
-   ]
-  },
-  "nr-bolig": {
-   "source": "nr-budsjett",
-   "statement": "Kommunestyret vil vurdere mulighetene for å bygge boliger for eldre.",
-   "quotes": [
-    "21. Mulighetene for å bygge boliger for eldre vurderes i lys av enigheten om statsbudsjettet."
    ]
   },
   "nr-tokommuner": {
@@ -474,7 +457,7 @@
   },
   "nr-naroysundet": {
    "source": "nr-budsjett",
-   "statement": "Kommunestyret vil ha en sak om oppgradering av Nærøysundet skole i mars 2027, med inngang og SFO løst før skolestart 2027.",
+   "statement": "Kommunestyret vil ha en sak om oppgradering av Nærøysundet skole i mars 2027. Målet er å løse inngang og SFO før skolestart 2027.",
    "quotes": [
     "6. Kommunestyret ber kommunedirektøren legge frem en sak vedrørende oppgradering av Nærøysundet skole i kommunestyrets møte i mars 2027.",
     "Målet er å få løst utfordringene rundt SFO og Inngangsparti før skolestart 2027-2028"
@@ -485,6 +468,44 @@
    "statement": "Kommunedirektøren nevner skolestruktur som en endring som krever tid og politiske vedtak.",
    "quotes": [
     "Noen strukturelle endringer lar seg gjennomføre raskt, mens andre krever tid og politiske vedtak, som eksempelvis skolestruktur mm."
+   ]
+  },
+  "nr-integr-drift": {
+   "source": "nr-budsjett",
+   "statement": "Hele integreringstilskuddet er lagt inn i den vanlige driften.",
+   "quotes": [
+    "Det er også lagt til grunn at det totale integreringstilskuddet som kommunen mottar det enkelte år går med i ordinær drift."
+   ]
+  },
+  "nr-finne": {
+   "source": "nr-budsjett",
+   "statement": "Investeringsplanen har store beløp til oppgradering av renseanlegget på Finne i 2029 og 2030.",
+   "quotes": [
+    "Selvfinansierende prosjekt 2025 2026 2027 2028 Budsjett 2029 2030",
+    "Oppgradering renseanlegg Finne 2 000 000 75 000 000 75 000 000"
+   ]
+  },
+  "nr-selvkost": {
+   "source": "nr-budsjett",
+   "statement": "Kommunens finanskostnader til vann, avløp og renovasjon skal dekkes av gebyrer.",
+   "quotes": [
+    "Kommunens finanskostnader innen VAR- området (vann, avløp og renovasjon), skal dekkes av gebyrer til innbyggerne etter prinsippet om selvkost."
+   ]
+  },
+  "nr-vekst": {
+   "source": "nr-budsjett",
+   "statement": "Kommunestyret satte en årlig vekst i folketallet som forutsetning i planen, og økte inntektene etter det.",
+   "quotes": [
+    "1. Kommunestyret har en ambisjon om en årlig vekst i folketallet i økonomiplanperioden på 66 innbyggere pr. år. Dette settes som forutsetning i økonomiplanperioden og inntektene økes med kr. 95 000.- pr. økte innbygger pr. år."
+   ]
+  },
+  "nr-naroysundet-2030": {
+   "source": "nr-budsjett",
+   "statement": "Investeringsplanen har et beløp til Nærøysundet skole i 2030, og i 2027 et lite beløp til brannvern.",
+   "quotes": [
+    "sasjon Regnskap 2025 Budsjett 2026 Budsjett 2027 2028 2029 2030",
+    "Nærøysundet skole 2 000 000",
+    "Nærøysundet skole (oppgradering brann- vern) 250 000"
    ]
   }
  },

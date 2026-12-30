@@ -1,5 +1,5 @@
 {
- "state": "unread",
+ "state": "judged",
  "rests_on": "proposal",
  "council_unread": {
   "read": "formannskapets innstilling til budsjett for 2027",
@@ -124,11 +124,12 @@
   {
    "title": "Kommunen låner mer og nærmer seg sine egne grenser",
    "kind": "analyse",
-   "text": "Netto lånegjeld var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet. Kommunen skriver at helsetunet og ny barnehage gir mer gjeld og høyere renter og avdrag. Den holder seg innenfor sine egne grenser, men avstanden blir mindre.",
+   "text": "Netto lånegjeld var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet. Kommunen skriver at helsetunet og ny barnehage gir mer gjeld og høyere renter og avdrag. Den holder egne grenser for gjeld og finansutgifter, men avstanden blir mindre. Driftsresultatet er under kommunens egen regel i hele planperioden.",
    "facts": [
     "key:net_loan_debt:2025",
     "land:net_loan_debt:2025",
-    "r-gjeld"
+    "r-gjeld",
+    "r-regel"
    ]
   },
   {
@@ -153,11 +154,12 @@
    ]
   },
   {
-   "title": "Reservevann mangler, og mye vann lekker ut",
+   "title": "Reservevannet er ikke godkjent, og mye vann lekker ut",
    "kind": "analyse",
    "text": "Mattilsynet har pålagt kommunen å ha en plan for vann når den vanlige forsyningen svikter. Kommunen skriver at det kan kreve ganske store investeringer. Samtidig er andelen vann som lekker ut, høyere enn i landet.",
    "facts": [
     "r-vann",
+    "r-reserve",
     "lekk"
    ]
   }
@@ -186,22 +188,22 @@
     },
     {
      "field": "Teknologi",
-     "title": "Ta med digitalt tilsyn og alarmer i planen for boligene",
+     "title": "Bruk digitalt tilsyn i de nye boligene, slik dere gjør på sykehjemmet",
      "gives": "Kan gi færre faste runder om natten.",
      "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
      "facts": [
-      "r-teknologi",
+      "r-tilsyn",
       "r-hdo"
      ]
     },
     {
      "field": "Økonomi",
-     "title": "Flytt penger fra oppvekst når barnetallet går ned",
-     "gives": "Kan gi flere hender der tallet på eldre er ventet å øke.",
+     "title": "Flytt penger fra oppvekst hvis barnetallet går ned",
+     "gives": "Kan gi flere hender i omsorgen.",
      "costs": "Barnehage og skole får mindre. Forslaget sier at gevinster der skal bli i sektoren.",
      "facts": [
       "r-oppvekst",
-      "pop:80+:2030",
+      "pop:1-5:2026",
       "pop:1-5:2040"
      ]
     }
@@ -212,7 +214,7 @@
    "when": "Før forprosjektet i 2028",
    "why": {
     "kind": "analyse",
-    "text": "Kommunen skriver at det er krevende å bruke ressursene godt med tre barnehager og synkende barnetall. Forprosjektet er satt til 2028 og 2029.",
+    "text": "Kommunen skriver at det er mer krevende å bruke ressursene godt med tre barnehager og synkende barnetall. Forprosjektet er satt til 2028 og 2029.",
     "facts": [
      "r-trebhg",
      "r-bhg-penger"
@@ -241,7 +243,7 @@
      "field": "Samfunn",
      "title": "Gå ned til to når barnetallet tilsier det",
      "gives": "Kan gi større barnegrupper og færre bygg.",
-     "costs": "Noen får lengre vei, og ei grend kan miste en møteplass.",
+     "costs": "Noen kan få lengre vei, og ei grend kan miste en møteplass.",
      "facts": [
       "r-trebhg",
       "pop:1-5:2040"
@@ -266,7 +268,7 @@
      "field": "Samarbeid",
      "title": "Svar at flere tjenester kan deles uten sammenslåing",
      "gives": "Kan bygge på legevakten dere har sammen med Orkland og andre.",
-     "costs": "Dere styrer mindre alene, og avtalene må følges opp.",
+     "costs": "Dere styrer mindre alene. Utvalget vil dessuten flytte legevakten til spesialisthelsetjenesten.",
      "facts": [
       "r-legevakt",
       "nou12"
@@ -298,7 +300,7 @@
  "unsure": [
   "Kommunestyret skulle vedta budsjettet 10. desember 2026. Vi har ikke funnet vedtaket på kommunens sider, og møtepapirene ligger i en portal vi ikke leser.",
   "Rammetilskuddet i forslaget bygger på regjeringens forslag til statsbudsjett. Stortinget vedtok statsbudsjettet etterpå.",
-  "Inntekten fra konsesjonskraft svinger med prisen. Prognosen for 2027 er ikke ført videre til årene etter."
+  "Inntekten fra konsesjonskraft er usikker etter 2027."
  ],
  "own_facts": {
   "r-innstilling": {
@@ -352,14 +354,6 @@
     "Drifta skal løses innenfor dagens økonomiske ramme, og det innebærer at vi må endre organisering for å bemanne opp HDO-boliger og ta ned bemanning i andre avdelinger."
    ]
   },
-  "r-teknologi": {
-   "source": "ri-helse",
-   "statement": "Kommunen vil lage en plan for velferdsteknologi i 2027. Digitalt tilsyn og trygghetsalarmer er blant det som kan tas med.",
-   "quotes": [
-    "Vi vil i løpet av perioden utarbeide en plan med konkrete mål og tiltak for videre innføring og bruk av velferdsteknologi i Rindal kommune.",
-    "Aktuell teknologi som omtales i planen kan blant annet være:  Trygghetsalarmer Elektronisk medisineringsstøtte Digitale tilsyn GPS-sporing"
-   ]
-  },
   "r-takst": {
    "source": "ri-sam",
    "statement": "Eiendommene takseres på nytt i 2027, og nye takster gjelder fra 2028.",
@@ -391,7 +385,7 @@
   },
   "r-gjeld": {
    "source": "ri-okon",
-   "statement": "Helsetunet og ny barnehage gir økt gjeld og høyere renter og avdrag. Kommunen er innenfor egne grenser, men avstanden blir mindre.",
+   "statement": "Helsetunet og ny barnehage gir økt gjeld og høyere renter og avdrag. Kommunen er innenfor egne grenser for gjeld og finansutgifter, men avstanden blir mindre.",
    "quotes": [
     "Investeringene i Rindal helsetun og ny barnehage gir økt lånegjeld og høyere rente- og avdragsutgifter. Kommunen holder seg innenfor handlingsreglene for lånegjeld og finansutgifter, men avstanden til grensene reduseres."
    ]
@@ -407,7 +401,7 @@
   },
   "r-trebhg": {
    "source": "ri-bhg",
-   "statement": "Kommunen skriver at det er krevende å bruke ressursene godt nok med tre barnehager og synkende barnetall.",
+   "statement": "Kommunen skriver at det er mer krevende å bruke ressursene godt nok med tre barnehager og synkende barnetall.",
    "quotes": [
     "Med tre barnehager og synkende barnetall er det mer krevende å få utnyttet de totale ressursen vi har på barnehage på en god nok måte."
    ]
@@ -460,6 +454,27 @@
    "statement": "Kommunedirektøren starter et arbeid om hvordan kommunen kan møte de neste ti årene, kalt Rindal 2036.",
    "quotes": [
     "Kommunedirektøren starter et analysearbeid for å se på hvordan kommunen kan møte utfordringene de neste ti årene"
+   ]
+  },
+  "r-regel": {
+   "source": "ri-okon",
+   "statement": "Netto driftsresultat ligger under kommunens egen handlingsregel i hele planperioden.",
+   "quotes": [
+    "Økonomiplanen er formelt i balanse, men netto driftsresultat er negativt i hele planperioden og ligger under kommunens vedtatte handlingsregel."
+   ]
+  },
+  "r-reserve": {
+   "source": "ri-vann",
+   "statement": "Kommunen har Grønlivatnet som reservekilde, men arbeider for å få reservevannkilden godkjent.",
+   "quotes": [
+    "Vi har nå Grønlivatnet som alternativ drikkevannskilde, og det er tenkt brukt klor for desinfeksjon av vannet. For å få oversikt over hva som skal til for å få reservevannkilden godkjent, planlegges det i første omgang å kartlegge vannkvaliteten på aktuelle vannkilder."
+   ]
+  },
+  "r-tilsyn": {
+   "source": "ri-helse",
+   "statement": "Kommunen har innført digitalt tilsyn på sykehjemmet og i omsorgsboliger.",
+   "quotes": [
+    "Vi har innført digitale tilsyn for pasienter på sykehjemmet og i HDO-boliger."
    ]
   }
  },

@@ -1,0 +1,504 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "kommunedirektørens forslag til handlings- og økonomiplan for 2027–2030",
+  "dated": "2026-11-04"
+ },
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Ibestad kutter årsverk fordi pengene fra havbruk er blitt færre.",
+  "facts": [
+   "x-kutt"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret skulle vedta økonomiplanen 17. desember 2026. Vi har ikke kunnet lese vedtaket. Teksten bygger på kommunedirektørens forslag.",
+   "facts": [
+    "x-behandling"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Kuttet i årsverk er vedtatt fra før, i september 2026. Med det går forslaget i null i 2027. Den forrige planen regnet med et stort minus.",
+   "facts": [
+    "x-kutt",
+    "x-null"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Men det er lite å falle tilbake på. Planen viser et disposisjonsfond på null i 2027. Det er kommunens sparepenger. Uteblir inntektene fra havbruk, kan det bli nødvendig å kutte mer.",
+   "facts": [
+    "x-fond",
+    "x-usikker"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Færre ansatte i skole og omsorg",
+   "when": "2027",
+   "status": "vedtatt",
+   "until": "2028-01-01",
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret vedtok kuttet i september 2026. Planen tar mest fra Ibestad skole i 2027. Også omsorgstjenestene får færre årsverk.",
+    "facts": [
+     "x-kutt",
+     "x-kuttskole",
+     "x-kuttomsorg"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunen skriver samtidig at det er en utfordring å få tak i og beholde fagfolk i helsetjenestene.",
+    "facts": [
+     "x-rekrutt"
+    ]
+   }
+  },
+  {
+   "title": "Langt færre barn i barnehagene",
+   "when": "De neste to årene",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen venter at mange barn går ut av barnehagen i løpet av to år, og at få nye kommer til. De senere kuttene i planen er i hovedsak i barnehagene.",
+    "facts": [
+     "x-barnkutt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "I dag er barna fordelt på to avdelinger, ved oppvekstsenteret og på Ånstad. Kommunedirektøren foreslo også å avvikle det gratis barnehageåret for tilflyttere.",
+    "facts": [
+     "x-tobhg",
+     "x-gratis"
+    ]
+   }
+  },
+  {
+   "title": "Ny brannstasjon gir mer lån",
+   "when": "2027",
+   "status": "foreslått",
+   "until": "2028-01-01",
+   "fact": {
+    "kind": "fakta",
+    "text": "Den nye brannstasjonen er den klart største investeringen i planen. Kommunedirektøren foreslo å låne til investeringene i 2027.",
+    "facts": [
+     "x-brann",
+     "x-laan"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Lånegjelden er langt over kommunens eget tak fra før. Etter 2027 er det satt av lite til nye investeringer.",
+    "facts": [
+     "x-gjeld",
+     "x-brann"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Økonomien svinger annethvert år",
+   "kind": "analyse",
+   "text": "Planen har klart pluss i 2028 og 2030, men nesten ikke noe i 2027 og 2029. Kommunen har brukt sparepenger i oddetallsårene. SSB viser et fond på {key:free_reserve:2025} prosent av inntektene i 2025, ned fra {key:free_reserve:2024} året før.",
+   "facts": [
+    "x-resultat",
+    "x-annethvert",
+    "key:free_reserve:2025",
+    "key:free_reserve:2024"
+   ]
+  },
+  {
+   "title": "Gjelden tar mer av pengene enn i landet",
+   "kind": "analyse",
+   "text": "Netto renter var {key:net_interest:2025} prosent av inntektene i 2025, mot {land:net_interest:2025} i landet. Lånegjelden var {key:net_loan_debt:2025} prosent, mot {land:net_loan_debt:2025} i landet. Kommunen venter å ligge over sitt eget tak i lang tid.",
+   "facts": [
+    "key:net_interest:2025",
+    "land:net_interest:2025",
+    "key:net_loan_debt:2025",
+    "land:net_loan_debt:2025",
+    "x-gjeld"
+   ]
+  },
+  {
+   "title": "Flere eldre samtidig som omsorgen får færre årsverk",
+   "kind": "analyse",
+   "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i 2026. Tallet på innbyggere fra 19 til 66 år er ventet å falle fra {pop:19-66:2026} til {pop:19-66:2030}. Planen kutter årsverk i flere omsorgstjenester i 2027.",
+   "facts": [
+    "pop:80+:2030",
+    "pop:80+:2026",
+    "pop:19-66:2026",
+    "pop:19-66:2030",
+    "x-kuttomsorg"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva gjør dere hvis havbrukspengene uteblir?",
+   "when": "Tidlig i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen skriver at fondet er brukt opp hvis auksjonsinntektene uteblir helt i 2026. Da har den lite å møte et nytt dårlig år med.",
+    "facts": [
+     "x-tomt",
+     "x-fond"
+    ]
+   },
+   "options": [
+    {
+     "field": "Styring",
+     "title": "Vedta nå hva som skal kuttes hvis pengene ikke kommer",
+     "gives": "Ansatte og innbyggere vet hva som kan skje.",
+     "costs": "Det kan skape uro om tilbud som kanskje blir værende.",
+     "facts": [
+      "x-usikker",
+      "x-tomt"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Bruk pengene til sparing og nedbetaling, ikke til fast drift",
+     "gives": "Dårlige år kan gi mindre kutt.",
+     "costs": "Driften må klare seg med mindre, også i gode år.",
+     "facts": [
+      "x-annethvert",
+      "x-gjeld"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Del opp eller utsett investeringer som ikke haster",
+     "gives": "Kan gi lavere renter og avdrag.",
+     "costs": "Behovet blir stående, og prisen kan stige.",
+     "facts": [
+      "x-brann",
+      "x-gjeld"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal omsorgen klare seg med færre folk?",
+   "when": "Når organiseringen gjennomgås i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen vil se på hele organiseringen i 2027. En større andel på 80 år og eldre bruker hjemmetjenester enn i landet, og tallet på eldre er ventet å øke.",
+    "facts": [
+     "x-org",
+     "hjemme",
+     "pop:80+:2030",
+     "pop:80+:2026"
+    ]
+   },
+   "options": [
+    {
+     "field": "Samarbeid",
+     "title": "Avklar samarbeidet om helsestasjon og psykisk helse",
+     "gives": "Fagfolk kan deles med naboene.",
+     "costs": "Noen kan få lengre vei til hjelpen.",
+     "facts": [
+      "x-uavklart"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Bruk digitalt tilsyn hos flere, og sett av en ansatt til å følge det opp",
+     "gives": "Kan gi færre faste turer om natten.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "x-tekno",
+      "x-teknofolk"
+     ]
+    },
+    {
+     "field": "Kompetanse",
+     "title": "Flytt oppgaver som ikke krever helsefag, til andre ansatte",
+     "gives": "Fagfolkene kan få mer tid til dem som er syke.",
+     "costs": "Det krever opplæring og klare grenser for hvem som gjør hva.",
+     "facts": [
+      "x-rekrutt",
+      "x-kuttomsorg"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Et utvalg mener at små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse- og omsorgstjenestene. Ibestad har {pop:all:2026} innbyggere, og har allerede legetjeneste og legevakt sammen med andre kommuner.",
+    "facts": [
+     "nou12",
+     "nou-frist",
+     "pop:all:2026",
+     "x-felles"
+    ]
+   },
+   "options": [
+    {
+     "field": "Organisering",
+     "title": "Be om å få utredet sammenslåing med naboer",
+     "gives": "Kan gi større fagmiljøer.",
+     "costs": "Avstanden til dem som bestemmer, kan bli større.",
+     "facts": [
+      "nou12"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Svar at samarbeid kan løse mer, og vis til legetjenesten",
+     "gives": "Kommunen består, og fagfolk kan deles.",
+     "costs": "Hver avtale må følges opp, og dere styrer mindre selv.",
+     "facts": [
+      "nou12",
+      "x-felles"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Møteprotokollen fra kommunestyret 17. desember 2026 er lagt ut som bilder uten tekst. Vi har ikke kunnet lese den, og vedtaket kan avvike fra forslaget.",
+  "Formannskapets protokoll fra 3. desember 2026 er også lagt ut som bilder. Vi vet ikke om formannskapet endret forslaget.",
+  "Forslaget er fra før Stortingets vedtak om statsbudsjettet. Etter vedtaket ble rammetilskuddet noe høyere.",
+  "Vi vet ikke hvor mye kommunen til slutt fikk fra havbruk i 2026."
+ ],
+ "own_facts": {
+  "x-behandling": {
+   "source": "i-side",
+   "statement": "Kommunestyret skulle vedta økonomiplanen 17. desember 2026.",
+   "quotes": [
+    "Kommunestyret skal gjøre sitt endelige vedtak av økonomiplanen den 17. desember 2026."
+   ]
+  },
+  "x-kutt": {
+   "source": "i-forord",
+   "statement": "Kommunestyret vedtok i september 2026 å kutte årsverk. Kommunen begrunner det med at inntektene fra Havbruksfondet er blitt mye lavere.",
+   "quotes": [
+    "Etter den betydelige reduksjonen i inntekter fra havbruksfondet har kommunen vært nødt til å gjennomføre omfattende tiltak for å tilpasse driften til et lavere inntektsnivå.",
+    "I september 2026 vedtok kommunestyret et nedtrekk på 12,24 årsverk, og arbeidet med å utvikle bærekraftige tjenester fortsetter inn i planperioden."
+   ]
+  },
+  "x-kuttskole": {
+   "source": "i-tiltak",
+   "statement": "Det største kuttet i 2027 er på Ibestad skole, med fem årsverk.",
+   "quotes": [
+    "Tjenesteområde | 2027 | 2028 | 2029 | 2030 |\nEnhet for bosetting og integrering | -1 | | | |\nEnhet for bo og oppfølging | -1,4 | | | |\nEnhet for hjemmetjenester | -0,5 | | | |\nEnhet for heldøgns helsetjenester | -2,14 | | | |\nIbestad skole | -5 | | | |\nBarnehagene i Ibestad | +1 (midlertidig frem til 30.6) | -1 | -1 | |\nEnhet for samfunn, næring og kultur | -1 | | | |\nStab/støtte | -0,2 | -0,3 | | |"
+   ]
+  },
+  "x-kuttomsorg": {
+   "source": "i-tiltak",
+   "statement": "Heldøgns helsetjenester, bo og oppfølging og hjemmetjenestene får også færre årsverk i 2027.",
+   "quotes": [
+    "Enhet for bo og oppfølging | -1,4",
+    "Enhet for hjemmetjenester | -0,5",
+    "Enhet for heldøgns helsetjenester | -2,14"
+   ]
+  },
+  "x-barnkutt": {
+   "source": "i-tiltak",
+   "statement": "Senere kutt i planen er i hovedsak i barnehagene. Kommunen venter at mange barn går ut av barnehagen i løpet av to år, og at få nye kommer til.",
+   "quotes": [
+    "Fremtidige nedtrekk i økonomiplan er i hovedsak innrettet mot barnehagene.",
+    "I løpet av de 2 neste årene vil 17 barn gå ut av barnehagen.",
+    "Dersom vi forutsetter et gjennomsnittlig nivå på antall barnefødsler på 3-5 barn per år, vil vi i løpet av de neste årene ha en barnegruppe på 15-25 barn totalt."
+   ]
+  },
+  "x-tobhg": {
+   "source": "i-oppvekst",
+   "statement": "Kommunen har to barnehageavdelinger, en ved Ibestad oppvekstsenter og en ved Ånstad.",
+   "quotes": [
+    "Ved Ibestad oppvekstsenter har vi i år en avdeling med inntil 21 barn i alderen 0-6 år. Ved Ånstad frilufts- og naturbarnehage har vi en avdeling med 18 barn i alderen 0-6 år."
+   ]
+  },
+  "x-gratis": {
+   "source": "i-sak",
+   "statement": "Kommunedirektøren foreslo å avvikle ordningen med ett år gratis barnehage for tilflyttere.",
+   "quotes": [
+    "Kommunestyret vedtar å avvikle ordningen med gratis barnehage i ett år for\ntilflyttere."
+   ]
+  },
+  "x-null": {
+   "source": "i-sak",
+   "statement": "Forslaget har et nullresultat i 2027. Den forrige planen regnet med et stort minus.",
+   "quotes": [
+    "I forrige økonomiplan var det for\n2027 beregnet et negativt netto driftsresultat på om lag 14 millioner kroner.",
+    "Det budsjetteres nå med et nullresultat for 2027."
+   ]
+  },
+  "x-usikker": {
+   "source": "i-sak",
+   "statement": "Kommunedirektøren skriver at den største usikkerheten er inntektene fra havbruk. Uteblir auksjonsinntektene, kan disposisjonsfondet bli brukt opp.",
+   "quotes": [
+    "Den største usikkerheten i planperioden er knyttet til kommunens inntekter fra\nhavbruksnæringen. Dersom auksjonsinntektene uteblir eller blir vesentlig lavere enn\nforutsatt, kan disposisjonsfondet bli betydelig redusert eller brukt opp."
+   ]
+  },
+  "x-tomt": {
+   "source": "i-finans",
+   "statement": "Kommunen skriver at disposisjonsfondet er brukt opp dersom auksjonsinntektene uteblir helt i 2026, slik den la til grunn i en økonomimelding samme år.",
+   "quotes": [
+    "Dersom auksjonsinntektene uteblir helt i 2026 slik det er lagt til grunn i økonomimelding 2-2026, vil disposisjonsfondet være brukt opp."
+   ]
+  },
+  "x-fond": {
+   "source": "i-utv",
+   "statement": "Planen viser et disposisjonsfond på null i 2027, og over kommunens eget mål i 2030.",
+   "quotes": [
+    "Indikatornavn | Målsetting | Økonomiplan 2027 | Økonomiplan 2030",
+    "Disposisjonsfond i % av brutto driftsinntekter | 8,0 % | 0,0 % | 9,5 %"
+   ]
+  },
+  "x-annethvert": {
+   "source": "i-utv",
+   "statement": "Kommunen har i flere år brukt av disposisjonsfondet i oddetallsår, fordi Havbruksfondet betaler ut mindre da. Den venter nå lavere inntekter også i partallsår.",
+   "quotes": [
+    "Ibestad kommune har over flere år saldert med disposisjonsfond i oddetallsår på grunn av lavere utbetaling fra havbruksfondet disse årene. Nå ser det ut til at havbruksinntektene blir vesentlig redusert også i partallsår."
+   ]
+  },
+  "x-resultat": {
+   "source": "i-utv",
+   "statement": "Planen har et resultat nær null i 2027 og 2029, og et klart pluss i 2028 og 2030.",
+   "quotes": [
+    "| Budsjett 2026 | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Netto resultat i prosent av sum inntekter | 8,3 % | 0,0 % | 4,1 % | 0,5 % | 4,9 %"
+   ]
+  },
+  "x-gjeld": {
+   "source": "i-utv",
+   "statement": "Lånegjelden ligger langt over kommunens eget tak, og kommunen venter at den gjør det i lang tid.",
+   "quotes": [
+    "Netto lånegjeld i % av brutto driftsinntekter | 75,0 % | 154,9 % | 133,0 %",
+    "På måltallet for netto lånegjeld vil vi i lang tid fremover ligge langt over."
+   ]
+  },
+  "x-brann": {
+   "source": "i-inv",
+   "statement": "Ny brannstasjon er den klart største investeringen i planen, og pengene er satt av i 2027.",
+   "quotes": [
+    "Investeringsprosjekter | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030 | Sum 2027-30",
+    "Ny brannstasjon 26-27Lenke åpnes i Sprettoppvindu | 35 500 | 0 | 0 | 0 | 35 500",
+    "Sum INVESTERINGER | 41 100 | 2 950 | 3 100 | 1 200 | 48 350"
+   ]
+  },
+  "x-laan": {
+   "source": "i-sak",
+   "statement": "Kommunedirektøren foreslo å låne til investeringene i 2027.",
+   "quotes": [
+    "kr 32 610 000 til finansiering av investeringer i varige driftsmidler."
+   ]
+  },
+  "x-org": {
+   "source": "i-forord",
+   "statement": "Kommunen vil gå gjennom hvordan den er organisert i 2027.",
+   "quotes": [
+    "Det kommende året skal vi se på hvordan vi organiserer kommunen og om dagens organisasjonsstruktur er den mest hensiktsmessige for framtidens behov."
+   ]
+  },
+  "x-rekrutt": {
+   "source": "i-helse",
+   "statement": "Kommunen skriver at det fortsatt er en sentral utfordring i helsetjenestene å få tak i og beholde fagfolk.",
+   "quotes": [
+    "Rekruttering og det å beholde kvalifisert arbeidskraft er fortsatt en sentral utfordring, samtidig som tjenestene må tilpasses den enkeltes behov og sikre riktig hjelp på riktig nivå og til riktig tid."
+   ]
+  },
+  "x-felles": {
+   "source": "i-helse",
+   "statement": "Legetjenesten og legevakten drives sammen med andre kommuner. Kommunen skriver at den ikke hadde klart dette alene.",
+   "quotes": [
+    "Uten den interkommunale organiseringen ville Ibestad kommune ikke ha klart å drifte verken legetjeneste eller legevakt i egen regi, verken faglig eller økonomisk."
+   ]
+  },
+  "x-uavklart": {
+   "source": "i-helse",
+   "statement": "Kommunen begynte i 2024 å vurdere samarbeid med andre kommuner om helsestasjon og psykisk helse. Det er ikke avklart.",
+   "quotes": [
+    "I 2024 ble det igangsatt en prosess for å vurdere interkommunalt samarbeid innenfor helsestasjon og psykisk helsetjeneste, dette er fortsatt ikke avklart."
+   ]
+  },
+  "x-tekno": {
+   "source": "i-tiltak",
+   "statement": "Helse og omsorg har tatt i bruk digitalt tilsyn, GPS og døralarmer.",
+   "quotes": [
+    "Helse og omsorgssektoren vår har allerede tatt i bruk digitale tilsyn/nattugler, GPS og døralarmer."
+   ]
+  },
+  "x-teknofolk": {
+   "source": "i-helse",
+   "statement": "Kommunen skriver at velferdsteknologi krever folk som kan følge opp arbeidet i tillegg til sine vanlige oppgaver.",
+   "quotes": [
+    "Innføring og videreutvikling av slike løsninger er samtidig krevende, da det forutsetter tilgjengelige ressurspersoner som kan følge opp arbeidet i tillegg til sine ordinære arbeidsoppgaver."
+   ]
+  }
+ },
+ "own_sources": {
+  "i-side": {
+   "publisher": "Ibestad kommune",
+   "title": "Formannskapets innstilling til handlings- og økonomiplan 2027–2030, kunngjøring",
+   "url": "https://www.ibestad.kommune.no/kunngjoringer/kunngjoringer/2026-12-04-formannskapets-innstilling-til-handlings--og-okonomiplan-2027-2030",
+   "read_on": "2026-12-30"
+  },
+  "i-sak": {
+   "publisher": "Ibestad kommune",
+   "title": "Saksframlegg: Kommunedirektørens forslag til handlings- og økonomiplan 2027–2030",
+   "url": "https://www.ibestad.kommune.no/download/18.3315f37a1a23a663d1daab/1796368373799/Saksfremlegg%20Kommunedirekt%C3%B8rens%20forslag%20til%20handlings-%20og%20%C3%B8konomiplan%202027-2030.pdf",
+   "read_on": "2026-12-30"
+  },
+  "i-forord": {
+   "publisher": "Ibestad kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag, forord",
+   "url": "https://pub.framsikt.net/2027/ibestad/bm-2027-okplan27-30#/generic/summary/5d1c6823-553f-4959-abc7-40134e3ef92a-cn",
+   "read_on": "2026-12-30"
+  },
+  "i-tiltak": {
+   "publisher": "Ibestad kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag, mål, utvikling og driftstiltak",
+   "url": "https://pub.framsikt.net/2027/ibestad/bm-2027-okplan27-30#/generic/summary/868d9f65-bd34-40a4-843f-6dccf223a0cd-cn",
+   "read_on": "2026-12-30"
+  },
+  "i-utv": {
+   "publisher": "Ibestad kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag, økonomisk utvikling",
+   "url": "https://pub.framsikt.net/2027/ibestad/bm-2027-okplan27-30#/generic/summary/prfrev",
+   "read_on": "2026-12-30"
+  },
+  "i-inv": {
+   "publisher": "Ibestad kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag, investeringer",
+   "url": "https://pub.framsikt.net/2027/ibestad/bm-2027-okplan27-30#/generic/summary/investmentplan",
+   "read_on": "2026-12-30"
+  },
+  "i-finans": {
+   "publisher": "Ibestad kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag, felles finanser",
+   "url": "https://pub.framsikt.net/2027/ibestad/bm-2027-okplan27-30#/budsa/orgstructuremain/7",
+   "read_on": "2026-12-30"
+  },
+  "i-oppvekst": {
+   "publisher": "Ibestad kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag, oppvekstenhetene",
+   "url": "https://pub.framsikt.net/2027/ibestad/bm-2027-okplan27-30#/budsa/orgstructuremain/2",
+   "read_on": "2026-12-30"
+  },
+  "i-helse": {
+   "publisher": "Ibestad kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag, helse- og omsorgsenhetene",
+   "url": "https://pub.framsikt.net/2027/ibestad/bm-2027-okplan27-30#/budsa/orgstructuremain/5",
+   "read_on": "2026-12-30"
+  }
+ }
+}

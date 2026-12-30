@@ -1,0 +1,568 @@
+{
+ "state": "unread",
+ "rests_on": "council",
+ "written_on": "2026-12-30",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "headline": {
+  "kind": "analyse",
+  "text": "Rundt en fjerdedel av inntektene kan bli borte, og sparingen i omsorgen henger etter.",
+  "facts": [
+   "k-fjerdedel",
+   "v-svikt"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret vedtok budsjettet for 2027 den 10. desember 2026. Helse og omsorg skal spare mye i 2027, og det meste av kuttet er ikke fordelt på tiltak.",
+   "facts": [
+    "v-vedtatt",
+    "v-nedtrekk"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Regjeringen vil trappe ned vertskommunetilskuddet, pengene som fulgte ansvaret etter Trastad Gård. Stortinget har opphevet vedtaket om å beholde det. Tilskuddet har også hjulpet å betale tjenestenivået ellers. Kommunen skriver at hele organisasjonen må bidra i omstillingen.",
+   "facts": [
+    "k-trastad",
+    "s-trapp",
+    "s-opphev",
+    "k-halv",
+    "k-hele"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Økonomiplanen viser minus i netto driftsresultat i 2027 og 2028. Det er det som er igjen når drift, renter og avdrag er betalt. Kommunedirektøren skal legge fram en omstillingssak i mars 2027.",
+   "facts": [
+    "k-minus",
+    "v-mars"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Tilskuddet etter Trastad trappes ned",
+   "when": "Til og med 2031",
+   "status": "pågår",
+   "until": "2032-01-01",
+   "fact": {
+    "kind": "fakta",
+    "text": "Regjeringen foreslo å trappe ned vertskommunetilskuddet til og med 2031. Stortinget opphevet 15. desember 2026 vedtaket fra juni om å videreføre det.",
+    "facts": [
+     "s-trapp",
+     "s-opphev"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Regjeringen foreslo omstillingsmidler til Kvæfjord i 2028 til 2031. Kommunen skriver at pensjonsforpliktelsene består når tilskuddet er borte.",
+    "facts": [
+     "k-omstill",
+     "k-pensjon"
+    ]
+   }
+  },
+  {
+   "title": "Asylmottaket legges ned",
+   "when": "Mars 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "UDI har besluttet å legge ned mottaket i Kvæfjord fra mars, fordi det kommer færre asylsøkere enn planlagt. Følgene er ikke regnet inn i økonomiplanen.",
+    "facts": [
+     "s-udi",
+     "k-mottak"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunen får tilskudd fra UDI for barnehageplasser til barn på mottaket, og helsetjenesten bruker ressurser på beboerne. Både inntekter og oppgaver kan falle bort. Kommunedirektøren skal legge fram en egen sak i mars.",
+    "facts": [
+     "k-barnemottak",
+     "k-flyktninger",
+     "v-mottak"
+    ]
+   }
+  },
+  {
+   "title": "Nytt brannsamarbeid",
+   "when": "Fra 1. januar 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kvæfjord går fra brannsamarbeid med Harstad til samarbeid med Evenes og Tjeldsund. Kommunen har selv arbeidsgiveransvar for mannskapene sine.",
+    "facts": [
+     "k-brann"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunen skriver at den samlede kostnaden er usikker, blant annet for opplæring, utstyr og stasjoner. Følg den tett det første året.",
+    "facts": [
+     "k-brannusikker"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Flere eldre og mindre penger til omsorg",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. I de samme årene viser planen at rammen til helse og omsorg går ned hvert år. En større andel på 80 år og eldre bor på institusjon enn i landet.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "k-horamme",
+    "inst"
+   ]
+  },
+  {
+   "title": "Egne grenser brytes før økonomien snur",
+   "kind": "analyse",
+   "text": "SSB viser et disposisjonsfond, altså sparepenger, på {key:free_reserve:2025} prosent av inntektene i 2025. Planen viser at fondet er under kommunens egen minstegrense i 2027 til 2029. Gjelden går over kommunens eget tak fra 2028.",
+   "facts": [
+    "key:free_reserve:2025",
+    "k-fond",
+    "k-gjeld"
+   ]
+  },
+  {
+   "title": "Brannberedskapen endres, og siste øvelse er noen år gammel",
+   "kind": "analyse",
+   "text": "Kommunen svarer selv at beredskapsorganisasjonen sist ble øvd i 2023 eller tidligere. Den svarer også at beredskapsplanen sist ble revidert i 2024 eller tidligere. Fra 1. januar 2027 har brannvesenet nye samarbeidspartnere.",
+   "facts": [
+    "dsb-ku-exercise",
+    "dsb-ku-plan-revised",
+    "k-brann"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva skal omsorgen slutte med eller gjøre på en annen måte?",
+   "when": "Mars 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "I 2026 ventet kommunen å spare under halvparten av det som var vedtatt i helse og omsorg. Kuttet i 2027 er større, og det meste er ikke fordelt.",
+    "facts": [
+     "v-svikt",
+     "v-nedtrekk"
+    ]
+   },
+   "options": [
+    {
+     "field": "Organisering",
+     "title": "Gjør noen langtidsplasser om til omsorgsbolig med hjelp hele døgnet",
+     "gives": "Kan gi lavere utgifter og et bredere tilbud mellom hjem og sykehjem.",
+     "costs": "Færre plasser til dem som trenger sykehjem, mens tallet på eldre er ventet å øke.",
+     "facts": [
+      "k-plasser",
+      "pop:80+:2030"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Ta i bruk digitalt tilsyn sammen med de nye turnusene",
+     "gives": "Kan gi færre faste runder om natten.",
+     "costs": "Samtykke og personvern må avklares først, og noen må svare når utstyret varsler.",
+     "facts": [
+      "k-tekno"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Flytt en del av kuttet til andre områder",
+     "gives": "Omsorgen kan få tid til å gjennomføre endringene.",
+     "costs": "Skole, barnehage eller teknisk får mindre. Oppvekst har allerede et sparekrav som ikke er fordelt.",
+     "facts": [
+      "v-nedtrekk",
+      "k-oppspar"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal Vik drives videre når oppvekst må spare?",
+   "when": "Mars 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunestyret vil beholde skole og barnehage på Vik, men skal behandle strukturen i mars 2027. Det meste av sparekravet i oppvekst er ikke konkretisert.",
+    "facts": [
+     "v-vik",
+     "k-oppspar"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skole",
+     "title": "La Vik og Borkenes dele lærere",
+     "gives": "Kan gi et bredere fagtilbud på en liten skole.",
+     "costs": "Krever felles timeplaner og reisetid.",
+     "facts": [
+      "k-vikelever"
+     ]
+    },
+    {
+     "field": "Styring",
+     "title": "Bestem nå hvilket elevtall som utløser en ny vurdering",
+     "gives": "Foreldre og ansatte kan få vite hva som gjelder fram mot 2030.",
+     "costs": "Et fast tall kan skape uro når kullene svinger.",
+     "facts": [
+      "v-vik",
+      "k-vikelever"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Skjerm Vik og ta kuttet i resten av oppvekst",
+     "gives": "Vik kan drives omtrent som før.",
+     "costs": "Borkenes skole eller Husby barnehage kan få færre ansatte.",
+     "facts": [
+      "v-vik",
+      "k-oppansatte"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Skal små kommuner slå seg sammen?",
+   "when": "Høringsfrist 2. februar 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Et utvalg mener at små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse- og omsorgstjenestene. Kvæfjord har {pop:all:2026} innbyggere og regner med langt lavere inntekter.",
+    "facts": [
+     "nou12",
+     "nou-frist",
+     "pop:all:2026",
+     "k-fjerdedel"
+    ]
+   },
+   "options": [
+    {
+     "field": "Organisering",
+     "title": "Be om å få utredet sammenslåing med en nabo",
+     "gives": "Kan gi større fagmiljøer.",
+     "costs": "Avstanden til dem som bestemmer, kan bli større.",
+     "facts": [
+      "nou12"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Svar at flere tjenester kan løses sammen med naboer",
+     "gives": "Kommunen består, og fagfolk kan deles.",
+     "costs": "Hver avtale må følges opp, og dere styrer mindre selv.",
+     "facts": [
+      "nou12",
+      "k-brann"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Krev at pensjonskostnadene etter Trastad avklares først",
+     "gives": "Kan gjøre det klart hvem som skal bære kostnaden.",
+     "costs": "Staten kan si nei, og tiden går.",
+     "facts": [
+      "k-pensjon",
+      "nou12"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Budsjettet ble vedtatt før Stortinget behandlet statsbudsjettet 15. desember 2026. Vi har ikke funnet hva Kvæfjord får i vertskommunetilskudd i 2027 etter det.",
+  "Vedtaket er lest i kommunens nettutgave av økonomiplanen. Møteprotokollen er ikke lest.",
+  "Kommunen og SSB regner fond og gjeld litt ulikt. Vi bruker SSBs tall for 2025 og kommunens egne for årene framover."
+ ],
+ "own_facts": {
+  "v-vedtatt": {
+   "source": "k-vedtak",
+   "statement": "Kommunestyret vedtok handlings- og økonomiplanen for 2027–2030 og budsjettet for 2027 den 10. desember 2026.",
+   "quotes": [
+    "Kommunestyrets vedtak, vedtatt 10.12.2026"
+   ]
+  },
+  "v-nedtrekk": {
+   "source": "k-vedtak",
+   "statement": "Kommunestyret vedtok et nedtrekk i helse og omsorg i 2027. Det meste er uspesifisert.",
+   "quotes": [
+    "2027 Nedtrekk i budsjett 17 936 000 uspesifisert",
+    "2 916 000 spesifisert",
+    "Mindreforbruk av disposisjonsfond 16 000 000 uspesifisert\nSum nedtrekk i 2027 36 852 000"
+   ]
+  },
+  "v-svikt": {
+   "source": "k-vedtak",
+   "statement": "Prognosen for 2026 viser at helse og omsorg sparer under halvparten av det som var vedtatt. Det som mangler, skal tas i 2027.",
+   "quotes": [
+    "Prognosene for 2026 viser at vedtatt nedtrekk på 14,3 millioner kroner ikke blir gjennomført, og prognosene for nedtrekk kan ende opp med 5-6 millioner kroner, dvs. et merforbruk på 8-9 millioner kroner. Manglende nedtrekk i 2026 må gjennomføres i 2027."
+   ]
+  },
+  "v-mars": {
+   "source": "k-vedtak",
+   "statement": "Kommunedirektøren skal legge fram en omstillingssak i mars, med forslag til innsparing, eventuelle strukturendringer og lavere driftsnivå.",
+   "quotes": [
+    "Kommunedirektøren skal, som vedtatt i kommunestyresak 59/26, legge fram en omstillingssak i mars.",
+    "inneholde forslag til konkrete innsparings- og omstillingstiltak, eventuelle strukturendringer, reduksjoner i driftsnivå og prioriteringer innen kommunens virksomhet."
+   ]
+  },
+  "v-vik": {
+   "source": "k-vedtak",
+   "statement": "Kommunestyret vedtok å beholde skole og barnehage på Vik, og vil ha saken vurdert på nytt innen 2030. Saken om skole- og barnehagestruktur skal behandles i mars 2027.",
+   "quotes": [
+    "Kvæfjord kommunestyre vedtar å opprettholde skole- og barnehagedriften ved Vik oppvekstsenter.",
+    "Kommunestyret ber kommunedirektøren om å vurdere saken på nytt innen 2030",
+    "vedtak i KS 060/26 om fremtidig skole- og barnehagestruktur, som skal behandles i mars 2027."
+   ]
+  },
+  "v-mottak": {
+   "source": "k-vedtak",
+   "statement": "Kommunedirektøren skal legge fram en sak i mars om hva nedleggelsen av Kvæfjord mottak betyr for driften.",
+   "quotes": [
+    "Kommunedirektøren skal legge frem egen sak i kommunestyremøtet i mars som omhandler nedleggelse av Kvæfjord mottak, og hvilke konsekvenser det har for den kommunale driften."
+   ]
+  },
+  "k-fjerdedel": {
+   "source": "k-verts",
+   "statement": "Kommunen regner med at årlige inntekter faller fra 2026 til 2032, tilsvarende omtrent en fjerdedel av inntektene.",
+   "quotes": [
+    "Fra 2026 til 2032 må Kvæfjord kommune etter dagens beregninger tilpasse driften til en reduksjon i årlige inntekter på om lag 123 millioner kroner. Dette tilsvarer omtrent en fjerdedel av kommunens inntekter."
+   ]
+  },
+  "k-trastad": {
+   "source": "k-verts",
+   "statement": "Vertskommunetilskuddet har bakgrunn i HVPU-reformen. Trastad Gård var en av Norges største institusjoner for mennesker med utviklingshemming.",
+   "quotes": [
+    "Da HVPU-reformen ble gjennomført i 1991, tok Kvæfjord kommune på seg et betydelig ansvar på vegne av storsamfunnet. Trastad Gård var en av Norges største institusjoner for mennesker med utviklingshemming."
+   ]
+  },
+  "k-omstill": {
+   "source": "k-verts",
+   "statement": "Regjeringen foreslo å avvikle tilskuddet, med tidsbegrensede omstillingsmidler til blant andre Kvæfjord i 2028–2031.",
+   "quotes": [
+    "Regjeringen foreslår å avvikle vertskommunetilskuddet i sin helhet. Enkelte kommuner, deriblant Kvæfjord, foreslås tildelt tidsbegrensede omstillingsmidler i perioden 2028–2031. Fra 2032 vil denne særskilte finansieringen opphøre."
+   ]
+  },
+  "k-pensjon": {
+   "source": "k-verts",
+   "statement": "Kommunen skriver at pensjonsforpliktelsene består selv om tilskuddet avvikles.",
+   "quotes": [
+    "Selv om vertskommunetilskuddet avvikles, består pensjonsforpliktelsene."
+   ]
+  },
+  "k-halv": {
+   "source": "k-ramme",
+   "statement": "En analyse viser at utgiftene direkte til vertskommunebeboerne er om lag halvparten av tilskuddet. Kommunen skriver at tilskuddet har bidratt til å finansiere tjenestenivået.",
+   "quotes": [
+    "de beregnede utgiftene som kan henføres direkte til tjenestene til disse beboerne, utgjør om lag halvparten av tilskuddet.",
+    "Inntektene har bidratt til å finansiere et tjenestenivå som kommunen nå må vurdere opp mot et betydelig lavere inntektsgrunnlag."
+   ]
+  },
+  "k-hele": {
+   "source": "k-ramme",
+   "statement": "Kommunen skriver at bortfallet ikke kan håndteres i helse og omsorg alene.",
+   "quotes": [
+    "Konsekvensene av bortfallet kan derfor ikke håndteres innenfor helse- og omsorgstjenestene alene. Hele kommuneorganisasjonen må bidra i omstillingsarbeidet."
+   ]
+  },
+  "k-mottak": {
+   "source": "k-ramme",
+   "statement": "Konsekvensene av at mottaket legges ned, er ikke tatt med i økonomiplanen.",
+   "quotes": [
+    "Dette ble kjent så sent i prosessen at konsekvenser av dette ikke er hensyntatt i økonomiplanen."
+   ]
+  },
+  "k-minus": {
+   "source": "k-utv",
+   "statement": "Økonomiplanen viser negativt netto driftsresultat i 2027 og 2028 og pluss fra 2029. Kommunens egen handlingsregel nås i 2030 hvis forutsetningene holder.",
+   "quotes": [
+    "viser økonomiplanen negative driftsresultater også i 2027 og 2028, på henholdsvis 2,7% og 2,4% av brutto driftsinntekter.",
+    "Netto driftresultat er budsjettert til positive 1,2% i 2029 og 3,5% i 2030. Kommunen vil dermed, dersom forutsetningene i økonomiplanen innfris, nå sin vedtatte handlingsregel i 2030."
+   ]
+  },
+  "k-fond": {
+   "source": "k-utv",
+   "statement": "Kommunens regel er at disposisjonsfondet skal være minst en fast andel av driftsinntektene. Planen viser at fondet ligger under i 2027, 2028 og 2029, og over i 2030.",
+   "quotes": [
+    "Kvæfjord kommune har vedtatt en handlingsregel om at disposisjonsfondet skal utgjøre minst 14 % av brutto driftsinntekter.",
+    "Disposisjonsfondet forventes redusert til 10,6% i 2027 og videre til 8,9% i 2028.",
+    "Fondet forventes å utgjøre 10,6% av brutto driftsinntekter i 2029 og 14,7% i 2030."
+   ]
+  },
+  "k-gjeld": {
+   "source": "k-utv",
+   "statement": "Planen viser at gjelden går over kommunens eget tak fra 2028 og ut perioden. Kommunen peker på både investeringer og lavere inntekter.",
+   "quotes": [
+    "Dette innebærer at kommunen allerede i 2028 vil overstige den vedtatte handlingsregelen, og at gjeldsbelastningen vil være høyere enn målsettingen gjennom resten av planperioden.",
+    "Utviklingen skyldes en kombinasjon av nye investeringer og et redusert inntektsgrunnlag."
+   ]
+  },
+  "k-horamme": {
+   "source": "k-ho",
+   "statement": "Rammen til helse og omsorg går ned hvert år fra 2027 til 2030.",
+   "quotes": [
+    "Beskrivelse tiltak | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Ramme 2027-2030 | 183 389 | 165 489 | 143 630 | 128 830"
+   ]
+  },
+  "k-plasser": {
+   "source": "k-ho",
+   "statement": "Kommunen vil vurdere å gjøre fem langtidsplasser om til heldøgns omsorgsplasser. En rapport sier at kommunen har flere institusjonsplasser enn det som er vanlig i lignende kommuner.",
+   "quotes": [
+    "Rapporten fra Framlent viser til at Kvæfjord kommune har flere institusjonsplasser enn det som er vanlig for kommuner i kostragruppe 6. Vi vil derfor også vurdere å omgjøre 5 langtidsplasser til heldøgns omsorgsplasser"
+   ]
+  },
+  "k-tekno": {
+   "source": "k-ho",
+   "statement": "Oppfølgingen av rapporten omfatter blant annet økt bruk av velferdsteknologi. Kommunen arbeider også med nye turnuser, med mål om oppstart 1. februar 2027.",
+   "quotes": [
+    "samt økt bruk av velferdsteknologi og digitale løsninger.",
+    "Målet vårt er oppstart av nye turnusordninger fra 1.2.27."
+   ]
+  },
+  "k-flyktninger": {
+   "source": "k-ho",
+   "statement": "Kommunen skriver at legesenteret, helsestasjonen og psykisk helsetjeneste særlig bruker ressurser på flyktninger og mottaket.",
+   "quotes": [
+    "Flere avdelinger i helse og omsorg jobber tett opp mot mottaket og vi bruker betydelig med ressurser på å ivareta våre flyktningers helse. Særlig gjelder dette legesenteret, helsestasjonen og psykisk helsetjeneste."
+   ]
+  },
+  "k-barnemottak": {
+   "source": "k-opp",
+   "statement": "Kommunen gir barnehageplass til barn på Kvæfjord mottak som har antatt lang botid, og får tilskudd fra UDI for det.",
+   "quotes": [
+    "Kommunen har valgt å tilby barnehageplass til barn som bor på Kvæfjord mottak og har antatt lang oppholdstid på mottak som følge av saksbehandlingstid. Kommunen får tilskudd fra UDI for å tilby dette."
+   ]
+  },
+  "k-vikelever": {
+   "source": "k-opp",
+   "statement": "Vik oppvekstsenter har skole for første til fjerde trinn, med noen titalls elever.",
+   "quotes": [
+    "Vik oppvekstsenter har skoletilbud for 1.-4.trinn, med 35 elever"
+   ]
+  },
+  "k-oppspar": {
+   "source": "k-opp",
+   "statement": "Oppvekst har et sparekrav i perioden som i stor grad ikke er konkretisert. Følgene av valg av skolestruktur er ikke tatt inn i planen.",
+   "quotes": [
+    "Dette inkluderer et generelt innsparingskrav på 12,4 mill kr. Av disse er ca 10 mill kr pr nå ikke konkretisert.",
+    "Det er ikke tatt inn økonomiplanmessige konsekvenser knyttet til strukturvalg i denne økonomiplanen"
+   ]
+  },
+  "k-oppansatte": {
+   "source": "k-opp",
+   "statement": "Kommunen skriver at det blir nødvendig å redusere antall ansatte når større kutt i oppvekst skal gjennomføres.",
+   "quotes": [
+    "Det vil derfor være nødvendig å redusere antall ansatte når større nedtrekk i budsjettramme skal realiseres."
+   ]
+  },
+  "k-brann": {
+   "source": "k-tek",
+   "statement": "Kommunestyret har vedtatt å avslutte brannsamarbeidet med Harstad og samarbeide med Evenes og Tjeldsund fra 1. januar 2027. Kvæfjord har selv arbeidsgiveransvar for egne mannskaper.",
+   "quotes": [
+    "Kommunestyret vedtok i sak 041/26 samarbeid med Evenes og Tjeldsund fra 1. januar 2027 og avslutning av brannsamarbeidet med Harstad fra samme dato.",
+    "Kvæfjord har arbeidsgiveransvar for egne mannskaper og ansvar for lokale stasjoner, utstyr og oppfølging."
+   ]
+  },
+  "k-brannusikker": {
+   "source": "k-tek",
+   "statement": "Kommunen skriver at samlet kostnad er usikker, blant annet for opplæring, utstyr og stasjoner.",
+   "quotes": [
+    "Det er fortsatt usikkerhet knyttet til samlet kostnadsnivå, blant annet for opplæring, utstyr, regional bistand og stasjonsforhold."
+   ]
+  },
+  "s-udi": {
+   "source": "udi",
+   "statement": "UDI har besluttet å legge ned asylmottaket i Kvæfjord. Beslutningen trer i kraft i mars. UDI begrunner det med færre asylsøkere enn planlagt.",
+   "quotes": [
+    "Beslutningen trer i kraft i mars.",
+    "De tre nedleggelsene som nå er besluttet gjelder disse asylmottakene:",
+    "Årsaken til nedleggelsene er at det har kommet færre asylsøkere til Norge enn det var planlagt for."
+   ]
+  },
+  "s-opphev": {
+   "source": "vot",
+   "statement": "Stortinget opphevet 15. desember 2026 vedtaket fra juni om å videreføre vertskommunetilskuddet.",
+   "quotes": [
+    "Vedtak nr. 1036, 16. juni 2026, oppheves.",
+    "Tilrådinga frå komiteen vart vedteken med 54 mot 48 røyster."
+   ]
+  },
+  "s-trapp": {
+   "source": "inn11",
+   "statement": "Regjeringen foreslo at noen kommuner mister tilskuddet fra 2027, og at det trappes gradvis ned for de øvrige til og med 2031.",
+   "quotes": [
+    "Enkelte kommuner mister tilskuddet\nfra 2027, mens ordningen foreslås trappet gradvis ned\nfor de øvrige kommunene fram til og med 2031."
+   ]
+  }
+ },
+ "own_sources": {
+  "k-vedtak": {
+   "publisher": "Kvæfjord kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunestyrets vedtak 10. desember 2026",
+   "url": "https://pub.framsikt.net/2027/kvaefjord/bm-2027-kstvedtak#/generic/summary/b8c43727-f7ed-4889-98c8-f24c02406218-cn",
+   "read_on": "2026-12-30"
+  },
+  "k-verts": {
+   "publisher": "Kvæfjord kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kapittel om vertskommunetilskuddet",
+   "url": "https://pub.framsikt.net/2027/kvaefjord/bm-2027-kstvedtak#/generic/summary/introduction/3b94070b-b09f-4d3c-b741-af434d4b2c6f-cn",
+   "read_on": "2026-12-30"
+  },
+  "k-ramme": {
+   "publisher": "Kvæfjord kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, økonomiske rammebetingelser",
+   "url": "https://pub.framsikt.net/2027/kvaefjord/bm-2027-kstvedtak#/generic/summary/introduction/5150fd68-f2e8-4c3c-992a-dac847c9466e-cn",
+   "read_on": "2026-12-30"
+  },
+  "k-utv": {
+   "publisher": "Kvæfjord kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, økonomisk utvikling i planperioden",
+   "url": "https://pub.framsikt.net/2027/kvaefjord/bm-2027-kstvedtak#/generic/summary/prfrev",
+   "read_on": "2026-12-30"
+  },
+  "k-ho": {
+   "publisher": "Kvæfjord kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, helse og omsorg",
+   "url": "https://pub.framsikt.net/2027/kvaefjord/bm-2027-kstvedtak#/budsa/orgstructuremain/3",
+   "read_on": "2026-12-30"
+  },
+  "k-opp": {
+   "publisher": "Kvæfjord kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, oppvekst",
+   "url": "https://pub.framsikt.net/2027/kvaefjord/bm-2027-kstvedtak#/budsa/orgstructuremain/2",
+   "read_on": "2026-12-30"
+  },
+  "k-tek": {
+   "publisher": "Kvæfjord kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, teknisk",
+   "url": "https://pub.framsikt.net/2027/kvaefjord/bm-2027-kstvedtak#/budsa/orgstructuremain/4",
+   "read_on": "2026-12-30"
+  },
+  "udi": {
+   "publisher": "Utlendingsdirektoratet",
+   "title": "UDI legger ned 3 mottak",
+   "url": "https://www.udi.no/aktuelt/udi-legger-ned-3-mottak/",
+   "read_on": "2026-12-30"
+  },
+  "inn11": {
+   "publisher": "Stortinget",
+   "title": "Innst. 11 S (2026–2027) om helse- og omsorgsbudsjettet for 2027",
+   "url": "https://www.stortinget.no/globalassets/pdf/innstillinger/stortinget/2026-2027/inns-202627-011s.pdf",
+   "read_on": "2026-12-30"
+  },
+  "vot": {
+   "publisher": "Stortinget",
+   "title": "Referat 15. desember 2026, voteringer",
+   "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Referater/Stortinget/2026-2027/refs-202627-12-15/voteringer",
+   "read_on": "2026-12-30"
+  }
+ }
+}
