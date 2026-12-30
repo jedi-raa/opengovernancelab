@@ -18,8 +18,8 @@ A fact with neither has an address of exactly its figures at SSB (``ssb``), or s
 
 A fragment is a key to search with and is never shown. It must fit one place in the source and no more. When a source does not answer,
 or no longer has the words, the fact is shown without proof and the page says so in words (``REASONS``). For the rows in ``core/publish/sources``
-a page or file that was read and has no place for a fragment stops the build instead (``Words.unmatched``, issue #1287): a typo would
-else stand as «not found» until a reader saw it.
+a fragment that has never fitted its page or file stops the build instead (``Words.unmatched``, issue #1287): a typo would
+else stand as «not found» until a reader saw it. One that fitted before stays «not found», since a page someone else edits must not hold the build.
 
 Each source keeps its own words (``places``, issue #1097): the text of a law never stands as the words of a ministry, nor a consultation as the law's.
 """
@@ -184,13 +184,14 @@ class Words:
         words = words_at(place, [section["text"]]) if section else None
         return (words, None, None) if words else (None, None, NOT_FOUND if sections else NOT_READ)
 
-    def unmatched(self, fact: Mapping[str, Any], url: str) -> list[str]:
+    def unmatched(self, fact: Mapping[str, Any], url: str, new: bool = True) -> list[str]:
         """A line for each page or file outside that was read and has no place for a fragment of the fact: the fragment and the address (issue #1287).
-        A source that did not answer is not here: only then may the page say that the words were not found."""
+        With ``new`` only the places that have never fitted (a typo, or a row just written); without, those that fitted before and not now, or
+        where no earlier run tells. A source that did not answer is in neither."""
         out = []
         for place in filter(outside, fact.get("find", [])):
             row = self.read.get(key(url, place))
-            if row and not row["words"] and row["why"] == NOT_FOUND:
+            if row and not row["words"] and row["why"] == NOT_FOUND and (row.get("new") is True) == new:
                 missing = row.get("missing") or [*place.get("words", []), *place.get("rows", [])]
                 out += [f"«{k}» fits no place, or more than one, in {row['url'] or place.get('url', url)}" for k in missing]
         return out
