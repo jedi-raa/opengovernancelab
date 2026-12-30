@@ -415,7 +415,7 @@ function coneKey() {
 function coneFront(e) {
   const { cx, tilt: T, sect, half, y1, sm } = cone,
     past = S.t < TODAY - 2,
-    Z = clamp(cone.s / 15, 13.5, 18);
+    Z = Math.round(clamp(cone.s / 15, 13, 18));
   cone.hits = [];
   if (A.river) coneKey();
   if (sect.length && !sm) {
@@ -487,7 +487,7 @@ function coneFront(e) {
   const N = String(new Date(T0 + S.t * 864e5).getUTCFullYear());
   if (cone.year) write(N, cx, cone.y0 - 12, { al: "center", b: 1, z: 26, halo: C.stage });
   if (cone.wait) {
-    write(N, cx, cone.y0 - 16, { al: "center", b: 1, z: clamp(cone.s / 9, 22, 34), halo: C.stage });
+    write(N, cx, cone.y0 - 16, { al: "center", b: 1, z: Math.round(clamp(cone.s / 9, 22, 34)), halo: C.stage });
     const tt = playing ? Math.min(S.t, figures.t ?? S.t) : S.t,
       eu = euAt(S.from, tt),
       early = yearOf(S.t) < euFrom();
