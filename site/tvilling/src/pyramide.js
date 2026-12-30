@@ -1945,8 +1945,7 @@ $("play").onclick = () => {
     S.tf = S.t;
     last = 0;
     narrow();
-  }
-  mark();
+  } else settle();
   wake();
 };
 $("hva").onclick = () =>

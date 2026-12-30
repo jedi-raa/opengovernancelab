@@ -632,6 +632,11 @@ function narrow(jump) {
   mark();
   wake(); // a picture that lay over the one before is taken away when the next is drawn
 }
+/* The play has stopped: the headline, the table, the line at the date and the details are all counted to the same day (issue #1299) */
+function settle() {
+  narrow();
+  if (sel && !osel) detail();
+}
 function sorted() {
   const c =
     moneyOnly() && !A.cols[S.sort]?.mo
