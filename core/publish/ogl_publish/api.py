@@ -999,7 +999,7 @@ def _sessions_read(db: sqlite3.Connection) -> list[str]:
 
 
 def _law_decision_row(row: dict[str, Any]) -> dict[str, Any]:
-    return dict(row, events=[{"code": e["code"], "date": e["date"]} for e in json.loads(row["events"])],
+    return dict(row, events=json.loads(row["events"]),
                 finished=None if row["finished"] is None else bool(row["finished"]), act_in_build=None if row["act_in_build"] is None else bool(row["act_in_build"]))
 
 

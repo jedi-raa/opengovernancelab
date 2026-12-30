@@ -8,11 +8,12 @@ function stortingRead(body) {
   const read = (body.provenance || []).find(p => p.input === "storting_law_cases" && p.retrieved_at);
   return read ? el("p", { class: "soft" }, "Lest fra Stortinget " + day(read.retrieved_at) + ". Det som er kommet til hos Stortinget etter det, er ikke med.") : null;
 }
-// Stortinget dates the entry into force (LOVIKRAFT) ahead of time, and a day that has not come is not the last thing that happened (issue #1328).
+// Stortinget dates some events ahead of time, and a day that has not come is not the last thing that happened (issue #1328).
+// The coming one is told by the name Stortinget gives its step: the codes are not documented, and no meaning is added to them.
 function caseDays(events, today) {
-  const past = events.filter(e => e.date <= today).map(e => e.date).sort().pop();
-  const coming = events.filter(e => e.code === "LOVIKRAFT" && e.date > today).map(e => e.date).sort()[0];
-  return (past ? " · siste hendelse i saken " + day(past) : "") + (coming ? " · trer i kraft " + day(coming) : "");
+  const byDay = [...events].sort((a, b) => a.date.localeCompare(b.date));
+  const past = byDay.filter(e => e.date <= today).pop(), coming = byDay.find(e => e.date > today);
+  return (past ? " · siste hendelse i saken " + day(past.date) : "") + (coming ? " · neste dato i saken " + day(coming.date) + (coming.step ? " (" + coming.step + ")" : "") : "");
 }
 async function lawDecisionsView() {
   const movedOn = pageWatch();

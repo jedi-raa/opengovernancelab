@@ -81,9 +81,24 @@ console.log(JSON.stringify(out));""")
     assert "  if (lost) sayLost();\n" in _file("tvilling/src/om.js")
 
 
-def test_an_entry_into_force_still_to_come_is_not_the_last_event():
-    code = _cut(_file("portal/src/storting.js"), "function caseDays(events, today) {", "\n}\n")
-    got = _run("const day = (d) => d;\n" + code + """
-const events = [{ code: "LOVIKRAFT", date: "2027-04-01" }, { code: "LOVVEDT", date: "2026-12-14" }, { code: "FREMMET", date: "2026-03-27" }];
-console.log(JSON.stringify([caseDays(events, "2026-12-30"), caseDays(events, "2027-04-01"), caseDays([], "2026-12-30")]));""")
-    assert got == [" · siste hendelse i saken 2026-12-14 · trer i kraft 2027-04-01", " · siste hendelse i saken 2027-04-01", ""]
+def test_a_day_still_to_come_is_not_the_last_event_in_the_list_of_law_decisions():
+    """Runs the list itself, so that the old line with last_event cannot come back unseen."""
+    storting = _file("portal/src/storting.js")
+    code = storting[storting.index("function caseDays("): storting.index("async function lawDecisionView(")]
+    got = _run("""
+let shown; const rows = [{ law_decision_id: "v", case_title: "Sak", votes: 2, last_event: "2027-04-01", events: [
+  { step: "Lov", code: "LOVIKRAFT", date: "2027-04-01" }, { step: "Stortinget", code: "LOVVEDT", date: "2026-12-14" }] }];
+const el = (tag, at, ...kids) => ({ tag, kids, append(...k) { kids.push(...k); } });
+const words = (n) => (n == null ? "" : Array.isArray(n) ? n.map(words).join("") : n.kids ? words(n.kids) : String(n));
+let today = "2026-12-30";
+const osloDay = () => today, day = (d) => d, number = String, enc = String, link = (to, t) => t, decisionWords = String, actWords = String;
+const api = async () => ({ data: rows, page: { law_decisions: 1, sessions_read: [] } });
+const pageWatch = () => () => false, more = () => null, visit = () => {}, show = (...n) => (shown = words(n)), trailBar = () => null;
+const sessionsRead = () => "", stortingRead = () => null, caveats = () => null, foot = () => {}, hearingsNow = async () => {};
+""" + code + """
+(async () => {
+  const out = [];
+  for (const d of ["2026-12-30", "2027-04-01"]) { today = d; await lawDecisionsView(); out.push(shown.slice(shown.indexOf(" · "), shown.indexOf(" · 2 voteringer"))); }
+  console.log(JSON.stringify(out));
+})();""")
+    assert got == [" · siste hendelse i saken 2026-12-14 · neste dato i saken 2027-04-01 (Lov)", " · siste hendelse i saken 2027-04-01"]
