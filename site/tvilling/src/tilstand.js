@@ -420,10 +420,6 @@ function open(id, clean) {
   );
   navMark();
   !navKeep && $("navp").matches(":popover-open") && $("navp").hidePopover();
-  if (popN) {
-    popN = 0;
-    setTimeout(() => navPop($("top").querySelector("[aria-current]")), 350);
-  }
   qRail();
   rail();
   bar();
@@ -524,28 +520,6 @@ function rail() {
                 ),
               )
             : null,
-          A.id === "olje" || !A.measures
-            ? null
-            : opt(
-                "home",
-                "Din kommune",
-                el(
-                  "select",
-                  {
-                    class: "f",
-                    id: "home",
-                    onkeydown: askFirst,
-                    onchange: (e) => {
-                      lockTo(e.target.value.slice(1));
-                    },
-                  },
-                  el("option", { value: "" }, "Velg kommune"),
-                  KS.rows
-                    .filter((r) => r.level === "k")
-                    .sort((a, b) => a.name.localeCompare(b.name, "nb"))
-                    .map((r) => el("option", { value: r.id, selected: HOME === r.id ? "" : null }, r.name)),
-                ),
-              ),
           opt(
             "spot",
             "Finn et sted på kartet",
