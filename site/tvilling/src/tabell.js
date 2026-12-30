@@ -743,7 +743,6 @@ function table() {
             { class: "empty" },
             helpFor(S.q),
             el("b", {}, "Ingen rader passer med filtrene"),
-            noDepBills() ? el("p", {}, noDepBills()) : null,
             ...(S.q
               ? [A.rows.filter(finder(S.q)).length].filter(Boolean).map((n) =>
                   el(
@@ -775,11 +774,11 @@ function table() {
     own = I.map((i) => A.cols[i]).filter((c) => c.ki === 2), // AI's own words on a surface that is AI's: with the model and the day of the surface
     kws = I.map((i) => A.cols[i]).filter((c) => c.ki === 1 && c.kw),
     prs = I.map((i) => A.cols[i]).filter((c) => prOn(c, T) && !(c.ki && c.kw)),
-    air = !A.mark && T.some((r) => r.ai),
-    nd = noDepBills();
-  $("kin").hidden = !(kis.length || prs.length || air || own.length || kws.length || nd);
+    air = !A.mark && T.some((r) => r.ai);
+  $("nodep").textContent = noDepBills();
+  $("nodep").hidden = !$("nodep").textContent;
+  $("kin").hidden = !(kis.length || prs.length || air || own.length || kws.length);
   $("kin").replaceChildren(
-    nd,
     ...(kis.length || air
       ? [
           "Merket ",
