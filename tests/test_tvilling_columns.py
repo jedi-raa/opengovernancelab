@@ -142,7 +142,7 @@ YEARS = {
     "kart-lag.js": {'"http://www.w3.org/2000/svg"'},
     # Statistics Norway's projection for 2040, and the population the column is named after
     "olje.js": {
-        '"2040"', '"Innbyggere 2026"', '"80 år og eldre i 2040"', '" kommuner får minst 12 % over 80 år i 2040"',
+        '"2040"', '"Innbyggere 2026"', '"80 år og eldre i 2040"', '" kommuner får minst 12 % på 80 år og eldre i 2040"',
         '" kommuner blir minst 12 prosent av innbyggerne 80 år eller eldre i 2040, i SSBs hovedalternativ. I dag gjelder det "',
     },
     "rader.js": set(),

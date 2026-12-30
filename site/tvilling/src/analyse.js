@@ -115,7 +115,7 @@ function anaMeas() {
   );
   put2(
     "age-ratio",
-    { name: "Innbyggere 18–66 år for hver som er 80 år eller eldre", short: "18–66 år for hver over 80", dec: 1, zero: 1, note: ssb, src: p14746 },
+    { name: "Innbyggere 18–66 år for hver som er 80 år eller eldre", short: "18–66 år for hver på 80+", dec: 1, zero: 1, note: ssb, src: p14746 },
     each((c) => ages(c, (a) => (a[3] ? r1(a[1] / a[3]) : null))),
   );
   put2(
