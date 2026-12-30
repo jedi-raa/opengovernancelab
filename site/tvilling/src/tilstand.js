@@ -315,6 +315,8 @@ function recall(k) {
   for (const [h, f] of Object.entries(k.cf || {})) if (A.cols.some((c) => c.h === h) && f) s.cf[h] = f;
   return s;
 }
+/* The page was loaded again, or come back to with the browser's own button */
+const sameVisit = () => ["reload", "back_forward"].includes(performance.getEntriesByType("navigation")[0]?.type);
 function open(id, clean) {
   if (id === "stortinget" && NAV.every((n) => !n[1].includes(id))) {
     (store.qs ||= {}).lovendringer = "forslag";
@@ -344,14 +346,15 @@ function open(id, clean) {
     }
   }
   /* Each surface answers a question of its own. One who comes from another surface lands on the picture, the rows and the columns that answer it, and not on what was looked
-     at last time. A saved or shared view, and one who only reloads the page, get what was there. What is ticked is kept. */
+     at last time. A saved or shared view, and one who only reloads the page, get what was there. What is ticked is kept.
+     Tvillingen is the front page: a new visit starts there with its own first picture, and keeps only the columns and the pace (issue #1295). */
   const was = store.s[A.id],
     lands = !clean && open.seen && open.at !== A.id && !putView.hold && !open.keep;
   open.at = A.id;
   open.keep = 0;
   let k = clean || lands ? null : was;
   if (lands && A.id === "tvillingen") k = { desc: true, money: true, sort: "*" };
-  if (k && A.id === "tvillingen" && !open.seen)
+  if (k && A.id === "tvillingen" && !open.seen && !sameVisit())
     k = { desc: true, money: true, sort: "*", cols: k.cols, ord: k.ord, w: k.w, loop: k.loop, speed: k.speed };
   open.seen = 1;
   const q0 = !k && QS[A.id] && !window.__plain ? qOf() : null;
@@ -644,8 +647,11 @@ let found = []; // the rows after the search and what is pressed at left, before
 function narrow(jump) {
   const F = S.focus.size ? new Set(focus().flatMap(actOf)) : null,
     has = finder(S.q);
-  found = base.filter((r) => (!F || F.has(r)) && has(r));
-  vis = found.filter((r) => (S.only !== "lit" || changedIn(r)) && (S.only !== "checked" || checked.has(r.id)) && (!A.only || lit(r)));
+  const near = (L) => L.filter((r) => (!F || F.has(r)) && has(r)),
+    late = (r) => (S.only !== "lit" || changedIn(r)) && (S.only !== "checked" || checked.has(r.id)) && (!A.only || lit(r));
+  found = near(base);
+  vis = found.filter(late);
+  WLEFT = whoLeft(near, late);
   sorted();
   figures();
   layout(jump);
