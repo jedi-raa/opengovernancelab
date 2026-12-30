@@ -63,3 +63,14 @@ def test_the_table_of_changes_shows_the_column_beside_the_sections():
     assert '"Paragrafer", "Hvor mange", "Departement"' in presets
     assert '"Paragrafer",\n        "Hvor mange",\n        "Endret av",' in (SRC / "sporsmal.js").read_text("utf-8"), "the question about 1 January, where the testers met it"
     assert '"Paragrafer",\n      "Hvor mange",' in (SRC / "temaer.js").read_text("utf-8"), "chosen with the laws"
+
+
+def test_the_question_on_1_january_shows_whose_each_change_is_without_rolling():
+    """Noted on #1453: at 1440 px the new column pushed «Endret av» and «Departement» out of sight. The room is 1422 px less the ticks, the widest name column (392) and the links at the right."""
+    here = Path(__file__).resolve().parents[1] / "site" / "tvilling" / "src"
+    surface, asked = (here / "flater.js").read_text("utf-8"), (here / "sporsmal.js").read_text("utf-8")
+    first = re.findall(r'^        "(.+)",$', asked[asked.index('t: "Hva begynner å gjelde 1. januar?"'):], re.M)[:5]
+    assert first == ["Hva skjer", "Paragrafer", "Hvor mange", "Endret av", "Departement"]
+    cols = surface[surface.index('{ h: "Hva skjer", wd:'):]
+    wide = {name: int(re.search(rf'h: "{name}"[^{{}}]*?wd: (\d+)', cols)[1]) for name in first[:4]} | {"Departement": int(re.search(r"\.\.\.depCol, \.\.\.DEPG, wd: (\d+)", cols)[1])}
+    assert sum(wide.values()) <= 1422 - 46 - 392 - 92 and min(wide.values()) >= 140, wide

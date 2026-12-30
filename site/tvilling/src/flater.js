@@ -748,14 +748,15 @@ function surfaces() {
         ];
       },
       cols: [
-        { h: "Hva skjer", v: (r) => r.what },
+        // The widths are those of the words in them, so that on a screen of 1440 the question on 1 January shows what is changed, by what and whose it is without rolling sideways (#1453)
+        { h: "Hva skjer", wd: 148, v: (r) => r.what },
         { h: "Type", v: (r) => (r.wait ? (r.kind === 2 ? "EU-regel" : "Lovforslag") : KIND[r.kind][0]) },
-        { ...depCol, ...DEPG },
+        { ...depCol, ...DEPG, wd: 194 },
         { h: "Endringen kom fra", v: (r) => (r.origin == null ? "–" : FROM[r.origin]) },
         { h: "Dag", n: 1, v: (r) => r.changed, f: (r) => (r.changed == null ? "Venter" : say(r.changed)) },
-        { h: "Endret av", off: 1, v: (r) => (r.act ? r.act.replace("law:", "lov ").replace("forskrift:", "forskrift ") : "–") },
-        { h: "Paragrafer", v: (r) => secsShort(r) },
-        { h: "Hvor mange", v: (r) => (r.secs ? howMany(r.secs) || "–" : "–") },
+        { h: "Endret av", off: 1, wd: 196, v: (r) => (r.act ? r.act.replace("law:", "lov ").replace("forskrift:", "forskrift ") : "–") },
+        { h: "Paragrafer", wd: 170, v: (r) => secsShort(r) },
+        { h: "Hvor mange", wd: 184, v: (r) => (r.secs ? howMany(r.secs) || "–" : "–") },
         { h: "Vedtatt i EU", n: 1, off: 1, v: (r) => r.adopted ?? null, f: (r) => (r.adopted == null ? "–" : say(r.adopted)) },
         SOURCE,
       ],
