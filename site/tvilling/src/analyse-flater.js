@@ -11,8 +11,8 @@
    srcBy: the source of one column, put first when the figure shows it; with «alone» the surface's own sources are left out, since every row shown comes from it.
    A «note» stands after the sources, where a figure is the page's own reckoning or the source has a limit one must know. */
 const LAWSRC = [
-    ["Lovdata, gjeldende-lover.tar.bz2", "https://api.lovdata.no/v1/publicData/get/gjeldende-lover.tar.bz2"],
-    ["Lovdata, gjeldende-sentrale-forskrifter.tar.bz2", "https://api.lovdata.no/v1/publicData/get/gjeldende-sentrale-forskrifter.tar.bz2"],
+    ["Lovdata, gjeldende-lover.tar.bz2 (stor fil)", "https://api.lovdata.no/v1/publicData/get/gjeldende-lover.tar.bz2"],
+    ["Lovdata, gjeldende-sentrale-forskrifter.tar.bz2 (stor fil)", "https://api.lovdata.no/v1/publicData/get/gjeldende-sentrale-forskrifter.tar.bz2"],
   ],
   FORMSRC = ["Oppgaveregisteret, skjema", "https://data.brreg.no/oppgaveregisteret/api/skjema"],
   KRRSRC = ["Kommunalt rapporteringsregister, rapporteringsplikter", "https://data.brreg.no/kommunalt-rapporteringsregister/api/rapporteringsplikter"],
@@ -96,7 +96,7 @@ const LAWSRC = [
         ["Hvilke endringer bør kommunene se på først?", "n", "Departement", { ask: "valg", by: "@plikt", kinds: RULES, span: AHEAD, look: "20 eller flere", next: "Hvem i kommunen eier hver av disse endringene?" }],
         ["Hvilke endringer berører mest?", "n", "@bygger", { ask: "valg", by: "@naar", kinds: RULES, span: AHEAD, next: "Hvilke tjenester og skjemaer må endres samtidig?" }],
       ],
-      src: [...LAWSRC, ["EUR-Lex, Cellar", "https://publications.europa.eu/webapi/rdf/sparql"], ["Stortinget, data", "https://data.stortinget.no/eksport"]],
+      src: [...LAWSRC, ["EUR-Lex, Cellar", "https://publications.europa.eu/webapi/rdf/sparql"], ["Stortinget, saker", "https://data.stortinget.no/eksport/saker"]],
       time: 1,
     },
     feil: {

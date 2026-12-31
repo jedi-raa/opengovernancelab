@@ -18,7 +18,8 @@ SRC = Path(__file__).resolve().parents[1] / "site" / "tvilling" / "src"
 FLATER, FIGUR, FLATE = ((SRC / n).read_text("utf-8") for n in ("analyse-flater.js", "analyse-figur.js", "flater.js"))
 WORDS = json.loads((SRC.parent / "en" / "words.json").read_text("utf-8"))["text"]
 # The front pages issue #1556 found as sources, and the pages one level under them that are no table or file either
-FRONT = {"lovdata.no/", "www.regjeringen.no/", "www.ssb.no/statbank", "data.brreg.no/oppgaveregisteret/", "eur-lex.europa.eu/", "data.stortinget.no/", "data.norge.no/", "lovdata.no/register/lovtidend"}
+# data.stortinget.no/eksport answers 404 by itself (QA on #1564); the build reads the cases at /eksport/saker
+FRONT = {"data.stortinget.no/eksport", "lovdata.no/", "www.regjeringen.no/", "www.ssb.no/statbank", "data.brreg.no/oppgaveregisteret/", "eur-lex.europa.eu/", "data.stortinget.no/", "data.norge.no/", "lovdata.no/register/lovtidend"}
 PACKS = ("gjeldende-lover.tar.bz2", "gjeldende-sentrale-forskrifter.tar.bz2")
 
 
@@ -63,7 +64,7 @@ def test_lovdata_is_named_by_its_open_packs_and_their_file_names():
     for surface, name, url in lovdata:
         assert url.startswith("https://api.lovdata.no/v1/publicData/get/"), (surface, url)
         file = url.rsplit("/", 1)[1]
-        assert file in PACKS and file in name, (surface, name)
+        assert file in PACKS and file in name and name.endswith("(stor fil)"), (surface, name)  # a press starts a download of the whole pack
     assert {u.rsplit("/", 1)[1] for surface, _, u in lovdata if surface == "lover"} == set(PACKS)
 
 
