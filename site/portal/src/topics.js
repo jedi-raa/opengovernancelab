@@ -46,13 +46,22 @@ const topicPages = (() => {
     const admin = outside ? outside.find(f => f.code === "120" && f.net_operating_expenditure !== null && f.net_operating_expenditure !== undefined) : null;
     return { named, others: outside ? outside.filter(f => !listed.has(f.code) && f.net_operating_expenditure).length : 0, admin: admin ? { net: admin.net_operating_expenditure, year: admin.year } : null };
   }
-  // The sentences under the table. The amount is SSB's for all kommuner together: the data the page reads has no amount on administration for one kommune, and the page says so.
-  function leftOutNote(topics, body) {
+  // The kommune's own net amount on administration, from /kommune-spending?functions=120 (issue #1507): null when the build does not have it,
+  // and `net` null when SSB has no figure for the kommune. That is never told as 0.
+  const ownAdmin = (spending, code, name) => { const row = spending ? spending.data.find(r => r.region_code === code) : null; return row ? { name: name || row.region_name, net: row.net, year: spending.page.year } : null; };   // `name` is the one the page uses for the kommune
+  // An amount SSB gives in 1000 kroner, in words.
+  const thousands = n => { const one = { minimumFractionDigits: 1, maximumFractionDigits: 1 }, size = Math.abs(n);
+    return size >= 1e6 ? (n / 1e6).toLocaleString("nb-NO", one) + " milliarder kroner" : size >= 1e3 ? (n / 1e3).toLocaleString("nb-NO", one) + " millioner kroner" : number(n * 1000) + " kroner"; };
+  // The sentences under the table. `own` is the kommune's own amount on administration (ownAdmin). Without it the amount is SSB's for all kommuner together, and the page says that it is.
+  function leftOutNote(topics, body, own) {
     const out = leftOut(topics, body ? body.data.functions : null), year = out.admin ? out.admin.year || (body.data.totals || {}).year : null;
-    const billions = n => (n / 1e6).toLocaleString("nb-NO", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " milliarder kroner";
+    const table = outside("https://www.ssb.no/statbank/table/12367", "SSB, tabell 12367"), more = link("kostra-functions/120", "Se hva administrasjon består av");
+    const whole = out.admin ? "Alle kommunene til sammen brukte " + thousands(out.admin.net) + " netto på administrasjon" + (year ? " i " + year : "") + " (SSB, KOSTRA-funksjon 120). " : "";
     return el("p", { class: "soft", id: "ikke-i-tabellen" }, "Tabellen har ikke med alt kommunen bruker penger på. Vann, avløp og avfall er ikke med, fordi innbyggerne betaler for det med gebyrer. Disse er heller ikke med: "
       + out.named.join("; ") + (out.others ? "; og " + several(out.others, "annen post", "andre poster") + " i regnskapet" : "") + ". ",
-      out.admin ? ["Vi har ikke tallet for administrasjon i hver kommune. Alle kommunene til sammen brukte " + billions(out.admin.net) + " netto på administrasjon" + (year ? " i " + year : "") + " (SSB, KOSTRA-funksjon 120). ", link("kostra-functions/120", "Se hva administrasjon består av")]
+      own && own.net !== null ? [own.name + " brukte " + thousands(own.net) + " netto på administrasjon i " + own.year + " (KOSTRA-funksjon 120, ", table, "). ", more]
+        : own ? ["SSB har ikke noe tall for administrasjon i " + own.name + " for " + own.year + " (KOSTRA-funksjon 120, ", table, "). Tallet mangler. Det betyr ikke at kommunen brukte 0 kroner. ", whole, more]
+        : out.admin ? ["Vi har ikke tallet for administrasjon i hver kommune. " + whole, more]
         : "Vi har ikke beløpene for disse.");
   }
 
@@ -192,6 +201,7 @@ const topicPages = (() => {
     const movedOn = pageWatch();
     const [own, page, sheets, others] = [await api("/kommuner/" + enc(code) + "/topics"), await api("/kommuner/" + enc(code)).catch(notThere), await api("/decision-sheets").catch(notThere), await api("/service-ideas").catch(notThere)], k = own.data, mine = k.figures, name = k.region_name;
     const functions = await api("/kostra-functions").catch(notThere);   // SSB's functions for the whole country: what the table of spending leaves out is read against it
+    const admin = await api("/kommune-spending", { functions: "120" }).catch(notThere);   // each kommune's own amount on administration, which no topic has (issue #1507)
     if (movedOn()) return;
     const rows = whole.topics.map(t => ({ t, out: standing(t, mine, OUT) })), cases = sheets ? sheets.data.filter(s => s.region_code === code && kiMarked(s)) : [];
     const spent = whole.topics.map(t => ({ t, f: t.figures.find(f => f.id === "brukt-" + t.id) })).filter(r => r.f && mine[r.f.id] && mine[r.f.id].value !== null), about = page && page.data;
@@ -206,8 +216,8 @@ const topicPages = (() => {
         out.length ? el("ul", {}, out.slice(0, 3).map(f => el("li", {}, (mine[f.id].place === "highest" ? "Høyt: " : "Lavt: ") + lower(f.label) + ", " + say(mine[f.id].value, f)))) : el("p", {}, "Ingen tall skiller seg klart ut."), out.length > 3 ? el("p", { class: "soft" }, "Og " + number(out.length - 3) + " til.") : null)))),
       spent.length ? el("section", { class: "group", id: "pengene" }, el("h2", { class: "small" }, "Slik brukte kommunen pengene i " + spent[0].f.year), table("Kroner per innbygger, netto driftsutgifter. Vi har delt SSBs tall på antall innbyggere.", [["Tema"], [name, true], ["Midten", true], ["Landet", true], ["Sammenlignet"]],
         spent.map(({ t, f }) => [[link(at(code, t.id), t.label), " ", el("span", { class: "soft" }, cell(f, code))], plain(mine[f.id].value, f), groupOf(f, k.size).median === null ? "–" : plain(groupOf(f, k.size).median, f), plain(f.country, f), mine[f.id].place ? PLACE[mine[f.id].place].replace(/^./, c => c.toUpperCase()) : "–"])),
-        leftOutNote(whole.topics, functions)) : null, caveats(whole.body));
-    foot(whole.body, own, ...[page, sheets, others, spent.length ? functions : null].filter(Boolean));
+        leftOutNote(whole.topics, functions, ownAdmin(admin, code, name))) : null, caveats(whole.body));
+    foot(whole.body, own, ...[page, sheets, others, spent.length ? functions : null, spent.length ? admin : null].filter(Boolean));
   }
 
   // A topic alone: the whole country, by size of kommune, and every kommune in alphabetical order.
@@ -255,5 +265,5 @@ const topicPages = (() => {
       el("section", { class: "group" }, el("h2", { class: "small" }, "Temaene i hele landet"), el("ul", { class: "cards" }, whole.topics.map(x => el("li", { class: "fv-out" }, el("h3", {}, link(at("", x.id), x.label)), el("p", { class: "soft" }, x.covers), el("p", {}, several(x.figures.length, "tall", "tall") + " per kommune"))))), caveats(body));
     foot(body);
   }
-  return { open, chooseHere, parts: { lawsOf, say, plain, lower, listed, several, cell, groupOf, standing, lawRefs, claimList, questions, ideasOf, PLACE, WAY, OUT, at, thenNumber, LEFT_OUT, leftOut, leftOutNote } };
+  return { open, chooseHere, parts: { lawsOf, say, plain, lower, listed, several, cell, groupOf, standing, lawRefs, claimList, questions, ideasOf, PLACE, WAY, OUT, at, thenNumber, LEFT_OUT, leftOut, leftOutNote, ownAdmin } };
 })();
