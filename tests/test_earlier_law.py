@@ -164,6 +164,49 @@ def test_a_version_that_begins_on_another_day_than_the_note_says_is_held_back():
     assert not checked(note=((SECOND, "2011-01-01", ""), (SECOND, None, "")))["held_back"]   # the note leaves one of the days open
 
 
+# Issue #1142: an act can say that it takes effect before the day it is dated. Lexifina gives such a version the act's day.
+BACK = "2024-01-12-7"
+BACK_ACT = [LAW_LINE, "§ 1 første ledd skal lyde:", "Kommunen skal gi god hjelp.", "II", "Loven trer i kraft 1. januar 2024."]
+# Skatteforvaltningsloven § 8-8 and lov 22. juni 2018 nr. 71, as Lovdata's packs have them: the note says 1 January 2018, the act says «straks».
+EIGHT = "2018-06-22-71"
+EIGHT_ACT = [LAW_LINE, "III", "I lov 1. januar 2001 nr. 1 om prøve gjer ein følgjande endringar:", "§ 1 første ledd skal lyde:", "Kommunen skal gi god hjelp.",
+             "VI", "Endringane under III tek til å gjelde straks med verknad for inntektsåret 2019.", "Endringa under V tek til å gjelde 1. august 2018."]
+EIGHT_IN_FORCE = "2018-06-22, 2018-08-01, 2019-01-01, regnskapsåret 2018, inntektsåret 2019"
+
+
+def test_a_version_that_the_act_says_took_effect_before_its_day_begins_then():
+    rows = [ROWS[0], row(BACK, "2024-01-12", TWO)]
+    found = check.check(rows, {**ACTS, BACK: BACK_ACT}, {L: {"1": [(BACK, "2024-01-01", "(i kraft 1 jan 2024)")]}}, AI, "2026-10-29", {BACK: "2024-01-01"})
+    first, then = found["laws"][L]["sections"]["1"]["versions"]
+    assert not found["held_back"] and first["to"] == "2024-01-01" and (then["from"], then["dated"]) == ("2024-01-01", "2024-01-12") and "dated" not in first
+
+
+def test_skatteforvaltningsloven_8_8_keeps_the_day_the_act_gives_and_not_the_note_s():
+    rows = [ROWS[0], row(EIGHT, "2018-06-22", TWO)]
+    note = {L: {"1": [(EIGHT, "2018-01-01", "(ikr. 1 jan 2018 med virkning for inntektsåret 2019)")]}}
+    found = check.check(rows, {**ACTS, EIGHT: EIGHT_ACT}, note, AI, "2026-10-29", {EIGHT: EIGHT_IN_FORCE})
+    first, then = found["laws"][L]["sections"]["1"]["versions"]
+    assert not found["held_back"] and first["to"] == then["from"] == "2018-06-22" and "dated" not in then
+
+
+@pytest.mark.parametrize("day, in_force, lines, back", [
+    ("2024-01-01", "2024-01-01", BACK_ACT, True),
+    ("2024-01-01", None, BACK_ACT, False),                                               # Lovdata's field for the act is not there
+    ("2024-01-01", "2024-01-01, 2024-07-01", BACK_ACT, False),                            # the act took effect on more days than one
+    ("2024-01-01", "2024-01-01", BACK_ACT[:-1], False),                                   # the act does not say it
+    ("2024-01-01", "2024-01-01", [*BACK_ACT[:-1], "Leveringsfristen er 1. januar 2024."], False),   # the day, but not that it takes effect then
+    ("2024-01-15", "2024-01-15", [*BACK_ACT[:-1], "Loven trer i kraft 15. januar 2024."], False),   # after the act's day: nothing back in time
+    ("2023-07-01", "2023-07-01", [*BACK_ACT[:-1], "Lova tek til å gjelde 1. juli 2023."], True)])
+def test_only_an_act_that_says_so_itself_took_effect_back_in_time(day, in_force, lines, back):
+    assert check.back_in_time(BACK, day, in_force, lines) is back
+
+
+def test_a_version_is_not_moved_back_to_or_before_the_one_before_it():
+    rows = [row(FIRST, "2024-01-01", ONE), row(BACK, "2024-01-12", TWO)]
+    found = check.check(rows, {**ACTS, BACK: BACK_ACT}, {L: {"1": [(BACK, "2024-01-01", "(i kraft 1 jan 2024)")]}}, AI, "2026-10-29", {BACK: "2024-01-01"})
+    assert [(v["from"], "dated" in v) for v in found["laws"][L]["sections"]["1"]["versions"]] == [("2024-01-01", False), ("2024-01-12", False)]
+
+
 def test_a_change_that_was_never_the_law_by_itself_is_no_gap():
     third = "2010-06-25-40"
     acts = {**ACTS, SILENT: ["§ 1 annet ledd skal lyde:", "Fylket betaler for det."], third: ["I lov 18. juni 2010 nr. 20 om endringer gjøres følgende endringer:"]}
@@ -441,6 +484,15 @@ def test_the_page_gives_the_days_the_act_and_both_sources():
     said = shown(checked())
     assert "1 tidligere ordlyd" in said and "1.2.2001 til og med 30.6.2010" in said and "Kommunen skal gi hjelp." in said
     assert "Lexifina" in said and "CC0 1.0" in said and "Lovdata" in said and "ingen offisiell utgave" in said and "Teksten før 1.2.2001" in said
+
+
+@needs_node
+def test_the_page_says_in_words_that_a_change_took_effect_before_the_act_was_given():
+    rows = [ROWS[0], row(BACK, "2024-01-12", TWO)]
+    said = shown(check.check(rows, {**ACTS, BACK: BACK_ACT}, {L: {"1": [(BACK, "2024-01-01", "(i kraft 1 jan 2024)")]}}, AI, "2026-10-29", {BACK: "2024-01-01"}))
+    assert "Dagens ordlyd har stått siden 1.1.2024" in said and "1.2.2001 til og med 31.12.2023" in said
+    assert "Endringen gjelder fra 1.1.2024, altså fra før loven som ga den. Loven er datert 12.1.2024 og sier selv at den trer i kraft 1.1.2024." in said
+    assert "datert" not in shown(checked())
 
 
 @needs_node
