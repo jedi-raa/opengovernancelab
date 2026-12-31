@@ -1,7 +1,7 @@
 {
 "about": "The page's texts in English (issue #1285). A draft by AI: nobody has checked it.",
-"generated_by": "Claude Opus 5.5, Claude Opus 5.6, Claude Sonnet 5.6",
-"generated_on": "2026-12-30",
+"generated_by": "Claude Fable 5.2, Claude Opus 5.5, Claude Opus 5.6, Claude Sonnet 5.6",
+"generated_on": "2026-12-31",
 "review_status": "unreviewed",
 "text": {
 "Det betyr for ": "What it means for ",
@@ -5536,7 +5536,20 @@
 "Én ny EU-regel endrer": "One new EU rule changes",
 " nye EU-regler endrer": " new EU rules change",
 " endres 1. januar": " change on 1 January",
-"Vedtaket for ": "The decision for "
+"Vedtaket for ": "The decision for ",
+"én gang i året": "once a year",
+"trer": "comes",
+"trådte": "came",
+" i kraft ": " into force on ",
+"Loven ": "The act ",
+"Forskriften ": "The regulation ",
+" sier: «": " says: «",
+" i Norsk Lovtidend": " in Norsk Lovtidend",
+"Vi vet ikke når opphevingen gjelder fra.": "We do not know from when the repeal applies.",
+" ikke i dataene våre": " not in our data",
+"Teksten er ikke i dataene våre. Navnet er det Oppgaveregisteret skriver.": "The text is not in our data. The name is the one Oppgaveregisteret (the register of reporting duties) writes.",
+"Funnet av et program. Ikke validert. ": "Found by a program. Not validated. ",
+"Åpne adressen hos Lovdata": "Open the address at Lovdata"
 },
 "shown": {
 "barn født": "children born",

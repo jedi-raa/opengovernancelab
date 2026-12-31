@@ -601,6 +601,7 @@ One line per table, route or export, so that pull requests that add one touch di
     The window of such a service has the line «Grunnlag for å bygge løsningen», marked as AI's with the model and the day from `om.json` (`win.json` `tj.bb`) and «Ikke validert»,
     and it links the service's page in the portal, which shows the basis whole.
     No service is given a basis the data does not mark. The surface Tjenester links once to `#build-basis` in the portal.
+    A legal basis of a form (`win.json` `forms[].law[]`) is `[document, section number, null, section, name, null]`; where the document is not in the build, the name is the register's `title_as_written` and a seventh item follows, `[target_url, repeal]`, the repeal being `[act, act id, section number, words, in force on, address]` or null, shown as found by a program and «Ikke validert» (issue #1306).
   - `kom.json`, `kom-lenker.json`, `km.json`, `km-COUNTY.json` and `lok-COUNTY.json` are the figures, services, topics and own regulations of the kommuner.
     In `km-COUNTY.json` a kommune's `g` is its grant from `state_grants`, in 1,000 kroner:
     `[rammetilskudd, change, per_resident, page_url, changes, annex_url]`, where `changes` are the seven of the annex in the order `km.json` `gk` names them.
