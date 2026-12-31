@@ -13,7 +13,7 @@ from ogl_publish import english
 from node_script import run_node
 
 SRC = Path(__file__).resolve().parents[1] / "site" / "tvilling" / "src"
-CODE = {name: (SRC / name).read_text("utf-8") for name in ("analyse-regne.js", "analyse.js", "analyse-figur.js", "sporsmal.js", "tilstand.js", "pyramide.js", "olje.js", "samme-tid.js")}
+CODE = {name: (SRC / name).read_text("utf-8") for name in ("analyse-regne.js", "analyse.js", "analyse-figur.js", "analyse-flater.js", "sporsmal.js", "tilstand.js", "pyramide.js", "olje.js", "samme-tid.js")}
 
 
 def _js(expression: str):
@@ -134,6 +134,7 @@ def test_what_the_page_reckons_is_not_called_the_words_of_the_source():
     assert "Den er ikke en feilmargin." in CODE["analyse.js"]
     # what must be seen without unfolding anything stands in the text or by the colours
     assert "mellom de to tallene, men figuren viser ikke årsaken" in CODE["analyse.js"]
+    assert "mellom de to tallene, men figuren viser ikke årsaken" in CODE["analyse-flater.js"]
     assert "Vår framskriving: åtte av ti utfall ventes i feltet" in CODE["analyse-figur.js"]
     assert '" ", el("span", { class: "soft" }, "Regnet ut av siden.")' in CODE["analyse.js"]
 
@@ -213,3 +214,10 @@ def test_the_report_of_a_surface_says_what_is_left_out_and_what_ai_made():
 def test_a_link_to_a_surface_carries_the_axes_the_colours_and_the_chart():
     assert "fOf2() ? { y: S.y, x: S.x, by: S.by, fig: S.fig }" in CODE["tilstand.js"]
     assert 'for (const f of ["y", "x", "by"])' in FLATER["analyse-flater.js"]
+
+
+def test_hours_on_forenkle_are_named_by_the_form():
+    """Two forms can stand under one rule. Named by the rule, the same name stood twice in the ranking (QA on PR 1496)."""
+    assert '/^Skjemaet «(.+)» tar /' in CODE["analyse-flater.js"]
+    made = (SRC.parents[2] / "core/publish/ogl_publish/simplification.py").read_text("utf-8")
+    assert "Skjemaet «{" in made and "» tar {" in made  # the words the page takes the name from

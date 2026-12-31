@@ -180,6 +180,7 @@ const LAWSRC = ["Lovdata", "https://lovdata.no/"],
     forenkling: {
       one: "mulig forenkling",
       many: "mulige forenklinger",
+      called: (r, y) => (y === "Timer i året" ? r.why.match(/^Skjemaet «(.+)» tar /)?.[1] : ""),
       y: [["Timer i året", "sum", "Timer skjemaene tar i året", "timer"], ["Regler som viser hit", "med", "Regler som viser til den"]],
       x: [["Departement"], ["Hva kan gjøres", "", "Hva som kan gjøres"], ["Tegnet", "", "Tegnet programmet fant"], ["Sist endret", "yr", "Året regelen sist ble endret"]],
       by: ["Hva kan gjøres"],
@@ -271,7 +272,8 @@ const LAWSRC = ["Lovdata", "https://lovdata.no/"],
   ANAMON = ["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"],
   FHUE = ["law", "form", "guide", "reg", "svc"],
   fOf2 = () => ANAF[A.id] || (A.dept && !A.sak ? ANAFDEP : null),
-  rowN = (r) => asShown(r.name),
+  /* What a row is called. Where the surface says so, the measure decides: the hours are the form's, not the rule's it stands under */
+  rowN = (r) => asShown(ANAF[A.id]?.called?.(r, S.y) || r.name),
   noV = (v) => v == null || v === "" || v === "–" || (typeof v === "number" && !Number.isFinite(v)),
   colH = (h) => A.cols.find((c) => c.h === bY(h));
 /* The picture is put among the others of the surface the first time it is opened, last, so that a view somebody has saved still means the same */
