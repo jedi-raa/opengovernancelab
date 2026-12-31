@@ -226,7 +226,7 @@ def test_the_quoted_rules_and_coming_wordings_stand_in_the_pinned_pack():
             coming.extend((section_id, words) for words in rest)
     quotes = coming_quotes()
     # Pinned, so that a rule the reader above misses, or one that is taken away, is seen. Change the numbers with the rules.
-    assert (len(current), len(coming), len(quotes)) == (26, 2, 4)
+    assert (len(current), len(coming), len(quotes)) == (30, 2, 4)
     # The amending act is read for § 21-12 only: a coming wording for another section needs its own act read here.
     assert {section_id for section_id, _ in coming} == {SECTION_21_12}
     assert {(document, section) for document, section, _ in quotes} == {(f"LOV-{FOLKETRYGDLOVEN}", "21-12")}
