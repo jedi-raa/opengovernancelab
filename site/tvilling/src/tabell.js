@@ -189,7 +189,7 @@ const elsewhereLine = () =>
     : [];
 /* The kommune or fylke the search names, with a button that opens it: the rows here are laws, demands or services, not kommuner */
 const placeLine = () => {
-  const P2 = S.q && A.id !== "kommune" && !A.sim ? placesIn(S.q) : [],
+  const P2 = S.q && !A.sim ? placesIn(S.q).filter((x) => A.id !== "kommune" || (x.code && !vis.some((r) => r.code === x.code))) : [],
     L = P2.slice(0, 3);
   return L.length
     ? [
@@ -239,8 +239,9 @@ function bar() {
               id: "q",
               type: "search",
               "aria-label": "Søk i tabellen og bildet",
-              placeholder: A.measures ? "Søk etter en kommune" : "Søk",
+              placeholder: A.measures ? "Søk kommune" : "Søk",
               value: S.q,
+              onfocus: () => setTimeout(searchUp, 0),
               oninput: (e) => {
                 playOut();
                 S.q = e.target.value.trim();
@@ -835,7 +836,7 @@ function table() {
                         narrow();
                       },
                     },
-                    nf(n) + " treff uten filtrene. Vis dem",
+                    nf(n) + " treff uten filtrene. " + (n === 1 ? "Vis det" : "Vis dem"),
                   ),
                 )
               : []),

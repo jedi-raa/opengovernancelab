@@ -1042,6 +1042,7 @@ function setDay() {
     el(
       "div",
       { class: "tr" },
+      el("button", { type: "button", id: "topq", title: "Søk", "aria-label": "Søk", onclick: toSearch }, ico("find", 18)),
       el(
         "button",
         { type: "button", id: "fbb", title: "Meld fra om feil eller forslag", onclick: () => feedback() },
