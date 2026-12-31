@@ -127,3 +127,15 @@ def test_a_count_that_rests_on_ai_says_so_in_its_first_sentence(surface, kw, ai)
 def test_a_colour_ai_has_read_says_so_in_the_legend():
     assert 'c.name + (fKi(n, [c]) ? " (KIs lesning, ikke validert)" : "") + ":"' in FLATER
     assert " (KIs lesning, ikke validert)" in WORDS and AI in WORDS
+
+
+def test_kommunes_figures_share_the_legend_and_have_no_surface():
+    """QA on #1570: on Kommune, n.F is undefined, and fKi threw «Cannot read properties of undefined (reading 'kiCols')» from the legend."""
+    if not shutil.which("node"):
+        pytest.skip("node is not here")
+    done = run_node(STUBS + FLATER + """
+const n = { fl: 0, has: [{}], R: [{}] };
+console.log(JSON.stringify([fKi(n, [{ h: "Innbyggere" }]), fKi(n, [{ h: "Innbyggere" }], true), fKi(n, [{ h: "x", ki: 1 }]), fKi(n, [null])]));""")
+    assert done.returncode == 0, done.stderr[-800:]
+    assert json.loads(done.stdout) == [False, False, True, False]
+    assert "n.F?.kiCols?.includes(c.h)" in FLATER and "!!n.F?.kiRows" in FLATER

@@ -813,9 +813,9 @@ const fThumb = (n, y, x) => {
     c = n.XL.find((z) => z.id === x);
   return x === "rad" ? "bars" : !c ? "scatter" : c.as ? "cols" : Y.how === "med" ? "swarm" : "bars";
 };
-/* Whether AI found, wrote or sorted what these columns show, or, with rows, the rows that are counted */
+/* Whether AI found, wrote or sorted what these columns show, or, with rows, the rows that are counted. Kommune's figures share the legend and have no surface (n.F). */
 function fKi(n, C, rows) {
-  return C.some((c) => c && (c.ki || /^Mulige|KI$/.test(c.h || "") || n.F.kiCols?.includes(c.h))) || (!!rows && !!n.F.kiRows && n.has.some(n.F.kiRows));
+  return C.some((c) => c && (c.ki || /^Mulige|KI$/.test(c.h || "") || n.F?.kiCols?.includes(c.h))) || (!!rows && !!n.F?.kiRows && !!n.has?.some(n.F.kiRows));
 }
 /* The services of the state and those of the kommuner have each their own list of areas, so one field can stand twice under two names, as «Helse og sykdom» and «Helse og omsorg».
    No source says which are the same, so they are not joined; where a figure of the areas has both lists, the answer says the order may change (issue #1556). */
