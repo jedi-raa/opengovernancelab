@@ -427,7 +427,7 @@ function anaToggle() {
   rail();
   apply();
   wake();
-  $("anab").focus();
+  $(isAna() ? "anab" : "anao").focus();
 }
 /* ---- The axes, in the left bar ---- */
 function fRail() {

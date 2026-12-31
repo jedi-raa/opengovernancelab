@@ -227,3 +227,13 @@ def test_one_year_ahead_does_not_open_as_one_column():
     """Lovendringer opens on what is ahead. Live on 31 December that was one column for 2027 with 100 per cent of all."""
     assert re.search(r'one = x0\?\.as === "year" && new Set\(vis\.map\(x0\.val\)', CODE["analyse-flater.js"])
     assert "S.x : one ? one.id :" in CODE["analyse-flater.js"]
+
+
+def test_the_way_in_to_analyser_stands_at_left():
+    """The owner did not find it beside the pictures at right (31 December). It stands over the heading at left, where Kommune has its tab."""
+    page = (SRC / "page.html").read_text("utf-8")
+    rail = page[page.index('<aside id="rail"') : page.index("</aside>")]
+    assert rail.index('id="qs"') < rail.index('id="anasw"') < rail.index('id="ttl"')
+    assert page.count('id="anasw"') == 1 and 'id="anab"' not in page
+    time = (SRC / "tidslinje.js").read_text("utf-8")
+    assert '["anao", "eye", "Oversikt", "Se bildet"]' in time and '["anab", "chart", "Analyser",' in time

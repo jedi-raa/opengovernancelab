@@ -1,7 +1,7 @@
 /* ---- Analyser (Kommune): the reader chooses what stands on the vertical and the horizontal axis, and the page chooses the figure that suits them (analyse-regne.js). What is
    shown is a small report: the figure, what the numbers say, what to be careful with, and the sources. It can be shared as a link, taken to a spreadsheet, saved as a picture and
    printed. The figures are drawn as SVG, over the canvas the other pictures use. ---- */
-Object.assign(ICO, { chart: '<path d="M4 4v16h16"/><path d="M8 16v-4M12 16V7M16 16v-6"/>' });
+Object.assign(ICO, { chart: '<path d="M4 4v16h16"/><path d="M8 16v-4M12 16V7M16 16v-6"/>', eye: '<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/>' });
 const ANA = {
   ready: null, // the promise of the years of every figure
   loaded: false,
