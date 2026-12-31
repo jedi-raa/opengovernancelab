@@ -64,6 +64,25 @@ def test_the_line_ahead_widens_and_needs_four_years():
     assert min(p["lo"] for p in _js("ahead5([[1, 3], [2, 2], [3, 1], [4, 0]], 5, 0)")) == 0, "a share does not go under nought"
 
 
+def test_the_span_ahead_is_eight_of_ten_also_over_more_years_than_the_table_has():
+    # Student's t for 80 and 95 per cent, from a printed table; the page has the first ten and works out the rest, within 1.5 per cent
+    for n, t80, t95 in ((12, 1.372, 2.228), (13, 1.363, 2.201), (15, 1.350, 2.160), (32, 1.310, 2.042)):
+        xs = range(2001, 2001 + n)
+        points = [[x, 10 + 0.5 * (x - 2001) + (1.5 if x % 3 == 0 else -0.5)] for x in xs]
+        mx, my = sum(xs) / n, sum(y for _, y in points) / n
+        sxx = sum((x - mx) ** 2 for x in xs)
+        b = sum((x - mx) * (y - my) for x, y in points) / sxx
+        sd = (sum((y - my - b * (x - mx)) ** 2 for x, y in points) / (n - 2)) ** 0.5
+        x = xs[-1] + 5
+        far = (x - mx) ** 2 / sxx
+        last = _js(f"ahead5({points})")[-1]
+        assert last["x"] == x and abs(last["v"] - (my + b * (x - mx))) < 1e-6
+        assert abs((last["hi"] - last["lo"]) / 2 / (sd * (1 + 1 / n + far) ** 0.5) / t80 - 1) < 0.015, n
+        line = _js(f"lineFit({points}).line({x})")
+        assert abs(line / (sd * (1 / n + far) ** 0.5) / t95 - 1) < 0.015, n
+
+
+
 def test_the_connection_is_counted_by_order_and_ties_share_a_place():
     assert _js("rankCorr([[1, 1], [2, 4], [3, 9], [4, 1000]])") == pytest.approx(1)
     assert _js("rankCorr([[1, 9], [2, 5], [3, 1]])") == pytest.approx(-1)

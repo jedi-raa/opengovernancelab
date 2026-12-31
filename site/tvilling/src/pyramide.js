@@ -1469,13 +1469,15 @@ function shareMenu() {
       ? b("link", "Del rapporten", "Y-aksen, X-aksen, året, figuren og kommunene som er uthevet", () => share(viewNow(), anaTitle(), anaWords(), null))
       : b("link", "Del visningen", "Filtre, kolonner, bilde og periode", () => share(viewNow(), "", filterW(gone), n)),
     b("filter", "Del bare filtrene", "Mottakeren beholder sine egne kolonner", () => share(viewNow(1), "", filterW(gone), S.only === "checked" ? null : n)),
-    gone
-      ? el(
-          "p",
-          { class: "soft pad" },
-          "Det du valgte i bildet («" + PK.w + "») følger ikke med lenken. Mottakeren ser alle " + nf(vis.length) + " radene som passer med filtrene.",
-        )
-      : null,
+    ...(gone
+      ? [
+          el(
+            "p",
+            { class: "soft pad" },
+            "Det du valgte i bildet («" + PK.w + "») følger ikke med lenken. Mottakeren ser alle " + nf(vis.length) + " radene som passer med filtrene.",
+          ),
+        ]
+      : []),
     el("p", { class: "soft pad" }, "Lenken blir kopiert. Lim den inn i Teams, Slack eller en e-post."),
   );
 }
