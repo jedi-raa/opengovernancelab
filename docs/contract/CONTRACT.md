@@ -672,7 +672,8 @@ One line per table, route or export, so that pull requests that add one touch di
       `p`, the sections with a possible duty today from both lists of them (`[document, section, place, words, 1 when AI found it, 1 when the section does not name the kommune]`, without those only for the fylkeskommune);
       `c`, what circulars ask (`[circular, document, section, what, words, strength, where it stands, how it differs, address]`, where 0 is in the law, 1 sharper than the law, 2 only in the circular and 3 that two readings differ);
       `cs`, the circulars, and `cm`, the models that read them and the last day one did;
-      `r`, the reports in the state's register. One duty can be on several of the lists, so they are never added together.
+      `r`, the reports in the state's register (`[name, who asks, times a year, minutes electronically, submissions a year, legal bases, what for, address, approved on, minutes by hand]`;
+      the page takes the minutes by hand where the register gives no electronic time, and says so, issue #1556). One duty can be on several of the lists, so they are never added together.
       A build without `data/state_demands.json` has no such file, and the page no such surface.
       With one kommune locked, the surface first shows that kommune's own, from files it already has (issue #1356):
       the demands are the same for all, and how many of the new or stricter ones hold for all kommuner;
