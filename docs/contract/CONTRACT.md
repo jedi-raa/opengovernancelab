@@ -554,6 +554,14 @@ One line per table, route or export, so that pull requests that add one touch di
     Its CSV (`;`, decimal comma, UTF-8 with a mark) begins with the headings and the rows; the axes, the year, the link, the sources with addresses, what the figures show and more about them stand under them.
     The figure has the whole width. Two sentences and the sources stand under it, the rest is folded under «Mer om tallene», and one button («Del og last ned») has the link, the CSV, the picture and print.
     An empty cell means the source has no figure.
+  - **Analyser on the other surfaces** (`analyse-flater.js` and `analyse-flater-figur.js`) is a picture of the surfaces named in `ANAF`, and of the page of each ministry (`ANAFDEP`): `lover`, `lovendringer`, `feil`, `tjenester`, `skjemaer`, `losninger`, `departement`, `krav`, `forenkling`, `borgerreisen`, `administrasjon` and `forbedring`.
+    The button «Analyser» beside «Visualisering» opens it, and goes back to the picture before.
+    The y-axis is the number of rows or a column with a number, put together as a sum or as the middle one; the x-axis is a column to divide by, a year or a month of a day, another number, or the rows ranked. A third choice gives the colours.
+    `ANAF` has only names of columns; the figures come from the rows the table shows, with the same filters. A column that is not in the build is not offered.
+    `fFigs()` gives the charts that suit. Numbers below zero and middle values are never drawn as parts of a whole.
+    Rows without the figure or the word are left out, and the report says how many. Where a surface has AI's mark (`mark`), the report, its CSV and its picture have it too.
+    A view and a link keep `y`, `x`, `by` and `fig`, by the names of the columns.
+    `tvillingen`, `min`, `lovlab`, `prototyper` and SIM Norge have none: the first two gather what the others have, and the others hold drafts or a model's own runs.
   - **The two files from a table** (issue #1322, `context()` and `sheet()` in `site/tvilling/src/pyramide.js`):
     the file for AI and the spreadsheet (CSV, `;`). Both say the surface, the day of the download, the period (only where the surface has a timeline; Min kommune has none), the ministry, the kinds, the search, each filter, the figure on the map with its year and source, and the number of rows.
     Both have one line for each column with a tip: the column's own words, with the year and the table where it has them;
