@@ -109,6 +109,7 @@ SOURCE_PAGES = [
     ("domstol", "Høyesterett", "https://www.domstol.no/no/hoyesterett/avgjorelser/"),
     ("klimaservicesenter", "Norsk klimaservicesenter", "https://klimaservicesenter.no/kss/klimaprofiler/kommunevise-klimaprofiler"),
     ("nve-ssb-naturfare", "NVE og SSB, naturfare", "https://www.varsom.no/flom-og-jordskred/varsling/"),
+    ("nve-dsb-hendelser", "NVE og DSB, skred og oppdrag for brannvesenet", "https://brannstatistikk.no/search"),
     ("vann-og-nett", "Helsedirektoratet og Nkom, vann og nett", "https://nkom.no/statistikk/nedlasting-av-datasett"),
     ("dsb-kommuneundersokelsen", "DSB, Kommuneundersøkelsen", "https://www.dsb.no/ros-og-beredskap/kommuner/kommuneundersokelsen/"),
     ("norskpetroleum", "Norskpetroleum.no", "https://www.norskpetroleum.no/"),
@@ -762,8 +763,9 @@ def _preparedness(pages: _Pages, here: str, outlook: list[dict[str, Any]], name:
 
 
 def _hazard(pages: _Pages, here: str, outlook: list[dict[str, Any]], name: str) -> list[str]:
-    """NVE's warnings, which are not events, and SSB's buildings on exposed ground, where "not mapped" is not safe (issue #636)."""
-    asked = [m for m in outlook if m["topic"] == "hazard"]
+    """NVE's warnings, which are not events, SSB's buildings on exposed ground, where "not mapped" is not safe, and what was registered as having happened (issue #636)."""
+    asked = [m for m in outlook if m["topic"] == "hazard" and m["basis"] != "registered"]
+    happened = [m for m in outlook if m["topic"] == "hazard" and m["basis"] == "registered"]
     if not asked:
         return []
     said = lambda f, unit: escape(f["mark"].rstrip(".")) if f["value"] is None else f"<strong>{number(f['value'])}</strong> {escape(unit)}"  # noqa: E731
@@ -772,7 +774,9 @@ def _hazard(pages: _Pages, here: str, outlook: list[dict[str, Any]], name: str) 
                                     f"Vi har talt dagene i {a('https://api.nve.no/doc/flomvarsling/', 'NVEs åpne liste over varsler')}. "
                                     "At noe ikke er kartlagt, betyr ikke at det er trygt."),
             ul(f"{a(m['figures'][-1]['url'] or m['page'], m['label'])}: {said(m['figures'][-1], m['unit'])}" + (f". {escape(m['note'])}" if m["note"] else "") for m in asked),
-            p(f"Dette sier loven og NVE om det. KI har valgt ut setningene {DRAFT}."), ul(told(t) for m in asked for t in m["ties"])]
+            *([p("Dette har noen registrert at har skjedd. Null betyr at ingen har registrert noe, ikke at ingenting har skjedd."),
+               ul(f"{a(m['figures'][-1]['url'] or m['page'], m['label'])} ({escape(m['publisher'])}): {said(m['figures'][-1], m['unit'])}" + (f". {escape(m['note'])}" if m["note"] else "") for m in happened)] if happened else []),
+            p(f"Dette sier loven og NVE om det. KI har valgt ut setningene {DRAFT}."), ul(told(t) for m in [*asked, *happened] for t in m["ties"])]
 
 
 def _supply(pages: _Pages, here: str, outlook: list[dict[str, Any]], name: str) -> list[str]:
