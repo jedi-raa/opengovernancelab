@@ -92,12 +92,35 @@ let vis = [];
 @needs_node
 def test_every_figure_is_explained_and_every_question_asks_for_figures_there_are():
     held, questions = run("console.log(JSON.stringify([LANDF, LANDQ]))")
-    assert list(held) and set(held) == set(P.FIGURES) and all(d in (-1, 0, 1) and says.endswith(".") for d, says in held.values())
+    assert list(held) and set(held) == set(P.FIGURES) and all(d in (-1, 0, 1) and says.endswith(".") for d, says, _ in held.values())
     assert {q[0] for q in questions} == {"na", "fram", "prob", "valg"} and len({q[1] for q in questions}) == len(questions)
     for kind, _, figures, think in questions:
         assert think.endswith("?") and (figures in ("bad", "good", "ways") or set(figures) <= set(P.FIGURES)), kind
     fixed = {k for k, f in P.FIGURES.items() if "faste" in (f["note"] or "")}
-    assert {k for k, f in P.FIGURES.items() if "kr" in f["unit"].split() and held[k][0]} <= fixed, "kroner of the day rise with the prices, so more of them is never called better"
+    assert {k for k, f in P.FIGURES.items() if {"kr", "øre"} & set(f["unit"].split()) and held[k][0]} <= fixed, "kroner of the day rise with the prices, so more of them is never called better"
+
+
+@needs_node
+def test_every_figure_says_which_way_is_better_and_why():
+    """AGENTS.md, rule 4: the reader can see AI's choice for each figure, and disagree."""
+    held = run("console.log(JSON.stringify(LANDF))")
+    starts = {1: r"(Høyere|Mer|Flere) er bedre, fordi ", -1: r"(Lavere|Mindre|Færre) er bedre, fordi ", 0: r"Det kommer an på: "}
+    assert [k for k, (way, _, why) in held.items() if not re.match(starts[way] + r"\S.*\.$", why)] == []
+    assert 'el("h4", {}, "Hva er bedre?"), el("p", { class: "lbet" }, LANDF[f.id][2])' in CODE, "in the figure that is open"
+    assert '["Hva som er bedre, valgt av KI", LANDF[r.f.id][2]]' in CODE, "and beside the table"
+
+
+@needs_node
+def test_the_sentence_that_counts_better_and_worse_says_that_ai_chose():
+    answer = CODE[CODE.index("/* What the figures say together"): CODE.index("/* One figure, large")]
+    said = run(answer + """
+const f = (id, a, b) => ({id, name: id, d: 1, unit: "%", ahead: [], y: {2020: a, 2025: b}}), L = [f("neet", 10, 8), f("vold", 5, 9), f("ensomhet", 5, 9), f("eldre", 5, 9)];
+vis = L;
+console.log(JSON.stringify([["na", "", ["x"]], ["prob", "", "bad"], ["valg", "", "good"]].map((q) => lAnswer(q, L)).concat(lAnswer(["na", "", ["x"]], [L[3]]))));""")
+    chose = "KI har valgt hva som er bedre for hvert tall. Etter det valget er "
+    assert said[0] == chose + "1 av 4 tall blitt bedre og 2 blitt dårligere de siste fem årene. For 1 av dem kommer det an på hvem du spør. Mest å se på: «vold»."
+    assert said[1].startswith(chose + "4 av 4 tall blitt dårligere ") and said[2].startswith(chose + "4 av 4 tall blitt bedre ")
+    assert said[3].startswith("Her har KI ikke valgt")
 
 
 @needs_node

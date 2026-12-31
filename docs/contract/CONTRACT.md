@@ -699,7 +699,7 @@ One line per table, route or export, so that pull requests that add one touch di
     `ahead` (the years SSB projects), `sum` (1 when this project added or divided SSB's figures), `table` and `url`.
     `laws` is `[theme, number of the law, section, section number, its words]`. AI chose the laws.
     The page (`landet.js`) counts which way each figure went over one year, five years or all of them; under two per cent is called unchanged.
-    Which way is the better one is AI's choice and stands in `LANDF`, 0 where people would disagree. A figure in kroner of the day is always 0. The page says that AI chose.
+    Which way is the better one is AI's choice and stands in `LANDF`, 0 where people would disagree. A figure in kroner or øre of the day is always 0. Each figure says in words which way is better and why, and the sentence that counts them says that AI chose.
     A build without the figures has no such file; `om.json` names it as missing and the tab is not there.
   - `forenkling.json` is the workbench "Forenkle": `lanes`, `guards`,
     `signs` (`[name, lane, what, for, against, [read, both yes, both no, split, remade]]`),

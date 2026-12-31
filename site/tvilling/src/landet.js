@@ -3,56 +3,57 @@
    their own. Which way is the better one is AI's choice, stands in LANDF, and is said on the page; where people would disagree, it says nothing. ---- */
 Object.assign(ICO, { land: '<path d="M12 3c-3 0-5.500 2.300-5.500 5.400C6.500 12.500 12 19 12 19s5.500-6.500 5.500-10.600C17.500 5.300 15 3 12 3z"/><circle cx="12" cy="8.500" r="2"/><path d="M5 21h14"/>' });
 const LAND = "landet",
-  /* by figure: 1 where more is better, -1 where less is, 0 where it depends on whom one asks or where the figure is in kroner of the day and rises with the prices; and what it means for people */
+  /* by figure: 1 where more is better, -1 where less is, 0 where it depends on whom one asks or where the figure is in kroner of the day and rises with the prices;
+     what it means for people; and why that way is the better one, so that a reader can disagree */
   LANDF = {
-    innbyggere: [0, "Flere folk gir flere hender, og flere som trenger skole, bolig og helsehjelp."],
-    sysselsatte: [1, "De som jobber, lager det vi lever av og betaler mesteparten av skatten."],
-    "offentlig-formue": [0, "Det vi har spart, kan betale for tjenester senere. Men penger kan ikke pleie noen. Det må folk gjøre."],
-    "offentlige-utgifter": [0, "Dette er alt fra pensjon og sykehus til veier og skoler. Prisene stiger også, så mer penger er ikke alltid mer hjelp."],
-    "kraft-laget": [0, "Vann og vind avgjør mye. Derfor svinger tallet fra år til år."],
-    "kraft-brukt": [0, "Strøm som erstatter olje og gass, er bra for klimaet, men da må det lages mer av den."],
-    strompris: [-1, "Dette er det en vanlig husholdning betaler for hver kilowattime, med nettleie og avgifter. Prisstigningen ellers er ikke trukket fra."],
-    korn: [1, "Kornet er noe av det vi har å leve av hvis grensene stenger. Dårlig vær kan halvere avlingen."],
-    jordbruksareal: [1, "Jord som er bygd ned, får vi ikke tilbake."],
-    boliger: [0, "Det sier hvor mange boliger som finnes, ikke om de ligger der folk vil bo."],
-    "boliger-fullfoert": [1, "Bygges det lite nå, kan det bli trangt og dyrt om noen år."],
-    trangbodd: [-1, "Trangt betyr færre rom enn det er folk til, og få kvadratmeter til hver."],
-    "hoeyere-utdanning": [0, "Mer utdanning gir flere til noen jobber. Vi trenger også folk med fagbrev."],
-    "utdanning-utgifter": [0, "Pengene går til barnehage, skole og studier. Tallet sier ikke hva elevene lærer."],
-    klimagasser: [-1, "Dette slippes ut i Norge. Olje og gass som brennes i andre land, er ikke med."],
-    "vernet-areal": [1, "Vern stanser det meste av bygging. Det hjelper dyr og planter, men setter også grenser for dem som vil bygge."],
-    elbiler: [1, "Hver elbil bruker strøm der en annen bil bruker bensin eller diesel."],
-    levealder: [1, "Så lenge kan en nyfødt vente å leve, hvis alt blir som i dag."],
-    "helse-utgifter": [0, "Vi blir eldre, og behandlingen blir bedre og dyrere."],
-    ensomhet: [-1, "Ensomhet går ut over både helsen og livsgleden."],
-    "uten-fastlege": [-1, "De har rett til en fast lege, men møter vikarer."],
-    "tannlege-udekket": [-1, "Voksne betaler det meste av tannlegen selv."],
-    lavinntekt: [-1, "Når det varer i flere år, er det vanskelig å klare en uventet regning."],
-    "lavinntekt-barn": [-1, "Barn kan gå glipp av fritid, ferier og venner når pengene ikke strekker til."],
-    reallonn: [1, "Over null kan du kjøpe mer for lønnen enn året før. Under null kan du kjøpe mindre."],
-    priser: [0, "Prisene stiger nesten alltid. Det som betyr noe, er om lønnen og trygden stiger like mye."],
-    boligpris: [0, "Godt for den som eier, tungt for den som skal kjøpe sin første."],
-    "formue-topp": [0, "Mye av det er bolig, og aksjer i bedrifter. Hvor likt det bør fordeles, er et politisk spørsmål."],
-    "vann-oevelse": [1, "Den som har øvd, finner feilene før det gjelder."],
-    "vann-avbrudd": [-1, "Gamle rør ryker oftere."],
-    "vann-lekkasje": [-1, "Vi renser vann som aldri kommer fram til springen."],
-    "forsvar-utgifter": [0, "Verden er blitt mer urolig. Penger til forsvar kan ikke brukes til noe annet."],
-    vold: [-1, "Det viser hva folk anmelder, ikke alt som skjer."],
-    trafikkdrepte: [-1, "Tallene er små, så ett år kan være tilfeldig. Se på flere år samlet."],
-    "tillit-rettsvesen": [1, "Vi følger reglene fordi vi stoler på at de gjelder likt for alle."],
-    "tillit-politisk": [1, "Uten tillit er det vanskelig å bli enige om noe som koster nå og hjelper senere."],
-    valgdeltakelse: [1, "Jo flere som stemmer, jo flere er med på å bestemme."],
-    "bnp-fastland": [1, "Det er dette vi har å dele hvis vi ser bort fra olje og gass."],
-    neet: [-1, "Mange av dem kommer seg i jobb igjen, men jo lenger det varer, jo vanskeligere blir det."],
-    sykefravaer: [-1, "Når mange er syke, blir det mer å gjøre for dem som er på jobb."],
-    eksport: [0, "Det vi selger, betaler for det vi kjøper fra andre. Prisstigningen er ikke trukket fra."],
-    "eksport-olje": [0, "Prisen på gass og olje bestemmer mye. Uten dem kjøper vi mer enn vi selger."],
-    import: [0, "Vi kjøper det andre lager bedre eller billigere. Det gjør oss også avhengige av dem."],
-    forskning: [1, "Det tar tid før forskning blir til jobber."],
-    yrkesaktive: [1, "Jo lavere tallet er, jo færre er det til å jobbe for hver av de eldste."],
-    eldre: [0, "At flere blir gamle, er en seier. Mange av dem vil trenge hjelp i hverdagen."],
-    barn: [0, "Færre barn gir ledige plasser på skolen nå, og færre voksne om tjue år."],
-    fruktbarhet: [0, "Hvor mange barn folk får, er deres eget valg. Tallet sier noe om hvor mange vi blir."],
+    innbyggere: [0, "Flere folk gir flere hender, og flere som trenger skole, bolig og helsehjelp.", "Det kommer an på: Flere folk gir flere hender, men også flere som trenger hjelp."],
+    sysselsatte: [1, "De som jobber, lager det vi lever av og betaler mesteparten av skatten.", "Flere er bedre, fordi det da er flere som deler på jobben og betaler skatt."],
+    "offentlig-formue": [0, "Det vi har spart, kan betale for tjenester senere. Men penger kan ikke pleie noen. Det må folk gjøre.", "Det kommer an på: Mer oppspart gir trygghet, men pengene kunne også vært brukt nå. Tallet stiger dessuten med prisene."],
+    "offentlige-utgifter": [0, "Dette er alt fra pensjon og sykehus til veier og skoler. Prisene stiger også, så mer penger er ikke alltid mer hjelp.", "Det kommer an på: Mer penger kan gi bedre tjenester, eller bare bety at alt er blitt dyrere."],
+    "kraft-laget": [0, "Vann og vind avgjør mye. Derfor svinger tallet fra år til år.", "Det kommer an på: Mer strøm gir rom for mer industri, men kan kreve mer natur."],
+    "kraft-brukt": [0, "Strøm som erstatter olje og gass, er bra for klimaet, men da må det lages mer av den.", "Det kommer an på: Mer strøm kan erstatte olje og gass, men kan også være sløsing."],
+    strompris: [0, "Dette er det en vanlig husholdning betaler for hver kilowattime, med nettleie og avgifter. Prisstigningen ellers er ikke trukket fra.", "Det kommer an på: Lav pris er bra for den som betaler, men gir mindre grunn til å spare. Prisene ellers stiger også."],
+    korn: [1, "Kornet er noe av det vi har å leve av hvis grensene stenger. Dårlig vær kan halvere avlingen.", "Mer er bedre, fordi vi da klarer oss lenger med egen mat."],
+    jordbruksareal: [1, "Jord som er bygd ned, får vi ikke tilbake.", "Mer er bedre, fordi vi trenger jorden for å lage mat."],
+    boliger: [0, "Det sier hvor mange boliger som finnes, ikke om de ligger der folk vil bo.", "Det kommer an på: Flere boliger hjelper bare der folk mangler et sted å bo."],
+    "boliger-fullfoert": [1, "Bygges det lite nå, kan det bli trangt og dyrt om noen år.", "Flere er bedre, fordi det da blir lettere å finne et sted å bo. Ulempen er at det tar plass og natur."],
+    trangbodd: [-1, "Trangt betyr færre rom enn det er folk til, og få kvadratmeter til hver.", "Færre er bedre, fordi folk trenger plass til å sove, leke og gjøre lekser."],
+    "hoeyere-utdanning": [0, "Mer utdanning gir flere til noen jobber. Vi trenger også folk med fagbrev.", "Det kommer an på: Det avhenger av hvilke fag folk tar, og hva vi mangler."],
+    "utdanning-utgifter": [0, "Pengene går til barnehage, skole og studier. Tallet sier ikke hva elevene lærer.", "Det kommer an på: Mer penger kan gi bedre skole, men prisene og lønningene stiger også."],
+    klimagasser: [-1, "Dette slippes ut i Norge. Olje og gass som brennes i andre land, er ikke med.", "Lavere er bedre, fordi utslippene varmer opp kloden."],
+    "vernet-areal": [1, "Vern stanser det meste av bygging. Det hjelper dyr og planter, men setter også grenser for dem som vil bygge.", "Mer er bedre, fordi dyr og planter trenger steder der de får være i fred."],
+    elbiler: [1, "Hver elbil bruker strøm der en annen bil bruker bensin eller diesel.", "Flere er bedre, fordi de ikke slipper ut klimagasser når de kjører."],
+    levealder: [1, "Så lenge kan en nyfødt vente å leve, hvis alt blir som i dag.", "Høyere er bedre, fordi flere da får leve et langt liv."],
+    "helse-utgifter": [0, "Vi blir eldre, og behandlingen blir bedre og dyrere.", "Det kommer an på: Mer penger kan gi bedre hjelp, eller bety at hjelpen er blitt dyrere."],
+    ensomhet: [-1, "Ensomhet går ut over både helsen og livsgleden.", "Lavere er bedre, fordi ensomhet gjør folk syke og triste."],
+    "uten-fastlege": [-1, "De har rett til en fast lege, men møter vikarer.", "Færre er bedre, fordi det er tryggere å ha en lege som kjenner deg."],
+    "tannlege-udekket": [-1, "Voksne betaler det meste av tannlegen selv.", "Færre er bedre, fordi dårlige tenner blir verre av å vente."],
+    lavinntekt: [-1, "Når det varer i flere år, er det vanskelig å klare en uventet regning.", "Færre er bedre, fordi lite penger over tid gjør livet trangere."],
+    "lavinntekt-barn": [-1, "Barn kan gå glipp av fritid, ferier og venner når pengene ikke strekker til.", "Færre er bedre, fordi barn ikke kan velge hva familien har å leve av."],
+    reallonn: [1, "Over null kan du kjøpe mer for lønnen enn året før. Under null kan du kjøpe mindre.", "Høyere er bedre, fordi lønnen da rekker lenger."],
+    priser: [0, "Prisene stiger nesten alltid. Det som betyr noe, er om lønnen og trygden stiger like mye.", "Det kommer an på: Høyere priser er et problem hvis inntekten ikke følger med."],
+    boligpris: [0, "Godt for den som eier, tungt for den som skal kjøpe sin første.", "Det kommer an på: Høye priser er bra for den som skal selge, og dårlig for den som skal kjøpe."],
+    "formue-topp": [0, "Mye av det er bolig, og aksjer i bedrifter. Hvor likt det bør fordeles, er et politisk spørsmål.", "Det kommer an på: Noen vil ha jevnere fordeling. Andre mener at store formuer gir jobber."],
+    "vann-oevelse": [1, "Den som har øvd, finner feilene før det gjelder.", "Flere er bedre, fordi øvelse gjør at vannet kommer raskere tilbake når noe skjer."],
+    "vann-avbrudd": [-1, "Gamle rør ryker oftere.", "Færre er bedre, fordi alle trenger vann hele tiden."],
+    "vann-lekkasje": [-1, "Vi renser vann som aldri kommer fram til springen.", "Mindre er bedre, fordi det er bortkastet å rense vann som ingen får."],
+    "forsvar-utgifter": [0, "Verden er blitt mer urolig. Penger til forsvar kan ikke brukes til noe annet.", "Det kommer an på: Mer til forsvar kan gi trygghet, men blir ikke brukt på annet. Prisene stiger også."],
+    vold: [-1, "Det viser hva folk anmelder, ikke alt som skjer.", "Lavere er bedre, fordi ingen skal bli utsatt for vold. Men høyere tall kan også bety at flere tør å anmelde."],
+    trafikkdrepte: [-1, "Tallene er små, så ett år kan være tilfeldig. Se på flere år samlet.", "Færre er bedre, fordi hvert tall er et menneske."],
+    "tillit-rettsvesen": [1, "Vi følger reglene fordi vi stoler på at de gjelder likt for alle.", "Høyere er bedre, fordi folk da lettere godtar en dom."],
+    "tillit-politisk": [1, "Uten tillit er det vanskelig å bli enige om noe som koster nå og hjelper senere.", "Høyere er bedre, fordi det da er lettere å løse noe sammen. Men litt tvil kan også være sunt."],
+    valgdeltakelse: [1, "Jo flere som stemmer, jo flere er med på å bestemme.", "Høyere er bedre, fordi flere da er med på å velge hvem som styrer."],
+    "bnp-fastland": [1, "Det er dette vi har å dele hvis vi ser bort fra olje og gass.", "Høyere er bedre, fordi vi da har mer å dele. Tallet sier ikke hvem som får, eller hva naturen betaler."],
+    neet: [-1, "Mange av dem kommer seg i jobb igjen, men jo lenger det varer, jo vanskeligere blir det.", "Færre er bedre, fordi det er lettere å få jobb senere når man kommer i gang tidlig."],
+    sykefravaer: [-1, "Når mange er syke, blir det mer å gjøre for dem som er på jobb.", "Lavere er bedre, fordi færre da er syke. Men det er ikke bra hvis syke går på jobb."],
+    eksport: [0, "Det vi selger, betaler for det vi kjøper fra andre. Prisstigningen er ikke trukket fra.", "Det kommer an på: Mer salg gir inntekter, men tallet stiger også når prisene stiger."],
+    "eksport-olje": [0, "Prisen på gass og olje bestemmer mye. Uten dem kjøper vi mer enn vi selger.", "Det kommer an på: Salget gir penger til fellesskapet, men oljen og gassen gir utslipp der de brennes."],
+    import: [0, "Vi kjøper det andre lager bedre eller billigere. Det gjør oss også avhengige av dem.", "Det kommer an på: Vi får varer vi ikke lager selv, men blir mer avhengige av andre."],
+    forskning: [1, "Det tar tid før forskning blir til jobber.", "Mer er bedre, fordi ny kunnskap kan gi nye jobber og bedre løsninger."],
+    yrkesaktive: [1, "Jo lavere tallet er, jo færre er det til å jobbe for hver av de eldste.", "Høyere er bedre, fordi det da er flere til å hjelpe hver av de eldste."],
+    eldre: [0, "At flere blir gamle, er en seier. Mange av dem vil trenge hjelp i hverdagen.", "Det kommer an på: Det er bra at folk lever lenge, men flere vil trenge hjelp."],
+    barn: [0, "Færre barn gir ledige plasser på skolen nå, og færre voksne om tjue år.", "Det kommer an på: Flere barn gir flere voksne senere, men krever barnehager og skoler nå."],
+    fruktbarhet: [0, "Hvor mange barn folk får, er deres eget valg. Tallet sier noe om hvor mange vi blir.", "Det kommer an på: Et høyere tall gir flere folk, men dette bestemmer hver enkelt selv."],
   },
   /* by question: which of the four things one wonders about (FASK), the question, the figures in the order they are shown, and what to think about. "bad" and "good" are the figures that went that way. */
   LANDQ = [
@@ -222,7 +223,8 @@ const lCard = (f, now) => {
     ),
   );
 };
-/* What the figures say together, counted by the page */
+/* What the figures say together, counted by the page. Which way is better is AI's choice, and the sentence with the count says so itself. */
+const LCHOSE = "KI har valgt hva som er bedre for hvert tall. Etter det valget er ";
 function lAnswer(q, F) {
   if (q[2] === "ways") return "KI har lest tallene og skrevet ni mulige grep, med hva de gir og hva de koster. Ingen av dem er valgt.";
   const n = { up: 0, down: 0, same: 0 };
@@ -231,11 +233,12 @@ function lAnswer(q, F) {
     when = w === 1 ? "det siste året" : w === 5 ? "de siste fem årene" : "så langt tilbake tallene går",
     top = F.filter((f) => lWay(f) === "down").sort((a, b) => Math.abs(lMove(b).part || 0) - Math.abs(lMove(a).part || 0))[0];
   if (!F.length) return "Ingen av tallene i utvalget passer her.";
-  if (q[2] === "bad") return nf(F.length) + " av " + nf(vis.length) + " tall er blitt dårligere " + when + ". De som har endret seg mest, står først.";
-  if (q[2] === "good") return nf(F.length) + " av " + nf(vis.length) + " tall er blitt bedre " + when + ". De som har endret seg mest, står først.";
-  const L = [n.up ? nf(n.up) + " blitt bedre" : "", n.down ? nf(n.down) + " dårligere" : "", n.same ? nf(n.same) + " omtrent som før" : ""].filter(Boolean);
-  const open = F.length - n.up - n.down - n.same;
-  return (L.length ? "Av " + nf(F.length) + " tall er " + L.join(", ").replace(/, ([^,]+)$/, " og $1") + " " + when + "." : "") + (open && L.length ? " For " + nf(open) + " av dem er" + " det ikke opplagt hva som er bedre." : "") + (top ? " Mest å se på: «" + asShown(top.name) + "»." : "");
+  if (q[2] === "bad") return LCHOSE + nf(F.length) + " av " + nf(vis.length) + " tall blitt dårligere " + when + ". De som har endret seg mest, står først.";
+  if (q[2] === "good") return LCHOSE + nf(F.length) + " av " + nf(vis.length) + " tall blitt bedre " + when + ". De som har endret seg mest, står først.";
+  const open = F.length - n.up - n.down - n.same,
+    L = [["up", " blitt bedre"], ["down", " blitt dårligere"], ["same", " omtrent som før"]].filter(([k]) => n[k]).map(([k, w2], i) => nf(n[k]) + (i ? "" : " av " + nf(F.length) + " tall") + w2);
+  if (!L.length) return "Her har KI ikke valgt hva som er bedre, for det kommer an på hvem du spør.";
+  return LCHOSE + L.join(", ").replace(/, ([^,]+)$/, " og $1") + " " + when + "." + (open ? " For " + nf(open) + " av dem kommer det an på hvem du spør." : "") + (top ? " Mest å se på: «" + asShown(top.name) + "»." : "");
 }
 /* One figure, large, with the other one the reader sets beside it. Two figures of different kinds have one axis only when both start at 100. */
 function lOpen(f) {
@@ -290,7 +293,7 @@ function lOpen(f) {
           ),
         )
       : null,
-    LANDF[f.id] ? el("section", { class: "lwhy" }, el("h4", {}, "Hva betyr det?"), el("p", {}, LANDF[f.id][1]), kib("KI har skrevet hva tallet betyr, og valgt hvilken vei som er bedre. Tallet er SSBs eget.", "31. desember 2026", OPUS, "Tallene kommer fra SSB.")) : null,
+    LANDF[f.id] ? el("section", { class: "lwhy" }, el("h4", {}, "Hva er bedre?"), el("p", { class: "lbet" }, LANDF[f.id][2]), el("h4", {}, "Hva betyr det?"), el("p", {}, LANDF[f.id][1]), kib("KI har skrevet hva tallet betyr, og valgt hvilken vei som er bedre. Tallet er SSBs eget.", "31. desember 2026", OPUS, "Tallene kommer fra SSB.")) : null,
     f.note ? el("p", { class: "soft" }, asShown(f.note)) : null,
     T.gap ? el("p", { class: "soft" }, asShown(T.gap)) : null,
     el(
@@ -433,7 +436,7 @@ function landSurface(D) {
     kpis: (rows) => [
       [nf(rows.length), "tall om landet i utvalget", null, "law"],
       [nf(rows.filter((r) => lWay(r.f) === "up").length), "er blitt bedre, etter KIs valg av hva som er bedre", null, "guide"],
-      [nf(rows.filter((r) => lWay(r.f) === "down").length), "er blitt dårligere", null, "svc"],
+      [nf(rows.filter((r) => lWay(r.f) === "down").length), "er blitt dårligere, etter det samme valget", null, "svc"],
     ],
     cols: [
       cat("Hva det handler om", (r) => D.p[r.kind].short, { role: "kind" }),
@@ -453,6 +456,7 @@ function landSurface(D) {
       ["Siste tall", lSaid(r.f, r.last) + " i " + r.year],
       ...((m) => (m ? [["Endring", lWas(r.f, m)]] : []))(lMove(r.f, 5)),
       ...(r.f.ahead.length ? [["SSB venter", lAhead(r.f)]] : []),
+      ...(LANDF[r.f.id] ? [["Hva som er bedre, valgt av KI", LANDF[r.f.id][2]]] : []),
       ...(r.f.note ? [["Om tallet", r.f.note]] : []),
     ],
     lists: (r) => [["Lover som styrer dette", D.laws.filter((l) => l[0] === r.f.t).map((l) => docRow(l[1])).filter(Boolean)]],
