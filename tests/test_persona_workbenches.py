@@ -955,6 +955,18 @@ def test_the_cost_of_the_shared_answer_stands_in_the_list_where_no_service_area_
 
 
 @needs_node
+def test_the_section_bench_gives_the_day_ssbs_figures_were_fetched_where_the_answer_has_it():
+    """Issue #1506: the source list always said «Vi vet ikke hvilken dag tallet ble hentet», though the answer's own sources give the day."""
+    line = {"id": "c", "label": "Prøving", "net": 5, "year": "2025", "kommuner": 3, "users": 7, "users_table": "ssb:11933", "users_label": "Brukere", "users_year": "2025", "group_id": None}
+    areas, dates = [{"id": "a", "label": "Prøving", "cost_lines": [line]}], "[...layer('kostnad').says, ...m.ground.agreement].flatMap(b => b.refs).map(r => r.date)"   # the sum, SSB's count of users, and the count of kommuner beside «Avtale»
+    spread = {"c": [{"net_kroner_per_resident": 100}]}
+    known, unknown = section_report(dates, areas=areas, spread=spread, read="30.12.2026"), section_report(dates, areas=areas, spread=spread)
+    assert len(known) == 3 and set(known) == {"Tall for 2025. Hentet fra SSB 30.12.2026"}
+    assert len(unknown) == 3 and set(unknown) == {"Tall for 2025. Vi vet ikke hvilken dag tallet ble hentet"}
+    assert "read: ssbDays(areas && areas.provenance)" in (ROOT / "site/portal/src/workbench_section.js").read_text("utf-8")
+
+
+@needs_node
 def test_without_ais_text_each_alternative_asks_the_reader_for_the_reasons_until_they_are_written():
     told = section_report("said()")
     assert told.count("Må fylles ut av dere: hva som taler for og mot.") == 6 and not any("det samme for alle paragrafer" in line for line in told)
@@ -965,7 +977,7 @@ def test_two_laws_with_one_name_are_told_apart_by_their_date_and_whether_they_ar
     """QA on PR #566: «forvaltningsloven § 28» gave two rows a reader could not tell apart."""
     code = (ROOT / "site" / "portal" / "src" / "workbench_ways.js").read_text("utf-8")
     row = code[code.index("Flere paragrafer passer"):]
-    assert "madeOn(s), inForceTag(s.document_in_force_state" in row[:row.index("Vi fant ikke paragrafen")]
+    assert "madeOn(s), inForceTag(s.document_in_force_state" in row[:row.index(": said)")]
 
 
 # --- the workbench for an adviser at Stortinget, on the plain functions --------------------------------------------------

@@ -2237,13 +2237,13 @@ def consequence_caveats() -> tuple[str, ...]:
 
 
 def kommune_spending(request: Request) -> Answer:
-    """What each kommune spent on some KOSTRA functions together."""
+    """What each kommune spent on some KOSTRA functions together: those a service names, or administration (``consequence.BESIDE``)."""
     from . import consequence
     spending = consequence.spending_of(request.db)
     if spending is None:
         raise ApiError(404, "this build has no spending per function and kommune")
     functions = list(dict.fromkeys(f for f in (request.get("functions") or "").split(",") if f))
-    if unknown := [f for f in functions if f not in spending["functions"]]:
+    if unknown := [f for f in functions if f not in consequence.held(spending)]:
         raise ApiError(404, f"no figures for the function {', '.join(unknown)} in this build")
     return Answer(consequence.kommuner_of(spending, functions), KOMMUNE_SPENDING_TABLES, statements=ASSERTED, caveats=(KOMMUNE_SPENDING_IS,),
                   page={"functions": functions, **{k: spending[k] for k in ("year", "residents_year", "unit")}})

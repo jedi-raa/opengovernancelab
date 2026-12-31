@@ -80,6 +80,7 @@ Path, type, status, date, and related issues and pull requests. The convention i
 | [docs/lab/2026-12-28-earlier-wordings-from-lovtidend.md](lab/2026-12-28-earlier-wordings-from-lovtidend.md) | lab | proposed | 2026-12-28 | issue #578 |
 | [docs/lab/2026-12-28-lexifina-whole-corpus.md](lab/2026-12-28-lexifina-whole-corpus.md) | lab | proposed | 2026-12-28 | issues #466, #501, #556, #578 |
 | [docs/lab/2026-12-29-simplification-signals.md](lab/2026-12-29-simplification-signals.md) | lab | proposed | 2026-12-29 | issues #202 |
+| [docs/lab/2026-12-31-axe-places-by-rule-and-view.md](lab/2026-12-31-axe-places-by-rule-and-view.md) | lab | proposed | 2026-12-31 | issues #390, #257, #705 |
 | [docs/lab/2026-12-31-kommune-duties-rows-1001-1100.md](lab/2026-12-31-kommune-duties-rows-1001-1100.md) | lab | proposed | 2026-12-31 | issue #745 |
 | [docs/lab/2026-12-31-kommune-duties-rows-101-200.md](lab/2026-12-31-kommune-duties-rows-101-200.md) | lab | proposed | 2026-12-31 | issue #745 |
 | [docs/lab/2026-12-31-kommune-duties-rows-1101-1200.md](lab/2026-12-31-kommune-duties-rows-1101-1200.md) | lab | proposed | 2026-12-31 | issue #745 |

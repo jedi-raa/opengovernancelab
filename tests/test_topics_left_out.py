@@ -69,6 +69,6 @@ def test_without_ssbs_list_every_name_is_said_and_no_amount():
 
 def test_the_page_asks_for_ssbs_list_and_puts_the_sentence_under_the_table():
     page = (ROOT / "site/portal/src/topics.js").read_text("utf-8")
-    assert 'await api("/kostra-functions").catch(notThere)' in page and "leftOutNote(whole.topics, functions)) : null" in page
+    assert 'await api("/kostra-functions").catch(notThere)' in page and "leftOutNote(whole.topics, functions, ownAdmin(admin, code, name))) : null" in page
     link = [a["attrs"]["href"] for a in find(render("(a => topicPages.parts.leftOutNote([], { data: { functions: a.f } }))", {"f": [function("120", 5)]}), "a")]
     assert link == ["#kostra-functions/120"]
