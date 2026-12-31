@@ -111,7 +111,7 @@ SICK = form("service:brreg:syk", "Inntektsopplysninger for sykmeldt arbeidstaker
 
 
 def plain(code: str):
-    done = subprocess.run([NODE, "-e", STUBS + HELPERS + PLAN + f"\nconsole.log(JSON.stringify({code}))"], capture_output=True, text=True, timeout=30)
+    done = subprocess.run([NODE, "-"], input=STUBS + HELPERS + PLAN + f"\nconsole.log(JSON.stringify({code}))", capture_output=True, text=True, encoding="utf-8", timeout=30)
     assert done.returncode == 0, done.stderr[-800:]
     return json.loads(done.stdout)
 
