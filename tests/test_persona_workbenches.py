@@ -1588,3 +1588,49 @@ def test_the_laws_and_the_regulations_are_two_sources_each_with_the_day_of_its_o
     assert sources({"laws": "2026-12-24T01:30:00Z", "regulations": "2026-12-27T01:30:00Z"}) == [
         ["Gjeldende lover: Slik tekstene sto 24.12.2026", "Gjeldende sentrale forskrifter: Slik tekstene sto 27.12.2026"], [1, 2]]
     assert sources({"laws": "2026-12-24T01:30:00Z"})[0][1] == "Gjeldende sentrale forskrifter: Vi vet ikke hvilken dag tekstene ble hentet"
+
+
+def noted(act: str, note: str, role: str = "amending_act") -> dict:
+    """A row of /v1/sections/{id}/changes: an act named in the note under a section, with the note's own words."""
+    return {"act_id": "law:" + act, "act_href": "lov/" + act, "act_date": act[:10], "role": role, "note": note}
+
+
+def last_year(notes: dict[int, list[dict]], then: str = "year.map(c => c.text).join(' | ')", told: tuple[str, ...] = ()):
+    standing = re.search(r"const MONTHS = .+?(?=\n  // Whether the change applies yet)", (ROOT / "site/portal/src/workbench_storting.js").read_text("utf-8"), re.S).group(0)
+    by_section = {f"section:x:{n}": rows for n, rows in notes.items()}
+    return duties(f"""(() => {{ {standing}
+      const year = D.lastYearOf([...d.rows.program], new Map(Object.entries({json.dumps(by_section)})), "2026-12-28", [], standingOf, new Set({json.dumps(list(told))})); return {then}; }})()""",
+                  first=[possible(n, "Kommunen skal prøve.") for n in range(1, 9)])
+
+
+@needs_node
+def test_a_small_newest_act_and_a_larger_one_from_five_months_ago_are_both_named():
+    """Issue #1001, barnehageloven on 27 Dec 2026: the header's last act changed one listed section, and an act in force since 1 August changed many more."""
+    small = noted("2026-12-21-97", "Tilføyd ved lov 21 des 2026 nr. 97.")
+    large = noted("2025-06-20-100", "Endret ved lover 14 juni 2024 nr. 35 (i kraft 1 jan 2025), 20 juni 2025 nr. 100 (i kraft 1 aug 2026 iflg. res. 20 juni 2025 nr. 1123).")
+    old = noted("2024-06-14-35", large["note"])
+    said = last_year({1: [small], **{n: [large, old] for n in range(2, 8)}, 8: [old]})
+    assert said == ("Siden 28.12.2025 har endringer fra 2 lover begynt å gjelde for paragrafer på listen. Lov/2026-12-21-97 endret 1 paragraf på listen: § 1, og merknaden sier ikke fra hvilken dag. "
+                    "Lov/2025-06-20-100 endret 6 paragrafer på listen: § 2, § 3, § 4, § 5, § 6 og 1 til fra 1.8.2026. Dagene står i Lovdatas merknad under hver paragraf.")
+    assert last_year({1: [small], 2: [large]}, then="year[0].acts") == [{"id": "law:2026-12-21-97", "sections": 1}, {"id": "law:2025-06-20-100", "sections": 1}]   # the newest first
+
+
+@needs_node
+def test_an_act_the_page_has_told_already_is_in_the_list_and_not_said_again_under_when_or_on_the_card():
+    small = noted("2026-12-21-97", "Tilføyd ved lov 21 des 2026 nr. 97.")
+    large = noted("2025-06-20-100", "Endret ved lov 20 juni 2025 nr. 100 (i kraft 1 aug 2026).")
+    notes = {1: [small], 2: [large], 3: [large]}
+    assert last_year(notes, then="[year[0].days, [...year[0].of]]", told=("law:2026-12-21-97",)) == [
+        ["For § 2 og § 3 gjelder endringen fra 1.8.2026 (lov/2025-06-20-100)."], [[f"section:x:{n}", "Endret ved lov/2025-06-20-100. Endringen gjelder fra 1.8.2026."] for n in (2, 3)]]
+    assert "Lov/2026-12-21-97 endret 1 paragraf" in last_year(notes, told=("law:2026-12-21-97",))
+
+
+@needs_node
+def test_only_changes_that_began_to_apply_in_the_last_twelve_months_are_listed():
+    """An act that is not in force yet, one whose day the King sets, one in force more than a year ago, and an act that only sets a day or is referred to, are left out."""
+    ahead = noted("2026-06-19-59", "Endret ved lov 19 juni 2026 nr. 59 (i kraft 1 jan 2027).")
+    open_day = noted("2026-06-12-22", "Endret ved lov 12 juni 2026 nr. 22 (i kraft fra den tid Kongen bestemmer).")
+    before = noted("2025-06-20-39", "Endret ved lov 20 juni 2025 nr. 39 (i kraft 1 juli 2025).")
+    other_role = noted("2026-06-19-60", "Endret ved lov 19 juni 2026 nr. 60 (i kraft 1 juli 2026).", role="commencement")
+    assert last_year({1: [ahead], 2: [open_day], 3: [before], 4: [other_role]}, then="year") == []
+    assert "D.lastYearOf(listed" in (ROOT / "site/portal/src/workbench_duties.js").read_text("utf-8")
