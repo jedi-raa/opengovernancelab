@@ -85,6 +85,11 @@ const workbench = (() => {
   const dutyName = d => docName(d.document_title, d.document_short_title) + " " + sectionLabel(d.section_number, sectionOwnTitle(d.section_number, d.section_title));
   const saidIn = d => [...new Set(d.statements.map(s => s.sentence).filter(Boolean))];
   const dutyOf = (d, law) => { const said = saidIn(d); return { label: LABEL.duty, text: dutyName(d) + ". " + andList(said.slice(0, SAID).map(s => "«" + s + "»")) + (said.length > SAID ? " Paragrafen har " + number(said.length - SAID) + " setninger til av samme slag." : ""), refs: law ? [law] : [] }; };
+  // A section AI has found and the program has not (/v1/documents/{id}/more-duties, issue #1012): the words AI points to, and the row's own mark with model and day, in the same statement.
+  const aiSaid = d => d.quote || (d.words || [])[0] || saidIn(d)[0] || "";
+  const aiDutyOf = (d, law) => ({ label: LABEL.duty, text: dutyName(d) + ". " + (aiSaid(d) ? "«" + aiSaid(d) + "» " : "") + d.mark, refs: law ? [law] : [] });
+  // Those of the second list that AI has found, that carry AI's mark, and that the program's list does not have already; the fylkeskommune's own are left out as in `split`.
+  const aiRows = (more, program, code) => split((more || []).filter(r => (r.found_by || []).includes("model") && r.mark && r.review_status === "unreviewed" && !program.some(d => d.section_id === r.section_id)), code).duties;
   // The alternatives in the order they stand on the page. `on` is whether each goes into the text.
   function alternativesOf(m, s) {
     const ideas = ideasFor(m, s).filter(i => s.ideas.includes(i.id)).map(i => ({ id: i.id, title: i.title, idea: i, on: true }));
@@ -135,7 +140,10 @@ const workbench = (() => {
       if (!m.duties) { p(m.lost ? LOST : none, "plikter"); return; }
       const ticked = m.duties.filter(d => s.duties.includes(d.section_id));
       for (const d of ticked) say(dutyOf(d, m.lawSource[d.document_id]), "plikter");
+      const ai = (m.aiDuties || []).filter(d => s.duties.includes(d.section_id));
+      for (const d of ai) say(aiDutyOf(d, m.lawSource[d.document_id]), "plikter");
       p(pickedOf(ticked.length, m.duties.length, laws || "lovene") + countyWords(m), "plikter");
+      if ((m.aiDuties || []).length) p("KI har funnet " + number(m.aiDuties.length) + " til. " + (ai.length ? number(ai.length) + " av dem er valgt." : "Ingen av dem er valgt."), "plikter");
       p("Listen er ikke komplett. Programmet finner ikke alle plikter, og forskrifter er ikke med. Teksten viser ikke om kommunen følger loven.", "plikter");
     }
     const list = () => { if (sources.length) { head("KILDER"); sources.forEach((r, i) => blocks.push({ kind: "source", n: i + 1, text: r.publisher + ": " + r.title.replace(/\.$/, "") + ".", url: r.url, date: r.date + "." })); } return blocks; };
@@ -319,14 +327,16 @@ const workbench = (() => {
       if (!area && !laws.length) { m.figures = null; m.duties = null; drawArea(); return; }
       costBox.replaceChildren(el("p", { role: "status" }, "Henter tall og lovkrav …")); dutyBox.replaceChildren();
       const read = Promise.all([area && m.code ? api("/service-areas/" + enc(area.id) + "/kommuner/" + enc(m.code)).then(r => ({ lines: r.data.lines, read: ssbDays(r.provenance) })).catch(error => notThere(error) || { lines: [], read: "" }) : null, Promise.all(laws.map(id => api("/documents/" + enc(id)).catch(notThere))),
-        Promise.all(laws.map(async id => { const rows = []; for (let after = null, one = true; one || after; one = false) { const part = await api("/documents/" + enc(id) + "/duties", { limit: 200, after }); rows.push(...part.data); after = part.page.next_after; } return rows; })).then(r => r.flat()).catch(notThere)]);
+        Promise.all(laws.map(async id => { const rows = []; for (let after = null, one = true; one || after; one = false) { const part = await api("/documents/" + enc(id) + "/duties", { limit: 200, after }); rows.push(...part.data); after = part.page.next_after; } return rows; })).then(r => r.flat()).catch(notThere),
+        Promise.all(laws.map(async id => { const rows = []; for (let after = null, one = true; one || after; one = false) { const part = await api("/documents/" + enc(id) + "/more-duties", { limit: 200, after }); rows.push(...part.data); after = part.page.next_after; } return rows; })).then(r => r.flat()).catch(notThere)]);
       let got; try { got = await read; } catch (error) { if (!error || !error.failed) throw error; }
       if (turn !== asked) return;
-      if (!got) { Object.assign(m, { figures: null, duties: null, lost: true }); drawArea(); return; }   // what the reader has ticked is kept for the next try
-      const [figures, docs, found] = got;
+      if (!got) { Object.assign(m, { figures: null, duties: null, aiDuties: [], lost: true }); drawArea(); return; }   // what the reader has ticked is kept for the next try
+      const [figures, docs, found, more] = got;
       m.figures = figures && figuresOf(area, figures.lines, m.kommune, figures.read); Object.assign(m, laws.length && found ? split(found, m.code) : { duties: null, county: [], kept: 0 });
+      m.aiDuties = m.duties ? aiRows(more, found, m.code) : [];
       docs.filter(Boolean).forEach(d => { const as = (d.build.law_data_as_of || {}).laws; if (d.data.eli) m.lawSource[d.data.id] = { publisher: "Lovdata", title: docName(d.data.title, d.data.short_title), url: d.data.eli, date: as ? "Slik loven sto i Lovdatas åpne data " + day(as.slice(0, 10)) : "Vi vet ikke hvilken dag loven ble hentet" }; });
-      s.duties = s.duties.filter(id => (m.duties || []).some(d => d.section_id === id)); drawArea();
+      s.duties = s.duties.filter(id => [...(m.duties || []), ...m.aiDuties].some(d => d.section_id === id)); drawArea();
     }
     function drawArea() {
       const area = areas.find(a => a.id === s.area), f = m.figures;
@@ -347,10 +357,18 @@ const workbench = (() => {
       const heading = el("h3", {}, "Mulige plikter ", notReviewed());
       if (!m.duties) { dutyBox.replaceChildren(heading, el("p", {}, "Vi har ikke lest etter mulige plikter i " + behind + ".")); return; }
       const laws = lawNames(m) || behind, total = m.duties.length;
-      if (!total) { dutyBox.replaceChildren(heading, el("p", {}, foundWords(m, laws) + " Det betyr ikke at det ikke finnes noen. Forskrifter er ikke med.")); return; }
+      const ai = m.aiDuties || [];
+      if (!total && !ai.length) { dutyBox.replaceChildren(heading, el("p", {}, foundWords(m, laws) + " Det betyr ikke at det ikke finnes noen. Forskrifter er ikke med.")); return; }
       const box = el("fieldset", { class: "wb-duties" }), count = el("p", { role: "status", class: "soft" }), input = el("input", { type: "search", id: "wb-duty", class: "wb-field", autocomplete: "off", value: search });
-      const matches = d => { const w = search.trim().toLowerCase(); return !w || (dutyName(d) + " " + saidIn(d).join(" ")).toLowerCase().includes(w); };
-      const say = () => { count.textContent = number(m.duties.filter(matches).length) + " treff. Du har valgt " + number(s.duties.length) + " av " + number(total) + "."; };
+      const matches = d => { const w = search.trim().toLowerCase(); return !w || (dutyName(d) + " " + saidIn(d).join(" ") + " " + (d.mark ? aiSaid(d) : "")).toLowerCase().includes(w); };
+      const say = () => { count.textContent = number([...m.duties, ...ai].filter(matches).length) + " treff. Du har valgt " + number(s.duties.length) + " av " + number(total + ai.length) + "."; };
+      // The sections AI has found stand as a group of their own under the program's, each with AI's mark (issue #1012). The group is open when the reader searches or has ticked one of them.
+      const aiRow = (d, i) => { const id = "wb-k" + i, node = el("input", { type: "checkbox", id, "aria-describedby": id + "s", checked: s.duties.includes(d.section_id) ? "" : null }), law = m.lawSource[d.document_id];
+        node.addEventListener("change", () => { s.duties = node.checked ? [...s.duties, d.section_id] : s.duties.filter(x => x !== d.section_id); say(); changed("plikter"); });
+        return el("div", { class: "wb-duty" }, el("label", { class: "wb-tick", for: id }, node, el("span", {}, dutyName(d))), el("div", { id: id + "s", class: "soft" }, aiSaid(d) ? "«" + aiSaid(d) + "» " : null, d.mark),
+          el("div", { class: "soft wb-duty-links" }, link("section/" + enc(d.section_id), "Les paragrafen"), law ? [" · ", outside(law.url, "Loven hos Lovdata")] : null)); };
+      const aiGroup = () => { const shown = ai.filter(matches); return !ai.length ? null : el("details", { class: "more", id: "wb-ki-plikter", open: search.trim() && shown.length || ai.some(d => s.duties.includes(d.section_id)) ? "" : null },
+        el("summary", {}, "Funnet av KI (" + number(shown.length) + (shown.length < ai.length ? " av " + number(ai.length) : "") + ")"), el("p", { class: "soft" }, "Paragrafer KI har funnet, og som programmet ikke har. Ingen av dem er validert."), shown.map(d => aiRow(d, ai.indexOf(d)))); };
       const row = (d, i) => { const id = "wb-d" + i, node = el("input", { type: "checkbox", id, "aria-describedby": id + "s", checked: s.duties.includes(d.section_id) ? "" : null }), law = m.lawSource[d.document_id];
         node.addEventListener("change", () => { s.duties = node.checked ? [...s.duties, d.section_id] : s.duties.filter(x => x !== d.section_id); say(); changed("plikter"); });
         return el("div", { class: "wb-duty" }, el("label", { class: "wb-tick", for: id }, node, el("span", {}, dutyName(d))), el("div", { id: id + "s", class: "soft" }, "«" + (saidIn(d)[0] || "") + "»", saidIn(d).length > 1 ? " Og " + number(saidIn(d).length - 1) + " til." : null),
@@ -359,7 +377,7 @@ const workbench = (() => {
         const more = rest.length > shown.length ? el("button", { type: "button" }, "Vis alle " + number(rest.length)) : null;
         if (more) more.addEventListener("click", () => { showAll = true; list(); const next = box.querySelectorAll(".wb-duty input")[chosen.length + ROWS]; if (next) next.focus({ preventScroll: true }); });
         box.replaceChildren(...[el("legend", {}, "Mulige plikter i " + behind), chosen.length ? el("p", { class: "wb-group" }, "Valgt") : null, ...chosen.map(d => row(d, number_(d))), chosen.length && shown.length ? el("p", { class: "wb-group" }, "Ikke valgt") : null, ...shown.map(d => row(d, number_(d))),
-          !rest.length && search.trim() ? el("p", {}, "Ingen " + (chosen.length ? "flere " : "") + "treff på «" + search.trim() + "». Det betyr ikke at det ikke finnes en plikt.") : null, more].filter(Boolean)); say(); };
+          !rest.length && search.trim() && !ai.some(matches) ? el("p", {}, "Ingen " + (chosen.length ? "flere " : "") + "treff på «" + search.trim() + "». Det betyr ikke at det ikke finnes en plikt.") : null, more, aiGroup()].filter(Boolean)); say(); };
       input.addEventListener("input", () => { search = input.value; list(); });
       list();
       dutyBox.replaceChildren(heading, el("p", {}, ruleLinked(foundWords(m, laws)), " Programmet tar feil, og det finner ikke alle. Forskrifter er ikke med. Kryss av for dem som betyr noe for saken."),
@@ -470,7 +488,7 @@ const workbench = (() => {
       return [saken, analysen, alternativene];
     }
   }
-  return { LOST, drafts, sourcesOf, split, foundWords, pickedOf, drawn, open, way, address, bench, writer, lawNames, areaKey, LABEL, sheetMatter, textOf, plainOf, wordsIn, figuresOf, factOf, slug };
+  return { LOST, drafts, sourcesOf, split, aiRows, aiDutyOf, foundWords, pickedOf, drawn, open, way, address, bench, writer, lawNames, areaKey, LABEL, sheetMatter, textOf, plainOf, wordsIn, figuresOf, factOf, slug };
 })();
 
 const lawDated = build => { const as = build.law_data_as_of || {}; return id => { const on = kindOfId(id) === "law" ? as.laws : as.regulations; return on ? "Slik teksten sto " + day(on.slice(0, 10)) : "Vi vet ikke hvilken dag teksten ble hentet"; }; };

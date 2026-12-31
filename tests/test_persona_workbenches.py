@@ -1680,3 +1680,39 @@ def test_the_case_and_the_meeting_text_say_the_day_the_areas_figures_were_fetche
       return [ssbDays([{{ source: "ssb-kostra", retrieved_at: "2026-12-27T03:00:00Z" }}, {{ source: "lovdata", retrieved_at: "2026-12-24" }}]), ssbDays([{{ source: "ssb-kostra", retrieved_at: null }}]), ssbDays(undefined)]; }})()""")
     assert said == ["27.12.2026", "", ""]
     assert "read: ssbDays(r.provenance)" in PAGE and "figuresOf(area, figures.lines, m.kommune, figures.read)" in PAGE and "read: ssbDays((sheet ? sheets : whole).provenance)" in PAGE
+
+
+# From data/more_duties.json on the portal on 31 Dec 2026 (issue #1012, point 4): barnehageloven § 16, which AI has found and the program has not.
+PLACE_16 = {"id": "more_duty:2005-06-17-64:kapittel-4-paragraf-6", "section_id": "section:2005-06-17-64:kapittel-4-paragraf-6", "section_number": "16", "section_title": "Rett til plass i barnehage",
+            "document_id": "law:2005-06-17-64", "document_title": "Lov om barnehager (barnehageloven)", "document_short_title": "Barnehageloven", "found_by": ["model"], "levels": "kommune", "statements": [],
+            "quote": "Barnet har rett til plass i barnehage i den kommunen der det er bosatt", "review_status": "unreviewed", "written_on": "2026-12-22", "generated_by": {"model": "Claude Opus", "version": "5.6"},
+            "mark": "Funnet av KI: Claude Opus 5.6, 22.12.2026. Claude Fable 5.2 leste paragrafen for seg og er enig. Ikke validert av et menneske."}
+
+
+def ai_duty_text(more: list[dict], program: list[dict], ticked: list[str], code: str = "3427") -> str:
+    node = render("((more, program, ticked, code, area) => {" + PAGE + """
+      const m = { name: "Prøve", title: area.label, areas: [area], options: [], facts: [], figures: workbench.figuresOf(area, [], "Prøve"), lawSource: {}, code, ...workbench.split(program, code), aiDuties: workbench.aiRows(more, program, code) };
+      return workbench.plainOf(workbench.textOf(m, { v: 1, title: "", when: "", area: area.id, ai: true, out: [], ideas: [], duties: ticked, same: { gives: "", costs: "" }, own: { title: "", gives: "", costs: "" }, choice: "", why: "" }, "2026-12-31"));
+    })""", {"__args": [more, program, ticked, code, NURSERY]})
+    return text(node) if isinstance(node, dict) else node
+
+
+@needs_node
+def test_a_section_ai_has_found_can_be_ticked_and_carries_ais_mark_in_the_text():
+    """Barnehageloven § 16 was not offered: the case asked only for the program's list."""
+    said = ai_duty_text([PLACE_16], [], [PLACE_16["section_id"]])
+    assert ("Mulig plikt, ikke validert: Barnehageloven § 16 Rett til plass i barnehage. «Barnet har rett til plass i barnehage i den kommunen der det er bosatt» "
+            "Funnet av KI: Claude Opus 5.6, 22.12.2026. Claude Fable 5.2 leste paragrafen for seg og er enig. Ikke validert av et menneske.") in said
+    assert "KI har funnet 1 til. 1 av dem er valgt." in said
+    assert "KI har funnet 1 til. Ingen av dem er valgt." in ai_duty_text([PLACE_16], [], []) and "Funnet av KI: Claude" not in ai_duty_text([PLACE_16], [], [])
+
+
+@needs_node
+def test_only_rows_with_ais_mark_that_the_program_lacks_are_offered_as_ais():
+    by_words = {**PLACE_16, "section_id": "section:x:1", "found_by": ["words"]}
+    unmarked = {**PLACE_16, "section_id": "section:x:2", "mark": None}
+    county = {**PLACE_16, "section_id": "section:x:3", "levels": "fylkeskommune"}
+    known = {**PLACE_16, "statements": [{"sentence": "Kommunen skal tilby plass."}]}
+    kept = section_report("(() => {" + PAGE + f" return [workbench.aiRows({json.dumps([PLACE_16, by_words, unmarked, county])}, [], '3427'), workbench.aiRows({json.dumps([PLACE_16])}, {json.dumps([known])}, '3427')].map(r => r.map(d => d.section_id)); }})()")
+    assert kept == [[PLACE_16["section_id"]], []]
+    assert '"/more-duties", { limit: 200, after }' in PAGE and 'el("summary", {}, "Funnet av KI ("' in PAGE and "aiSaid(d) + \"» \" : null, d.mark)" in PAGE
