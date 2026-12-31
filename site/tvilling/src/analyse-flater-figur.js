@@ -20,7 +20,7 @@ const FNONE = (w) => frame(w, 60, "Ingen tall", tx(0, 30, "Ingen rader i dette u
     const T = n.G.slice(0, FMAX),
       R = n.G.slice(FMAX),
       R2 = R.flatMap((g2) => g2.R);
-    if (n.ym.how === "med") return T;
+    if (n.ym.how === "med" || n.cat.many) return T; // a row can be in several of the groups, so they do not add up
     const o = { k: "", name: "Andre (" + R.length + ")", R: R2, n: R2.length, v: add(R.map((g2) => g2.v)), m: null, rest: 1 };
     if (n.by) o.p = new Map([...R[0].p.keys()].map((l) => [l, add(R.map((g2) => g2.p.get(l)))]));
     return [...T, o];
@@ -36,6 +36,20 @@ const FNONE = (w) => frame(w, 60, "Ingen tall", tx(0, 30, "Ingen rader i dette u
   /* The group the pressed row is in, and the part of it when the group is divided. The rest is paler. */
   fOn = (n, g2) => !!n.pick && g2.R.includes(n.pick),
   fPale = (n, g2, l) => (!n.pick ? "" : fOn(n, g2) && (!n.by || l === undefined || l === (asShown(n.hue.col.has(n.by.val(n.pick)) ? n.by.val(n.pick) : "") || "Andre")) ? " pk" : " pale"),
+  /* The colour of one row, its shape as a dot, and the word its mark is known by when a part is shown alone */
+  fTone = (n, r) => {
+    const v = n.pb ? n.pb.val(r) : null,
+      l = n.pb && n.dots.col.has(v) ? v : "";
+    return { c: l ? n.dots.col.get(l) : "mute", s: n.dots?.sh?.get(l) || "o", h: n.pb ? asShown(l) || "Andre" : null };
+  },
+  /* One dot. The chosen one keeps its colour and has a dark edge, for its own colour would say something else. */
+  fDot = (n, r, x, y, k, hot, o = {}) => {
+    const t = fTone(n, r);
+    return n.pb
+      ? sv("path", { d: shapeD(t.s, x, y, k), class: "pt tn" + (n.dots.ord ? " or" : "") + (hot ? " hot2" : ""), "data-h": t.h, style: "fill:" + cv(t.c) + (o.click ? ";cursor:pointer" : ""), ...o.at })
+      : sv("circle", { cx: x, cy: y, r: k, class: "pt" + (hot ? " hot" : ""), style: (o.click ? "cursor:pointer;" : "") + (hot ? "fill:" + cv("svc") : ""), ...o.at });
+  },
+  fToneW = (n, r) => (n.pb ? row2(n.pb.name, asShown(n.pb.val(r)) || "Ikke oppgitt") : null),
   fOpen = (r) => ({ style: "cursor:pointer", onclick: () => choose(r) });
 const fNamed = (r, x, y, w) => {
   const t = cutW(rowN(r), Math.min(230, w * 0.5)),
@@ -75,9 +89,10 @@ const FDRAW = {
           fTip(n, g2),
           sv("rect", { x: 0, y: m - rh / 2, width: w, height: rh, class: "hit" }),
           tx(L - 8, m + 4, cutW(g2.name, L - 12), { class: fOn(n, g2) ? "nh" : "nn", "text-anchor": "end" }),
-          P.map(([, x0, x1, c, k], j) => {
+          P.map(([l, x0, x1, c, k], j) => {
+            const h2 = n.by ? { "data-h": l } : {};
             const e = j === P.length - 1 ? x1 : x1 - Math.min(2, Math.abs(x1 - x0) / 2);
-            return j === P.length - 1 ? sv("path", { class: "br" + k, style: "fill:" + cv(c), d: barH(x0, e, m - b / 2, b) }) : sv("rect", { class: "bp" + k, style: "fill:" + cv(c), x: x0, y: m - b / 2, width: Math.max(0.5, e - x0), height: b });
+            return j === P.length - 1 ? sv("path", { ...h2, class: "br" + k, style: "fill:" + cv(c), d: barH(x0, e, m - b / 2, b) }) : sv("rect", { ...h2, class: "bp" + k, style: "fill:" + cv(c), x: x0, y: m - b / 2, width: Math.max(0.5, e - x0), height: b });
           }),
           med && g2.n > 3 ? whiskH(m, x(g2.m.q1), x(g2.m.q3)) : null,
           med && fOn(n, g2) ? [sv("circle", { cx: clamp(x(y.val(n.pick)), L, w - 8), cy: m, r: 5, class: "ed", style: "fill:" + cv("svc") }), ringAt(clamp(x(y.val(n.pick)), L, w - 8), m, 5)] : null,
@@ -113,17 +128,17 @@ const FDRAW = {
         const P = g2.v
           ? fParts(n, g2).map(([l, v, c]) => {
               const y0 = s(at);
-              return [y0, s((at += share ? (v / g2.v) * 100 : v)), c, fPale(n, g2, l)];
+              return [y0, s((at += share ? (v / g2.v) * 100 : v)), c, fPale(n, g2, l), n.by ? { "data-h": l } : {}];
             })
           : [];
         return sv(
           "g",
           fTip(n, g2),
           sv("rect", { x: cx - bw / 2, y: 20, width: bw, height: h - 50, class: "hit" }),
-          P.map(([y0, y1, c, k], j) =>
+          P.map(([y0, y1, c, k, h2], j) =>
             j === P.length - 1
-              ? sv("path", { class: "br" + k, style: "fill:" + cv(c), d: barD(cx - b / 2, Math.min(y0, y1), b, Math.max(0.5, Math.abs(y0 - y1)), y1 <= y0, Math.min(4, b / 3)) })
-              : sv("rect", { class: "bp" + k, style: "fill:" + cv(c), x: cx - b / 2, y: y1 + Math.min(2, (y0 - y1) / 2), width: b, height: Math.max(0.5, y0 - y1 - Math.min(2, (y0 - y1) / 2)) }),
+              ? sv("path", { ...h2, class: "br" + k, style: "fill:" + cv(c), d: barD(cx - b / 2, Math.min(y0, y1), b, Math.max(0.5, Math.abs(y0 - y1)), y1 <= y0, Math.min(4, b / 3)) })
+              : sv("rect", { ...h2, class: "bp" + k, style: "fill:" + cv(c), x: cx - b / 2, y: y1 + Math.min(2, (y0 - y1) / 2), width: b, height: Math.max(0.5, y0 - y1 - Math.min(2, (y0 - y1) / 2)) }),
           ),
           !share && (G.length <= 14 || g2 === top || fOn(n, g2)) && g2.v ? halo(cx, s(g2.v) - 6, fv(g2.v, { ...y, unit: "" }), { class: "nh", "text-anchor": "middle" }) : null,
           (G.length - 1 - i) % gap === 0 ? tx(cx, h - 12, nm(g2), { class: "tk", "text-anchor": "middle" }) : null,
@@ -212,7 +227,7 @@ const FDRAW = {
   rute(n, w) {
     if (!n.G.length) return FNONE(w);
     const G = fTop(n),
-      P = [...n.hue.L, ...(G.some((g2) => g2.p.get("")) ? [""] : [])],
+      P = [...n.PL, ...(G.some((g2) => g2.p.get("")) ? [""] : [])],
       L = Math.min(w * 0.36, Math.max(...G.map((g2) => textW(g2.name))) + 12),
       cw = (w - L) / P.length,
       rh = 27,
@@ -272,7 +287,7 @@ const FDRAW = {
         return [
           tx(L - 8, m + 4, cutW(g2.name, L - 12), { class: "nn", "text-anchor": "end" }),
           sv("line", { x1: L, x2: w - 14, y1: m + rh / 2, y2: m + rh / 2, class: "gr" }),
-          g2.R.map((r, j) => [r, j]).sort((a, b) => hot.has(a[0]) - hot.has(b[0])).map(([r, j]) => sv("circle", { cx: x(y.val(r)), cy: m + jit(j + 1), r: hot.has(r) ? 6 : 4, class: "pt" + (hot.has(r) ? " hot" : ""), style: "cursor:pointer" + (hot.has(r) ? ";fill:" + cv("svc") : ""), onclick: () => choose(r), ...tipOn(el("b", {}, rowN(r)), row2(y.name, fv(y.val(r), y))) })),
+          g2.R.map((r, j) => [r, j]).sort((a, b) => hot.has(a[0]) - hot.has(b[0])).map(([r, j]) => fDot(n, r, x(y.val(r)), m + jit(j + 1), hot.has(r) ? 6 : 4, hot.has(r), { click: 1, at: { onclick: () => choose(r), ...tipOn(el("b", {}, rowN(r)), row2(y.name, fv(y.val(r), y)), fToneW(n, r)) } })),
           sv("line", { x1: x(g2.v), x2: x(g2.v), y1: m - rh / 2 + 4, y2: m + rh / 2 - 4, class: "mdl" }),
           fOn(n, g2) ? fNamed(n.pick, x(y.val(n.pick)), m + jit(g2.R.indexOf(n.pick) + 1), w) : null,
         ];
@@ -302,7 +317,11 @@ const FDRAW = {
         : [],
       top = (V) => has.map((r, i) => [V[i], r]).sort((a, b) => b[0] - a[0]).slice(0, 3).map((p) => p[1]),
       took = [],
-      rr = has.length > 1500 ? 3 : has.length > 300 ? 4 : 5.5,
+      zs = n.sz ? has.map((r) => Math.max(0, n.sz.val(r) || 0)) : [],
+      zm = Math.max(...zs, 0) || 1,
+      r0 = has.length > 1500 ? 3 : has.length > 300 ? 4 : 5.5,
+      R3 = new Map(has.map((r, i) => [r, n.sz ? 3 + Math.sqrt(zs[i] / zm) * (has.length > 300 ? 12 : 19) : r0])),
+      rr = r0,
       at = has.map((r, i) => [x(vx[i]), y(vy[i]), r]),
       P2 = new Map(at.map((p) => [p[2], p]));
     n.lg = ly || lx;
@@ -342,13 +361,14 @@ const FDRAW = {
       tx(0, 13, cutW("↑ " + fU(Y), w - 10), { class: "an" }),
       tx(w - 16, h - 6, cutW(fU(X) + " →", w - 30), { class: "an", "text-anchor": "end" }),
       fit2,
-      [...at].sort((p, q) => hot.has(p[2]) - hot.has(q[2])).map(([a, b, r]) => sv("circle", { cx: a, cy: b, r: hot.has(r) ? 7 : rr, class: "pt" + (hot.has(r) ? " hot" : ""), style: hot.has(r) ? "fill:" + cv("svc") : null })),
-      n.pick ? ringAt(P2.get(n.pick)[0], P2.get(n.pick)[1], 7, [L, h - 44]) : null,
+      // The large ones first, so that none of the small ones lies hidden
+      [...at].sort((p, q) => hot.has(p[2]) - hot.has(q[2]) || R3.get(q[2]) - R3.get(p[2])).map(([a, b, r]) => fDot(n, r, a, b, n.sz ? R3.get(r) : hot.has(r) ? 7 : rr, hot.has(r))),
+      n.pick ? ringAt(P2.get(n.pick)[0], P2.get(n.pick)[1], n.sz ? R3.get(n.pick) : 7, [L, h - 44]) : null,
       [...new Set([...n.hi, ...(has.length <= 20 ? has : []), ...top(vy), ...top(vx), ...far])].map((r) => {
         const p = P2.get(r),
           nm = cutW(rowN(r), w < 480 ? 130 : 210),
           tw = textW(nm, 12),
-          off = r === n.pick ? 16 : rr + 5,
+          off = r === n.pick ? Math.max(16, R3.get(r) + 7) : R3.get(r) + 5,
           right = p[0] + Math.max(14, off) + tw < w,
           bx = right ? p[0] + off : p[0] - off - tw,
           by = p[1] + 4;
@@ -365,7 +385,7 @@ const FDRAW = {
         onpointermove: (e) => {
           const r = near3(e);
           e.currentTarget.style.cursor = r ? "pointer" : "";
-          r ? tipAt(e, el("b", {}, rowN(r)), row2(Y.name, fv(Y.val(r), Y)), row2(X.name, fv(X.val(r), X))) : tipAt(e);
+          r ? tipAt(e, el("b", {}, rowN(r)), row2(Y.name, fv(Y.val(r), Y)), row2(X.name, fv(X.val(r), X)), n.sz ? row2(n.sz.name, fv(n.sz.val(r), n.sz)) : null, fToneW(n, r)) : tipAt(e);
         },
         onpointerleave: (e) => tipAt(e),
         onclick: (e) => {
@@ -405,10 +425,10 @@ const FDRAW = {
           on = hot.has(r);
         return sv(
           "g",
-          { ...fOpen(r), ...tipOn(el("b", {}, rowN(r)), row2(y.name, fv(v, y)), row2("Plass", no(r) + " av " + nf(S2.length)), n.cat ? null : y.how === "sum" && n.sum > 0 && !neg ? row2("Av alt", nf((v / n.sum) * 100, 1) + " %") : null) },
+          { ...fOpen(r), ...tipOn(el("b", {}, rowN(r)), row2(y.name, fv(v, y)), row2("Plass", no(r) + " av " + nf(S2.length)), fToneW(n, r), y.how === "sum" && n.sum > 0 && !neg ? row2("Av alt", nf((v / n.sum) * 100, 1) + " %") : null) },
           sv("rect", { x: 0, y: m - rh / 2, width: w, height: rh, class: "hit" }),
           tx(L - 8, m + 4, cutW(no(r) + ". " + rowN(r), L - 10), { class: on ? "nh" : "nn", "text-anchor": "end" }),
-          sv("path", { class: "br" + (hot.size && !on ? " pale" : "") + (r === n.pick ? " pk" : ""), style: on ? "fill:" + cv("svc") : null, d: barH(x(0), x(v), m - 7, 14) }),
+          sv("path", { class: "br" + (hot.size && !on ? " pale" : "") + (r === n.pick ? " pk" : ""), "data-h": fTone(n, r).h, style: n.pb ? "fill:" + cv(fTone(n, r).c) : on ? "fill:" + cv("svc") : null, d: barH(x(0), x(v), m - 7, 14) }),
           tx(v < 0 ? x(v) - 6 : x(v) + 7, m + 4, fv(v, { ...y, unit: "" }), { class: on ? "nh" : "nn", "text-anchor": v < 0 ? "end" : "start" }),
         );
       }),
@@ -425,6 +445,7 @@ const FDRAW = {
       V = lg2 ? V0.filter((v) => v > 0) : V0,
       zero = V0.length - V.length,
       D = binsOf(lg2 ? V.map(Math.log10) : V, w < 480 ? 12 : 20),
+      inD = n.pb ? D.map(() => new Map()) : null,
       s = scaleOf([0, ...D.map((d) => d.n)], h - 48, 40, { zero: 1, whole: 1 }),
       L = padL(s),
       [lo, hi] = [D[0].a, D.at(-1).b],
@@ -441,6 +462,24 @@ const FDRAW = {
       pr = pv != null && pv + textW(pt2, 13) + 10 < w;
     n.lg = lg2;
     n.zero = false;
+    // With a colour each column is divided, in the order of the colours
+    if (inD)
+      for (const r of n.has) {
+        const v = y.val(r);
+        if (lg2 && v <= 0) continue;
+        const i = clamp(D.findLastIndex((d) => d.a <= (lg2 ? Math.log10(v) : v) + 1e-9), 0, D.length - 1),
+          t = fTone(n, r);
+        inD[i].set(t.h, [(inD[i].get(t.h)?.[0] || 0) + 1, t.c]);
+      }
+    const cut = (i, a, b) => {
+      let at = 0;
+      return [...n.dots.L.map(asShown), "Andre"].filter((l) => inD[i].has(l)).map((l) => {
+        const [k, c] = inD[i].get(l),
+          y0 = s(at),
+          y1 = s((at += k));
+        return sv("rect", { class: "bp", "data-h": l, style: "fill:" + cv(c), x: a, y: y1, width: Math.max(1, b - a), height: Math.max(0.5, y0 - y1 - (y0 - y1 > 4 ? 1 : 0)) });
+      });
+    };
     return frame(
       w,
       h,
@@ -449,10 +488,10 @@ const FDRAW = {
       tx(0, 13, "↑ Antall" + (zero ? ". " + nf(zero) + " har null og er ikke med her" : ""), { class: "an" }),
       tx(w - 14, h - 6, cutW(fU(y) + " →", w - 30), { class: "an", "text-anchor": "end" }),
       T.map((p) => tx(X2(p), h - 28, axN(+back(p).toPrecision(6), y), { class: "tk", "text-anchor": "middle" })),
-      D.map((d) => {
+      D.map((d, i) => {
         const a = X2(d.a) + 1,
           b = X2(d.b) - 1;
-        return sv("g", tipOn(el("b", {}, rd(d.a) + " til " + rd(d.b)), row2("Antall", nf(d.n))), sv("rect", { x: a, y: 40, width: Math.max(1, b - a), height: h - 88, class: "hit" }), d.n ? sv("path", { class: "br", d: barD(a, s(d.n), Math.max(1, b - a), s(0) - s(d.n), true, 3) }) : null);
+        return sv("g", tipOn(el("b", {}, rd(d.a) + " til " + rd(d.b)), row2("Antall", nf(d.n)), inD ? [...inD[i]].map(([l, [k]]) => row2(l, nf(k))) : null), sv("rect", { x: a, y: 40, width: Math.max(1, b - a), height: h - 88, class: "hit" }), inD ? cut(i, a, b) : d.n ? sv("path", { class: "br", d: barD(a, s(d.n), Math.max(1, b - a), s(0) - s(d.n), true, 3) }) : null);
       }),
       mark2 == null ? null : [sv("line", { x1: mark2, x2: mark2, y1: 24, y2: s(0), class: "mk", style: "stroke:" + cv("ink") }), halo(r ? mark2 + 5 : mark2 - 5, 30, t, { class: "nh", "text-anchor": r ? "start" : "end" })],
       pv == null ? null : [sv("line", { x1: pv, x2: pv, y1: 40, y2: s(0), class: "mk pk", style: "stroke:" + cv("svc") }), halo(pr ? pv + 5 : pv - 5, 46, pt2, { class: "nh", "text-anchor": pr ? "start" : "end" })],
