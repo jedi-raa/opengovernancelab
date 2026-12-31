@@ -354,7 +354,10 @@ function dataTable(caption, columns, rows, options) {
   function draw() {
     const needle = text.trim().toLowerCase();
     seen = o.keep ? rows.filter(o.keep) : rows;
-    if (needle) seen = seen.filter(r => columns.some(c => String(c.value(r) === null || c.value(r) === undefined ? "" : c.value(r)).toLowerCase().includes(needle)));
+    // `also` (words.js, formWords) reads the text with a list of everyday words too. A row the list alone gives is shown, and the line under the field says so.
+    const has = (r, words) => columns.some(c => String(c.value(r) === null || c.value(r) === undefined ? "" : c.value(r)).toLowerCase().includes(words)), also = needle && o.also ? o.also(needle) : null;
+    const byList = also ? seen.filter(r => !has(r, needle) && has(r, also.text)).length : 0;
+    if (needle) seen = seen.filter(r => has(r, needle) || (also && has(r, also.text)));
     if (sort !== null) {
       const c = columns[sort];
       seen = [...seen].sort((a, b) => { const x = c.value(a), y = c.value(b);   // a row without the value comes last, whichever way the column is ordered
@@ -367,7 +370,7 @@ function dataTable(caption, columns, rows, options) {
       el(i ? "td" : "th", { scope: i ? null : "row", class: c.number ? "num" : null, "data-head": i ? c.head : null }, c.cell ? c.cell(r) : c.number ? said(c.value(r) === null || c.value(r) === undefined ? null : number(c.value(r))) : said(c.value(r)))))));
     body.setAttribute("data-rows", seen.length);   // all of them, also those on other pages of the table: the short note counts from it
     if (!seen.length) body.append(el("tr", {}, el("td", { colspan: columns.length }, o.empty || "Ingen rader passer.")));
-    count.replaceChildren(number(seen.length) + " av " + number(o.of === undefined ? rows.length : o.of) + " rader");   // "of" is the whole list when the rows given are already a part of it
+    count.replaceChildren(number(seen.length) + " av " + number(o.of === undefined ? rows.length : o.of) + " rader", ...(byList ? [". " + o.alsoSaid(also)] : []));   // "of" is the whole list when the rows given are already a part of it
     pager.replaceChildren(...(pages > 1 ? [el("button", { type: "button", disabled: page === 0 ? "" : null, onclick: () => { page--; draw(); } }, "Forrige"),
       " Side " + (page + 1) + " av " + pages + " ", el("button", { type: "button", disabled: page >= pages - 1 ? "" : null, onclick: () => { page++; draw(); } }, "Neste")] : []));
   }
