@@ -429,6 +429,9 @@ function citationBlock(cite) {
       ", men dataene våre har ", lacks, " der. Treffene under er fra ordsøket."), unread);
   }
   const waits = d => d.in_force_state === "not_in_force" && (d.in_force_decree || {}).state !== "set";  // a decree may have set it in force (issue #283)
+  // The same rule for a hit, which carries its document's state; "står først" is said only when the hits are in both kinds (issue #349).
+  const hitWaits = row => waits({ in_force_state: row.document_in_force_state, in_force_decree: row.document_in_force_decree });
+  const hits = cite.sections.concat(chapters), bothKinds = hits.some(hitWaits) && !hits.every(hitWaits);
   // The note on a number that stands twice is for that, not for the sections of a list: "§§ 11-10 og 11-11" names two.
   const several = new Set(cite.sections.map(s => s.number)).size < cite.sections.length;
   const severalChapters = held.size < chapters.length;
@@ -451,7 +454,7 @@ function citationBlock(cite) {
     // Two laws of one name where one is not in force (the forvaltningslov of 1967 and of 2025): say which is in force (issue #255).
     cite.documents.some(waits) && !cite.documents.every(waits)
       ? el("p", {}, "Av dokumentene med dette navnet er ", cite.documents.filter(waits).map((d, i) => [i ? ", " : "", citeId(d.id)]),
-          " vedtatt, men ikke i kraft ifølge Lovdatas data. Treffet i det som er i kraft, står først.") : null,
+          " vedtatt, men ikke i kraft ifølge Lovdatas data.", bothKinds ? " Treffet i det som er i kraft, står først." : null) : null,
     unread,
     several ? el("p", { class: "soft" }, "Nummeret står mer enn én gang, i en del eller et vedlegg som begynner på nytt eller i flere dokumenter med samme navn. Alle vises.") : null,
     severalChapters ? el("p", { class: "soft" }, "Kapittelnummeret står mer enn én gang, i en del eller et vedlegg med egne kapitler eller i flere dokumenter med samme navn. Alle vises.") : null,

@@ -52,6 +52,7 @@ FIELDS = {
 # The place of the topic a measure of the outlook belongs to.
 OUTLOOK_TOPIC = {
     "fh-low-income-children": 0, "fh-bullying": 1, "fh-loneliness": 4, "fh-mental-health-young": 4, "fh-flu-vaccine": 4, "fh-neet": 9, "fh-living-alone-75": 3, "fh-meeting-places": 13,
+    "fhi-water-steady": 11, "fhi-water-interrupted": 11, "fhi-water-clean": 11,
 }
 UNITS = {"prosent": "%", "kroner": "kr", "tusen kroner": "", "dager": "dager", "kWh": "kWh", "dekar": "dekar", "timer": "timer"}
 OUTLOOK_UNITS = {"prosent": "%", "cm": "cm", "centimeter": "cm", "per 1000": "per 1 000", "per 1 000": "per 1 000"}
@@ -161,7 +162,7 @@ def _figure(source: Source, f: dict[str, Any], sizes: int, years: list[str]) -> 
 
 
 def _outlook_topic(measure: str, topic: str) -> int:
-    return OUTLOOK_TOPIC.get(measure, {"climate": 12, "preparedness": 14, "hazard": 14}.get(topic, 0))
+    return OUTLOOK_TOPIC.get(measure, {"climate": 12, "preparedness": 14, "hazard": 14, "supply": 14}.get(topic, 0))
 
 
 def _span(period: str) -> str:

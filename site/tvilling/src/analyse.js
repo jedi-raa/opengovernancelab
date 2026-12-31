@@ -12,7 +12,7 @@ const ANA = {
   key: "",
   tip: null,
 };
-const isAna = () => A.id === "kommune" && A.views[S.view][1] === "ana",
+const isAna = () => A.views[S.view]?.[1] === "ana",
   sv = (t, a = {}, ...k) => {
     const e = document.createElementNS("http://www.w3.org/2000/svg", t);
     for (const [n, v] of Object.entries(a)) if (v != null && v !== false) typeof v === "function" ? e.addEventListener(n.slice(2), v) : e.setAttribute(n, v);
@@ -115,7 +115,7 @@ function anaMeas() {
   );
   put2(
     "age-ratio",
-    { name: "Innbyggere 18–66 år for hver som er 80 år eller eldre", short: "18–66 år for hver over 80", dec: 1, zero: 1, note: ssb, src: p14746 },
+    { name: "Innbyggere 18–66 år for hver som er 80 år eller eldre", short: "18–66 år for hver på 80+", dec: 1, zero: 1, note: ssb, src: p14746 },
     each((c) => ages(c, (a) => (a[3] ? r1(a[1] / a[3]) : null))),
   );
   put2(
@@ -258,6 +258,7 @@ function anaFan(c, x) {
 }
 /* ---- What is on the axes now ---- */
 function anaNow() {
+  if (A.id !== "kommune") return fNow();
   const Y = A.measure(),
     lev = Y.level,
     word = ANAX.some((a) => a[0] === S.x) ? S.x : "",
@@ -267,8 +268,10 @@ function anaNow() {
     all = A.rows.filter((r) => r.level === lev),
     V = vis.filter((r) => r.level === lev),
     G = V.length >= 8 ? V : all,
-    own = lev === "k" ? all.find((r) => r.code === ownC()) || null : null,
-    hi = [...new Set([own, ...S.hl.map((id) => all.find((r) => r.id === id)), ...(V.length < 8 ? V : []), sel?.level === lev ? sel : null, ...V.filter((r) => checked.has(r.id))])].filter(Boolean).slice(0, 8),
+    home = lev === "k" ? all.find((r) => r.code === ownC()) || null : null,
+    pick = sel?.level === lev && all.includes(sel) ? sel : null,
+    own = pick || home, // the one pressed in the table or the figure is the one the figure and the words are about
+    hi = [...new Set([own, home, ...S.hl.map((id) => all.find((r) => r.id === id)), ...(V.length < 8 ? V : []), ...V.filter((r) => checked.has(r.id))])].filter(Boolean).slice(0, 8),
     q = {
       x,
       mix: !!Y.mix && x !== "tall",
@@ -282,7 +285,8 @@ function anaNow() {
     figs = figsFor(q),
     X2 = x === "tall" ? X : null,
     xy = X2 ? (X2.years.includes(S.xy) ? S.xy : nearY(X2.years, y)) : null;
-  return { Y, X: X2, x, y, xy, all, G, own, hi, figs, fig: figs.includes(S.fig) ? S.fig : figs[0], q, part: G.length < all.length };
+  // A press gives no other figure than the one that stands there
+  return { Y, X: X2, x, y, xy, all, G, own, pick, hi, figs, fig: figs.includes(S.fig) ? S.fig : figsFor({ ...q, one: !!home })[0], q, part: G.length < all.length };
 }
 const aval = (r, x, y) => DATA.kom.m[x.id]?.[r.code]?.[y] ?? null,
   anaColOf = (n, r) => {
@@ -304,6 +308,7 @@ const aval = (r, x, y) => DATA.kom.m[x.id]?.[r.code]?.[y] ?? null,
   xName = (n) => (n.X ? shortN(n.X) : ANAX.find((a) => a[0] === n.x)[1]),
   /* The name of the analysis, on the page, in a link and on a file */
   anaTitle = (n = anaNow()) => {
+    if (n.fl) return fTitle(n);
     const w = shortN(n.Y);
     return n.x === "tall"
       ? w + " mot " + lower1(shortN(n.X))
@@ -322,7 +327,8 @@ const aval = (r, x, y) => DATA.kom.m[x.id]?.[r.code]?.[y] ?? null,
   /* One kommune chosen in the main menu narrows the rows to those like it, so the report says that the middle kommune is among them */
   anaLike = () => (S.place ? " (" + komName(S.place) + " og de som ligner)" : ""),
   /* What goes with a link: the variables, the year and who is marked, in words, so that the one who gets it knows what it is before it is opened */
-  anaWords = (n = anaNow()) =>
+  anaWords = (n = anaNow()) => (n.fl ? fWords2(n) : kWords(n)),
+  kWords = (n) =>
     [
       "Y-aksen: " + n.Y.name,
       "X-aksen: " + (n.X ? n.X.name : ANAX.find((a) => a[0] === n.x)[1]),
@@ -469,13 +475,13 @@ function anaDraw() {
     ANA.key = "";
     return;
   }
-  if (!ANA.ready && !ANA.failed) anaReady().then(anaCame); // once, or the time asked for would be put on and taken off again
+  if (A.id === "kommune" && !ANA.ready && !ANA.failed) anaReady().then(anaCame); // once, or the time asked for would be put on and taken off again
   const n = anaNow(),
     wide = innerWidth > 760,
-    w0 = B.clientWidth || 600,
-    side = w0 >= 860,
-    w = Math.max(280, Math.floor(side ? w0 - 36 - 300 - 20 : w0 - (wide ? 36 : 28))),
-    key = [
+    w0 = B.clientWidth || $("stage").clientWidth || 600,
+    w = Math.max(280, Math.floor(w0 - (wide ? 36 : 28))),
+    names = n.fl ? ANAFFIG : ANAFIG,
+    key = (n.fl ? [A.id, n.ym.id, n.xm?.id || n.cat?.id || n.x, n.by?.id, n.fig, n.R.length, n.R[0]?.id, n.sum, S.from, S.t, n.hi.map((r) => r.id).join(), w, B.clientHeight, stamp] : [
       n.Y.id,
       n.x,
       n.X?.id,
@@ -488,9 +494,9 @@ function anaDraw() {
       w,
       B.clientHeight,
       ANA.loaded,
-      ANA.fan[ownC()]?.length,
+      ANA.fan[n.own?.code]?.length,
       stamp,
-    ].join("|"),
+    ]).join("|"),
     now = key + "|" + n.y;
   if (ANA.now === now && ANA.key === key) return;
   const same = ANA.key === key;
@@ -504,9 +510,11 @@ function anaDraw() {
   ANA.key = key;
   ANA.step = null;
   const top = B.scrollTop,
-    h = clamp((wide ? B.clientHeight : 520) - 178, 300, 620),
-    act = (k, w2, f, o = {}) => el("button", { type: "button", class: "btn", onclick: f, ...o }, ico(k, 16), w2),
-    svg = ANADRAW[n.fig](n, w, h);
+    is = [A.id, anaTitle(n), n.fig].join("|"),
+    stays = ANA.is === is,
+    fresh = !!n.pick && ANA.pick !== n.pick.id,
+    h = clamp((wide ? B.clientHeight : 520) - 226, 270, 620),
+    svg = (n.fl ? FDRAW : ANADRAW)[n.fig](n, w, h);
   B.replaceChildren(
     el(
       "header",
@@ -527,48 +535,76 @@ function anaDraw() {
               type: "button",
               class: "chip",
               "aria-pressed": k === n.fig,
-              title: ANAFIG[k][1],
+              title: names[k][1],
               onclick: () => {
                 S.fig = i ? k : "";
                 ANA.key = "";
                 mark();
               },
             },
-            ANAFIG[k][0],
+            names[k][0],
           ),
         ),
       ),
-      el(
-        "div",
-        { class: "ana2", role: "group", "aria-label": "Ta med rapporten" },
-        act("link", "Del", () => share(viewNow(), anaTitle(), anaWords(), null), { title: "Kopier en lenke til denne rapporten" }),
-        act("sheet", "CSV til Excel", anaCsv, { title: "Tallene bak figuren, og kildene" }),
-        act("load", "Bilde", anaPic, { title: "Figuren som bilde (SVG)" }),
-        act("doc", "Skriv ut", () => print(), { title: "Skriv ut eller lagre som PDF" }),
-      ),
+      anaTake(),
     ),
     el(
-      "div",
-      { class: side ? "anb wide" : "anb" },
-      el(
-        "figure",
-        {},
-        el("p", { class: "anw soft" }, ANAFIG[n.fig][1]),
-        svg,
-        el("figcaption", { id: "anak" }, anaLegend(n)),
-        el("div", { id: "anap", hidden: "" }),
-      ),
-      el("div", { class: "ant", id: "ant" }),
+      "figure",
+      { class: "anb" },
+      svg,
+      el("figcaption", { id: "anak" }, anaLegend(n)),
+      el("div", { id: "anap", hidden: "" }),
     ),
+    el("div", { class: "ant", id: "ant" }),
     el("p", { id: "anst", class: "soft", role: "status" }),
   );
   ANA.tip = $("anap");
   anaWordsIn(n);
   ANA.step?.(n);
-  B.scrollTop = same ? top : 0;
+  B.scrollTop = same || stays ? top : 0;
+  [ANA.is, ANA.pick] = [is, n.pick?.id];
+  if (fresh) {
+    svg.classList.add("pop");
+    const m = svg.querySelector(".pk"),
+      a = m?.getBoundingClientRect(),
+      b = B.getBoundingClientRect();
+    if (wide && a && (a.bottom > b.bottom - 12 || a.top < b.top + 12)) B.scrollTop += (a.top + a.bottom) / 2 - (b.top + b.bottom) / 2;
+  }
+}
+/* One button for all that can be taken along, so that the figure has the room */
+function anaTake() {
+  const M2 = el("div", { id: "anm", popover: "", class: "pop anm" }),
+    b = el("button", { type: "button", class: "btn", id: "anmb", popovertarget: "anm", title: "Del rapporten, eller last den ned" }, ico("link", 16), "Del og last ned", ico("chev", 14)),
+    one = (k, t, d, f) =>
+      el(
+        "button",
+        {
+          type: "button",
+          class: "big2",
+          onclick: () => {
+            M2.hidePopover();
+            f();
+          },
+        },
+        ico(k, 20),
+        el("span", {}, el("b", {}, t), el("small", {}, d)),
+      );
+  M2.append(
+    one("link", "Kopier lenke", "Åpner den samme rapporten hos mottakeren", () => share(viewNow(), anaTitle(), anaWords(), null)),
+    one("sheet", "CSV til Excel", "Tallene bak figuren, og kildene", anaCsv),
+    one("load", "Bilde", "Figuren som bilde (SVG)", anaPic),
+    one("doc", "Skriv ut", "Skriv ut eller lagre som PDF", () => {
+      const d = $("ant").querySelector("details");
+      if (d) d.open = true; // on paper nothing can be unfolded
+      print();
+    }),
+  );
+  M2.addEventListener("toggle", (e) => e.newState === "open" && near2(M2, b));
+  return el("div", { class: "ana2" }, b, M2);
 }
 /* The words of the report: worked out by the page from the numbers, never by AI */
 function anaWordsIn(n) {
+  if (n.fl) return fWordsIn(n);
   $("anas").textContent =
     anaTime(n) +
     ". " +
@@ -578,25 +614,21 @@ function anaWordsIn(n) {
     (outN(n).length ? ". Uthevet: " + listW(outN(n).map((r) => r.name)) : "") +
     ".";
   const src = [n.Y, n.X].filter(Boolean).filter((x, i, L) => L.findIndex((z) => z.src[1] === x.src[1]) === i);
+  const T = anaSays(n),
+    more = [...T.slice(2), ...anaCare(n), ...src.filter((x) => x.note).map((x) => (src.length > 1 ? shortN(x) + ": " : "") + asShown(x.note))],
+    open = $("ant").querySelector("details")?.open;
   $("ant").replaceChildren(
-    el("h3", {}, "Det tallene viser"),
+    el("p", {}, T.slice(0, 2).join(" "), " ", el("span", { class: "soft" }, "Regnet ut av siden.")),
     el(
-      "ul",
-      {},
-      anaSays(n).map((t) => el("li", {}, t)),
-    ),
-    el("p", { class: "soft" }, "Regnet ut av siden fra tallene i kildene."),
-    el("h3", {}, "Vær varsom med"),
-    el(
-      "ul",
-      {},
-      anaCare(n).map((t) => el("li", {}, t)),
-    ),
-    el("h3", {}, "Kilder"),
-    el(
-      "ul",
-      {},
-      src.map((x) => el("li", {}, out(x.src[1], x.src[0]), x.note ? el("span", { class: "soft" }, " " + x.note) : null)),
+      "div",
+      { class: "ans" },
+      el(
+        "span",
+        { class: "soft" },
+        src.length > 1 ? "Kilder: " : "Kilde: ",
+        src.flatMap((x, i) => [i ? " og " : "", out(x.src[1], x.src[0])]),
+      ),
+      more.length ? el("details", { open: open ? "" : null }, el("summary", {}, "Mer om tallene"), el("ul", {}, more.map((t) => el("li", {}, t)))) : null,
     ),
   );
 }
@@ -663,10 +695,9 @@ function anaSays(n) {
       L.push(
         "Det er " +
           corrW(r) +
-          " mellom de to tallene" +
+          " mellom de to tallene, men figuren viser ikke årsaken" +
           (Math.abs(r) < 0.15 ? "." : ": Jo høyere tall for " + lower1(shortN(X)) + ", jo " + (r > 0 ? "høyere" : "lavere") + " er oftest tallet for " + lower1(shortN(Y)) + "."),
       );
-    L.push("Regnet fra −1 til 1 er sammenhengen " + nf(r ?? 0, 2) + ", målt i " + nf(P2.length) + (Y.level === "b" ? " bydeler." : " kommuner."));
     const o = own && pairs(n, [own])[0];
     if (o && f) {
       const b = bent(n)(o),
@@ -675,6 +706,7 @@ function anaSays(n) {
         d = o[1] - g2;
       L.push(own.name + " har " + fm(o[1], Y) + ". Kommuner med samme tall på x-aksen har oftest rundt " + fm(g2, Y) + ", så " + own.name + " ligger " + (Math.abs(b[1] - g0) < f.next(b[0]) / 4 ? "nær linjen" : d > 0 ? "over linjen" : "under linjen") + ".");
     } else if (own) L.push("Vi har ikke begge tallene for " + own.name + ".");
+    L.push("Regnet fra −1 til 1 er sammenhengen " + nf(r ?? 0, 2) + ", målt i " + nf(P2.length) + (Y.level === "b" ? " bydeler." : " kommuner."));
     return L;
   }
   if (n.x === "tid") {
@@ -725,7 +757,7 @@ function anaSays(n) {
 function anaCare(n) {
   const L = [],
     { Y } = n;
-  if (n.x === "tall") L.push("At to tall følger hverandre, betyr ikke at det ene er årsaken til det andre. Størrelse, avstander og inntekter kan ligge bak begge.");
+  if (n.x === "tall") L.push("Størrelse, avstander og inntekter kan ligge bak begge tallene.");
   if (n.X && n.xy !== n.y) L.push("Tallene er fra ulike år.");
   if (n.x === "tid" && !projected(Y) && Y.years.length >= 4 && trend(Y.years.map((y, i) => [+y, i]), Y).length)
     L.push("Den stiplede linjen er vår egen utregning, ikke en prognose fra SSB. Den forutsetter at utviklingen fortsetter i en rett linje, og bygger på så mange år: " + Y.years.length + ".");
@@ -733,8 +765,6 @@ function anaCare(n) {
   if (ANA.span[Y.id] && n.fig === "rang") L.push("Streken er spennet kilden selv oppgir. To av tre beregninger ligger innenfor.");
   else if (n.fig === "rang") L.push("Streken går fra det laveste til det høyeste av årene vi har. Er den lang, har tallet endret seg mye.");
   if (n.fig === "stolper") L.push("Streken viser hvor ulike kommunene er: Den midterste halvdelen ligger innenfor den. Den er ikke en feilmargin.");
-  if (n.q.mix && Y.mix.money) L.push("Et høyt tall kan bety dyr drift, god tjeneste eller at flere trenger hjelp. Tallet sier ikke hvilken.");
-  if (Y.level === "k" && !n.q.mix) L.push("I små kommuner kan noen få personer eller én regning endre tallet mye. Hver kommune teller likt i figuren.");
   if (ANA.missing) L.push("Tallene for noen fylker kom ikke fram, så eldre år mangler der. Last siden på nytt.");
   if (ANA.failed && !ANA.loaded) L.push("Tallene for tidligere år kom ikke fram. Last siden på nytt for å prøve igjen.");
   return L;

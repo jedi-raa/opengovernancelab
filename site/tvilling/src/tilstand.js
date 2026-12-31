@@ -133,6 +133,8 @@ const fresh = () => ({
   glyph: A.glyph0 || "farge",
   city: "",
   // Analyser: what stands on the horizontal axis, the figure the reader chose (none: the one that suits), its own year, and the kommuner a link marks
+  y: "",
+  by: "",
   x: "rad",
   fig: "",
   xy: "",
@@ -237,7 +239,7 @@ function snapV() {
     mon: S.mon,
     glyph: S.glyph,
     city: S.city,
-    ...(A.id === "kommune" ? { x: S.x, fig: S.fig, xy: S.xy, hl: S.hl, ...anaHold() } : {}),
+    ...(A.id === "kommune" ? { x: S.x, fig: S.fig, xy: S.xy, hl: S.hl, ...anaHold() } : fOf2() ? { y: S.y, x: S.x, by: S.by, fig: S.fig } : {}),
     focus: [...S.focus],
     cols: (moneyOnly() ? [...S.cols] : shownCols()).map((i) => A.cols[i].h),
     ord: !!S.ord,
@@ -274,6 +276,7 @@ function recall(k) {
     Object.assign(s, sets(s.over));
   }
   if (!k) return s;
+  if (fOf2()) fRecall(s, k);
   if (A.geo || A.measures) {
     if (A.geo) s.gm = A.geo.includes(k.m) ? k.m : A.geo[0];
     s.place = A.geo && KS.rows.some((r) => r.code === k.place) ? k.place : "";
@@ -333,6 +336,7 @@ function open(id, clean) {
   }
   if (A?.clk) setClock(null);
   A = U.find((u) => u.id === id) || U.find((u) => u.id === "tvillingen");
+  anaView();
   // One the menu knows but that was never made: it is Tvillingen that is shown, and the reader is told why
   if (sayLost.was && A.id !== id && NAV.some((n) => n[1].includes(id))) sayLost();
   impHome();
@@ -358,6 +362,7 @@ function open(id, clean) {
   const was = store.s[A.id],
     lands = !clean && open.seen && open.at !== A.id && !putView.hold && !open.keep;
   open.at = A.id;
+  tellSurface(A.id);
   open.keep = 0;
   let k = clean || lands ? null : was;
   if (lands && A.id === "tvillingen") k = { desc: true, money: true, sort: "*" };
@@ -374,6 +379,12 @@ function open(id, clean) {
       S.ord = I;
     }
     if (q0.focus?.length) S.focus = new Set(q0.focus);
+  }
+  if (anaGo.to) {
+    const i = anaGo.to === A.id ? A.views.findIndex((v) => v[1] === "ana") : -1;
+    if (i >= 0) S.view = i;
+    anaGo.to = "";
+    vis = []; // the rows of the surface one came from have none of the columns of this one
   }
   carry();
   if (lands && was) Object.assign(S, { loop: !!was.loop, speed: was.speed || 1 });
@@ -401,23 +412,25 @@ function open(id, clean) {
       kib("KI har lest budsjettet, tallene og rapportene fra Riksrevisjonen og skrevet dette.", A.when),
       el("span", {}, A.lead),
       restsOn(A.leadOn),
-      A.dept?.m
-        ? el(
-            "button",
-            {
-              type: "button",
-              class: "lnk2",
-              onclick: () => {
-                sel = null;
-                $("app").classList.remove("nodet");
-                $("app").classList.add("det");
-                detail();
-                if (innerWidth < 761) $("det").scrollIntoView({ block: "start" });
+      ...(A.dept?.m
+        ? [
+            el(
+              "button",
+              {
+                type: "button",
+                class: "lnk2",
+                onclick: () => {
+                  sel = null;
+                  $("app").classList.remove("nodet");
+                  $("app").classList.add("det");
+                  detail();
+                  if (innerWidth < 761) $("det").scrollIntoView({ block: "start" });
+                },
               },
-            },
-            "Riksrevisjonen, roller og hva pengene går til",
-          )
-        : null,
+              "Riksrevisjonen, roller og hva pengene går til",
+            ),
+          ]
+        : []),
     );
   $("app").classList.toggle("notime", !!A.notime);
   $("app").classList.toggle("yr", !!A.yearly);
@@ -444,6 +457,7 @@ function open(id, clean) {
     ease2.clear();
     narrow();
   }
+  if (isAna() && A.id !== "kommune") rail(); // the axes are chosen from the rows, which are first there now
   autoplay.go = 0;
   if (!open.shared) autoplay();
   open.shared = 0;
@@ -556,7 +570,7 @@ function rail() {
       apply();
     };
   $("mapt").replaceChildren(...mapTools);
-  $("asp").replaceChildren(...[...(A.sim ? simRail() : []), ...(A.id === "kommune" ? [...anaRail(), mg[1]] : A.measures ? mg.slice(0, -1) : [])].filter(Boolean));
+  $("asp").replaceChildren(...[...(A.sim ? simRail() : []), ...(A.id === "kommune" ? [...anaRail(), mg[1]] : isAna() ? fRail() : A.measures ? mg.slice(0, -1) : [])].filter(Boolean));
   $("asp").hidden = !$("asp").children.length;
   $("cats").replaceChildren(...(A.cats ? SIX.cat.map((c) => el("p", {}, out(c[1], c[0]))) : []));
 }

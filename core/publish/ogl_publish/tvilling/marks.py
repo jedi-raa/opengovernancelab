@@ -32,7 +32,7 @@ PLACES: dict[tuple[str, str], tuple[str, ...]] = {
     ("duties.json", "[]"): ("krav.json p",),
     ("eu_changes.json", "/acts[]"): ("data.json eu",),
     ("eu_changes.json", "/acts[]/norwegian_title"): ("data.json eu",),  # the Norwegian working title, AI's (issue #1366)
-    ("form_links.json", "[]/repeal"): NOT_COPIED,
+    ("form_links.json", "[]/repeal"): ("win.json forms.law",),  # what an act says of a stated basis it repeals, found by a program (issue #1306)
     ("kommune/", "/brief"): NOT_COPIED,
     ("kommune/", "/outlook[]/ties[]"): ("km.json o",),
     ("kommune/", "/own_sources[]"): NOT_COPIED,
@@ -57,6 +57,7 @@ PLACES: dict[tuple[str, str], tuple[str, ...]] = {
     ("ministry/", "/services[]/more_by"): NOT_COPIED,
     ("ministry/", "/services[]/services[]"): NOT_COPIED,
     ("ministry/", "/work[]"): NOT_COPIED,
+    ("ministry/", "/quality/ties[]"): NOT_COPIED,  # which measure of the quality of life lies near a ministry, AI's proposal (issue #1276)
     ("pending_bills.json", "/bills[]"): ("six.json bills", "win.json bills", "data.json bills"),
     ("pending_bills.json", "/bills[]/service_words[]"): ("win.json bills",),
     ("pyramid.json", "/budget/income[]/note"): NOT_COPIED,
@@ -91,7 +92,8 @@ PLACES: dict[tuple[str, str], tuple[str, ...]] = {
     ("simulator.json", "/floor[]"): NOT_COPIED,
     ("simulator.json", "/plans[]"): ("six.json sim.plans",),
     ("state_demands.json", "/demands[]"): ("krav.json d",),
-    ("state_budget.json", "/income[]/note"): NOT_COPIED,
+    ("state_demands.json", "/grant_changes[]/tie"): ("krav.json g.r",),   # what a model tied each change in the general grant to (issue #1269)
+    ("state_budget.json", "/income[]/note"): ("data.json money.in",),  # why a group of income moves, AI's words (issue #1309)
     ("state_budget.json", "/receivers[]"): ("data.json money.out",),
     ("state_budget.json", "/receivers_by"): ("data.json money.aout",),
     ("state_budget.json", "/spending_lines[]/receiver_by"): ("budsjett.json g",),

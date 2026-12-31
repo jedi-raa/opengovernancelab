@@ -6,7 +6,7 @@ const QS = {
       n: "Befolkning",
       t: "Hvem bor i kommunen, og hvem blir vi?",
       who: "Kommunalledelse",
-      a: "Se hvor andelen over 80 år vokser mest, og sett den opp mot folketall, flytting og penger. Alder og flytting avgjør hvor mange som trenger hjelp, og hvor mange som kan gi den.",
+      a: "Se hvor andelen på 80 år og eldre vokser mest, og sett den opp mot folketall, flytting og penger. Alder og flytting avgjør hvor mange som trenger hjelp, og hvor mange som kan gi den.",
       view: "Analyse",
       m: "old",
       x: "tid",
@@ -305,7 +305,7 @@ const QS = {
       n: "Lov og penger",
       t: "Hvilke lover styrer mest penger?",
       who: "Stortingspolitikk",
-      a: "Lovene KI har koblet til poster i statsbudsjettet, med de største summene øverst.",
+      a: "Lovene KI har koblet til poster i statsbudsjettet. Beløpet er postene, ikke det loven koster.",
       view: "Flater",
       cf: { "Kroner i {Y}": { min: 0.001 } },
       kinds: ["Lov"],
@@ -494,7 +494,14 @@ function useQ(q) {
   (store.qs ||= {})[A.id] = q.id;
   delete store.s[A.id];
   $("app").classList.remove("arr");
+  const at = isAna() && A.id !== "kommune" ? { y: S.y, x: S.x, by: S.by, fig: S.fig } : null;
   open(A.id);
+  // One who is in Analyser stays there: the question changes which rows are analysed
+  if (at) {
+    Object.assign(S, at, { view: A.views.findIndex((v) => v[1] === "ana") });
+    rail();
+    apply();
+  }
   $("rail").scrollTop = 0;
   keep();
 }

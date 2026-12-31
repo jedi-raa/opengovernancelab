@@ -106,8 +106,9 @@ YEARS = {
         'ganger på sykehus. KI har koblet lovene til tjenestene."',
     },
     "krav.js": {
-        # the acts are read from this year on (docs/contract), the day AI wrote the rows, and the editions of the ministry's table that could not be fetched
+        # the acts are read from this year on (docs/contract), the days AI wrote the rows and the ties of the grant changes, and the editions of the ministry's table that could not be fetched
         '"30. desember 2026"',
+        '"31. desember 2026"',
         '"Krav i lov, forskrift og rundskriv, rapportering til staten, og det som er endret siden 2024."',
         '"Tabellen viser alle krav Stortinget har endret siden 2024, de nyeste først. Trykk på en stolpe i bildet for å se kravene bak den."',
         '"Tabellene for 2025 og 2026 er ikke med, fordi vi ikke har fått hentet dem."',
@@ -142,13 +143,16 @@ YEARS = {
     "kart-lag.js": {'"http://www.w3.org/2000/svg"'},
     # Statistics Norway's projection for 2040, and the population the column is named after
     "olje.js": {
-        '"2040"', '"Innbyggere 2026"', '"80 år og eldre i 2040"', '" kommuner får minst 12 % over 80 år i 2040"',
+        '"2040"', '"Innbyggere 2026"', '"80 år og eldre i 2040"', '" kommuner får minst 12 % på 80 år og eldre i 2040"',
         '" kommuner blir minst 12 prosent av innbyggerne 80 år eller eldre i 2040, i SSBs hovedalternativ. I dag gjelder det "',
     },
     "rader.js": set(),
     "analyse.js": {'"http://www.w3.org/2000/svg"'}, "analyse-regne.js": set(),
     # the years Statistics Norway gives a low and a high alternative for
     "analyse-figur.js": {'"http://www.w3.org/2000/svg"', '", for 2030, 2040 og 2050. Vi har trukket rette linjer mellom dem"'},
+    "analyse-flater.js": set(),
+    "analyse-flater-figur.js": set(),
+    "analyse-velg.js": set(),
     "trykk.js": set(),
     "hvem-hvor.js": set(),
     "vindu-ramme.js": set(), "tilbake.js": set(),
@@ -164,16 +168,16 @@ YEARS = {
     "liv-hjelp.js": {f'"{law}"' for law in ("f1997-04-15-318", "f1997-04-15-320", "f1997-04-15-322", "f1997-04-18-337", "f2011-12-16-1256", "f2014-05-16-648", "f2014-06-25-865", "f2016-03-18-264")},
     "liv-sykt.js": {f'"{law}"' for law in ("l1997-02-28-19", "l2011-06-24-30", "l1999-07-02-63", "l1999-07-02-64", "f2015-06-25-793", "f2011-12-16-1256", "f2003-03-07-290")},
  "liv.js": {'"http://www.w3.org/2000/svg"'},
-    "verktoy.js": set(),
+    "verktoy.js": set(), "telling.js": set(),
     # when AI tied the services to the pages and rules and found the faults, and the year of the projection the kommuner plan for
     "kommune.js": {'"http://www.w3.org/2000/svg"', '"27. desember 2026"', '"2040"', '" % til 2040"', '"er 80 år eller eldre i 2040, "'},
     "samme-tid.js": {'"http://www.w3.org/2000/svg"'},
     # the month of KS Digital's own list, and the day AI wrote the bases to build from, said until om.json is read (issue #1421)
     "vindu-innhold.js": {'"27. desember 2026"', '"22. desember 2026"',
                          '". Kilden er KS Digitals oversikt fra august 2026. Der står hva kommunen har oppgitt for opplysninger fra Skatteetaten, ikke alle systemene den har."'},
-    # what the owner has said of the project's plan, and the name of a document
+    # what the owner has said of the project's plan, the name of a document, and when AI wrote the part about privacy
     "om.js": {
-        '"28. desember 2026"', '"http://www.w3.org/2000/svg"', '"Forslaget til Digdir, mars 2026 (PDF)"',
+        '"31. desember 2026"', '"28. desember 2026"', '"http://www.w3.org/2000/svg"', '"Forslaget til Digdir, mars 2026 (PDF)"',
         '"Dette er en betaversjon. Ingen jurist har kontrollert innholdet, og løsningen er ikke prøvd ut med kommuner og departementer ennå. En ferdig versjon er planlagt til andre halvår 2027."',
     },
     "lovstabel.js": {'"http://www.w3.org/2000/svg"'},
@@ -253,6 +257,50 @@ def test_a_limit_ai_chose_says_so():
     for limit in ("Grensen på 12 prosent er KIs valg.", "Grensen på 3 prosent er KIs valg."):
         assert code.count(limit) == 1
     assert '["2040"] >= 12' in code and "?? 99) < 3" in code
+
+
+def test_the_map_keeps_the_first_kommune_name_for_position_and_label():
+    """Brekken comes before Røros in the map file. Røros still matches by name when the table also shows Rosse."""
+    if not shutil.which("node"):
+        pytest.skip("no node")
+    source = (SRC / "kart.js").read_text("utf-8")
+    anchor = source[source.index("function firstKommuneName("): source.index("function readBase(")]
+    unit = source[source.index("function unitOf("): source.index("function glyphs(")]
+    # From data/kommune_spending.json and tvilling/base.json on 29 December 2026.
+    program = anchor + unit + """
+const DATA = {kom: {}}, r = {level: "k", code: "5025", name: "Røros - Rosse"};
+const names = [["Brekken", 339068, 6950581, 1, 402, "5025"], ["Røros", 315384, 6941590, 1, 402, "5025"]];
+console.log(JSON.stringify([kommuneAnchor(r, names).slice(0, 3), unitOf(r, {}).name, firstKommuneName("Sør-Varanger")]));"""
+    done = run_node(program, timeout=30)
+    assert done.returncode == 0, done.stderr[-800:]
+    assert json.loads(done.stdout) == [["Røros", 315384, 6941590], "Røros", "Sør-Varanger"]
+
+
+def test_local_regulation_titles_use_the_first_name_in_both_languages():
+    """The title in lok-56.json stays in Norwegian when the page is translated."""
+    if not shutil.which("node"):
+        pytest.skip("no node")
+    from ogl_publish import english
+
+    translate = english.change(SRC.parent)
+    for change in (lambda _, text: text, translate):
+        names = change("kart.js", (SRC / "kart.js").read_text("utf-8"))
+        desk = change("samme-tid.js", (SRC / "samme-tid.js").read_text("utf-8"))
+        first = names[names.index("function firstKommuneName("): names.index("function kommuneAnchor(")]
+        title = desk[desk.index("function localRegulationTitle("): desk.index("async function buildMin(")]
+        # LTII/forskrift/2006-05-11-559 and the names in data/kommune_spending.json.
+        done = run_node(first + title + """
+const law = "Forskrift om hundehold, Porsanger kommune, Finnmark.";
+console.log(JSON.stringify([localRegulationTitle(law, "Porsanger - Porsángu - Porsanki"),
+                            localRegulationTitle(law, "Hammerfest - Hámmerfeasta")]));""", timeout=30)
+        assert done.returncode == 0, done.stderr[-800:]
+        assert json.loads(done.stdout) == ["Forskrift om hundehold", "Forskrift om hundehold, Porsanger kommune, Finnmark."]
+
+
+def test_saved_kommune_filters_keep_the_first_name_for_a_group_of_kommuner():
+    several = _code("kart-filter.js")
+    assert "names = C.map((c) => firstKommuneName(komName(c)));" in several
+    assert "ks: [names[k]]" in several and "ks: names," in several and "vs: (r) => r.ks," in several
 
 
 def test_a_layer_on_the_map_says_when_it_was_read():
@@ -563,7 +611,7 @@ def test_the_marks_get_their_models_and_dates_from_the_data():
     read, years, surfaces = (start.index(what) for what in ('[WHEN, MIXED] = madeBy("data.json services", WHEN, MIXED);', "[QS, GMAP, ASET, ASRT].forEach(fillYears);", "U = surfaces()"))
     assert start.index("ABOUT = await aboutFile; if (ABOUT?.law_read_to) setToday(ABOUT.law_read_to);") < read < years < surfaces, "the day, the marks and the years are there before the first surface"
     asked = {part for path in SRC.glob("*.js") for part in re.findall(r'madeBy\( ?"([^"]+)"', _code(path.name))}
-    assert asked == {"data.json services", "six.json feil", "six.json lab.laws", "six.json sim.assumptions", "six.json sol", "win.json tj.app", "win.json tj.bb", "lag-kabel.json links", "kom.json duty", "data.json occupations", "krav.json ", "forenkling.json proposals", "forenkling.json signs"}
+    assert asked == {"data.json services", "six.json feil", "six.json lab.laws", "six.json sim.assumptions", "six.json sol", "win.json tj.app", "win.json tj.bb", "lag-kabel.json links", "kom.json duty", "data.json occupations", "krav.json ", "krav.json g.r", "forenkling.json proposals", "forenkling.json signs"}
     if not shutil.which("node"):
         pytest.skip("no node")
     source = (SRC / "forslag.js").read_text("utf-8")
@@ -634,7 +682,8 @@ def test_a_file_that_did_not_come_is_said():
 
 # How many times each part says in words, where it stands, that AI made something. One that goes is a mark that is lost.
 SAID = {
-    "krav.js": 3,
+    "analyse-flater.js": 1,   # over every report of what AI made, linked or sorted
+    "krav.js": 4,
     "forbedring-sak.js": 1,
     "detaljer.js": 3,
     "flere-bilder.js": 5,
@@ -655,7 +704,7 @@ SAID = {
     "roller.js": 4,
     "samme-tid.js": 3,
     "tilstand.js": 1,
-    "trykk.js": 2,
+    "trykk.js": 3,  # and the box of the budget posts tied to a law (issue #1309)
     "vindu-innhold.js": 7,
     "vindu-ramme.js": 2,
 }
