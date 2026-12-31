@@ -132,6 +132,8 @@ def test_a_source_without_https_is_taken_only_when_it_is_the_address_under_test(
 
 # One fault each, put into a copy of the page: what is changed, and the case and the check that must find it.
 OWN_PARTS = "a folder with parts of its own"
+FOLDED = "a folded group comes last"   # the duties AI has found stand under the program's, folded: here copies of the program's own, for the small build has none (issue #1514)
+FOLDED_AI = ("m.aiDuties = m.duties ? aiRows(more, found, m.code) : [];", 'm.aiDuties = (m.duties || []).map(d => ({ ...d, section_id: d.section_id + "-ai", mark: "Prøve" }));')
 FAULTS = {
     "an idea in the text that the reader has not taken in": ('ideasFor(m, s).filter(i => s.ideas.includes(i.id))', 'ideasFor(m, s)', "WB-K6", "W-04 none is in the text"),
     "an idea for one service in a case about another": ('all.filter(i => i.areas.some(a => near.includes(a)))', 'all.filter(i => !i.areas.includes("all"))', "WB-K6", "a case with no area chosen"),
@@ -353,7 +355,7 @@ def runs(tmp_path_factory) -> dict:
         folder = tmp / re.sub(r"\W+", "-", name)
         folder.mkdir()
         shutil.copy(tmp / "dist" / "reader.js", folder)
-        old, new, only, _ = FAULTS.get(name, ("", "", "WB-K1" if name == OWN_PARTS else None, None))
+        old, new, only, _ = FAULTS.get(name, (*FOLDED_AI, "WB-K2", None) if name == FOLDED else ("", "", "WB-K1" if name == OWN_PARTS else None, None))
         assert not old or page.count(old) == 1, name
         (folder / "index.html").write_text(page.replace(old, new) if old else page, "utf-8")
         if name == OWN_PARTS:   # as `export` writes it, from a source where a workbench has changed: the address has no part of that name
@@ -371,7 +373,7 @@ def runs(tmp_path_factory) -> dict:
         assert (folder / "out.json").exists(), done.stdout[-1500:] + done.stderr[-1500:]
         return done.returncode, done.stdout, json.loads((folder / "out.json").read_text("utf-8"))
 
-    names = ["as it is", OWN_PARTS, *FAULTS]
+    names = ["as it is", OWN_PARTS, FOLDED, *FAULTS]
     try:
         with ThreadPoolExecutor(2) as pool:
             return dict(zip(names, pool.map(run, names)))
@@ -391,6 +393,12 @@ def test_the_cases_of_those_that_are_built_pass_on_the_page_as_it_is(runs: dict)
 def test_a_page_whose_parts_are_not_at_the_address_is_read_from_its_folder(runs: dict):
     code, said, out = runs[OWN_PARTS]
     assert code == 0 and [(r["id"], r["verdict"]) for r in out["results"]] == [("WB-K1", "ok")], said
+
+
+@needs_browser
+def test_the_case_on_duties_reads_one_the_reader_sees_when_a_folded_group_comes_last(runs: dict):
+    code, said, out = runs[FOLDED]
+    assert code == 0 and [(r["id"], r["verdict"]) for r in out["results"]] == [("WB-K2", "ok")], said
 
 
 @pytest.mark.parametrize("name", ["workbench_tasks", "persona_tasks", "accessibility_check", "source_links"])
