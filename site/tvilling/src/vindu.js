@@ -72,7 +72,8 @@ const ldUrl = (L, n) => "https://lovdata.no/dokument/" + L.d + (n && /^\d/.test(
     const m = /^(\d\d)-(\d\d)$/.exec(s || "");
     return m && M[m[1] - 1] ? +m[2] + (EN ? " " : ". ") + M[m[1] - 1] : s;
   },
-  timesAYear = (t) => (t === 1 ? "én gang i året" : nf(t) + " ganger i året"),
+  // Less than once a year is said in years, as the old page does (timesWords in site/portal/src/lists.js): 0.2 is «omtrent hvert 5. år».
+  timesAYear = (t) => (t === 1 ? "én gang i året" : t > 1 ? nf(t) + " ganger i året" : "omtrent hvert " + nf(Math.round(1 / t)) + ". år"),
   // What an act says in its own words of a stated basis it repeals, as the old page says it (repealSaid in site/portal/src/lists.js).
   // rp is [act, act id, section number, words, in force on, address]; the day is the act's own, and is told only when the build knows it.
   goneSaid = ([name, act, sec, words, on]) => {

@@ -44,7 +44,7 @@ def test_a_piece_keeps_its_places_and_the_spaces_at_its_ends():
     for no, en in english.read(SITE)["text"].items():
         assert sorted(re.findall(r"\{[^}]*\}", no)) == sorted(re.findall(r"\{[^}]*\}", en)), no
         assert no[-1:].isspace() == en[-1:].isspace(), no
-        assert no[:1].isspace() == en[:1].isspace() or no.startswith((" %", ". dag", ". time", ". minutt")), no
+        assert no[:1].isspace() == en[:1].isspace() or no.startswith((" %", ". dag", ". time", ". minutt", ". år")), no
 
 
 def test_the_english_page_says_so_all_the_time_and_leads_back():

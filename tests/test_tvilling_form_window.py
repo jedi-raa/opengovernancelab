@@ -103,6 +103,17 @@ def test_once_a_year_is_said_in_words():
     assert _run("[1, 12, 4].map(timesAYear)") == ["én gang i året", "12 ganger i året", "4 ganger i året"]
 
 
+def test_less_than_once_a_year_is_said_as_every_so_many_years():
+    """Issue #1505: 0.2 was written «0,2 ganger i året». The older pages say «omtrent hvert 5. år» (``timesWords`` in ``site/portal/src/lists.js``), with the same rounding."""
+    assert _run("[0.2, 0.5, 1, 12].map(timesAYear)") == ["omtrent hvert 5. år", "omtrent hvert 2. år", "én gang i året", "12 ganger i året"]
+    assert _run("[0.3, 0.25, 0.1].map(timesAYear)") == ["omtrent hvert 3. år", "omtrent hvert 4. år", "omtrent hvert 10. år"]
+
+
+def test_every_so_many_years_has_an_english_text():
+    text = json.loads((SRC.parent / "en" / "words.json").read_text("utf-8"))["text"]
+    assert text["omtrent hvert "] == "about every " and text[". år"] == " years"
+
+
 def test_the_box_of_a_basis_not_in_the_data_names_it_and_says_what_the_repealing_act_says(tmp_path: Path):
     repealed, announced = _laws(tmp_path, [REPEALED, ANNOUNCED])
     said, addresses = _run(f"(() => {{ const b = goneBox({json.dumps(repealed)}); return [text(b), links(b)]; }})()")
