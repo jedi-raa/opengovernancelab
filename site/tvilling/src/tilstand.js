@@ -362,6 +362,7 @@ function open(id, clean) {
   const was = store.s[A.id],
     lands = !clean && open.seen && open.at !== A.id && !putView.hold && !open.keep;
   open.at = A.id;
+  tellSurface(A.id);
   open.keep = 0;
   let k = clean || lands ? null : was;
   if (lands && A.id === "tvillingen") k = { desc: true, money: true, sort: "*" };
