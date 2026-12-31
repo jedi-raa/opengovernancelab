@@ -473,8 +473,7 @@ function anaDraw() {
   const n = anaNow(),
     wide = innerWidth > 760,
     w0 = B.clientWidth || 600,
-    side = w0 >= 860,
-    w = Math.max(280, Math.floor(side ? w0 - 36 - 300 - 20 : w0 - (wide ? 36 : 28))),
+    w = Math.max(280, Math.floor(w0 - (wide ? 36 : 28))),
     key = [
       n.Y.id,
       n.x,
@@ -504,8 +503,7 @@ function anaDraw() {
   ANA.key = key;
   ANA.step = null;
   const top = B.scrollTop,
-    h = clamp((wide ? B.clientHeight : 520) - 178, 300, 620),
-    act = (k, w2, f, o = {}) => el("button", { type: "button", class: "btn", onclick: f, ...o }, ico(k, 16), w2),
+    h = clamp((wide ? B.clientHeight : 520) - 226, 270, 620),
     svg = ANADRAW[n.fig](n, w, h);
   B.replaceChildren(
     el(
@@ -538,34 +536,53 @@ function anaDraw() {
           ),
         ),
       ),
-      el(
-        "div",
-        { class: "ana2", role: "group", "aria-label": "Ta med rapporten" },
-        act("link", "Del", () => share(viewNow(), anaTitle(), anaWords(), null), { title: "Kopier en lenke til denne rapporten" }),
-        act("sheet", "CSV til Excel", anaCsv, { title: "Tallene bak figuren, og kildene" }),
-        act("load", "Bilde", anaPic, { title: "Figuren som bilde (SVG)" }),
-        act("doc", "Skriv ut", () => print(), { title: "Skriv ut eller lagre som PDF" }),
-      ),
+      anaTake(),
     ),
     el(
-      "div",
-      { class: side ? "anb wide" : "anb" },
-      el(
-        "figure",
-        {},
-        el("p", { class: "anw soft" }, ANAFIG[n.fig][1]),
-        svg,
-        el("figcaption", { id: "anak" }, anaLegend(n)),
-        el("div", { id: "anap", hidden: "" }),
-      ),
-      el("div", { class: "ant", id: "ant" }),
+      "figure",
+      { class: "anb" },
+      svg,
+      el("figcaption", { id: "anak" }, anaLegend(n)),
+      el("div", { id: "anap", hidden: "" }),
     ),
+    el("div", { class: "ant", id: "ant" }),
     el("p", { id: "anst", class: "soft", role: "status" }),
   );
   ANA.tip = $("anap");
   anaWordsIn(n);
   ANA.step?.(n);
   B.scrollTop = same ? top : 0;
+}
+/* One button for all that can be taken along, so that the figure has the room */
+function anaTake() {
+  const M2 = el("div", { id: "anm", popover: "", class: "pop anm" }),
+    b = el("button", { type: "button", class: "btn", id: "anmb", popovertarget: "anm", title: "Del rapporten, eller last den ned" }, ico("link", 16), "Del og last ned", ico("chev", 14)),
+    one = (k, t, d, f) =>
+      el(
+        "button",
+        {
+          type: "button",
+          class: "big2",
+          onclick: () => {
+            M2.hidePopover();
+            f();
+          },
+        },
+        ico(k, 20),
+        el("span", {}, el("b", {}, t), el("small", {}, d)),
+      );
+  M2.append(
+    one("link", "Kopier lenke", "Åpner den samme rapporten hos mottakeren", () => share(viewNow(), anaTitle(), anaWords(), null)),
+    one("sheet", "CSV til Excel", "Tallene bak figuren, og kildene", anaCsv),
+    one("load", "Bilde", "Figuren som bilde (SVG)", anaPic),
+    one("doc", "Skriv ut", "Skriv ut eller lagre som PDF", () => {
+      const d = $("ant").querySelector("details");
+      if (d) d.open = true; // on paper nothing can be unfolded
+      print();
+    }),
+  );
+  M2.addEventListener("toggle", (e) => e.newState === "open" && near2(M2, b));
+  return el("div", { class: "ana2" }, b, M2);
 }
 /* The words of the report: worked out by the page from the numbers, never by AI */
 function anaWordsIn(n) {
@@ -578,25 +595,21 @@ function anaWordsIn(n) {
     (outN(n).length ? ". Uthevet: " + listW(outN(n).map((r) => r.name)) : "") +
     ".";
   const src = [n.Y, n.X].filter(Boolean).filter((x, i, L) => L.findIndex((z) => z.src[1] === x.src[1]) === i);
+  const T = anaSays(n),
+    more = [...T.slice(2), ...anaCare(n), ...src.filter((x) => x.note).map((x) => (src.length > 1 ? shortN(x) + ": " : "") + asShown(x.note))],
+    open = $("ant").querySelector("details")?.open;
   $("ant").replaceChildren(
-    el("h3", {}, "Det tallene viser"),
+    el("p", {}, T.slice(0, 2).join(" "), " ", el("span", { class: "soft" }, "Regnet ut av siden.")),
     el(
-      "ul",
-      {},
-      anaSays(n).map((t) => el("li", {}, t)),
-    ),
-    el("p", { class: "soft" }, "Regnet ut av siden fra tallene i kildene."),
-    el("h3", {}, "Vær varsom med"),
-    el(
-      "ul",
-      {},
-      anaCare(n).map((t) => el("li", {}, t)),
-    ),
-    el("h3", {}, "Kilder"),
-    el(
-      "ul",
-      {},
-      src.map((x) => el("li", {}, out(x.src[1], x.src[0]), x.note ? el("span", { class: "soft" }, " " + x.note) : null)),
+      "div",
+      { class: "ans" },
+      el(
+        "span",
+        { class: "soft" },
+        src.length > 1 ? "Kilder: " : "Kilde: ",
+        src.flatMap((x, i) => [i ? " og " : "", out(x.src[1], x.src[0])]),
+      ),
+      more.length ? el("details", { open: open ? "" : null }, el("summary", {}, "Mer om tallene"), el("ul", {}, more.map((t) => el("li", {}, t)))) : null,
     ),
   );
 }
@@ -663,10 +676,9 @@ function anaSays(n) {
       L.push(
         "Det er " +
           corrW(r) +
-          " mellom de to tallene" +
+          " mellom de to tallene, men figuren viser ikke årsaken" +
           (Math.abs(r) < 0.15 ? "." : ": Jo høyere tall for " + lower1(shortN(X)) + ", jo " + (r > 0 ? "høyere" : "lavere") + " er oftest tallet for " + lower1(shortN(Y)) + "."),
       );
-    L.push("Regnet fra −1 til 1 er sammenhengen " + nf(r ?? 0, 2) + ", målt i " + nf(P2.length) + (Y.level === "b" ? " bydeler." : " kommuner."));
     const o = own && pairs(n, [own])[0];
     if (o && f) {
       const b = bent(n)(o),
@@ -675,6 +687,7 @@ function anaSays(n) {
         d = o[1] - g2;
       L.push(own.name + " har " + fm(o[1], Y) + ". Kommuner med samme tall på x-aksen har oftest rundt " + fm(g2, Y) + ", så " + own.name + " ligger " + (Math.abs(b[1] - g0) < f.next(b[0]) / 4 ? "nær linjen" : d > 0 ? "over linjen" : "under linjen") + ".");
     } else if (own) L.push("Vi har ikke begge tallene for " + own.name + ".");
+    L.push("Regnet fra −1 til 1 er sammenhengen " + nf(r ?? 0, 2) + ", målt i " + nf(P2.length) + (Y.level === "b" ? " bydeler." : " kommuner."));
     return L;
   }
   if (n.x === "tid") {
@@ -725,7 +738,7 @@ function anaSays(n) {
 function anaCare(n) {
   const L = [],
     { Y } = n;
-  if (n.x === "tall") L.push("At to tall følger hverandre, betyr ikke at det ene er årsaken til det andre. Størrelse, avstander og inntekter kan ligge bak begge.");
+  if (n.x === "tall") L.push("Størrelse, avstander og inntekter kan ligge bak begge tallene.");
   if (n.X && n.xy !== n.y) L.push("Tallene er fra ulike år.");
   if (n.x === "tid" && !projected(Y) && Y.years.length >= 4 && trend(Y.years.map((y, i) => [+y, i]), Y).length)
     L.push("Den stiplede linjen er vår egen utregning, ikke en prognose fra SSB. Den forutsetter at utviklingen fortsetter i en rett linje, og bygger på så mange år: " + Y.years.length + ".");
@@ -733,8 +746,6 @@ function anaCare(n) {
   if (ANA.span[Y.id] && n.fig === "rang") L.push("Streken er spennet kilden selv oppgir. To av tre beregninger ligger innenfor.");
   else if (n.fig === "rang") L.push("Streken går fra det laveste til det høyeste av årene vi har. Er den lang, har tallet endret seg mye.");
   if (n.fig === "stolper") L.push("Streken viser hvor ulike kommunene er: Den midterste halvdelen ligger innenfor den. Den er ikke en feilmargin.");
-  if (n.q.mix && Y.mix.money) L.push("Et høyt tall kan bety dyr drift, god tjeneste eller at flere trenger hjelp. Tallet sier ikke hvilken.");
-  if (Y.level === "k" && !n.q.mix) L.push("I små kommuner kan noen få personer eller én regning endre tallet mye. Hver kommune teller likt i figuren.");
   if (ANA.missing) L.push("Tallene for noen fylker kom ikke fram, så eldre år mangler der. Last siden på nytt.");
   if (ANA.failed && !ANA.loaded) L.push("Tallene for tidligere år kom ikke fram. Last siden på nytt for å prøve igjen.");
   return L;

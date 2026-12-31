@@ -542,7 +542,8 @@ One line per table, route or export, so that pull requests that add one touch di
     A projection of the page's own (a straight line over at least four measured years, with a span for eight of ten outcomes) is always called ours, and is not made for a figure Statistics Norway has projected.
     The spread between kommuner is never called uncertainty.
     A view keeps `x`, `fig` (empty: the page chooses), `xy` (a year of its own for the x-axis) and `hl` (the highlighted kommuner), and a link has `th` (the theme) as well.
-    Its CSV (`;`, decimal comma, UTF-8 with a mark) begins with the headings and the rows; the axes, the year, the link, the sources with addresses, what the figures show and what to be careful with stand under them.
+    Its CSV (`;`, decimal comma, UTF-8 with a mark) begins with the headings and the rows; the axes, the year, the link, the sources with addresses, what the figures show and more about them stand under them.
+    The figure has the whole width. Two sentences and the sources stand under it, the rest is folded under «Mer om tallene», and one button («Del og last ned») has the link, the CSV, the picture and print.
     An empty cell means the source has no figure.
   - **The two files from a table** (issue #1322, `context()` and `sheet()` in `site/tvilling/src/pyramide.js`):
     the file for AI and the spreadsheet (CSV, `;`). Both say the surface, the day of the download, the period (only where the surface has a timeline; Min kommune has none), the ministry, the kinds, the search, each filter, the figure on the map with its year and source, and the number of rows.
