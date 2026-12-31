@@ -727,7 +727,8 @@ details p {
   display: inline-flex;
   align-items: center;
 }
-#views .btn::after {
+#vb::after,
+#lagb::after {
   content: "▾";
   margin-left: 7px;
   color: var(--soft);
@@ -1193,6 +1194,13 @@ dialog::backdrop {
     transform 0.12s,
     background 0.12s;
 }
+#vp .vg small {
+  display: block;
+  margin-top: 3px;
+  font-weight: 400;
+  font-size: var(--t1);
+  color: var(--soft);
+}
 #vp .vg .th {
   width: 100%;
   height: auto;
@@ -1569,6 +1577,13 @@ dialog::backdrop {
   white-space: nowrap;
   position: relative;
 }
+#rows td .why {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: var(--t1);
+  line-height: 1.35;
+}
 #rows .none {
   color: var(--soft);
 }
@@ -1731,6 +1746,7 @@ input[type="checkbox"]:indeterminate::before {
 #cmenu,
 #colp,
 #vwp,
+#anm,
 #shp {
   position: fixed;
   inset: auto;

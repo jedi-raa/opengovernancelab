@@ -331,6 +331,17 @@ def test_a_fact_without_proof_stops_the_build_and_one_that_says_why_does_not(tmp
     assert failed(said) == [] and said.notes["ministry_brief"]["proof"] == {"facts": 2, "words": 0, "ssb": 0, "worked_out": 1, "without": [f"{HOD} rapport: refused"]}
 
 
+def test_a_riksrevisjonen_fact_has_the_audits_words_when_stortinget_does_not_answer(tmp_path: Path):
+    """Issue #1499: the build has no words from stortinget.no, and the fact finds them in Riksrevisjonen's conclusions and advice as the audit row has them."""
+    whole = {"url": "https://data.stortinget.no/7?all=true", "title": "Hele innstillingen på én side"}
+    build = built(tmp_path / "a", facts={"rapport": {"source": "rr", "statement": "Ventetiden er for lang.", "find": [{**whole, "words": ["Ventetiden er for lang", "følge med på ventetiden"]}]}})
+    fact = next(f for f in build.rows("ministry_brief")[0]["facts"] if f["id"] == "rapport")
+    assert failed(build) == [] and (fact["proof"], fact["passages"], fact["audit"]) == ("words", ["Ventetiden er for lang.", "følge med på ventetiden"], ["storting:audit:7"])
+    elsewhere = built(tmp_path / "b", facts={"rapport": {"source": "rr", "statement": "Ventetiden er for lang.", "find": [{**whole, "words": ["Ventetiden er kort"]}]}})
+    fact = next(f for f in elsewhere.rows("ministry_brief")[0]["facts"] if f["id"] == "rapport")
+    assert (fact["proof"], fact["no_proof"], fact["audit"]) == (None, "not_read", []), "a fragment the audit does not have is never a guess"
+
+
 def test_what_a_fact_is_looked_up_with_is_not_read_as_the_briefs_own_words():
     """The fragment is never shown, so a grade in it is not a grade AI has given (issue #709)."""
     row = brief()
@@ -685,7 +696,7 @@ def test_a_ministrys_page_shows_its_own_open_hearings_and_apart_from_them_those_
     def said(sent, storting=IN_STORTINGET):
         return view(tmp_path, HEARD, HOD, [{"id": "law:1"}], {"data": {"storting_hearings": storting, "ministry_consultations": sent}}, TODAY)
     words = said(BY_HOD)
-    own, others = words.split("Andre høringer som nevner en lov under departementet")
+    own, others = words.split("Andre høringer som nevner en lov eller forskrift under departementet")
     assert "Departementet har 2 høringer som er åpne for svar. Den første fristen er 5.1.2027 (om 2 dager)." in own and own.index("Endret avgift") < own.index("Ny ordning")
     assert "Utløpt sak" not in words and "Skattesaken" not in words and "En annen sak" not in words
     assert others.index("Representantforslag om loven") < others.index("Fra naboen om loven") and "Det kan ta feil. Ikke validert" in others and "lagret 25.12.2026" in others

@@ -266,6 +266,14 @@ function openTime(on) {
 }
 // A small drawing of each kind of picture, so that the reader sees what they choose.
 const THUMB = {
+    ana: '<path class="d" d="M6 4v31h50"/><path class="l" d="M10 30 54 9"/><circle class="b" cx="16" cy="24" r="3"/><circle class="b" cx="25" cy="27" r="4"/><circle class="a" cx="33" cy="16" r="5"/><circle class="b" cx="43" cy="18" r="3"/><circle class="c" cx="49" cy="8" r="3.500"/>',
+    scatter:
+      '<path class="d" d="M6 4v31h50"/><circle class="b" cx="15" cy="27" r="3"/><circle class="b" cx="23" cy="22" r="3"/><circle class="a" cx="32" cy="18" r="4"/><circle class="b" cx="40" cy="20" r="3"/><circle class="b" cx="49" cy="9" r="3"/>',
+    fan: '<path class="c" d="M34 20 56 5V31z"/><path class="l" d="M4 30 14 26 24 27 34 20 56 15"/>',
+    cols: '<path class="b" d="M8 20h9v16H8zM21 12h9v24h-9zM34 16h9v20h-9z"/><path class="a" d="M47 6h9v30h-9z"/>',
+    hist: '<path class="b" d="M4 30h7v6H4zM12 22h7v14h-7zM20 10h7v26h-7zM36 18h7v18h-7zM44 28h7v8h-7z"/><path class="a" d="M28 6h7v30h-7z"/>',
+    pie: '<path class="a" d="M30 4a16 16 0 0 1 15 21L30 20z"/><path class="b" d="M45 25A16 16 0 0 1 16 28L30 20z"/><path class="c" d="M16 28A16 16 0 0 1 30 4V20z"/>',
+    steps: '<path class="b" d="M4 6h30v6H4zM4 28h38v6H4z"/><path class="a" d="M34 13h14v6H34z"/><path class="c" d="M42 21h6v6h-6z"/>',
     "reise-pyr":
       '<path class="b" d="M30 3 57 37H3z"/><path class="l" d="M30 3v12M3 37l20-12M57 37 37 25"/><rect class="a" x="21" y="14" width="18" height="13" rx="3"/><circle class="c" cx="12" cy="31" r="3"/><circle class="c" cx="48" cy="31" r="3"/>',
     "reise-rom":
@@ -404,8 +412,65 @@ const wholeAhead = () => {
 };
 /* Bills and rules from the EU wait for something: their days are not days the clock has passed, so there is nothing to play */
 const waiting = () => vis.length > 0 && vis.every((r) => r.wait);
+/* One picture of the surface, in the menu «Visualisering» */
+const viewBtn = (v, i) =>
+  el(
+    "button",
+    {
+      type: "button",
+      "aria-pressed": i === S.view,
+      onclick: () => {
+        $("vp").hidePopover();
+        const was = S.t;
+        S.view = i;
+        setClock(clockOf());
+        if (/^(folk|qol)$/.test(osel?.k)) {
+          osel = null;
+          $("app").classList.toggle("nodet", !sel);
+          $("app").classList.toggle("det", !!sel);
+          detail();
+        }
+        if ((isFolk() || isFM()) && !A.sim && !A.yearly.includes("2050")) setMeasure("old");
+        if (A.id !== "tvillingen" && !A.sim) {
+          S.t = keptT(was);
+          S.tf = null;
+        }
+        autoplay();
+        rail();
+        apply();
+        wake();
+        $("vb").focus();
+      },
+    },
+    thumb(thumbK(v)),
+    el("span", {}, v[0]),
+  );
+/* All of them, in their parts. ``ok`` says which ones to have with */
+const viewParts = (ok) =>
+  [
+    ["Reisen", (v) => v[1] === "reise"],
+    [
+      "Det du har valgt",
+      (v) => !["reise", "rooms", "land", "weave", "calc", "cross", "work", "ills", "lines", "money", "goals"].includes(v[1]),
+    ],
+    ["Folk, tjenester og arbeid", (v) => ["rooms", "land", "weave", "calc", "cross", "work"].includes(v[1])],
+    ["Veien videre", (v) => ["ills", "lines", "money", "goals"].includes(v[1])],
+  ].flatMap(([h, f]) => {
+    const L = A.views.map((v, i) => [v, i]).filter(([v]) => f(v) && ok(v));
+    return L.length
+      ? [
+          el("b", {}, h),
+          el(
+            "div",
+            { class: "vg" },
+            L.map(([v, i]) => viewBtn(v, i)),
+          ),
+        ]
+      : [];
+  });
 function mark() {
   keep();
+  anaDraw();
   if (waiting()) playing = false;
   $("play").parentElement.hidden = waiting();
   next();
@@ -463,7 +528,7 @@ function mark() {
     );
   }
   $("stage").classList.toggle("map", A.views[S.view][1] === "map");
-  $("stage").classList.toggle("folk", isFolk() || /^(draft|desk|easy)$/.test(A.views[S.view][1]));
+  $("stage").classList.toggle("folk", isFolk() || /^(draft|desk|easy|ana)$/.test(A.views[S.view][1]));
   requestAnimationFrame(() => {
     // Of the width of the picture, whatever it is then: when the page opens on this picture, it has not got its size yet
     $("say").style.maxWidth = isFolk() ? "max(160px, 100% - " + (($("views").offsetWidth || 170) + 36) + "px)" : "";
@@ -471,69 +536,17 @@ function mark() {
   $("zoom").hidden = $("lagb").hidden = A.views[S.view][1] !== "map";
   if (A.views[S.view][1] !== "map") $("note").hidden = true;
   const vn = A.views[S.view];
-  const tk = thumbK(vn);
+  const ak = isAna() ? anaNow().fig : "", // in Analyser the button shows the figure, not the picture of the surface
+    tk = ak ? figThumb(ak) : thumbK(vn);
   if ($("vb").dataset.k !== tk) {
     $("vb").dataset.k = tk;
     $("vb").replaceChildren(thumb(tk), "Visualisering");
   }
-  $("vb").setAttribute("aria-label", "Visualisering: " + vn[0]);
+  $("vb").setAttribute("aria-label", "Visualisering: " + (ak ? (ANAFFIG[ak] || ANAFIG[ak])[0] : vn[0]));
   const vk = A.id + S.view;
-  if ($("vp").dataset.k !== vk) {
+  if (anaMenuOn()) $("vp").dataset.k = ""; // filled when it opens (analyse-velg.js)
+  else if ($("vp").dataset.k !== vk) {
     $("vp").dataset.k = vk;
-    const vbt = (v, i) =>
-      el(
-        "button",
-        {
-          type: "button",
-          "aria-pressed": i === S.view,
-          onclick: () => {
-            $("vp").hidePopover();
-            const was = S.t;
-            S.view = i;
-            setClock(clockOf());
-            if (/^(folk|qol)$/.test(osel?.k)) {
-              osel = null;
-              $("app").classList.toggle("nodet", !sel);
-              $("app").classList.toggle("det", !!sel);
-              detail();
-            }
-            if ((isFolk() || isFM()) && !A.sim && !A.yearly.includes("2050")) setMeasure("old");
-            if (A.id !== "tvillingen" && !A.sim) {
-              S.t = keptT(was);
-              S.tf = null;
-            }
-            autoplay();
-            rail();
-            apply();
-            wake();
-            $("vb").focus();
-          },
-        },
-        thumb(thumbK(v)),
-        el("span", {}, v[0]),
-      );
-    $("vp").replaceChildren(
-      ...[
-        ["Reisen", (v) => v[1] === "reise"],
-        [
-          "Det du har valgt",
-          (v) => !["reise", "rooms", "land", "weave", "calc", "cross", "work", "ills", "lines", "money", "goals"].includes(v[1]),
-        ],
-        ["Folk, tjenester og arbeid", (v) => ["rooms", "land", "weave", "calc", "cross", "work"].includes(v[1])],
-        ["Veien videre", (v) => ["ills", "lines", "money", "goals"].includes(v[1])],
-      ].flatMap(([h, f]) => {
-        const L = A.views.map((v, i) => [v, i]).filter(([v]) => f(v));
-        return L.length
-          ? [
-              el("b", {}, h),
-              el(
-                "div",
-                { class: "vg" },
-                L.map(([v, i]) => vbt(v, i)),
-              ),
-            ]
-          : [];
-      }),
-    );
+    $("vp").replaceChildren(...viewParts((v) => !(v[1] === "ana" && anaIn(navN()).length))); // the tab at left leads to Analyser
   }
 }

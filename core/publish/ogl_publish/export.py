@@ -42,6 +42,7 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/state_budget.json     the state budget by chapter and post, spending and income, this year and the next; only when the build has it
     data/reference_series.json  oil and gas, electricity, fish and minerals, year by year, with the publishers' own forecasts; only when the build has them
     data/service_use.json      the users of eleven public services by age, what one costs, and the hours worked since 1970; only when the build has them
+    data/quality_of_life.json  how people say they are doing: SSB's figure for every measure, group and year, with the number who answered; only when the build has them
     data/simulator.json        what SIM Norge starts from: figures with their sources, and every assumption an AI wrote; only when the build has it
     data/simulator_map.json    the challenges and the happenings in SIM Norge on the map, an AI model's, with the sources of what is known; only when the build has them
     data/catalogue_services.json  the services registered in Felles datakatalog
@@ -89,7 +90,8 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/eu_changes.json       EU acts on their way to Norway, with the Norwegian laws and regulations they touch (unreviewed ties)
     data/pending_bills.json    the bills Stortinget has not finished, and those it has passed that no announced act names yet
     data/law_decisions.json    the law decisions of the sessions read from Stortinget, each with its acts, cases, events and votes
-    data/outside_links/<n>.json  every outside address in the files but Lovdata's, with where it stands: what the link check asks for
+    data/outside_links/<n>.json  every outside address in the files but those the project made at Lovdata, with where it stands: what the link check asks for
+    data/lovdata_addresses.json  what the addresses at Lovdata in that list were held against, without asking lovdata.no, and those that do not fit (issue #505)
     data/outside_links.json    the parts of that list, each with its number of links, size and checksum (issue #1049)
     data/search/index.json     which file holds the words that begin with a given two or three letters
     data/search/w-*.json       word -> the sections it stands in
@@ -135,6 +137,7 @@ from . import (  # one to a line, in alphabetical order (issue #620)
     plainpages,
     privacy,
     pyramid,
+    qualityoflife,
     referenceseries,
     sectionhistory,
     serviceuse,
@@ -146,6 +149,10 @@ from . import (  # one to a line, in alphabetical order (issue #620)
 from .store import manifest_of, open_readonly
 
 MAX_FILE_BYTES = 15 * 1024 * 1024  # for every file of the folder; the largest today is about 3 MB
+# Said in data/lovdata_addresses.json (issue #505, AGENTS.md rules 2 and 5).
+LOVDATA_ADDRESSES_ARE = ("Ingen adresse hos lovdata.no er spurt. Adressene er bare holdt mot det vi har: om de har en form Lovdata bruker, og om loven eller "
+                         "forskriften de nevner, er i dataene våre. Dataene har loven som gjelder, fra Lovdatas pakker. En adresse som nevner et dokument "
+                         "vi ikke har, er ikke dermed feil, og dokumentet er ikke dermed opphevet. Paragrafenes egne adresser, som prosjektet lager, er ikke med.")
 MAX_FILES = 30_000  # about 17,800 on 26 Dec 2026, and some 360 more for each kind of file per kommune; past 20,000 Cloudflare Pages' free plan is no longer a way out
 SECTIONS_PER_FILE = 2_000
 SPLIT_WORD_FILE_AT = 1_500_000  # bytes; a two-letter file larger than this is split by the third letter
@@ -637,6 +644,9 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     reference = referenceseries.of(ministry.rows_of(db))
     if reference:
         writer.write("data/reference_series.json", reference)
+    quality = api.quality_of_life_of(db)
+    if quality:   # one shared table, for the pages that show it and for Borgerreisen (issue #1276)
+        writer.write("data/quality_of_life.json", quality)
 
     # --- where to complain about a decision on each service (only when the build has the rules) ---
     has_appeals = api._has_table(db, "service_type_appeal")
@@ -956,6 +966,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         **({"state_budget": [api.STATE_BUDGET_IS]} if budget else {}),
         **({"service_use": [api.SERVICE_USE_IS]} if used else {}),
         **({"reference_series": [api.REFERENCE_IS]} if reference else {}),
+        **({"quality_of_life": [api.QUALITY_IS]} if quality else {}),
         **({"simulator": [api.SIMULATOR_IS, api.STATE_BUDGET_IS]} if simulated else {}),
         **({"simulator_map": [api.SIMULATOR_MAP_IS]} if on_map else {}),
         "pyramid": [api.PYRAMID_IS, *([api.MINISTRY_BUDGET_IS] if "ministry_budget" in pyramid.tables(db) else []), *([api.STATE_BUDGET_IS] if budget else []), *([api.PYRAMID_GROUPS_ARE] if "group_tie" in pyramid.tables(db) else []), *([api.PERSPECTIVES_ARE] if "perspective_figure" in pyramid.tables(db) else []), api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY],
@@ -1038,6 +1049,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        **({"state_budget": provenance(statebudget.TABLE)} if budget else {}),
                        **({"service_use": provenance(*api.SERVICE_USE_TABLES)} if used else {}),
                        **({"reference_series": provenance(*api.REFERENCE_TABLES)} if reference else {}),
+                       **({"quality_of_life": provenance(qualityoflife.TABLE)} if quality else {}),
                        **({"simulator": provenance(*api.SIMULATOR_TABLES)} if simulated else {}),
                        **({"simulator_map": provenance(simulator.MAP)} if on_map else {}),
                        **({"simplification": provenance(*(t for t in ("simplification_finding", "simplification_sign", "simplification_rule_proposal") if api._has_table(db, t)))} if api._has_table(db, "simplification_finding") else {}),
@@ -1164,6 +1176,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
             "notice_texts": api.NOTICE_TEXTS_SAY,
             "outdated_references": api.OUTDATED_SUGGESTED,
             "pyramid": api.PYRAMID_STATEMENTS,
+            "quality_of_life": api.QUALITY_STATEMENTS,
             "reference_series": api.REFERENCE_STATEMENTS,
             "references": api.ASSERTED,
             "regelide_section": api.REGELIDE_STATEMENTS,
@@ -1257,11 +1270,17 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
             raise ExportError(f"the folder would hold more than {MAX_FILES} files")
     if site is not None:  # what a tool looks for first, in the sitemap too (issue #1330)
         plainpages.add_to_sitemap(out, [name for name, there in (("llms.txt", (out / "llms.txt").is_file()), (f"{tvilling.FOLDER}/", "files" in new_surfaces.get(tvilling.FOLDER, {}))) if there])
-    links = outsidelinks.rows(outsidelinks.collect(out))  # after the site's own files, whose links count too
+    collected = outsidelinks.collect(out)  # after the site's own files, whose links count too
+    links = outsidelinks.rows(collected)
     parts, texts = outsidelinks.in_parts(links)
     for name, text in texts.items():
         writer.write_text(name, text)
     writer.write(outsidelinks.FILE, parts)
+    at_lovdata, misfits = outsidelinks.lovdata_check(collected)
+    writer.write(outsidelinks.LOVDATA_FILE, {"counts": at_lovdata, "do_not_fit": misfits, "about": LOVDATA_ADDRESSES_ARE})
+    about = json.loads((out / "data" / "build.json").read_text("utf-8"))  # written before the folder was whole: the counts go in its notes now
+    about["notes"] = {**about["notes"], "lovdata_addresses": at_lovdata}
+    (out / "data" / "build.json").write_text(json.dumps(about, ensure_ascii=False, sort_keys=True, separators=(",", ":")), "utf-8")
     large = [f"{p.relative_to(out).as_posix()} is {p.stat().st_size} bytes" for p in sorted(out.rglob("*")) if p.is_file() and p.stat().st_size > MAX_FILE_BYTES]
     if large:  # the site's own files and the feeds too, which the writer has not seen
         raise ExportError(f"the limit is {MAX_FILE_BYTES} bytes for a file: " + "; ".join(large))

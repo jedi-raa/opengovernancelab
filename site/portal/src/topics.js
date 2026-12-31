@@ -21,6 +21,41 @@ const topicPages = (() => {
   const cell = (f, code, own) => code || f.country_code ? outside(f.exact.replace("{code}", code ? [...new Set(Object.values(own ? own.numbers_then : {})), code].join(",") : f.country_code), "Se tallene hos SSB") : outside("https://www.ssb.no/statbank/table/" + f.table_number, "Se tabellen hos SSB");
   const madeBy = f => f.divided_by === "residents" ? " Vi har delt på antall innbyggere." : f.divided_by === "whole" ? " Vi har regnet ut andelen." : "";
 
+  // ---- what the table of spending leaves out (issue #1011) ----
+  // The KOSTRA functions that no topic has, under the name a reader would give them. The sentence under the table is made from this list, and a test holds
+  // every function outside the topics (topics.csv) to be on it. The last line is functions SSB's table has no amount on, so the page does not name them.
+  const LEFT_OUT = [
+    ["administrasjon", ["120"]],
+    ["politisk styring, kontroll og revisjon", ["100", "110"]],
+    ["voksenopplæring", ["213"]],
+    ["kirke, tros- og livssynssamfunn og gravplasser", ["390", "392", "393"]],
+    ["pensjonsposter som flyttes mellom år", ["170", "171", "172", "173"]],
+    ["kraft og kommunal næringsvirksomhet", ["320", "321", "322"]],
+    ["fellesutgifter, interkommunale samarbeid og tjenester utenfor kommunens vanlige ansvar", ["180", "190", "285", "290"]],
+    ["øyeblikkelig hjelp med døgntilbud", ["256"]],
+    ["arbeidsrettede tiltak", ["273"]],
+    ["boligbygging og bomiljøtiltak", ["315"]],
+    ["kulturminner", ["365"]],
+    [null, ["254", "255", "304", "305"]],
+  ];
+  // `functions` is SSB's list for the whole country (/kostra-functions), or null when the build does not have it: then the whole list is named, without an amount.
+  // Returns the names, how many functions with an amount stand outside both the topics and the list (said as "andre poster"), and SSB's sum for administration.
+  function leftOut(topics, functions) {
+    const inTopic = new Set(topics.flatMap(t => t.functions || [])), outside = functions ? functions.filter(f => !inTopic.has(f.code)) : null, has = code => !outside || outside.some(f => f.code === code);
+    const named = LEFT_OUT.filter(([name, codes]) => name && codes.some(c => !inTopic.has(c) && has(c))).map(([name]) => name), listed = new Set(LEFT_OUT.flatMap(([, codes]) => codes));
+    const admin = outside ? outside.find(f => f.code === "120" && f.net_operating_expenditure !== null && f.net_operating_expenditure !== undefined) : null;
+    return { named, others: outside ? outside.filter(f => !listed.has(f.code) && f.net_operating_expenditure).length : 0, admin: admin ? { net: admin.net_operating_expenditure, year: admin.year } : null };
+  }
+  // The sentences under the table. The amount is SSB's for all kommuner together: the data the page reads has no amount on administration for one kommune, and the page says so.
+  function leftOutNote(topics, body) {
+    const out = leftOut(topics, body ? body.data.functions : null), year = out.admin ? out.admin.year || (body.data.totals || {}).year : null;
+    const billions = n => (n / 1e6).toLocaleString("nb-NO", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " milliarder kroner";
+    return el("p", { class: "soft", id: "ikke-i-tabellen" }, "Tabellen har ikke med alt kommunen bruker penger på. Vann, avløp og avfall er ikke med, fordi innbyggerne betaler for det med gebyrer. Disse er heller ikke med: "
+      + out.named.join("; ") + (out.others ? "; og " + several(out.others, "annen post", "andre poster") + " i regnskapet" : "") + ". ",
+      out.admin ? ["Vi har ikke tallet for administrasjon i hver kommune. Alle kommunene til sammen brukte " + billions(out.admin.net) + " netto på administrasjon" + (year ? " i " + year : "") + " (SSB, KOSTRA-funksjon 120). ", link("kostra-functions/120", "Se hva administrasjon består av")]
+        : "Vi har ikke beløpene for disse.");
+  }
+
   // The choice. Nothing is kept: the address holds it, and the reader's own kommune is filled in where they have chosen one before.
   function chooser(whole, kommuner, chosen) {
     const known = kommuner.map(k => ({ code: k.region_code, name: k.region_name })), now = known.find(k => k.code === (chosen || {}).code), says = el("p", { class: "soft", role: "status" });
@@ -156,6 +191,7 @@ const topicPages = (() => {
   async function kommuneAlone(whole, kommuner, code) {
     const movedOn = pageWatch();
     const [own, page, sheets, others] = [await api("/kommuner/" + enc(code) + "/topics"), await api("/kommuner/" + enc(code)).catch(notThere), await api("/decision-sheets").catch(notThere), await api("/service-ideas").catch(notThere)], k = own.data, mine = k.figures, name = k.region_name;
+    const functions = await api("/kostra-functions").catch(notThere);   // SSB's functions for the whole country: what the table of spending leaves out is read against it
     if (movedOn()) return;
     const rows = whole.topics.map(t => ({ t, out: standing(t, mine, OUT) })), cases = sheets ? sheets.data.filter(s => s.region_code === code && kiMarked(s)) : [];
     const spent = whole.topics.map(t => ({ t, f: t.figures.find(f => f.id === "brukt-" + t.id) })).filter(r => r.f && mine[r.f.id] && mine[r.f.id].value !== null), about = page && page.data;
@@ -170,8 +206,8 @@ const topicPages = (() => {
         out.length ? el("ul", {}, out.slice(0, 3).map(f => el("li", {}, (mine[f.id].place === "highest" ? "Høyt: " : "Lavt: ") + lower(f.label) + ", " + say(mine[f.id].value, f)))) : el("p", {}, "Ingen tall skiller seg klart ut."), out.length > 3 ? el("p", { class: "soft" }, "Og " + number(out.length - 3) + " til.") : null)))),
       spent.length ? el("section", { class: "group", id: "pengene" }, el("h2", { class: "small" }, "Slik brukte kommunen pengene i " + spent[0].f.year), table("Kroner per innbygger, netto driftsutgifter. Vi har delt SSBs tall på antall innbyggere.", [["Tema"], [name, true], ["Midten", true], ["Landet", true], ["Sammenlignet"]],
         spent.map(({ t, f }) => [[link(at(code, t.id), t.label), " ", el("span", { class: "soft" }, cell(f, code))], plain(mine[f.id].value, f), groupOf(f, k.size).median === null ? "–" : plain(groupOf(f, k.size).median, f), plain(f.country, f), mine[f.id].place ? PLACE[mine[f.id].place].replace(/^./, c => c.toUpperCase()) : "–"])),
-        el("p", { class: "soft" }, "Vann, avløp og avfall er ikke med, fordi innbyggerne betaler for det med gebyrer.")) : null, caveats(whole.body));
-    foot(whole.body, own, ...[page, sheets, others].filter(Boolean));
+        leftOutNote(whole.topics, functions)) : null, caveats(whole.body));
+    foot(whole.body, own, ...[page, sheets, others, spent.length ? functions : null].filter(Boolean));
   }
 
   // A topic alone: the whole country, by size of kommune, and every kommune in alphabetical order.
@@ -219,5 +255,5 @@ const topicPages = (() => {
       el("section", { class: "group" }, el("h2", { class: "small" }, "Temaene i hele landet"), el("ul", { class: "cards" }, whole.topics.map(x => el("li", { class: "fv-out" }, el("h3", {}, link(at("", x.id), x.label)), el("p", { class: "soft" }, x.covers), el("p", {}, several(x.figures.length, "tall", "tall") + " per kommune"))))), caveats(body));
     foot(body);
   }
-  return { open, chooseHere, parts: { lawsOf, say, plain, lower, listed, several, cell, groupOf, standing, lawRefs, claimList, questions, ideasOf, PLACE, WAY, OUT, at, thenNumber } };
+  return { open, chooseHere, parts: { lawsOf, say, plain, lower, listed, several, cell, groupOf, standing, lawRefs, claimList, questions, ideasOf, PLACE, WAY, OUT, at, thenNumber, LEFT_OUT, leftOut, leftOutNote } };
 })();

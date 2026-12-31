@@ -24,6 +24,27 @@ const hearingCount = n => number(n) + (n === 1 ? " høring" : " høringer");
 // The KOSTRA functions of a service word, from SSB's own list (issue #1164); null in a build without the list, which says nothing either way.
 const functionsOf = s => !s.kostra_functions ? null : !s.kostra_functions.length ? " (ingen KOSTRA-funksjon i SSBs liste)"
   : " (" + (s.kostra_functions.length === 1 ? "KOSTRA-funksjon " : "KOSTRA-funksjonene ") + s.kostra_functions.map(f => f.code + " «" + f.label + "»").join(", ") + " i SSBs liste)";
+// The acts a row names are laws, central regulations (issue #1272) or both: what to call them in a sentence, and the one to ask about.
+const isRegulation = l => l.document_id.startsWith("forskrift:");
+const actsWord = laws => laws.every(isRegulation) ? ["Forskrifter", laws.length === 1 ? "forskriften" : "en av dem"] : laws.some(isRegulation) ? ["Lover og forskrifter", "en av dem"] : ["Lover", laws.length === 1 ? "loven" : "en av dem"];
+// Why a row is tied to no law or regulation (untied_because, issue #1272): our own reading of the title, which ties nothing.
+const UNTIED = {
+  name_fits_several: "navnet i tittelen passer på flere lover eller forskrifter, så vi har ikke valgt én",
+  new_act: "høringen gjelder en ny lov eller forskrift",
+  eu_act: "høringen gjelder en rettsakt fra EU eller EØS",
+  act_not_found: "tittelen nevner en lov eller forskrift med et navn vi ikke finner i lovene og de sentrale forskriftene",
+  body_of_law: "tittelen nevner et regelverk eller et rettsområde, ikke én lov eller forskrift",
+  report: "høringen gjelder en utredning, rapport, strategi eller plan",
+  no_act_named: "tittelen nevner ingen lov eller forskrift",
+};
+// How many of the ministries' consultations are tied to no law or regulation, and why. They are in the lists all the same.
+function untiedCount(sent) {
+  const untied = (sent || []).filter(c => c.untied_because);
+  if (!untied.length) return null;
+  const by = Object.keys(UNTIED).map(k => [k, untied.filter(c => c.untied_because === k).length]).filter(([, n]) => n).sort((a, b) => b[1] - a[1]);
+  return el("p", { class: "soft" }, number(untied.length) + " av " + number(sent.length) + " høringer fra departementene er ikke koblet til en lov eller forskrift, men står likevel i listene. Grunnen, slik vi leser tittelen: ",
+    by.map(([k, n], i) => [i ? "; " : "", number(n) + ": " + UNTIED[k]]), ". ", notReviewed());
+}
 // Why a row is marked, in the words the mark rests on. It is the project's own reading and says so beside every row.
 function kommuneSigns(h) {
   const parts = [];
@@ -31,8 +52,9 @@ function kommuneSigns(h) {
   for (const s of h.service_words) parts.push(["«" + s.word + "» kan høre til tjenesten ", link("service-type/" + enc(s.service_type_id), s.label), functionsOf(s)]);
   const laws = h.laws.map(l => [link("document/" + enc(l.document_id), l.as_written),
     l.duty_sections ? [" (", link("duties-doc/" + enc(l.document_id), number(l.duty_sections) + (l.duty_sections === 1 ? " mulig kommuneplikt" : " mulige kommuneplikter")), ")"] : null]);
-  const list = laws.length ? [el("div", { class: "soft" }, "Lover teksten nevner: ", laws.map((l, i) => [i ? ", " : "", l]), ".", h.may_concern_kommuner ? null : [" ", notReviewed()]),
-    el("div", { class: "soft not-in-note" }, "Hvem påvirkes, og hva koster tjenestene, hvis loven endres? ", h.laws.map((l, i) => [i ? ", " : "", link("konsekvens/" + enc(l.document_id), l.as_written)]))] : null;
+  const list = laws.length ? [el("div", { class: "soft" }, actsWord(h.laws)[0] + " teksten nevner: ", laws.map((l, i) => [i ? ", " : "", l]), ".", h.may_concern_kommuner ? null : [" ", notReviewed()]),
+    el("div", { class: "soft not-in-note" }, "Hvem påvirkes, og hva koster tjenestene, hvis " + actsWord(h.laws)[1] + " endres? ", h.laws.map((l, i) => [i ? ", " : "", link("konsekvens/" + enc(l.document_id), l.as_written)]))]
+    : h.untied_because ? el("div", { class: "soft" }, "Ikke koblet til en lov eller forskrift: " + UNTIED[h.untied_because] + ".", h.may_concern_kommuner ? null : [" ", notReviewed()]) : null;
   if (!h.may_concern_kommuner) return list;
   const cited = h.cited_by || [];   // the summaries of kommuner that take this consultation up: AI made the link, and the row says so
   if (cited.length) parts.push(["KI har tatt den med i oppsummeringen av ", cited.slice(0, 3).map((c, i) => [i ? (i === Math.min(cited.length, 3) - 1 && cited.length <= 3 ? " og " : ", ") : "", link("kommune/" + enc(c.region_code), c.kommune || c.region_code)]),
@@ -139,8 +161,8 @@ function hearingsAbout(body, kind, id, now = Date.now()) {
   const open = openOnes(body.data, now).filter(about), sent = undated(body.data).filter(about);
   if (!open.length && !sent.length) return null;
   const ministries = open.some(h => !h.cases) || sent.length > 0;
-  return el("section", { class: "group", id: "horinger-her" }, el("h2", { class: "small" }, law ? "Høringer som nevner loven" : "Høringer som kan gjelde tjenesten"),
-    el("p", { class: "soft" }, law ? "Et program har funnet lovens navn i tittelen eller omtalen. Det kan ta feil. " : "Et program har funnet ord for tjenesten i tittelen eller omtalen. Det kan ta feil. ", notReviewed(), " ", link("horinger", "Se alle høringene"), "."),
+  return el("section", { class: "group", id: "horinger-her" }, el("h2", { class: "small" }, law ? "Høringer som nevner " + (id.startsWith("forskrift:") ? "forskriften" : "loven") : "Høringer som kan gjelde tjenesten"),
+    el("p", { class: "soft" }, law ? "Et program har funnet " + (id.startsWith("forskrift:") ? "forskriftens" : "lovens") + " navn i tittelen eller omtalen. Det kan ta feil. " : "Et program har funnet ord for tjenesten i tittelen eller omtalen. Det kan ta feil. ", notReviewed(), " ", link("horinger", "Se alle høringene"), "."),
     open.length ? el("ul", { class: "list" }, open.map(h => hearingItem(h, now))) : null, undatedFold(sent, now),
     open.some(h => h.cases) ? ministries ? readNotes(body) : stortingNote(body) : ministries ? ministriesNote(body.data.ministry_consultations) : null);
 }
@@ -166,6 +188,18 @@ function inSteps(rows, step, draw) {
   write();
   return [says, list, el("p", {}, button)];
 }
+// ---- a text field on the page of hearings (issue #1008) ----
+// A hearing is found by its title or its sender: the committee in Stortinget, or the ministry. Every word must be there, also as part of a longer word.
+const hearingSaid = h => [...(h.cases ? h.cases.map(c => c.title) : [h.title]), h.committee, h.ministry].filter(Boolean).join("\n").toLowerCase();
+const hearingsWith = (rows, text) => { const words = String(text || "").toLowerCase().split(/\s+/).filter(Boolean); return words.length ? rows.filter(h => words.every(w => hearingSaid(h).includes(w))) : []; };
+// The hits as one list, whatever fold each stands in on the page: those with an open deadline first, then those without one, then those whose deadline is out.
+function hearingsFound([open, noDate, over], text, now) {
+  const found = [open, noDate, over].map(rows => hearingsWith(rows, text)), n = found.reduce((sum, rows) => sum + rows.length, 0);
+  const part = (title, rows) => rows.length ? [el("h3", {}, title + " (" + number(rows.length) + ")"), el("ul", { class: "list" }, rows.map(h => hearingItem(h, now)))] : null;
+  return el("section", { class: "group", id: "horing-treff" }, el("h2", { class: "small", role: "status" }, n ? hearingCount(n) + " har ordene i tittelen eller hos avsenderen" : "Ingen høringer har ordene i tittelen eller hos avsenderen"),
+    n ? null : el("p", { class: "soft" }, "Søket gjelder tittelen og komiteen eller departementet som har sendt høringen ut. Det leser ikke høringsnotatene."),
+    part("Åpen frist, den nærmeste først", found[0]), part("Fra departementene uten oppgitt frist", found[1]), part("Fristen er ute", found[2]));
+}
 async function hearingsView(only) {
   const movedOn = pageWatch();
   const body = await api("/hearings"), d = body.data, now = Date.now(), kommune = only === "kommune";
@@ -182,22 +216,27 @@ async function hearingsView(only) {
     inSteps(rows, CLOSED, h => hearingItem(h, now))) : null;
   const part = (id, words) => el("button", { type: "button", onclick: () => { const to = document.getElementById(id); to.scrollIntoView(); to.focus({ preventScroll: true }); } }, words);
   const newest = chosen(noDate), dated = (sent || []).some(c => c.deadline);
+  // With words in the field, the hits stand as one list in place of the folds, so that none is hidden in a fold the reader has not opened.
+  const field = el("input", { type: "search", id: "horing-sok", autocomplete: "off" }), hits = el("div", {}), lost = over(d.storting_hearings).concat(over(sent || []));
+  let whole;
+  field.addEventListener("input", () => { const typed = field.value.trim(); whole.hidden = Boolean(typed); hits.replaceChildren(...(typed ? [hearingsFound([open, newest, lost], typed, now)] : [])); });
   visit("Høringer");
   show(trailBar(), el("p", { class: "overline" }, link("lovendringer", "Lovendringer"), " · på høring"), el("h1", { class: "small" }, "Høringer du kan svare på"),
     el("p", { class: "lead" }, openWords(allOpen, sent), allOpen.length ? " " + (within.length ? number(within.length) + " av dem har en frist innen to uker, den første " + dayAndHour(nextDeadline(within[0], now)) + forAsking(within[0], now) + ". " : "") + number(marked(allOpen)) + " kan angå kommuner." : null,
       noDate.length && !dated ? " Under står også de " + number(noDate.length) + " nyeste høringene fra departementene; " + number(marked(noDate)) + " av dem kan angå kommuner." : null),
     el("p", {}, el("strong", {}, "Vis: "), choice("horinger", !sent ? "åpne i Stortinget" : dated ? "alle åpne" : "åpne i Stortinget og nyeste fra departementene", total, !kommune), " · ", choice("horinger/kommune", "kan angå kommuner", forKommuner, kommune)),
-    dated ? el("p", { class: "tabs" }, part("fra-stortinget", "Fra Stortinget (" + number(storting.length) + ")"), part("fra-departementene", "Fra departementene (" + number(ministries.length) + ")")) : null,
+    el("p", { class: "wb-p not-in-note" }, el("label", { for: "horing-sok" }, "Søk i høringene"), " ", field, " ", el("span", { class: "soft" }, "Tittel, komité eller departement." + (kommune ? " Søket gjelder dem som kan angå kommuner." : ""))), hits,
+    whole = el("div", {}, dated ? el("p", { class: "tabs" }, part("fra-stortinget", "Fra Stortinget (" + number(storting.length) + ")"), part("fra-departementene", "Fra departementene (" + number(ministries.length) + ")")) : null,
     el("p", { class: "soft" }, "Titler, frister og omtaler er kildenes egne. «Kan angå kommuner» er vår egen leting etter ord, eller en kobling KI har gjort, ikke en vurdering. En høring uten merket kan også angå kommuner."),
     el("section", { class: "group", id: "fra-stortinget", tabindex: "-1" }, el("h2", { class: "small" }, "Stortinget: åpen frist, den nærmeste først (" + number(storting.length) + ")"), stortingNote(body),
       storting.length ? el("ul", { class: "list" }, storting.map(h => hearingItem(h, now))) : el("p", { class: "soft" }, "Ingen med åpen frist i dette utvalget.")),
     el("section", { class: "group", id: "fra-departementene", tabindex: "-1" }, el("h2", { class: "small" }, dated ? "Departementene: åpen frist, den nærmeste først (" + number(ministries.length) + ")" : sent ? "Departementene: nyeste først (" + number(newest.length) + ")" : "Departementene"),
-      ministriesNote(sent),
+      ministriesNote(sent), untiedCount(sent),
       dated ? [ministries.length ? el("ul", { class: "list" }, ministries.slice(0, NEW).map(c => hearingItem(c, now))) : el("p", { class: "soft" }, "Ingen med åpen frist i dette utvalget."),
         ministries.length > NEW ? el("details", {}, el("summary", {}, "Vis " + number(ministries.length - NEW) + " til, med senere frist"), el("ul", { class: "list" }, ministries.slice(NEW).map(c => hearingItem(c, now)))) : null, undatedFold(newest, now, undefined, !ministries.length)]
         : sent ? [el("p", { class: "soft" }, UNDATED), newest.length ? el("ul", { class: "list" }, newest.slice(0, NEW).map(c => hearingItem(c, now))) : el("p", { class: "soft" }, "Ingen i dette utvalget."),
           newest.length > NEW ? el("details", {}, el("summary", {}, "Vis " + number(newest.length - NEW) + " eldre"), el("ul", { class: "list" }, newest.slice(NEW).map(c => hearingItem(c, now)))) : null] : null),
-    closed("Stortinget", over(d.storting_hearings)), closed("Departementene", over(sent || [])),
+    closed("Stortinget", over(d.storting_hearings)), closed("Departementene", over(sent || []))),
     el("p", { class: "soft" }, "Sesjonene som er lest fra Stortinget: " + d.sessions_read.map(sessionWords).join(" og ") + ". ", link("law-decisions", "Se hva som ble vedtatt"), "."),
     caveats(body));
   foot(body);
