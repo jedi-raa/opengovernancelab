@@ -155,6 +155,7 @@ YEARS = {
     "analyse-variabler.js": {'"Før 1980"', '"1980–1999"', '"2000–2009"', '"2010–2019"', '"2020 eller senere"', '"Endring i lønnskostnad fra 2023 til 2025"'},
     "analyse-flater-figur.js": set(),
     "analyse-velg.js": set(),
+    "analyse-kommune.js": {'"2040"'},   # the year ahead the divisions and the questions look to
     "trykk.js": set(),
     "hvem-hvor.js": set(),
     "vindu-ramme.js": set(), "tilbake.js": set(),

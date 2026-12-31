@@ -203,6 +203,13 @@
 .anv.iso [data-h]:not(.on) {
   opacity: 0.12;
 }
+.anv .cr {
+  fill: var(--ink);
+  fill-opacity: 0.05;
+  stroke: var(--soft);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
 .anv .bn {
   fill: var(--ink);
   fill-opacity: 0.1;

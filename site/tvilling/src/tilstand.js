@@ -239,7 +239,7 @@ function snapV() {
     mon: S.mon,
     glyph: S.glyph,
     city: S.city,
-    ...(A.id === "kommune" ? { x: S.x, fig: S.fig, xy: S.xy, hl: S.hl, ...anaHold() } : fOf2() ? { y: S.y, x: S.x, by: S.by, sz: S.sz, fig: S.fig } : {}),
+    ...(A.id === "kommune" ? { x: S.x, by: S.by, fig: S.fig, xy: S.xy, hl: S.hl, ...anaHold() } : fOf2() ? { y: S.y, x: S.x, by: S.by, sz: S.sz, fig: S.fig } : {}),
     focus: [...S.focus],
     cols: (moneyOnly() ? [...S.cols] : shownCols()).map((i) => A.cols[i].h),
     ord: !!S.ord,
