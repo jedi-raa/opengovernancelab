@@ -139,3 +139,21 @@ def test_the_line_under_the_bars_stays_inside_the_figure(width):
 
 def test_on_a_wide_figure_the_line_stays_one_line_under_the_bars():
     assert len(_ranked_line(1200)["lines"]) == 1 and len(_ranked_line(343)["lines"]) == 2
+
+
+def test_the_surface_rows_and_the_figure_notes_take_the_minutes_by_hand():
+    """QA on PR 1561: run the whole way the analysis «Hvilke rapporter tar mest tid?» takes, from krav.json's rows through kravRows() to the figure's own notes."""
+    rows = [*_report_rows(), ["Utvidet TT, live form", "ETATEN", 1.0, None, 1, 0, None, "https://example.org", "2026-02-02", 900]]
+    head = KRAV[: KRAV.index("function kravSurface()")]
+    care = FLATER[FLATER.index("function fCare(n) {") :]
+    care = care[: care.index("\n}\n") + 3]
+    got = _node("""
+const say = (d) => String(d), num = (s) => 0, madeBy = () => [], OPUS = "", up1 = (s) => s[0].toUpperCase() + s.slice(1), lawN2 = (s) => s, hrefs = () => ["", ""];
+const DATA = { docs: [] }, nf = (v) => String(v), fCount = (n) => n + " krav", S = {}, A = { id: "krav" }, store = {}, fHueW = () => null, fAi = () => false, lower1 = (s) => s, asShown = (s) => s;
+""" + head + "\nKRAV = " + json.dumps({"d": [], "p": [], "c": [], "cs": [], "r": rows}) + ";\n" + care + """
+const R = kravRows().filter((r) => r.kind === 4), y = { h: "Minutter per rapport", how: "med", val: (r) => r.min ?? null }, has = R.filter((r) => y.val(r) != null);
+console.log(JSON.stringify({ min: R.map((r) => y.val(r)), lowest: Math.min(...has.map(y.val)), care: fCare({ R, has, ym: y, F: {}, x: "rad", cat: null }) }));""")
+    assert got["min"] == [900, 600, 120, 100, 45, None, 900]
+    assert got["lowest"] == 45, "no report stands at 0"
+    assert "For 5 av rapportene har registeret ingen tid for å sende elektronisk. For dem er tiden registerets anslag for å gjøre det for hånd." in got["care"]
+    assert "1 av 7 krav er ikke med i figuren, fordi det ikke står noe om dette for dem." in got["care"]
