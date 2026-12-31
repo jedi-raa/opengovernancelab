@@ -13,7 +13,7 @@ from .kommuner import Kommuner, on_robek
 SHORT = {
     "nettoinnflytting": "Netto innflytting per 1 000", "fodte": "Fødte per 1 000", "lavinntekt-barn": "Barn i lavinntektsfamilier", "ufore": "Uføretrygdede 18–66 år",
     "enslige-eldre": "80+ som bor alene", "lesing": "Lesing 8. trinn, nivå 3–5", "regning": "Regning 8. trinn, nivå 3–5", "grunnskolepoeng": "Grunnskolepoeng",
-    "gruppestorrelse": "Elever per lærer", "tilrettelagt": "Elever med tilrettelagt opplæring", "fravaer": "Fravær per elev", "sfo": "Barn i SFO",
+    "gruppestorrelse": "Elever per lærer", "tilrettelagt": "Elever med tilrettelagt opplæring", "fravaer": "Fravær per elev", "sfo": "Barn i SFO", "larere-60": "Lærere på 60 år og eldre",
     "skolekroner": "Skole, kr per elev i alderen 6–15", "barnehagedekning": "Barn i barnehage", "barn-per-ansatt": "Barn per ansatt i barnehage", "barnehagelaerere": "Barnehagelærere",
     "barnehagekroner": "Barnehage, kr per barn 1–5 år", "hjemmetjeneste": "80+ med hjelp hjemme", "sykehjem": "80+ på institusjon", "omsorgsbolig": "80+ i døgnbemannet bolig",
     "helsefaglig": "Omsorgsansatte med helsefag", "sykehjemsdogn": "Institusjon, kr per døgn", "legetimer": "Legetimer per sykehjemsbeboer", "leger": "Leger per 10 000",
@@ -24,7 +24,7 @@ SHORT = {
     "startlan": "Startlån per 1 000", "introdeltakere": "Introduksjonsstønad per 1 000", "etter-introprogram": "I jobb eller skole etter introprogram",
     "introkroner": "Introordning, tusen kr per mottaker", "byggesak-tolv-uker": "Byggesak med tolvukersfrist", "byggesak-tre-uker": "Byggesak med treukersfrist",
     "dispensasjoner": "Byggesaker med dispensasjon", "planforslag": "Tid for planforslag", "byggesaksgebyr": "Gebyr for enebolig", "sysselsatte": "I arbeid, 15–74 år",
-    "arbeidsplasser": "Arbeidsplasser per 100 i arbeid", "privat-sektor": "Jobber i privat sektor", "nye-foretak": "Nye foretak per 1 000", "veikroner": "Vei, kr per kilometer",
+    "arbeidsplasser": "Arbeidsplasser per 100 i arbeid", "pendling": "Reiser til jobb i en annen kommune", "privat-sektor": "Jobber i privat sektor", "nye-foretak": "Nye foretak per 1 000", "veikroner": "Vei, kr per kilometer",
     "veivedlikehold": "Veipenger til vedlikehold", "sykkelvei": "Veier for syklende", "lekkasje": "Drikkevann som lekker", "vannror": "Vannrør fornyet i året",
     "avlopsror": "Avløpsrør fornyet i året", "rensekrav": "Bor med rensing under kravet", "vanngebyr": "Vanngebyr", "avlopsgebyr": "Avløpsgebyr", "avfallsgebyr": "Avfallsgebyr",
     "gjenvinning": "Avfall som gjenvinnes", "dyrka-jord": "Dyrka jord omdisponert", "planer-natur": "Nye planer for natur og klima", "byggesak-vern": "Ja til bygging i vernede områder",
@@ -210,6 +210,7 @@ def write_work_surface(files: Files, k: Kommuner) -> None:
             figures[f["id"]] = _figure(source, f, len(content["sizes"]), years)
         topics.append({"id": topic["id"], "n": topic["label"], "cov": topic["covers"], "dec": _claims(source, topic["decides"]["claims"]), "mark": topic["decides"]["mark"],
                        "ways": [[*(_claims(source, way[side]) for side in ("what", "for", "against")), way["mark"]] for way in topic["ways"]],
+                       "gr": [[g[k] for k in ("title", "publisher", "url", "says", "money", "deadline", "ends_on", "read_on")] for g in topic.get("grants", [])],
                        "laws": [source.rules[law["id"]] for law in topic["laws"] if law["id"] in source.rules], "f": [f["id"] for f in topic["figures"]],
                        "area": [name for name in FIELDS.get(topic["label"], ()) if name in fields]})
     measures: dict[str, list[Any]] = {}

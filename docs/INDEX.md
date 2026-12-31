@@ -100,6 +100,7 @@ Path, type, status, date, and related issues and pull requests. The convention i
 | [docs/lab/2026-12-31-kommune-duties-rows-801-900.md](lab/2026-12-31-kommune-duties-rows-801-900.md) | lab | proposed | 2026-12-31 | issue #745 |
 | [docs/lab/2026-12-31-kommune-duties-rows-901-1000.md](lab/2026-12-31-kommune-duties-rows-901-1000.md) | lab | proposed | 2026-12-31 | issue #745 |
 | [docs/lab/2026-12-31-sample-of-100-kommune-duties.md](lab/2026-12-31-sample-of-100-kommune-duties.md) | lab | proposed | 2026-12-31 | issue #745 |
+| [docs/lab/2026-12-31-ready-made-analyses-read.md](lab/2026-12-31-ready-made-analyses-read.md) | lab | proposed | 2026-12-31 | issues #1538, #1521, #1556 |
 | [docs/lab/2026-12-31-third-reading-faults-rows-1-50.md](lab/2026-12-31-third-reading-faults-rows-1-50.md) | lab | proposed | 2026-12-31 | issue #744 |
 | [docs/lab/2026-12-31-third-reading-faults-rows-101-150.md](lab/2026-12-31-third-reading-faults-rows-101-150.md) | lab | proposed | 2026-12-31 | issue #744 |
 | [docs/lab/2026-12-31-third-reading-faults-rows-151-200.md](lab/2026-12-31-third-reading-faults-rows-151-200.md) | lab | proposed | 2026-12-31 | issue #744 |

@@ -9,11 +9,12 @@ from pathlib import Path
 
 import pytest
 
+from ogl_ontology.groups.topics import load_figures
 from ogl_publish import english
 from node_script import run_node
 
 SRC = Path(__file__).resolve().parents[1] / "site" / "tvilling" / "src"
-CODE = {name: (SRC / name).read_text("utf-8") for name in ("analyse-regne.js", "analyse.js", "analyse-figur.js", "analyse-variabler.js", "analyse-flater.js", "sporsmal.js", "tilstand.js", "pyramide.js", "olje.js", "samme-tid.js")}
+CODE = {name: (SRC / name).read_text("utf-8") for name in ("analyse-regne.js", "analyse.js", "analyse-figur.js", "analyse-variabler.js", "analyse-flater.js", "analyse-kommune.js", "sporsmal.js", "tilstand.js", "pyramide.js", "olje.js", "samme-tid.js")}
 
 
 def _js(expression: str):
@@ -107,7 +108,7 @@ def test_the_file_opens_in_a_norwegian_excel_and_holds_no_formula():
 
 def test_a_link_carries_the_axes_the_chart_the_year_and_who_stands_out():
     state, view = CODE["tilstand.js"], CODE["pyramide.js"]
-    assert "x: S.x, fig: S.fig, xy: S.xy, hl: S.hl" in state and "anaRecall(s, k)" in state
+    assert "x: S.x, by: S.by, fig: S.fig, xy: S.xy, hl: S.hl" in state and "anaRecall(s, k)" in state
     assert "o.s.hl = L;" in view and "o.s.th = qOf().id;" in view
     assert "share(viewNow(), anaTitle(), anaWords(), null)" in view and "share(viewNow(), anaTitle(), anaWords(), null)" in CODE["analyse.js"]
 
@@ -116,12 +117,68 @@ def test_the_themes_stand_on_axes_that_are_there():
     themes = CODE["sporsmal.js"].split("  kommune: [\n")[1].split("  tjenester: [\n")[0]
     assert re.findall(r'^      id: "(\w+)"', themes, re.M) == ["befolkning", "okonomi", "tjenester", "verdiskaping", "regler", "klima"]
     words = set(_js("ANAX.map((a) => a[0])"))
-    known = CODE["analyse.js"] + CODE["olje.js"] + (SRC / "kart-tall.js").read_text("utf-8")
-    tries = re.findall(r'^        \["[^"]+\?", "([\w-]+)", "([\w-]+)"\],', themes, re.M)
-    assert len(tries) == 24
-    for y, x in tries:
-        for axis in {y, x} - words:
-            assert axis.startswith("fig-") or f'"{axis}"' in known, axis
+    known = CODE["analyse.js"] + CODE["analyse-kommune.js"] + CODE["olje.js"] + (SRC / "kart-tall.js").read_text("utf-8")
+    figures = {"fig-" + f.id for f in load_figures()} | {"fig-gebyr"}
+    made = {"siden-" + i for i in re.findall(r'"([\w-]+)"', re.search(r"KSINCE = \[(.*?)\]", known)[1])}
+    tries = re.findall(r'^        \["[^"]+\?", "([\w-]+)", "([\w-]+)", \{ (.+) \}\],', themes, re.M)
+    assert len(tries) == 48 == themes.count("ask: ")
+    for y, x, more in tries:
+        by = re.search(r'by: "#?([\w-]+)"', more)
+        assert set(re.findall(r"(\w+): (?=[\"1])", more)) <= {"ask", "by", "c", "t", "xt", "next"}, more
+        for axis in {y, x, *([by[1]] if by else [])} - words:
+            assert axis in figures | made or not axis.startswith(("fig-", "siden-")) and f'"{axis}"' in known, axis
+
+
+def test_every_theme_of_kommune_asks_about_now_ahead_problems_and_what_to_take_first():
+    themes = CODE["sporsmal.js"].split("  kommune: [\n")[1].split("  tjenester: [\n")[0]
+    for theme in themes.split("      tries: [\n")[1:]:
+        assert set(re.findall(r'ask: "(\w+)"', theme)) == {"na", "fram", "prob", "valg"}
+
+
+def _kommune(expression: str):
+    """Forty kommuner with a figure each way, the first the largest."""
+    if not shutil.which("node"):
+        pytest.skip("node is not here")
+    done = run_node("""
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), nf = (v, d = 0) => v.toFixed(d), add = (L) => L.reduce((a, b) => a + b, 0), asShown = (t) => t, ROBEKIS = "", rbOn = () => "", rbFrom = () => "", ANA = {};
+const Y5 = ["2021", "2025"], R = Array.from({ length: 40 }, (_, i) => ({ code: String(1100 + i), name: "K" + i, people: 90000 - i * 1000, level: "k" }));
+const m = { a: {}, b: {}, "fig-sykehjem": {}, people: {} }, age = {};
+R.forEach((r, i) => { m.a[r.code] = { 2021: i, 2025: i + 2 }; m.b[r.code] = { 2025: i }; m["fig-sykehjem"][r.code] = { 2025: 10 }; m.people[r.code] = { 2040: i - 20 }; age["k" + r.code] = { 2026: [200, 600, 150, 50], 2040: [150, 540, 200, 100] }; });
+const DATA = { kom: { rows: R.map((r) => [r.code]), m, age } }, KS = { meas: [{ id: "innb", years: ["2026", "2040"], src: ["SSB", "u"] }, { id: "fig-sykehjem", name: "80+ på institusjon", years: ["2025"], src: ["SSB", "v"] }, { id: "free_reserve", name: "Sparepenger", years: Y5, unit: "%", dec: 1, src: ["SSB", "w"] }] };
+m.free_reserve = m.a;
+const measOf = (id) => KS.meas.find((x) => x.id === id), shortN = (x) => x.short || x.name, lower1 = (s) => s.toLowerCase(), aval = (r, x, y) => m[x.id]?.[r.code]?.[y] ?? null, qOf = () => ({}), projected = () => false, listW = (L) => L.join(" og ");
+""" + CODE["analyse-regne.js"] + CODE["analyse-kommune.js"] + f"\nconsole.log(JSON.stringify({expression}));")
+    assert done.returncode == 0, done.stderr[-800:]
+    return json.loads(done.stdout)
+
+
+def test_more_places_for_the_old_are_the_share_of_today_times_how_many_more_there_are():
+    # 10 per cent of 50 more, for each thousand of the 1 000 who live there today
+    assert _kommune('(kMeas(), [m.plass["1100"]["2040"], m.d80["1100"]["2040"], m.d18["1100"]["2040"], m.dwork["1100"]["2040"], m.plass["1100"]["2026"]])') == [5, 100, -25, -10, 0]
+
+
+def test_the_change_since_the_first_year_is_the_last_minus_the_first():
+    assert _kommune('(kMeas(), kYears(), [m["siden-free_reserve"]["1105"], measOf("siden-free_reserve").unit, measOf("siden-free_reserve").name])') == [{"2025": 2}, "prosentpoeng", "Endring i sparepenger fra 2021 til 2025"]
+
+
+def test_the_kommuner_are_divided_by_where_their_number_of_people_is_going():
+    assert _kommune('[0, 18, 22, 23].map((i) => KDIV.vekst.val(R[i]))') == ["Blir færre", "Omtrent som nå", "Omtrent som nå", "Blir flere"]
+    parts = _kommune("KPART.flatMap((p) => p[1])")
+    assert len(parts) == len(set(parts)) == 15, "each county is in one part of the country"
+
+
+def test_the_corner_of_a_question_counts_those_that_have_both():
+    code = 'kTries = () => [["?", "a", "b", { c: "ll" }]], kIs = () => true;'
+    source = re.sub(r"  kTries = [^\n]+\n  kIs = [^\n]+\n", "  " + code + "\n", CODE["analyse-kommune.js"])
+    assert code in source
+    was, CODE["analyse-kommune.js"] = CODE["analyse-kommune.js"], source
+    try:
+        n = '{ x: "tall", fig: "punkt", X: { id: "b", name: "B" }, Y: { id: "a", name: "A" }, own: R[2] }'
+        got = _kommune(f"((c) => [c.R.length, c.t])((globalThis.pairs = () => R.map((r, i) => [i, i, r]), kCorner({n})))")
+    finally:
+        CODE["analyse-kommune.js"] = was
+    assert got[0] == 10
+    assert got[1] == "10 kommuner er både i den fjerdedelen med lavest tall for b og i den fjerdedelen med lavest tall for a. De tre største av dem er K0 og K1 og K2. K2 er en av dem."
 
 
 def test_the_part_is_called_analyser_in_both_languages():
@@ -270,7 +327,7 @@ def test_what_is_pressed_in_the_table_is_shown_in_every_figure():
     assert set(drawn) == {"stolpef", "soyler", "linjef", "kakef", "rute", "prikkf", "punktf", "rangf", "spredt"}
     assert not [k for k, code in drawn.items() if not re.search(r"n\.pick|fPale\(n|fOn\(n", code)]
     assert "own = pick || home" in CODE["analyse.js"], "on Kommune the pressed one is the one the figure and the words are about"
-    assert "figsFor({ ...q, one: !!home })[0]" in CODE["analyse.js"], "and a press does not give another figure"
+    assert "kFirst(figsFor({ ...q, one: !!home }), !!pb)[0]" in CODE["analyse.js"], "and a press does not give another figure"
 
 
 def test_the_pressed_row_marks_its_group_and_its_part():
