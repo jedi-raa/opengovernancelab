@@ -924,6 +924,7 @@ What a build and an exported file may hold about people, readers and protected t
 | `table checklist_point` | `owner_name` | the public body that owns a checklist point: DiBK, KOSTRA or a kommune |
 | `data/building_checklists.json` | `owner_name` | the public body that owns a checklist point: DiBK, KOSTRA or a kommune |
 | `tvilling/data.json` | `names` | groups of services that a kommune spends money on |
+| `tvilling/landet.json` | `name` | a figure about the whole country, a theme, or one of the three ways to see it |
 | `tvilling/lag-kabel.json` | `name` | a power link between Norway and another country |
 | `tvilling/lag-ref.json` | `name` | a series of figures, such as the electricity made each year |
 | `tvilling/life.json` | `birth` | how many people in the whole country, by SSB, or SSB's own names for the kinds of household |

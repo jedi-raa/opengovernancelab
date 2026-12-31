@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 from node_script import run_node
-from ogl_publish import english
+from ogl_publish import english, privacy
 from ogl_publish import perspectives as P
 from ogl_publish.tvilling import country, marks
 from ogl_publish.tvilling.common import Files
@@ -56,6 +56,12 @@ def test_the_file_has_every_figure_with_its_theme_its_years_and_its_source(tmp_p
     assert [bool(p["brief"]) for p in made["p"]] == [True, False, False] and made["p"][0]["brief"]["mark"] == "Lest av KI"
     old = next(f for f in made["f"] if f["id"] == "eldre")
     assert old["ahead"] and set(old["ahead"]) < set(old["y"]) and old["sum"] == 1, "the years SSB projects are told apart"
+
+
+def test_the_file_passes_the_check_that_a_build_is_stopped_by(tmp_path: Path):
+    """The whole folder is checked as before it is published, so a field that could be about a person stops here first."""
+    written(tmp_path / "tvilling", ways())
+    assert (tmp_path / "tvilling" / country.FILE).exists() and privacy.folder_faults(tmp_path) == []
 
 
 def test_a_build_without_the_figures_has_no_file_and_no_tab(tmp_path: Path):
