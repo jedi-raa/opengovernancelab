@@ -200,8 +200,7 @@
   button.primary:hover, #feedback-form button:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
   button[disabled] { opacity: .6; cursor: default; }
 
-  /* break-word: a word longer than its line ("merverdiavgiftskompensasjonsloven" in a list at 320 px) is broken and does not widen the page (issue #705) */
-  main.wrap { padding-top: 28px; padding-bottom: 8px; min-height: 40vh; overflow-wrap: break-word; }
+  main.wrap { padding-top: 28px; padding-bottom: 8px; min-height: 40vh; }
   .hero { padding: 12px 0 8px; }
   /* The small pyramid on the front page (front_pyramid.js). It takes the free space beside the text, down to the role cards; on a phone it stands right under the opening words. */
   .fpyr { margin: 20px 0 0; position: relative; }
