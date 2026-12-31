@@ -274,3 +274,45 @@ const a = { t: "Lov" }, b = { t: "Sjelden" }, g1 = { R: [a] }, g2 = { R: [b] }, 
 console.log(JSON.stringify([fPale({ pick: null }, g1), fPale({ pick: a }, g1), fPale({ pick: a }, g2), fPale({ pick: a, by, hue }, g1, "Lov"), fPale({ pick: a, by, hue }, g1, "Forskrift"), fPale({ pick: b, by, hue }, g2, "Andre")]));""")
     assert done.returncode == 0, done.stderr[-500:]
     assert json.loads(done.stdout) == ["", " pk", " pale", " pk", " pale", " pk"]
+
+
+MENU = (SRC / "analyse-velg.js").read_text("utf-8")
+
+
+def test_the_menu_of_pictures_never_leaves_analyser():
+    """The owner on 31 December: a choice in «Visualisering» in Analyser threw the reader over to another tab."""
+    line = (SRC / "tidslinje.js").read_text("utf-8")
+    assert 'if (anaMenuOn()) $("vp").dataset.k = "";' in line, "in Analyser the menu of the surface's own pictures is not put up"
+    assert 'if (e.newState === "open" && anaMenuOn()) anaMenu();' in MENU
+    menu = MENU[MENU.index("function anaMenu() {") :]
+    assert "S.view" not in menu, "a figure is chosen by the axes and S.fig, not by another picture"
+    assert '...(n.fl ? [] : viewParts((v) => v[1] !== "ana")),' in menu, "only Kommune, which has them under the same tab, offers the pictures of the surface"
+    assert 'viewParts((v) => !(v[1] === "ana" && anaIn(navN()).length))' in line, "and from outside, the tab leads to Analyser"
+
+
+def test_every_figure_in_the_menu_has_its_own_name_and_thumbnail():
+    names = set(_js("[...Object.keys(ANAFFIG), ...Object.keys(ANAFIG)]"))
+    thumbs = set(re.findall(r"(\w+): \"", re.search(r"ANATHF = \{(.*?)\}", MENU)[1])) | set(re.findall(r"(\w+): \"", re.search(r"ANATH = \{(.*?)\}", CODE["analyse.js"])[1]))
+    assert names <= thumbs
+
+
+def test_the_menu_finds_axes_for_the_other_figures_and_puts_all_back():
+    if not shutil.which("node"):
+        pytest.skip("node is not here")
+    code = MENU[MENU.index("function fOthers(n) {") : MENU.index("/* The same on Kommune")]
+    done = run_node(CODE["analyse-regne.js"] + """
+const YL = [{ id: "n", how: "n" }, { id: "Timer", how: "sum" }, { id: "Tid", how: "med" }], XL = [{ id: "Eier", h: "Eier" }, { id: "Form", h: "Form" }], F = { by: ["Form"], try: [["", "Timer", "rad"]] };
+const S = { y: "Timer", x: "rad", by: "", fig: "spredt" }, fTitle = (m) => m.t;
+function fNow() {
+  const ym = YL.find((c) => c.id === S.y), cat = XL.find((c) => c.id === S.x), xm = YL.find((c) => c.id === S.x && c !== ym && c.how !== "n" && ym.how !== "n"), by = cat && ym.how !== "med" && XL.find((c) => c.id === S.by && c !== cat);
+  return (fNow.n = { ym, xm, cat, by, YL, XL, F, has: [1, 2, 3], G: cat ? [1, 2, 3] : null, t: [S.y, S.x, S.by].join(), figs: fFigs({ x: cat ? "cat" : xm ? "tall" : "rad", how: ym.how, by: !!by, g: 3, n: 50 }) });
+}
+""" + code + """
+const n = fNow(), O = fOthers(n);
+const right = O.every((o) => { Object.assign(S, o.go); return fNow().figs.includes(o.k); });
+Object.assign(S, { y: "Timer", x: "rad", by: "" }); fOthers(n);
+console.log(JSON.stringify([O.map((o) => o.k).sort(), right, S, fNow.n === n || fNow.n.t]));""")
+    assert done.returncode == 0, done.stderr[-500:]
+    figs, right, kept, _ = json.loads(done.stdout)
+    assert figs == sorted(["stolpef", "delt", "rute", "kakef", "prikkf", "punktf"]), "no year here, so neither columns nor a line"
+    assert right and kept == {"y": "Timer", "x": "rad", "by": "", "fig": "spredt"}
