@@ -530,6 +530,9 @@ One line per table, route or export, so that pull requests that add one touch di
     The lists are a draft by AI, `review_status: unreviewed`; when a line of them found a row, the line under the table says so, and that it is not validated.
     When no row is found, the page links the portal's own search for the same words.
     This page also splits `-hjelp` as an ending (`overgrepshjelp`), with `hjelp` in the row; the portal's `ENDING` does not have it.
+    A demand from the state («Statens krav») is also found by its law, field, who asks for it and the source's own words, and a kommune by its number, fylke and «… kommune».
+    Only «Analyser» under Kommune has the kommuner as rows. On every other surface a search that names a kommune or a fylke, with or without the letters æ, ø and å,
+    gives a line beside the search that opens it (`placesIn`, `placeLine`); among the kommuner, a name that begins with the search comes first.
     A search puts the best match first, before the order the reader chose: the row whose name, what its name has in brackets, number, abbreviation, whole title or id is the search;
     then the rows whose name holds it; then the rest.
     The front page's rows come from `data/pyramid.json`, which leaves the state's services out. When the search there also fits services of Tjenester that the table has not,
