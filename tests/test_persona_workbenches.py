@@ -1715,4 +1715,4 @@ def test_only_rows_with_ais_mark_that_the_program_lacks_are_offered_as_ais():
     known = {**PLACE_16, "statements": [{"sentence": "Kommunen skal tilby plass."}]}
     kept = section_report("(() => {" + PAGE + f" return [workbench.aiRows({json.dumps([PLACE_16, by_words, unmarked, county])}, [], '3427'), workbench.aiRows({json.dumps([PLACE_16])}, {json.dumps([known])}, '3427')].map(r => r.map(d => d.section_id)); }})()")
     assert kept == [[PLACE_16["section_id"]], []]
-    assert '"/more-duties", { limit: 200, after }' in PAGE and 'el("summary", {}, "Funnet av KI ("' in PAGE and "aiSaid(d) + \"» \" : null, d.mark)" in PAGE
+    assert 'everyRowOf("/duties"), everyRowOf("/more-duties")' in PAGE and 'el("summary", {}, "Funnet av KI ("' in PAGE and "aiSaid(d) + \"» \" : null, d.mark)" in PAGE

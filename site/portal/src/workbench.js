@@ -326,9 +326,10 @@ const workbench = (() => {
       const area = areas.find(a => a.id === s.area), turn = ++asked, laws = lawsOf(area); search = ""; showAll = false; m.lost = false;
       if (!area && !laws.length) { m.figures = null; m.duties = null; drawArea(); return; }
       costBox.replaceChildren(el("p", { role: "status" }, "Henter tall og lovkrav …")); dutyBox.replaceChildren();
+      // Every row of one list for each law, page by page: the program's list ("/duties") and the second list, where AI's finds are ("/more-duties").
+      const everyRowOf = list => Promise.all(laws.map(async id => { const rows = []; for (let after = null, one = true; one || after; one = false) { const part = await api("/documents/" + enc(id) + list, { limit: 200, after }); rows.push(...part.data); after = part.page.next_after; } return rows; })).then(r => r.flat()).catch(notThere);
       const read = Promise.all([area && m.code ? api("/service-areas/" + enc(area.id) + "/kommuner/" + enc(m.code)).then(r => ({ lines: r.data.lines, read: ssbDays(r.provenance) })).catch(error => notThere(error) || { lines: [], read: "" }) : null, Promise.all(laws.map(id => api("/documents/" + enc(id)).catch(notThere))),
-        Promise.all(laws.map(async id => { const rows = []; for (let after = null, one = true; one || after; one = false) { const part = await api("/documents/" + enc(id) + "/duties", { limit: 200, after }); rows.push(...part.data); after = part.page.next_after; } return rows; })).then(r => r.flat()).catch(notThere),
-        Promise.all(laws.map(async id => { const rows = []; for (let after = null, one = true; one || after; one = false) { const part = await api("/documents/" + enc(id) + "/more-duties", { limit: 200, after }); rows.push(...part.data); after = part.page.next_after; } return rows; })).then(r => r.flat()).catch(notThere)]);
+        everyRowOf("/duties"), everyRowOf("/more-duties")]);
       let got; try { got = await read; } catch (error) { if (!error || !error.failed) throw error; }
       if (turn !== asked) return;
       if (!got) { Object.assign(m, { figures: null, duties: null, aiDuties: [], lost: true }); drawArea(); return; }   // what the reader has ticked is kept for the next try
