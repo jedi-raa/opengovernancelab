@@ -33,6 +33,7 @@ OWN = {
     "forbedring.js": {'"Steg i året"': 1, '"Vekt"': 1},
     "forbedring-sak.js": {'"Hvordan den henger sammen"': 1},
     "strommer.js": {'"Hva saken er"': 1},
+    "landet.js": {'"Bedre eller dårligere"': 1},
 }
 FOUND = {"flater.js": {'"Departement"': 1}, "strommer.js": {'"Kan angå kommuner"': 1}, "temaer.js": {'"Mulige plikter for kommuner"': 2}, "samme-tid.js": {'"Mulige plikter"': 1},
          "rader.js": {'"Endrer"': 1, '"Kan angå kommuner"': 1}, "hvem-hvor.js": {'"Brukergrupper"': 1}, "forenkling.js": {'"Hva er funnet"': 1, '"Tegn på samme regel"': 1}}
@@ -189,6 +190,8 @@ YEARS = {
         "2005-06-17-64", "2023-06-09-30", "2003-07-04-84", "2024-03-08-9", "2021-06-18-97", "2011-06-24-30", "1999-07-02-63", "1999-07-02-61", "1999-07-02-62")},
     "kart-filter.js": set(),
     "forenkling.js": {'"29. desember 2026"'},   # when AI wrote the proposals
+    # when AI wrote what the figures mean, the last year Statistics Norway projects, and the years of the pandemic, which are said to be unusual
+    "landet.js": {'"31. desember 2026"', '"http://www.w3.org/2000/svg"', '"Hvem skal gjøre jobben i 2040?"', '"2020"', '"2021"', '"Noen av tallene måles fra 2020 eller 2021. Da var det korona, og mye var uvanlig."'},
     "sprak.js": {'" (Claude Opus 5.6, December 2026). Not validated, and some texts are still in Norwegian. The Norwegian text applies."'},   # when AI translated the page
     # the same column names, and the day AI wrote the questions
     "sporsmal.js": {
@@ -693,6 +696,7 @@ SAID = {
     "flere-valg.js": 3,
     "forenkling.js": 1,   # one function that makes the mark over the analysis and over the proposal
     "forslag.js": 4,
+    "landet.js": 1,
     "kommune.js": 12,
     "om.js": 3,
     "pyramide.js": 1,

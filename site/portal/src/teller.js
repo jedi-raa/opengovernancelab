@@ -46,7 +46,7 @@ const PAGE_WORDS = {
   "arbeidsbenk/bedrift": "Arbeidsbenken for bedriftsledelse", "arbeidsbenk/innbygger": "Arbeidsbenken for rettigheter og tjenester",
   // The surfaces at /tvilling/, as telling.js there names them
   "ny/tvillingen": "Ny flate: Tvillingen", "ny/borgerreisen": "Ny flate: Borgerreisen", "ny/lover": "Ny flate: Lover og forskrifter", "ny/lovendringer": "Ny flate: Endringer i lovverket", "ny/stortinget": "Ny flate: I Stortinget",
-  "ny/feil": "Ny flate: Feil i lovverket", "ny/forenkling": "Ny flate: Forenkle", "ny/forbedring": "Ny flate: Alle forbedringer", "ny/forbedring-sak": "Ny flate: En forbedring", "ny/prototyper": "Ny flate: Prototyper", "ny/lovlab": "Ny flate: Lovlab",
+  "ny/feil": "Ny flate: Feil i lovverket", "ny/landet": "Ny flate: Landet", "ny/forenkling": "Ny flate: Forenkle", "ny/forbedring": "Ny flate: Alle forbedringer", "ny/forbedring-sak": "Ny flate: En forbedring", "ny/prototyper": "Ny flate: Prototyper", "ny/lovlab": "Ny flate: Lovlab",
   "ny/tjenester": "Ny flate: Tjenester", "ny/skjemaer": "Ny flate: Skjemaer", "ny/losninger": "Ny flate: Løsninger", "ny/forvaltningen": "Ny flate: Forvaltningen", "ny/departement": "Ny flate: Et departement", "ny/administrasjon": "Ny flate: Administrasjon",
   "ny/kommune": "Ny flate: Kommunene", "ny/krav": "Ny flate: Krav fra staten", "ny/min": "Ny flate: Min kommune", "ny/utvalg": "Ny flate: Et utvalg", "ny/simnorge": "Ny flate: SIM Norge",
 };

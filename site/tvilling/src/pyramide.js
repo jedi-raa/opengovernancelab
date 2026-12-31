@@ -1056,6 +1056,7 @@ const pack64 = async (o) => {
      A fresh browser has none of them yet (issue #1391). */
   viewGate = async (o) => {
     if (o.i === EASY) await readyEasy();
+    if (o.i === LAND) await readyLand();
     if (o.i === "borgerreisen") await lifeGate();
     if (isImp(o.i)) await impGate(o.i);
     if (!(kOk(o) || surf(o.i))) throw 0;
@@ -1319,6 +1320,7 @@ async function route() {
     toast("Velg en kommune, så ser du det som gjelder den.");
   } else {
     if (h === EASY) await readyEasy();
+    if (h === LAND) await readyLand();
     if (h === "borgerreisen") await lifeGate();
     if (isImp(h) && !(await impGate(h))) return void (location.hash = h.startsWith("sak-") && IMPROVE ? "forbedring" : "tvillingen");
     open(h);
@@ -2109,7 +2111,7 @@ const fit = new ResizeObserver((E) => {
 /* ---- The surfaces: Tvillingen, Borgerreisen, Lovverk, Tjenester, Departement, Kommune and SIM Norge. A surface may have parts. Every part is a surface to the
    frame, so each keeps its own choices. ---- */
 const NAV = [
-    ["Tvillingen", ["tvillingen"]],
+    ["Tvillingen", ["tvillingen", "landet"]],
     ["Borgerreisen", ["borgerreisen"]],
     ["Lovverk", ["lover", "lovendringer", "stortinget", "forbedring", "feil", "forenkling", "prototyper", "lovlab"]],
     ["Tjenester", ["tjenester", "skjemaer", "losninger"]],

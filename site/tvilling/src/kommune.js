@@ -289,6 +289,7 @@ function standOut(M) {
 }
 function deskDraw() {
   if (isEasy()) return easyDraw();
+  if (isLand()) return landDraw();
   $("stage").classList.remove("ez");
   $("app").classList.remove("ez");
   const B = $("desk"),
