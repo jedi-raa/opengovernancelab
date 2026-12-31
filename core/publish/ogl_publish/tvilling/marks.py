@@ -97,6 +97,7 @@ PLACES: dict[tuple[str, str], tuple[str, ...]] = {
     ("state_budget.json", "/receivers[]"): ("data.json money.out",),
     ("state_budget.json", "/receivers_by"): ("data.json money.aout",),
     ("state_budget.json", "/spending_lines[]/receiver_by"): ("budsjett.json g",),
+    ("topics.json", "/topics[]/ahead[]"): ("km.json t.ah",),   # which changes on their way stand under a topic; the words are the publisher's (issue #636)
     ("topics.json", "/topics[]/decides"): ("km.json t.dec",),
     ("topics.json", "/topics[]/figures[]/ask/high"): ("km.json f.h",),
     ("topics.json", "/topics[]/figures[]/ask/low"): ("km.json f.l",),

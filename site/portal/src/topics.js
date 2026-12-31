@@ -142,6 +142,13 @@ const topicPages = (() => {
       el("p", { class: "soft" }, "Teksten er hentet ord for ord fra sidene til dem som gir pengene, " + day(open[0].read_on) + ". Vi har valgt ut ordningene, og det kan finnes flere. Les vilkårene på siden før dere søker."),
       el("ul", { class: "list" }, open.map(g => el("li", {}, el("h3", {}, outside(g.url, g.title)), el("p", {}, g.says + " " + g.money.join(" ")), el("p", {}, el("strong", {}, g.deadline)), el("p", { class: "soft" }, "Kilde: " + g.publisher))))) : null;
   }
+  // What is on its way and not decided, in the words of those who say it. An item nobody has read again in time is left out by the reader's own day.
+  function aheadOf(t, today = new Date().toISOString().slice(0, 10)) {
+    const rows = (t.ahead || []).filter(g => g.read_again >= today);
+    return rows.length ? el("section", { class: "group", id: "pa-vei" }, el("h2", { class: "small" }, "På vei, men ikke vedtatt"),
+      el("p", { class: "soft" }, "Vi har valgt ut sakene. Teksten er ord for ord fra kildene. Det kan finnes flere."),
+      el("ul", { class: "list" }, rows.map(g => el("li", {}, el("h3", {}, outside(g.url, g.title)), el("p", {}, g.says.map(s => "«" + s + "»").join(" ")), el("p", { class: "soft" }, "Kilde: " + g.publisher + ", " + day(g.said_on)))))) : null;
+  }
   // What others have done, from the ideas the workbench of the kommuneleder has too. Only the names here: the whole idea stands on that page's own block.
   function ideasOf(t, body, most) {
     const rows = body && t.service_area_id ? body.data.filter(i => kiMarked(i) && i.areas.includes(t.service_area_id) && i.examples.length).slice(0, most || undefined) : [];
@@ -182,7 +189,7 @@ const topicPages = (() => {
     // Which of the years shown are under an old number, or why the years before today's number are not here: the same words as on the kommune's own page.
     const numbers = numberNotes(k, have.flatMap(f => Object.entries(mine[f.id].numbers_then).map(([year, number_then]) => ({ year, number_then }))),
       [...new Set(have.flatMap(f => Object.keys(f.country_years || {}).filter(y => y <= f.year && mine[f.id].years[y] === undefined)))]).words;
-    const asks = questions(asked, mine).filter(Boolean), may = decides(t), go = ways(t).filter(Boolean), money = grantsOf(t), ahead = [ready ? ["farer", "Farer og kriser"] : null, asks.length ? ["sporsmal", "Spørsmål du kan stille"] : null, may ? ["bestemmer", "Dette kan dere bestemme"] : null, go.length ? ["veier", "Veier videre"] : null, money ? ["tilskudd", "Tilskudd dere kan søke om"] : null].filter(Boolean);
+    const asks = questions(asked, mine).filter(Boolean), may = decides(t), go = ways(t).filter(Boolean), money = grantsOf(t), coming = aheadOf(t), ahead = [ready ? ["farer", "Farer og kriser"] : null, asks.length ? ["sporsmal", "Spørsmål du kan stille"] : null, may ? ["bestemmer", "Dette kan dere bestemme"] : null, go.length ? ["veier", "Veier videre"] : null, money ? ["tilskudd", "Tilskudd dere kan søke om"] : null, coming ? ["pa-vei", "På vei, men ikke vedtatt"] : null].filter(Boolean);
     visit(t.label + " i " + name);
     if (hearings) bodies.push(hearings);
     show(top(name, t.label + " i " + name, whole, kommuner, { code, topic: t.id }, link(at(code), "Alle temaer i " + name), link(at("", t.id), t.label + " i hele landet"), link(caseAt(code), "Sjekk en sak før møtet"), link("kommune/" + enc(code), "Kommunens side")),
@@ -193,7 +200,7 @@ const topicPages = (() => {
         el("p", { class: "soft" }, comparedWith(whole, k, count), " Høyt eller lavt er verken bra eller dårlig i seg selv. ", k.size === 0 ? "I en liten kommune kan noen få personer flytte et tall mye fra år til år. " : "", BY_US, ".")),
       danger,
       out.length ? el("section", { class: "group", id: "skiller" }, el("h2", { class: "small" }, "Dette skiller seg ut"), el("p", { class: "soft" }, "Det mørke feltet er den midterste halvparten av kommunene på samme størrelse. Streken er den midterste kommunen, og prikken er " + name + "."), el("ul", { class: "cards" }, out.map(f => outCard(f, mine[f.id], k.size, code, "h3")))) : null,
-      asks, may, go, money, ideasOf(t, others),
+      asks, may, go, money, coming, ideasOf(t, others),
       have.length ? el("section", { class: "group", id: "tallene" }, el("h2", { class: "small" }, "Alle tallene"), table("Siste år SSB har tall for. Midten er den midterste kommunen på samme størrelse.", [["Tall"], [name, true], ["Midten", true], ["Landet", true], ["Sammenlignet"]],
         have.map(f => { const own1 = mine[f.id]; return [[f.label, el("div", { class: "soft" }, f.unit + ", " + f.year + "." + madeBy(f) + " ", cell(f, code, own1))], plain(own1.value, f), groupOf(f, k.size).median === null || groupOf(f, k.size).median === undefined ? "–" : plain(groupOf(f, k.size).median, f), f.country === null ? "–" : plain(f.country, f),
           [own1.doubtful ? DOUBT : own1.place ? PLACE[own1.place].replace(/^./, c => c.toUpperCase()) : "For få kommuner å sammenligne med", Object.keys(own1.years).length > 1 ? el("details", {}, el("summary", {}, "Se årene"), yearsOf(own1, f)) : null]]; })),
@@ -250,7 +257,7 @@ const topicPages = (() => {
         wide.length ? el("li", {}, el("strong", {}, "Stor forskjell mellom de minste og de største kommunene"), el("ul", {}, wide.slice(0, 3).map(r => el("li", {}, r.f.label + ": " + plain(r.s.median, r.f) + " i den midterste av de minste og " + say(r.b.median, r.f) + " i den midterste av de største.")))) : null), el("p", { class: "soft" }, "Prisene kan ha steget i samme tid; vi har ikke regnet det ut av kronebeløpene. ", BY_US, ".")),
       el("section", { class: "group", id: "spredning" }, el("h2", { class: "small" }, "Landet og kommuner på hver størrelse"), table("Landet er SSBs tall for alle kommunene samlet. De andre kolonnene er den midterste kommunen på hver størrelse.", [["Tall"], ["Landet", true], ...whole.sizes.map(s => [s.replace(/^under/, "Under"), true])],
         t.figures.map(f => [[f.label, el("div", { class: "soft" }, f.unit + ", " + f.year + "." + madeBy(f) + " ", cell(f))], f.country === null ? "–" : plain(f.country, f), ...whole.sizes.map((_, i) => { const m = groupOf(f, i).median; return m === null || m === undefined ? "–" : plain(m, f); })]))),
-      t.id === kommuneStatus.READY_TOPIC ? [el("p", {}, link("farekart", "Se farekartet for hele landet")), kommuneStatus.crises()] : null, decides(t), ways(t), grantsOf(t), ideasOf(t, others),
+      t.id === kommuneStatus.READY_TOPIC ? [el("p", {}, link("farekart", "Se farekartet for hele landet")), kommuneStatus.crises()] : null, decides(t), ways(t), grantsOf(t), aheadOf(t), ideasOf(t, others),
       el("section", { class: "group", id: "kommunene" }, el("h2", { class: "small" }, "Se hver kommune"), el("p", {}, el("label", { for: "fv-tall" }, "Velg tall "), pick), place), lawsOf(t, hearings), caveats(whole.body));
     foot(whole.body, all, ...[hearings].filter(Boolean));
   }

@@ -211,6 +211,7 @@ def write_work_surface(files: Files, k: Kommuner) -> None:
         topics.append({"id": topic["id"], "n": topic["label"], "cov": topic["covers"], "dec": _claims(source, topic["decides"]["claims"]), "mark": topic["decides"]["mark"],
                        "ways": [[*(_claims(source, way[side]) for side in ("what", "for", "against")), way["mark"]] for way in topic["ways"]],
                        "gr": [[g[k] for k in ("title", "publisher", "url", "says", "money", "deadline", "ends_on", "read_on")] for g in topic.get("grants", [])],
+                       "ah": [[g[k] for k in ("title", "publisher", "url", "says", "said_on", "read_again")] for g in topic.get("ahead", [])],
                        "laws": [source.rules[law["id"]] for law in topic["laws"] if law["id"] in source.rules], "f": [f["id"] for f in topic["figures"]],
                        "area": [name for name in FIELDS.get(topic["label"], ()) if name in fields]})
     measures: dict[str, list[Any]] = {}
