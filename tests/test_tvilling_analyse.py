@@ -316,3 +316,11 @@ console.log(JSON.stringify([O.map((o) => o.k).sort(), right, S, fNow.n === n || 
     figs, right, kept, _ = json.loads(done.stdout)
     assert figs == sorted(["stolpef", "delt", "rute", "kakef", "prikkf", "punktf"]), "no year here, so neither columns nor a line"
     assert right and kept == {"y": "Timer", "x": "rad", "by": "", "fig": "spredt"}
+
+
+def test_a_row_is_marked_also_after_a_figure_is_chosen_in_the_menu():
+    """The menu emptied ANA.key after the figure was drawn, and then a press on another row left the first one marked."""
+    assert "if (isAna() && ANA.key) requestAnimationFrame(anaDraw);" in CODE["pyramide.js"]
+    menu = MENU[MENU.index("function anaMenu() {") :]
+    for at in re.finditer(r'ANA\.key = "";', menu):
+        assert re.match(r"\s*(mark\(\);|rail\(\);\s*apply\(\);)", menu[at.end() :]), "the key is emptied only just before the figure is drawn"
