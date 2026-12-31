@@ -872,7 +872,7 @@ async function anaCsv() {
       [],
       ["Det tallene viser (regnet ut av siden)"],
       ...anaSays(n).map((t) => ["", t]),
-      ["Vær varsom med"],
+      ["Mer om tallene"],
       ...anaCare(n).map((t) => ["", t]),
       ["Tomme felt", "Kilden har ikke tallet. Det betyr ikke null."],
     ]),

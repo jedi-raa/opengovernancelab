@@ -1738,6 +1738,7 @@ input[type="checkbox"]:indeterminate::before {
 #cmenu,
 #colp,
 #vwp,
+#anm,
 #shp {
   position: fixed;
   inset: auto;

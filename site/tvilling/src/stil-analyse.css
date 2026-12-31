@@ -60,20 +60,10 @@
   gap: 6px;
   font-size: var(--t2);
 }
-.anb.wide {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
-  gap: 20px;
-  align-items: start;
-}
-.anb figure {
+.anb {
   margin: 0;
   position: relative;
   min-width: 0;
-}
-.anw {
-  font-size: var(--t1);
-  margin: 0 0 8px;
 }
 .anv {
   display: block;
@@ -255,25 +245,34 @@
 #anap span {
   display: block;
 }
-.ant h3 {
-  font-size: var(--t3);
-  font-weight: 600;
-  margin: 0 0 4px;
-}
-.ant ul {
-  margin: 0 0 8px;
-  padding: 0;
-  list-style: none;
-}
-.ant li {
-  padding: 6px 0;
+.ant {
+  margin-top: 10px;
+  padding-top: 8px;
   border-top: 1px solid var(--line);
   font-size: var(--t2);
   line-height: 1.45;
 }
 .ant p {
-  font-size: var(--t1);
-  margin: 0 0 14px;
+  margin: 0 0 4px;
+  max-width: 110ch;
+}
+.ans {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+}
+.ans details[open] {
+  flex-basis: 100%;
+}
+.ant ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  max-width: 110ch;
+}
+.ant summary {
+  cursor: pointer;
+  width: max-content;
+  color: var(--accent);
 }
 .axis {
   margin-bottom: 10px;
@@ -340,9 +339,6 @@
   .swap {
     min-height: 44px;
   }
-  .ant {
-    margin-top: 18px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .anv .pt {
@@ -370,10 +366,7 @@
   body:has(#stage.ana) #ana {
     color-scheme: light;
   }
-  .anb.wide {
-    display: block;
-  }
-  .anb figure {
+  .anb {
     break-inside: avoid;
     margin-bottom: 18px;
   }

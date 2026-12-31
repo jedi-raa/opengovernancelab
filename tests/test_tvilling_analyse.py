@@ -132,5 +132,15 @@ def test_the_part_is_called_analyser_in_both_languages():
 def test_what_the_page_reckons_is_not_called_the_words_of_the_source():
     assert "Den stiplede linjen er vår egen utregning, ikke en prognose fra SSB." in CODE["analyse.js"]
     assert "Den er ikke en feilmargin." in CODE["analyse.js"]
-    assert "betyr ikke at det ene er årsaken til det andre" in CODE["analyse.js"]
-    assert "Regnet ut av siden fra tallene i kildene." in CODE["analyse.js"]
+    # what must be seen without unfolding anything stands in the text or by the colours
+    assert "mellom de to tallene, men figuren viser ikke årsaken" in CODE["analyse.js"]
+    assert "Vår framskriving: åtte av ti utfall ventes i feltet" in CODE["analyse-figur.js"]
+    assert '" ", el("span", { class: "soft" }, "Regnet ut av siden.")' in CODE["analyse.js"]
+
+
+def test_the_figure_has_the_room_and_one_button_holds_all_that_can_be_taken_along():
+    draw = CODE["analyse.js"].split("function anaDraw()", 1)[1].split("function anaTake()", 1)[0]
+    assert "anaTake()," in draw and 'class: "btn"' not in draw, "no button of its own beside the one"
+    take = CODE["analyse.js"].split("function anaTake()", 1)[1].split("function anaWordsIn", 1)[0]
+    assert all(w in take for w in ("share(viewNow()", "anaCsv", "anaPic", "print()"))
+    assert "I små kommuner kan" not in CODE["analyse.js"], "the owner took this warning out on 31 December 2026"
