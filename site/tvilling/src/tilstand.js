@@ -379,6 +379,12 @@ function open(id, clean) {
     }
     if (q0.focus?.length) S.focus = new Set(q0.focus);
   }
+  if (anaGo.to) {
+    const i = anaGo.to === A.id ? A.views.findIndex((v) => v[1] === "ana") : -1;
+    if (i >= 0) S.view = i;
+    anaGo.to = "";
+    vis = []; // the rows of the surface one came from have none of the columns of this one
+  }
   carry();
   if (lands && was) Object.assign(S, { loop: !!was.loop, speed: was.speed || 1 });
   const ids = !clean && was?.ticked ? new Set(A.rows.map((r) => r.id)) : null;
@@ -450,6 +456,7 @@ function open(id, clean) {
     ease2.clear();
     narrow();
   }
+  if (isAna() && A.id !== "kommune") rail(); // the axes are chosen from the rows, which are first there now
   autoplay.go = 0;
   if (!open.shared) autoplay();
   open.shared = 0;

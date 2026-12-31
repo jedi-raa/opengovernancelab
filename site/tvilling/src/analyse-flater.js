@@ -427,8 +427,33 @@ function anaToggle() {
   rail();
   apply();
   wake();
-  $(isAna() ? "anab" : "anao").focus();
+  $("sub").querySelector('[aria-pressed="true"]')?.focus();
 }
+/* Which surfaces under a point of the menu have an analysis, for the row under the tab. The one the reader is on is always among them. */
+const anaIn = (nav) => {
+  const has = (id) => id === "kommune" || (!!ANAF[id] && (id !== "forbedring" || hasJourney())),
+    L = (NAV.find((n) => n[0] === nav)?.[1] || []).filter((id) => has(id) && !IMPS.includes(id)),
+    more = nav === "Lovverk" ? ["feil"] : [], // the improvements belong to all of them, and are analysed from «Forbedre»
+    here = partOf(A.id);
+  L.sort((a, b) => (b === "kommune") - (a === "kommune"));
+  return !L.length ? [] : [...new Set([...L, ...more, ...(has(here) ? [here] : [])])];
+};
+/* To the analysis of a surface, this one or another. The menu stays where it is, also for the errors and the improvements, which belong to several. */
+function anaGo(id) {
+  if (id === A.id || (id === partOf(A.id) && fOf2())) return isAna() || anaToggle();
+  if (IMPS.includes(id)) {
+    if (!IMPS.includes(partOf(A.id))) impGo.from = A.id;
+    impHome(navN());
+  }
+  anaGo.to = id;
+  location.hash = id;
+}
+/* The tab: the analysis of the surface one is on, or the first one there is. Kommune has one of its own, which comes first. */
+const anaTab = () => {
+  const L = anaIn(navN()),
+    here = partOf(A.id);
+  anaGo(navN() !== "Kommune" && L.includes(here) ? here : L[0]);
+};
 /* ---- The axes, in the left bar ---- */
 function fRail() {
   const n = fNow(),

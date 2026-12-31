@@ -229,11 +229,23 @@ def test_one_year_ahead_does_not_open_as_one_column():
     assert "S.x : one ? one.id :" in CODE["analyse-flater.js"]
 
 
-def test_the_way_in_to_analyser_stands_at_left():
-    """The owner did not find it beside the pictures at right (31 December). It stands over the heading at left, where Kommune has its tab."""
-    page = (SRC / "page.html").read_text("utf-8")
-    rail = page[page.index('<aside id="rail"') : page.index("</aside>")]
-    assert rail.index('id="qs"') < rail.index('id="anasw"') < rail.index('id="ttl"')
-    assert page.count('id="anasw"') == 1 and 'id="anab"' not in page
-    time = (SRC / "tidslinje.js").read_text("utf-8")
-    assert '["anao", "eye", "Oversikt", "Se bildet"]' in time and '["anab", "chart", "Analyser",' in time
+def test_analyser_is_a_tab_at_left():
+    """The owner did not find it beside the pictures at right, and asked for it in the row of tabs, as on Kommune (31 December)."""
+    page, tabs = (SRC / "page.html").read_text("utf-8"), (SRC / "flere-valg.js").read_text("utf-8")
+    assert 'id="anab"' not in page and "anab" not in (SRC / "tidslinje.js").read_text("utf-8")
+    assert tabs.index('["Analyser", "chart"]') < tabs.index('["Forbedre", "up"]')
+    assert 'tab = AN.length > 0 && !L.includes("kommune")' in tabs, "Kommune has it among its surfaces, and gets no second one"
+
+
+def test_the_row_under_the_tab_holds_the_surfaces_that_have_an_analysis():
+    code = CODE["analyse-flater.js"]
+    code = code[code.index("const anaIn = ") : code.index("/* To the analysis of a surface")]
+    done = run_node("""
+const NAV = [["Lovverk", ["lover", "forenkling", "forbedring", "feil", "prototyper", "lovlab"]], ["Kommune", ["krav", "kommune"]], ["Borgerreisen", ["borgerreisen"]], ["SIM Norge", ["simnorge"]]];
+const ANAF = { lover: 1, forenkling: 1, feil: 1, forbedring: 1, krav: 1, borgerreisen: 1 }, IMPS = ["forbedring", "feil", "prototyper", "lovlab"], hasJourney = () => true, partOf = (x) => x;
+let A = { id: "lover" };
+""" + code + """
+const at = (nav, id) => ((A = { id }), anaIn(nav));
+console.log(JSON.stringify([at("Lovverk", "lover"), at("Lovverk", "lovlab"), at("Lovverk", "forbedring"), at("Kommune", "krav"), at("Borgerreisen", "borgerreisen"), at("SIM Norge", "simnorge")]));""")
+    assert done.returncode == 0, done.stderr[-500:]
+    assert json.loads(done.stdout) == [["lover", "forenkling", "feil"], ["lover", "forenkling", "feil"], ["lover", "forenkling", "feil", "forbedring"], ["kommune", "krav"], ["borgerreisen"], []]

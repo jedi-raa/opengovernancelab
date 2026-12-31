@@ -486,20 +486,6 @@ function mark() {
     $("vb").replaceChildren(thumb(tk), "Visualisering");
   }
   $("vb").setAttribute("aria-label", "Visualisering: " + vn[0]);
-  // The way in to the analysis stands at left, where Kommune has it as a tab. Beside the pictures at right it was not found.
-  $("anasw").hidden = !A.views.some((v) => v[1] === "ana") || A.id === "kommune";
-  if (!$("anasw").firstChild)
-    $("anasw").append(
-      ...[
-        ["anao", "eye", "Oversikt", "Se bildet"],
-        ["anab", "chart", "Analyser", "Velg akser, og få en rapport"],
-      ].map(([id, i, w, title]) => el("button", { type: "button", id, title, onclick: () => isAna() !== (id === "anab") && anaToggle() }, ico(i, 16), w)),
-    );
-  // Statens krav stands beside a tab that is called Analyser, for the kommuner, so here it says what is analysed
-  $("anasw").className = A.id === "krav" ? "krav" : "";
-  $("anab").lastChild.data = A.id === "krav" ? "Analyser krav" : "Analyser";
-  $("anab").setAttribute("aria-pressed", isAna());
-  $("anao").setAttribute("aria-pressed", !isAna());
   const vk = A.id + S.view;
   if ($("vp").dataset.k !== vk) {
     $("vp").dataset.k = vk;
