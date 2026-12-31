@@ -153,7 +153,7 @@ async function changesView() {
       link("changed-sections", "Se paragrafene samlet, med skjemaene som hviler på dem"), ". ", link("kommende-endringer/alle", "Se det som er vedtatt, men ennå ikke gjelder"), "."),
     feeds.length ? el("p", {}, el("strong", {}, "Følg med: "), "listen finnes som feed (Atom) du kan abonnere på i et feed-program: ",
       feeds.map((f, i) => [i ? " · " : "", el("a", { href: f, type: "application/atom+xml" }, feedWords[f] || f)]),
-      ". Feeden oppdateres når et nytt bygg legges ut, og sier ikke hva en endring gikk ut på.") : null,
+      ". Feeden oppdateres når et nytt bygg legges ut, og sier ikke hva en endring gikk ut på. Endringer som er vedtatt, men ennå ikke gjelder, er ikke med i feeden.") : null,
     wrap, caveats(body));
   foot(body);
 }
