@@ -10,22 +10,22 @@ Object.assign(THUMB, {
 });
 /* The first axes that give each figure that does not suit the ones now, changed as little as possible. S and the reckoning are put back as they were. */
 function fOthers(n) {
-  const was = { y: S.y, x: S.x, by: S.by, fig: S.fig },
+  const was = { y: S.y, x: S.x, by: S.by, sz: S.sz, fig: S.fig },
     kept = [fNow.vis, fNow.k, fNow.sel, fNow.n],
     left = new Set(Object.keys(ANAFFIG).filter((k) => !n.figs.includes(k) && (!/^(soyler|linjef)$/.test(k) || n.XL.some((c) => c.as)))), // without a year or a month no search for them
     out = [],
     xNow = n.xm?.id || n.cat?.id || "rad",
     uniq = (L, ok) => [...new Set(L)].filter((v) => ok.some((c) => c.id === v)),
-    bys = ["", ...new Set([n.by?.id, ...n.F.by.map((h) => n.XL.find((c) => c.h === h && !c.as)?.id)].filter(Boolean))];
+    bys = ["", ...new Set([(n.by || n.pb)?.id, ...n.F.by.slice(0, 2).map((h) => n.XL.find((c) => c.h === h && !c.as)?.id)].filter(Boolean))];
   for (const y of uniq([n.ym.id, ...n.F.try.map((t) => t[1]), ...n.YL.map((c) => c.id)], n.YL))
     for (const x of uniq([xNow, ...n.F.try.map((t) => t[2]), ...n.XL.map((c) => c.id), "rad", ...n.YL.map((c) => c.id)], [...n.XL, ...n.YL, { id: "rad" }]))
       for (const by of bys) {
         if (!left.size) break;
-        Object.assign(S, { y, x, by, fig: "" });
+        Object.assign(S, { y, x, by, sz: "", fig: "" });
         const m = fNow();
         // An axis that does not go with the other is changed by the reckoning, and then it is no answer
-        if ((m.xm?.id || m.cat?.id || "rad") !== x || (m.by?.id || "") !== by || m.has.length < 2 || (m.G && m.G.length < 2)) continue;
-        for (const k of m.figs) if (left.delete(k)) out.push({ k, t: fTitle(m), go: { y, x, by } });
+        if ((m.xm?.id || m.cat?.id || "rad") !== x || ((m.by || m.pb)?.id || "") !== by || m.has.length < 2 || (m.G && m.G.length < 2)) continue;
+        for (const k of m.figs) if (left.delete(k)) out.push({ k, t: fTitle(m), go: { y, x, by, sz: "" } });
       }
   Object.assign(S, was);
   [fNow.vis, fNow.k, fNow.sel, fNow.n] = kept;

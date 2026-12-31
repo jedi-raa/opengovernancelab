@@ -81,7 +81,7 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/link_status.json      the parts of that list, each with its number of links, size and checksum (issue #1056)
     data/links_noted.json      those of them the portal says something of, dead or without a clear answer; the page reads this one
     data/section_kostra_indicators.json  figures from SSB's KOSTRA beside the section each bears on (unreviewed ties), whole and per kommune
-    data/kommune_spending.json  what each kommune spent on each KOSTRA function a service names (SSB), and its residents
+    data/kommune_spending.json  what each kommune spent on each KOSTRA function a service names (SSB), and its residents; administration stands beside them
     data/service_areas.json    service areas linked to sections (unreviewed), with users and cost per area and per kommune
     data/hearings.json         the hearings of Stortinget's committees and the ministries' newest consultations
     data/past_year_changes.json  what changed in the last twelve months, rule by rule, and where each change came from
