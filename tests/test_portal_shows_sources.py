@@ -36,6 +36,7 @@ NOT_NAMED = {
         "state_demand": ("act_year", "act_url", "words_stand", "falls_on", "force_from", "label_nb", "money_says", "money_quote", "money_source", "money_url", "objection_nb",),
         "state_grant_change": ("source_title",),
     }.items() for name in names},
+    **{("state_grant_change_tie", name): "in data/state_demands.json, for whoever checks a tie; the page shows the law, the section and why (issue #1269)" for name in ("demand_ids", "named_nb", "words_stand")},
     **{(f"simplification_{table}", name): "shown on the new surfaces under /tvilling/ (Lovverk, Forenkle); this test reads only site/portal"
        for table, name in (("finding", "section_ids"), ("finding", "guards"), ("finding", "lane"), ("sign", "lane"), ("rule_proposal", "lane"))},
     ("simplification_finding", "method_version"): "which version of the program found it, for machines",

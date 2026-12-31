@@ -92,6 +92,7 @@ PLACES: dict[tuple[str, str], tuple[str, ...]] = {
     ("simulator.json", "/floor[]"): NOT_COPIED,
     ("simulator.json", "/plans[]"): ("six.json sim.plans",),
     ("state_demands.json", "/demands[]"): ("krav.json d",),
+    ("state_demands.json", "/grant_changes[]/tie"): ("krav.json g.r",),   # what a model tied each change in the general grant to (issue #1269)
     ("state_budget.json", "/income[]/note"): NOT_COPIED,
     ("state_budget.json", "/receivers[]"): ("data.json money.out",),
     ("state_budget.json", "/receivers_by"): ("data.json money.aout",),
