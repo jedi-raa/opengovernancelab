@@ -87,8 +87,9 @@ def test_a_change_is_worked_out_from_the_act(does, new, passes):
 
 
 @pytest.mark.parametrize("line, number, out", [
-    ("§ 5 oppheves.", "5", True), ("§§ 2-4 og 2-5 oppheves.", "2-5", True), ("§§ 2-4, 2-5 a og 2-7 oppheves.", "2-5 a", True), ("I kapittel 2 oppheves § 5.", "5", True),
-    ("§ 5 oppheves.", "6", False), ("§§ 2-4 og 2-5 oppheves.", "2-6", False), ("§ 5 annet ledd oppheves.", "5", False), ("§ 5 skal lyde:", "5", False)])
+    ("§ 5 oppheves.", "5", True), ("§§ 2-4 og 2-5 oppheves.", "2-5", True), ("§§ 2-4, 2-5 a og 2-7 oppheves.", "2-5 a", True), ("I kapittel 2 oppheves § 5.", "5", True), ("§ 5 utgår.", "5", True),
+    ("§ 5 oppheves.", "6", False), ("§§ 2-4 og 2-5 oppheves.", "2-6", False), ("§ 5 annet ledd oppheves.", "5", False), ("§ 5 skal lyde:", "5", False),
+    ("§ 5.", "5", False)])   # a number alone, with no word that takes it out
 def test_a_line_takes_out_the_sections_it_names_and_no_other(line, number, out):
     assert _takes_out(line, number) is out
 
@@ -97,6 +98,34 @@ def test_only_the_lines_about_the_law_are_read():
     other = "I lov 2. februar 2002 nr. 2 om annet gjøres følgende endringer:"
     lines = ["Innledning", other, "§ 1 oppheves.", LAW_LINE, "§ 1 skal lyde:", other, "§ 2 oppheves."]
     assert about(lines, L) == [LAW_LINE, "§ 1 skal lyde:"]
+
+
+@pytest.mark.parametrize("next_law", [
+    "I lov 2. februar 2002 nr. 2 om annet skal § 1 lyde:",                       # begins as a line that names a law
+    "Fra samme tidspunkt gjøres følgende endringer i lov 2. februar 2002 nr. 2:"])   # names the law further out
+def test_each_way_of_naming_another_law_ends_the_part_about_this_one(next_law):
+    assert about([LAW_LINE, "§ 1 oppheves.", next_law, "§ 2 oppheves."], L) == [LAW_LINE, "§ 1 oppheves."]
+
+
+def test_changes_with_no_law_named_stay_in_the_part_about_this_one():
+    lines = [LAW_LINE, "I § 1 gjøres følgende endringer:", "§ 1 annet ledd oppheves."]
+    assert about(lines, L) == lines
+
+
+@pytest.mark.parametrize("end", [
+    "Lov 2. februar 2002 nr. 2 om annet.",                  # a line that names a law
+    "Det gjøres følgende endringer i annet regelverk:",     # changes elsewhere
+    "Kapittel 3 oppheves.",                                 # an order about something that is no section
+    "Vedlegget skal lyde:",                                 # another order that gives words
+    "§ 2. Tilsyn"])                                         # the heading of another section
+def test_the_words_under_a_rule_stop_where_the_act_turns_to_something_else(end):
+    (rule,) = rules(["§ 1 skal lyde:", "Kommunen gir hjelp.", end, "Staten betaler."], "1")
+    assert rule.gives == ["Kommunen gir hjelp."]
+
+
+def test_a_rule_keeps_its_own_heading_and_puts_a_letter_on_one_line_only():
+    (rule,) = rules(["§ 1 skal lyde:", "§ 1. Formål", "a)", "hjelp,", "råd."], "1")
+    assert rule.gives == ["§ 1. Formål", "a) hjelp,", "råd."]
 
 
 def test_a_rule_has_the_words_under_it_and_ends_at_the_next_order():
@@ -113,10 +142,16 @@ def test_what_stands_still_stands_in_the_same_order():
     assert after("Staten betaler.\nKommunen gir hjelp.\nFylket fører tilsyn.\nKongen gir forskrift.") is None
 
 
-@pytest.mark.parametrize("next_line, whole", [("§ 2. Tilsyn", True), ("II", True), ("§ 3 oppheves.", True), (None, True), ("Staten betaler for det.", False)])
+@pytest.mark.parametrize("next_line, whole", [("§ 2. Tilsyn", True), ("II", True), ("§ 3 oppheves.", True), ("Nåværende § 2 blir § 3.", True), ("Lov 2. februar 2002 nr. 2 om annet.", True),
+    ("Det gjøres følgende endringer i annet regelverk:", True), (None, True), ("Staten betaler for det.", False)])
 def test_a_section_printed_whole_ends_where_the_act_goes_on_to_something_else(next_line, whole):
     lines = ["§ 1 skal lyde:", "§ 1. Formål", "Kommunen gir hjelp.", *([next_line] if next_line else [])]
     assert _printed_whole(lines, row(SECOND, "2010-07-01", ("Formål", "Kommunen gir hjelp."))) is whole
+
+
+def test_a_section_printed_only_in_part_is_not_printed_whole():
+    lines = ["§ 1 skal lyde:", "§ 1. Formål", "Kommunen gir hjelp.", "§ 2. Tilsyn"]
+    assert not _printed_whole(lines, row(SECOND, "2010-07-01", ("Formål", "Kommunen gir hjelp.\nStaten betaler.")))
 
 
 def test_a_section_an_ai_found_a_fault_in_is_held_back():

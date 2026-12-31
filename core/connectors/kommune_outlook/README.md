@@ -16,8 +16,8 @@ python -m kommune_outlook dsb --out data/derived/outlook   # one source
 | `folkehelse` | Eight figures on public health from Helsedirektoratet's statistics bank, run by FHI: up to five periods per kommune, and the country's figure beside | 16 |
 | `meetings` | Coming political meetings, and titles from the newest agenda of the kommunestyre or formannskap, from 59 kommuner's own sites (issue #822). Written in a shape of its own (`type` `kommune_meetings`). A strict filter leaves out every title that could point to a person or a property | robots.txt, the page and two to four lists per kommune, 8 sites at a time and one question at a time to each, at most once a day |
 
-A source with `KEPT_DAYS` keeps its answer in the folder `OGL_KEPT_DIR` names (Netlify's build cache in the nightly build) and is asked again only when that answer is older, or when the code that reads it has changed. If it then cannot be read, the kept answer is used with its own date. Without the folder it is asked every time.
+Every source keeps its answer in the folder `OGL_KEPT_DIR` names. When the source cannot be read, the kept answer is used with its own date, unless the code that reads it has changed. A source with `KEPT_DAYS` is not asked again before the kept answer is older than that. Without the folder it is asked every time.
 
-A source that cannot be read and has no kept answer, or whose answer is not in the shape it had, leaves no file. Exit code 1 says that at least one is missing; the others are written.
+A source that cannot be read and has no kept answer, or whose answer is not in the shape it had, leaves no file. Exit code 1 says that at least one is missing; the others are written, also when an answer broke off half way.
 
 To add a source: a module with `read() -> common.Found`, its name in `SOURCES`, a test with a small cut of the real answer, and a line here and in the contract.

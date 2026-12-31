@@ -888,6 +888,7 @@ function mini() {
   g2.fill();
 }
 function detail() {
+  if (isAna() && ANA.key) requestAnimationFrame(anaDraw); // what is pressed or let go is shown in the figure too, and the figure fits beside the details
   if ((A.id === "min" || A.alt) && sel && !osel) return;
   $("db").replaceChildren(
     ...(osel
@@ -1103,7 +1104,7 @@ function viewNow(only) {
   } else o.f = 1;
   if (A.id === "min" && minAt) o.k = minAt.split(",");
   // A report names the kommuner that stand out in it, so that the receiver sees the same ones (analyse.js)
-  if (!only && isAna()) {
+  if (!only && isAna() && A.id === "kommune") {
     const L = anaNow().hi.map((r) => r.id);
     if (L.length) o.s.hl = L;
     o.s.th = qOf().id;
@@ -1466,16 +1467,18 @@ function shareMenu() {
     n = gone ? vis.length : tabRows().length;
   p.replaceChildren(
     isAna()
-      ? b("link", "Del rapporten", "Y-aksen, X-aksen, året, figuren og kommunene som er uthevet", () => share(viewNow(), anaTitle(), anaWords(), null))
+      ? b("link", "Del rapporten", A.id === "kommune" ? "Y-aksen, X-aksen, året, figuren og kommunene som er uthevet" : "Y-aksen, X-aksen, fargene, figuren og filtrene", () => share(viewNow(), anaTitle(), anaWords(), null))
       : b("link", "Del visningen", "Filtre, kolonner, bilde og periode", () => share(viewNow(), "", filterW(gone), n)),
     b("filter", "Del bare filtrene", "Mottakeren beholder sine egne kolonner", () => share(viewNow(1), "", filterW(gone), S.only === "checked" ? null : n)),
-    gone
-      ? el(
-          "p",
-          { class: "soft pad" },
-          "Det du valgte i bildet («" + PK.w + "») følger ikke med lenken. Mottakeren ser alle " + nf(vis.length) + " radene som passer med filtrene.",
-        )
-      : null,
+    ...(gone
+      ? [
+          el(
+            "p",
+            { class: "soft pad" },
+            "Det du valgte i bildet («" + PK.w + "») følger ikke med lenken. Mottakeren ser alle " + nf(vis.length) + " radene som passer med filtrene.",
+          ),
+        ]
+      : []),
     el("p", { class: "soft pad" }, "Lenken blir kopiert. Lim den inn i Teams, Slack eller en e-post."),
   );
 }

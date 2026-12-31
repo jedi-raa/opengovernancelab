@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import http.client
 import importlib
 import json
 import os
@@ -22,7 +23,8 @@ from . import common
 
 # Each is a module here with read() -> common.Found. One whose answer is of another shape has its own document() too.
 SOURCES = ("dsb", "climate", "hazard", "supply", "folkehelse", "meetings")
-FAULTS = (common.SourceError, OSError, KeyError, TypeError, ValueError, IndexError, AttributeError)
+# An answer that breaks off half way is an HTTPException and not an OSError: left out here, one such answer ended the run and took every source after it along.
+FAULTS = (common.SourceError, http.client.HTTPException, OSError, KeyError, TypeError, ValueError, IndexError, AttributeError)
 
 
 def rules(source: str) -> str:
@@ -53,13 +55,13 @@ def _write(path: Path, content: dict) -> None:
 
 
 def run(source: str, out: Path, retrieved_at: str | None = None) -> dict:
-    """Read one source and write its file. A source with ``KEPT_DAYS`` is asked again only when what the folder OGL_KEPT_DIR holds is older
-    than that. When it then cannot be read, what is held is used: ``retrieved_at`` is always the day the figures were fetched."""
+    """Read one source and write its file. What was read is kept in the folder OGL_KEPT_DIR, and used when the source cannot be read:
+    ``retrieved_at`` is always the day the figures were fetched. A source with ``KEPT_DAYS`` is not asked again before what is held is older than that."""
     module, now = importlib.import_module(f".{source}", __package__), datetime.now(timezone.utc)
     path = out / f"outlook_{source}.json"
     path.unlink(missing_ok=True)  # an earlier run's answer is never taken for this one's
-    days, folder = getattr(module, "KEPT_DAYS", None), os.environ.get("OGL_KEPT_DIR")
-    store = Path(folder) / "kommune_outlook" / path.name if days and folder else None
+    days, folder = getattr(module, "KEPT_DAYS", 0), os.environ.get("OGL_KEPT_DIR")
+    store = Path(folder) / "kommune_outlook" / path.name if folder else None
     held = kept(store, source)
     if held and timedelta(0) <= now - _at(held) < timedelta(days=days):
         print(f"[outlook] {source}: not asked, the figures fetched {held['retrieved_at'][:10]} are used")

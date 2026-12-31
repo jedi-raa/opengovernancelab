@@ -256,10 +256,9 @@ const pageOf = p => p.page || sourcePage(p.source);   // a view can name the pag
 // "tabell 12367, 12364" in SSB's own line: each number opens its table in Statistikkbanken.
 const withTables = text => /^Kilde: Statistisk sentralbyrå/.test(text) ? text.split(/\b(\d{5})\b/).map((part, i) => i % 2 ? outside("https://www.ssb.no/statbank/table/" + part, part) : part) : [text];
 // The day SSB's figures were read (issue #547). A build can use figures from an earlier day when SSB does not answer, so it is always said.
-const figuresRead = provenance => {
-  const days = [...new Set(provenance.filter(p => p.source === "ssb-kostra" && p.retrieved_at).map(p => p.retrieved_at.slice(0, 10)))].sort().map(day);
-  return days.length ? "Tall hentet fra SSB " + days.join(" og ") + "." : null;
-};
+// `ssbDays` is the day or days alone, in words ("30.12.2026"), and empty when the answer does not say: the workbench puts it beside each figure (issue #1012).
+const ssbDays = provenance => [...new Set((provenance || []).filter(p => p.source === "ssb-kostra" && p.retrieved_at).map(p => p.retrieved_at.slice(0, 10)))].sort().map(day).join(" og ");
+const figuresRead = provenance => ssbDays(provenance) ? "Tall hentet fra SSB " + ssbDays(provenance) + "." : null;
 // The sources of the view, under its heading, each with the way to it. The footer has them again with their licences.
 function openableSources(provenance) {
   const pages = [...new Map(provenance.map(pageOf).filter(Boolean).map(page => [page[1] + page[2], page])).values()];
@@ -356,7 +355,10 @@ function dataTable(caption, columns, rows, options) {
   function draw() {
     const needle = text.trim().toLowerCase();
     seen = o.keep ? rows.filter(o.keep) : rows;
-    if (needle) seen = seen.filter(r => columns.some(c => String(c.value(r) === null || c.value(r) === undefined ? "" : c.value(r)).toLowerCase().includes(needle)));
+    // `also` (words.js, formWords) reads the text with a list of everyday words too. A row the list alone gives is shown, and the line under the field says so.
+    const has = (r, words) => columns.some(c => String(c.value(r) === null || c.value(r) === undefined ? "" : c.value(r)).toLowerCase().includes(words)), also = needle && o.also ? o.also(needle) : null;
+    const byList = also ? seen.filter(r => !has(r, needle) && has(r, also.text)).length : 0;
+    if (needle) seen = seen.filter(r => has(r, needle) || (also && has(r, also.text)));
     if (sort !== null) {
       const c = columns[sort];
       seen = [...seen].sort((a, b) => { const x = c.value(a), y = c.value(b);   // a row without the value comes last, whichever way the column is ordered
@@ -369,7 +371,7 @@ function dataTable(caption, columns, rows, options) {
       el(i ? "td" : "th", { scope: i ? null : "row", class: c.number ? "num" : null, "data-head": i ? c.head : null }, c.cell ? c.cell(r) : c.number ? said(c.value(r) === null || c.value(r) === undefined ? null : number(c.value(r))) : said(c.value(r)))))));
     body.setAttribute("data-rows", seen.length);   // all of them, also those on other pages of the table: the short note counts from it
     if (!seen.length) body.append(el("tr", {}, el("td", { colspan: columns.length }, o.empty || "Ingen rader passer.")));
-    count.replaceChildren(number(seen.length) + " av " + number(o.of === undefined ? rows.length : o.of) + " rader");   // "of" is the whole list when the rows given are already a part of it
+    count.replaceChildren(number(seen.length) + " av " + number(o.of === undefined ? rows.length : o.of) + " rader", ...(byList ? [". " + o.alsoSaid(also)] : []));   // "of" is the whole list when the rows given are already a part of it
     pager.replaceChildren(...(pages > 1 ? [el("button", { type: "button", disabled: page === 0 ? "" : null, onclick: () => { page--; draw(); } }, "Forrige"),
       " Side " + (page + 1) + " av " + pages + " ", el("button", { type: "button", disabled: page >= pages - 1 ? "" : null, onclick: () => { page++; draw(); } }, "Neste")] : []));
   }
