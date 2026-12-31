@@ -594,6 +594,7 @@ One line per table, route or export, so that pull requests that add one touch di
     `hours` (all hours worked, in millions: the groups added up) and `fte` (all årsverk in Norway, in thousands: the simulator's `work_years`), both from SSB table 09174 and keyed by that year;
     the picture «Arbeidet» turns hours into årsverk with them, and where either is missing neither is written and the picture is not offered (issue #1316).
     `org.json` has the public bodies and their part in each rule and service, and with a pack SSB's group for each kommune (`kg`), the groups' names (`kn`) and which version of the groups it is (`kv`, null without a pack).
+    In `data.json`, `pay` has for each law the sums AI's ties give and then the ties themselves, `[side, chapter, chapter title, posts, before, now, why, model, written on]` in millions of kroner, the largest first, with the tie's own `why`; and a group of income in `money.in` has as its fourth item the group's `note`, `[text, links, model, written on, budget year]`, or null (issue #1309).
     `budsjett.json` has the budget lines behind each group. In `win.json` each source of a service (`tj[].src`) is `[title, address, kind]`, the kind being `service_type_source.source`.
     The window of a service calls only a page of kind `own_page` or `tilskudd_no` the service's own page;
     a list of many services, such as Regel-IDE's, gets no button of its own, and the button then opens the service in the portal (issue #1324).

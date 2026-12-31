@@ -700,7 +700,7 @@ SAID = {
     "roller.js": 4,
     "samme-tid.js": 3,
     "tilstand.js": 1,
-    "trykk.js": 2,
+    "trykk.js": 3,  # and the box of the budget posts tied to a law (issue #1309)
     "vindu-innhold.js": 7,
     "vindu-ramme.js": 2,
 }
