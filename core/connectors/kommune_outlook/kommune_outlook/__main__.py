@@ -22,7 +22,7 @@ from pathlib import Path
 from . import common
 
 # Each is a module here with read() -> common.Found. One whose answer is of another shape has its own document() too.
-SOURCES = ("dsb", "climate", "hazard", "folkehelse", "meetings")
+SOURCES = ("dsb", "climate", "hazard", "supply", "folkehelse", "meetings")
 # An answer that breaks off half way is an HTTPException and not an OSError: left out here, one such answer ended the run and took every source after it along.
 FAULTS = (common.SourceError, http.client.HTTPException, OSError, KeyError, TypeError, ValueError, IndexError, AttributeError)
 
