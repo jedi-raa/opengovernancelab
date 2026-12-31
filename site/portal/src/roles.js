@@ -69,13 +69,15 @@ const rolePage = (() => {
     const first = box.querySelector(".ki-top > :last-child details");   // the first decision stands open, so that a reader sees at once that there are alternatives with something for and against each. The column before it holds the claims, with the ground under each
     if (first) first.open = true;
   }
+  // The choice of a kommune and a topic is code of its own, which comes when this page is opened (topics.js, issue #1072).
+  const chooser = box => fetchPart("council").then(() => topicPages.chooseHere(box), () => box.replaceChildren(notFetched("temaene", () => chooser(box))));
   // The two parts of the page, filled when the answers are there. The kommuneleder has none: the kommune's page does the same with the kommune's own figures.
   function parts(role) {
     if (!READY[role]) return null;
     const waits = () => el("div", {}, el("p", { class: "soft", role: "status" }, "Henter …")), top = waits(), under = waits();
     under.setAttribute("data-own-sources", "");   // the list names its own sources, so foot() puts no line of the build's sources under the heading, over a challenge that rests on others
     const choose = role === "folkevalgt" ? el("div", {}) : null;   // the member of a kommunestyre starts by choosing a kommune, a topic or both (topics.js)
-    return { nodes: [choose, top, under].filter(Boolean), done: Promise.all([choose ? topicPages.chooseHere(choose) : null, said(role, top), ready(role, under)]) };
+    return { nodes: [choose, top, under].filter(Boolean), done: Promise.all([choose ? chooser(choose) : null, said(role, top), ready(role, under)]) };
   }
   return { parts };
 })();
