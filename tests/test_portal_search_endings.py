@@ -8,11 +8,11 @@ from __future__ import annotations
 
 import json
 import re
-import subprocess
 from pathlib import Path
 
 import pytest
 
+from node_script import run_node
 from test_rundskriv_comments_portal import needs_node
 
 SRC = Path(__file__).resolve().parents[1] / "site" / "portal" / "src"
@@ -20,7 +20,7 @@ FRONT, WAYS = ((SRC / name).read_text("utf-8") for name in ("front.js", "workben
 
 
 def run(code: str):
-    return json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True, timeout=60).stdout)
+    return json.loads(run_node(code, check=True, timeout=60).stdout)
 
 
 @needs_node
