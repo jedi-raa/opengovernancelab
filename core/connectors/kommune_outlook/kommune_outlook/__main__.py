@@ -22,7 +22,7 @@ from pathlib import Path
 from . import common
 
 # Each is a module here with read() -> common.Found. One whose answer is of another shape has its own document() too.
-SOURCES = ("dsb", "climate", "hazard", "damage", "supply", "folkehelse", "meetings")
+SOURCES = ("dsb", "climate", "hazard", "damage", "supply", "folkehelse", "meetings", "grants")
 # An answer that breaks off half way is an HTTPException and not an OSError: left out here, one such answer ended the run and took every source after it along.
 FAULTS = (common.SourceError, http.client.HTTPException, OSError, KeyError, TypeError, ValueError, IndexError, AttributeError)
 
@@ -95,7 +95,7 @@ def main(argv: list[str] | None = None) -> int:
     for source in SOURCES if "all" in args.source else args.source:
         try:
             found = run(source, args.out)
-            print(f"[outlook] {source}: {len(found['measures'])} measures, {len(found['rows'])} rows, {len({r['region_code'] for r in found['rows']})} kommuner")
+            print(f"[outlook] {source}: {len(found['measures'])} measures, {len(found['rows'])} rows, {len({r['region_code'] for r in found['rows'] if 'region_code' in r})} kommuner")
         except FAULTS as error:
             missed += 1
             print(f"[outlook] {source} could not be read: {type(error).__name__}: {error}")   # the build's log keeps the lines that start like this

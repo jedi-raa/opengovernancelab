@@ -100,6 +100,7 @@ PLACES: dict[tuple[str, str], tuple[str, ...]] = {
     ("topics.json", "/topics[]/decides"): ("km.json t.dec",),
     ("topics.json", "/topics[]/figures[]/ask/high"): ("km.json f.h",),
     ("topics.json", "/topics[]/figures[]/ask/low"): ("km.json f.l",),
+    ("topics.json", "/topics[]/grants[]"): ("km.json t.gr",),   # which schemes stand under a topic; the words are the publisher's (issue #636)
     ("topics.json", "/topics[]/ways[]"): ("km.json t.ways",),
     ("twin_time.json", "/budgets/receivers_by"): ("data.json money.aout",),
 }
