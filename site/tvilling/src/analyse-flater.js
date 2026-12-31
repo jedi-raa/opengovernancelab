@@ -7,8 +7,21 @@
    by: what the colours can show, the most telling first. A number the surface has can give the colours too, in levels: «#» and its name.
    try: [the question, y, x, {ask: which of the four things one wonders about (FASK), by: the colours, sz: the size of the dots, kinds: what the surface is narrowed to (null: all), span: the period,
    look: the part the question is about, fig: another figure than the first, next: what to look into with the answer}]. The questions after the answer are there to be thought about: the page does not answer them. */
-const LAWSRC = ["Lovdata", "https://lovdata.no/"],
-  FORMSRC = ["Oppgaveregisteret", "https://data.brreg.no/oppgaveregisteret/"],
+/* Each source names the file, table or address the figures are read from, never a front page (issue #1556). The laws and regulations are Lovdata's two open packs.
+   srcBy: the source of one column, put first when the figure shows it; with «alone» the surface's own sources are left out, since every row shown comes from it.
+   A «note» stands after the sources, where a figure is the page's own reckoning or the source has a limit one must know. */
+const LAWSRC = [
+    ["Lovdata, gjeldende-lover.tar.bz2", "https://api.lovdata.no/v1/publicData/get/gjeldende-lover.tar.bz2"],
+    ["Lovdata, gjeldende-sentrale-forskrifter.tar.bz2", "https://api.lovdata.no/v1/publicData/get/gjeldende-sentrale-forskrifter.tar.bz2"],
+  ],
+  FORMSRC = ["Oppgaveregisteret, skjema", "https://data.brreg.no/oppgaveregisteret/api/skjema"],
+  KRRSRC = ["Kommunalt rapporteringsregister, rapporteringsplikter", "https://data.brreg.no/kommunalt-rapporteringsregister/api/rapporteringsplikter"],
+  KOMFORM = {
+    src: [["Regel-IDE, kommunetjenester", "https://finnuro.github.io/regel-ide/kommunetjenester/"]],
+    note: "Skjemaene er de Regel-IDE har funnet på kommunenes egne nettsider. Et skjema bak innlogging blir ikke funnet, så en kommune uten funnet skjema kan likevel ha ett.",
+  },
+  SSBROW = (where) => ({ src: [["SSB, PxWebApi", "https://data.ssb.no/api/pxwebapi/v2/tables"]], note: "Hvilken SSB-tabell hvert antall kommer fra, står " + where + "." }),
+  ADMKR = { note: "Kronene per yrke er regnet ut av siden: lønnskostnaden i staten og i kommunene er delt på yrkene etter årsverk og gjennomsnittslønn i SSBs tall." },
   LAST10 = () => [num(+iso(Y10).slice(0, 4) + 1 + "-01-01"), TODAY], // whole years, and this one so far,
   AHEAD = () => [TODAY, A.max],
   RULES = ["Lov", "Forskrift"],
@@ -48,7 +61,7 @@ const LAWSRC = ["Lovdata", "https://lovdata.no/"],
         ["Hvilke regler bør ses på før de endres likevel?", "@rydd", "@kommer", { ask: "valg", by: "Type", kinds: null, next: "Kan feilen rettes i den samme endringen, så det blir én runde og ikke to?" }],
         ["Hvilke lover har mye å rydde og bærer mye?", "@rydd", "Tjenester", { ask: "valg", by: "@kommer", kinds: ["Lov"], next: "Hva vinner folk på at akkurat denne loven blir enklere?" }],
       ],
-      src: [LAWSRC],
+      src: LAWSRC,
     },
     lovendringer: {
       one: "endring",
@@ -83,7 +96,7 @@ const LAWSRC = ["Lovdata", "https://lovdata.no/"],
         ["Hvilke endringer bør kommunene se på først?", "n", "Departement", { ask: "valg", by: "@plikt", kinds: RULES, span: AHEAD, look: "20 eller flere", next: "Hvem i kommunen eier hver av disse endringene?" }],
         ["Hvilke endringer berører mest?", "n", "@bygger", { ask: "valg", by: "@naar", kinds: RULES, span: AHEAD, next: "Hvilke tjenester og skjemaer må endres samtidig?" }],
       ],
-      src: [["Norsk Lovtidend", "https://lovdata.no/register/lovtidend"], ["EUR-Lex", "https://eur-lex.europa.eu/"], ["Stortinget", "https://data.stortinget.no/"]],
+      src: [...LAWSRC, ["EUR-Lex, Cellar", "https://publications.europa.eu/webapi/rdf/sparql"], ["Stortinget, data", "https://data.stortinget.no/eksport"]],
       time: 1,
     },
     feil: {
@@ -101,7 +114,7 @@ const LAWSRC = ["Lovdata", "https://lovdata.no/"],
         ["Hvilke mulige feil kan ramme mest?", "Bygger på regelen", "rad", { ask: "valg", by: "Slags feil", kinds: null, next: "Hva skjer hvis vi ikke retter den?" }],
         ["Hva er klart til å rettes?", "n", "Departement", { ask: "valg", by: "Har ny tekst", kinds: null, look: "Ja", next: "Hvem kan si om den nye teksten er riktig?" }],
       ],
-      src: [LAWSRC],
+      src: LAWSRC,
     },
     tjenester: {
       one: "tjeneste",
@@ -136,13 +149,14 @@ const LAWSRC = ["Lovdata", "https://lovdata.no/"],
         ["Hvilke områder har flest tjenester?", "n", "Område", { ask: "na", by: "Hvem gir den", kinds: null, next: "Kunne noen av dem vært én tjeneste for den som trenger hjelp?" }],
         ["Hvilke tjenester får nye regler 1. januar?", "n", "Område", { ask: "fram", by: "@nyttar", kinds: null, look: "Ja", next: "Er skjemaer, brev og nettsider oppdatert?" }],
         ["Hvem merker at reglene endres?", "n", "@hvem", { ask: "fram", by: "@kommer", kinds: null, look: "Innen et halvt år", next: "Hva blir annerledes for den som skal søke?" }],
-        ["Hvor mangler det skjema på nett?", "n", "Område", { ask: "prob", by: "@skjema", kinds: ["Kommune", "Kommune og fylke"], look: "Ingen funnet", next: "Hvordan søker folk om dette i dag?" }],
+        ["Hvor har vi ikke funnet skjema på nett?", "n", "Område", { ask: "prob", by: "@skjema", kinds: ["Kommune", "Kommune og fylke"], look: "Ingen funnet", next: "Hvordan søker folk om dette i dag?" }],
         ["Hvor er det uklart hvem man klager til?", "n", "Område", { ask: "prob", by: "@klage", kinds: null, look: "Ikke funnet", next: "Står det i vedtaket folk får?" }],
         ["Endres reglene bak noen tjenester ofte?", "@ti", "Område", { ask: "prob", by: "Hvem gir den", kinds: null, next: "Er det endringene som gjør tjenesten vanskelig å gi likt?" }],
         ["Hvilke tjenester har flest kommuner skjema for?", "Kommuner med skjema", "rad", { ask: "valg", by: "Område", kinds: null, next: "Hva kan de som ikke har skjemaet, gjenbruke fra dem som har?" }],
         ["Hvor kan enklere regler hjelpe mest?", "@enkel", "Kommuner med skjema", { ask: "valg", by: "@kommer", kinds: null, next: "Hvilken regel er i veien for en enklere tjeneste?" }],
       ],
-      src: [LAWSRC],
+      src: LAWSRC,
+      srcBy: { "Kommuner med skjema": KOMFORM, "@skjema": KOMFORM },
     },
     skjemaer: {
       one: "skjema",
@@ -175,7 +189,7 @@ const LAWSRC = ["Lovdata", "https://lovdata.no/"],
         ["Hvilke områder har få løsninger?", "n", "Område", { ask: "prob", by: "Type løsning", kinds: ["Statens løsninger", "Nasjonale fellesløsninger", "Fra KS", "Systemer i kommunene", "Åpen kode", "Prototyper"], next: "Løser hver kommune dette alene i dag?" }],
         ["Hvilke systemer brukes av flest?", "Kommuner", "rad", { ask: "valg", by: "Type løsning", kinds: null, next: "Hva skjer hvis leverandøren øker prisen eller slutter?" }],
       ],
-      src: [FORMSRC, ["Altinn", "https://platform.altinn.no/resourceregistry/api/v1/resource/resourcelist"], ["Felles datakatalog", "https://data.norge.no/"]],
+      src: [FORMSRC, ["Altinn", "https://platform.altinn.no/resourceregistry/api/v1/resource/resourcelist"], ["Felles datakatalog, tjenester", "https://data.norge.no/nb/services"]],
     },
     departement: {
       one: "departement",
@@ -218,7 +232,8 @@ const LAWSRC = ["Lovdata", "https://lovdata.no/"],
         ["Hvem kan spare bedriftene for mest tid?", "@deptimer", "Skjemaer", { ask: "valg", by: "@retning", next: "Hvilke skjemaer spør om det samme?" }],
         ["Hvem har mest å forenkle?", "@depenkel", "Ord i reglene", { ask: "valg", by: "@retning", sz: "Årsverk", next: "Hvilket departement kan gå foran og vise de andre?" }],
       ],
-      src: [["Stortinget", "https://www.stortinget.no/no/Saker-og-publikasjoner/"], ["SSB tabell 12623", "https://www.ssb.no/statbank/table/12623"], LAWSRC],
+      src: [["Stortinget", "https://www.stortinget.no/no/Saker-og-publikasjoner/"], ["SSB tabell 12623", "https://www.ssb.no/statbank/table/12623"], ...LAWSRC],
+      srcBy: { "@deptimer": { src: [FORMSRC] } },
     },
     krav: {
       one: "krav",
@@ -253,7 +268,9 @@ const LAWSRC = ["Lovdata", "https://lovdata.no/"],
         ["Hva slags arbeid gir de nye kravene?", "n", "Hva slags arbeid", { ask: "valg", by: "Arbeid", kinds: ["Endret krav"], next: "Hva kan gjøres likt for flere krav på én gang?" }],
         ["Hvilke rapporter tar mest tid?", "Minutter per rapport", "rad", { ask: "valg", by: "Hvem ber om det", kinds: ["Rapportering"], next: "Kan tallene hentes rett fra systemet i stedet?" }],
       ],
-      src: [LAWSRC, ["regjeringen.no", "https://www.regjeringen.no/"]],
+      src: [...LAWSRC, ["regjeringen.no, rundskriv", "https://www.regjeringen.no/no/dokument/lover_regler/rundskriv/id1762/"]],
+      // The reports and their minutes are the register's, not the laws': a figure of them names it alone
+      srcBy: { "Minutter per rapport": { src: [KRRSRC], alone: 1 }, "Ganger i året": { src: [KRRSRC], alone: 1 } },
     },
     forenkling: {
       one: "mulig forenkling",
@@ -284,7 +301,7 @@ const LAWSRC = ["Lovdata", "https://lovdata.no/"],
         ["Hvilke skjemaer tar mest tid?", "Timer i året", "rad", { ask: "valg", by: "@bygger", kinds: null, next: "Hvilke spørsmål kan strykes?" }],
         ["Hvor kan vi begynne uten stor risiko?", "n", "Departement", { ask: "valg", by: "@bygger", kinds: ["Rydd bort"], look: "Ingenting", next: "Er vi sikre på at ingen bruker regelen lenger?" }],
       ],
-      src: [LAWSRC, FORMSRC],
+      src: [...LAWSRC, FORMSRC],
     },
     borgerreisen: {
       one: "livshendelse",
@@ -317,7 +334,14 @@ const LAWSRC = ["Lovdata", "https://lovdata.no/"],
         ["Hva tar mest tid til sammen?", "Timer i året", "rad", { ask: "valg", by: "Tema", next: "Hva kunne folk brukt den tiden til?" }],
         ["Er det mange som må gjennom det tyngste?", "Byrde for én", "I året, siste tall", { ask: "valg", by: "Livsfase", sz: "Timer i året", next: "Hjelper vi flest, eller dem som har det tyngst, først?" }],
       ],
-      src: [["SSB", "https://www.ssb.no/statbank"], ["Digdir", "https://www.digdir.no/handlingsplanen/prioriterte-livshendelser/2594"]],
+      src: [["Digdir", "https://www.digdir.no/handlingsplanen/prioriterte-livshendelser/2594"]],
+      srcBy: {
+        "I året, siste tall": SSBROW("i kolonnen «Kilde og år» i tabellen under"),
+        "Byrde i året": SSBROW("i kolonnen «Kilde og år» i tabellen under"),
+        "Timer i året": { ...SSBROW("i kolonnen «Kilde og år» i tabellen under"), src: [SSBROW().src[0], FORMSRC] },
+        "Om 30 år": { src: [["SSB tabell 14740", "https://www.ssb.no/statbank/table/14740"]] },
+        "Lite fornøyd med livet": { src: [["SSB, negative livshendelser", "https://www.ssb.no/sosiale-forhold-og-kriminalitet/levekar/artikler/negative-livshendelser--hvem-rammes-mest"]] },
+      },
     },
     administrasjon: {
       one: "yrke",
@@ -342,6 +366,9 @@ const LAWSRC = ["Lovdata", "https://lovdata.no/"],
         ["Har staten og kommunene de samme yrkene?", "I staten, milliarder", "I kommuner og fylker, milliarder", { ask: "valg", by: "Gruppe", next: "Hva kunne de gjort sammen?" }],
       ],
       src: [["SSB tabell 11418", "https://www.ssb.no/statbank/table/11418"], ["SSB tabell 09174", "https://www.ssb.no/statbank/table/09174"]],
+      srcBy: { "Milliarder kroner": ADMKR, "@lonn": ADMKR, "@vekst": ADMKR, "I staten, milliarder": ADMKR, "I kommuner og fylker, milliarder": ADMKR },
+      // The figures are of one year, as the surface reads them: the year on the time line, the last whole one and no later than the data goes (flater.js, yOf)
+      yr: () => ((Y, t) => Math.max(Y[0], Math.min(Y.at(-1), t)))([...new Set(A.rows.flatMap((r) => Object.keys(r.years || {})))].map(Number).sort((a, b) => a - b), +iso(S.t).slice(0, 4) - (iso(S.t).endsWith("12-31") ? 0 : 1)),
     },
     forbedring: {
       one: "forbedring",
@@ -363,7 +390,8 @@ const LAWSRC = ["Lovdata", "https://lovdata.no/"],
         ["Hvilke gjelder flest folk?", "Antall i året", "rad", { ask: "valg", by: "Modenhet", kinds: null, next: "Hva kan prøves ut allerede i år?" }],
         ["Hvilke retter opp mest på én gang?", "Feil", "rad", { ask: "valg", by: "Modenhet", kinds: null, next: "Hvem må si om forslaget er riktig?" }],
       ],
-      src: [LAWSRC, ["SSB", "https://www.ssb.no/statbank"]],
+      src: [...LAWSRC],
+      srcBy: { "Antall i året": SSBROW("på siden om hver livshendelse under «Borgerreisen»"), "Steg i året": SSBROW("på siden om hver livshendelse under «Borgerreisen»") },
     },
   },
   /* The page of one ministry: its budget, rules, services and forms */
@@ -388,7 +416,7 @@ const LAWSRC = ["Lovdata", "https://lovdata.no/"],
       ["Når ble reglene sist endret?", "n", "Sist endret", { ask: "prob", by: "Type", kinds: null, next: "Er de eldste reglene fortsatt i bruk?" }],
       ["Hvilke regler har mest å rydde i?", "@rydd", "rad", { ask: "valg", by: "@bygger", kinds: null, next: "Hvilken regel hjelper det mest å begynne med?" }],
     ],
-    src: [["Stortinget", "https://www.stortinget.no/no/Saker-og-publikasjoner/"], LAWSRC],
+    src: [["Stortinget", "https://www.stortinget.no/no/Saker-og-publikasjoner/"], ...LAWSRC],
   },
   ANAMON = ["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"],
   FMANY = "Flere grupper",
@@ -570,6 +598,8 @@ const fv = (v, c) => (v == null ? "ikke tall" : nf(v, c.how === "n" || Math.abs(
     (n.R.length < n.all ? nf(n.R.length) + " av " + fCount(n.all, n.F) : fCount(n.all, n.F)) +
     (fKinds().length ? ". Valgt: " + listW(fKinds().map(asShown).map(lower1)) : "") +
     (n.F.time ? ". Fra " + say(S.from) + " til " + say(fEnd()) : "") +
+    // A surface of one year says which, unless the figure shows only a change between years, which says its own (issue #1556)
+    (n.F.yr && [n.ym, n.xm, n.sz].some((c) => c && c.h !== "@vekst") ? ". Tallene er for " + n.F.yr() : "") +
     (n.pick ? ". Uthevet: " + rowN(n.pick) + (n.cat && n.x !== "tall" && n.ym.how !== "med" ? ", som er én av dem i «" + ((g2) => (g2?.old ? "Før " + g2.old : (g2?.name ?? "")))(n.G.find((g2) => g2.R.includes(n.pick))) + "»" : "") : sel && n.R.includes(sel) ? ". " + rowN(sel) + " har ikke tall her" : "") +
     // Where many rows cannot be placed, that is said over the figure and not only among the details
     (n.R.length - n.has.length > n.R.length / 5 ? ". Bare " + nf(n.has.length) + " er med i figuren. Resten vet vi ikke nok om" : "") +
@@ -815,6 +845,12 @@ function fCare(n) {
   L.push(asShown(A.src));
   return L;
 }
+/* The sources of this figure: those of the columns it shows first, then the surface's own, each once; and what one must know of them (issue #1556) */
+function fSrcOf(n) {
+  const P = [n.ym, n.xm || n.cat, fHueW(n), n.sz].map((c) => c && n.F.srcBy?.[c.h]).filter(Boolean),
+    L = [...P.flatMap((p) => p.src || []), ...(P.some((p) => p.alone) ? [] : n.F.src)];
+  return { src: L.filter((x, i) => L.findIndex((z) => z[1] === x[1]) === i), notes: [...new Set(P.map((p) => p.note).filter(Boolean))] };
+}
 /* The words under the figure, with the mark of AI where AI has made or sorted what is counted */
 function fWordsIn(n) {
   const T = fSays(n),
@@ -832,7 +868,14 @@ function fWordsIn(n) {
       el(
         "div",
         { class: "ans" },
-        el("span", { class: "soft" }, n.F.src.length > 1 ? "Kilder: " : "Kilde: ", n.F.src.flatMap((x, i, L) => [i ? (i === L.length - 1 ? " og " : ", ") : "", out(x[1], x[0])])),
+        ((o) =>
+          el(
+            "span",
+            { class: "soft" },
+            o.src.length > 1 ? "Kilder: " : "Kilde: ",
+            o.src.flatMap((x, i, L) => [i ? (i === L.length - 1 ? " og " : ", ") : "", out(x[1], x[0])]),
+            o.notes.length ? ". " + o.notes.join(" ") : "",
+          ))(fSrcOf(n)),
         el("details", { open: open ? "" : null }, el("summary", {}, "Mer om tallene"), el("ul", {}, [...T.slice(2), ...fCare(n)].map((t) => el("li", {}, t)))),
       ),
     ].filter(Boolean),

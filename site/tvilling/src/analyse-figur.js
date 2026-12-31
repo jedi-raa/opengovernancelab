@@ -924,7 +924,7 @@ async function anaCsv() {
       ["Rapporten på nett", url],
       ["Lastet ned", say(num(new Date().toISOString().slice(0, 10)))],
       ["Kildene ble lest", readOn(A.src).replace(/^Hentet /, "")],
-      ...(n.fl ? n.F.src.map((x) => ["Kilde", ...x]) : [n.Y, n.X].filter(Boolean).map((x) => ["Kilde for " + lower1(shortN(x)), x.src[0], x.src[1], x.note])),
+      ...(n.fl ? [...fSrcOf(n).src.map((x) => ["Kilde", ...x]), ...fSrcOf(n).notes.map((t) => ["Om kildene", t])] : [n.Y, n.X].filter(Boolean).map((x) => ["Kilde for " + lower1(shortN(x)), x.src[0], x.src[1], x.note])),
       ...(n.fl && A.mark ? [["Laget av KI", A.mark[1], kiWords(...A.mark.slice(2, 4))]] : []),
       [],
       ["Det tallene viser (regnet ut av siden)"],
@@ -956,7 +956,7 @@ function anaPic() {
     e.removeAttribute("class");
   });
   const words = [...$("anak").querySelectorAll(".lk")].map((e) => e.textContent).join(" · "),
-    foot = [words, "Kilde: " + [...new Set((n.fl ? n.F.src : [n.Y, n.X].filter(Boolean).map((x) => x.src)).map((x) => x[0]))].join(" og ") + ". Forvaltningstvilling, " + HOMEURL.replace(/^https?:\/\//, "") + "#" + A.id, n.fl && A.mark ? A.mark[0] + ". " + kiWords(...A.mark.slice(2, 4)) + "." : ""].filter(Boolean),
+    foot = [words, "Kilde: " + [...new Set((n.fl ? fSrcOf(n).src : [n.Y, n.X].filter(Boolean).map((x) => x.src)).map((x) => x[0]))].join(" og ") + ". Forvaltningstvilling, " + HOMEURL.replace(/^https?:\/\//, "") + "#" + A.id, n.fl && A.mark ? A.mark[0] + ". " + kiWords(...A.mark.slice(2, 4)) + "." : ""].filter(Boolean),
     t = (x, y, s, px, b) => sv("text", { x, y, style: "fill:" + ink + ";font-size:" + px + "px;font-weight:" + (b ? 600 : 400) }, cutW(s, (w * 12) / px)),
     all = sv(
       "svg",
