@@ -955,7 +955,7 @@ def test_the_section_bench_gives_the_day_ssbs_figures_were_fetched_where_the_ans
     known, unknown = section_report(dates, areas=areas, spread=spread, read="30.12.2026"), section_report(dates, areas=areas, spread=spread)
     assert len(known) == 3 and set(known) == {"Tall for 2025. Hentet fra SSB 30.12.2026"}
     assert len(unknown) == 3 and set(unknown) == {"Tall for 2025. Vi vet ikke hvilken dag tallet ble hentet"}
-    assert "read: ssbDays(areas && areas.provenance)" in PAGE
+    assert "read: ssbDays(areas && areas.provenance)" in (ROOT / "site/portal/src/workbench_section.js").read_text("utf-8")
 
 
 @needs_node
