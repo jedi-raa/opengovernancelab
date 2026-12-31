@@ -106,8 +106,9 @@ YEARS = {
         'ganger på sykehus. KI har koblet lovene til tjenestene."',
     },
     "krav.js": {
-        # the acts are read from this year on (docs/contract), the day AI wrote the rows, and the editions of the ministry's table that could not be fetched
+        # the acts are read from this year on (docs/contract), the days AI wrote the rows and the ties of the grant changes, and the editions of the ministry's table that could not be fetched
         '"30. desember 2026"',
+        '"31. desember 2026"',
         '"Krav i lov, forskrift og rundskriv, rapportering til staten, og det som er endret siden 2024."',
         '"Tabellen viser alle krav Stortinget har endret siden 2024, de nyeste først. Trykk på en stolpe i bildet for å se kravene bak den."',
         '"Tabellene for 2025 og 2026 er ikke med, fordi vi ikke har fått hentet dem."',
@@ -609,7 +610,7 @@ def test_the_marks_get_their_models_and_dates_from_the_data():
     read, years, surfaces = (start.index(what) for what in ('[WHEN, MIXED] = madeBy("data.json services", WHEN, MIXED);', "[QS, GMAP, ASET, ASRT].forEach(fillYears);", "U = surfaces()"))
     assert start.index("ABOUT = await aboutFile; if (ABOUT?.law_read_to) setToday(ABOUT.law_read_to);") < read < years < surfaces, "the day, the marks and the years are there before the first surface"
     asked = {part for path in SRC.glob("*.js") for part in re.findall(r'madeBy\( ?"([^"]+)"', _code(path.name))}
-    assert asked == {"data.json services", "six.json feil", "six.json lab.laws", "six.json sim.assumptions", "six.json sol", "win.json tj.app", "win.json tj.bb", "lag-kabel.json links", "kom.json duty", "data.json occupations", "krav.json ", "forenkling.json proposals", "forenkling.json signs"}
+    assert asked == {"data.json services", "six.json feil", "six.json lab.laws", "six.json sim.assumptions", "six.json sol", "win.json tj.app", "win.json tj.bb", "lag-kabel.json links", "kom.json duty", "data.json occupations", "krav.json ", "krav.json g.r", "forenkling.json proposals", "forenkling.json signs"}
     if not shutil.which("node"):
         pytest.skip("no node")
     source = (SRC / "forslag.js").read_text("utf-8")
@@ -681,7 +682,7 @@ def test_a_file_that_did_not_come_is_said():
 # How many times each part says in words, where it stands, that AI made something. One that goes is a mark that is lost.
 SAID = {
     "analyse-flater.js": 1,   # over every report of what AI made, linked or sorted
-    "krav.js": 3,
+    "krav.js": 4,
     "forbedring-sak.js": 1,
     "detaljer.js": 3,
     "flere-bilder.js": 5,
