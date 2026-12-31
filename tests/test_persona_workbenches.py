@@ -977,7 +977,7 @@ def test_two_laws_with_one_name_are_told_apart_by_their_date_and_whether_they_ar
     """QA on PR #566: «forvaltningsloven § 28» gave two rows a reader could not tell apart."""
     code = (ROOT / "site" / "portal" / "src" / "workbench_ways.js").read_text("utf-8")
     row = code[code.index("Flere paragrafer passer"):]
-    assert "madeOn(s), inForceTag(s.document_in_force_state" in row[:row.index("Vi fant ikke paragrafen")]
+    assert "madeOn(s), inForceTag(s.document_in_force_state" in row[:row.index(": said)")]
 
 
 # --- the workbench for an adviser at Stortinget, on the plain functions --------------------------------------------------
