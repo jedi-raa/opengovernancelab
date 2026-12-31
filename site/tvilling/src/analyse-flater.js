@@ -6,7 +6,7 @@
    A name that begins with «@» is worked out from more than one source (analyse-variabler.js).
    by: what the colours can show, the most telling first. A number the surface has can give the colours too, in levels: «#» and its name.
    try: [the question, y, x, {ask: which of the four things one wonders about (FASK), by: the colours, sz: the size of the dots, kinds: what the surface is narrowed to (null: all), span: the period,
-   look: the part the question is about, fig: another figure than the first, next: what to look into with the answer}]. The questions after the answer are there to be thought about: the page does not answer them. */
+   look: the part the question is about, few: the question is about the smallest groups, fig: another figure than the first, next: what to look into with the answer}]. The questions after the answer are there to be thought about: the page does not answer them. */
 const LAWSRC = ["Lovdata", "https://lovdata.no/"],
   FORMSRC = ["Oppgaveregisteret", "https://data.brreg.no/oppgaveregisteret/"],
   LAST10 = () => [num(+iso(Y10).slice(0, 4) + 1 + "-01-01"), TODAY], // whole years, and this one so far,
@@ -172,7 +172,7 @@ const LAWSRC = ["Lovdata", "https://lovdata.no/"],
         ["Hva slags løsninger finnes?", "n", "Type løsning", { ask: "na", by: "Status", kinds: null, next: "Vet kommunene om dem?" }],
         ["Hvem har laget flest?", "n", "Hvem står bak", { ask: "na", by: "Type løsning", kinds: null, next: "Kan andre bruke det de har laget?" }],
         ["Hva er i bruk, og hva er bare prøvd ut?", "n", "Status", { ask: "fram", by: "Type løsning", kinds: null, next: "Hva skal til for å gå fra prøve til bruk?" }],
-        ["Hvilke områder har få løsninger?", "n", "Område", { ask: "prob", by: "Type løsning", kinds: ["Statens løsninger", "Nasjonale fellesløsninger", "Fra KS", "Systemer i kommunene", "Åpen kode", "Prototyper"], next: "Løser hver kommune dette alene i dag?" }],
+        ["Hvilke områder har få løsninger?", "n", "Område", { ask: "prob", few: 1, by: "Type løsning", kinds: ["Statens løsninger", "Nasjonale fellesløsninger", "Fra KS", "Systemer i kommunene", "Åpen kode", "Prototyper"], next: "Løser hver kommune dette alene i dag?" }],
         ["Hvilke systemer brukes av flest?", "Kommuner", "rad", { ask: "valg", by: "Type løsning", kinds: null, next: "Hva skjer hvis leverandøren øker prisen eller slutter?" }],
       ],
       src: [FORMSRC, ["Altinn", "https://platform.altinn.no/resourceregistry/api/v1/resource/resourcelist"], ["Felles datakatalog", "https://data.norge.no/"]],
@@ -507,6 +507,7 @@ function fNow() {
     n.PL = [...(!n.look ? L : n.hue.ord && L.at(-1) === n.look ? L.reverse() : [n.look, ...L.filter((l) => l !== n.look)]), ...g];
   }
   if (n.pb) n.dots = fHues(n.pb, x !== "rad"); // bars in rank have room for the colours of bars
+  n.few = !!F.try.find((t) => t[1] === y.id && t[2] === xid && (t[3].by || "") === (by?.id || "") && t[3].few);
   if (cat) n.G = fGroups(n);
   n.sum = y.how === "med" ? null : add(n.has.map(y.val));
   n.figs = fFigs({ x, how: y.how, by: !!by, g: n.G?.length || 0, neg: !!cat?.many || (y.how !== "n" && n.has.some((r) => y.val(r) < 0)), n: n.has.length });
@@ -549,7 +550,9 @@ function fGroups(n) {
     at = (g2) => (o ? add(g2.R.map((r) => +o.v(r) || 0)) / g2.n : 0);
   if (cat.L) return L.sort((a, b) => kl(a) - kl(b));
   if (n.look && !cat.ord) return L.sort((a, b) => b.p.get(n.look) - a.p.get(n.look) || b.v - a.v);
-  return cat.ord ? L.sort((a, b) => (o ? at(a) - at(b) : String(a.k).localeCompare(String(b.k), "nb"))) : L.sort((a, b) => b.v - a.v || b.n - a.n);
+  if (cat.ord) return L.sort((a, b) => (o ? at(a) - at(b) : String(a.k).localeCompare(String(b.k), "nb")));
+  // A question about the fewest has the smallest first, so that they are the ones shown when the many groups at the end are one (issue #1556)
+  return n.few ? L.sort((a, b) => a.v - b.v || a.n - b.n) : L.sort((a, b) => b.v - a.v || b.n - a.n);
 }
 const fv = (v, c) => (v == null ? "ikke tall" : nf(v, c.how === "n" || Math.abs(v) >= 100 ? 0 : v % 1 ? (Math.abs(v) < 1 ? 2 : 1) : 0) + (c.unit === "%" ? " %" : c.unit ? " " + c.unit : "")),
   fU = (c) => c.name + (c.unit ? " (" + c.unit + ")" : ""),
@@ -572,7 +575,12 @@ const fv = (v, c) => (v == null ? "ikke tall" : nf(v, c.how === "n" || Math.abs(
     (n.F.time ? ". Fra " + say(S.from) + " til " + say(fEnd()) : "") +
     (n.pick ? ". Uthevet: " + rowN(n.pick) + (n.cat && n.x !== "tall" && n.ym.how !== "med" ? ", som er én av dem i «" + ((g2) => (g2?.old ? "Før " + g2.old : (g2?.name ?? "")))(n.G.find((g2) => g2.R.includes(n.pick))) + "»" : "") : sel && n.R.includes(sel) ? ". " + rowN(sel) + " har ikke tall her" : "") +
     // Where many rows cannot be placed, that is said over the figure and not only among the details
-    (n.R.length - n.has.length > n.R.length / 5 ? ". Bare " + nf(n.has.length) + " er med i figuren. Resten vet vi ikke nok om" : "") +
+    (n.R.length - n.has.length > n.R.length / 5
+      ? ". Bare " + nf(n.has.length) + " er med i figuren. Resten vet vi ikke nok om"
+      : // fewer left out are named too, where the figure gives shares: they are of those in it (issue #1556)
+        n.has.length < n.R.length && n.ym.how !== "med"
+        ? ". " + nf(n.has.length) + " er med i figuren, og prosentene er av dem. " + nf(n.R.length - n.has.length) + " kan ikke plasseres"
+        : "") +
     ".",
   fWords2 = (n) =>
     [
@@ -736,10 +744,20 @@ const fThumb = (n, y, x) => {
     c = n.XL.find((z) => z.id === x);
   return x === "rad" ? "bars" : !c ? "scatter" : c.as ? "cols" : Y.how === "med" ? "swarm" : "bars";
 };
+/* The services of the state and those of the kommuner have each their own list of areas, so one field can stand twice under two names, as «Helse og sykdom» and «Helse og omsorg».
+   No source says which are the same, so they are not joined; where a figure of the areas has both lists, the answer says the order may change (issue #1556). */
+function fSplitW(n) {
+  if (!n.cat || n.x === "tid" || !((A.id === "tjenester" && n.cat.h === "Område") || (A.id === "krav" && n.cat.h === "@tema"))) return "";
+  const M = (fSplitW.m ||= (DATA.services || []).reduce((m, s) => m.set(s[1], (m.get(s[1]) || 0) | (s[2] === "stat" ? 1 : 2)), new Map())),
+    on = new Set(n.G.filter((g2) => g2.v).map((g2) => M.get(g2.k)));
+  return on.has(1) && on.has(2) ? "Statens og kommunenes tjenester har hver sin liste over områder, så det samme feltet kan stå to ganger med ulike navn. Rekkefølgen kan bli en annen om de slås sammen." : "";
+}
 /* ---- The words of the report, worked out by the page from the rows ---- */
 function fSays(n) {
   const { ym: y, F, has, G } = n,
     pc = (v) => nf((v / n.sum) * 100, (v / n.sum) * 100 < 1 ? 1 : 0) + " prosent",
+    // The shares are of what is in the figure; where some rows are not, «alt» would be read as all the line counts (issue #1556)
+    alt = has.length < n.R.length ? (y.how === "n" ? " av de " + nf(has.length) + " i figuren" : " av alt i figuren") : " av alt",
     L = [];
   if (!has.length) return ["Ingen rader i dette utvalget har tallene som trengs."];
   if (n.x === "tall") {
@@ -758,7 +776,7 @@ function fSays(n) {
     const T = [...has].sort((a, b) => y.val(b) - y.val(a)),
       m = midOf(has.map(y.val));
     L.push("Høyest er " + rowN(T[0]) + ", med " + fv(y.val(T[0]), y) + (T[1] ? ". Så følger " + rowN(T[1]) + " med " + fv(y.val(T[1]), y) : "") + ".");
-    if (y.how === "sum" && n.sum > 0 && T.length > 10 && y.val(T.at(-1)) >= 0) L.push("De ti høyeste har til sammen " + pc(add(T.slice(0, 10).map(y.val))) + " av alt.");
+    if (y.how === "sum" && n.sum > 0 && T.length > 10 && y.val(T.at(-1)) >= 0) L.push("De ti høyeste har til sammen " + pc(add(T.slice(0, 10).map(y.val))) + alt + ".");
     if (T.length > 3) L.push("Den midterste har " + fv(m.q2, y) + ", og den laveste har " + fv(m.lo, y) + ".");
   } else if (y.how === "med") {
     const T = [...G].filter((g2) => g2.n).sort((a, b) => b.v - a.v);
@@ -777,12 +795,19 @@ function fSays(n) {
       L.push("Til sammen er det " + fv(all, { ...y, unit: "" }) + " av " + fv(n.sum, y) + ", eller " + pc(all) + ".");
     }
     if (n.x === "tid") {
-      L.push("Høyest er " + T[0].name + ": " + fv(T[0].v, y) + ", eller " + pc(T[0].v) + " av alt.");
+      L.push("Høyest er " + T[0].name + ": " + fv(T[0].v, y) + ", eller " + pc(T[0].v) + alt + ".");
       const old = G.find((g2) => g2.old);
       if (old) L.push("Søylen «Før» er årene før " + old.old + " samlet: " + fv(old.v, y) + ".");
     } else if (T.length === 1) L.push("Alt ligger i «" + T[0].name + "»: " + fv(T[0].v, y) + ".");
-    else {
-      L.push("Størst er «" + T[0].name + "»: " + fv(T[0].v, y) + ", eller " + pc(T[0].v) + " av alt. Så følger «" + T[1].name + "» med " + pc(T[1].v) + ".");
+    else if (n.few) {
+      // The question is about the fewest, so the answer names them first; the largest comes after
+      const S2 = [...T].reverse(),
+        one = S2.filter((g2) => g2.v === 1).length;
+      L.push("Færrest har «" + S2[0].name + "» med " + fv(S2[0].v, y) + ", og «" + S2[1].name + "» med " + fv(S2[1].v, y) + ".");
+      if (y.how === "n" && one > 1) L.push(nf(one) + " av " + nf(T.length) + " har bare én.");
+      L.push("Størst er «" + T[0].name + "»: " + fv(T[0].v, y) + ", eller " + pc(T[0].v) + alt + ".");
+    } else {
+      L.push("Størst er «" + T[0].name + "»: " + fv(T[0].v, y) + ", eller " + pc(T[0].v) + alt + ". Så følger «" + T[1].name + "» med " + pc(T[1].v) + ".");
       if (T.length > 6 && !n.cat.many) L.push("De tre største har til sammen " + pc(T[0].v + T[1].v + T[2].v) + ".");
     }
     if (n.by && n.sum && !n.look) {
@@ -790,6 +815,8 @@ function fSays(n) {
       if (P[0]) L.push("Fordelt på " + lower1(n.by.name) + " er «" + asShown(P[0]) + "» størst, med " + pc(P[1]) + ".");
     }
   }
+  const sp = fSplitW(n);
+  if (sp) L.splice(Math.min(1, L.length), 0, sp);
   return L;
 }
 function fCare(n) {
