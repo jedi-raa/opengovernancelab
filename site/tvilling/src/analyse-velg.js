@@ -35,11 +35,11 @@ function fOthers(n) {
 function kOthers(n) {
   const left = new Set(Object.keys(ANAFIG).filter((k) => !n.figs.includes(k))),
     out = [],
-    T = [...(qOf().tries || []), ...QS.kommune.flatMap((q) => q.tries || [])],
+    T = [...kTries(), ...QS.kommune.flatMap(kTries)],
     has = (y, x) => {
       const Y = measOf(y),
         X = measOf(x);
-      return Y && y !== x && (X ? !X.mix && X.level === Y.level : !(Y.level === "b" && x === "str") && !(x === "tid" && Y.years.length < 2));
+      return Y && y !== x && (X ? !X.mix && X.level === Y.level : !(Y.level === "b" && ANAGRP.includes(x) && x !== "fylke") && !(x === "robek" && !rbOn()) && !(x === "tid" && Y.years.length < 2));
     },
     words = ANAX.map((a) => a[0]).filter((x) => x !== "sted"),
     pairs2 = [...[...words, ...T.map((t) => t[2])].map((x) => [A.m, x]), ...T.map((t) => [t[1], t[2]]), ...KS.meas.filter((m) => m.mix).flatMap((m) => words.map((x) => [m.id, x]))];

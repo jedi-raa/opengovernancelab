@@ -886,6 +886,7 @@ function fLegend(n) {
     size = n.sz ? el("span", { class: "lk soft" }, "Jo større prikk, jo høyere tall for " + lower1(n.sz.name)) : null;
   if (n.by && n.fig !== "rute") return all(n.hue, n.by, n.hue.rest || n.G.some((g2) => g2.p.get("") > 0));
   if (n.fig === "rute") return [el("span", { class: "lk soft" }, "Jo sterkere farge, jo høyere tall. Tallet står i hver rute.")];
+  if (!n.fl) return all(n.dots, n.pb, n.dots.rest || n.G.some((r) => !n.dots.col.has(n.pb.val(r))));
   const tone = n.pb && fHueW(n) ? all(n.dots, n.pb, n.dots.rest || n.has.some((r) => !n.dots.col.has(n.pb.val(r)))) : null;
   if (n.fig === "punktf") return [...(tone || [k("law", "Hver prikk er en rad i tabellen under", "dot")]), n.line ? k("ink", "Linjen som passer best, og hvor sikker den er", "lin") : null, size, tone ? hot : n.hi.length ? k("svc", "Den du har valgt", "dot") : null].filter(Boolean);
   if (n.fig === "prikkf") return [...(tone || [k("law", "Hver prikk er en rad i tabellen under", "dot")]), k("ink", "Den midterste i gruppen", "lin")];
