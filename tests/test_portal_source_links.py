@@ -17,6 +17,7 @@ from pathlib import Path
 
 import pytest
 
+from node_script import run_node
 from test_accessibility_check import NODE, ROUTES, Quiet, needs_browser
 from test_rundskriv_comments_portal import find, render, text
 
@@ -59,30 +60,63 @@ def test_every_window_and_the_details_in_utforsk_begin_with_the_way_to_the_sourc
     explore = (SRC / "explore.js").read_text("utf-8")
     pyramid = (SRC / "pyramid.js").read_text("utf-8")
     assert explore.index("const atHome = atLovdata(") < explore.index('el("div", { class: "xsrc" }, atHome') < explore.index('el("div", { class: "figs" }')
-    assert "about(n), marks(n)), sourceOf(n)," in pyramid and "made, pyramidView.sources()" in explore
+    assert 'more("Se detaljer, KI-analyse og kilder"), sourceOf(n))' in pyramid and "pyramidView.sources()" in explore
+
+
+def test_the_battery_asks_only_for_what_the_page_has():
+    """It waited for a button the Twin's panel no longer had, and the whole route was not looked at (issue #1115)."""
+    page = "".join(part.read_text("utf-8") for part in sorted(SRC.iterdir()))
+    # explore.js and pyramid.js give an id as "xp-" and a name, through choice() and button().
+    made = lambda name: f'"{name}"' in page or (name.startswith("xp-") and re.search(rf'\b(choice|button)\("{name[3:]}"', page))
+    ids = set(re.findall(r"#((?:xp|view|foot)(?:-[a-z]+)?)\b", CODE))
+    assert {"xp-ttype", "xp-table", "xp-ppanel", "xp-pname", "xp-modal", "xp-mclose"} <= ids
+    assert [i for i in sorted(ids) if not made(i)] == []
+    assert not made("xp-pback")
+    attributes = set(re.findall(r"\[(data-[a-z]+)", CODE)) - {"data-sources"}
+    assert {"data-go", "data-news", "data-pmore"} <= attributes and [a for a in sorted(attributes) if a not in page] == []
+
+
+def test_sim_norge_names_its_sources_under_the_heading_and_in_the_footer():
+    """Neither of its two pages called foot(), which writes both (issue #1115)."""
+    for name in ("sim_view.js", "floor_view.js"):
+        assert "show(trailBar(), node); foot(body); page.start();" in (SRC / name).read_text("utf-8"), name
+
+
+@needs_node
+def test_the_figures_read_by_hand_lead_to_the_list_that_links_each():
+    source = re.search(r'^SOURCE = "([^"]+)"', (ROOT / "core" / "publish" / "ogl_publish" / "steps" / "simulator.py").read_text("utf-8"), re.M).group(1)
+    [link] = find(render("openableSources", [{"source": source}]), "a")
+    listed = link["attrs"]["href"].split("/blob/main/")[1]
+    figures = json.loads((ROOT / listed).read_text("utf-8"))
+    assert link["attrs"]["href"].startswith("https://github.com/") and listed.endswith("simulator_figures.json") and figures
 
 
 def test_the_battery_looks_at_every_route_and_asks_no_other_host():
     assert 'import { ROUTES } from "./accessibility_check.mjs"' in CODE and "r.abort()" in CODE
     inside = CODE[CODE.index("NO_SOURCE = {"):CODE.index("export const documentOf")]
-    assert set(re.findall(r"([\w-]+)\"?: \"", inside)) == {"assistant", "tilgjengelighet", "personvern", "bidra", "om-prosjektet"} <= set(ROUTES)
+    assert set(re.findall(r"([\w-]+)\"?: \"", inside)) == {"assistant", "tilgjengelighet", "personvern", "bidra", "om-prosjektet", "slik-er-det-bygget", "lesertall"} <= set(ROUTES)
 
 
 VIEW = '<h1>Side</h1><p class="sources">Kilde: <a href="https://api.lovdata.no/">Lovdata</a></p>'
 LAW_LINK = f'<a href="{REG}">Les hele forskriften</a>'
 PAGE = """<!doctype html><html lang="nb"><body><main id="view"></main><footer id="foot"><a href="https://example.org/bunn">Åpne kilden</a></footer><div id="xp"></div><script>
-const VIEWS = %s, WINDOW = %s, DETAILS = %s;
+const VIEWS = %s, WINDOW = %s, DETAILS = %s, FULL = %s;
 const show = () => { const at = decodeURIComponent(location.hash.slice(1)); if (at === "utforsk/tabell" && document.getElementById("xp-app")) return; if (at !== "utforsk") { view.innerHTML = VIEWS[at] || '<h1>Feil</h1><p class="error" role="alert">Ingen visning</p>'; return; }
-  document.getElementById("xp").innerHTML = '<div id="xp-app"><button data-news="0">Endring</button><div id="xp-pyramid"><p class="sources"><a href="https://api.lovdata.no/">Lovdata</a></p><select id="xp-ttype"><option value="Forskrift"></select><div id="xp-table"><button data-go="forskrift:2002-02-02-2">F</button></div><div id="xp-ppanel"></div></div><div id="xp-modal"><div class="dlg"></div><button id="xp-mclose"></button></div></div>';
-  document.querySelector("[data-news]").onclick = () => { document.querySelector(".dlg").innerHTML = WINDOW; }; document.querySelector("[data-go]").onclick = () => { document.getElementById("xp-ppanel").innerHTML = '<button id="xp-pback">Tilbake</button>' + DETAILS; }; };
+  document.getElementById("xp").innerHTML = '<div id="xp-app"><button data-news="0">Endring</button><div id="xp-pyramid"><p class="sources"><a href="https://api.lovdata.no/">Lovdata</a></p><select id="xp-ttype"><option value="Forskrift"></select><div id="xp-table"><button data-go="forskrift:2002-02-02-2">F</button></div><div id="xp-ppanel"></div></div><div id="xp-modal"><div class="dlg"></div><button id="xp-mclose">Lukk</button></div></div>';
+  document.querySelector("[data-news]").onclick = () => { document.querySelector(".dlg").innerHTML = WINDOW; }; document.querySelector("[data-go]").onclick = () => { document.getElementById("xp-ppanel").innerHTML = '<h2 id="xp-pname">F</h2><button data-pmore="1">Se detaljer</button>' + DETAILS; document.querySelector("[data-pmore]").onclick = () => { document.querySelector(".dlg").innerHTML = FULL; }; }; };
 const view = document.getElementById("view"); addEventListener("hashchange", show); show();
 </script></body></html>"""
 HERE = '<a href="#document/forskrift:2002-02-02-2">Åpne</a>'
 
 
-def _run(folder: Path, views: dict, window: str, details: str, *more: str) -> tuple[int, dict, str]:
+def _outward(value):
+    """Links out of the page open in a window of their own, as core.js ``outward`` makes them, but for one that is made wrong on purpose."""
+    return {k: _outward(v) for k, v in value.items()} if isinstance(value, dict) else re.sub(r'<a (href="https://)', r'<a target="_blank" \1', value)
+
+
+def _run(folder: Path, views: dict, window: str, details: str, *more: str, full: str | None = None) -> tuple[int, dict, str]:
     (folder / "data" / "doc").mkdir(parents=True)
-    (folder / "index.html").write_text(PAGE % tuple(json.dumps(x, ensure_ascii=False) for x in (views, window, details)), "utf-8")
+    (folder / "index.html").write_text(_outward(PAGE) % tuple(json.dumps(_outward(x), ensure_ascii=False) for x in (views, window, details, details if full is None else full)), "utf-8")
     (folder / "data" / "doc" / "forskrift-2002-02-02-2.json").write_text(json.dumps({"document": {"eli": REG}}), "utf-8")
     server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(folder)))
     threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -128,3 +162,55 @@ def test_each_way_a_source_can_be_out_of_reach_is_a_fault(tmp_path: Path):
     assert f"address: {wrong}" in faults["document"] and "not in the build" in faults["document"]
     assert faults["duties"].startswith("dead: https://example.org/borte")
     assert "itself: the window over change 1 has no link to the document at Lovdata" in faults["utforsk"] and "way: #document/borte did not open" in faults["utforsk"]
+
+
+@needs_browser
+def test_a_source_that_takes_the_reader_away_from_the_portal_is_a_fault(tmp_path: Path):
+    """The owner met it on 26 Dec 2026, on a guide in the details beside the pyramid (issue #710)."""
+    away, inside = '<a  href="https://example.org/bort">Åpne dokumentet</a>', '<a target="_blank" href="#section/a">§ 1</a>'
+    code, out, said = _run(tmp_path / "away", {**GOOD, "duties": VIEW + away, "section/a": VIEW + LAW_LINK + HERE + inside}, LAW_LINK + HERE, LAW_LINK + HERE + away)
+    assert code == 1 and out["search"]["faults"] == out["document"]["faults"] == [], said
+    assert out["duties"]["faults"] == ["window: https://example.org/bort takes the reader away from the portal"]
+    assert out["section"]["faults"] == ["window: #section/a stays in the portal, and opens a new window"]
+    assert out["utforsk"]["faults"] == ["window: https://example.org/bort takes the reader away from the portal, in the panel of a «Forskrift»"]
+
+
+@needs_browser
+def test_the_window_with_the_details_is_judged_and_not_only_the_panel_beside_the_pyramid(tmp_path: Path):
+    """The panel has its source, and the window its button opens has none (issue #1115)."""
+    code, out, said = _run(tmp_path / "full", GOOD, LAW_LINK + HERE, LAW_LINK + HERE, full="<p>Uten kilde</p>")
+    assert code == 1, said
+    assert [f.split(" («")[0] for f in out["utforsk"]["faults"]] == [
+        "itself: the details of a «Forskrift» has no link to the document at Lovdata", "way: the details of a «Forskrift» has no way to the document's page here"]
+
+
+FOOT = """const { chromium } = require("playwright"), { readFileSync } = require("fs"), [src, views] = %s;
+(async () => {
+  const browser = await chromium.launch(), page = await browser.newPage(), out = {};
+  try {
+    await page.setContent('<!doctype html><span id="status" hidden></span><main id="view"></main><footer id="foot"></footer>');
+    for (const part of ["core.js", "front.js"]) await page.addScriptTag({ content: readFileSync(src + "/" + part, "utf-8") });
+    for (const [name, html] of Object.entries(JSON.parse(views))) out[name] = await page.evaluate(html => {
+      view.innerHTML = html;
+      foot({ build: { id: "b", law_data_as_of: {} }, provenance: [{ source: "lovdata", attribution: "Lovdata" }] });
+      return [...view.querySelectorAll(".sources")].map(s => ({ tag: s.tagName, after_heading: s.previousElementSibling === view.querySelector("h1"),
+        drawn: [...s.querySelectorAll("a[href^='https:']")].some(a => a.checkVisibility() && a.getClientRects().length > 0) }));
+    }, html);
+  } finally { await browser.close(); }
+  console.log(JSON.stringify(out));
+})();
+"""
+
+
+@needs_browser
+def test_a_folded_source_under_one_claim_does_not_keep_the_line_of_sources_from_the_heading():
+    """A service type with a build basis has a folded list of sources under each claim; the line under the heading was left out (issue #1177)."""
+    folded = '<details class="sources"><summary>Kilde</summary><a href="https://example.org/a">A</a></details>'
+    views = {"folded": "<h1>Tjeneste</h1>" + folded * 3, "own": '<h1>Side</h1><p class="sources">Kilde: <a href="https://example.org/b">B</a></p>' + folded}
+    done = run_node(FOOT % json.dumps([str(SRC), json.dumps(views)]), cwd=ROOT / "scripts", timeout=120, check=True)
+    seen = json.loads(done.stdout)
+    # The line stands under the heading and can be opened; the folded ones are still there, folded.
+    assert seen["folded"][0] == {"tag": "P", "after_heading": True, "drawn": True}
+    assert [s["tag"] for s in seen["folded"][1:]] == ["DETAILS"] * 3 and not any(s["drawn"] for s in seen["folded"][1:])
+    # A view that writes its own line under the heading still gets no second one.
+    assert [s["tag"] for s in seen["own"]] == ["P", "DETAILS"] and seen["own"][0]["after_heading"]

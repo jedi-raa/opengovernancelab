@@ -12,14 +12,18 @@ And one table over the last five years, each cell beside SSB's figure for the wh
 
 * **12143**: five key figures of the kommune's economy in per cent of gross operating income: net operating
   result, the free reserve (disposisjonsfond), net loan debt, the overspending not yet covered (merforbruk, below zero
-  when there is any) and net interest. A kommune that got a new number has no figure
-  for the years before; SSB's mark for that is kept and it is never read as zero.
+  when there is any) and net interest. A year without a figure keeps SSB's mark and is never read as zero.
 
-Two tables say how the kommune looks after its own buildings (offices, barnehager, schools, institutions, sports and culture), also over five years:
+SSB keeps the years before a kommune got a new number under the old one. In the tables of several years they are read there when the
+kommune only changed its number, and the record says so (``read_under``); a kommune that came of a split or a merger has none (issue #777).
+
+Three tables say how the kommune looks after its own buildings (offices, barnehager, schools, institutions, sports and culture), also over five years:
 
 * **12051**: what was spent on maintenance per square metre of the buildings the kommune owns, beside SSB's figure for the
   country without Oslo. Oslo is a tenth of the area and spends about four times as much per square metre as the rest, so the figure with Oslo describes neither.
 * **11906**: how many square metres the kommune owns.
+* **12905**: what was spent on that maintenance in all, in 1000 kroner. The figure per square metre moves when the area does, so
+  the two do not always go the same way (issue #778).
 
 And what each kommune spends on **every** function of 12367, net and gross, in one record per kommune (``function_spending``),
 so that a sum over services can be made for a kommune and for the country in the same way.
@@ -73,6 +77,7 @@ KEY_FIGURES = {
 }
 KEY_FIGURE_YEARS = 5
 MAINTENANCE, OWNED_AREA = "KOSvedlikeholdpe0000", "KOSareal0000"  # kroner per square metre; square metres
+MAINTENANCE_SPENDING = "AGD36"  # "Utgifter til vedlikeholdsaktiviteter" in table 12905
 WITHOUT_OSLO = "EAKUO"  # "Landet uten Oslo" in the KOSTRA tables
 
 TABLES: dict[str, dict[str, Any]] = {
@@ -83,6 +88,7 @@ TABLES: dict[str, dict[str, Any]] = {
               "tid": f"top({KEY_FIGURE_YEARS})", "country_beside": True},
     "12051": {"contents": [MAINTENANCE], "select": {}, "tid": f"top({KEY_FIGURE_YEARS})", "country_beside": WITHOUT_OSLO},
     "11906": {"contents": [OWNED_AREA], "select": {"KOKeieform0000": ["eid"], "KOKfunksjon0000": ["FGK6"]}, "tid": f"top({KEY_FIGURE_YEARS})"},
+    "12905": {"contents": ["KOSbelop0000"], "select": {"KOKart0000": [MAINTENANCE_SPENDING], "KOKfunksjon0000": ["FGK6"]}, "tid": f"top({KEY_FIGURE_YEARS})"},
 }
 
 
@@ -152,3 +158,8 @@ def function_spending(dataset: dict[str, Any], kommuner: Sequence[Mapping[str, s
     return [{"type": SPENDING_TYPE, "id": f"{table}:functions:{year}:{code}", "table": table, "table_updated": dataset.get("updated"), "region_klass": 131, "region_code": code,
              "region_name": names[code]["name"], "region_valid_from": names[code]["valid_from"], "year": year, "unit": "1000 kr", "functions": functions, "provenance": provenance}
             for (code, year), functions in sorted(found.items()) if code in names]
+
+
+def questions() -> list[tuple[str, dict[str, Any]]]:
+    from . import users
+    return [*users.questions(TABLES), (TOTALS_TABLE, SPENDING_SELECT), (TOTALS_TABLE, TOTALS_SELECT), (FYLKE_TOTALS_TABLE, FYLKE_TOTALS_SELECT)]

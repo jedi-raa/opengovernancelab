@@ -52,7 +52,7 @@ LINK_STATUS = Table(
         Column("why", description="the reason, where the verdict needs one"),
         Column("checked_on", nullable=False, description="the day it was asked"),
         Column("places", "integer", nullable=False, description="how many times the portal's files carried it at the check"),
-        Column("carried_by", "json", nullable=False, description="the first five places: file, field, id of the row, and the page of the portal that shows it"),
+        Column("carried_by", "json", nullable=False, description="the first three places: file, field, id of the row, and the page of the portal that shows it"),
     ))
 TABLES = (LINK_STATUS,)
 _LONG_NUMBER = re.compile(r"\d{11}")

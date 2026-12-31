@@ -12,7 +12,7 @@ from typing import Any, Mapping, Sequence
 
 from public_services.http import get_json
 
-from . import pxweb
+from . import klass, pxweb
 from .population import LICENCE
 
 RECORD_TYPE = "table_observation"
@@ -43,20 +43,33 @@ def observation_id(table: str, contents: str, dimensions: Mapping[str, str], reg
     return f"ssb:table:{table}:{contents}:{cell_key(dimensions)}:{region}"
 
 
+def _selection(spec: Mapping[str, Any]) -> dict[str, Any]:
+    return {REGION: "*", **spec["select"], "ContentsCode": spec["contents"], "Tid": spec.get("tid", LATEST)}
+
+
+def questions(tables: Mapping[str, Mapping[str, Any]] = TABLES) -> list[tuple[str, dict[str, Any]]]:
+    return [(table, _selection(spec)) for table, spec in tables.items()]
+
+
 def build(
     kommuner: Sequence[Mapping[str, str]],
     tables: Mapping[str, Mapping[str, Any]] = TABLES,
     get=get_json,
     retrieved_at: str | None = None,
+    earlier: Mapping[str, Sequence[Mapping[str, str]]] | None = None,
 ) -> tuple[list[dict], dict]:
-    """Fetch every table and return (records, facts about the run)."""
+    """Fetch every table and return (records, facts about the run).
+
+    ``earlier`` is ``klass.earlier_numbers``. In a table of several years SSB keeps the years before a change under the old number.
+    Where the kommune only changed its number, those years are read there, and ``read_under`` on the record says which and from what number.
+    """
     wanted = {k["code"]: k for k in kommuner}
+    earlier = {code: list(changes) for code, changes in (earlier or {}).items() if code in wanted}
+    old = {c["code"] for changes in earlier.values() for c in changes if c["how"] == klass.NEW_NUMBER} - set(wanted)
     records: list[dict] = []
     facts: dict[str, Any] = {"kommuner": len(kommuner), "tables": {}}
     for table, spec in tables.items():
-        dataset = pxweb.fetch(
-            table, {REGION: "*", **spec["select"], "ContentsCode": spec["contents"], "Tid": spec.get("tid", LATEST)}, get
-        )
+        dataset = pxweb.fetch(table, _selection(spec), get)
         order = dataset["id"]
         years = pxweb.codes(dataset, "Tid")
         marks = pxweb.statuses(dataset)
@@ -75,7 +88,7 @@ def build(
                 national[f"{cell['ContentsCode']}:{cell_key(dims)}"] = value
             if beside and cell[REGION] == beside:
                 country.setdefault(slot[1:], {})[cell["Tid"]] = value
-            if cell[REGION] in wanted:
+            if cell[REGION] in wanted or cell[REGION] in old:
                 entry = found.setdefault(slot, {"dims": dims, "years": {}, "status": {}})
                 entry["years"][cell["Tid"]] = value
                 if position in marks:
@@ -86,8 +99,23 @@ def build(
             "licence_verified": LICENCE["verified"], "attribution": LICENCE["attribution"], "retrieved_at": retrieved_at,
         }
         before = len(records)
-        for (region, contents, _), entry in sorted(found.items()):
+        for (region, contents, cell_of), entry in sorted(found.items()):
+            if region not in wanted:
+                continue
             kommune = wanted[region]
+            changes = [c for c in earlier.get(region, ()) if c["changed_on"][:4] > years[0]]
+            read_under = {}
+            for year in years if changes else ():
+                number = klass.number_in(region, changes, year)
+                then = found.get((number, contents, cell_of)) if number not in (None, region) else None
+                if then is None or entry["years"][year] is not None:   # a figure SSB gives under today's number is never replaced
+                    continue
+                entry["years"][year] = then["years"][year]
+                entry["status"].pop(year, None)
+                if year in then["status"]:
+                    entry["status"][year] = then["status"][year]
+                if then["years"][year] is not None:
+                    read_under[year] = number
             records.append({
                 "type": RECORD_TYPE,
                 "id": observation_id(table, contents, entry["dims"], region),
@@ -103,6 +131,7 @@ def build(
                 "region_valid_from": kommune["valid_from"],
                 "years": entry["years"],
                 "status": entry["status"],
+                **({"earlier_numbers": changes, "read_under": read_under} if changes else {}),
                 **({"country_years": country.get((contents, cell_key(entry["dims"])), {})} if beside else {}),
                 "provenance": provenance,
             })

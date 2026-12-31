@@ -48,6 +48,10 @@ In laws the same reading judged 52 of the 177 to cite old law on purpose, 16 to 
 - Acts repealed before 2001: Lovtidend's packs begin then, and the row says `document_not_in_packs`.
 - Sections not found in regulations. Most were group headings of the tax regulation.
 
+## From a row to a finding
+
+A row says what is cited and that it is gone. Since 27 December 2026 the build ties it to the finding in [the list of possible faults](../design/2026-12-25-faults-in-the-rules.md) that has the same citation, where there is one: the finding says what is wrong, why it matters and how it could be corrected. A row without a finding is either not read, or read and not found to be a likely fault. The same day the numbers of footnotes were taken out of the words: "§§ 13-2 og 13-7" with note 1 was shown as "13-71".
+
 ## Next
 
 The owner decided on 23 December 2026 not to wait for a lawyer: "anyone can join in the improvement and bughunt by uploading proof". So (issue #559):

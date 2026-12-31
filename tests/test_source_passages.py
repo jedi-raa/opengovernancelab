@@ -3,12 +3,12 @@
 from __future__ import annotations
 
 import json
-import subprocess
 from pathlib import Path
 
 import pytest
 
-from test_rundskriv_comments_portal import NODE, needs_node
+from node_script import run_node
+from test_rundskriv_comments_portal import needs_node
 
 ROOT = Path(__file__).resolve().parents[1]
 DRAFTS = ROOT / "core" / "publish" / "drafts" / "model_drafts.jsonl"
@@ -16,7 +16,7 @@ DRAFTS = ROOT / "core" / "publish" / "drafts" / "model_drafts.jsonl"
 
 def ask(expression: str):
     code = f"import * as m from {json.dumps((ROOT / 'scripts' / 'source_passages.mjs').as_uri())}; console.log(JSON.stringify({expression}));"
-    return json.loads(subprocess.run([NODE, "--input-type=module", "-e", code], capture_output=True, text=True, check=True, timeout=30).stdout)
+    return json.loads(run_node(code, "--input-type=module", check=True, timeout=30).stdout)
 
 
 @needs_node
@@ -37,10 +37,11 @@ def test_robots_txt_is_obeyed(robots, path, may):
 def test_every_outside_fact_of_the_sheets_is_looked_up_or_has_no_quote():
     drafts = [json.loads(line) for line in DRAFTS.read_text("utf-8").splitlines()]
     sheets = [d for d in drafts if d["kind"] == "decision_sheet"]
-    summaries = [f for d in drafts if d["kind"] in ("kommune_brief", "country_brief", "role_brief") for f in d["facts"].values() if f.get("source")]
+    summaries = [f for d in drafts if d["kind"] in ("kommune_brief", "country_brief", "role_brief", "ministry_brief") for f in d["facts"].values() if f.get("source")]
     facts = [f for s in sheets for f in s["facts"].values() if f["from"] == "source"]
+    on_map = [k for d in drafts if d["kind"] == "simulator_map" for k in d["known"]]
     listed = ask(f"[...m.quotedIn((await import('node:fs')).readFileSync({json.dumps(str(DRAFTS))}, 'utf8').split('\\n')).values()].flat().length")
-    assert listed == sum(len(f.get("passages", [])) for f in [*facts, *summaries]) > sum(len(f["passages"]) for f in facts) > 0
+    assert listed == sum(len(f.get("passages", [])) for f in [*facts, *summaries, *on_map]) > sum(len(f["passages"]) for f in facts) > 0
     assert {f["publisher"] for f in facts if not f["passages"]} <= {"SSB"}, "a table has no sentence to quote; every other source has its words here"
 
 

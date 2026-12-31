@@ -25,6 +25,7 @@ Three sources are kept whole, since what the build shows of them is their own wo
 the paragraphs of a committee's recommendation that name a section (issue #151), and the ministry's remarks to each section in the government's bills, read at
 Kudos (issue #574). Their connectors have already left out what is not to be shown.
 For these three a document that is in the copy from before is not asked for again, and one run asks for a bounded number, so the first copy is whole after a few runs.
+The EU's newest acts (issue #577) are open data, kept whole too, and asked for anew each time in a few questions.
 The rows are the same as from the
 connectors' own files; docs/lab/2026-12-22-stored-publisher-documents.md has the count.
 
@@ -65,7 +66,7 @@ from pathlib import Path
 from typing import Any
 
 from ogl_publish import citedin, modeltext, quoting
-from ogl_publish.steps import billremarks, legalsources, rundskrivcomments
+from ogl_publish.steps import billremarks, euchanges, legalsources, rundskrivcomments
 
 COPY = "publisher-documents.tar.gz"
 INDEX = "index.json"
@@ -326,15 +327,25 @@ def _bill_remarks(out: Path, cache: Path, asked: Asked, before: list[dict[str, A
     return connector.run_bills(out, fetcher=asked.fetcher(connector, "opengovernancelab-kudos", KUDOS, cache, connector.http_get), before=before)
 
 
-DOMSTOL, STORTINGET, KUDOS = "https://www.domstol.no", "https://data.stortinget.no", "https://kudos.dfo.no"
+def _eu_new_acts(out: Path, cache: Path, asked: Asked, before: list[dict[str, Any]]) -> Mapping[str, Any]:
+    """Asked for anew each time, in a few questions: which decisions name an act, and its last day, can change after it is adopted."""
+    from eurlex import __main__ as connector
+    agent = "opengovernancelab-eurlex"
+    # The Office has its robots.txt at op.europa.eu, where publications.europa.eu/robots.txt leads. Its rules are held to for the data too.
+    if not asked.rules_of(EU_OFFICE, agent).can_fetch(agent, connector.ENDPOINT.replace("https://publications.europa.eu", EU_OFFICE)):
+        raise Refused(f"robots.txt disallows {connector.ENDPOINT}")
+    return connector.run_new_acts(out)
+
+
+DOMSTOL, STORTINGET, KUDOS, EU_OFFICE = "https://www.domstol.no", "https://data.stortinget.no", "https://kudos.dfo.no", "https://op.europa.eu"
 SOURCES = (Source("udir_guidance", UDIR, _udir, delta=("udir", "udir.guidance", "udir.__main__")), Source("nav_guides", NAV, _nav_guides), Source("nav_statements", NAV, _nav_statements),
            Source("bufdir_documents", BUFDIR, _bufdir), Source("bufdir_statements", BUFDIR, _bufdir),
            Source(legalsources.RECOMMENDATIONS, STORTINGET, _recommendations, whole=True), Source(legalsources.RULINGS, DOMSTOL, _court_decisions, whole=True),
-           Source(billremarks.BILLS, KUDOS, _bill_remarks, whole=True, packed=True))
+           Source(billremarks.BILLS, KUDOS, _bill_remarks, whole=True, packed=True), Source(euchanges.INPUT, EU_OFFICE, _eu_new_acts, whole=True, packed=True))
 PACKED = frozenset(f"{s.input}.jsonl" for s in SOURCES if s.packed)
-REUSE_BASIS = {**legalsources.REUSE_BASIS, billremarks.BILLS: billremarks.REUSE_BASIS}
+REUSE_BASIS = {**legalsources.REUSE_BASIS, billremarks.BILLS: billremarks.REUSE_BASIS, euchanges.INPUT: None}  # None: the publisher states the terms itself
 PUBLISHERS = {p.input: p for p in rundskrivcomments.DOCUMENTS}
-FEWEST = {**{name: p.fewest_pages for name, p in PUBLISHERS.items()}, **legalsources.FEWEST, billremarks.BILLS: billremarks.FEWEST}  # the build stops at fewer, so the copy never holds fewer
+FEWEST = {**{name: p.fewest_pages for name, p in PUBLISHERS.items()}, **legalsources.FEWEST, billremarks.BILLS: billremarks.FEWEST, euchanges.INPUT: euchanges.FEWEST}  # the build stops at fewer, so the copy never holds fewer
 
 
 # --- the copy ---------------------------------------------------------------------------------------------------------

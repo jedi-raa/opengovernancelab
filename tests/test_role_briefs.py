@@ -15,8 +15,9 @@ from ogl_publish.export import export
 from ogl_publish.kommunebrief import fingerprint
 from ogl_publish.rolebrief import KIND, ROLES
 from ogl_publish.steps import rolebrief as step
-from ogl_publish.steps.modeltext import MARKS_HELD_BY
+from ogl_publish.steps.modeltext import MARKS_HELD_BY, guard
 from ogl_publish.store import load
+from test_bill_remarks import failed
 from test_kommune_brief import with_briefs
 from test_portal_start import STAND_IN
 from test_publish import get, make_build
@@ -77,6 +78,14 @@ def test_what_the_gate_stops(tmp_path: Path, section: dict):
         assert not build.rows(KIND) and build.notes[KIND]["refused"][0]["reasons"] == [reason]
 
 
+def test_a_change_after_the_brief_was_written_is_told_in_its_mark(tmp_path: Path, section: dict):
+    build = held(tmp_path, brief(section, edited_on="2026-12-26"))
+    guard(build, {})
+    assert failed(build) == []   # the step reads the mark again, and stopped the build of 27 Dec 2026 because it knew only the first day
+    (row,) = build.rows(KIND)
+    assert (row["written_on"], row["edited_on"]) == ("2026-12-24", "2026-12-26") and row["mark"] == "Oppsummert av KI (Prøvemodell 1, 24.12.2026), endret av KI 26.12.2026. Ikke validert."
+
+
 def test_a_brief_may_propose_to_move_money_between_budgets(tmp_path: Path, section: dict):
     """The owner on 25 Dec 2026 took back the "no" to such proposals."""
     made = brief(section)
@@ -93,7 +102,7 @@ def test_a_brief_without_its_mark_stops_the_build(tmp_path: Path, section: dict)
 def test_every_role_but_the_kommuneleder_has_one_brief_and_a_page():
     assert sorted(b["role"] for b in BRIEFS) == sorted(ROLES)
     front, page = (ROOT / "site/portal/src/front.js").read_text("utf-8"), (ROOT / "site/portal/src/roles.js").read_text("utf-8")
-    assert set(re.findall(r'^  (\w+): \{ letter: "\w"', front, re.M)) == {*ROLES, "kommuneleder"}
+    assert set(re.findall(r'^  (\w+): \{ group: "\w+"', front, re.M)) == {*ROLES, "kommuneleder"}
     for role in ROLES:
         assert re.search(rf'\b{role}: \["', page) and re.search(rf"^    {role}: ", page, re.M), role
 
@@ -126,11 +135,35 @@ def test_the_page_draws_the_brief_with_its_mark_and_a_lost_request_is_not_told_a
     drawn = out["drawn"][0]
     for words in ("Prøvemodell", "Ikke validert", "Hva nå?", "Gjør noe", "Bra.", "Tar tid.", "Loven sier noe.", "Etaten"):
         assert words in drawn, words
-    assert out["other"][0] == "Dette bygget har ingen oppsummering for denne rollen."
+    assert out["other"][0] == "Dette bygget har ingen oppsummering for dette området."
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node is not installed")
+def test_a_form_without_an_estimate_is_not_told_as_sent_in_zero_times(tmp_path: Path):
+    """The register may leave the number out. The list of the forms sent in most is then without the form (QA on PR 884)."""
+    parts = "\n;\n".join((ROOT / "site/portal/src" / name).read_text("utf-8") for name in ("core.js", "ki.js", "lists.js", "decision.js", "brief.js", "roles.js", "front.js"))
+    api = "const api = async () => { throw"
+    assert api in STAND_IN
+    form = {"id": "form:1", "title": "Skjema med anslag", "owner_name": "Etaten", "submissions_per_year": 1200, "only_with_employees": False}
+    asked = {"with": [{**form, "id": "form:2", "title": "Skjema uten anslag", "submissions_per_year": None}, form], "without": [{**form, "title": "Skjema uten anslag", "submissions_per_year": None}]}
+    run = STAND_IN.replace(api, "let rows = null; const api = async path => { if (path === '/forms') return { data: rows, page: { next_after: null }, provenance: [] }; throw new Error('404'); throw") + parts + """
+;(async () => {
+  const page = async forms => { rows = forms; const p = rolePage.parts("bedrift"); await p.done; return text(p.nodes[p.nodes.length - 1]); }, out = {}, asked = ASKED;
+  for (const k of Object.keys(asked)) out[k] = await page(asked[k]);
+  process.stdout.write(JSON.stringify(out));
+})();""".replace("ASKED", json.dumps(asked))
+    (tmp_path / "run.js").write_text(run, "utf-8")
+    done = subprocess.run(["node", str(tmp_path / "run.js")], capture_output=True, text=True, timeout=60)
+    assert done.returncode == 0, done.stderr[-3000:]
+    out = json.loads(done.stdout)
+    assert "Skjema med anslag" in out["with"] and "200 innsendinger i året" in out["with"]
+    for said in out.values():
+        assert "Skjema uten anslag" not in said and "om lag 0" not in said
+    assert "ikke noe anslag" in out["without"]
 
 
 def test_the_first_decision_stands_open_and_not_the_ground_under_a_claim():
     """The claims and the ground under each are the first column of the box, and the decisions the last (#583 put folds in the first)."""
     drawn = (ROOT / "site/portal/src/brief.js").read_text("utf-8").split('class: "ki-top"', 1)[1]
-    assert drawn.index("b.summary.map") < drawn.index("Dette må dere ta stilling til")
+    assert drawn.index("b.summary.map") < drawn.index('"Dette må dere") + " ta stilling til"')
     assert 'box.querySelector(".ki-top > :last-child details")' in (ROOT / "site/portal/src/roles.js").read_text("utf-8")

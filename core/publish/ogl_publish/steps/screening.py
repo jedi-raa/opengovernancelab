@@ -32,7 +32,7 @@ SECTION_INDICATOR = Table(
         Column("referring_documents", "integer", nullable=False, description="how many other documents those come from"),
         Column("regulations_under", "integer", nullable=False, description="regulations whose header states the section as their legal basis"),
         Column("acts_in_notes", "integer", nullable=False,
-               description="acts the note under the section names as having changed it; 0 for every section of a regulation, whose notes are not read"),
+               description="acts the note under the section names as having changed it; 0 for every section of a regulation, whose notes are read for the last change only"),
         Column("forms", "integer", description="reporting forms that state the section as legal basis; empty when the build has no forms"),
         Column("duty_candidates", "integer",
                description="1 when the section is an unreviewed candidate for a duty on a kommune (duty_candidate); empty when the build has none"),
@@ -129,7 +129,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     by_id = {r["id"]: r for r in build.rows("document")}
     build.check_none("screening: a document's count of references from others is the one the document table has",
                      [r["document_id"] for r in document_rows if r["references_from_others"] != by_id[r["document_id"]]["referred_by_others"]])
-    build.check_none("screening: no regulation has a count of acts in notes (the notes of regulations are not read)",
+    build.check_none("screening: no regulation has a count of acts in notes (their notes are read for the last change only)",
                      [r["document_id"] for r in document_rows if r["kind"] != "law" and r["acts_in_notes"]])
     header = {r["from_document_id"] for r in placed if r["type"] == "HJEMLER"}
     build.check_none("screening: a regulation counted as issued under a document names it in its header, not only in its text",

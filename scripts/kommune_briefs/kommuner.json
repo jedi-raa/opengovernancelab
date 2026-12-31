@@ -434,23 +434,61 @@
   },
   "valg": {
    "source": "valg",
-   "statement": "Valgdagen for kommunestyrevalget er 13. september 2027."
+   "statement": "Valgdagen for kommunestyrevalget er 13. september 2027.",
+   "find": [
+    {
+     "words": [
+      "Valgdagen for kommunestyre- og fylkestingsvalget neste år blir"
+     ]
+    }
+   ]
   },
   "avlop": {
    "source": "avlop",
-   "statement": "Det reviderte avløpsdirektivet trådte i kraft i EU 1. januar 2025, med frist i EU 31. juli 2027. Norge har bestemt seg for å ta det inn. Miljødirektoratets side oppgir ingen norsk frist. Flere tettsteder blir omfattet, og rensekravene blir strengere."
+   "statement": "Det reviderte avløpsdirektivet trådte i kraft i EU 1. januar 2025, med frist i EU 31. juli 2027. Norge har bestemt seg for å ta det inn. Miljødirektoratets side oppgir ingen norsk frist. Flere tettsteder blir omfattet, og rensekravene blir strengere.",
+   "find": [
+    {
+     "words": [
+      "trådte i kraft i EU 1. januar 2025",
+      "nasjonalt regelverk innen 31. juli 2027"
+     ]
+    }
+   ]
   },
   "esa": {
    "source": "esa",
-   "statement": "ESA har godkjent ordningen med differensiert arbeidsgiveravgift for perioden 2022–2027. Godkjenningen går ut 31. desember 2027."
+   "statement": "ESA har godkjent ordningen med differensiert arbeidsgiveravgift for perioden 2022–2027. Godkjenningen går ut 31. desember 2027.",
+   "find": [
+    {
+     "words": [
+      "decides not to raise objections to the measure",
+      "The duration of the measure is from"
+     ]
+    }
+   ]
   },
   "nou12": {
    "source": "nou12",
-   "statement": "Utvalget bak NOU 2026: 12 anbefaler at ansvaret for legevakt og legevaktsentraler flyttes til spesialisthelsetjenesten. Det mener også at små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse- og omsorgstjenestene."
+   "statement": "Utvalget bak NOU 2026: 12 anbefaler at ansvaret for legevakt og legevaktsentraler flyttes til spesialisthelsetjenesten. Det mener også at små kommuner må slå seg sammen hvis kommunene fortsatt skal ha ansvaret for helse- og omsorgstjenestene.",
+   "find": [
+    {
+     "words": [
+      "Utvalget anbefaler på denne bakgrunnen at ansvaret for legevakt",
+      "Utvalget mener at små kommuner må slå seg sammen"
+     ]
+    }
+   ]
   },
   "nou-frist": {
    "source": "hf-nord",
-   "statement": "NOU 2026: 12 er på høring med frist 2. februar 2027."
+   "statement": "NOU 2026: 12 er på høring med frist 2. februar 2027.",
+   "find": [
+    {
+     "words": [
+      "Frist for å gi høringssvar"
+     ]
+    }
+   ]
   }
  },
  "sources": {
@@ -504,7 +542,7 @@
   },
   "nou12": {
    "publisher": "Helsereformutvalget, i kopi hos YS",
-   "title": "NOU 2026: 12 Én helsetjeneste",
+   "title": "NOU 2026: 12 Én helsetjeneste, avgitt 2. november 2026",
    "url": "https://ys.no/wp-content/uploads/2026/11/NOU-2026-12-En-helsetjeneste.pdf",
    "read_on": "2026-12-26"
   },

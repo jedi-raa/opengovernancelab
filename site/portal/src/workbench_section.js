@@ -2,12 +2,20 @@
 // #arbeidsbenk/paragraf finds the section, #arbeidsbenk/paragraf/<section> is the workbench. The headings are the six questions of
 // utredningsinstruksen. The page fills in what the data holds and leaves the rest open in words; it never asks for the text of a new rule
 // and never says what a change will cost. What AI says for and against each kind of alternative is the same for every section and comes
-// from the build (/v1/change-alternatives); beside it stands what the data holds of this one.
+// from the build (/v1/change-alternatives). For a few much cited sections AI has written what an alternative could be there
+// (/v1/sections/{id}/change-alternatives), and that stands in its place. Beside it stands what the data holds of this one.
 const sectionReport = (() => {
   const FACT = "Fakta", FOUND = "Funnet av et program", SUM = "Regnestykke fra Forvaltningstvilling Norge", DUTY = "Mulig plikt, ikke validert", READ = "Analyse fra KI", PROPOSAL = "Forslag fra KI", OWN = "Vår tekst";
   const WAYS = [["same", "Ingen endring"], ["change", "Endre regelen"], ["guidance", "Veiledning"], ["money", "Penger"], ["agreement", "Avtale med kommunene"], ["narrower", "En smalere regel"]];
   const NAMED = 30, MANY = 20;   // so many names in one sentence of the text, and so many kommuner before a spread is worked out
   const SAME_FOR_ALL = "Det KI har skrevet om for og mot, er det samme for alle paragrafer, og er skrevet for regler som gjelder kommuner.";
+  // Whose the words on the alternatives are: written for this section, or the same for every one.
+  const saidOf = m => {
+    const own = m.texts.filter(t => t.what).map(t => "«" + WAYS.find(w => w[0] === t.id)[1] + "»"), rest = m.texts.some(t => !t.what);
+    return !own.length ? SAME_FOR_ALL : "Under " + joined(own) + " har KI skrevet for nettopp denne paragrafen." + (rest ? " Resten av det KI har skrevet om for og mot, er det samme for alle paragrafer, og er skrevet for regler som gjelder kommuner." : "");
+  };
+  // What is written for the section stands in place of what is the same for all.
+  const withOwn = (general, own) => [...own, ...general.filter(t => !own.some(o => o.id === t.id))];
   const ONE = { forskrifter: "forskrift med hjemmel i paragrafen", henvisninger: "sted i regelverket som viser til paragrafen", skjemaer: "skjema med paragrafen som hjemmel", eos: "EU-rettsakt paragrafen lenker til", tjenester: "tjeneste KI har koblet til paragrafen", plikter: "mulig plikt for kommunen i paragrafen",
     lovforslag: "lovforslag der regjeringen forklarer paragrafen", forarbeider: "innstilling fra Stortinget som omtaler paragrafen", veiledning: "side med rundskriv og veiledning om paragrafen", dommer: "dom som omtaler paragrafen" };
   const LAW_DATA = "Gjeldende lover og sentrale forskrifter, åpne data";
@@ -26,6 +34,25 @@ const sectionReport = (() => {
     return values.length < MANY ? null : { of: values.length, low: at(.25), high: at(.75) };
   }
 
+  // The shared answer adds up every service AI has tied to the section, the list below it the service areas. A reader who sees two sums is told why.
+  const TWO_SUMS = "Beløpet i listen gjelder tjenesteområdene paragrafen er koblet til. Svaret over regner med alle tjenestene KI har koblet til paragrafen. Derfor kan beløpene være ulike.";
+  const twoSums = m => { const cost = m.layers.find(l => l.id === "kostnad"); return cost && cost.lead && !cost.ofServices ? el("p", { class: "soft" }, TWO_SUMS) : null; };
+  // What AI tied a service to, and what it went by: few are read from the section itself. `whole` is the word for the law or the regulation.
+  const TIED = {
+    section: () => "paragrafen ut fra teksten i den",
+    duty: () => "paragrafen ut fra plikten i den",
+    named: () => "paragrafen ut fra overskriften",
+    chapter: (t, whole) => "kapitlet" + (t.chapter_title ? " «" + t.chapter_title + "»" : "") + ", ikke til paragrafen selv",
+    document: (t, whole) => "hele " + whole + ", ikke til paragrafen selv",
+    place: (t, whole) => "kapitlet eller " + whole + ", ikke til paragrafen selv",
+  };
+  const AROUND = ["chapter", "document", "place"];
+  // The services of the shared answer (consequence.js), so that the list never says less than the answer over it. `ties` are those of
+  // /v1/sections/{id}/services, which say whether a service that is not read from the section came by its chapter or the whole document.
+  const servicesOf = (services, ties) => services.map(s => {
+    const own = s.sections[0], tie = own.by === "place" && (ties || []).find(t => t.service_type_id === s.id && t.via !== "section");
+    return { id: s.id, label: s.label, recipients: s.recipients, via: tie ? tie.via : own.by, chapter_title: tie ? tie.chapter_title : null, generated_by: own.generated_by, written_on: own.written_on };
+  });
   // Everything the data holds of the section, one layer at a time. A layer has `n`, how many; `says`, its statements for the text; `short`, the
   // same without the names, to stand beside an alternative; `rows`, the list it opens; `by`, on a statement AI has made; and `none`, what is
   // said when nothing was found. A layer the build does not have (null in `d`) says that, and never that there is nothing.
@@ -34,25 +61,36 @@ const sectionReport = (() => {
     const here = { publisher: "Lovdata", title: name, url: s.lovdata_url || doc.eli || "https://api.lovdata.no/", date: dated(doc.id) };
     const data = { publisher: "Lovdata", title: LAW_DATA, url: "https://api.lovdata.no/", date: laws ? "Lovene slik de sto " + day(laws) + (regulations ? ", forskriftene slik de sto " + day(regulations) : "") : "Vi vet ikke hvilken dag filene ble hentet" };
     const register = { publisher: "Brønnøysundregistrene", title: "Oppgaveregisteret, alle skjemaene", url: "https://data.brreg.no/oppgaveregisteret/oppslag/", date: d.registerAsOf ? "Slik registeret sto " + day(cut(d.registerAsOf)) : "Vi vet ikke hvilken dag registeret ble lest" };
+    // A text that names only the first says where the rest are: the page of the section has them all (issue #1030)
+    const listedHere = words => listed(words) + (words.length > NAMED ? " (hele listen: " + PORTAL + "#section/" + enc(s.id) + ")" : "");
     const layers = [], add = (id, title, held, build) => layers.push({ id, title, one: ONE[id] || title, n: null, rows: [], says: [], short: [], named: id === "kostnad" ? "brukere og kostnad" : "", none: "Vi har ikke data om dette nå: " + title + ".", ...(held === null || held === undefined ? {} : build(held)) });
     const st = (label, text, refs, by) => ({ label, text, refs, ...(by ? { by } : {}) });
     const from = r => docName(r.from_document_title, r.from_document_short_title) + (r.from_section_number ? " " + sectionHead(r.from_section_number) : ""), documents = rows => once(rows, r => r.from_document_id), title = r => docName(r.from_document_title, r.from_document_short_title);
     add("forskrifter", "forskrifter med hjemmel i paragrafen", d.incoming, all => { const rows = documents(all.filter(issuedUnder)), words = all.filter(basisInText), short = rows.length ? [st(FACT, count(rows.length, "forskrift oppgir", "forskrifter oppgir") + " paragrafen som hjemmel.", [data])] : [];
       return { n: rows.length, short, rows: [...rows.map(r => ({ text: title(r), hash: "document/" + enc(r.from_document_id) })), ...once(words, from).map(r => ({ text: from(r), sub: "har ordene «hjemmel i» ved paragrafen", hash: r.from_section_id ? "section/" + enc(r.from_section_id) : "document/" + enc(r.from_document_id) }))],
-        names: true, says: [...(rows.length ? [st(FACT, count(rows.length, "forskrift oppgir", "forskrifter oppgir") + " paragrafen som hjemmel: " + listed(rows.map(title)) + ".", [data])] : []), ...(words.length ? [st(FOUND, "Ordene «hjemmel i» står også ved paragrafen i " + listed(once(words, from).map(from)) + ". Les stedene for å se om de hviler på paragrafen.", [data])] : [])],
+        names: true, says: [...(rows.length ? [st(FACT, count(rows.length, "forskrift oppgir", "forskrifter oppgir") + " paragrafen som hjemmel: " + listedHere(rows.map(title)) + ".", [data])] : []), ...(words.length ? [st(FOUND, "Ordene «hjemmel i» står også ved paragrafen i " + listed(once(words, from).map(from)) + ". Les stedene for å se om de hviler på paragrafen.", [data])] : [])],
         none: "Ingen forskrift i dataene oppgir paragrafen som hjemmel. Lokale forskrifter er ikke med." }; });
     add("henvisninger", "steder i regelverket som viser til paragrafen", d.incoming, all => { const rows = all.filter(r => r.type === "HENVISER_TIL"), places = once(rows, r => r.from_section_id || r.from_document_id), docs = documents(rows), start = count(places.length, "sted", "steder") + " i " + count(docs.length, "lov eller forskrift", "lover og forskrifter") + " viser til paragrafen";
       return { n: places.length, names: true, short: places.length ? [st(FACT, start + ".", [data])] : [], rows: places.map(r => ({ text: from(r), hash: r.from_section_id ? "section/" + enc(r.from_section_id) : "document/" + enc(r.from_document_id) })),
-        says: places.length ? [st(FACT, start + ": " + listed(docs.map(title)) + ".", [data])] : [], none: "Ingen steder i dataene viser til paragrafen." }; });
+        says: places.length ? [st(FACT, start + ": " + listedHere(docs.map(title)) + ".", [data])] : [], none: "Ingen steder i dataene viser til paragrafen." }; });
     add("skjemaer", "skjemaer med paragrafen som hjemmel", d.forms, all => { const rows = once(all, r => r.form_id), start = count(rows.length, "skjema oppgir", "skjemaer oppgir") + " paragrafen som hjemmel";
-      return { n: rows.length, names: true, short: rows.length ? [st(FACT, start + ".", [register])] : [], rows: rows.map(r => ({ text: r.form_title, sub: r.owner_name, hash: "form/" + enc(r.form_id) })), says: rows.length ? [st(FACT, start + ": " + listed(rows.map(r => "«" + r.form_title + "» (" + r.owner_name + ")")) + ".", [register])] : [],
+      return { n: rows.length, names: true, short: rows.length ? [st(FACT, start + ".", [register])] : [], rows: rows.map(r => ({ text: r.form_title, sub: r.owner_name, hash: "form/" + enc(r.form_id) })), says: rows.length ? [st(FACT, start + ": " + listedHere(rows.map(r => "«" + r.form_title + "» (" + r.owner_name + ")")) + ".", [register])] : [],
         none: "Ingen skjemaer i Oppgaveregisteret oppgir paragrafen som hjemmel." }; });
+    const ofWhole = documentCarriesOut(doc, d.documentCarriesOut), source = { ...here, title: docName(doc.title, doc.short_title), url: doc.eli || here.url };   // said where the section itself links to none
     add("eos", "EU-rettsakter paragrafen lenker til", d.acts, rows => { const act = a => a.act.toUpperCase().replace(/\*$/, ""), carried = rows.filter(a => a.carries_out);
       return { n: rows.length, rows: rows.map(a => ({ text: act(a), sub: a.carries_out ? "paragrafen sier selv at den gjennomfører den" : "", hash: "eu-act/" + enc(a.act) })), short: [], says: rows.length ? [st(FACT, "Paragrafen lenker til " + listed(rows.map(act)) + "." + (carried.length ? " Den sier selv at den gjennomfører " + listed(carried.map(act)) + "." : ""), [here])] : [],
-        none: "Paragrafen lenker ikke til noen EU-rettsakt. Det betyr ikke at endringen er uten betydning for EØS-reglene." }; });
-    add("tjenester", "tjenester KI har koblet til paragrafen", d.services, rows => ({ n: rows.length, short: [], rows: rows.map(t => ({ text: t.label, sub: t.recipients || "", hash: "service-type/" + enc(t.id) })),
-      says: byMaker(rows).map((g, i) => st(READ, (i ? "KI har også koblet " : "KI har koblet ") + count(g.rows.length, "tjeneste", "tjenester") + " til paragrafen ut fra teksten i den: " + listed(g.rows.map(t => t.label)) + ".", [here], g.by)), none: "KI har ikke koblet noen tjeneste til paragrafen. Listen over tjenester er ikke komplett." }));
-    add("kostnad", "brukte kommunene netto på tjenestene", d.areas, areas => { const lines = areas.flatMap(a => a.cost_lines.map(l => ({ ...l, area: a }))), kostra = l => table("12367", "KOSTRA-regnskapet", l.year), says = [], short = [];
+        none: "Paragrafen lenker ikke til noen EU-rettsakt. Det betyr ikke at endringen er uten betydning for EØS-reglene.", ofWhole: ofWhole && { says: st(FACT, ofWhole, [source]), document: doc } }; });
+    const whole = String(doc.id).startsWith("law:") ? "loven" : "forskriften";
+    add("tjenester", "tjenester KI har koblet til paragrafen", d.services, rows => { const tiedTo = t => TIED[t.via || "section"](t, whole), around = rows.filter(t => AROUND.includes(t.via)).length;
+      const to = " KI har koblet til " + (!around ? "paragrafen" : (around < rows.length ? "paragrafen, kapitlet eller " : "kapitlet eller ") + whole);
+      return { n: rows.length, short: [], title: "tjenester" + to, one: "tjeneste" + to, rows: rows.map(t => ({ text: t.label, sub: t.recipients || "", hash: "service-type/" + enc(t.id) })),
+        says: [...new Set(rows.map(tiedTo))].flatMap(place => byMaker(rows.filter(t => tiedTo(t) === place)).map(g => ({ ...g, place }))).map((g, i) => st(READ, (i ? "KI har også koblet " : "KI har koblet ") + count(g.rows.length, "tjeneste", "tjenester") + " til " + g.place + ": " + listed(g.rows.map(t => t.label)) + ".", [here], g.by)),
+        none: "KI har ikke koblet noen tjeneste til paragrafen. Listen over tjenester er ikke komplett." }; });
+    // Without a service area with accounts, the cost is the one the shared answer gives for the services, in its own words.
+    const ofServices = !(d.areas || []).some(a => a.cost_lines.length) && d.cost || null;
+    if (ofServices) add("kostnad", "brukte " + (ofServices.own ? "kommunene" : "fylkeskommunene") + " netto på tjenestene", ofServices, cost => ({ n: cost.functions, ofServices: true, lead: cost.amount, says: [st(SUM, cost.text, cost.refs)], short: [st(SUM, (cost.own ? "Kommunene" : "Fylkeskommunene") + " brukte til sammen " + cost.amount + " netto på KOSTRA-funksjonene til tjenestene i listen.", cost.refs)],
+        note: "Tallet er SSBs. KI har koblet tjenestene det gjelder. Ingen fagperson har validert koblingene." }));
+    else add("kostnad", "brukte kommunene netto på tjenesteområdene", d.areas, areas => { const lines = areas.flatMap(a => a.cost_lines.map(l => ({ ...l, area: a }))), kostra = l => table("12367", "KOSTRA-regnskapet", l.year), says = [], short = [];
       for (const l of lines) {
         const half = middleHalf((d.spread || {})[l.id] || []), what = "«" + lineName(l) + "»", sum = st(SUM, "Kommunene brukte til sammen " + kroner(l.net) + " netto på " + what + " i " + l.year + ". Summen er for " + count(l.kommuner, "kommune", "kommuner") + ".", [kostra(l)]);
         says.push(sum);
@@ -67,8 +105,8 @@ const sectionReport = (() => {
     add("krav", "krav i rundskriv, funnet av KI", d.circulars, rows => { const of = (key, words) => { const n = rows.filter(r => r.stands_in === key).length; return n ? words(number(n)) : null; };
       return { n: rows.length, short: [], rows: rows.map(r => ({ text: r.asks, sub: "«" + r.quote + "»", url: r.read_from })), says: byMaker(rows).map((g, i) => st(READ, "KI har funnet " + number(g.rows.length) + " krav til kommunene i rundskriv som handler om paragrafen." + (i ? "" : " " + [of("law", n => n + " står også i loven"), of("sharper", n => n + " går lenger enn lovens ord"), of("circular", n => n + " fant KI ikke i loven"), of("elsewhere", n => n + " bygger på en annen lov"), of("models_differ", n => n + " er to KI-modeller uenige om")].filter(Boolean).join(", ") + "."),
         once(g.rows, r => r.circular_id).map(r => ({ publisher: r.issuer, title: r.circular_title, url: r.publisher_url, date: "Lest av KI " + day(r.read_on) })), g.by)), none: "KI har ikke funnet krav i rundskriv om paragrafen. Bare noen få rundskriv er lest." }; });
-    add("plikter", "mulige plikter for kommunen i paragrafen", d.duties, rows => { const said = [...new Set(rows.flatMap(r => r.statements.map(x => x.sentence)).filter(Boolean))];
-      return { n: said.length, rows: [], short: said.length ? [st(DUTY, count(said.length, "setning", "setninger") + " i paragrafen har ord som «kommunen skal».", [here])] : [], says: said.map(x => st(DUTY, "«" + x + "»", [here])),
+    add("plikter", "mulige plikter for kommunen i paragrafen", d.duties, rows => { const county = rows.length > 0 && rows.every(r => r.levels === "fylkeskommune"), said = [...new Set(rows.flatMap(r => r.statements.map(x => x.sentence)).filter(Boolean))];
+      return { ...(county ? { title: "mulige plikter for fylkeskommunen i paragrafen", one: "mulig plikt for fylkeskommunen i paragrafen" } : {}), n: said.length, rows: [], short: said.length ? [st(DUTY, count(said.length, "setning", "setninger") + " i paragrafen har ord som «" + (county ? "fylkeskommunen" : "kommunen") + " skal».", [here])] : [], says: said.map(x => st(DUTY, "«" + x + "»", [here])),
         none: "Et program har ikke funnet ord som «kommunen skal» i paragrafen. Det betyr ikke at paragrafen er uten plikter." }; });
     add("forarbeider", "innstillinger fra Stortinget som omtaler paragrafen", d.prep, all => { const rows = once(all, r => r.url + r.act_id);
       return { n: rows.length, listed: false, short: [], rows: rows.map(r => ({ text: r.recommendation, sub: r.act_title || "", url: r.url })), says: rows.map(r => st(FOUND, r.recommendation + " omtaler paragrafen. " + (r.act_title ? "Den gjelder «" + r.act_title + "» av " + day(r.act_date) : "Den gjelder loven av " + day(r.act_date)) + (r.proposal ? ", som ble foreslått i " + r.proposal : "") + ".", [{ publisher: "Stortinget", title: r.recommendation, url: r.url, date: "Hentet da nettsiden ble bygget. Vi vet ikke hvilken dag" }])),
@@ -86,7 +124,10 @@ const sectionReport = (() => {
     const ground = { same: layer("kostnad").short, change: ["forskrifter", "henvisninger", "skjemaer"].flatMap(id => layer(id).short), guidance: layer("veiledning").short, money: widest,
       agreement: most ? [st(SUM, number(most) + " kommuner har regnskapstall for tjenestene. Skal avtalen gjelde hele landet, må alle kommunene være med.", [table("12367", "KOSTRA-regnskapet", d.areas.flatMap(a => a.cost_lines)[0].year)])] : [], narrower: layer("plikter").short };
     const rule = d.instruction ? { publisher: "Lovdata", title: "Utredningsinstruksen punkt 2-1", url: d.instruction, date: dated("forskrift:") } : null;
-    return { id: s.id, name, own: sectionOwnTitle(s.number, s.title), dated, title: "Endring i " + lowerFirst(name), heading: sectionLabel(s.number, s.title), text: s.text || "", here, rule, facts: [st(FACT, name + (sectionOwnTitle(s.number, s.title) ? " har overskriften «" + sectionOwnTitle(s.number, s.title) + "»." : " står i dataene."), [here])], layers, ground, texts: [] };
+    // A later law with the very same name that is made and not in force: the reader should see it before proposing a change in the law of today. The name is the only sign, and the text says no more than that.
+    const facts = [st(FACT, name + (sectionOwnTitle(s.number, s.title) ? " har overskriften «" + sectionOwnTitle(s.number, s.title) + "»." : " står i dataene."), [here])], next = d.later || null;
+    if (next) facts.push(st(FACT, "En nyere lov har samme navn som loven paragrafen står i: " + citedAct(next.id.replace("law:", "lov/")) + ". Den er vedtatt, men er ikke i kraft i dataene våre.", [{ publisher: "Lovdata", title: next.title, url: next.eli || "https://api.lovdata.no/", date: dated(next.id) }]));
+    return { id: s.id, name, own: sectionOwnTitle(s.number, s.title), dated, next, title: "Endring i " + lowerFirst(name), heading: sectionLabel(s.number, s.title), text: s.text || "", here, rule, facts, layers, ground, texts: [] };
   }
   const NO_GROUND = { same: "Vi har ikke tall for hva kommunene bruker på dette i dag.", change: "Vi fant ingen forskrifter, henvisninger eller skjemaer som bygger på paragrafen.", guidance: "Vi fant ingen rundskriv eller veiledning om paragrafen.", money: "Vi har ikke tall for forskjellene mellom kommunene.",
     agreement: "Vi har ikke tall for hvor mange kommuner det gjelder.", narrower: "Et program har ikke funnet ord som «kommunen skal» i paragrafen." };
@@ -102,6 +143,7 @@ const sectionReport = (() => {
     for (const a of alts.filter(x => x.on)) {
       const at = "alt-" + a.id, t = textFor(m, a.id); sub(a.id === "own" ? "Vårt eget alternativ: " + a.title : a.title, at);
       if (filled(a.detail || "")) mine(", hva endringen går ut på", a.detail, at);
+      if (t && t.what) for (const c of t.what) tell({ label: PROPOSAL, more: ", for denne paragrafen", text: c.text, refs: claimRefs(c, m), by: makerOf(t) }, at);
       if (t) for (const [side, word] of [["for", ", for"], ["against", ", mot"]]) for (const c of t[side]) tell({ label: PROPOSAL, more: word, text: c.text, refs: claimRefs(c, m), by: makerOf(t) }, at);
       if (m.ground[a.id]) { if (m.ground[a.id].length) for (const g of m.ground[a.id]) tell(g, at); else p(noGround[a.id], at); }
       if (filled(a.own.gives)) mine(", for", a.own.gives, at);
@@ -113,7 +155,7 @@ const sectionReport = (() => {
     const w = workbench.writer(m), { blocks, head, p, say, mine, made, list } = w, makers = new Map();
     const open = (key, more, at) => filled(s[key]) ? mine(more, s[key], at) : p("Må fylles ut av dere: " + OPEN.find(o => o[0] === key)[1] + ".", at);
     const tell = (st, at) => { if (st.by) makers.set(madeBy(st.by), 1); say(st, at); };
-    const layer = id => { const l = m.layers.find(x => x.id === id), at = "l-" + id; if (s.skip.includes(id)) return; if (l.n) { for (const x of l.says) tell(x, at); if (l.note) p(l.note, at); } else p(l.none, at); };
+    const layer = id => { const l = m.layers.find(x => x.id === id), at = "l-" + id; if (s.skip.includes(id)) return; if (l.n) { for (const x of l.says) tell(x, at); if (l.note) p(l.note, at); } else { p(l.none, at); if (l.ofWhole) tell(l.ofWhole.says, at); } };
     blocks.push({ kind: "kind", text: "KONSEKVENSKAPITTEL (UTKAST)" }, { kind: "title", text: m.title, at: "saken" });
     made(today);
     const ai = blocks.length;
@@ -123,7 +165,7 @@ const sectionReport = (() => {
     open("problem", ", problemet", "problem"); open("goal", ", målet", "problem");
     for (const id of ["lovforslag", "forarbeider", "dommer"]) layer(id);
     head("2. HVILKE TILTAK ER RELEVANTE?", "alternativer");
-    p("Rekkefølgen er ikke en rangering." + (m.texts.length ? " " + SAME_FOR_ALL : ""), "alternativer");
+    p("Rekkefølgen er ikke en rangering." + (m.texts.length ? " " + saidOf(m) : ""), "alternativer");
     const alts = alternativesOf(s);
     tellWays(w, tell, m, alts, NO_GROUND);
     head("3. HVILKE PRINSIPIELLE SPØRSMÅL REISER TILTAKENE?", "prinsipp");
@@ -147,30 +189,19 @@ const sectionReport = (() => {
     p("Opplysninger kan mangle eller være endret. Kontroller kildene før teksten sendes videre.");
     return list();
   }
-  return { WAYS, SAME_FOR_ALL, NO_GROUND, OPEN, matterOf, empty, alternativesOf, missingOf, textFor, claimRefs, makerOf, byMaker, middleHalf, madeBy, filled, joined, count, tellWays, textOf };
+  return { WAYS, saidOf, withOwn, NO_GROUND, OPEN, matterOf, servicesOf, twoSums, empty, alternativesOf, missingOf, textFor, claimRefs, makerOf, byMaker, middleHalf, madeBy, filled, joined, count, tellWays, textOf };
 })();
-
-// The field that finds a section by its citation, for every workbench that starts from one. `at` is the start of the address the section is opened at.
-function sectionFinder(question, at) {
-  const field = el("input", { type: "search", id: "wb-paragraf", class: "wb-field", autocomplete: "off" }), out = el("div", { role: "status" });
-  const form = el("form", { role: "search", "aria-label": "Finn paragrafen" }, el("p", { class: "wb-p" }, el("label", { for: "wb-paragraf" }, question), field, el("span", { class: "soft" }, "Skriv lov og paragraf, for eksempel «helse- og omsorgstjenesteloven § 3-2».")), el("button", { type: "submit", class: "primary" }, "Finn paragrafen"));
-  const madeOn = s => { const on = /^(?:law|forskrift):(\d{4}-\d\d-\d\d)/.exec(s.document_id || ""); return on ? " (" + (s.document_id.startsWith("law:") ? "lov" : "forskrift") + " av " + day(on[1]) + ") " : " "; };   // two laws may have one name
-  form.addEventListener("submit", async event => { event.preventDefault(); const q = field.value.trim(); if (!q) { out.textContent = "Skriv lov og paragraf først."; return; }
-    let found; try { found = (await api("/cite", { q })).data.sections; } catch (error) { if (error && error.failed) { out.replaceChildren(el("p", {}, "Vi fikk ikke søkt. Prøv igjen.")); return; } found = []; }
-    if (found.length === 1) { location.hash = at + enc(found[0].id); return; }
-    out.replaceChildren(found.length ? el("div", {}, el("p", {}, "Flere paragrafer passer. Velg én:"), el("ul", { class: "list" }, found.map(s => el("li", {}, link(at + enc(s.id), docName(s.document_title, s.document_short_title) + " " + sectionLabel(s.number, s.title)), madeOn(s), inForceTag(s.document_in_force_state, s.document_in_force_next, String(s.document_id).split(":")[0], s.document_in_force_decree)))))
-      : el("p", {}, "Vi fant ikke paragrafen ut fra det du skrev. Skriv både navnet på loven og nummeret på paragrafen, eller ", link("search/section/" + enc(q), "søk i lovteksten"), ".")); });
-  return [form, out];
-}
 
 const draftList = (saved, at) => saved.length ? el("section", { class: "group" }, el("h2", { class: "small" }, "Utkast i denne nettleseren"), el("ul", { class: "list" }, saved.map(d => el("li", {}, link(at + enc(d.matter), d.name || d.matter), el("div", { class: "soft" }, "Sist endret " + day(d.saved)))))) : null;
 
 // Finding the section: by its citation, or among the drafts the browser has.
 async function sectionBenchHome(says) {
+  const movedOn = pageWatch();
   const areas = await api("/service-areas").catch(notThere), starts = sectionsWithAccounts(areas ? areas.data : []);
+  if (movedOn()) return;
   const saved = workbench.drafts("paragraf");
   visit("Arbeidsbenk: paragrafer");
-  show(el("p", { class: "overline" }, "Arbeidsbenk · utredning"), el("h1", { class: "small" }, "Hvilken regel skal dere utrede?"), says ? el("p", { class: "note" }, says) : null,
+  show(el("p", { class: "overline" }, "Arbeidsbenk · Regelutvikling"), el("h1", { class: "small" }, "Hvilken regel skal dere utrede?"), says ? el("p", { class: "note" }, says) : null,
     el("p", { class: "lead" }, "Velg en paragraf. Du får hva som er koblet til den, alternativer til en ny regel, og et utkast til konsekvenskapittel du kan lime inn i høringsnotatet."), sectionFinder("Hvilken paragraf vil dere endre?", "arbeidsbenk/paragraf/"),
     draftList(saved, "arbeidsbenk/paragraf/"),
     starts.length ? el("section", { class: "group" }, el("h2", { class: "small" }, "Paragrafer vi også har kommunenes regnskap for"), el("p", { class: "soft" }, "Koblingen mellom paragraf og tjenesteområde er ikke validert."),
@@ -181,21 +212,23 @@ async function sectionBenchHome(says) {
 
 const INSTRUCTION = "section:2016-02-19-184:kapittel-2-kapittel-1";   // the six questions of utredningsinstruksen
 // The section with everything the data holds around it, for the workbenches that start from one. `texts` is where its own AI text is. Null when no section has the id.
+// Only a law can have a later one with its name; a regulation is not asked about.
+const laterLaw = async doc => doc.id.startsWith("law:") ? api("/documents/" + enc(doc.id) + "/later-law").catch(notThere) : null;
 async function sectionMatter(id, texts) {
   const path = "/sections/" + enc(id), get = of => api(path + "/" + of).catch(notThere), body = await api(path).catch(notThere);
   if (!body) return null;
-  const [incoming, forms, acts, services, areas, circulars, duties, prep, comments, rulings, bills, written, instruction] = await Promise.all([all(path + "/referred-by"), formsOn(path + "/forms"), get("eu-acts"), get("service-types"), get("service-areas"), get("circular-requirements"), formsOn(path + "/duties"), get("preparatory-works"), get("comments"), get("court-decisions"), get("bill-remarks"), api(texts).catch(notThere), api("/sections/" + enc(INSTRUCTION)).catch(notThere)]);
+  const [incoming, forms, acts, rests, services, areas, circulars, duties, prep, comments, rulings, bills, written, instruction, later] = await Promise.all([all(path + "/referred-by"), formsOn(path + "/forms"), get("eu-acts"), consequence.facts({ sections: [id], name: "paragrafen" }).catch(notThere), get("services"), get("service-areas"), get("circular-requirements"), formsOn(path + "/duties"), get("preparatory-works"), get("comments"), get("court-decisions"), get("bill-remarks"), api(texts).catch(notThere), api("/sections/" + enc(INSTRUCTION)).catch(notThere), laterLaw(body.data.document)]);
   const lines = areas ? areas.data.flatMap(a => a.cost_lines.map(l => [a.id, l.id])) : [], rows = await Promise.all(lines.map(([area, line]) => everyRow("/service-areas/" + enc(area) + "/kommuner", { line }).then(r => r.data).catch(notThere))), of = x => x ? x.data : null, at = forms && forms.provenance.find(p => String(p.source).includes("oppgaveregisteret"));
-  const m = { ...sectionReport.matterOf({ section: body.data, asOf: body.build.law_data_as_of, registerAsOf: at && at.as_of, incoming: incoming.data, forms: of(forms), acts: of(acts), services: of(services), areas: of(areas), spread: Object.fromEntries(lines.map(([, line], i) => [line, rows[i] || []])), circulars: of(circulars), duties: of(duties), prep: of(prep), comments: of(comments), rulings: of(rulings), bills: of(bills),
+  const m = { ...sectionReport.matterOf({ section: body.data, asOf: body.build.law_data_as_of, registerAsOf: at && at.as_of, incoming: incoming.data, forms: of(forms), acts: of(acts), documentCarriesOut: acts && acts.page ? acts.page.document_carries_out : 0, services: rests ? sectionReport.servicesOf(rests.services, of(services)) : null, cost: rests ? consequence.costOf(rests) : null, areas: of(areas), spread: Object.fromEntries(lines.map(([, line], i) => [line, rows[i] || []])), circulars: of(circulars), duties: of(duties), prep: of(prep), comments: of(comments), rulings: of(rulings), bills: of(bills), later: of(later),
     instruction: instruction ? instruction.data.lovdata_url || instruction.data.document.eli : null }), code: "", areas: [], figures: null, duties: null, lawSource: {} };
-  return { m, body, written: of(written), bodies: [body, incoming, forms, acts, services, areas, circularsOf(circulars), duties, prep, comments, rulings, bills, written].filter(Boolean) };
+  return { m, body, written: of(written), bodies: [body, incoming, forms, acts, rests && rests.body, services, areas, circularsOf(circulars), duties, prep, comments, rulings, bills, written, later && later.data ? later : null].filter(Boolean) };
 }
 // One layer: how many, and then everything it holds when it is opened. What AI has read stands in AI's frame, one for each model and day. `take` is the box that takes it into the text or out of it.
 function sectionLayer(l, statement, take) {
   const item = r => el("li", {}, r.url ? outside(r.url, r.text) : link(r.hash, r.text), r.sub ? el("div", { class: "soft" }, r.sub) : null), facts = rows => el("ul", { class: "wb-facts" }, rows.map(f => statement(f)));
   const list = l.rows.length ? el("ul", { class: "list" }, l.rows.map(item)) : null, byAi = l.says.filter(x => x.by), plain = l.says.filter(x => !x.by), shown = l.names && l.short.length ? [...l.short, ...plain.slice(1)] : plain;   // where the list under it has the names, the sentence need not
   return el("div", { class: "wb-layer" }, el("details", {}, el("summary", {}, el("strong", {}, l.lead || (l.n === null ? "Ukjent" : number(l.n))), " ", l.n === null ? "antall " + l.title : l.n === 1 && !l.lead ? l.one : l.title, byAi.length ? [" ", notReviewed()] : null),
-    l.n ? [shown.length ? facts(shown) : null, byAi.map((x, i) => kiBlock("analysis", x.by, { about: lowerFirst(l.title) }, statement(x, "p"), i ? null : list)), byAi.length ? null : l.listed === false ? null : list, l.note ? el("p", { class: "soft" }, l.note) : null] : el("p", {}, l.none)), take);
+    l.n ? [shown.length ? facts(shown) : null, byAi.map((x, i) => kiBlock("analysis", x.by, { about: lowerFirst(l.title) }, statement(x, "p"), i ? null : list)), byAi.length ? null : l.listed === false ? null : list, l.note ? el("p", { class: "soft" }, l.note) : null] : [el("p", {}, l.none), l.ofWhole ? [facts([l.ofWhole.says]), el("p", {}, euListOf(l.ofWhole.document))] : null]), take);
 }
 
 // What the reader recommends: one of the alternatives that are in the text, or none. Nothing is chosen beforehand. `few` is said when there is too little besides going on as today to choose between.
@@ -217,7 +250,8 @@ function sectionChoice(altsOf, legend, few) {
 // What AI says for and against one way, in AI's frame. Nothing where AI has not written it.
 function sectionSides(m, title, text) {
   const side = (word, claims) => [el("h4", {}, word), el("ul", { class: "wb-claims" }, claims.map(c => el("li", {}, c.text, workbench.sourcesOf(sectionReport.claimRefs(c, m)))))];
-  return text ? kiBlock("proposal", text, { about: "til hva som taler for og mot: " + lowerFirst(title) }, side("Taler for", text.for), side("Taler mot", text.against)) : null;
+  const what = text && text.what ? text.what.map(c => el("p", {}, c.text, workbench.sourcesOf(sectionReport.claimRefs(c, m)))) : null;
+  return text ? kiBlock("proposal", text, { about: (what ? "for denne paragrafen: " : "til hva som taler for og mot: ") + lowerFirst(title) }, what, side("Taler for", text.for), side("Taler mot", text.against)) : null;
 }
 // One kind of alternative: what AI says for and against, then what the data holds of this section, then the reader's own reasons.
 function sectionWay(ui, { m, key, title, text, ground, noGround, own }) {
@@ -233,11 +267,14 @@ function sectionOwnWay(ui) {
 }
 
 async function sectionBench(id) {
+  const movedOn = pageWatch();
   if (!id) return sectionBenchHome();
-  const found = await sectionMatter(id, "/change-alternatives");
+  const [found, own] = await Promise.all([sectionMatter(id, "/change-alternatives"), api("/sections/" + enc(id) + "/change-alternatives").catch(notThere)]);
+  if (movedOn()) return;
   if (!found) return sectionBenchHome("Vi fant ikke paragrafen i adressen. Den kan ha fått et nytt nummer, eller adressen er feil.");
-  const m = { ...found.m, texts: (found.written || []).filter(kiMarked) };
+  const m = { ...found.m, texts: sectionReport.withOwn((found.written || []).filter(kiMarked), (own ? own.data : []).filter(kiMarked)) };
   const ways = sectionReport.WAYS.map(w => w[0]), choice = sectionChoice(sectionReport.alternativesOf, "Hva anbefaler dere?", "Teksten har færre enn to alternativer til ingen endring. De som skal avgjøre saken, bør ha noe å velge mellom."), drawChoice = choice.draw;
+  const affected = consequence.block({ sections: [id], name: "paragrafen" }, {});   // made once: the workbench draws its parts again as the reader writes
   const parts = ui => {
     const { field, tick, ownPart, statement } = ui, facts = list => el("ul", { class: "wb-facts" }, list.map(f => statement(f))), own = (label, key, where, size = 2) => field(label, () => ui.s[key], v => { ui.s[key] = v; }, where, size);
     const layer = l => sectionLayer(l, statement, tick("Ta med", () => !ui.s.skip.includes(l.id), on => { ui.s.skip = on ? ui.s.skip.filter(x => x !== l.id) : [...ui.s.skip, l.id]; }, "l-" + l.id, "Ta med i teksten: " + l.title));
@@ -245,15 +282,15 @@ async function sectionBench(id) {
       own: key === "change" ? ownPart("hva endringen går ut på", own("Hva går endringen ut på?", "change", "alt-change"), el("p", { class: "soft" }, "Skriv med egne ord. Du trenger ikke skrive lovtekst.")) : null });
     const pick = ids => ids.map(x => layer(m.layers.find(l => l.id === x)));
     return [
-      [facts([...m.facts, ...m.ground.change, ...m.ground.same]), m.text ? el("details", {}, el("summary", {}, "Les paragrafen"), el("p", { style: "white-space:pre-line" }, m.text)) : null, ownPart("problem og mål", own("Hva er problemet?", "problem", "problem"), own("Hva skal endringen føre til?", "goal", "problem"))],
-      [el("p", {}, "Dette er koblet til paragrafen i dag. Det viser hvem og hva dere må se på, ikke hva en endring vil føre til."), pick(["forskrifter", "henvisninger", "skjemaer", "tjenester", "kostnad", "krav", "veiledning", "plikter", "eos", "lovforslag", "forarbeider", "dommer"]),
+      [facts([...m.facts, ...m.ground.change, ...m.ground.same]), m.text ? el("details", {}, el("summary", {}, "Les paragrafen"), el("p", { style: "white-space:pre-line" }, m.text)) : null, m.next ? el("p", { class: "note" }, "Se om den nye loven løser problemet, før dere foreslår en endring i dagens lov.") : null, ownPart("problem og mål", own("Hva er problemet?", "problem", "problem"), own("Hva skal endringen føre til?", "goal", "problem"))],
+      [el("p", {}, "Dette er koblet til paragrafen i dag. Det viser hvem og hva dere må se på, ikke hva en endring vil føre til."), affected, el("h3", {}, "Alt som er koblet til paragrafen"), sectionReport.twoSums(m), pick(["forskrifter", "henvisninger", "skjemaer", "tjenester", "kostnad", "krav", "veiledning", "plikter", "eos", "lovforslag", "forarbeider", "dommer"]),
         ownPart("det dataene ikke har", own("Hvor varige er virkningene, og hvem andre blir berørt?", "effects", "virkninger"), own("Hvilke prinsipielle spørsmål reiser tiltakene?", "principle", "prinsipp"))],
-      [el("p", { class: "note" }, m.texts.length ? sectionReport.SAME_FOR_ALL + " Under «Om denne paragrafen» står det vi har om nettopp denne." : "KI har ikke skrevet hva som taler for og mot. Det må dere skrive."), el("p", {}, "Alle er med i teksten til du tar dem ut. Rekkefølgen er ikke en rangering."), sectionReport.WAYS.map(way),
+      [el("p", { class: "note" }, m.texts.length ? sectionReport.saidOf(m) + " Under «Om denne paragrafen» står det vi har om nettopp denne." : "KI har ikke skrevet hva som taler for og mot. Det må dere skrive."), el("p", {}, "Alle er med i teksten til du tar dem ut. Rekkefølgen er ikke en rangering."), sectionReport.WAYS.map(way),
         sectionOwnWay(ui),
         choice.box(ui, own("Hvorfor?", "why", "valg", 3)), ownPart("forutsetninger", own("Hva må være på plass for at tiltaket skal virke?", "conditions", "forutsetninger"))]];
   };
   return workbench.bench({ key: "paragraf." + id, m, areas: [], first: sectionReport.empty, parts, textOf: sectionReport.textOf, missingOf: sectionReport.missingOf, into: "høringsnotatet eller saksbehandlingssystemet", pick: "",
     nameOf: () => m.title, tidy: s => { s.out = s.out.filter(x => ways.includes(x)); s.skip = s.skip.filter(x => m.layers.some(l => l.id === x)); if (s.choice && !sectionReport.alternativesOf(s).some(a => a.id === s.choice && a.on)) s.choice = ""; },
-    redraw: (ui, where) => { if (["alt-own", "alternativer"].includes(where)) drawChoice(ui); }, filled: ui => { choice.clear(); drawChoice(ui); }, visited: "Utredning: " + short(m.name, 24), bodies: found.bodies,
-    heads: () => [el("p", {}, link("arbeidsbenk/paragraf", "Velg en annen paragraf"), " · ", link("section/" + enc(id), "Paragrafen i Forvaltningstvilling Norge"), " · ", link("lab/" + enc(id), "Lovlaben")), el("p", { class: "overline" }, "Arbeidsbenk · utredning"), el("h1", { class: "small" }, "Hvem blir berørt, og hva kan dere gjøre i stedet?"), el("p", { class: "lead" }, m.name + (m.own ? ": " + m.own : ""))] });
+    redraw: (ui, where) => { if (["alt-own", "alternativer"].includes(where)) drawChoice(ui); }, filled: ui => { choice.clear(); drawChoice(ui); }, visited: "Utredning: " + short(m.name, 24), bodies: [...found.bodies, own].filter(Boolean),
+    heads: () => [el("p", {}, link("arbeidsbenk/paragraf", "Velg en annen paragraf"), " · ", link("section/" + enc(id), "Paragrafen i Forvaltningstvilling Norge"), " · ", link("lab/" + enc(id), "Lovlaben")), el("p", { class: "overline" }, "Arbeidsbenk · Regelutvikling"), el("h1", { class: "small" }, "Hvem blir berørt, og hva kan dere gjøre i stedet?"), el("p", { class: "lead" }, m.name + (m.own ? ": " + m.own : ""))] });
 }

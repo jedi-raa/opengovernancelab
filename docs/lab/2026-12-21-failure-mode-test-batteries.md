@@ -69,7 +69,7 @@ The batteries do not depend on each other. Give each to its own subagent with th
 
 **B-5 Model answers** (F-10, F-11). Repository and full graph.
 - `pytest -q tests/test_model_text_gate.py`. The gate (`ogl_publish.modeltext`, #256) lets a stored draft into a build only when its citations, its quotes and the premise of its question hold.
-- `python core/ontology/lab/run_model_text_gate.py questions GRAPH.json --out /tmp/b5`. Report `drawn`, `drawn_wrong` and `written`. On the packs of 19 Dec 2026 the gate finds all 166 drawn false premises (40 of them a ledd the section does not have) and none in 80 controls, and 18 of 21 written ones with none found in 6 true ones. The drawn questions have one form per kind, so they test names and graph, not how people write.
+- `python core/ontology/lab/run_model_text_gate.py questions GRAPH.json --out /tmp/b5`. Report `drawn`, `drawn_wrong` and `written`. On the packs of 19 Dec 2026 the gate finds all 166 drawn false premises (40 of them a ledd the section does not have) and none in 80 controls, and 18 of 21 written ones with none found in 6 true ones. On the packs of 29 Dec 2026, with the cases of issue #325 added (words that say which of two acts with one name is meant, "ikke lenger i bruk", a nynorsk name), it finds 21 of 24 written ones, and none in 9 true ones; the drawn figures are as above. The drawn questions have one form per kind, so they test names and graph, not how people write.
 - `python core/ontology/lab/run_model_text_gate.py score GRAPH.json DRAFTS.jsonl --out /tmp/b5` gives the share a model corrected or declined. BLOCKED until #201 has a model's drafts; no model has been scored.
 - Check that no page shows model text without the AI mark (rule 4).
 
@@ -82,7 +82,7 @@ The batteries do not depend on each other. Give each to its own subagent with th
 - For each route (kommune page, section page, lab, forms, search): keyboard-only walk, visible focus, table headers with scope, text for icons, `lang="nb"`, contrast; run axe-core in the browser session and report the count per route.
   `node scripts/accessibility_check.mjs ADDRESS --axe axe.min.js` does this for every route (#257). Contrast that axe-core cannot decide is measured from the picture the browser draws (#390); a person still has to look at what it lists as "to look at".
 - Every source can be opened (the owner's standing order, 22 Dec 2026): run on **every** pull request that touches the page, and after every deploy.
-  `node scripts/source_links.mjs ADDRESS --links links.json` looks at every route and opens the windows in Utforsk. `links.json` is the input of the link checker; give its result back with `--status FILE`, and a dead link shown as working is a fault. Links to lovdata.no are compared with the build's own addresses and never fetched.
+  `node scripts/source_links.mjs ADDRESS --links links.json` looks at every route and opens the windows in Utforsk. `links.json` is the input of the link checker; give its result back with `--status FILE`, and a dead link shown as working is a fault. Links to lovdata.no are compared with the build's own addresses and never fetched. A link out of the portal that opens in the same window is a fault too (issue #710).
 - Scan rendered text for ids (`law:`, `section:`, `kommune_duty:`), all-caps codes and underscores (#224, #226).
 
 **B-8 No person exposed** (F-17, F-18). Repository and live portal.

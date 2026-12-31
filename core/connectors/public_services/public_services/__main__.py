@@ -4,6 +4,7 @@
     python -m public_services ptv --limit 500 --out /tmp/ptv
     python -m public_services rdf FILE.ttl --key demo --jurisdiction NO --out /tmp/demo
     python -m public_services regelide --commit SHA --out /tmp/regelide
+    python -m public_services regelide-kommune --commit SHA --out /tmp/regelide-kommune
 
 Exit codes: 0 all hard checks pass; 1 a hard check failed (files are still
 written, with ``ok: false``); 2 the source could not be read or is too large
@@ -22,7 +23,7 @@ from pathlib import Path
 
 from . import conformance, model
 from .http import HttpConfig, SourceError
-from .sources import fdk, ptv, rdf_file, regelide
+from .sources import fdk, ptv, rdf_file, regelide, regelide_kommune
 
 
 STAMP_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
@@ -221,6 +222,11 @@ def main(argv: list[str] | None = None) -> int:
         if name == "regelide":
             p.add_argument("--commit", required=True, help="The commit of the Regel-IDE repository to read, in full (40 hex digits).")
             p.add_argument("--file", type=Path, default=None, help="A copy of catalog-full.jsonld already fetched; read instead of fetching.")
+    p = sub.add_parser("regelide-kommune")
+    p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--retrieved-at", type=_utc_stamp, default=None, help="Override the timestamp (UTC, as 2026-12-18T12:00:00Z).")
+    p.add_argument("--commit", required=True, help="The commit of the Regel-IDE repository to read, in full (40 hex digits).")
+    p.add_argument("--file", type=Path, default=None, help="The repository's archive (.tar.gz) already fetched; read instead of fetching.")
     args = parser.parse_args(argv)
     try:
         if args.source == "fdk":
@@ -231,6 +237,8 @@ def main(argv: list[str] | None = None) -> int:
             report = run_ptv(args.out, args.limit, args.retrieved_at, ptv.http_json(config), args.max_triples)
         elif args.source == "regelide":
             report = run_regelide(args.commit, args.out, args.file, args.retrieved_at, args.max_triples)
+        elif args.source == "regelide-kommune":
+            report = regelide_kommune.run(args.commit, args.out, args.file, args.retrieved_at or _now())
         else:
             report = run_rdf(args.file, args.key, args.jurisdiction, args.out, args.retrieved_at, args.max_triples)
     except (SourceError, model.TooManyTriples) as error:

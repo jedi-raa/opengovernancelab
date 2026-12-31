@@ -137,3 +137,82 @@ def test_the_publishers_link_to_a_section_is_read_before_the_words(linker: Linke
 def test_only_a_sentence_about_the_document_itself_says_whether_it_binds():
     assert binding_words([{"text": "Avtalen er ikke bindende for selskapet. Rundskrivet gjelder alle skoler."}]) is None
     assert binding_words([{"text": "Først dette. Veilederen er ikke juridisk bindende. Så dette."}]) == "Veilederen er ikke juridisk bindende."
+
+
+# --- what stands after a letter (issue #681): sentences from Lovdata's packs of December 2026, and DiBK's checklists (issue #339)
+
+STRPL, EL, POLITIL = "law:1981-05-22-25", "law:1991-07-04-47", "law:1995-08-04-53"
+SAK, PBL = "forskrift:2010-03-26-488", "law:2008-06-27-71"
+CITED = [document(STRPL, "Lov om rettergangsmåten i straffesaker (Straffeprosessloven)", "Straffeprosessloven – strpl", "1986-01-01"),
+         document(EL, "Lov om ekteskap (ekteskapsloven)", "Ekteskapsloven – el", "1993-01-01"),
+         document(POLITIL, "Lov om politiet (politiloven)", "Politiloven – politil", "1995-10-01"),
+         document(SAK, "Forskrift om byggesak (byggesaksforskriften)", "Byggesaksforskriften (SAK 10)", "2010-07-01"),
+         document(PBL, "Lov om planlegging og byggesaksbehandling (plan- og bygningsloven)", "Plan- og bygningsloven – pbl", "2009-07-01")]
+NUMBERS = {STRPL: ("100", "100a", "130a", "234a"), EL: ("72", "78", "78a"), POLITIL: ("17", "17b", "17c"), SAK: ("5-4", "5-4a", "6-4"), PBL: ("6-4", "21-2", "29-4")}
+CITED_SECTIONS = [{"id": f"section:{d.split(':')[1]}:paragraf-{n}", "document_id": d, "number": n, "ordinal": i} for d, numbers in NUMBERS.items() for i, n in enumerate(numbers, start=1)]
+
+
+@pytest.mark.parametrize("text, tied", [
+    # domstolloven § 126
+    ("Rettsmøter til behandling av en begjæring om anonym vitneførsel, jf. straffeprosessloven § 130 a eller § 234 a , skal holdes for lukkede dører.",
+     [("130a", "straffeprosessloven § 130 a"), ("234a", "straffeprosessloven § 130 a eller § 234 a")]),
+    # forskrift 2001-07-06-757 § 1: a comma right after the letter
+    ("bortsett fra rettsmøter som holdes til behandling av begjæringer som nevnt i straffeprosessloven § 100 a , § 130 a og § 234 a . For rettsmøter i forliksrådet gjelder bare § 2 .",
+     [("100a", "straffeprosessloven § 100 a"), ("130a", "straffeprosessloven § 100 a , § 130 a"), ("234a", "straffeprosessloven § 100 a , § 130 a og § 234 a")]),
+    # sikkerhetsloven § 8-12
+    ("nødvendig for å ivareta tjenestens oppgaver etter politiloven § 17 b og § 17 c nr. 1.", [("17b", "politiloven § 17 b"), ("17c", "politiloven § 17 b og § 17 c")]),
+    # arveloven § 180: the first § 72 is of the law itself, and gets no row
+    ("Reglene i § 72 i denne loven og ny § 78 a i ekteskapsloven gjelder bare når den straffbare handlingen foretas etter lovens ikrafttredelse.", [("78a", "§ 78 a i ekteskapsloven")]),
+    # straffeprosessloven § 3
+    ("krav om tap av retten til deling av felleseie etter § 78 a i lov 4. juli 1991 nr. 47 om ekteskap,", [("78a", "§ 78 a i lov 4. juli 1991 nr. 47")]),
+    # DiBK's checklists for building permits, as written there: "a)" is a point in the list, and an ordinal or "bokstav b" is no letter of the number
+    ("SAK10 § 5-4 a)", [("5-4", "SAK10 § 5-4")]),
+    ("pbl. § 6-4 første ledd bokstav e", [("6-4", "pbl. § 6-4")]),
+    ("pbl. § 21-2 syvende ledd", [("21-2", "pbl. § 21-2")]),
+])
+def test_what_stands_after_a_letter_is_read(text: str, tied: list[tuple[str, str]]):
+    rows = Linker(CITED, CITED_SECTIONS, []).tie([{"text": text, "heading": None, "anchor": None}], "2026-12-25")
+    assert [(r["section_id"].rsplit("paragraf-", 1)[1], r["cited_as"]) for r in rows] == tied
+
+
+HMS, PBL, ASL, ASAL, BOAT = "forskrift:1996-12-06-1127", "law:2008-06-27-71", "law:1997-06-13-44", "law:1997-06-13-45", "law:1998-06-26-47"
+CUT_NAMES = [document(HMS, "Forskrift om systematisk helse-, miljø- og sikkerhetsarbeid i virksomheter (Internkontrollforskriften)", "Internkontrollforskriften", "1997-01-01"),
+             document(PBL, "Lov om planlegging og byggesaksbehandling (plan- og bygningsloven)", "Plan- og bygningsloven – pbl", "2009-07-01"),
+             document(ASL, "Lov om aksjeselskaper (aksjeloven)", "Aksjeloven – asl", "1999-01-01"), document(ASAL, "Lov om allmennaksjeselskaper (allmennaksjeloven)", "Allmennaksjeloven – asal", "1999-01-01"),
+             document(BOAT, "Lov om fritids- og småbåter (småbåtloven)", "Småbåtloven – sbl", "1999-01-01")]
+CUT_SECTIONS = [{"id": f"section:{d.split(':')[1]}:paragraf-{n}", "document_id": d, "number": n, "ordinal": i}
+                for i, (d, n) in enumerate([(HMS, "5"), (PBL, "1-1"), (ASL, "8-4"), (ASAL, "8-4"), (BOAT, "26b")], start=1)]
+
+
+@pytest.mark.parametrize("text, tied", [
+    # Bufdir's statement: another regulation, for child welfare institutions, that no document of the build has (issue #1029).
+    ("Etter barnevernloven § 5-11 og kvalitet- og internkontrollforskriften § 5 skal institusjonen ha en leder og stedfortreder for leder.", []),
+    ("Se § 5 i kvalitet- og internkontrollforskriften.", []), ("Se kvalitet- eller internkontrollforskriften § 5.", []), ("Se kvalitet-/ internkontrollforskriften § 5.", []),
+    ("Se skole-, kvalitet- og internkontrollforskriften § 5.", []),
+    ("Se internkontrollforskriften § 5.", ["1127 5"]), ("Se kvalitet og internkontrollforskriften § 5.", ["1127 5"]),
+    ("Se plan- og bygningsloven § 1-1.", ["71 1-1"]), ("Se § 1-1 i plan- og bygningsloven.", ["71 1-1"]),
+    # The last part alone is what is meant: two laws in one word, and a name that the law's own title writes out.
+    ("Se aksje- og allmennaksjeloven § 8-4.", ["45 8-4"]), ("Se fritids- og småbåtloven § 26 b.", ["47 26b"]),
+])
+def test_the_last_part_of_a_longer_name_is_not_taken_for_the_name(text: str, tied: list[str]):
+    linker = Linker(CUT_NAMES, CUT_SECTIONS, [])
+    assert [found for found, _ in tie(linker, text)] == tied
+    if not tied:
+        assert linker.not_tied["document_not_in_build"] >= 1 and set(linker.not_tied) == {"document_not_in_build"}
+
+
+def test_a_cut_name_the_document_explains_itself_is_the_act_it_means():
+    """The whole name is looked up among the document's own names, and not its last part."""
+    linker = Linker(CUT_NAMES, CUT_SECTIONS, [])
+    text = "Se kvalitet- og internkontrollforskriften § 5."
+    assert tie(linker, text, names={"internkontrollforskriften": HMS}) == []
+    assert tie(linker, text, names={"kvalitet- og internkontrollforskriften": HMS}) == [("1127 5", "cited_in_text")]
+
+
+def test_a_page_that_leaves_the_hyphen_out_once_means_the_same_regulation():
+    """Bufdir's statement writes the name with the hyphen twice and without it once. Without it alone, nothing says that it is one name."""
+    linker = Linker(CUT_NAMES, CUT_SECTIONS, [])
+    pages = [{"text": text, "heading": None, "anchor": None} for text in ("Se kvalitet og internkontrollforskriften § 5, og plan- og bygningsloven § 1-1.", "Se kvalitet- og internkontrollforskriften § 5(3).")]
+    assert [r["cited_as"] for r in linker.tie(pages, "2026-10-01")] == ["plan- og bygningsloven § 1-1"] and linker.not_tied == {"document_not_in_build": 2}
+    assert [r["cited_as"] for r in linker.tie(pages[:1], "2026-10-01")] == ["internkontrollforskriften § 5", "plan- og bygningsloven § 1-1"]
+    assert [r["cited_as"] for r in linker.tie(pages[1:] + [{**pages[0], "text": "Se internkontrollforskriften § 5."}], "2026-10-01")] == ["internkontrollforskriften § 5"]

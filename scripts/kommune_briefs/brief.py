@@ -42,14 +42,14 @@ sys.path[:0] = [str(ROOT / "core" / "publish"), str(ROOT / "core" / "ontology"),
 import asking  # noqa: E402
 import framsikt  # noqa: E402
 from ogl_publish.decisionsheet import LONGEST_PASSAGE, PASSAGES, SHORTEST_PASSAGE, are_passages  # noqa: E402
-from ogl_publish.kommunebrief import Figures, check, fact_ids, fingerprint  # noqa: E402
+from ogl_publish.kommunebrief import Figures, check, fact_ids, fingerprint, proof_faults  # noqa: E402
 
 SITE = os.environ.get("OGL_SITE", "https://forvaltningstvilling.no")
 WORK = Path(os.environ.get("OGL_WORK") or Path(tempfile.gettempdir()) / "kommune-briefs")
 DRAFTS, LINES = HERE / "drafts", ROOT / "core" / "publish" / "drafts" / "model_drafts.jsonl"
 PARTS = ("headline", "summary", "changes", "patterns", "decisions", "unsure")
 RESTS = {"council": "the kommunestyre's own decision on the budget for 2027", "proposal": "a proposal or a recommendation for 2027", "older": "an older plan", "none": "no budget could be read"}
-WORDS = (330, 820)
+WORDS = (330, 850)
 
 # SSB's KOSTRA figures that are told in words: name -> (table, SSB's code, what it is).
 KOSTRA = {
@@ -144,6 +144,19 @@ def _kostra(table: str) -> dict[tuple[str, str, str], float | None]:
     return out
 
 
+TWO_NAMES = ("5041", "5043", "5518", "5540", "5610", "5612", "5628", "5636")   # the report has their Sami name first
+
+
+def _find(name: str, statement: str, code: str, kommune: str) -> list[dict[str, Any]]:
+    """Where the words behind a fact for this kommune stand, for the build to look up (``ogl_publish.factwords``, issue #669)."""
+    if name == "tf":
+        return [{"words": ["Lista inneholder kommunenummer"], "rows": [code if code in TWO_NAMES else f"{code} {kommune.split(' (')[0]}"]}]
+    if name == "dsb":
+        return [{"answers": [m for m, said in (("dsb-ku-ros-year", "sårbarhetsanalyse"), ("dsb-ku-exercise", "siste øvelse"), ("dsb-ku-outage-exercise", "Har kommunen øvd")) if said in statement]}]
+    rates = [{"url": "https://www.skatteetaten.no/satser/arbeidsgiveravgift/", "title": "Skatteetaten, satsene for hver sone", "rows": ["Ordinære næringer", "V | 0"]}] if "uten arbeidsgiveravgift" in statement else []
+    return [{"url": "https://datawrapper.dwcdn.net/cpf6k/13/dataset.csv", "title": "Tabellen på Skatteetatens side, som egen fil", "rows": ["Kommunenr.", f"{code} |"], "every": True}, *rates]
+
+
 def national(code: str, everything: Mapping[str, Any]) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]], dict[str, str]]:
     """The facts any summary may name by id alone, their sources, and the numbers behind them for the writer's eyes only."""
     own, facts, behind = everything["kommuner"][code], {}, {}
@@ -162,17 +175,18 @@ def national(code: str, everything: Mapping[str, Any]) -> tuple[dict[str, dict[s
                        "ssb": {"contents": [contents], "regions": [code, "EAK"], "years": list(YEARS)}}
         behind[name] = f"{now} (the country {country}; {YEARS[0]}: {before})"
     for name, statement in own["facts"].items():
-        facts[name] = {"source": {"tf": "tf", "sone": "soner", "dsb": "dsb"}[name], "statement": statement}
+        facts[name] = {"source": {"tf": "tf", "sone": "soner", "dsb": "dsb"}[name], "statement": statement, "find": _find(name, statement, code, own["name"])}
     for name, fact in everything["for_all"].items():
         if (name == "esa" and "sone" not in facts) or (name.startswith("sfo") and not own["least_central"]):
             continue
         facts[name] = dict(fact)
     if (live(code).get("robek") or {}).get("listed"):
         r = live(code)["robek"]
-        facts["robek"] = {"source": "robek", "statement": f"{own['name']} sto i ROBEK, registeret over kommuner i økonomisk ubalanse, {_day(r['as_of'])}."}
+        facts["robek"] = {"source": "robek", "statement": f"{own['name']} sto i ROBEK, registeret over kommuner i økonomisk ubalanse, {_day(r['as_of'])}.",
+                          "find": [{"words": ["kommuner står på ROBEK-lista per"], "rows": [own["name"]]}]}
         sources["robek"] = {"publisher": r["read_from"], "title": "Kommuner i ROBEK, gjengitt etter departementets register", "url": r["read_from_url"], "read_on": r["read_on"]}
     for r in answers(code):
-        facts[r["id"]] = {"source": "dsb", "statement": f"{own['name']} svarte selv i {r['period']} på spørsmålet «{r['asked']}»: {r['text']}."}
+        facts[r["id"]] = {"source": "dsb", "statement": f"{own['name']} svarte selv i {r['period']} på spørsmålet «{r['asked']}»: {r['text']}.", "find": [{"answers": [r["id"]]}]}
     for r in climate(code):
         facts[r["id"]] = {"source": r["id"], "statement": r["statement"]}
         sources[r["id"]] = {"publisher": r["publisher"], "title": f"Klimaprofil for {own['name']}", "url": r["url"], "read_on": date.today().isoformat()}
@@ -288,7 +302,10 @@ def fetch(code: str, url: str, drawn: bool = False) -> str:
         base = url.split("#")[0].rstrip("/")
         name = re.sub(r"\W+", "-", base.split("/")[-1])[:40]
         chapters = framsikt.dump(base, out / name)
-        return f"{chapters} chapters in {out / name} (see INDEX.txt)" if chapters else "NOT READ: no chapters there. A guessed Framsikt address answers also when it is wrong."
+        if chapters:
+            return f"{chapters} chapters in {out / name} (see INDEX.txt)"
+        if not (drawn and "/polsim/" in url):   # a party's own budget there has no chapters, only a page drawn by a script
+            return "NOT READ: no chapters there. A guessed Framsikt address answers also when it is wrong. Is the address a party's own budget (/polsim/)? Try --js."
     time.sleep(1)
     try:
         body = asking.get(url)   # also before a browser draws the page: a redirect to a closed site ends here
@@ -405,6 +422,14 @@ def line_of(draft: Mapping[str, Any], code: str, figures: Figures, everything: M
     return line, faults
 
 
+_SAVING = re.compile(r"\b(?:\w*innspar\w*|\w*bespar\w*|spar(?:e|er|es|te|t|ing|inga|ingen|inger|ingene)\b|spar(?:e|ings)(?=tiltak|krav|mål|plan|forslag|kutt)\w*)", re.IGNORECASE)
+
+
+def called_saving(text: str) -> list[str]:
+    """The words that call a lower figure a saving, outside the source's own words in «» (AGENTS.md rule 5). A reserve may still be called «sparepenger»."""
+    return _SAVING.findall(re.sub(r"«[^»]*»", "«»", text))
+
+
 def author_faults(draft: Mapping[str, Any], robek: Mapping[str, Any]) -> tuple[list[str], list[str]]:
     """What an author must mend, and what a reader must look at."""
     faults, look = [], []
@@ -416,6 +441,8 @@ def author_faults(draft: Mapping[str, Any], robek: Mapping[str, Any]) -> tuple[l
             faults.append(f"{where}: a word or sign we do not use, «{m[0]}»: {text[:80]}")
         if (_AHEAD.search(text) or (_WILL.search(text) and re.search(r"\b20[3-9]\d\b", re.sub(r"\{[^}]*\}", "", text)))) and not _WHOSE.search(text):
             faults.append(f"{where}: a projection told as fact. Say whose it is («SSB venter»): {text[:110]}")
+        if words_used := called_saving(text):
+            faults.append(f"{where}: a lower figure is never called a saving, «{words_used[0]}». Say «kutt», «reduksjon» or «lavere ramme»: {text[:110]}")
         if m := _LOOK.search(text):
             look.append(f"{where}: does the source carry «{m[0]}»? {text[:110]}")
         if _GRANT.search(text):
@@ -424,6 +451,9 @@ def author_faults(draft: Mapping[str, Any], robek: Mapping[str, Any]) -> tuple[l
             look.append(f"{where}: SSB counts those who are 80 as well. Say «80 år og eldre»: {text[:110]}")
         if where.endswith("gives") and not re.search(r"\bkan\b", text, re.IGNORECASE):
             look.append(f"{where}: a possible effect told as certain? {text[:110]}")
+    faults += [f"{name}: a lower figure is never called a saving, «{w[0]}»: {f['statement'][:110]}" for name, f in draft["own_facts"].items() if (w := called_saving(f["statement"]))]
+    if not any(o["field"] == "Teknologi" for d in draft["decisions"] for o in d["options"]):
+        faults.append("no alternative with the field «Teknologi»: one of the decisions must offer a way with technology")
     if not WORDS[0] <= words <= WORDS[1]:
         faults.append(f"{words} words; keep between {WORDS[0]} and {WORDS[1]}")
     if len(draft["headline"]["text"]) > 95:
@@ -455,7 +485,7 @@ def judge(code: str, figures: Figures, everything: Mapping[str, Any]) -> tuple[d
     line, faults = line_of(draft, code, figures, everything)
     more, look = author_faults(draft, live(code).get("robek") or {})
     _, reasons = check(line, figures)
-    return line, faults + more + reasons, look
+    return line, faults + more + reasons + [r for r in proof_faults(line) if r not in reasons], look
 
 
 def neighbours_in(draft: Mapping[str, Any]) -> list[str]:

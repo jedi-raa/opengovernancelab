@@ -7,13 +7,13 @@
 // --axe   axe-core's own file. It is no dependency of this project: fetch it where the battery is run
 //         (package/axe.min.js in the package https://registry.npmjs.org/axe-core, licence MPL-2.0) and name it here.
 //         Without it axe is not run, and every line says so.
-// --page  a folder with index.html and reader.js to use in place of the ones at ADDRESS, over the data at ADDRESS:
+// --page  a folder with index.html, reader.js and parts/ to use in place of the ones at ADDRESS, over the data at ADDRESS:
 //         a change to the page alone is then measured on the full data without a build.
 // --only  measure these routes only, by the names below.
 // --json  write everything that was found. --log appends one line with the counts per route, to follow them over time.
 //
 // Each route is opened at 1920, 2560 and 375 px, by day and by night. On each one:
-//   keyboard  Tab from the top of the page to its end: every visible control is reached, the search and "Vis som" among
+//   keyboard  Tab from the top of the page to its end: every visible control is reached, the search and "Område" among
 //             them, each shows that it has focus, is inside the window then and is not covered by something else (a header
 //             that stays at the top), and the keyboard is never caught.
 //   tables    every table has header cells, and every header cell has scope.
@@ -22,6 +22,7 @@
 //             then set to 320 px, the width WCAG 1.4.10 (reflow) asks for, and the page's width is measured once more (issue #705).
 //   requests  the page asks no other host than ADDRESS for anything; such a request is stopped and is a fault.
 //   axe       axe-core's rules for WCAG 2.1 A and AA, contrast among them, with what is folded together opened first.
+//   headings  on every persona page, axe's rule heading-order: no heading skips a level (with --axe only).
 //   contrast  where axe cannot say what a text stands on (a drawing, a gradient, something lying over it), the text is
 //             measured from the picture the browser draws, with and without the text (issue #390). Too little is a fault.
 // The browser asks for less motion, so that nothing moves while it is measured.
@@ -31,16 +32,16 @@
 // the battery is run (NODE_PATH may name it). It only reads: no form is sent. A program finds a part of the faults only,
 // so a clean run is not a statement that the portal meets WCAG.
 import { createRequire } from "node:module";
-import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
 import { cpus } from "node:os";
-import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { pageOver } from "./page_over.mjs";
 
 // Every address the page knows (tests/test_accessibility_check.py holds this list to the router). `from` names the route
 // whose first link is followed, so that no id is written here and any build can be measured. `kind` is what the link leads
 // to when that is not the route itself; the id in it is then used under the route's own address.
 export const ROUTES = [
-  { name: "front", at: "" },
+  { name: "front", at: "forside" },   // the portal's own; with nothing after # the reader is led to /tvilling/ (issue #1153)
   { name: "lover", at: "lover" },
   { name: "search", at: "search/section/barnehage*" },
   { name: "section", from: "search" },
@@ -57,15 +58,22 @@ export const ROUTES = [
   { name: "screening-doc", from: "screening" },
   { name: "service-types", at: "service-types" },
   { name: "service-type", from: "build-basis" },
+  { name: "service-types-stat", at: "service-types/stat" },
+  { name: "service-type-stat", at: "service-type/service_type:stat-dagpenger" },
   { name: "build-basis", at: "build-basis" },
+  { name: "losninger", at: "losninger" },
   { name: "catalogue", at: "catalogue" },
   { name: "regelide", at: "regelide" },
+  { name: "kostra-function", at: "kostra-functions/222" },
   { name: "kostra-functions", at: "kostra-functions" },
   { name: "service-areas", at: "service-areas" },
   { name: "service-area", from: "service-areas" },
   { name: "service-area-kommune", from: "service-area" },
   { name: "kommune", at: "kommune" },
   { name: "kommune-chosen", at: "kommune/0301" },
+  { name: "kommune-lokalt", at: "kommune-lokalt/3901" },
+  { name: "produksjon", at: "produksjon" },
+  { name: "produksjon-kommune", at: "produksjon/0301" },
   { name: "krav", from: "kommune-chosen" },
   { name: "decision", from: "kommune-chosen" },
   { name: "folkevalgt", at: "folkevalgt" },
@@ -86,17 +94,32 @@ export const ROUTES = [
   { name: "for", at: "for/utreder" },
   { name: "for-skjemaeier", at: "for/skjemaeier" },
   { name: "for-departement", at: "for/departement" },
+  { name: "for-bedrift", at: "for/bedrift" },
+  { name: "for-innbygger", at: "for/innbygger" },
   { name: "arbeidsbenk-stortinget", at: "arbeidsbenk/stortinget" },
   { name: "arbeidsbenk-bakgrunn", from: "arbeidsbenk-stortinget", address: "arbeidsbenk", kind: "arbeidsbenk/stortinget" },
   { name: "arbeidsbenk-naering", at: "arbeidsbenk/naering" },
   { name: "arbeidsbenk-varsel", from: "arbeidsbenk-naering", address: "arbeidsbenk", kind: "arbeidsbenk/naering" },
   { name: "arbeidsbenk-motet", at: "arbeidsbenk/motet" },
   { name: "arbeidsbenk-sjekk", at: "arbeidsbenk/motet/5601" },
+  { name: "arbeidsbenk-jurist", at: "arbeidsbenk/jurist" },
+  { name: "arbeidsbenk-plikter", from: "arbeidsbenk-jurist", address: "arbeidsbenk", kind: "arbeidsbenk/jurist" },
+  { name: "arbeidsbenk-departement", at: "arbeidsbenk/departement" },
+  { name: "arbeidsbenk-saker", at: "arbeidsbenk/departement/" + encodeURIComponent("Helse- og omsorgsdepartementet") },
+  { name: "arbeidsbenk-oppdrag", from: "arbeidsbenk-saker", address: "arbeidsbenk", kind: "arbeidsbenk/departement", has: "/dok3-" },   // the first link there may be to an issue, which is the next route
+  { name: "arbeidsbenk-departementssak", from: "arbeidsbenk-saker", address: "arbeidsbenk", kind: "arbeidsbenk/departement", has: "/sak-" },
+  { name: "arbeidsbenk-bedrift", at: "arbeidsbenk/bedrift" },
+  { name: "arbeidsbenk-innbygger", at: "arbeidsbenk/innbygger" },
+  { name: "arbeidsbenk-brev", from: "arbeidsbenk-innbygger", address: "arbeidsbenk", kind: "arbeidsbenk/innbygger" },
+  { name: "arbeidsbenk-kommunekrav", at: "arbeidsbenk/departement/" + encodeURIComponent("Helse- og omsorgsdepartementet") + "/kommunekrav" },
   { name: "duties", at: "duties" },
   { name: "duties-forskrift", at: "duties/forskrift" },
   { name: "duties-doc", from: "duties" },
   { name: "more-duties", at: "more-duties" },
   { name: "duty-services", at: "duty-services" },
+  { name: "simnorge", at: "simnorge" },
+  { name: "simnorge-gulvet", at: "simnorge/gulvet" },
+  { name: "simnorge-ressurser", at: "simnorge/ressurser" },
   { name: "supervision", at: "supervision" },
   { name: "mulige-feil", at: "mulige-feil" },
   { name: "mulige-feil-hos", at: "mulige-feil/hos/" + encodeURIComponent("Kommunal- og distriktsdepartementet") },
@@ -108,26 +131,39 @@ export const ROUTES = [
   { name: "departement", at: "departementer/Kunnskapsdepartementet" },
   { name: "law-decisions", at: "law-decisions" },
   { name: "law-decision", from: "law-decisions" },
+  { name: "lovendringer", at: "lovendringer" },
+  { name: "lovendringer-kommune", at: "lovendringer/0301", address: "lovendringer" },
   { name: "horinger", at: "horinger" },
   { name: "horinger-kommune", at: "horinger/kommune" },
   { name: "forms", at: "forms" },
   { name: "forms-outside", at: "forms-outside" },
   { name: "form", from: "forms" },
+  { name: "konsekvens", at: "konsekvens" },
+  { name: "konsekvens-paragraf", from: "konsekvens", address: "konsekvens", kind: "konsekvens" },
   { name: "lab", at: "lab" },
-  { name: "lab-chosen", from: "lab", address: "lab", kind: "lab" },
+  { name: "lab-chosen", from: "section", address: "lab", kind: "lab" },   // from a section, since the first link on the lab's own page leads to a scenario
+  { name: "lab-scenario", at: "lab/scenario" },
   { name: "utforsk", at: "utforsk", over: true },   // lies over the whole page, so the header's controls are out of reach
   { name: "utforsk-tabell", at: "utforsk/tabell", over: true },
+  { name: "utforsk-budsjett", at: "utforsk/budsjett", over: true },
+  { name: "utforsk-ressurser", at: "utforsk/ressurser", over: true },
+  { name: "utforsk-helse", at: "utforsk/helse", over: true },
+  { name: "utforsk-verdier", at: "utforsk/verdier", over: true },
   { name: "assistant", at: "assistant" },
   { name: "om-dataene", at: "om-dataene" },
   { name: "om-prosjektet", at: "om-prosjektet" },
+  { name: "slik-er-det-bygget", at: "slik-er-det-bygget" },
   { name: "accuracy", at: "accuracy" },
   { name: "tilgjengelighet", at: "tilgjengelighet" },
   { name: "personvern", at: "personvern" },
+  { name: "lesertall", at: "lesertall" },
   { name: "bidra", at: "bidra" },
   { name: "feedback", at: "feedback" },
 ];
 export const MODES = [1920, 2560, 375].flatMap(width => ["light", "dark"].map(theme => ({ width, theme })));
 const RULES = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
+// Every persona page (#for/<key>), for the order of their headings: tests/test_accessibility_check.py holds this list to the roles.
+export const PERSONAS = ["kommuneleder", "folkevalgt", "departement", "utreder", "horingsinstans", "storting", "naering", "jurist", "skjemaeier", "bedrift", "innbygger"];
 const HEIGHT = { 1920: 1080, 2560: 1440, 375: 812 };
 // The width WCAG 1.4.10 asks a page to fit without scrolling sideways. It is no way of looking of its own: only the page's
 // width is measured there, in the narrowest of the ways above, so the size of the battery is as before (issue #705).
@@ -141,10 +177,13 @@ function inPage() {
   const seen = e => e.checkVisibility({ visibilityProperty: true, contentVisibilityAuto: true });
   const drawn = e => { const s = getComputedStyle(e); return { outline: s.outlineStyle !== "none" && parseFloat(s.outlineWidth) >= 1 && !/^rgba\(.*, 0\)$|^transparent$/.test(s.outlineColor), shadow: s.boxShadow }; };
   // Whether something else lies over the whole of an element: of five points in each of its boxes, none in the window reaches it.
+  // Of an element that is longer than the box it scrolls in, only the part that box shows is asked: the rest is out of sight, not covered.
   // What lies around it or in it, or its own label, does not cover it.
   const covered = e => {
     if (getComputedStyle(e).pointerEvents === "none") return false;
-    const points = [...e.getClientRects()].flatMap(r => [[.5, .5], [.1, .2], [.9, .2], [.1, .8], [.9, .8]].map(([x, y]) => [r.left + r.width * x, r.top + r.height * y]))
+    const boxes = []; for (let up = e.parentElement; up && up !== document.body; up = up.parentElement) if (getComputedStyle(up).overflowY !== "visible") boxes.push(up.getBoundingClientRect());
+    const part = r => { const left = Math.max(r.left, ...boxes.map(b => b.left)), top = Math.max(r.top, ...boxes.map(b => b.top)), width = Math.min(r.right, ...boxes.map(b => b.right)) - left, height = Math.min(r.bottom, ...boxes.map(b => b.bottom)) - top; return width > 0 && height > 0 ? { left, top, width, height } : r; };
+    const points = [...e.getClientRects()].map(part).flatMap(r => [[.5, .5], [.1, .2], [.9, .2], [.1, .8], [.9, .8]].map(([x, y]) => [r.left + r.width * x, r.top + r.height * y]))
       .filter(([x, y]) => x >= 0 && y >= 0 && x < innerWidth && y < innerHeight);
     const over = points.map(([x, y]) => document.elementFromPoint(x, y));
     return over.length > 0 && over.every(o => o && !o.contains(e) && !e.contains(o) && !(e.labels && [...e.labels].some(l => l.contains(o)))) && name(over[0]);
@@ -161,7 +200,9 @@ function inPage() {
         return e === (group.find(r => r.checked) || group[0]);
       });
       before = controls.map(e => drawn(e).shadow);
-      const skipped = [...document.querySelectorAll("a[href], button, input, select, textarea, summary")].filter(e => e.tabIndex < 0 && !e.disabled && e.type !== "hidden" && !e.closest("[inert], [aria-hidden=true]") && seen(e));
+      // A toolbar is one stop, and the arrow keys go between its controls: that holds only while one of them is in the order.
+      const roved = e => { const bar = e.closest("[role=toolbar]"); return bar !== null && [...bar.querySelectorAll("a[href], button")].some(o => o.tabIndex >= 0 && !o.disabled && seen(o)); };
+      const skipped = [...document.querySelectorAll("a[href], button, input, select, textarea, summary")].filter(e => e.tabIndex < 0 && !e.disabled && e.type !== "hidden" && !e.closest("[inert], [aria-hidden=true]") && seen(e) && !roved(e));
       return { count: controls.length, skipped: skipped.map(name) };
     },
     // Where the keyboard is now: the number of the control, -1 for another element that takes focus (a box that scrolls), null for none.
@@ -223,7 +264,7 @@ async function walk(page, route) {
   for (let n = 0; n < count; n++) if (!reached.has(n)) missed.push(await page.evaluate(i => window.battery.name(i), n));
   if (missed.length) say(missed.length + " controls not reached with Tab: " + missed.slice(0, 5).join(", "));
   if (!route.over) {
-    for (const [what, selector] of [["the search field", "[role=search] input"], ["«Vis som»", "#vis-som"]]) {
+    for (const [what, selector] of [["the search field", "[role=search] input"], ["«Område»", "#vis-som"]]) {
       if (!reached.has(await page.evaluate(s => window.battery.numberOf(s), selector))) say(what + " is not reached with Tab");
     }
   }
@@ -264,7 +305,7 @@ async function addresses(context, address, wanted) {
     const from = await of(route.from);
     if (from === undefined) return undefined;
     const page = await open(context, address, from);
-    const href = await page.evaluate(kind => { const a = document.querySelector(`main a[href^="#${kind}/"]`); return a && a.getAttribute("href").slice(1); }, route.kind || route.name);
+    const href = await page.evaluate(([kind, has]) => { const a = document.querySelector(`main a[href^="#${kind}/"][href*="${has}"]`); return a && a.getAttribute("href").slice(1); }, [route.kind || route.name, route.has || "/"]);
     await page.close();
     return href ? (route.address || route.name) + href.slice(href.indexOf("/")) : undefined;
   };
@@ -410,6 +451,15 @@ async function measure(context, address, route, at, axe) {
       looked = { ...rest, measured };
       for (const m of measured) if (m.ratio !== null && m.ratio < m.need) faults.push({ check: "contrast", text: `${m.ratio}:1, needs ${m.need}:1: ${m.target}: ${m.html} | ${m.text} on ${m.under}` });
     }
+    // The order of the headings is one of axe's best practices and not of WCAG's rules, so it is asked for by name, on every persona page (issue #1061).
+    if (axe && route.name === "for") for (const key of PERSONAS) {
+      await page.goto(address + "/#for/" + key);
+      await page.waitForFunction(() => document.querySelector("#view h1") && ![...document.querySelectorAll("#view [role=status]")].some(e => e.textContent.startsWith("Henter …")), null, { timeout: 30000 });
+      await page.evaluate(axe);
+      const skipped = await page.evaluate(async () => { for (const d of document.querySelectorAll("#view details")) d.open = true;
+        return (await window.axe.run(document, { runOnly: { type: "rule", values: ["heading-order"] } })).violations.flatMap(v => v.nodes.map(n => n.html.slice(0, 120))); });
+      if (skipped.length) faults.push({ check: "heading-order", text: `#for/${key}: ${skipped.length} headings skip a level, the first ${skipped[0]}` });
+    }
     return { at, stops, faults, axe: looked };
   } finally { await page.close(); }
 }
@@ -445,9 +495,7 @@ async function main(argv) {
     const context = async ({ width, theme }) => {
       const c = await browser.newContext({ viewport: { width, height: HEIGHT[width] }, colorScheme: theme, reducedMotion: "reduce", locale: "nb-NO" });
       await c.route(url => /^https?:$/.test(url.protocol) && url.origin !== new URL(address).origin, r => r.abort());
-      if (options.page) for (const [url, file] of [["/", "index.html"], ["/reader.js", "reader.js"]]) {
-        if (existsSync(join(options.page, file))) await c.route(address + url, r => r.fulfill({ path: join(options.page, file) }));
-      }
+      if (options.page) await pageOver(c, address, options.page);
       return c;
     };
     const finder = await context(MODES[0]);

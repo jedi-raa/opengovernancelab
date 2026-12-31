@@ -1,4 +1,4 @@
-"""The groups of people and of organisations that laws and services are about, for the bubbles round the pyramid in Utforsk.
+"""The groups of people and of organisations that laws and services are about, said where a law or service is shown in Utforsk.
 
 ``GROUPS`` is this project's short list. Broad groups are chosen so that a reader can take them in at once; a person or an
 organisation is often in several. The state's own bodies are not among them, because almost every law gives them a task.

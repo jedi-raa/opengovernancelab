@@ -1,0 +1,169 @@
+{
+ "sources": [
+  {
+   "id": "menon-soknader",
+   "publisher": "Menon Economics for Direktoratet for byggkvalitet",
+   "title": "Statusmåling 2025. Følgeevaluering av regelverksendringer for mikrohus, side 21",
+   "language": "nb",
+   "url": "https://www.dibk.no/Nyhetsarkiv/folgeevaluering-av-reglene-for-mikrohus/_/attachment/inline/667ed91b-ef65-42f5-81fa-e6d4bc721e05:a0470a4b5037c8266170576967b507affae16103/Statusm%C3%A5ling%202025%20-%20F%C3%B8lgeevaluering%20av%20regelverksendringer%20for%20mikrohus.pdf",
+   "read_on": "2026-12-27",
+   "until": null,
+   "words": "42 dispensasjonssøknader blant totalt 113 søknader.",
+   "reuse_basis": "åndsverkloven § 29"
+  },
+  {
+   "id": "menon-unntak",
+   "publisher": "Menon Economics for Direktoratet for byggkvalitet",
+   "title": "Statusmåling 2025. Følgeevaluering av regelverksendringer for mikrohus, side 21",
+   "language": "nb",
+   "url": "https://www.dibk.no/Nyhetsarkiv/folgeevaluering-av-reglene-for-mikrohus/_/attachment/inline/667ed91b-ef65-42f5-81fa-e6d4bc721e05:a0470a4b5037c8266170576967b507affae16103/Statusm%C3%A5ling%202025%20-%20F%C3%B8lgeevaluering%20av%20regelverksendringer%20for%20mikrohus.pdf",
+   "read_on": "2026-12-27",
+   "until": null,
+   "words": "36 av dispensasjonssøknadene knytter seg til planverket i kommunene",
+   "reuse_basis": "åndsverkloven § 29"
+  },
+  {
+   "id": "menon-planverk",
+   "publisher": "Menon Economics for Direktoratet for byggkvalitet",
+   "title": "Statusmåling 2025. Følgeevaluering av regelverksendringer for mikrohus, side 5",
+   "language": "nb",
+   "url": "https://www.dibk.no/Nyhetsarkiv/folgeevaluering-av-reglene-for-mikrohus/_/attachment/inline/667ed91b-ef65-42f5-81fa-e6d4bc721e05:a0470a4b5037c8266170576967b507affae16103/Statusm%C3%A5ling%202025%20-%20F%C3%B8lgeevaluering%20av%20regelverksendringer%20for%20mikrohus.pdf",
+   "read_on": "2026-12-27",
+   "until": null,
+   "words": "Hovedutfordringen ser ut til å være at kommunenes planverk i mange tilfeller ikke tilrettelegger for denne boformen.",
+   "reuse_basis": "åndsverkloven § 29"
+  },
+  {
+   "id": "sintef-moduler",
+   "publisher": "SINTEF Certification",
+   "title": "Bygningsmoduler. Retningslinjer for SINTEF Teknisk Godkjenning, 25.03.2019",
+   "language": "nb",
+   "url": "https://www.sintefcertification.no/file/index/5080",
+   "read_on": "2026-12-27",
+   "until": null,
+   "words": "Disse retningslinjene omfatter søknad om SINTEF Teknisk Godkjenning (TG) for prefabrikkerte bygningsmoduler.",
+   "reuse_basis": "åndsverkloven § 29"
+  },
+  {
+   "id": "sintef-fabrikk",
+   "publisher": "SINTEF Certification",
+   "title": "Bygningsmoduler. Retningslinjer for SINTEF Teknisk Godkjenning, 25.03.2019, punkt 5",
+   "language": "nb",
+   "url": "https://www.sintefcertification.no/file/index/5080",
+   "read_on": "2026-12-27",
+   "until": null,
+   "words": "Overvåkende produksjonskontroll gjennomføres som fabrikkbesøk minst én gang per år.",
+   "reuse_basis": "åndsverkloven § 29"
+  },
+  {
+   "id": "raskere-krav",
+   "publisher": "Arbeidsgruppen for plan og byggesak, mai 2025",
+   "title": "Raskere boligbygging, side 39",
+   "language": "nb",
+   "url": "https://www.regjeringen.no/contentassets/bc6b371b32954046b549c015c5b8c0de/rapport_raskere_boligbygging.pdf",
+   "read_on": "2026-12-27",
+   "until": null,
+   "words": "Den enkelte kommune har ikke hjemmel til å gi egne bestemmelser om tekniske krav for bygg innenfor områder som allerede er dekket av tekniske krav i byggeteknisk forskrift.",
+   "reuse_basis": "offentleglova/vidarebruk"
+  },
+  {
+   "id": "raskere-katalog",
+   "publisher": "Arbeidsgruppen for plan og byggesak, mai 2025",
+   "title": "Raskere boligbygging, side 10",
+   "language": "nb",
+   "url": "https://www.regjeringen.no/contentassets/bc6b371b32954046b549c015c5b8c0de/rapport_raskere_boligbygging.pdf",
+   "read_on": "2026-12-27",
+   "until": null,
+   "words": "Det må utvikles en katalog med standardiserte planbestemmelser som kommunene kan velge blant.",
+   "reuse_basis": "offentleglova/vidarebruk"
+  },
+  {
+   "id": "dibk-horing",
+   "publisher": "Direktoratet for byggkvalitet",
+   "title": "Høringsnotat: Dokumentasjon for oppfyllelse av krav",
+   "language": "nb",
+   "url": "https://www.dibk.no/regelverk/horinger/hoyringar/horingsnotat-dokumentasjon-for-oppfyllelse-av-krav",
+   "read_on": "2026-12-27",
+   "until": "2027-03-16",
+   "words": "Høringsfristen er 16.03.2027",
+   "reuse_basis": "offentleglova/vidarebruk"
+  },
+  {
+   "id": "boverket-typgodkannande",
+   "publisher": "Boverket, Sverige",
+   "title": "Regeringsuppdrag att ta fram förslag på hur typgodkännande av småhus kan genomföras, del 1, side 40",
+   "language": "sv",
+   "url": "https://www.boverket.se/globalassets/publikationer/dokument/2026/regeringsuppdrag-att-ta-fram-forslag-pa-hur-typgodkannande-av-smahus-kan-genomforas-del-1---korrigerad.pdf",
+   "read_on": "2026-12-27",
+   "until": null,
+   "words": "Byggnadsnämnden kan därmed inte neka startbesked med hänvisning till att en typgodkänd produkt inte uppfyller de krav som produkten är typgodkänd för.",
+   "reuse_basis": "åndsverkloven § 29"
+  },
+  {
+   "id": "boverket-bygglov",
+   "publisher": "Boverket, Sverige",
+   "title": "Regeringsuppdrag att ta fram förslag på hur typgodkännande av småhus kan genomföras, del 1, side 5",
+   "language": "sv",
+   "url": "https://www.boverket.se/globalassets/publikationer/dokument/2026/regeringsuppdrag-att-ta-fram-forslag-pa-hur-typgodkannande-av-smahus-kan-genomforas-del-1---korrigerad.pdf",
+   "read_on": "2026-12-27",
+   "until": null,
+   "words": "Förslaget om bygglovsbefrielse innebär att uppförande av nya fristående enbostadshus avsedda för permanent bruk är undantaget från kravet på bygglov för nybyggnad, under förutsättning att husmodellerna är förprövade",
+   "reuse_basis": "åndsverkloven § 29"
+  },
+  {
+   "id": "boverket-hela-hus",
+   "publisher": "Boverket, Sverige",
+   "title": "Regeringsuppdrag att ta fram förslag på hur typgodkännande av småhus kan genomföras, del 1, side 6",
+   "language": "sv",
+   "url": "https://www.boverket.se/globalassets/publikationer/dokument/2026/regeringsuppdrag-att-ta-fram-forslag-pa-hur-typgodkannande-av-smahus-kan-genomforas-del-1---korrigerad.pdf",
+   "read_on": "2026-12-27",
+   "until": null,
+   "words": "Syftet är att möjliggöra typgodkännande av hela hus.",
+   "reuse_basis": "åndsverkloven § 29"
+  },
+  {
+   "id": "boverket-risk",
+   "publisher": "Boverket, Sverige",
+   "title": "Regeringsuppdrag att ta fram förslag på hur typgodkännande av småhus kan genomföras, del 1, side 6",
+   "language": "sv",
+   "url": "https://www.boverket.se/globalassets/publikationer/dokument/2026/regeringsuppdrag-att-ta-fram-forslag-pa-hur-typgodkannande-av-smahus-kan-genomforas-del-1---korrigerad.pdf",
+   "read_on": "2026-12-27",
+   "until": null,
+   "words": "Exempelvis kan brister i efterlevnad av en detaljplan eller i förhållande till skyddade intressen upptäckas först i efterhand, vilket i vissa fall kan leda till krav på rättelse eller rivning av byggnaden.",
+   "reuse_basis": "åndsverkloven § 29"
+  },
+  {
+   "id": "usa-hud",
+   "publisher": "Boligdepartementet i USA (HUD)",
+   "title": "24 CFR § 3282.11, utgave 1. april 2021",
+   "language": "en",
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2021-title24-vol5/pdf/CFR-2021-title24-vol5-part3282.pdf",
+   "read_on": "2026-12-27",
+   "until": null,
+   "words": "No State manufactured home standard regarding manufactured home construction and safety which covers aspects of the manufactured home governed by the Federal standards shall be established or continue in effect with respect to manufactured homes subject to the Federal standards and these regulations unless it is identical to the Federal standards.",
+   "reuse_basis": "åndsverkloven § 29"
+  },
+  {
+   "id": "eu-byggevarer",
+   "publisher": "EU",
+   "title": "Forordning (EU) 2024/3110 om byggevarer, vedlegg VII, produktgruppe 34",
+   "language": "en",
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R3110",
+   "read_on": "2026-12-27",
+   "until": null,
+   "words": "BUILDING KITS, UNITS, AND PREFABRICATED ELEMENTS",
+   "reuse_basis": "åndsverkloven § 29"
+  },
+  {
+   "id": "eu-status",
+   "publisher": "Europalov",
+   "title": "Byggevareforordningen 2024",
+   "language": "nb",
+   "url": "https://europalov.no/rettsakt/byggevareforordningen-2024/id-28325",
+   "read_on": "2026-12-27",
+   "until": null,
+   "words": "Rettsakten er under vurdering i EØS-/EFTA-statene.",
+   "reuse_basis": "åndsverkloven § 29"
+  }
+ ]
+}

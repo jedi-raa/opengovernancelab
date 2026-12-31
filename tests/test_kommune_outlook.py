@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 import re
-import subprocess
 from pathlib import Path
 
 import pytest
@@ -14,8 +13,9 @@ from ogl_publish.build import OPEN_DOCUMENTS, Input, sha256_of
 from ogl_publish.steps import kommuneoutlook as step
 from ogl_publish.store import load, open_readonly
 
+from node_script import run_node
 from test_publish import make_build
-from test_rundskriv_comments_portal import NODE, needs_node
+from test_rundskriv_comments_portal import needs_node
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -72,6 +72,10 @@ def test_a_sentence_that_is_not_in_tonights_law_is_left_out_and_named(served):
     assert build.notes["kommune_outlook"]["sentences_not_in_tonights_law"] == ["øvelse: LOV-2001-01-01-1 § 1"]
 
 
+def test_a_space_lovdata_leaves_before_a_comma_does_not_part_a_sentence_from_the_law():
+    assert step._words("bokstav a og § 28-1, samt") in step._words("bestemt i\nbokstav a og § 28-1 , samt ved")
+
+
 def test_a_row_with_two_answers_and_a_file_that_failed_stop_the_build(tmp_path: Path):
     rows = [{**r, "mark": "også et merke"} for r in WHOLE["rows"]]
     build = build_with(tmp_path, {**WHOLE, "rows": rows, "ok": False, "failures": ["noe"]})
@@ -108,7 +112,7 @@ def test_the_page_says_first_what_to_look_at_and_never_that_the_law_is_broken(se
     advised = [m for m in kommuner["0301"]["outlook"] if any(t["kind"] == "advice" and m["figures"][-1]["text"] in t["answers"] for t in m["ties"])]
     twice = json.dumps(advised[:1] * 2)
     code = (SHOWN + part + f"\nconst k = {given}; console.log(JSON.stringify([said(k['0301'], 'Oslo'), said(k['1820'], 'Alstahaug'), said({silent}, 'Oslo'), said([], 'Oslo'), said({twice}, 'Oslo')]));")
-    out = subprocess.run([NODE, "-e", code], capture_output=True, text=True, check=True, timeout=30).stdout
+    out = run_node(code, check=True, timeout=30).stdout
     oslo, alstahaug, no_answer, nothing, only_advice = json.loads(out)
     assert "2 svar bør dere se nærmere på." in oslo and "Ett svar gjelder noe loven ber om, og ett gjelder råd fra DSB" in oslo
     assert re.search(r"§ 1 i .* sier: «Loven skal sikre prøving.»", oslo) and "1 av 2 kommuner svarte det samme" in oslo and oslo.index("[Ikke validert]") < oslo.index("§ 1 i")

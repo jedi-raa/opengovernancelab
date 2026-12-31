@@ -22,12 +22,15 @@ them, so each row is ``suggested`` and ``unreviewed``.
 
 from __future__ import annotations
 
+import json
 import re
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping
+from pathlib import Path
 from typing import Any
 
-from kudos import bills
+from kudos import bills, people
+from law_graph_agent.kept import Kept
 
 from .. import citedin
 from ..build import PUBLIC_STATEMENTS, Build
@@ -207,6 +210,10 @@ class _Reader:
         return numbers
 
 
+def _cleaned(item: tuple[str, str]) -> dict[str, Any]:
+    return bills.cleaned(json.loads(item[1]))
+
+
 def _rows(build: Build, records: list[dict[str, Any]], linker: citedin.Linker) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     by_key: dict[tuple[str, int, str], dict[str, Any]] = {(r["series"], r["number"], r["session"][:4]): r for r in records}
     acts, sources = Acts(build), linker.sources
@@ -224,6 +231,11 @@ def _rows(build: Build, records: list[dict[str, Any]], linker: citedin.Linker) -
     for section in sorted(sources.sections.values(), key=lambda row: row["ordinal"]):
         if section.get("number"):
             in_order[section["document_id"]].setdefault(re.sub(r"\s+", "", section["number"]).lower(), section.get("title"))
+    # Today's rule for names holds in every build, also before the stored copy is written again. What it gives is kept for the next build.
+    asked = sorted({key for origin in origins if acts.of.get(origin["act_id"]) for named in origin["named"]
+                    if named["part"] == "proposal" and (key := key_of(named)) in by_key}, key=str)
+    records = ((str(key), json.dumps(by_key[key], ensure_ascii=False)) for key in asked)
+    by_key |= zip(asked, list(Kept.from_environment("bill-remarks", [Path(bills.__file__), Path(people.__file__)]).each(records, _cleaned)))
     rows: list[dict[str, Any]] = []
     not_tied: Counter[str] = Counter()
     wanted, used, tied = set(), set(), set()
@@ -239,8 +251,6 @@ def _rows(build: Build, records: list[dict[str, Any]], linker: citedin.Linker) -
             wanted.add(key)
             if (record := by_key.get(key)) is None:
                 continue
-            if key not in used:  # today's rule for names holds in every build, also before the stored copy is written again
-                record = by_key[key] = bills.cleaned(record)
             used.add(key)
             titles_of: dict[str, _Titles] = {}
             for place, remark in enumerate(record["passages"], start=1):

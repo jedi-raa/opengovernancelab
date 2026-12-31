@@ -139,3 +139,19 @@ def test_law_1994_06_24_39_section_with_an_indented_block(nlod_pack: Path):  # n
     graph = parse_law_html(_load_member(nlod_pack, "nl/nl-19940624-039.xml"), source="nl/nl-19940624-039.xml")
     text = [n["text"] for n in graph["nodes"] if n["type"] == "paragraph" and n["section_id"] == "section:1994-06-24-39:kapittel-9-paragraf-2"]
     assert any(t.startswith("«bortfrakter» betyr en person") for t in text)
+
+
+def test_a_point_with_nothing_in_it_is_no_word_left_out_and_one_with_anything_in_it_still_is():
+    """Article 58 no. 1 of forskrift 2022-04-07-636, as Lovdata's pack of 29 December 2026 has it: "e." with no words stopped the build."""
+    empty = '<li data-name="e." value="5"><article class="listArticle"><article class="legalP"></article></article></li>'
+    ends = '<article class="legalP">►<strong>M5</strong> ◄<strong>M5</strong></article>'
+    def of(last: str) -> str:
+        return article('<article class="numberedLegalP" data-numerator="1">1. De driftsansvarlige skal bare flytte andre kjøttetere dersom:<ol class="defaultList" type="a">'
+                       + li("d.", p("har dyrene gjennomgått tiltakene.")) + last + "</ol>" + ends + "</article>")
+    lines = [("ledd", "1. De driftsansvarlige skal bare flytte andre kjøttetere dersom:"), ("punkt:d.", "har dyrene gjennomgått tiltakene."), ("fortsettelse", "► M5 ◄ M5")]
+    assert paragraphs(of(empty), SECTION) == lines and left_out(of(empty)) == []
+    note = '<li data-name="e." value="5"><article class="changesToParent">Opphevet ved lov 1 jan 2020 nr. 1.</article></li>'
+    picture = '<li data-name="e." value="5"><img src="figur1.png"></li>'
+    assert left_out(of(note)) == left_out(of(picture)) == [SECTION]
+    annex = lambda last: BeautifulSoup(f'<main class="documentBody"><section class="section" id="vedlegg-1"><h2>Vedlegg I</h2><ol>{li("a.", p("bor her"))}{last}</ol></section></main>', "html.parser")
+    assert [parser._outside_texts(annex(last), set(), "x")[1] for last in ("", empty)] == [False, False]

@@ -17,7 +17,12 @@ sources:
     title: "Cloudflare Pages: limits"
     url: https://developers.cloudflare.com/pages/platform/limits/
     kind: vendor
-    note: "20,000 files per site and 25 MiB per file on the free plan, as the builder remembers the page; not read again on 20 Dec 2026"
+    note: "20,000 files per site on the free plan, 100,000 on a paid one, and 25 MiB per file; read on 26 Dec 2026"
+  - id: netlify-file-limit
+    title: "Netlify's support on its forum: the limit of 54,000 files is per directory"
+    url: https://answers.netlify.com/t/is-there-a-storage-or-file-count-limit-for-business-plan-hosting/118172
+    kind: vendor
+    note: "An answer of 9 May 2024; read on 26 Dec 2026"
   - id: measured
     title: "Our own export of the build of the pinned packs, 20 Dec 2026"
     url: https://github.com/yazzamanz/opengovernancelab/tree/main/core/publish
@@ -42,6 +47,7 @@ ADR 0002 gives a build, a database file per build, and a read API [adr-0002]. Th
 | File | What it holds |
 | --- | --- |
 | `index.html` | the portal page |
+| `favicon.svg` | the icon in the browser's tab. Every page names it, so no browser asks for `/favicon.ico` |
 | `_headers` | cache and safety headers, in the form both Cloudflare Pages and Netlify read |
 | `_redirects` | only when the folder is built for `https://forvaltningstvilling.no`: the earlier address, `forvaltningstvilling.netlify.app`, forwards each page to the same page there; `/api/*` is not forwarded, so «Si fra» also works from the earlier address |
 | `404.html` | what the host shows for an address the folder does not have: in Norwegian, with ways on. Netlify and Cloudflare Pages both use a file of this name |
@@ -58,7 +64,7 @@ Deploying is uploading the folder. No build runs on the host.
 ## Why this shape
 
 - **One build, three ways to read it.** The files are read from the build's database file, not computed anew, and carry the build id. A comparison on the full build found no difference between the files and the API (below).
-- **It fits any static host.** 7,276 files, the largest 1.2 MB. The export stops with an error if a file would pass 20 MB or the folder 18,000 files, which keeps it inside Cloudflare Pages' limits as I know them [cloudflare-pages-limits].
+- **It fits any static host.** 7,276 files, the largest 1.2 MB. The export stops with an error if a file would pass 20 MB or the folder 30,000 files. The limit was 18,000 until 26 Dec 2026, inside Cloudflare Pages' free plan [cloudflare-pages-limits]; the portal had by then grown to about 17,800 files, and Netlify, where it is, takes more [netlify-file-limit]. Past 20,000 files, moving to Cloudflare Pages would need a paid plan.
 - **It scales with readers at no cost in servers.** Every request is a file from a content network. A reader who opens a section fetches one document file.
 - **It scales with value cases the same way as ADR 0002.** A case adds its tables in a step; the export adds them to the document file or writes a file of its own.
 - **No third-party code.** The page and the search are our own, with no library to load.
@@ -104,7 +110,9 @@ The script is not tied to Netlify. Cloudflare Pages takes the same command and t
 
 **Time, measured on 22 December 2026** (issue #432), on a cloud machine with four cores, from an empty folder and without the publishers' own pages: 11 min 56 s with the sources asked one after another, of which about 220 seconds were spent waiting for answers. The sources are therefore asked beside the rest, one job per publisher, and each is waited for in the step that needs it: 10 min 3 s, with the same files byte for byte. The issue has the time of each step.
 
-**Stortinget is asked once a day, not in every build** (issue #432). It takes about 300 calls one after another, longer than all the computing before the build, and the service does not say which cases have changed. The nightly build asks for every case. A build by day takes the answers an earlier build got the same day in UTC, and never older ones (`scripts/same_day.py`). The portal says on which day Stortinget was read. That day is a part of the build, so builds of different days have different ids.
+**What needs no law graph is made beside it, since 27 December 2026** (issue #900). A production build that day stopped after 18 minutes, most likely at the host's limit on time. What is read from Norsk Lovtidend, Lexifina's versions and Kartverket's borders are now made beside the law graph, and the legal bases of the forms and of KOR beside the steps after it. In the build step, four readers of the packs share the files between all the cores (`Kept.each_on_all_cores`). Measured on a cloud machine with four cores, no store and the sources already fetched except Kartverket's borders: 8 min 53 s, against about 14 minutes before. Two builds of the same sources gave the same 18,751 files, apart from the build id and the checksum of the reader's code. The most memory the machine used was 3.4 GB. The steps that read the whole graph into memory are kept from running at the same time.
+
+**Stortinget is asked once a day, not in every build** (issue #432). It takes about 300 calls one after another, longer than all the computing before the build, and the service does not say which cases have changed. The nightly build asks for every case. A build by day takes the answers an earlier build got the same day in UTC, and never older ones (`scripts/same_day.py`). The portal says on which day Stortinget was read. That day is a part of the build, so builds of different days have different ids. A call that fails is tried again up to four times, after 5, 20, 60 and 120 seconds, and a run waits at most ten minutes in all (issue #832). If a case still cannot be read, production and the nightly build stop, and the live site stays as it was. A deploy preview, or a build on someone's own machine with a store (`OGL_STORE_DIR`), goes on with the newest law cases it has kept, from whatever day, prints that day, and the portal shows it as the day Stortinget was read. The lists of hearings are two requests and are asked for in every build. They are kept for the same case only, and such a build may use them in the same way: the pages that list Stortinget's hearings say on which day they were read (issue #881).
 
 **When a source does not answer** (issue #432). Oppgaveregisteret, KOR, Regel-IDE and Helsedirektoratet are asked again at most twice, after 15 and 60 seconds or as long as they ask for in `Retry-After`, and only when there was no answer or it was 429 or 5xx. A refusal is never asked again. If Helsedirektoratet's comments still cannot be read, those of an earlier build are used, at most 14 days old, and the portal shows the day they were read. **SSB** is asked once more after a 400, which it at times answers to a request that is right, and the same holds for its figures: those of an earlier build are used, at most 14 days old, and the portal shows the day (issue #547). A 401 or 403 from SSB stops the build. Any other source that cannot be read stops the build at the next step, and the live site stays as it is. The last line of the log gives the step, the exit code, the memory the container says was used, and the source.
 

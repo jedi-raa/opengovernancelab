@@ -22,10 +22,13 @@ KIND = "rule_fault"
 TYPES = ("instruks", "ordlyd", "logikk", "tall", "henvisning", "navn")
 BASES = ("source_says", "text_shows", "models_agree")  # the source or its publisher says it; anyone who reads the two texts sees it; two models agree
 WEIGHTS = (1, 2, 3)  # can lead to a wrong answer or act; sends the reader wrong or leaves a doubt; tidying, the meaning is clear
+# What can go wrong for the one who follows a text that can give a wrong answer: a language model's sorting (issue #941), and never needed for a finding to be let in.
+HARMS = ("case", "money", "sanction", "deadline", "unclear")  # a case handled wrongly; a wrong amount; unclear what is punished or costs a fee; a deadline, a complaint or a right missed; unclear which rule holds
 CLOSED = ("fixed", "not_a_fault")
 STATES = ("open", "text_changed", "fixed", "not_a_fault")
 FIELDS = frozenset({"id", "kind", "type", "weight", "basis", "mentions_kommune", "where", "quote", "wrong_nb", "why_nb", "against", "against_note_nb", "fix", "fix_nb",
                     "coming_nb", "written_on", "generated_by", "checked_by", "review_status", "closed"})
+MAY_HAVE = frozenset({"harm"})
 IN_LAW = frozenset({"document_id", "place"})
 OUTSIDE = frozenset({"title", "publisher", "responsible", "url", "place", "read_on"})
 NO_MINISTRY = "Ikke oppgitt hos Lovdata"
@@ -75,8 +78,8 @@ def line_id(line: Mapping[str, Any]) -> str:
 def shape_faults(line: Mapping[str, Any]) -> list[str]:
     """The fields of a line that are not as the contract has them. A finding without its proof is not let in."""
     where, against, fix, closed, checked = (line.get(k) for k in ("where", "against", "fix", "closed", "checked_by"))
-    if set(line) != FIELDS:
-        return sorted(set(line) ^ FIELDS)
+    if set(line) - MAY_HAVE != FIELDS:
+        return sorted((set(line) - MAY_HAVE) ^ FIELDS)
     where = where if isinstance(where, Mapping) else {}
     in_law = set(where) == IN_LAW and _DOCUMENT.fullmatch(str(where["document_id"])) is not None and _said(where["place"])
     outside = set(where) == OUTSIDE and all(_said(where[k]) for k in ("title", "publisher", "responsible", "place")) and _address(where["url"]) and _day(where["read_on"])
@@ -89,6 +92,8 @@ def shape_faults(line: Mapping[str, Any]) -> list[str]:
         **{k: _said(line[k]) for k in ("quote", "wrong_nb", "why_nb", "fix_nb")}, **{k: line[k] is None or _said(line[k]) for k in ("against_note_nb", "coming_nb")},
         "fix": fix is None or isinstance(fix, Mapping) and set(fix) == {"from", "to"} and _said(fix["from"]) and isinstance(fix["to"], str) and fix["from"] != fix["to"] and fix["from"] in str(line["quote"]),
         "checked_by": checked is None or isinstance(checked, Mapping) and _said(checked.get("model")) and _said(checked.get("version")),
+        "harm": (harm := line.get("harm")) is None or isinstance(harm, Mapping) and set(harm) == {"kind", "sorted_on", "generated_by"} and harm["kind"] in HARMS and _day(harm["sorted_on"]) and line["weight"] == 1
+                and isinstance(harm["generated_by"], Mapping) and _said(harm["generated_by"].get("model")) and _said(harm["generated_by"].get("version")),
         "closed": closed is None or isinstance(closed, Mapping) and set(closed) == {"how", "on", "now", "source", "why_nb"} and closed["how"] in CLOSED and _day(closed["on"])
                   and _said(closed["now"]) and _address(closed["source"]) and _said(closed["why_nb"]),
     }
@@ -101,6 +106,36 @@ def shape_faults(line: Mapping[str, Any]) -> list[str]:
     if line["basis"] == "models_agree" and checked is None:
         faults.append("checked_by")
     return faults
+
+
+def _letters(text: str) -> str:
+    return re.sub(r"\W+", "", text).lower()
+
+
+def _place(part: str, text: str) -> int | None:
+    """Where in the letters of ``text`` the part first stands as whole words: "§ 6 a" is not in "§ 6 annet ledd"."""
+    found = re.search(rf"(?<!\w){re.escape(part)}(?!\w)", text) if _letters(part) else None
+    return len(_letters(text[:found.start()])) if found else None
+
+
+def is_about(line: Mapping[str, Any], words: str, citation: str) -> bool:
+    """Whether a finding is about the very citation a program found in ``words``, which are the text around it and can be cut.
+
+    The quote and the words are laid over each other at the citation, and every letter and figure they share has to be the same: "§ 3" in another sentence is another citation.
+    A row is about the first place the citation stands, and only that one is tried: a second "§ 5" can be the section of another act.
+    A quote can hold a second citation that nothing is wrong with. So when the finding says which words to change, they have to be in the citation, or the analysis has to name the section cited."""
+    said, around, cited, fix = _letters(line["quote"]), _letters(words), _letters(citation), line["fix"]
+    changes = [(m.start(), m.end()) for m in re.finditer(re.escape(_letters(fix["from"])), said)] if fix else []
+    named = any(re.search(rf"§\s*{re.escape(number)}(?![\w-])", line["wrong_nb"]) for number in re.findall(r"§\s*(\d+(?:-\d+)*)", citation))
+    start = _place(citation, words)
+    if start is None:
+        return False
+    for found in (m.start() for m in re.finditer(f"(?={re.escape(cited)})", said)):
+        shift = start - found
+        first, last = max(0, shift), min(len(around), shift + len(said))
+        if around[first:last] == said[first - shift:last - shift] and (not fix or named or any(a < found + len(cited) and found < b for a, b in changes)):
+            return True
+    return False
 
 
 def act(document_id: str, title: str | None) -> str:

@@ -8,7 +8,7 @@ list of systems that already do a service, and catalogues where more can be foun
 **Every word of it is a draft an AI session wrote, so it is read only from the files given with ``--model-drafts``.** A basis
 is many lines there, one for each source, rule, requirement and test and one for each other part (``basis_lines``), and
 ``bases_of`` puts them together again; a system is one line (``solution_lines``, ``solutions_of``). No code names the file.
-Each line says which model wrote it and when (``generated_by``) and is ``unreviewed``. ``check_basis`` refuses a basis that does not say so, a claim with no source, and a rule nobody can follow back.
+Each line says which model wrote it (``generated_by``: model and version) and when (``written_on``), and is ``unreviewed``. ``check_basis`` refuses a basis that does not say so, a claim with no source, and a rule nobody can follow back.
 
 **A quote from a law or a regulation names its section**, and the build looks it up word for word in the text of that
 day (``quotes`` lists them). A quote that is no longer there marks the rule as one to read again. Other sources, such as
@@ -43,6 +43,7 @@ from ..ids.legal import law_graph_id
 
 PREFIX = "service_type:"
 BASIS, SOLUTION = "service_build_basis", "service_solution"   # the kinds of line in the file of drafts, each named by its table
+MARKS = ("written_on", "generated_by", "review_status")   # what every line, basis and system carries
 EACH = ("sources", "rules", "requirements", "tests")   # parts with one line for each entry; every other part is one line
 PLACES = {"solution": "solutions", "shared_part": "shared_parts", "catalogue": "catalogues"}
 LEGAL = ("law", "regulation")   # kinds of source whose sections are in the law graph
@@ -67,13 +68,12 @@ _KIND = {"LOV": "lov", "FOR": "forskrift"}
 
 
 def _line(kind: str, id_: str, record: Mapping[str, Any], rest: Mapping[str, Any]) -> dict[str, Any]:
-    by = record["generated_by"]
-    return {"id": id_.replace("_", "-"), "kind": kind, **rest, "written_on": by["version"], "generated_by": by, "review_status": record["review_status"]}
+    return {"id": id_.replace("_", "-"), "kind": kind, **rest, **{k: record[k] for k in MARKS}}
 
 
 def basis_lines(basis: Mapping[str, Any]) -> list[dict[str, Any]]:
     """The basis as lines for the file of drafts. The first says how many entries each part in ``EACH`` has, so that a lost line is seen."""
-    id_, parts = basis["service_type"], {k: v for k, v in basis.items() if k not in ("service_type", "generated_by", "review_status")}
+    id_, parts = basis["service_type"], {k: v for k, v in basis.items() if k not in ("service_type", *MARKS)}
     start = "build-basis-" + id_.removeprefix(PREFIX)
     lines = [_line(BASIS, start, basis, {"service_type": id_, "part": "parts", "content": {p: len(parts[p]) if p in EACH else None for p in parts}})]
     for part, content in parts.items():
@@ -83,7 +83,7 @@ def basis_lines(basis: Mapping[str, Any]) -> list[dict[str, Any]]:
 
 
 def solution_lines(found: Mapping[str, Any]) -> list[dict[str, Any]]:
-    return [_line(SOLUTION, "system-" + entry["id"], entry, {"place": place, "content": {k: v for k, v in entry.items() if k not in ("generated_by", "review_status")}})
+    return [_line(SOLUTION, "system-" + entry["id"], entry, {"place": place, "content": {k: v for k, v in entry.items() if k not in MARKS}})
             for place, part in PLACES.items() for entry in found[part]]
 
 
@@ -98,7 +98,7 @@ def bases_of(lines: Iterable[Mapping[str, Any]]) -> dict[str, dict[str, Any]]:
         first = of_it[0]
         for line in of_it:
             _drafted(line["id"], line)
-            if any(line.get(k) != first.get(k) for k in ("generated_by", "written_on")) or line["written_on"] != line["generated_by"]["version"]:
+            if any(line.get(k) != first.get(k) for k in ("generated_by", "written_on")):
                 raise ValueError(f"{line['id']}: names another model or day than the rest of the basis")
         if len({line["id"] for line in of_it}) != len(of_it):
             raise ValueError(f"{id_}: a line is there twice")
@@ -109,7 +109,7 @@ def bases_of(lines: Iterable[Mapping[str, Any]]) -> dict[str, dict[str, Any]]:
         by_part.pop("parts", None)
         if holds is None or set(by_part) - set(holds) or any(len(by_part.get(p, [])) != (1 if n is None else n) for p, n in holds.items()):
             raise ValueError(f"{id_}: a line is missing, or one is there that the first line does not count")
-        found[id_] = {"service_type": id_, "generated_by": first["generated_by"], "review_status": first["review_status"],
+        found[id_] = {"service_type": id_, **{k: first[k] for k in MARKS},
                       **{p: by_part[p][0] if n is None else by_part.get(p, []) for p, n in holds.items()}}
     return found
 
@@ -121,7 +121,7 @@ def solutions_of(lines: Iterable[Mapping[str, Any]]) -> dict[str, list[dict[str,
         if line.get("kind") == SOLUTION:
             if line.get("place") not in PLACES:
                 raise ValueError(f"{line.get('id')}: its place is one of {', '.join(PLACES)}")
-            found[PLACES[line["place"]]].append({**line["content"], "generated_by": line.get("generated_by"), "review_status": line.get("review_status")})
+            found[PLACES[line["place"]]].append({**line["content"], **{k: line.get(k) for k in MARKS}})
     return found
 
 
@@ -157,9 +157,10 @@ def duty_sentences(text: str) -> list[str]:
 
 
 def _drafted(name: str, record: Mapping[str, Any]) -> None:
+    """The version is the model's, and the day stands in ``written_on``: a day in the place of the version is refused (issue #976)."""
     by = record.get("generated_by") or {}
-    if not by.get("model") or not _DATE.match(str(by.get("version"))) or record.get("review_status") != "unreviewed":
-        raise ValueError(f"{name}: says which model wrote it and when, and is unreviewed")
+    if not by.get("model") or not by.get("version") or _DATE.match(str(by["version"])) or not _DATE.match(str(record.get("written_on"))) or record.get("review_status") != "unreviewed":
+        raise ValueError(f"{name}: says which model and version wrote it, and when, and is unreviewed")
 
 
 def check_basis(basis: Mapping[str, Any], known: Iterable[str]) -> None:

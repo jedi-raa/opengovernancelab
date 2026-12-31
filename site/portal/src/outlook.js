@@ -53,13 +53,19 @@ function amountWords(x) {
 function causesOf(m, st) {   // the service that adds or takes most, then those who carry
   const { alt, year } = st, byLoad = LOADS.map(l => ({ l, d: m.costOf(l.id, alt, year) - m.costOf(l.id, alt, m.now) })), all = m.total(alt, m.now), out = [];
   const most = byLoad.reduce((x, y) => Math.abs(y.d) > Math.abs(x.d) ? y : x);
-  const who = { eldre: "over 80 år", skole: "skolebarn", barnehage: "barnehagebarn", helse: "barn og unge" }[most.l.id];
+  const who = { eldre: "på 80 år og eldre", skole: "skolebarn", barnehage: "barnehagebarn", helse: "barn og unge" }[most.l.id];
   if (Math.abs(most.d) / all >= .02) out.push([most.d > 0 ? 1 : -1, (most.d > 0 ? "Flere " : "Færre ") + who]);
   const w = m.change("19-66", alt, year); out.push(Math.abs(w) < .02 ? [0, "Omtrent like mange i arbeidsfør alder"] : [w > 0 ? 1 : -1, (w > 0 ? "Flere" : "Færre") + " i arbeidsfør alder"]);
   return out;
 }
 // The steepest stretch of the way: the period with the largest yearly rise, when that is at least one point a year.
 const steepest = (ys, years) => { const p = [0, 1, 2].map(i => ({ i, rate: (ys[i + 1] - ys[i]) / (years[i + 1] - years[i]) })).sort((a, b) => b.rate - a.rate)[0]; return p.rate >= .01 ? p : null; };
+
+// The years between which the area the kommune reported moved by more than a quarter. The figure per square metre then moves without the
+// kommune spending more or less (issue #778). Only a year and the one right after it are compared. The limit is the project's choice.
+const AREA_JUMP = .25;
+const areaJumps = buildings => buildings.filter(r => r.owned_m2).sort((x, y) => x.year.localeCompare(y.year)).flatMap((r, i, all) => i && Number(r.year) - Number(all[i - 1].year) === 1 && Math.abs(r.owned_m2 / all[i - 1].owned_m2 - 1) > AREA_JUMP
+  ? [{ from: all[i - 1].year, to: r.year, before: all[i - 1].owned_m2, after: r.owned_m2 }] : []);
 
 const KEY_TABLE = ["https://www.ssb.no/statbank/table/12143", "SSB, tabell 12143"];
 // What to be aware of. Always SSB's main alternative and today's level: the controls do not change it. A rule each; nearest in time first.
@@ -79,11 +85,11 @@ function watchOf(m) {
   if (m.robek && m.robek.listed) add(m.now, 100, { title: `Kommunen sto i ROBEK ${day(m.robek.as_of)}`, text: `Staten må godkjenne nye lån og kontrollerer budsjettet. Kommunestyret må vedta en tiltaksplan.`, to: ["k-robek", "Se hva det betyr"] });
   else if (m.robek && limit !== null && used >= ROBEK_NEAR) add(m.now, 50, { title: `Merforbruk på ${nf(used, 1)} prosent som ikke er dekket inn`, text: `Tallet er regnet av inntektene i ${over.year}. En kommune skal i ROBEK når det er større enn ${nf(limit)} prosent, men loven teller bare kommunekassen. SSBs tall har med kommunens foretak, så det avgjør ikke om kommunen skal inn.`, source: KEY_TABLE, to: ["k-robek", "Se hva det betyr"] });
   let low = null;   // the buildings take a place only when there is room: they must not push out a warning about people or the economy
-  const b = m.buildings.filter(r => r.maintenance_per_m2 !== null).sort((x, y) => x.year.localeCompare(y.year)).at(-1);
-  if (b && b.maintenance_per_m2_without_oslo && b.maintenance_per_m2 < b.maintenance_per_m2_without_oslo / 2) low = { order: m.now, weight: .5, title: `Vedlikehold av bygg: ${nf(b.maintenance_per_m2)} kroner per kvadratmeter her, ${nf(b.maintenance_per_m2_without_oslo)} i landet uten Oslo`, text: `Gjelder byggene kommunen eide i ${b.year}. Vi har satt grensen for å varsle på halvparten av tallet for landet uten Oslo.`, source: ["https://www.ssb.no/statbank/table/12051", "SSB, tabell 12051"], mini: { a: b.maintenance_per_m2_without_oslo, b: b.maintenance_per_m2, la: "uten Oslo", lb: "her" }, to: ["k-bygg", "Se byggene"] };
+  const b = m.buildings.filter(r => r.maintenance_per_m2 !== null).sort((x, y) => x.year.localeCompare(y.year)).at(-1), jump = b && areaJumps(m.buildings).find(j => j.to === b.year);   // only into the year warned about: an older jump does not explain its figure
+  if (b && b.maintenance_per_m2_without_oslo && b.maintenance_per_m2 < b.maintenance_per_m2_without_oslo / 2) low = { order: m.now, weight: .5, title: `Vedlikehold av bygg: ${nf(b.maintenance_per_m2)} kroner per kvadratmeter her, ${nf(b.maintenance_per_m2_without_oslo)} i landet uten Oslo`, text: `Gjelder byggene kommunen eide i ${b.year}. Vi har satt grensen for å varsle på halvparten av tallet for landet uten Oslo.${jump ? ` Arealet kommunen har rapportert til SSB, gikk fra ${nf(jump.before)} kvadratmeter i ${jump.from} til ${nf(jump.after)} i ${jump.to}. Da kan tallet endre seg uten at dere bruker mer eller mindre. Sjekk arealet dere har rapportert.` : ""}`, source: ["https://www.ssb.no/statbank/table/12051", "SSB, tabell 12051"], also: jump ? ["https://www.ssb.no/statbank/table/11906", "tabell 11906"] : null, mini: { a: b.maintenance_per_m2_without_oslo, b: b.maintenance_per_m2, la: "uten Oslo", lb: "her" }, to: ["k-bygg", "Se byggene"] };
   if (!m.ok) return [...out, ...(low ? [low] : [])].sort((x, y) => y.weight - x.weight);
   const old = first("80+", [[2030, .2], [2040, .5]]);
-  if (old) add(old.y, old.w, { title: "Mange flere over 80 år", text: fromTo("80+", old.y), mini: people("80+", old.y), to: ["service_area:omsorgstjenester", "Se eldreomsorgen"] });
+  if (old) add(old.y, old.w, { title: "Mange flere på 80 år og eldre", text: fromTo("80+", old.y), mini: people("80+", old.y), to: ["service_area:omsorgstjenester", "Se eldreomsorgen"] });
   const fewer = first("19-66", [[2030, -.03], [2040, -.05]]);
   if (fewer) add(fewer.y, fewer.w, { title: "Færre i arbeidsfør alder", text: "Tallet på innbyggere fra 19 til 66 år går ned. Det er dem bakken deler på.", mini: people("19-66", fewer.y), to: ["k-folk", "Se innbyggerne"] });
   const more = first("19-66", [[2030, .03], [2040, .05]]);
@@ -150,9 +156,16 @@ function drawLand(svg, m, v, W, wide) {
 
 // ---- PARTS ------------------------------------------------------------------------------------------------------------------
 const tip = el("div", { class: "o-tip not-in-note", hidden: "" });
+const hideTip = () => { tip.hidden = true; };
+const hideOnEscape = e => { if (e.key === "Escape") hideTip(); };
 function withTip(node, lines) {   // the same words are always in the text or the table too
-  const show = () => { tip.replaceChildren(...lines().flatMap(([b, t]) => [el("div", {}, el("b", {}, b), " " + t)])); tip.hidden = false; const r = node.getBoundingClientRect(), w = tip.offsetWidth; tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + "px"; tip.style.top = Math.max(8, r.top - tip.offsetHeight - 8) + "px"; };
-  node.addEventListener("pointerenter", show); node.addEventListener("pointerleave", () => { tip.hidden = true; }); return node;
+  const show = () => { tip.replaceChildren(...lines().flatMap(([b, t]) => [el("div", {}, el("b", {}, b), " " + t)])); tip.hidden = false; const r = node.getBoundingClientRect(), w = tip.offsetWidth; tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + "px"; tip.style.top = Math.max(8, r.top - tip.offsetHeight - 8) + "px";
+    addEventListener("scroll", hideTip, { capture: true, passive: true }); addEventListener("pointerdown", hideTip, true); addEventListener("keydown", hideOnEscape); };   // the same listener is only ever added once
+  // A mouse shows it by resting on the picture. A finger never "leaves", so a tap shows it, and a scroll, a tap elsewhere or Escape takes it away.
+  node.addEventListener("pointerenter", e => { if (e.pointerType !== "touch") show(); });
+  node.addEventListener("pointerleave", e => { if (e.pointerType !== "touch") hideTip(); });
+  node.addEventListener("pointerup", e => { if (e.pointerType === "touch") show(); });
+  return node;
 }
 function radios(name, legend, options, value, on) { return el("fieldset", { class: "o-seg not-in-note" }, el("legend", {}, legend), el("div", { class: "opts" }, options.map(([v, words]) => { const i = el("input", { type: "radio", name, value: v, checked: v === value }); i.addEventListener("change", () => on(v)); return el("label", {}, i, words); }))); }
 
@@ -177,10 +190,10 @@ function packPart(m, st, on) {   // the sack: each layer now and then, and one c
 function carryPart(m, st, W) {   // how many of working age stand behind each person of 80 or more
   const per = y => m.residents("19-66", st.alt, y) / m.residents("80+", st.alt, y), a = per(m.now), b = per(st.year), n = Math.ceil(Math.max(a, b) - .05), gap = Math.min(40, (W - 62) / n), h = Math.min(48, gap * 1.9);
   const row = (v, words) => { const g = s("svg", { height: h + 6, viewBox: `0 0 ${W} ${h + 6}`, role: "img", "aria-label": `${words}: ${nf(v, 1)} i arbeidsfør alder for hver på 80 år eller mer` }, elder(16, h + 2, h, "var(--v-eldre)"));
-    for (let i = 0; i < n; i++) { const x = 62 + gap * (i + .5), part = Math.max(0, Math.min(1, v - i)), id = "k-c" + words.replace(/\W/g, "") + i; g.append(person(x, h + 2, h, "var(--line)"));
+    for (let i = 0; i < n; i++) { const x = 62 + gap * (i + .5), part = Math.max(0, Math.min(1, v - i)), id = "k-c" + words.replace(/\W/g, "") + i; g.append(person(x, h + 2, h, "var(--bg)", { stroke: "var(--ghost)", "stroke-width": 60 / h }));   // an outline: told apart from a filled one, and seen on the page
       if (part > .02) g.append(s("clipPath", { id }, s("rect", { x: x - h * .22, y: 0, width: h * .44 * part, height: h + 6 })), s("g", { "clip-path": `url(#${id})` }, person(x, h + 2, h, "var(--ridge)"))); }
     return el("div", {}, el("p", { class: "lab" }, words), g); };
-  return [el("h3", {}, b < a - .3 ? "Færre å dele på for hver over 80" : b > a + .3 ? "Flere å dele på for hver over 80" : "Omtrent like mange å dele på"), row(a, "I dag"), row(b, "I " + st.year), el("div", { class: "o-key" }, el("span", {}, "Én med stokk er én på 80 år eller mer. De andre er 19–66 år."))];
+  return [el("h3", {}, b < a - .3 ? "Færre å dele på for hver på 80 år og eldre" : b > a + .3 ? "Flere å dele på for hver på 80 år og eldre" : "Omtrent like mange å dele på"), row(a, "I dag"), row(b, "I " + st.year), el("div", { class: "o-key" }, el("span", {}, "Én med stokk er én på 80 år eller mer. De andre er 19–66 år."))];
 }
 function peoplePart(m, st, W) {   // each age group against today
   const top = Math.max(.3, ...AGES.flatMap(([g]) => Object.keys(ALTS).flatMap(a => AHEAD.map(y => Math.abs(m.change(g, a, y) || 0))))), lowest = Math.min(-.1, ...AGES.flatMap(([g]) => Object.keys(ALTS).flatMap(a => AHEAD.map(y => m.change(g, a, y) || 0))));
@@ -213,7 +226,7 @@ const jumpTo = id => { const to = document.getElementById(id); if (to) { to.scro
 const lead = (code, [to, words]) => to.startsWith("service_area:") ? link("service-area-kommune/" + enc(to) + "/" + enc(code), words) : el("button", { type: "button", class: "o-link", onclick: () => jumpTo(to) }, words);
 function watchPart(m, items, code) {
   return el("section", { class: "o-sec", id: "k-varsel", tabindex: "-1" }, el("h2", {}, "Vær oppmerksom på"), el("p", {}, items.length ? "Det som ligger nærmest i tid, står først." + (m.ok ? " Gjelder SSBs hovedalternativ og dagens tjenester." : "") : "Ingen av grensene siden ser etter, er passert her. Det betyr ikke at alt er avklart: siden ser bare på innbyggere, noen få økonomitall, ROBEK og vedlikehold av bygg."),
-    el("ul", { class: "o-watch" }, items.map(w => el("li", w.mini ? {} : { class: "plain" }, w.mini ? miniOf(w.mini) : null, el("div", {}, el("span", { class: "when" }, w.order === m.now ? "Nå" : "Innen " + w.order), el("h3", {}, w.title), el("p", {}, w.text, w.source ? [" ", outside(w.source[0], w.source[1])] : null), lead(code, w.to))))), items.length ? ssbTables("12367", "07459", "14746", "12143") : null);
+    el("ul", { class: "o-watch" }, items.map(w => el("li", w.mini ? {} : { class: "plain" }, w.mini ? miniOf(w.mini) : null, el("div", {}, el("span", { class: "when" }, w.order === m.now ? "Nå" : "Innen " + w.order), el("h3", {}, w.title), el("p", {}, w.text, w.source ? [" ", outside(w.source[0], w.source[1]), w.also ? [" og ", outside(w.also[0], w.also[1])] : null] : null), lead(code, w.to))))), items.length ? ssbTables("12367", "07459", "14746", "12143") : null);
 }
 
 const word = (r, more, less, same) => r.country === null ? "SSB har ikke landets tall" : Math.abs(r.value - r.country) <= Math.abs(r.country) * .1 ? same + " landet" : (r.value > r.country ? more : less) + " enn landet";
@@ -226,7 +239,7 @@ function economyChart(figure, label, rows, name) {
   const g = s("svg", { viewBox: `0 0 ${W} 142`, role: "img", "aria-label": `${label}, prosent av inntektene. ` + rows.map(r => `${r.year}: ${r.value === null ? "mangler" : nf(r.value, 1)}, landet ${r.country === null ? "mangler" : nf(r.country, 1)}`).join(". ") });
   rows.forEach((r, i) => { const x = i * cw + cw / 2, h = Math.abs(r.value || 0) * k, y = r.country === null ? 0 : zero - r.country * k;
     g.append(withTip(s("g", {}, s("rect", { x: x - cw / 2, y: 0, width: cw, height: 142, fill: "transparent" }),
-      r.value === null ? s("text", { x, y: zero - 8, "text-anchor": "middle" }, "–") : s("rect", { x: x - 12, y: r.value >= 0 ? zero - h : zero, width: 24, height: Math.max(2, h), rx: Math.min(4, h / 2), fill: r === last ? "var(--ridge)" : "var(--ghost)", opacity: r === last ? 1 : .6 }),
+      r.value === null ? s("text", { x, y: zero - 8, "text-anchor": "middle" }, "–") : s("rect", { x: x - 12, y: r.value >= 0 ? zero - h : zero, width: 24, height: Math.max(2, h), rx: Math.min(4, h / 2), fill: r === last ? "var(--ridge)" : "var(--ghost)" }),
       r.country === null ? null : [s("path", { d: `M${x - 20} ${y}h40`, stroke: "var(--bg)", "stroke-width": 6 }), s("path", { d: `M${x - 20} ${y}h40`, stroke: "var(--ink)", "stroke-width": 2.5 })],
       s("text", { x, y: 138, "text-anchor": "middle" }, r.year)), () => [[r.value === null ? "Mangler" : nf(r.value, 1) + " %", name], [r.country === null ? "–" : nf(r.country, 1) + " %", "landet"]])); });
   g.append(s("path", { d: `M0 ${zero}H${W}`, stroke: "var(--soft)" }));
@@ -236,7 +249,7 @@ const countryKey = () => el("span", { class: "not-in-note" }, s("svg", { width: 
 function tablePart(m, st) {
   const levers = LOADS.filter(l => st.lever[l.id]).map(l => `${l.name.toLowerCase()} ${sign(st.lever[l.id])} % per innbygger`).join(", ");
   return el("div", { class: "figures-wrap", tabindex: "0", role: "region", "aria-label": "Tallene bak bildet" }, el("table", { class: "figures" }, el("caption", {}, "Endring fra i dag, i prosent. " + ALTS[st.alt][1][0].toUpperCase() + ALTS[st.alt][1].slice(1) + (levers ? ", med dine endringer: " + levers + "." : ", uendrede tjenester.")),
-    el("thead", {}, el("tr", {}, ["", ...AHEAD].map(h => el("th", { scope: "col" }, String(h))))), el("tbody", {}, [["Det tjenestene tar", y => m.total(st.alt, y, st.lever) / m.total(st.alt, m.now) - 1], ["Folk i arbeidsfør alder", y => m.change("19-66", st.alt, y)], ["Å bære for hver av dem", y => m.press(st.alt, y, st.lever)], ...Object.entries(ALTS).filter(([a]) => a !== st.alt).map(([a, w]) => [`Det samme, ${w[1]}`, y => m.press(a, y, st.lever)])].map(([w, f]) => el("tr", {}, el("th", { scope: "row" }, w), AHEAD.map(y => el("td", {}, sign(f(y) * 100) + " %")))))));
+    el("thead", {}, el("tr", {}, [el("td"), ...AHEAD.map(h => el("th", { scope: "col" }, String(h)))])), el("tbody", {}, [["Det tjenestene tar", y => m.total(st.alt, y, st.lever) / m.total(st.alt, m.now) - 1], ["Folk i arbeidsfør alder", y => m.change("19-66", st.alt, y)], ["Å bære for hver av dem", y => m.press(st.alt, y, st.lever)], ...Object.entries(ALTS).filter(([a]) => a !== st.alt).map(([a, w]) => [`Det samme, ${w[1]}`, y => m.press(a, y, st.lever)])].map(([w, f]) => el("tr", {}, el("th", { scope: "row" }, w), AHEAD.map(y => el("td", {}, sign(f(y) * 100) + " %")))))));
 }
 
 // ---- PAGE -------------------------------------------------------------------------------------------------------------------
@@ -283,5 +296,5 @@ function draw(root, { whole, lines, name, code, robek, state, economy, jumps }) 
   result.append(said, rise, reset); update();
   let w = innerWidth; addEventListener("resize", () => { if (!root.isConnected) { off.abort(); return; } if (innerWidth === w) return; w = innerWidth; height = 0; paint({ ...shown, step: .9 }); measure(); }, { signal: off.signal });
 }
-return { modelOf, wayOf, amountWords, causesOf, watchOf, steepest, smooth, economyChart, countryKey, draw };
+return { modelOf, wayOf, amountWords, causesOf, watchOf, steepest, smooth, areaJumps, economyChart, countryKey, draw };
 })();

@@ -20,6 +20,7 @@ import pytest
 from ogl_publish.export import export
 from ogl_publish.store import load
 
+from node_script import run_node
 from test_portal_kommune import needs_chrome
 from test_portal_layout import CHROME, Quiet
 from test_publish import make_build
@@ -28,19 +29,18 @@ from test_rundskriv_comments_portal import needs_node
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = {"care": "service-area-kommune/service_area:proving/0301", "kommune": "kommune/0301", "kommuner": "kommune/alle", "area": "service-area/service_area:proving",
          "section": "section/section:2001-01-01-1:paragraf-1", "lab": "lab/section:2001-01-01-1:paragraf-1", "type": "service-type/service_type:proving",
-         "duties": "duties-doc/law:2001-01-01-1", "forms": "forms", "changes": "changes", "kinds": "duties", "decisions": "law-decisions", "form": "form/service:brreg:101", "role": "for/utreder"}
+         "duties": "duties-doc/law:2001-01-01-1", "forms": "forms", "departments": "departementer", "changes": "changes", "kinds": "duties", "decisions": "law-decisions", "form": "form/service:brreg:101", "role": "for/utreder"}
 
 
-@pytest.fixture(scope="module")
-def notes(tmp_path_factory) -> dict:
-    tmp = tmp_path_factory.mktemp("notes")
-    export(load(make_build(tmp).write(tmp / "builds"), tmp / "served"), tmp / "dist", ROOT / "site" / "portal")
-    shutil.copy(ROOT / "tests" / "portal_short_note_run.html", tmp / "dist" / "run.html")
+def run_in_chrome(tmp: Path, script: str, address: str = "", build=None) -> dict:
+    """Export the build given, or the small one, open one of the run pages over it in Chrome and give back what it wrote."""
+    export(load((build or make_build(tmp)).write(tmp / "builds"), tmp / "served"), tmp / "dist", ROOT / "site" / "portal")
+    shutil.copy(ROOT / "tests" / script, tmp / "dist" / "run.html")
     server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(tmp / "dist")))
     threading.Thread(target=server.serve_forever, daemon=True).start()
     try:
         done = subprocess.run([CHROME, "--headless", "--no-sandbox", "--disable-gpu", "--no-proxy-server", f"--user-data-dir={tmp / 'profile'}", "--virtual-time-budget=90000",
-                               "--dump-dom", f"http://127.0.0.1:{server.server_port}/run.html#{quote(json.dumps(PAGES))}"], capture_output=True, text=True, timeout=120)
+                               "--dump-dom", f"http://127.0.0.1:{server.server_port}/run.html{address}"], capture_output=True, text=True, timeout=120)
     finally:
         server.shutdown()
         server.server_close()
@@ -49,6 +49,39 @@ def notes(tmp_path_factory) -> dict:
     out = json.loads(html.unescape(found.group(1)))
     assert "error" not in out, out["error"]
     return out
+
+
+def copies(build, tmp: Path, pages: dict[str, str]) -> dict:
+    """What the two buttons copy on each page of the build, by the page's name."""
+    found = run_in_chrome(tmp, "portal_short_note_run.html", "#" + quote(json.dumps(pages)), build)
+    return {name: found[name] for name in pages}   # and not the parts that the run page puts together itself
+
+
+@pytest.fixture(scope="module")
+def notes(tmp_path_factory) -> dict:
+    return run_in_chrome(tmp_path_factory.mktemp("notes"), "portal_short_note_run.html", "#" + quote(json.dumps(PAGES)))
+
+
+@pytest.fixture(scope="module")
+def early(tmp_path_factory) -> dict:
+    return run_in_chrome(tmp_path_factory.mktemp("early"), "portal_copy_early_run.html")
+
+
+@needs_chrome
+@pytest.mark.parametrize("held", ["/consequences", "/kommune-spending"])
+@pytest.mark.parametrize("page", ["lab", "section"])
+def test_a_copy_made_before_the_answer_has_come_says_so(early, page, held):
+    """Issue #921: the note held «Henter hvem og hva …», or nothing at all while the figures were on their way."""
+    before, after = early[f"{page} {held}"]["early"], early[f"{page} {held}"]["late"]
+    missing = re.compile(r"Svaret på hvem og hva som bygger på § \S+, var ikke hentet da teksten ble kopiert\.")
+    for way in ("short", "all", "brief"):
+        note = before[way]
+        assert len(missing.findall(note["text"])) == 1 and "Henter hvem" not in note["text"], way
+        assert "var ikke hentet ennå og er ikke med. Vent litt og kopier på nytt" in note["said"], way
+        assert not missing.search(after[way]["text"]) and "var ikke hentet ennå" not in after[way]["said"], way
+        assert "Hvilke kommuner kan bli påvirket?" in after[way]["text"] and "Hvilke kommuner kan bli påvirket?" not in note["text"], way
+    for way in ("short", "all"):
+        assert missing.search(before[way]["html"]) and "Henter hvem" not in before[way]["html"], way
 
 
 @needs_chrome
@@ -79,7 +112,7 @@ def test_the_care_note_begins_with_the_figures_and_keeps_what_they_do_not_say(no
 
 # What a list, a table or a count needs said about it. The list may be cut; these words may not (QA on PR 480).
 LIMITS = {"kommuner": ["Tallene gjelder hele tjenesteområdet, ikke en enkelt paragraf."],
-          "type": ["Det er prosjektet som har vurdert hva hver paragraf handler om. Det er ikke noe loven eller en myndighet har sagt."],
+          "type": ["Det er KI som har valgt paragrafene og vurdert hva de handler om. Det er ikke noe loven eller en myndighet har sagt."],
           "kinds": ["«Riktig type i stikkprøve» er", "KI-lesere"], "decisions": ["Sesjonene som er lest fra Stortinget:"], "form": ["Det betyr ikke at loven eller forskriften er opphevet."]}
 
 
@@ -114,7 +147,9 @@ def test_the_line_of_sources_ends_with_one_full_stop(notes):
 
 @needs_chrome
 def test_a_nought_keeps_the_sentence_that_says_what_it_means(notes):
-    noughts = [line for line in notes["lab"]["short"].split("\n") if line.startswith("- 0 ")]
+    # The layers stand below what the short note has room for: it is filled by who and what rests on the section.
+    assert "Hvilke kommuner kan bli påvirket?" in notes["lab"]["short"]
+    noughts = [line for line in notes["lab"]["all"].split("\n") if line.startswith("- 0 ")]
     assert noughts and all(line.replace(" [Ikke validert]", "").count(".") >= 2 for line in noughts)
 
 
@@ -144,6 +179,70 @@ def test_a_table_keeps_its_column_names_and_a_cut_is_told(notes):
 
 
 @needs_chrome
+@pytest.mark.parametrize("copy", ["short", "all"])
+def test_a_list_of_facts_gives_one_line_for_each_with_its_name_apart(notes, copy):
+    """Issue #1026: the kommune's status was drawn as «ØkonomienOverskudd på driften»."""
+    facts = [line for line in notes["parts"]["fits"][copy].split("\n") if line.startswith("- ")]
+    assert [re.split(r"[.;]", line)[0] for line in facts] == ["- Økonomien: Overskudd på driften", "- Innbyggerne: 100 innbyggere"]
+    assert "Året før var det mindre." in facts[0]
+
+
+@needs_chrome
+def test_the_mark_of_an_ai_block_is_kept_or_cut_together_with_its_text(notes):
+    """Issue #1026: the mark stands before the block's heading, so it stayed under SSB's figures when the block was cut."""
+    mark = "Forslag fra KI Modell 1, 26.12.2026 [Ikke validert]"
+    fits, cut = notes["parts"]["fits"]["short"], notes["parts"]["cut"]["short"]
+    lines = [line for line in fits.split("\n") if line]
+    at = lines.index("## Muligheter")
+    assert lines[at + 1:at + 3] == [mark, "## Omsorg"] and lines[at + 3].startswith("En vei å gå.") and "Resten står på siden." not in fits
+    assert "Tall fra SSB." in cut and "Resten står på siden." in cut
+    assert "Forslag fra KI" not in cut and "Muligheter" not in cut and "Etter blokken." not in cut
+
+
+@needs_chrome
+def test_a_caveat_first_in_an_ai_block_is_kept_or_cut_with_the_first_proposal(notes):
+    """Issue #1107: the caveat counted as the block's text, so the note kept the mark and the caveat and cut every proposal."""
+    mark, caveat = "Forslag fra KI Modell 1, 26.12.2026 [Ikke validert]", "Rekkefølgen er ikke en rangering."
+    lines = [line for line in notes["parts"]["caveat"]["short"].split("\n") if line]
+    at = lines.index("## Veier videre")
+    assert lines[at + 1:at + 4] == [mark, caveat, "## Omsorg"] and lines[at + 4].startswith("En vei å gå.")
+    cut = notes["parts"]["caveatCut"]["short"]
+    assert "Tall fra SSB." in cut and "Resten står på siden." in cut
+    assert not any(words in cut for words in ("Forslag fra KI", "Veier videre", caveat, "En vei å gå.", "Etter blokken."))
+
+
+@needs_chrome
+def test_an_ai_block_with_all_its_text_closed_leaves_no_mark_in_the_note(notes):
+    """Issue #1107: the closing line of the block is small print, and no text from AI."""
+    closed = notes["parts"]["closed"]
+    assert not any(words in closed["short"] for words in ("Forslag fra KI", "Veier videre", "rangering", "Ikke validert."))
+    assert "Tall fra SSB." in closed["short"] and "Etter blokken." in closed["short"] and "En vei å gå." in closed["all"]
+
+
+@needs_chrome
+def test_a_heading_of_an_ai_block_without_text_in_the_note_gives_way_to_the_next(notes):
+    """QA on PR 1077: a heading whose text is in a closed box stood empty in the note, before the next heading."""
+    lines = [line for line in notes["parts"]["emptied"]["short"].split("\n") if line]
+    at = lines.index("## Muligheter")
+    assert lines[at + 1:at + 4] == ["Forslag fra KI Modell 1, 26.12.2026 [Ikke validert]", "## Sammenheng", "- En sak til: se paragrafen"]
+    assert "## Valgene" not in lines and "Et valg." in notes["parts"]["emptied"]["all"]
+
+
+@needs_chrome
+def test_a_heading_in_a_part_of_its_own_does_not_take_the_page_out_of_the_note(notes):
+    """Issue #1098: the whole part round the heading was left out, and the note held only the heading and the sources."""
+    lines = [line for line in notes["parts"]["wrapped"]["short"].split("\n") if line]
+    assert lines[:4] == ["# Tittel", "Ingressen.", "Under delen.", "Les dette først: Forbeholdet."] and "Over tittelen." not in lines
+
+
+@needs_chrome
+def test_a_note_with_nothing_from_the_page_does_not_say_it_holds_the_most_important(notes):
+    bare = notes["parts"]["bare"]
+    assert bare["short"].startswith("# Bare tittel\n\nKilde: SSB.")
+    assert "det viktigste først" not in bare["said"] and "bare overskriften og kilden" in bare["said"]
+
+
+@needs_chrome
 def test_the_whole_page_is_still_there_as_the_second_choice(notes):
     assert all(len(notes[page]["all"]) > len(notes[page]["short"]) for page in PAGES)
     assert "Om dataene:" in notes["care"]["all"] and "data-short" not in notes["care"]["allHtml"]
@@ -168,12 +267,33 @@ shortGroups = () => ({ always: [], groups: [{ lines: [...Array(50).keys()].map(i
 shortSource = () => "Kilde."; headingText = () => "Tittel"; headOf = () => h1;
 const lines = shortLines().map(l => l.text), kept = lines.filter(t => t.startsWith("Slag ")).length;
 console.log(JSON.stringify([kept, lines.slice(-5)]));"""
-    stand_ins = """let BLOCK = "p", HOLDS_BLOCKS = "p", LEFT_OUT = "x", hereIs, plain, headingText, headOf; const number = n => String(n), h1 = { contains: () => false, compareDocumentPosition: () => 0 };
+    stand_ins = """let BLOCK = "p", HOLDS_BLOCKS = "p", LEFT_OUT = "x", hereIs, plain, headingText, headOf; const notCome = () => [], number = n => String(n), h1 = { contains: () => false, compareDocumentPosition: () => 0 };
 const view = { querySelector: s => s === "h1" ? h1 : null, querySelectorAll: () => [] };\n"""
-    done = subprocess.run(["node", "-e", stand_ins + note.replace("const headOf", "headOf") + script], capture_output=True, text=True, check=True)
+    done = run_node(stand_ins + note.replace("const headOf", "headOf") + script, check=True)
     kept, last = json.loads(done.stdout)
     # A table alone with two lines after it is counted once.
     once = script.replace(".concat([0, 1, 2].map(i => row(nivaa, i)), [", ".concat([{ kind: \"p\", text: \"En.\" }, ").replace("lines.slice(-5)", "lines.filter(t => t.startsWith(\"Og \"))")
-    done = subprocess.run(["node", "-e", stand_ins + note.replace("const headOf", "headOf") + once], capture_output=True, text=True, check=True)
+    done = run_node(stand_ins + note.replace("const headOf", "headOf") + once, check=True)
     assert len(json.loads(done.stdout)[1]) == 1
     assert last == [f"Og {900 - kept} til.", "Tabellen «Nivå» (3 rader) står på siden.", "Grensen.", "Resten står på siden.", "Kilde."]
+
+
+@needs_chrome
+def test_a_section_with_no_eu_act_leads_to_the_list_of_those_its_law_carries_out(tmp_path):
+    """Issue #1029: on the section's page, in the workbench and in the lab; the link opens the law's page at the list."""
+    found = run_in_chrome(tmp_path, "portal_whole_eu_run.html")
+    says = "Loven sier selv at den gjennomfører 1 EU-rettsakt. Vi vet ikke om den har noe med paragrafen å gjøre."
+    assert all(says in found["without"][page] for page in ("section", "arbeidsbenk/paragraf", "lab")), found["without"]
+    assert not any("sier selv at den gjennomfører 1 EU-rettsakt. Vi vet ikke" in words for words in found["with"].values())
+    assert found["links"] == {"section": "#document/law%3A2001-01-01-1/eu", "arbeidsbenk/paragraf": "#document/law%3A2001-01-01-1/eu"}
+    assert found["focus"] == "liste-eu" and found["top"] < 200
+
+
+@needs_chrome
+def test_the_regulation_workbench_never_says_no_service_where_its_top_names_one(tmp_path):
+    """Issue #1028: in the small build the service is tied to the regulation as a whole, not to its section."""
+    section = "section:2002-02-02-2:paragraf-1"
+    found = run_in_chrome(tmp_path, "portal_section_bench_run.html", "#" + quote(json.dumps([section])))[section]
+    assert "1 tjeneste må sjekkes" in found["top"][3] and "ikke koblet noen tjeneste" not in found["all"]
+    (layer,) = [words for words in found["layers"] if words.startswith("1 tjeneste KI har koblet til kapitlet eller forskriften")]
+    assert "KI har koblet 1 tjeneste til hele forskriften, ikke til paragrafen selv: Prøving for barn." in layer

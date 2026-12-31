@@ -4,14 +4,14 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 import time
-import urllib.error
 import urllib.parse
-import urllib.request
 from collections.abc import Callable
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
+from public_services import http
 from public_services.http import RedirectRefused, same_site_opener
 
 from . import __version__
@@ -52,20 +52,48 @@ def url(name: str, **parameters: str) -> str:
     return f"{BASE}/{name}?{urllib.parse.urlencode({**parameters, 'format': 'json'})}"
 
 
-def http_get(address: str, attempts: int = 3, timeout: float = 120.0) -> bytes:
-    request = urllib.request.Request(address, headers={"User-Agent": f"opengovernancelab-stortinget/{__version__}"})
-    last = "no attempt made"
-    for attempt in range(attempts):
-        try:
-            with OPEN(request, timeout) as response:
-                return response.read()
-        except RedirectRefused as error:
-            raise SourceError(str(error)) from error
-        except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
-            last = f"{type(error).__name__}: {error}"
-            if attempt + 1 < attempts:
-                time.sleep(2 * (attempt + 1))
-    raise SourceError(f"gave up on {address} after {attempts} attempts; last problem: {last}")
+WAITS = (5.0, 20.0, 60.0, 120.0)   # seconds before each new try when the service is in trouble: five tries over some minutes (issue #832)
+WRONG_ADDRESS_WAITS = (2.0, 4.0)     # before asking again after an answer in the 400s, which seldom gets better. A refusal (401, 403) is not asked again
+
+
+class Patience:
+    """How long one run waits on failing calls in all. A run asks up to several hundred times: with every call failing, minutes for each would be a day."""
+
+    def __init__(self, seconds: float):
+        self.left = seconds
+
+    def spend(self, seconds: float) -> bool:
+        """Whether there is so much left. What a failing call took is taken off too, so a service that never answers does not hold the run either."""
+        self.left -= seconds
+        return self.left >= 0
+
+
+PATIENCE = Patience(600.0)
+
+
+def http_get(address: str, waits: tuple[float, ...] = WAITS, timeout: float = 120.0, patience: Patience | None = None,
+             sleep: Callable[[float], None] = time.sleep, clock: Callable[[], float] = time.monotonic) -> bytes:
+    """The answer. A call that fails is tried again, with a longer wait each time, and gives up with SourceError: it never answers with less."""
+    held, since = patience or PATIENCE, clock()
+
+    def wait(seconds: float) -> None:
+        nonlocal since
+        if not held.spend(clock() - since + seconds):
+            raise SourceError(f"gave up on {address}: this run has waited long enough on calls that fail")
+        print(f"no answer from data.stortinget.no; trying again in {seconds:.0f} s", file=sys.stderr, flush=True)
+        sleep(seconds)
+        since = clock()
+    try:
+        for again in (*WRONG_ADDRESS_WAITS, None):
+            status, body = http.read(address, f"opengovernancelab-stortinget/{__version__}", timeout=timeout, waits=waits, opener=OPEN, sleep=wait)
+            if status == 200:
+                return body
+            if status in (401, 403) or again is None:
+                break
+            wait(again)
+    except (http.NoAnswer, RedirectRefused) as error:
+        raise SourceError(f"gave up: {error}") from error
+    raise SourceError(f"gave up on {address}: HTTP {status}")
 
 
 def read(body: bytes, list_key: str) -> list[dict[str, Any]]:

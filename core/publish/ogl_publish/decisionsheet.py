@@ -339,8 +339,12 @@ def written(value: float, unit: str) -> str:
 
 
 def fingerprint(values: Mapping[str, float]) -> str:
-    """One hash of the figures the model read, so that the file can say which they were without holding any of them."""
-    return hashlib.sha256("\n".join(f"{name}={values[name]!r}" for name in sorted(values)).encode()).hexdigest()
+    """One hash of the figures the model read, so that the file can say which they were without holding any of them.
+
+    A whole float is the same figure as the integer, as in ``kommunebrief.fingerprint``: every column of ``FIGURES`` is an integer
+    in the build, and a ``real`` column or an export may give 7 back as 7.0."""
+    plain = {name: int(v) if isinstance(v, float) and v.is_integer() else v for name, v in values.items()}
+    return hashlib.sha256("\n".join(f"{name}={plain[name]!r}" for name in sorted(plain)).encode()).hexdigest()
 
 
 def sections_fingerprint(sections: Mapping[str, Mapping[str, Any]]) -> str:

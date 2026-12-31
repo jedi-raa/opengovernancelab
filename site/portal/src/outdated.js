@@ -42,6 +42,8 @@ function checksOf(r) {
     r.checks.map(c => el("div", {}, "Kontrollert " + day(c.checked_on) + ": " + (CHECKED[c.answer] || c.answer) + ". ", outside(c.source, "Kilden"), " sier: «" + c.source_says + "». ",
       outside(c.report, "Se meldingen")))];
 }
+// The findings KI has written about this very reference. What they say stands on their own page, with its marks and its proof.
+const findingsAbout = r => r.faults.map(id => el("div", {}, "KI har lest den: ", link("mulige-feil/" + enc(id.replace("rule-fault-", "")), "se hva KI mener er galt, og forslaget til retting"), "."));
 function reportButton(r) {
   const button = el("button", { type: "button", "aria-label": "Si hva som er riktig om " + citingName(r) }, "Si hva som er riktig");
   button.addEventListener("click", () => reportReference(r));
@@ -55,20 +57,23 @@ function outdatedTable(rows, extra, keep) {
       cell: r => [r.cited_section_id ? link("section/" + enc(r.cited_section_id), citedName(r) + " " + citedPlaces(r)) : r.cited_document_title ? [link("document/" + enc(r.cited_document_id), citedName(r)), " " + citedPlaces(r)] : citedName(r) + " " + citedPlaces(r)] },
     { head: "Ordene i teksten", value: r => r.words, cell: r => citingWords(r) },
     { head: "Derfor står den på listen", value: r => REASON[r.kind] || r.kind, cell: reasonCell },
-    { head: "Status", value: r => answerOf(r) ? "Kontrollert" : "Ikke validert", cell: r => [notReviewed(), checksOf(r), el("p", { class: "not-in-note" }, reportButton(r))] },
+    { head: "Status", value: r => answerOf(r) ? "Kontrollert" : "Ikke validert", cell: r => [notReviewed(), checksOf(r), findingsAbout(r), el("p", { class: "not-in-note" }, reportButton(r))] },
   ], rows, { id: "henvisning", label: "Avgrens på lov, forskrift eller ord", hint: "f.eks. barnevern", extra, keep, empty: "Ingen henvisninger passer med det du har valgt." });
 }
 // How far the check has come. A share of right rows is given only when every row of the random sample is read (issue #559).
 function outdatedProgress(rows) {
-  const sample = rows.filter(r => r.in_sample), read = sample.filter(answerOf), said = answer => sample.filter(r => answerOf(r) === answer).length;
+  const written = rows.filter(r => r.faults.length).length, sample = rows.filter(r => r.in_sample), read = sample.filter(answerOf), said = answer => sample.filter(r => answerOf(r) === answer).length;
   return el("section", { class: "group" }, el("h2", { class: "small" }, "Så langt er vi kommet"),
     el("p", {}, el("strong", {}, number(rows.filter(answerOf).length) + " av " + number(rows.length) + " er kontrollert mot en kilde. "), "Hvor mange av resten som er feil, vet vi ikke."),
+    written ? el("p", {}, "For " + number(written) + " av dem har KI skrevet hva den mener er galt, hvorfor det betyr noe, og et forslag til retting. Det er ikke validert. ", link("mulige-feil", "Se listen Feil i lovverket"), ".") : null,
     !sample.length ? null : read.length < sample.length
       ? el("p", {}, "Vi har trukket " + number(sample.length) + " tilfeldige henvisninger, og " + number(read.length) + " av dem er lest. Når alle er lest, kan vi si hvor ofte listen har rett. Kryss av for utvalget under hvis du vil hjelpe til med det.")
       : el("p", {}, "Alle de " + number(sample.length) + " tilfeldig trukne henvisningene er lest: " + number(said("outdated")) + " er utdaterte, " + number(said("right")) + " er riktige som de står, og for " + number(said("unsure") + said("disagree")) + " er det usikkert eller uenighet."));
 }
 async function outdatedView(one) {
+  const movedOn = pageWatch();
   const body = await everyRow("/outdated-references"), rows = body.data, only = one ? rows.filter(r => r.id === one) : null;
+  if (movedOn()) return;
   const kind = el("select", { id: "henvisning-slag" }, [["", "Lover og forskrifter"], ["law", "Bare lover"], ["forskrift", "Bare forskrifter"]].map(([value, words]) => el("option", { value }, words)));
   const reason = el("select", { id: "henvisning-grunn" }, el("option", { value: "" }, "Alle grunner"), Object.entries(REASON).filter(([key]) => rows.some(r => r.kind === key)).map(([value, words]) => el("option", { value }, words)));
   const kommune = el("input", { type: "checkbox", id: "henvisning-kommune" }), sample = el("input", { type: "checkbox", id: "henvisning-utvalg" });

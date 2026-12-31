@@ -21,6 +21,11 @@ Two different things, kept apart:
 ``unreviewed`` like the list itself: the kommune states no legal basis, and the sections come from the service type. One
 registered after the project read the catalogue is ``not_read``, and nothing is guessed for it.
 
+**One list, several sources** (issue #866). When the build is given Regel-IDE's list of kommune services, its entries are on this same list:
+each is the same service as one of these, a part of one, or a service these did not have. ``steps/servicesources.py`` does it, and
+``service_type_source`` names every source of every service. The services of state bodies are on it too, with the level ``stat``; ``steps/stateservices.py``
+reads them. What follows here is about this project's own entries for kommuner and fylkeskommuner.
+
 **What each service type is** (``service_type_description``, issue #450). Sentences of the law or a central regulation, word for
 word, each with its section; or, where the law no more than names the service, the id of a text a language model wrote. That text
 comes only through ``--model-drafts`` and its gate and stands in ``model_text`` with its marks; no word of it is here. SSB publishes no description of a
@@ -58,7 +63,9 @@ from ..build import Build, BuildFailed
 from ..modeltext import REVIEW_STATUS, Sources, marking_faults
 from ..quoting import may_be_quoted
 from ..tables import Column, Table
+from . import kommunepages, servicesources, stateservices
 from .modeltext import INPUT as DRAFTS, MARKS_HELD_BY, drafts_of
+from .servicesources import NAMED, OWN
 
 TYPES, CATALOGUE = "service_types", "catalogue_services"
 INPUTS = (TYPES, CATALOGUE)
@@ -72,21 +79,28 @@ FEWEST_TYPES = 20
 FEWEST_DESCRIPTIONS = 50
 COVERS = "the records, in the file's order, without the time and the query of each fetch"
 KOMMUNE_FORM = "KOMM"   # the organisation form of a kommune, as the catalogue writes it
+# Why an entry of the catalogue is left out (issue #972). The catalogue names no body for it, so it can be neither shown as a body's service nor counted.
+NO_BODY_NAME = "no_body_name"
 ROLES = ("right", "duty", "responsibility", "procedure", "may", "purpose")
 
 SERVICE_TYPE = Table(
     name="service_type", sources=(TYPES, DRAFTS),
-    description="A kind of service a kommune or fylkeskommune provides, as a language model has written it down from the law. A draft; not reviewed by anyone.",
+    description="A kind of service a kommune, fylkeskommune or state body provides, once, whichever sources it comes from (service_type_source names them). Written down by AI. A draft; not reviewed by anyone.",
     key=("id",), indexes=(("level", "id"),),
     columns=(
-        Column("id", nullable=False), Column("label", nullable=False), Column("level", nullable=False, description="kommune, fylkeskommune, or both"),
-        Column("recipients", description="who receives the service, in the project's words"),
+        Column("id", nullable=False), Column("label", nullable=False), Column("level", nullable=False, description="kommune, fylkeskommune, or both; stat for a service of a state body"),
+        Column("field", description="the field a reader looks for the service in, chosen by a language model; it only orders the list. Empty when the drafts have none"),
+        Column("part_of", description="the broader service on this list that this one is a part of; the reading of a language model"),
+        Column("recipients", description="who receives the service, in the project's words, or the source's where only another source has the service"),
+        Column("purpose", description="what the service is for, as the source that has it says, written by its AI; empty on this project's own entries"),
+        Column("result", description="what the user gets, in the same way"),
         Column("kostra_functions", "json", nullable=False, description="the KOSTRA functions the project reads the service into; not checked against the KOSTRA guide"),
         Column("service_area_id", description="the service area with figures the type belongs to, where the project has one"),
-        Column("reasoning_text_id", nullable=False, description="the row of model_text that says why the service rests on its sections (issue #455); not there when the gate refused the text"),
+        Column("reasoning_text_id", description="the row of model_text that says why the service rests on its sections (issue #455); not there when the gate refused the text, and empty where only another source has the service"),
         Column("grouping", "json", description="why several rules stand as one service, where it was said: text_nb, with generated_by, written_on and review_status of its own; about this project and not about the law"),
         Column("drafted", nullable=False, description="the day the model wrote the entry (YYYY-MM-DD)"), Column("proposed_by", description="who drafted it: an AI session"),
-        Column("generated_by", "json", nullable=False, description="the model that wrote the entry: model and version"),
+        Column("generated_by", "json", nullable=False, description="the model that wrote the entry: model and version, or that the source does not name it"),
+        Column("kommuner_with_a_form", "integer", description="kommuner Regel-IDE found a form for the service at; the others are not said to lack one. Empty when its list does not have the service"),
         Column("legal_bases", "integer", nullable=False), Column("legal_bases_in_build", "integer", nullable=False),
         Column("link_class", nullable=False, description="curated on every row"), Column("review_status", nullable=False, description="unreviewed on every row; a hard check holds it there"),
     ))
@@ -97,10 +111,11 @@ SERVICE_TYPE_BASIS = Table(
     key=("service_type_id", "ordinal"), indexes=(("section_id", "service_type_id"), ("document_id", "service_type_id")),
     columns=(
         Column("service_type_id", nullable=False), Column("ordinal", "integer", nullable=False),
-        Column("role", nullable=False, description="right, duty, responsibility, procedure, may or purpose: what the project reads the section as"),
+        Column("role", nullable=False, description="right, duty, responsibility, procedure, may or purpose: what the project reads the section as; named: another source states the section as the legal basis, and not what it does"),
         Column("ref", nullable=False, description="the provision as the project wrote it"),
         Column("section_id", description="the section in this build; empty when the build has no section under that number"),
         Column("document_id", description="the law named"), Column("in_build", "boolean", nullable=False),
+        Column("source", nullable=False, description="who ties the section to the service: own (this project), regelide_kommune, or state (this project, for a service of a state body). A section both name stands once, as this project's"),
     ))
 
 SERVICE_TYPE_DESCRIPTION = Table(
@@ -160,7 +175,7 @@ SECTION_SERVICE_TIE = Table(
         Column("generated_by", "json", nullable=False, description="the model and version that proposed the tie"), Column("drafted", nullable=False, description="the day it did (YYYY-MM-DD)"),
     ))
 
-TABLES = (SERVICE_TYPE, SERVICE_TYPE_BASIS, SERVICE_TYPE_DESCRIPTION, CATALOGUE_SERVICE, SERVICE_TYPE_CATALOGUE, SECTION_SERVICE_TIE)
+TABLES = (SERVICE_TYPE, servicesources.SERVICE_TYPE_SOURCE, SERVICE_TYPE_BASIS, SERVICE_TYPE_DESCRIPTION, CATALOGUE_SERVICE, SERVICE_TYPE_CATALOGUE, SECTION_SERVICE_TIE)
 VIA = ("named", "chapter", "document")
 TIE_LINE = "section_service_tie"   # a line of this kind in the file of drafts (--model-drafts) is one place a model tied to services
 TIE_FIELDS = {"id", "kind", "document_id", "document_title", "chapter_id", "chapter_title", "service_types", "written_on", "generated_by", "review_status"}
@@ -389,7 +404,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         for ordinal, basis in enumerate(record["legal_basis"], start=1):
             found = basis.get("section") if basis.get("section") in sections else None
             bases.append({"service_type_id": record["id"], "ordinal": ordinal, "role": basis["role"], "ref": basis["ref"], "section_id": found,
-                          "document_id": basis.get("law"), "in_build": found is not None})
+                          "document_id": basis.get("law"), "in_build": found is not None, "source": OWN})
         basis_rows += bases
         type_rows.append({
             "id": record["id"], "label": record["label_nb"], "level": record["level"], "recipients": record.get("recipients_nb"),
@@ -399,9 +414,21 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
             "legal_bases": len(bases), "legal_bases_in_build": sum(1 for b in bases if b["in_build"]),
             "link_class": record["link_class"], "review_status": record["review_status"],
         })
-    build.add(SERVICE_TYPE, type_rows)
-    build.add(SERVICE_TYPE_BASIS, basis_rows)
+    own_types, own_bases = list(type_rows), list(basis_rows)
     sources = Sources.of(build.rows("document"), build.rows("section"))
+    state = stateservices.read(build, {r["id"] for r in type_rows}, ROLES, sources)
+    came_from = servicesources.merge(build, type_rows, basis_rows)
+    kommune = kommunepages.read(build, type_rows, ROLES, sources, servicesources.given(build))
+    of_type = {r["id"]: r for r in type_rows}
+    for b in kommune.bases:   # a service that had no section may get one here
+        if row := of_type.get(b["service_type_id"]):
+            row.update(legal_bases=row["legal_bases"] + 1, legal_bases_in_build=row["legal_bases_in_build"] + b["in_build"])
+    servicesources.add(build, [*came_from, *state.sources, *kommune.sources])
+    type_rows += [*kommune.types, *state.types]
+    basis_rows += [*kommune.bases, *state.bases]
+    more = (servicesources.REGELIDE,) if servicesources.given(build) else ()
+    build.add(replace(SERVICE_TYPE, sources=SERVICE_TYPE.sources + more), type_rows)
+    build.add(replace(SERVICE_TYPE_BASIS, sources=SERVICE_TYPE_BASIS.sources + more), basis_rows)
     quotes = drafts_of(build, SERVICE_TYPE_DESCRIPTION.name)
     said, pages = {name: (entry, line) for name, entry, line in map(described, quotes)}, pages_of(build)
     descriptions = [{**row, **_made(said[row["service_type_id"]][1])} for row in
@@ -412,8 +439,11 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     links = drafts_of(build, SERVICE_TYPE_CATALOGUE.name)
     read, made = {name: entry for name, entry, _ in map(linked, links)}, {name: _made(line) for name, _, line in map(linked, links)}
     known = {r["id"] for r in type_rows}
-    service_rows, tie_rows = [], []
+    service_rows, tie_rows, unnamed = [], [], []
     for record in catalogue:
+        if not any(_text(a.get("name")) for a in record.get("competent_authority") or []):
+            unnamed.append(record)
+            continue
         authority = (record.get("competent_authority") or [{}])[0]
         form = authority.get("organisation_form")
         # The links are for services of kommuner. A service that has since passed to another body is not a kommune's any more.
@@ -442,26 +472,26 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.add(CATALOGUE_SERVICE, service_rows)
     build.add(SERVICE_TYPE_CATALOGUE, tie_rows)
 
-    build.check("services: the list of service types was read whole", len(type_rows) >= FEWEST_TYPES, f"{len(type_rows)} service types; at least {FEWEST_TYPES}")
+    build.check("services: the list of service types was read whole", len(own_types) >= FEWEST_TYPES, f"{len(own_types)} service types; at least {FEWEST_TYPES}")
     build.check_none(MARKS_HELD_BY[SERVICE_TYPE.name], not_from_the_drafts(build, types))
     build.check_none(MARKS_HELD_BY[SERVICE_TYPE_DESCRIPTION.name], badly_marked(quotes, described) + sorted(said.keys() - {r["id"] for r in type_rows}))
     build.check_none(MARKS_HELD_BY[SERVICE_TYPE_CATALOGUE.name], badly_marked(links, linked))
     build.check_none("services: every service type is curated and unreviewed", [r["id"] for r in type_rows if (r["link_class"], r["review_status"]) != ("curated", "unreviewed")])
-    build.check_none("services: every service type has a legal basis", [r["id"] for r in type_rows if not r["legal_bases"]])
-    build.check_none("services: every legal basis has a role the page knows", [f"{b['service_type_id']} {b['ref']}" for b in basis_rows if b["role"] not in ROLES])
+    build.check_none("services: every service type has a legal basis", sorted({r["id"] for r in own_types} - {b["service_type_id"] for b in basis_rows if b["source"] == OWN}))
+    build.check_none("services: every legal basis has a role the page knows", [f"{b['service_type_id']} {b['ref']}" for b in basis_rows if b["role"] not in ((NAMED,) if b["source"] == servicesources.REGELIDE else ROLES)])
     build.check_none("services: a legal basis that is in the build stands in the law it names",
                      [f"{b['service_type_id']} {b['ref']}" for b in basis_rows if b["in_build"] and sections[b["section_id"]] != b["document_id"]])
     # Issue #225: the lab and the kommune page must agree on which sections a service area rests on. A service area's linked
     # section is one its service types are read from, or the link says why not; a reason on a section that is among them is stale.
     if "service_area_link" in build.tables:
         read_from: dict[str, set[str]] = {}
-        for row in type_rows:
+        for row in own_types:
             if row["service_area_id"]:
-                read_from.setdefault(row["service_area_id"], set()).update(b["section_id"] for b in basis_rows if b["service_type_id"] == row["id"] and b["section_id"])
+                read_from.setdefault(row["service_area_id"], set()).update(b["section_id"] for b in own_bases if b["service_type_id"] == row["id"] and b["section_id"])
         build.check_none("services: a service area's linked section is one its service types are read from, or the link says why not",
                          sorted(f"{r['service_area_id']} {r['section_id']}" for r in build.rows("service_area_link") if r["service_area_id"] in read_from
                                 and (r["section_id"] in read_from[r["service_area_id"]]) == bool(r["outside_service_types"])))
-    build.check_none("services: every service type has a description row", sorted({r["id"] for r in type_rows} - {r["service_type_id"] for r in descriptions}))
+    build.check_none("services: every service type has a description row", sorted({r["id"] for r in own_types} - {r["service_type_id"] for r in descriptions}))
     build.check_none("services: every description names its source: a section of this build for each passage, or a page of a public body",
                      [r["service_type_id"] for r in descriptions if r["source_type"] not in ("law", "public_body", "model")
                       or any(not p["text"] or not (p["section_ids"] or "source" in p) or not set(p["section_ids"]) <= set(sections) for p in r["passages"])])
@@ -514,6 +544,9 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
             "places_not_in_this_build": sorted(ties_gone)},
         "catalogue_services": len(service_rows), "catalogue_services_that_state_a_legal_basis": sum(1 for r in service_rows if r["legal_bases_stated"]),
         "catalogue_bodies": len({r["authority_name"] for r in service_rows if r["authority_name"]}),
+        "catalogue_services_left_out": {"services": len(unnamed), "reason": NO_BODY_NAME,
+                                        "ids": sorted(r["id"] for r in unnamed),
+                                        "organisation_numbers": sorted({a["id"] for r in unnamed for a in r.get("competent_authority") or [] if a.get("id_scheme") == "no-orgnr" and a.get("id")})},
         "what_is_not_here": "a full list of the services of kommuner; review by a person who knows the field; a legal basis for a catalogue service that states none; "
                             "contact points; who reviewed an entry",
     }

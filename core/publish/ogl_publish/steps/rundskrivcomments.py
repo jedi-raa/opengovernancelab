@@ -145,7 +145,7 @@ RUNDSKRIV_COMMENT = Table(
         Column("quote_url", description="the address of the page at the heading the quote stands under; empty when there is no quote"),
         Column("quote_cut", "boolean", description="true when the quote is a part of a longer paragraph, letter or page, so that it is not shown as the whole; empty when there is no quote"),
         Column("section_changed_since", description="the latest day the section was changed after the page was, from Lovdata's note under it; empty when the note names none, "
-                                                    "and always empty for a regulation, whose notes are not read"),
+                                                    "and always empty for a regulation, whose notes are read for the last change only"),
     ))
 TABLES = (RUNDSKRIV_COMMENT,)
 

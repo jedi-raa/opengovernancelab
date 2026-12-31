@@ -72,7 +72,7 @@ def test_a_build_without_the_list_says_so(tmp_path):
 def rows(built) -> list[dict]:
     with sqlite3.connect(built[0]) as db:
         db.row_factory = sqlite3.Row
-        return [api.outdated_reference(dict(r), api.outdated_checks(db)) for r in db.execute(api.OUTDATED_ROW + api.OUTDATED_ORDER)]
+        return [api.outdated_reference(dict(r), api.outdated_checks(db), api.outdated_faults(db)) for r in db.execute(api.OUTDATED_ROW + api.OUTDATED_ORDER)]
 
 
 def test_every_row_is_marked_and_shows_its_words_its_evidence_and_its_checks(rows):

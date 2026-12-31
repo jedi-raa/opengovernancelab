@@ -9,7 +9,7 @@ const SOURCE_STATES = { older_wording: "eldre enn dagens forskrift", partly_outd
 const basisFile = (id, ending) => "data/build_basis/" + enc(id.replace(/^service_type:/, "")) + ending;
 const aiMark = () => el("span", { class: "tag draft" }, "Utkast fra KI");
 // Which model wrote these rows and on which day, each pair once. AGENTS.md rule 4: the reader sees it where the text stands.
-const writtenBy = rows => [...new Set(rows.map(r => r.generated_by).filter(Boolean).map(by => by.model + ", " + day(by.version)))].join("; ");
+const writtenBy = rows => kiMakers(rows.filter(r => r.generated_by));
 const listedByAi = (rows, start) => el("p", {}, aiMark(), notReviewed(), el("span", { class: "soft" }, start + "Listen er laget av KI (" + writtenBy(rows) + ") og er ikke fullstendig. Den sier ikke at en løsning er god eller følger norske regler."));
 const partOf = (row, name) => row.parts.find(p => p.part === name);
 const partWords = p => p.state === "have" && p.part !== "definition" ? number(p.count) : p.state === "partly" && p.part === "costs" ? "for hele området" : BASIS_STATES[p.state];
@@ -118,6 +118,7 @@ const coverageList = data => el("ul", { class: "coverage" }, data.parts.map(p =>
 
 // The short note (issue #463) takes the heading, who wrote it and the summary. The rest is long and belongs in the full copy.
 function shortBlock(node, keep) { for (const part of [...node.children].slice(keep)) part.setAttribute("data-in-full", ""); return node; }
+const notYet = data => (data.parts.some(p => p.part === "sections" && p.state !== "missing") ? "Ikke ennå. Lovteksten er her, men ingen har" : "Ikke ennå. Vi har ingen lovtekst for tjenesten, og ingen har") + " skrevet ned forretningsreglene, saksgangen, hvilke data tjenesten trenger, eller testtilfeller.";   // never that the law's text is here for a service without a section
 async function buildBasisBlock(id) {   // null when the build has none; the rest of the page then stands as before
   const body = await api("/service-types/" + enc(id) + "/build-basis").catch(error => error && error.failed ? { failed: true } : null);
   if (!body) return null;
@@ -127,13 +128,13 @@ async function buildBasisBlock(id) {   // null when the build has none; the rest
   }
   const data = body.data, b = data.basis;
   if (!b) return { body, node: shortBlock(el("section", { class: "group" }, el("h2", {}, "Kan tjenesten bygges fra det vi har?"),
-    el("p", { class: "lead" }, "Ikke ennå. Lovteksten er her, men ingen har skrevet ned forretningsreglene, saksgangen, hvilke data tjenesten trenger, eller testtilfeller."), coverageList(data),
+    el("p", { class: "lead" }, notYet(data)), coverageList(data),
     el("p", {}, "En KI-agent kan lage første utkast. Oppdraget under gir den alt vi har, og ber om en kilde for hver regel. En fagperson må lese det før noe bygges. ", link("service-type/service_type:redusert-foreldrebetaling-i-barnehage", "Se en tjeneste som er tatt hele veien")),
     basisActions(data), solutionsFold(data), costFold(data)), 2) };
-  const src = basisSources(b, data), by = b.generated_by;
+  const src = basisSources(b, data);
   const people = b.rules.filter(r => r.decided_by === "person").length, official = b.tests.filter(t => t.origin === "official").length;
   const node = el("section", { class: "group" }, el("h2", {}, "Grunnlag for å bygge tjenesten"),
-    el("p", {}, aiMark(), notReviewed(), el("span", { class: "soft" }, "Skrevet av KI (" + by.model + ") " + day(by.version) + ". Ingen fagperson eller jurist har lest det. " + number(data.quotes - data.quotes_not_found.length) + " av " + number(data.quotes) + " sitater fra lov og forskrift er funnet ordrett i lovteksten.")),
+    el("p", {}, aiMark(), notReviewed(), el("span", { class: "soft" }, "Skrevet av KI (" + kiMade(b) + "). Ingen fagperson eller jurist har lest det. " + number(data.quotes - data.quotes_not_found.length) + " av " + number(data.quotes) + " sitater fra lov og forskrift er funnet ordrett i lovteksten.")),
     el("p", { class: "lead" }, b.summary), basisActions(data), await demoBlock(id), coverageList(data),
     el("h3", {}, "Avklar dette før dere bygger (" + number(b.conflicts.length) + ")"),
     el("ul", { class: "list" }, b.conflicts.map(c => el("li", {}, el("strong", {}, c.title), el("div", {}, c.text), el("div", {}, el("em", {}, "Forslag fra KI: "), c.suggestion), el("div", { class: "soft" }, "Avgjøres av: " + c.who_decides), src(c.basis)))),
@@ -169,13 +170,17 @@ async function buildBasisBlock(id) {   // null when the build has none; the rest
   return { body, node: shortBlock(node, 3) };
 }
 async function buildBasisView() {
+  const movedOn = pageWatch();
   const body = await api("/build-basis"), d = body.data, whole = d.services.filter(s => s.has_basis);
+  if (movedOn()) return;
   visit("Byggegrunnlag");
   const count = name => d.services.filter(s => partOf(s, name).count).length;
   const column = (head, name) => ({ head, number: true, value: s => partOf(s, name).count || null });
+  const demos = await demoList();
+  if (movedOn()) return;
   show(trailBar(), el("p", {}, aiMark(), notReviewed(), el("span", { class: "soft" }, "Grunnlagene og listen over løsninger er skrevet av KI (" + writtenBy([...whole, ...d.solutions, ...d.shared_parts, ...d.catalogues]) + "). Ingen fagperson har lest dem.")), el("p", { class: "overline" }, "Tjenester"), el("h1", { class: "small" }, "Hvilke tjenester kan bygges fra det vi har?"),
     el("p", { class: "lead" }, number(whole.length) + " av " + number(d.services.length) + " tjenester har et fullt grunnlag: regler, data, saksgang og testtilfeller. For resten har vi lovteksten og det som er koblet til den, men ingen har skrevet reglene ennå."),
-    el("ul", { class: "list" }, whole.map(s => el("li", {}, link("service-type/" + enc(s.id), s.label), el("span", { class: "tag ok" }, number(partOf(s, "rules").count) + " regler, " + number(partOf(s, "tests").count) + " testtilfeller")))), await demoList(),
+    el("ul", { class: "list" }, whole.map(s => el("li", {}, link("service-type/" + enc(s.id), s.label), el("span", { class: "tag ok" }, number(partOf(s, "rules").count) + " regler, " + number(partOf(s, "tests").count) + " testtilfeller")))), demos,
     el("section", { class: "group" }, el("h2", { class: "small" }, "Hva vi har for hver tjeneste"),
       el("p", {}, number(count("guidance")) + (count("guidance") === 1 ? " tjeneste har" : " tjenester har") + " rundskriv eller veiledning som nevner paragrafene. " + number(count("costs")) + " har et kostnadstall for området i KOSTRA. " + number(count("solutions")) + " har minst én løsning vi kjenner."),
       el("p", { class: "soft" }, "Listen over tjenester og paragrafene bak dem er skrevet av KI (" + aiWrote(d.services.map(s => ({ generated_by: s.service_type_generated_by, drafted: s.service_type_drafted }))) + "). ", notReviewed()),

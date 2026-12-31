@@ -11,7 +11,9 @@ import re
 import shutil
 import signal
 import subprocess
+import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import pytest
@@ -34,14 +36,16 @@ def test_a_failed_build_names_its_step_and_shows_the_log_of_that_step(tmp_path):
     python = tmp_path / "python"
     python.write_text(FAKE_PYTHON, "utf-8")
     python.chmod(0o755)
-    packs, cases, work = tmp_path / "packs", tmp_path / "stortinget", tmp_path / "work"
-    packs.mkdir()
-    cases.mkdir()
+    packs, cases, lovtidend, work = tmp_path / "packs", tmp_path / "stortinget", tmp_path / "lovtidend", tmp_path / "work"
+    for folder in (packs, cases, lovtidend):
+        folder.mkdir()
+    for pack in ("lovtidend-avd1-2026", "lovtidend-avd2-2026"):  # read before the law graph; nothing is fetched
+        (lovtidend / f"{pack}.tar.bz2").write_bytes(b"not a pack")
     for pack in ("gjeldende-lover", "gjeldende-sentrale-forskrifter"):
         (packs / f"{pack}.tar.bz2").write_bytes(b"not a pack")
     (cases / "stortinget_law_cases_2026-2027.jsonl").write_text("", "utf-8")
     env = {**os.environ, "PYTHON": str(python), "OGL_WORK_DIR": str(work), "OGL_PACKS_DIR": str(packs),
-           "OGL_STORTINGET_DIR": str(cases)}
+           "OGL_STORTINGET_DIR": str(cases), "OGL_LOVTIDEND_DIR": str(lovtidend)}
     run = subprocess.run(["bash", str(SCRIPT)], env=env, capture_output=True, text=True, timeout=60)
     assert run.returncode == 2
     assert 'build stopped in step "law graph" with exit code 2' in run.stderr
@@ -85,8 +89,14 @@ def test_the_build_script_passes_every_input_the_build_takes():
     call += " ".join(re.findall(r"guides\+=\((--[a-z-]+) ", script))   # passed only when a guide page could be read (issue #454)
     assert '${outlook[@]+"${outlook[@]}"}' in call
     call += " ".join(re.findall(r"outlook\+=\((--[a-z-]+) ", script))   # one for each source that could be read (issue #636)
+    assert '${fact_words[@]+"${fact_words[@]}"}' in call
+    call += " ".join(re.findall(r"fact_words=\((--[a-z-]+) ", script))   # passed when the file was made (issue #669)
+    assert '${reference[@]+"${reference[@]}"}' in call
+    call += " ".join(re.findall(r"reference=\((--[a-z-]+) ", script))   # passed when at least one of the sites was read (issue #1120)
     assert '${ministries[@]+"${ministries[@]}"}' in call
     call += " ".join(re.findall(r"ministries\+=\((--[a-z-]+) ", script))   # each passed only when its source could be read (issue #634)
+    assert '${previews[@]+"${previews[@]}"}' in call
+    call += " ".join(re.findall(r"previews\+=\((--[a-z-]+) ", script))   # passed only when the forms' definitions could be read (issue #910)
     missing = sorted(option for option in options if option not in call)
     assert missing == sorted(NOT_PASSED_YET), f"the build script does not pass {missing}; waiting: {sorted(NOT_PASSED_YET)}"
 
@@ -102,7 +112,8 @@ def test_every_file_of_drafts_in_the_repository_reaches_the_build(tmp_path):
     import json
 
     script, root = SCRIPT.read_text("utf-8"), SCRIPT.parents[1]
-    own = ["core/publish/drafts/duty_finds.jsonl", "core/publish/drafts/circular_requirements.jsonl", "core/publish/drafts/duty_services.jsonl", "core/publish/drafts/rule_faults.jsonl"]   # the last two by the owner's yes of 24 December (issue #641) and 25 December 2026 (issue #697)
+    own = ["core/publish/drafts/duty_finds.jsonl", "core/publish/drafts/circular_requirements.jsonl", "core/publish/drafts/duty_services.jsonl", "core/publish/drafts/rule_faults.jsonl",   # the last two by the owner's yes of 24 December (issue #641) and 25 December 2026 (issue #697)
+           "core/publish/drafts/laws_in_english.jsonl"]   # as issue #1344 says
     assert re.findall(r"^\s*--model-drafts (\S+)", script, re.M) == ['"$WORK/model_drafts.jsonl"', *own]
     (join,) = [line for line in script.splitlines() if line.endswith('> "$WORK/model_drafts.jsonl"')]
     subprocess.run(["bash", "-c", join], cwd=root, env={**os.environ, "WORK": str(tmp_path)}, check=True)
@@ -135,8 +146,15 @@ def test_the_build_script_reads_regelide_at_a_pinned_commit_before_the_build():
     connector = script.index("-m public_services regelide")
     assert connector < script.index("-m ogl_publish build")
     assert re.search(r"^REGELIDE_COMMIT=[0-9a-f]{40}$", script, re.M)
+    assert re.search(r"^REGELIDE_KOMMUNE_COMMIT=[0-9a-f]{40}$", script, re.M) and '--commit "$REGELIDE_KOMMUNE_COMMIT"' in script   # issue #866
     assert '--commit "$REGELIDE_COMMIT"' in script and "OGL_REGELIDE_DIR" in script
     assert '-e ".[conformance]"' in script   # rdflib and pyshacl, which the connector needs for JSON-LD and the SHACL gate
+
+
+def test_the_build_script_passes_the_local_regulations_the_connector_wrote():
+    script = SCRIPT.read_text("utf-8")
+    assert script.index("-m lovtidend local") < script.index("-m ogl_publish build")
+    assert '--local-regulations "$WORK/local-regulations/local_regulations.jsonl"' in script
 
 
 def test_the_build_script_reads_lovtidends_in_force_decrees_from_the_packs_it_has():
@@ -152,7 +170,7 @@ def test_the_build_script_reads_lovtidends_in_force_decrees_from_the_packs_it_ha
 
 ASKED = ("stortinget hearings", "stortinget law-cases", "oppgaveregisteret forms", "kor duties", "public_services fdk", "ssb_pxweb population",
          "ssb_pxweb service-users", "ssb_pxweb accounts", "ssb_pxweb function-totals", "ssb_pxweb duty-indicators", "helsedirektoratet commentaries",
-         "public_services regelide")
+         "public_services regelide", "public_services regelide-kommune")
 
 # Stands in for Python and curl: writes down when each command starts and ends. A connector takes a fifth of a second. The one
 # named by FAILS ends with exit code 2 at once. The build itself ends the script, so nothing after it is run.
@@ -164,7 +182,7 @@ echo "start $what" >> "$CALLS"
 if [ "$what" = "build_corpus_graph.py" ]; then sleep "${GRAPH_TAKES:-0.1}"; if [ "$what" = "$FAILS" ]; then exit 2; fi; fi
 if [ "$what" = "ogl_publish build" ]; then echo "$*" > "$CALLS.build"; fi
 case "$2" in
-  stortinget|regjeringen|oppgaveregisteret|kor|public_services|ssb_pxweb|helsedirektoratet|kommune_outlook|dfo_statsregnskap)
+  stortinget|regjeringen|oppgaveregisteret|kor|public_services|ssb_pxweb|helsedirektoratet|kommune_outlook|dfo_statsregnskap|altinn_resources|reference_series)
     if [ "$what" = "$FAILS" ]; then echo "a stand-in failure of $what"; exit 2; fi
     sleep "${SOURCE_TAKES:-0.2}" ;;
   ogl_publish) exit 7 ;;
@@ -180,16 +198,21 @@ case "$what" in
   "stortinget law-cases") echo "{}" > "$out/stortinget_law_cases_2026-2027.jsonl" ;;
   "oppgaveregisteret forms") echo "{}" > "$out/oppgaveregisteret_forms.jsonl" ;;
   "kor duties") echo "{}" > "$out/kor_duties.jsonl" ;;
+  "altinn_resources forms") echo "{}" > "$out/altinn_forms.jsonl" ;;
   "public_services fdk") echo "{}" > "$out/fdk_services.jsonl" ;;
+  "public_services regelide-kommune") echo "{}" | tee "$out/regelide_kommune.manifest.json" "$out/regelide_kommune_services.jsonl" > "$out/regelide_kommune_forms.jsonl" ;;
   "public_services regelide") echo "{}" | tee "$out/regelide_services.manifest.json" "$out/regelide_services.jsonl" > "$out/regelide_legal_links.jsonl" ;;
   "ogl_ontology.duties "*) mkdir -p "$out"; echo "{}" > "$out/kommune_duty_sections.jsonl" ;;
   "helsedirektoratet commentaries") echo "{}" > "$out/helsedirektoratet_commentaries.jsonl" ;;
   "helsedirektoratet guides") echo "{}" > "$out/helsedirektoratet_guides.jsonl" ;;
   "kommune_outlook all") mkdir -p "$out"; echo "{}" > "$out/outlook_dsb.json"; echo "[outlook] dsb: read" ;;
+  "reference_series read") echo "{}" > "$out/reference_series.jsonl"; echo "[reference] nve: 10 series" ;;
   "lovtidend origin") echo "{}" > "$out/law_origin.jsonl" ;;
   "lovtidend changes") echo "{}" > "$out/law_changes.jsonl" ;;
   "lovtidend repeals") echo "{}" > "$out/repeals.jsonl" ;;
+  "lovtidend local") echo "{}" > "$out/local_regulations.jsonl" ;;
   "ogl_ontology.services "*) echo "{}" > "$out/service_types.jsonl" ;;
+  "fact_words.py") if [ "$what" = "$FAILS" ]; then exit 1; fi; echo "{}" > "$out"; echo "[words] 1 places" ;;
   "run_asserted.py") echo "{}" | tee "$WORK/form-links/service_law_links_asserted.jsonl" > "$WORK/kor-links/service_law_links_asserted.jsonl" ;;
   "run_kommune_costs.py") echo "{}" | tee "$out/group_links.jsonl" > "$out/kommune_service_costs.jsonl" ;;
 esac
@@ -197,7 +220,8 @@ echo "end $what" >> "$CALLS"
 """
 
 
-def _recorded(tmp_path, fails: str = "", packs: bool = True, python_code: str | None = None, **more: str) -> tuple[subprocess.CompletedProcess, list[str]]:
+def _recorded(tmp_path, fails: str = "", packs: bool = True, python_code: str | None = None,
+              laws_announced: tuple[str, ...] = ("lovtidend-avd1-2026", "lovtidend-avd2-2026"), **more: str) -> tuple[subprocess.CompletedProcess, list[str]]:
     tmp_path.mkdir(exist_ok=True)
     python, calls = tmp_path / "python", tmp_path / "calls"
     python.write_text(python_code or RECORDING_PYTHON, "utf-8")
@@ -207,7 +231,8 @@ def _recorded(tmp_path, fails: str = "", packs: bool = True, python_code: str | 
         folder.mkdir(exist_ok=True)
     for pack in ("gjeldende-lover", "gjeldende-sentrale-forskrifter") if packs else ():
         (folders["packs"] / f"{pack}.tar.bz2").write_bytes(b"not a pack")
-    (folders["lovtidend"] / "lovtidend-avd1-2026.tar.bz2").write_bytes(b"not a pack")
+    for pack in laws_announced:   # avd. I and avd. II are both there, so that nothing is fetched
+        (folders["lovtidend"] / f"{pack}.tar.bz2").write_bytes(b"not a pack")
     clean = {k: v for k, v in os.environ.items() if not k.startswith("OGL_")}
     env = {**clean, "PYTHON": str(python), "WORK": str(tmp_path / "work"), "OGL_WORK_DIR": str(tmp_path / "work"), "CALLS": str(calls), "FAILS": fails, **more,
            **{f"OGL_{name.upper()}_DIR": str(folder) for name, folder in folders.items()}}
@@ -223,15 +248,28 @@ def _recorded(tmp_path, fails: str = "", packs: bool = True, python_code: str | 
     return run, calls.read_text("utf-8").splitlines()
 
 
+# A stand-in waits for a line another command writes in $CALLS, and for no fixed time (issue #1186). After 20 seconds it goes
+# on, and so does every later wait, so that a script which runs the two one after the other fails the test and does not hang.
+AWAIT = """await() {
+  local until=$((SECONDS + 20))
+  while [ ! -e "$CALLS.gave-up" ] && ! grep -qxF "$1" "$CALLS"; do
+    if [ "$SECONDS" -ge "$until" ]; then : > "$CALLS.gave-up"; else sleep 0.05; fi
+  done
+}
+"""
+
+
 needs_bash = pytest.mark.skipif(shutil.which("bash") is None or shutil.which("sha256sum") is None, reason="needs bash and sha256sum")
 
 
 @needs_bash
 def test_the_sources_are_asked_while_the_law_graph_is_made_and_all_are_there_before_the_build(tmp_path):
-    run, calls = _recorded(tmp_path)
+    held = ("stortinget law-cases", "oppgaveregisteret forms", "ssb_pxweb population", "helsedirektoratet commentaries")
+    waits = AWAIT + 'case "$what" in\n  ' + "|".join(f'"{what}"' for what in held) + ') await "start build_corpus_graph.py" ;;\nesac\n'   # they end after the graph has begun, however slow the machine is
+    run, calls = _recorded(tmp_path, python_code=RECORDING_PYTHON.replace('case "$2" in', waits + 'case "$2" in', 1))
     assert run.returncode == 7, run.stderr  # it came as far as the build
     graph = calls.index("start build_corpus_graph.py")
-    for first in ("stortinget law-cases", "oppgaveregisteret forms", "ssb_pxweb population", "helsedirektoratet commentaries"):
+    for first in held:
         assert calls.index(f"start {first}") < calls.index(f"end {first}") and calls.index(f"end {first}") > graph, first
     build = calls.index("start ogl_publish build")
     for what in ASKED:
@@ -264,7 +302,7 @@ def test_a_source_that_cannot_be_read_stops_the_script_before_the_build(tmp_path
 
 
 NAMED = {"stortinget": "Stortinget", "oppgaveregisteret": "Oppgaveregisteret", "kor": "Kommunalt rapporteringsregister (KOR)", "public_services": "Felles datakatalog",
-         "public_services regelide": "Regel-IDE's service catalogue", "ssb_pxweb": "SSB", "helsedirektoratet": "Helsedirektoratet"}
+         "public_services regelide": "Regel-IDE's service catalogue", "public_services regelide-kommune": "Regel-IDE's list of kommune services", "ssb_pxweb": "SSB", "helsedirektoratet": "Helsedirektoratet"}
 
 
 @needs_bash
@@ -277,6 +315,21 @@ def test_a_dead_source_stops_the_build_at_the_next_step_and_the_last_line_names_
     assert last.endswith(f": {NAMED.get(what) or NAMED[what.split()[0]]} could not be read, or its answer did not pass the checks")
     assert f"a stand-in failure of {what}" in run.stderr  # what the connector said itself
     assert "start check_graph.py" not in calls  # nothing more is made for a build that cannot be
+
+
+@needs_bash
+def test_every_pack_of_local_regulations_is_read_and_handed_to_the_build(tmp_path):
+    """Issue #276: the closed years and this year's pack go to the connector together, and its file and Regel-IDE's list go to the build."""
+    folder = tmp_path / "lovtidend"
+    folder.mkdir()
+    (folder / "lovtidend-avd2-2001-2025.tar.bz2").write_bytes(b"not a pack")
+    noted = RECORDING_PYTHON.replace('echo "start $what" >> "$CALLS"', 'echo "start $what" >> "$CALLS"; if [ "$what" = "lovtidend local" ]; then echo "$*" > "$CALLS.local"; fi')
+    run, calls = _recorded(tmp_path, python_code=noted)
+    assert run.returncode == 7 and calls.index("end lovtidend local") < calls.index("start ogl_publish build")   # the stand-in ends the script at the build
+    asked = (tmp_path / "calls.local").read_text("utf-8")
+    assert re.findall(r"--pack \S+/(\S+)", asked) == ["lovtidend-avd2-2001-2025.tar.bz2", "lovtidend-avd2-2026.tar.bz2"]
+    build = (tmp_path / "calls.build").read_text("utf-8")
+    assert "/local-regulations/local_regulations.jsonl" in build and "--regelide-kommune " in build
 
 
 @needs_bash
@@ -295,6 +348,19 @@ def test_a_build_that_stops_for_another_reason_blames_no_source(tmp_path):
     run, calls = _recorded(tmp_path, fails="build_corpus_graph.py", SOURCE_TAKES="20")  # the sources are still being asked, and are ended with the build
     assert run.returncode == 2 and "start stortinget hearings" in calls and "end stortinget hearings" not in calls
     assert run.stderr.splitlines()[-1].startswith('build stopped: step "law graph", exit code 2, most memory used ') and "because of a source" not in run.stderr
+
+
+@needs_bash
+def test_the_definitions_of_forms_are_read_when_both_lists_are_there_and_never_stop_the_build(tmp_path):
+    """Issue #910: without them the catalogue of solutions says that the previews were not fetched."""
+    run, calls = _recorded(tmp_path / "read")
+    given = (tmp_path / "read" / "calls.build").read_text("utf-8")
+    assert run.returncode == 7 and "--form-definitions " in given and "altinn_forms.jsonl" in given and "[previews]" not in run.stdout, run.stderr
+    start = calls.index("start altinn_resources forms")
+    assert max(calls.index("end public_services fdk"), calls.index("end oppgaveregisteret forms")) < start < calls.index("end altinn_resources forms") < calls.index("start ogl_publish build")
+    run, _ = _recorded(tmp_path / "failed", fails="altinn_resources forms")
+    assert run.returncode == 7, run.stderr
+    assert "--form-definitions" not in (tmp_path / "failed" / "calls.build").read_text("utf-8") and "[previews] the forms' definitions could not be read" in run.stdout
 
 
 MINISTRY_SOURCES = {"dfo_statsregnskap appropriations": ("state-budget", ("--state-budget", "--storting-budget")), "stortinget session": ("storting-budget", ("--storting-budget",)),
@@ -373,6 +439,26 @@ def test_a_guide_page_that_cannot_be_read_does_not_stop_the_build_and_the_log_sa
 
 
 @needs_bash
+def test_the_sources_words_go_to_the_build_and_a_night_without_them_goes_on(tmp_path):
+    """Issue #669: a source that does not answer stops nothing. The facts then say on the page that their words are missing."""
+    run, _ = _recorded(tmp_path / "read")
+    assert run.returncode == 7 and "--fact-words " in (tmp_path / "read" / "calls.build").read_text("utf-8") and "[words] 1 places" in run.stdout
+    run, _ = _recorded(tmp_path / "failed", fails="fact_words.py")
+    assert run.returncode == 7, run.stderr
+    assert "--fact-words" not in (tmp_path / "failed" / "calls.build").read_text("utf-8") and "[words] not every source gave its words" in run.stdout
+
+
+@needs_bash
+def test_a_night_without_the_reference_series_goes_on_and_the_log_says_so(tmp_path):
+    """Issue #1120."""
+    run, _ = _recorded(tmp_path / "read")
+    assert run.returncode == 7 and "--reference-series " in (tmp_path / "read" / "calls.build").read_text("utf-8") and "[reference] nve: 10 series" in run.stdout
+    run, _ = _recorded(tmp_path / "failed", fails="reference_series read")
+    assert run.returncode == 7, run.stderr
+    assert "--reference-series" not in (tmp_path / "failed" / "calls.build").read_text("utf-8") and "[reference] none of the sites could be read" in run.stdout
+
+
+@needs_bash
 def test_a_night_without_the_kommunes_outlook_goes_on_and_the_log_says_so(tmp_path):
     """Issue #636: what other publishers say of a kommune is a part of its page, and the page stands without it."""
     run, _ = _recorded(tmp_path / "read")
@@ -447,7 +533,55 @@ def test_a_build_that_is_ended_from_outside_still_writes_its_last_line(tmp_path,
     monkeypatch.setattr(subprocess, "run", end_it)
     run, _ = _recorded(tmp_path, GRAPH_TAKES="30")
     assert run.returncode == code
-    assert run.stderr.splitlines()[-1].startswith(f'build stopped: step "law graph", exit code {code}, most memory used ')
+    # Another shell in the group can write its own "Hangup ..." job note after the build's line, so the line is one of the last five (#1066).
+    last = run.stderr.splitlines()[-5:]
+    assert any(line.startswith(f'build stopped: step "law graph", exit code {code}, most memory used ') for line in last), last
+
+
+@needs_bash
+@pytest.mark.parametrize("sent, code", [(signal.SIGTERM, 143), (signal.SIGHUP, 129)])
+def test_the_last_line_is_written_also_when_the_signal_comes_while_the_script_is_stopping(tmp_path, sent, code):
+    """Issue #1130: the command that runs is ended first, and the script's own signal comes 0 to 20 ms later, while its handler writes. The script's own
+    lines are run, with a command that waits in place of the build. Before the fix about one in six of these said nothing of where it stopped."""
+    script = SCRIPT.read_text("utf-8")
+    start, step, end = (script.index(words) for words in ("memory() {", 'STEP="start"', f"trap 'ended {code}' {sent.name[3:]}\n"))
+    handlers = script[start:script.index('rm -f "$WORK/failed-source"', start)] + script[step:script.index("\n", end)]
+    lines = f'set -euo pipefail\n{handlers}\nSTEP="law graph"\nsleep 30 &\necho ready\nsleep 30\n'
+
+    def said(n: int) -> tuple[int, str]:
+        place = tmp_path / str(n)
+        place.mkdir()
+        run = subprocess.Popen(["bash", "-c", lines], env={**os.environ, "WORK": str(place)}, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, start_new_session=True,
+                               preexec_fn=lambda: signal.signal(sent, signal.SIG_DFL))
+        try:
+            run.stdout.readline()
+            time.sleep(0.02)   # the command it waits for has started
+            for child in subprocess.run(["pgrep", "-P", str(run.pid)], capture_output=True, text=True).stdout.split():
+                os.kill(int(child), sent)
+            time.sleep(n % 40 * 0.0005)
+            if run.poll() is None:
+                os.kill(run.pid, sent)
+            return n, run.communicate(timeout=30)[1]
+        finally:
+            if run.poll() is None:
+                os.killpg(run.pid, signal.SIGKILL)
+
+    with ThreadPoolExecutor(8) as several:
+        silent = [n for n, err in several.map(said, range(400)) if f'build stopped: step "law graph", exit code {code}, most memory used ' not in err]
+    assert silent == []
+
+
+@needs_bash
+def test_nothing_the_shell_says_later_comes_after_the_last_line(tmp_path):
+    """Issue #930: bash reports a killed command when it gets to it, which can be after the script's last line. When it
+    does depends on timing, so here a line is written to stderr right after the script's own handler, as the shell would."""
+    script = SCRIPT.read_text("utf-8")
+    start = script.index("stopped() {")
+    handler = script[start:script.index("\n}\n", start) + 3]
+    lines = f"memory() {{ echo 'memory said'; }}\n{handler}STEP='law graph'\nfalse || {{ stopped || true; echo 'Hangup  a late report' >&2; }}"
+    run = subprocess.run(["bash", "-euo", "pipefail", "-c", lines], capture_output=True, text=True, timeout=60, env={**os.environ, "WORK": str(tmp_path)})
+    assert run.returncode == 0, run.stderr
+    assert run.stderr.splitlines()[-1] == 'build stopped: step "law graph", exit code 1, memory said'
 
 
 @needs_bash
@@ -456,3 +590,83 @@ def test_the_last_line_has_the_connectors_own_words_of_what_was_wrong(tmp_path):
     assert fake != RECORDING_PYTHON
     run, _ = _recorded(tmp_path, fails="ssb_pxweb accounts", python_code=fake)
     assert run.stderr.splitlines()[-1].endswith("SSB could not be read, or its answer did not pass the checks (SSB table 12364: HTTP 400 from https://data.ssb.no/x)")
+
+
+# --- the local regulations (issue #276) -----------------------------------------------------------------------------------
+
+
+@needs_bash
+def test_the_build_script_reads_every_pack_of_lovtidend_avd_ii_it_holds_and_hands_the_file_to_the_build(tmp_path):
+    """The avd. II packs and no avd. I pack go to the connector, and what it wrote goes to the build."""
+    stand_in = RECORDING_PYTHON.replace('if [ "$what" = "ogl_publish build" ]', 'if [ "$what" = "lovtidend local" ]; then echo "$*" > "$CALLS.local"; fi\nif [ "$what" = "ogl_publish build" ]')
+    run, calls = _recorded(tmp_path, python_code=stand_in)
+    assert run.returncode == 7, run.stderr
+    call = (tmp_path / "calls.local").read_text("utf-8").split()
+    assert [call[i + 1] for i, word in enumerate(call) if word == "--pack"] == [str(tmp_path / "lovtidend" / "lovtidend-avd2-2026.tar.bz2")]
+    out = call[call.index("--out") + 1]
+    assert calls.index("end lovtidend local") < calls.index("start ogl_publish build")
+    assert f"--local-regulations {out}/local_regulations.jsonl" in (tmp_path / "calls.build").read_text("utf-8")
+
+
+@needs_bash
+def test_a_pack_of_lovtidend_avd_ii_that_cannot_be_fetched_is_named_in_the_last_line(tmp_path):
+    """The packs are asked from api.lovdata.no only. A stand-in for curl gives Lovdata's list and refuses the pack."""
+    curl = tmp_path / "bin" / "curl"
+    curl.parent.mkdir()
+    curl.write_text('#!/bin/sh\necho "$*" >> "$CALLS.curl"\ncase "$*" in\n  */publicData/list) while [ "$1" != "-o" ]; do shift; done\n'
+                    "    echo '[{\"filename\": \"lovtidend-avd2-2026.tar.bz2\"}]' > \"$2\" ;;\n  *) exit 22 ;;\nesac\n", "utf-8")
+    curl.chmod(0o755)
+    stand_in = RECORDING_PYTHON.replace('if [ "$1" = "-c" ]; then', f'if [ "$1" = "-c" ] && [ -n "$3" ]; then exec {sys.executable} "$@"; fi\nif [ "$1" = "-c" ]; then')
+    run, _ = _recorded(tmp_path, python_code=stand_in, laws_announced=("lovtidend-avd1-2026",), PATH=f"{curl.parent}{os.pathsep}{os.environ['PATH']}")
+    assert run.returncode == 22, run.stderr
+    assert "Lovdata's pack lovtidend-avd2-2026.tar.bz2 could not be read" in run.stderr.splitlines()[-1]
+    asked = (tmp_path / "calls.curl").read_text("utf-8")
+    assert "https://api.lovdata.no/v1/publicData/get/lovtidend-avd2-2026.tar.bz2" in asked and "https://lovdata.no" not in asked
+
+
+# What is made beside the law graph (issue #900): each stand-in's name, and what the last lines say when it fails.
+BESIDE = {"run_asserted.py": "The legal bases of the forms and of the duties in KOR", "lovtidend repeals": "Norsk Lovtidend", "lovtidend origin": "Norsk Lovtidend",
+          "lovtidend changes": "Norsk Lovtidend", "lovtidend in-force": "Norsk Lovtidend", "lovtidend local": "Norsk Lovtidend"}
+FAILS_BESIDE = RECORDING_PYTHON.replace('case "$2" in', 'if [ "$what" = "$FAILS" ]; then echo "a stand-in failure of $what"; exit 2; fi\ncase "$2" in', 1)
+
+
+MADE_BESIDE = ("lovtidend repeals", "lovtidend origin", "lovtidend changes", "lovtidend in-force", "lovtidend local", "lexifina check")
+
+
+@needs_bash
+def test_what_needs_no_graph_is_made_beside_the_steps_that_do_and_is_there_before_the_build(tmp_path):
+    ends = " ".join(f'"end {what}"' for what in MADE_BESIDE)
+    waits = AWAIT + f"""case "$what" in
+  "lovtidend "*|"lexifina "*) await "start build_corpus_graph.py" ;;
+  build_corpus_graph.py) for line in {ends}; do await "$line"; done ;;
+  check_graph.py) await "start run_asserted.py" ;;
+esac
+"""
+    run, calls = _recorded(tmp_path, python_code=RECORDING_PYTHON.replace('case "$2" in', waits + 'case "$2" in', 1))
+    assert run.returncode == 7, run.stderr
+    began, ended, build = calls.index("start build_corpus_graph.py"), calls.index("end build_corpus_graph.py"), calls.index("start ogl_publish build")
+    for what in MADE_BESIDE:
+        assert calls.index(f"end {what}") > began and calls.index(f"end {what}") < ended, what
+    assert calls.index("start run_asserted.py") < calls.index("end check_graph.py")
+    assert calls[:build].count("end run_asserted.py") == 2
+    # The three steps that hold the whole graph in memory never run at the same time.
+    whole = [c for c in calls if c.split(" ", 1)[1].startswith(("check_graph.py", "ogl_ontology.duties", "ogl_ontology.services"))]
+    assert [c.split(" ", 1)[0] for c in whole] == ["start", "end"] * 3
+
+
+@needs_bash
+@pytest.mark.parametrize("what", BESIDE)
+def test_what_fails_beside_the_law_graph_stops_the_script_before_the_build_with_its_own_words(tmp_path, what):
+    run, calls = _recorded(tmp_path, fails=what, python_code=FAILS_BESIDE)
+    assert run.returncode == 1
+    assert f"{BESIDE[what]} could not be read" in run.stderr and f"a stand-in failure of {what}" in run.stderr
+    assert "start ogl_publish build" not in calls
+
+
+@needs_bash
+@pytest.mark.parametrize("what", ["lexifina fetch", "lexifina check", "kartverket boundaries"])
+def test_a_night_without_lexifina_or_kartverket_still_comes_to_the_build(tmp_path, what):
+    run, calls = _recorded(tmp_path, fails=what, python_code=FAILS_BESIDE)
+    assert run.returncode == 7 and "start ogl_publish build" in calls
+    if what.startswith("lexifina"):
+        assert "NO EARLIER LAW VERSIONS in this build" in run.stderr and f"a stand-in failure of {what}" in run.stderr

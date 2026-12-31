@@ -71,7 +71,8 @@ def _table(data: Any) -> str:
     return "\n".join(out)
 
 
-def _chapter(base: str, path: str) -> str:
+def chapter(base: str, path: str) -> str:
+    """One chapter of the plan as text, with its tables a row to a line."""
     page, out = _get(f"{base}/content/html/{path}/content.html"), []
     for name in ("description", "abstract"):
         found = _json(f"{base}/content/text/{path}/{name}.json")
@@ -88,6 +89,8 @@ def _chapter(base: str, path: str) -> str:
         else:
             out.append(_table(_json(f"{base}/content/data/{path}/{name}.json")))
     out.append(plain(page[at:]))
+    for m in re.finditer(r"""<div id="/[^"]*?([^"/]+)"[^>]*?type='tabs'""", page):   # the table of goals, which has no place of its own in the text
+        out.append(_table(_json(f"{base}/content/data/{path}/{m[1]}.json")))
     return "\n".join(x for x in out if x)
 
 
@@ -116,7 +119,7 @@ def dump(url: str, out: Path, most: int = 70) -> int:
     title = _json(base + "/content/data/title.json") or {}
     chapters = sorted(_chapters(tree).items(), key=lambda x: x[0].count("/") > 1 and x[0].startswith("org"))[:most]
     with concurrent.futures.ThreadPoolExecutor(4) as pool:
-        texts = list(pool.map(lambda c: _chapter(base, c[0]), chapters))
+        texts = list(pool.map(lambda c: chapter(base, c[0]), chapters))
     out.mkdir(parents=True, exist_ok=True)
     index, number = [f"# {title.get('documentTitle1', '')} {title.get('documentTitle2', '')}", f"# {base}#/"], 0
     for (_, (name, page)), text in zip(chapters, texts, strict=True):

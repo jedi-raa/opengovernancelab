@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
 env:
   # The two packs of Lovdata's open data the tests are pinned to. Lovdata serves only its newest packs, so an older pinned
   # one is read from the cache, or else from the release test-packs of this repository (issue #610). To move to newer packs,
@@ -18,7 +22,8 @@ env:
   NLOD_FORSKRIFT_PACK_SHA256: 621e94d79b1639212be345a2017e0df49a30473f731754dfc1325d8c277c20af
 
 jobs:
-  # The whole suite, twice, side by side: on the source tree, and on the package as it is installed.
+  # The suite, twice, side by side: on the source tree, and on the package as it is installed. A push to main runs all of it. A pull request
+  # that changed none of the code that reads law leaves out the tests that read Lovdata's packs whole (issue #905, scripts/test_parts.py).
   suite:
     strategy:
       fail-fast: false
@@ -27,18 +32,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 2  # a pull request is compared with the commit of main it is tested on
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.12"
       # Exact keys only, no restore-keys: a stale pack is never served.
       - name: Cache NLOD pack
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: /tmp/nlod/gjeldende-lover.tar.bz2
           key: nlod-gjeldende-lover-${{ env.NLOD_PACK_SHA256 }}
       - name: Cache NLOD forskrifter pack
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: /tmp/nlod/gjeldende-sentrale-forskrifter.tar.bz2
           key: nlod-gjeldende-sentrale-forskrifter-${{ env.NLOD_FORSKRIFT_PACK_SHA256 }}
@@ -52,7 +59,12 @@ jobs:
         run: pip install ".[dev]"
       # One process per core. The tests of one file stay together, since they share what is slow to make.
       - name: Test
-        run: python -m pytest -q -n auto --dist loadfile --durations=25
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || '' }}
+        run: |
+          python scripts/test_parts.py --base "$BASE" > /tmp/parts
+          mapfile -t parts < /tmp/parts
+          python -m pytest -q -n auto --dist loadfile --durations=25 "${parts[@]}"
 
   # One result under the name the checks have always had. It passes only when both rounds did.
   pytest:
@@ -73,14 +85,14 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
-      - uses: actions/cache/restore@v4
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: /tmp/nlod/gjeldende-lover.tar.bz2
           key: nlod-gjeldende-lover-${{ env.NLOD_PACK_SHA256 }}
-      - uses: actions/cache/restore@v4
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: /tmp/nlod/gjeldende-sentrale-forskrifter.tar.bz2
           key: nlod-gjeldende-sentrale-forskrifter-${{ env.NLOD_FORSKRIFT_PACK_SHA256 }}

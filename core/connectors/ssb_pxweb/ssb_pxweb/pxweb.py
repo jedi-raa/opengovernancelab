@@ -7,6 +7,7 @@ from math import prod
 from typing import Any, Callable, Iterator, Mapping, Sequence
 from urllib.parse import urlencode
 
+from public_services import http
 from public_services.http import SourceError, get_json
 
 BASE = "https://data.ssb.no/api/pxwebapi/v2"
@@ -15,11 +16,15 @@ MAX_CELLS = 800_000  # the limit SSB states at /config on 2026-12-19
 Get = Callable[[str], Any]
 
 
-def ask(url: str) -> Any:
+def ask(url: str, pace: Callable[[], None] | None = None) -> Any:
     """SSB's answer to one of this connector's own requests. They are the same each time, so a 400 is a passing fault at SSB and not in
-    the request: it is asked once more (issue #547). An error names the table."""
+    the request: it is asked once more (issue #547). An error names the table.
+    ``pace`` is called before every try at a table, also the ones after the first: SSB counts them all."""
+    def paced(request, timeout):
+        pace()
+        return http._default_opener(request, timeout)
     try:
-        return get_json(url, once_more=frozenset({400}))
+        return get_json(url, once_more=frozenset({400}), **({"opener": paced} if pace and url.startswith(BASE) else {}))
     except SourceError as error:
         table = re.search(r"/tables/(\d+)/", url)
         raise type(error)(f"SSB {'table ' + table[1] if table else 'Klass'}: {error}") from error

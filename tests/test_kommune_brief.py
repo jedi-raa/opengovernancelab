@@ -5,6 +5,7 @@ Every rule is tried on one small brief changed a thing at a time. No network and
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from collections.abc import Callable
@@ -48,15 +49,16 @@ def held() -> dict:
                        "options": [{"field": "Økonomi", "title": "Vent", "gives": "Mer på konto.", "costs": "Dyrere siden.", "facts": ["bygg"]},
                                    {"field": "Omsorg", "title": "Bygg", "gives": "Plass til flere.", "costs": "Mindre på konto.", "facts": ["pop:80+:2040"]}]}],
         "unsure": ["Budsjettet for 2027 er ikke lest."],
-        "facts": {"bygg": {"source": "plan", "statement": "Kommunen har vedtatt et nytt bygg."}, "valg": {"source": "lov", "statement": "Valgdagen er 13. september 2027."}},
+        "facts": {"bygg": {"source": "plan", "statement": "Kommunen har vedtatt et nytt bygg.", "passages": ["Kommunestyret vedtar et nytt bygg."]},
+                  "valg": {"source": "lov", "statement": "Valgdagen er 13. september 2027.", "passages": ["Valgdagen er mandag 13. september 2027."]}},
         "sources": {"plan": source, "lov": {**source, "title": "Valgdag"}},
         "figures_sha256": fingerprint(READ),
     }
 
 
-def with_briefs(folder: Path, *briefs: dict) -> Build:
+def with_briefs(folder: Path, *briefs: dict, graph: dict | None = None) -> Build:
     """The small build with the briefs let in the way the command does it: as lines of the file of drafts."""
-    build = make_build(folder)
+    build = make_build(folder, graph)
     path = folder / "drafts.jsonl"
     path.write_text("".join(json.dumps(b) + "\n" for b in (AI_DRAFT, *REASONS, *briefs)), "utf-8")   # the drafts the service types of the small build name
     build.inputs.append(Input(name=modeltext.INPUT, path=str(path), source="prøve", licence="Apache-2.0", licence_verified=False, attribution="Prøve"))
@@ -90,8 +92,8 @@ def test_the_build_writes_the_figures_and_gives_the_facts_in_the_order_they_are_
     assert exact["pop:80+:2040"] == [("Innbyggere 80 år og eldre, 2040, hovedalternativet", 92)] and exact["bygg"] == exact["valg"] == []
     assert [v for _, v in exact["diff:80+:2026:2040"]] == [90, 92], "a difference of ours names both its parts"
     assert {f["id"]: f["worked_out"] for f in row["facts"]} == {"pop:80+:2040": False, "bygg": False, "pop:80+:2026": False, "key:free_reserve:2025": False, "valg": False, "diff:80+:2026:2040": True}
-    assert {k: v for k, v in row["facts"][0].items() if k not in ("exact", "passages", "worked_out")} == {"id": "pop:80+:2040", "statement": "Innbyggere 80 år og eldre i 2040, etter SSBs framskriving: 92.", "from": "build", "publisher": "SSB",
-                               "title": "Tabell 14746: SSBs framskriving, hovedalternativet, og registrerte innbyggere", "url": "https://www.ssb.no/statbank/table/14746", "read_on": None}
+    assert {k: v for k, v in row["facts"][0].items() if k not in ("exact", "passages", "worked_out", "no_proof", "also", "places")} == {"id": "pop:80+:2040", "statement": "Innbyggere 80 år og eldre i 2040, etter SSBs framskriving: 92.", "from": "build", "publisher": "SSB",
+                               "title": "Tabell 14746: SSBs framskriving, hovedalternativet, og registrerte innbyggere", "url": "https://www.ssb.no/statbank/table/14746", "read_on": None, "proof": "ssb"}
     assert row["changes"][0]["title"] == "Nytt kommunestyre" and row["changes"][0]["fact"]["kind"] == "fakta"
 
 
@@ -99,7 +101,7 @@ def test_the_sources_own_words_go_through_and_a_shortened_quote_does_not(figures
     brief = held()
     brief["facts"]["bygg"]["passages"] = ["Bygget er berekna å koste 12,5 millionar kroner."]   # the source's figure, in its own words
     row, reasons = check(brief, figures)
-    assert reasons == [] and {f["id"]: f["passages"] for f in row["facts"] if f["passages"]} == {"bygg": brief["facts"]["bygg"]["passages"]}
+    assert reasons == [] and {f["id"]: f["passages"] for f in row["facts"] if f["passages"]} == {n: brief["facts"][n]["passages"] for n in ("bygg", "valg")}
     assert judged(figures, lambda b: b["facts"]["bygg"].update(passages=["Bygget er berekna å koste … kroner."])) == ["passage_not_whole: bygg"]
 
 
@@ -182,10 +184,37 @@ def test_the_brief_is_on_the_kommunes_own_answer_and_the_others_have_none(tmp_pa
     assert get(api, "/v1/kommuner/1820")["data"]["brief"] is None
 
 
+def test_a_brief_changed_after_it_was_written_says_both_days(tmp_path: Path):
+    """Issue #841: the same words for a kommune, the country, a role and a ministry."""
+    build = with_briefs(tmp_path, {**held(), "edited_on": "2026-12-26"})
+    assert [c["check"] for c in build.checks if not c["passed"]] == []
+    api = Api(load(build.write(tmp_path / "builds"), tmp_path / "served"))
+    shown = get(api, "/v1/kommuner/0301")["data"]["brief"]
+    assert (shown["written_on"], shown["edited_on"]) == ("2026-12-22", "2026-12-26") and shown["mark"] == "Oppsummert av KI (Prøvemodell 1, 22.12.2026), endret av KI 26.12.2026. Ikke validert."
+    assert [marking_faults({**held(), "edited_on": day}) for day in ("2026-12-22", "2026-12-21", None, "2026-12-23")] == [["edited_on"]] * 3 + [[]]   # a change comes after the text
+
+
 def test_a_brief_whose_figures_changed_goes_out_and_the_build_is_still_published(tmp_path: Path):
     build = with_briefs(tmp_path, {**held(), "figures_sha256": "0" * 64})
     assert [c["check"] for c in build.checks if not c["passed"]] == [] and build.rows("kommune_brief") == []
     assert build.notes["kommune_brief"]["refused"] == [{"region_code": "0301", "reasons": [f"figures_changed: {fingerprint(READ)}"]}]
+
+
+def test_a_whole_float_is_the_same_figure_and_a_changed_figure_is_not():
+    """Issue #1039: figures read back from the database are floats, and the build's are integers."""
+    ints = {"key:net_interest:2025": 7, "key:free_reserve:2025": 0, "key:net_loan_debt:2025": 97, "pop:80+:2040": 90}
+    assert fingerprint({name: float(value) for name, value in ints.items()}) == fingerprint(ints)
+    for other in (8, 8.0, 7.1):
+        assert fingerprint({**ints, "key:net_interest:2025": other}) != fingerprint(ints)
+    # The build holds a quotient to one decimal as 12.0, and the checksums in the drafts were made of that.
+    assert fingerprint({"per80:2026": 12}) == fingerprint({"per80:2026": 12.0}) == hashlib.sha256(b"per80:2026=12.0").hexdigest()
+    assert fingerprint({"per80:2026": 12.0}) != fingerprint({"per80:2026": 12.1})
+    assert fingerprint({"key:net_interest:2025": 7.0}) == hashlib.sha256(b"key:net_interest:2025=7").hexdigest()
+
+
+def test_a_per80_without_a_value_is_named_in_the_error():
+    with pytest.raises(ValueError, match="no value for per80:2026"):
+        fingerprint({"per80:2026": None, "pop:80+:2040": 90})
 
 
 def test_a_brief_is_not_judged_as_a_text_on_law_and_the_other_way_round(tmp_path: Path):
@@ -205,7 +234,9 @@ def test_a_build_without_the_kommunes_figures_shows_no_brief_and_says_so(tmp_pat
 @pytest.mark.parametrize("field, value", [("review_status", "reviewed"), ("generated_by", {"model": "Prøvemodell"}), ("written_on", "i går")])
 def test_a_brief_that_is_not_marked_as_ai_stops_the_build(tmp_path: Path, field: str, value):
     build = with_briefs(tmp_path, {**held(), field: value})
-    assert [c["check"] for c in build.checks if not c["passed"]] == ["kommune brief: every brief names its model and version, its day and review_status unreviewed"]
+    said, *guard = [c["check"] for c in build.checks if not c["passed"]]
+    assert said == "kommune brief: every brief names its model and version, its day and review_status unreviewed"
+    assert guard == ([] if field == "review_status" else ["model text: every line and every row made by a model has the model's version, and the day in a field of its own"])
 
 
 def test_the_briefs_in_the_repository_keep_to_the_rules_that_need_no_figures():
@@ -336,3 +367,44 @@ def test_the_page_says_it_beside_the_text_and_the_plain_page_says_the_same(figur
     body = " ".join(plainpages._brief(Pages(), row, "Prøvestad"))
     assert body.index("Litt flere eldre, og et bygg som koster mye") < body.index("Vi fikk ikke lest") < body.index("innbyggere over 80 år i dag")   # under the headline, as in the app
     assert "kommunestyrets eget vedtak" not in text(render('(b => brief.draw(b, "Prøvestad", "2026-12-26"))', {"__args": [{**row, "council_unread": None}]}))
+
+
+def test_a_text_with_ssbs_figure_for_the_oldest_says_80_years_and_older():
+    """Issue #1099: SSB's group is «80 år og eldre», so a text that the build fills with its figure does not say «over 80 år»."""
+    def texts(part):
+        if isinstance(part, str):
+            yield part
+        else:
+            for v in part.values() if isinstance(part, dict) else part if isinstance(part, list) else ():
+                yield from texts(v)
+
+    wrong = [t for line in DRAFTS.read_text("utf-8").splitlines() if line for t in texts(json.loads(line))
+             if re.search(r"\{(pop:80\+|per80|sum:80\+|diff:80\+|omsorg:)", t) and re.search(r"\bover 80\b", t)]
+    assert wrong == []
+
+
+def _texts(part):
+    if isinstance(part, str):
+        yield part
+    else:
+        for v in part.values() if isinstance(part, dict) else part if isinstance(part, list) else ():
+            yield from _texts(v)
+
+
+# «over 80 prosent», «over 80 millioner» and the like are about amounts, not ages
+_OVER_80 = re.compile(r"\bover 80\b(?! ?(?:%|prosent|millioner|milliarder|kroner|km))")
+
+
+def test_a_sheet_not_yet_added_says_80_years_and_older():
+    """Issue #1099: the sheets become summaries. ``own_facts`` are left out: they give the kommune's own words, which may be «over 80»."""
+    wrong = [(path.name, t) for path in sorted((Path(__file__).resolve().parents[1] / "scripts" / "kommune_briefs" / "drafts").glob("*.json"))
+             for key, part in json.loads(path.read_text("utf-8")).items() if key != "own_facts" for t in _texts(part) if _OVER_80.search(t)]
+    assert wrong == []
+
+
+def test_the_page_text_says_80_years_and_older():
+    """Issue #1099: the pages show SSB's group, «80 år og eldre». The English words are found by the Norwegian ones, so they are read too."""
+    site = Path(__file__).resolve().parents[1] / "site"
+    files = [*(site / "portal" / "src").glob("*.js"), *(site / "tvilling" / "src").glob("*.js"), site / "tvilling" / "en" / "words.json"]
+    wrong = [(path.name, line.strip()[:120]) for path in sorted(files) for line in path.read_text("utf-8").splitlines() if _OVER_80.search(line)]
+    assert wrong == []

@@ -5,8 +5,10 @@ from __future__ import annotations
 
 import shutil
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
+from ogl_publish.steps.hearings import kommune_duty_sections
 
 from test_rundskriv_comments_portal import find, render, text
 
@@ -89,6 +91,26 @@ def test_the_documents_page_is_that_table_and_says_the_order_is_the_readers():
     view = LISTS[LISTS.index("async function dutiesDocument("):LISTS.index("// ---- the state's supervision")]
     assert "dutyTable(body.data, docName(d.title, d.short_title))" in view and "notReviewed()" in view
     assert "Rekkefølgen er din egen" in view and "vurderer ingenting" in view
+
+
+@pytest.mark.parametrize("kommune, both, county, says", [
+    (16, 32, 21, "Et program har funnet 48 av 300 paragrafer som kan legge en plikt på kommunen. 21 til ser ut til å gjelde bare fylkeskommunen. "),   # opplæringslova's kinds, issue #894
+    (2, 1, 0, "Et program har funnet 3 av 300 paragrafer som kan legge en plikt på kommunen. "),
+    (0, 0, 13, "Programmet har ikke funnet noen paragraf som kan legge en plikt på kommunen. 13 av 300 paragrafer ser ut til å gjelde bare fylkeskommunen. ")])
+def test_the_page_says_the_same_number_as_the_hearings_list_that_links_to_it(kommune: int, both: int, county: int, says: str):
+    levels = ["kommune"] * kommune + ["fylkeskommune+kommune"] * both + ["fylkeskommune"] * county
+    rows = [{**ROWS[0], "document_id": "law:1", "levels": level} for level in levels]
+    listed = kommune_duty_sections(SimpleNamespace(tables={"duty_candidate"}, rows=lambda name: rows))["law:1"]
+    lead = text(render("((rows, n) => el('p', {}, dutyLead(rows, n)))", {"__args": [rows, 300]}))
+    assert lead == says + "Setningen programmet reagerte på, står i hver rad. "
+    assert (f"har funnet {listed} av 300" in lead) is bool(listed)
+    sign = text(render("(h => el('div', {}, kommuneSigns(h)))", {"kommune_words": [], "service_words": [], "may_concern_kommuner": False,
+                                                                 "laws": [{"document_id": "law:1", "as_written": "loven", "duty_sections": listed}]}))
+    assert (f"({listed} mulige kommuneplikter)" in sign) is bool(listed)
+    caption = text(find(table(rows), "caption")[0])
+    assert ("på kommunen eller fylkeskommunen." in caption) is bool(county)
+    view = LISTS[LISTS.index("async function dutiesDocument("):LISTS.index("// ---- the state's supervision")]
+    assert "dutyLead(body.data, d.sections)" in view and "dutyWhom(body.data)" in view
 
 
 def test_the_section_page_still_has_its_own_renderer_for_a_candidate():

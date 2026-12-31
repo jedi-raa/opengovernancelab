@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 from pathlib import Path
 
@@ -375,3 +376,8 @@ def test_a_sheet_that_is_left_out_gives_the_figures_as_they_are_now_and_nothing_
     assert next((g["table"], g["column"], g["key"]) for g in gone["now"] if g["id"] == "net") == tuple(draft["facts"]["net"][k] for k in ("table", "column", "key"))
     assert all(set(g) == {"id", "statement", "value", "table", "column", "key", "period", "title", "url"} and "{value}" not in g["statement"] for g in gone["now"])
     assert not set(gone) & {"headline", "options", "as_today", "why_now"}
+
+
+def test_a_whole_float_is_the_same_figure_as_the_integer_in_a_sheet():
+    assert fingerprint({"net": 7.0}) == fingerprint({"net": 7}) == hashlib.sha256(b"net=7").hexdigest()
+    assert fingerprint({"net": 8}) != fingerprint({"net": 7}) != fingerprint({"net": 7.1})

@@ -171,7 +171,9 @@ def test_no_answer_or_page_text_names_the_person_behind_the_account(tmp_path: Pa
     page = portal_page(ROOT / "site" / "portal")
     # Only the repository's own address may hold the account: it says where something is read from (accuracy.js links it, #315).
     # A link to the account's profile, another repository of it, or the name in a query string is still caught.
-    assert "finnuro" not in re.sub(r"https://github\.com/finnuro/regel-ide(/[^\s\"'?#]*)?(?=[\s\"'])", "", page.lower())
+    # Regel-IDE's own site is the address of its list of kommune services (#866), and only that path of it is let through.
+    text = re.sub(r"https://finnuro\.github\.io/regel-ide/(?:kommunetjenester|katalog/tjenester)/(?=[\"'])", "", page.lower())
+    assert "finnuro" not in re.sub(r"https://github\.com/finnuro/regel-ide(/[^\s\"'?#]*)?(?=[\s\"'])", "", text)
 
 
 def test_the_licence_the_build_command_states_is_the_steps_own():

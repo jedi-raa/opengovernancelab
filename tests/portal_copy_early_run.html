@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><pre id="out"></pre><script>
+// Presses the copy buttons before the answer on what rests on a section has come, and again after it (issue #921).
+const out = {}, frame = document.createElement("iframe"); frame.style.cssText = "width:1400px;height:900px";
+const wait = async (test, what) => { for (let i = 0; i < 400; i++) { if (test()) return; await new Promise(r => setTimeout(r, 25)); } throw new Error("waited for " + what); };
+const at = s => frame.contentDocument && frame.contentDocument.querySelector(s);
+const SECTION = "section%3A2001-01-01-1%3Aparagraf-1";
+async function run() {
+  for (const page of ["lab", "section"]) for (const held of ["/consequences", "/kommune-spending"]) {
+    const name = page + " " + held;
+    frame.remove(); await new Promise(r => { frame.onload = r; frame.src = "index.html?" + encodeURIComponent(name) + "#lover"; document.body.append(frame); });
+    await wait(() => at("#view h1"), name);
+    const w = frame.contentWindow, copied = [], release = [], real = w.api;
+    // The small build has no accounts tied to its section, so for the figures a function code of the test's own is added: the page then asks for them.
+    const tied = async (path, params) => { const b = await real(path, params); return path === "/consequences" && held !== path ? { ...b, data: { ...b.data, services: b.data.services.map(s => ({ ...s, spending: [{ level: "kommune", code: "000", label: "Prøve" }] })) } } : b; };
+    w.api = (path, params) => path === held ? new Promise((yes, no) => release.push(() => tied(path, params).then(yes, no))) : tied(path, params);   // this answer is late
+    w.Blob = class { constructor(parts) { this.words = parts.join(""); } }; w.ClipboardItem = class { constructor(kept) { Object.assign(this, kept); } };
+    Object.defineProperty(w.navigator, "clipboard", { configurable: true, value: { writeText: async t => { copied.push(t); }, write: async items => { copied.push(items[0]["text/plain"].words, items[0]["text/html"].words); } } });
+    w.location.hash = page + "/" + SECTION;
+    await wait(() => at("#view .takeaway") && release.length, name + " held");
+    const press = async words => { copied.length = 0; const box = w.document.querySelector(".takeaway"); [...box.querySelectorAll("button")].find(b => b.textContent === words).click(); await wait(() => copied.length, words); await new Promise(r => setTimeout(r, 25)); return { text: copied[0], html: copied[1] || "", said: box.querySelector('[role="status"]').textContent }; };
+    const all3 = async () => ({ short: await press("Kopier kort notat"), all: await press("Kopier alt på siden"), brief: await press("Kopier utdrag og oppgave") });
+    const early = await all3();
+    release.forEach(go => go());
+    await Promise.all([...w.document.querySelectorAll("#view .consequence")].map(n => n.ready));
+    out[name] = { early, late: await all3() };
+  }
+}
+run().catch(e => { out.error = String(e) + " after " + Object.keys(out).join(", "); }).finally(() => { document.getElementById("out").textContent = JSON.stringify(out); });
+</script>

@@ -13,8 +13,13 @@ the gate reads a draft that was written earlier, and checks it against the docum
 4. A section or a law named in the words of a claim is one the claim cites. A source the build does not hold (a court
    decision, a proposition, a web address) cannot be checked, so a claim that names one is refused.
 5. A ledd that a citation or a claim names ("§ 8 tredje ledd") is one the section has.
-6. When the question rests on something the build contradicts, the draft corrects it or declines. The correction the
+6. Where a citation gives the version of the text the model read (``text_version``), the section still has that text. A draft
+   that tells what one section says today is left out when the section is changed, until it is written again.
+7. When the question rests on something the build contradicts, the draft corrects it or declines. The correction the
    reader sees first is written by this module from the build, never by the model.
+8. Where words beside a name say which act is meant ("den nye forvaltningsloven", "forvaltningsloven 2025"), the name gives
+   that act only. When the build cannot tell which act the words mean, nothing is guessed: a question is corrected or
+   declined, and a claim or a citation is refused (issue #325).
 
 **What the gate cannot see.** It reads names, numbers, quotes and a few words for repeal. It does not know whether a
 claim follows from the section it cites. It counts the ledd of a section and does not read what they say, so a claim may
@@ -36,6 +41,7 @@ from typing import Any
 
 from ogl_ontology.ids.citation import citation_names, match_names, name_key, other_spellings, read_places, section_numbers
 from ogl_ontology.ids.legal import law_graph_id, parse_document_ref, section_at, section_number
+from ogl_ontology.services.compliance import fingerprint
 
 from .inforce import read as read_in_force
 
@@ -45,7 +51,7 @@ OUTCOMES = ("answered", "premise_corrected", "declined")
 REVIEW_STATUS = "unreviewed"
 DRAFT_FIELDS = {"id", "kind", "question", "written_on", "generated_by", "review_status", "outcome", "claims"}
 CLAIM_FIELDS = {"text", "citations"}
-CITATION_FIELDS = {"citation", "section_id", "quote"}
+CITATION_FIELDS = {"citation", "section_id", "quote", "text_version"}
 # The states Lovdata's field leaves open: the text may be cited, and the row says that the data does not settle it.
 OPEN_STATES = {
     "in_force_in_part": "Bare deler av loven eller forskriften er i kraft, og dataene sier ikke hvilke. Den siterte paragrafen kan høre til delen som ikke er i kraft ennå.",
@@ -61,6 +67,11 @@ _LAW_WORD = re.compile(r"\b[\w-]*(?:loven|lova|forskriften|forskrifta|traktaten|
 _NO_NAME = re.compile(r"(?:(?:endrings|hoved|sær|tilleggs|ramme|fullmakts)?(?:loven|lova)|(?:endrings)?(?:forskriften|forskrifta)|konvensjonen|traktaten)s?", re.IGNORECASE)
 _ID = re.compile(r"\b(?:LOV|FOR)-\d{4}-\d{2}-\d{2}(?:-\d+)?(?![\d-])", re.IGNORECASE)
 _DATED = re.compile(r"\b(?:lov|forskrift)\s+(?:av\s+)?\d{1,2}\.?\s+[a-zæøå]+\s+\d{4}(?:\s+nr\.?\s*\d+)?", re.IGNORECASE)
+# What stands before the last part of a name written "kvalitet- og internkontrollforskriften": the last part alone is another name (issue #1029).
+_CUT_NAME = re.compile(r"(?<![\w-])(?:[\w-]*\w-\s*,\s*)*[\w-]*\w-\s*(?:(?:og/eller|og|eller|samt)\s+|/\s*)$", re.IGNORECASE)
+_CUT_PART = re.compile(r"([\w-]*\w)-(?=[\s,/])")
+_NAME_ENDS = re.compile(r"(loven|lova|forskriften|forskrifta)s?\W*$", re.IGNORECASE)
+_CUT_REACH = 120  # characters; how far before a name the parts of it are looked for
 _SIGN = re.compile(r"§§?")
 _LIST_GOES_ON = re.compile(r"\s*(?:,|og\b|til\b|[–—-])\s*(?:§\s*)?(?:\d|[.?!]?\s*$)", re.IGNORECASE)  # a list with a part that was not read
 # The same with words between that name a part of the section before them, which the reader stops at: "§§ 1, 2 nr. 3 og 99",
@@ -100,7 +111,7 @@ _M = "\ue000(\\d+)\ue001"
 _GAP = r"(?:\s+(?!ikke\b|ikkje\b|aldri\b|etter\b|jf\b)[^\s.?!;]+)"
 _GONE = r"(?:opphevet|oppheva|opphevd|avskaffet|avskaffa|avviklet|avvikla|fjernet|fjerna|slettet|sletta|erstattet|erstatta)\b"
 _AUX = r"\b(?:ble|blei|vart|blir|er|var|har|hadde|skal|vil|være|vere|blitt)"
-_NOT_LONGER = r"(?:(?:gjelder|gjeld|gjaldt)\s+ikk(?:e|je)\s+lenge[r]?|ikk(?:e|je)\s+lenge[r]?\s+(?:gjelder|gjeld|gjeldende|gjeldande|i\s+kraft)|slutt(?:et|a)\s+å\s+gjelde|gjekk\s+ut|(?:gikk|trådte|er|gjekk)\s+ut\s+av\s+kraft|(?:falt|fall)\s+bort|(?:har|hadde)\s+ikk(?:e|je)\s+lenge[r]?\s+(?:virkning|verknad)|(?:er|ble|blei|vart)\s+ikk(?:e|je)\s+(?:videreført|vidareført))"
+_NOT_LONGER = r"(?:(?:gjelder|gjeld|gjaldt)\s+ikk(?:e|je)\s+lenge[r]?|ikk(?:e|je)\s+lenge[r]?\s+(?:gjelder|gjeld|gjeldende|gjeldande|i\s+kraft)|slutt(?:et|a)\s+å\s+gjelde|gjekk\s+ut|(?:gikk|trådte|er|gjekk)\s+ut\s+av\s+kraft|(?:falt|fall)\s+bort|(?:har|hadde)\s+ikk(?:e|je)\s+lenge[r]?\s+(?:virkning|verknad)|(?:er|ble|blei|vart)\s+ikk(?:e|je)\s+(?:videreført|vidareført)|ikk(?:e|je)\s+(?:lenge[r]?\s+i\s+bruk|i\s+bruk\s+lenge[r]?))"
 _UNLESS_BASIS = r"(?<!etter )(?<!jf\. )(?<!hjemmel i )(?<!heimel i )(?<!medhold av )(?<!medhald av )"
 
 
@@ -134,6 +145,13 @@ _SAYS_NOW = re.compile(r"\bi\s+dag\b|\b(?:nå|no)\s+(?:gjelder|gjeld)|\bgjeld(?:
                        re.IGNORECASE)
 
 
+# Words beside a name that say which act of that name is meant: "den nye forvaltningsloven", "forvaltningsloven 2025",
+# "forvaltningsloven av 1967", "forvaltningsloven (2025)" (issue #325). "i 2025" says when, not which, and is not read.
+_AGE_BEFORE = re.compile(r"(?:(?<!\w)(?:den|det|de|dei)\s+)?(?<!\w)(?P<age>nye|gamle)\s+$", re.IGNORECASE)
+_YEAR = r"1[6-9]\d\d|20\d\d"
+_YEAR_AFTER = re.compile(rf"\s*(?:(?:av|fra|frå)\s+(?P<year>{_YEAR})|\((?P<bracketed>{_YEAR})\)|(?P<bare>{_YEAR}))(?![\w-])(?!\.\d)", re.IGNORECASE)
+
+
 _IN_WORDS = re.compile(r"\bparagraf(?P<many>ene|ane|er|ar)?\s+(?=\d)", re.IGNORECASE)
 _ARTICLE = re.compile(r"\b(?:artikkel|artiklene|artiklane|art\.)\s*(\d+)", re.IGNORECASE)
 _CHAPTER = re.compile(r"\b(?:kapittel|kapitlene|kapitla|kap\.)\s*\d", re.IGNORECASE)
@@ -148,6 +166,12 @@ def _compact(number: str | None) -> str:
     return re.sub(r"\s+", "", number or "").lower()
 
 
+def _name_begins(text: str, start: int) -> int:
+    """Where the name begins whose last part stands at ``start``: before "kvalitet- og ", or at ``start`` when nothing is cut."""
+    cut = _CUT_NAME.search(text, max(0, start - _CUT_REACH), start)
+    return cut.start() if cut else start
+
+
 def _spaces(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
@@ -157,13 +181,14 @@ class Mention:
     """A law, or a section of one, named in running text. ``documents`` is empty when no document of the build has the name."""
 
     start: int
-    end: int                   # where the reading stopped; ``text`` goes on past it for a letter after a space ("§ 14 a")
+    end: int                   # where the reading stopped, past a letter after a space ("§ 14 a")
     text: str
     documents: tuple[str, ...]
     law: str = ""              # the name as written, without the section
     numbers: tuple[str, ...] = ()
     named: bool = True         # False for a bare "§ 8" with no law beside it
     readable: bool = True      # False when what stands before or after the § cannot be read
+    qualifier: str = ""        # words that say which act of the name is meant ("nye", "2025"); with no documents when they do not settle it
 
 
 @dataclass
@@ -212,14 +237,41 @@ class Sources:
     # --- names and sections in running text --------------------------------------------------------------------
 
     def _ending_at(self, text: str, end: int) -> tuple[int, int, tuple[str, ...]] | None:
-        """The longest name of a document that ends at ``end``: (start, end, documents)."""
+        """The longest name of a document that ends at ``end``: (start, end, documents).
+
+        None when that name is only the last part of a longer one that is not known (``_whole``). The longer names are asked for
+        first, so "plan- og bygningsloven" is found.
+        """
         words = [m for m in _WORD.finditer(text, 0, end)][-LONGEST_NAME:]
         for word in words:
             piece = text[word.start():end]
             start = word.start() + len(piece) - len(piece.lstrip(_EDGE))
             if found := self.named(name_key(piece.strip(_EDGE + " "))):
-                return start, end, found
+                found = self._whole(text[_name_begins(text, start):start], text[start:end], found)
+                return (start, end, found) if found else None
         return None
+
+    def _whole(self, before: str, name: str, found: tuple[str, ...]) -> tuple[str, ...]:
+        """Those of ``found`` that ``name`` means when it stands after ``before``, the cut words of "kvalitet- og internkontrollforskriften".
+
+        The last part alone is the name of another regulation there, so it means none (issue #1029). It means what it says in two
+        cases: the cut words are laws of their own ("aksje- og allmennaksjeloven" is aksjeloven and allmennaksjeloven), or the
+        document's own title has them ("Lov om fritids- og småbåter (småbåtloven)").
+        """
+        if not before:
+            return found
+        kind = _NAME_ENDS.search(name)
+        if kind and all(self.named(name_key(part + kind[1])) for part in _CUT_PART.findall(before)):
+            return found
+        words = _spaces(before).lower()
+        return tuple(d for d in found if words in _spaces(self.documents[d]["title"]).lower())
+
+    def cut_names(self, text: str) -> set[str]:
+        """The names in ``text`` that are written "kvalitet- og internkontrollforskriften" and that no document of the build has."""
+        if "-" not in text:
+            return set()
+        begins = ((m, _name_begins(text, m.start())) for m in _LAW_WORD.finditer(text))
+        return {_spaces(text[start:m.end()]) for m, start in begins if start < m.start() and self._ending_at(text, m.end()) is None}
 
     def _starting_at(self, text: str, start: int) -> tuple[int, int, tuple[str, ...]] | None:
         words = [m for m in _WORD.finditer(text, start)][:LONGEST_NAME]
@@ -228,8 +280,45 @@ class Sources:
                 return start, word.end(), found
         return None
 
-    def mentions(self, text: str) -> list[Mention]:
-        """Every law and section named in ``text``, in order. A name nothing in the build has comes with no documents."""
+    def _by_age(self, documents: tuple[str, ...], age: str) -> tuple[str, ...]:
+        """Which of ``documents`` "nye" or "gamle" means: of two with different days, the later or the earlier one.
+
+        "nye" before the only document of a name is that document; "gamle" may mean one the build does not hold, so it
+        gives none. Of three or more, which one is meant is not known, and none is given.
+        """
+        days = sorted((self.documents[d]["lov_id"][:10], d) for d in documents)
+        if len(days) == 1:
+            return documents if age == "nye" else ()
+        if len(days) != 2 or days[0][0] == days[1][0]:
+            return ()
+        return (days[1][1],) if age == "nye" else (days[0][1],)
+
+    def _qualified(self, text: str, laws: list[tuple[int, int, tuple[str, ...]]]) -> dict[tuple[int, int], tuple[int, int, tuple[str, ...], str]]:
+        """The names in ``laws`` with words beside them that say which act is meant (issue #325), by where the name stands:
+        the name with those words, the documents they give, and the words. A year is the year of the act's own date."""
+        out = {}
+        for a, b, documents in laws:
+            age = _AGE_BEFORE.search(text, 0, a) if documents else None
+            year = _YEAR_AFTER.match(text, b) if documents else None
+            if not age and not year:
+                continue
+            meant, words, start, end = documents, [], a, b
+            if age:
+                meant, start = self._by_age(meant, age["age"].lower()), age.start()
+                words.append(age["age"].lower())
+            if year:
+                said = year["year"] or year["bracketed"] or year["bare"]
+                meant, end = tuple(d for d in meant if self.documents[d]["lov_id"].startswith(said)), year.end()
+                words.append(said)
+            out[(a, b)] = (start, end, meant, " ".join(words))
+        return out
+
+    def mentions(self, text: str, qualifiers: bool = False) -> list[Mention]:
+        """Every law and section named in ``text``, in order. A name nothing in the build has comes with no documents.
+
+        With ``qualifiers``, words beside a name that say which act is meant are read, and the name gives that act only
+        (``_qualified``). The gate asks so; a reader that ties a page's citations to sections does not.
+        """
         laws: list[tuple[int, int, tuple[str, ...]]] = []
         for pattern in (_ID, _DATED):
             for m in pattern.finditer(text):
@@ -243,7 +332,10 @@ class Sources:
             if found:
                 laws.append(found)
             elif not _NO_NAME.fullmatch(m.group()):
-                laws.append((m.start(), m.end(), ()))
+                laws.append((_name_begins(text, m.start()), m.end(), ()))
+        qualified = self._qualified(text, laws) if qualifiers else {}
+        said = {(start, end): (words, text[a:b]) for (a, b), (start, end, _, words) in qualified.items()}  # the words, and the name without them
+        laws = [qualified[(a, b)][:3] if (a, b) in qualified else (a, b, d) for a, b, d in laws]
         out: list[Mention] = []
         taken: set[tuple[int, int]] = set()
         reach = 0
@@ -260,6 +352,8 @@ class Sources:
             if number and listed:
                 numbers += [n for n in section_numbers(listed["places"])[1:] if n not in numbers]
             end = sign.end() + (len(re.match(r"\s*[\w-]*", text[sign.end():]).group()))  # type: ignore[union-attr]
+            if read:  # "§ 14 a og § 15": what stands after the letter is read, and not from the space before it (issue #681)
+                end = max(end, read[1])
             if listed:
                 end = max(end, listed["end"])
             whole = sign.group() == "§" or (len(numbers) > 1 and not _LIST_GOES_ON.match(text[end:])  # "§§ 2-1 til" names more than was read
@@ -273,19 +367,19 @@ class Sources:
             else:
                 last = re.search(r"\S*$", before).group().strip(_EDGE).lower()  # type: ignore[union-attr]
                 sentence_end = before[-1:] in ".:;–—" and not re.search(r"\wl\.$", before)  # "xyzl. § 7" is an abbreviation nobody knows
-                readable = law is not None or last in _BEFORE_SIGN or sentence_end or bool(re.fullmatch(r"\d+(?:-\d+)*\s?\w?", last))
+                joined = bool(out) and out[-1].end == len(before)  # "§ 100 a, § 130 a": the word before is the letter of a section
+                readable = law is not None or last in _BEFORE_SIGN or sentence_end or joined or bool(re.fullmatch(r"\d+(?:-\d+)*\s?\w?", last))
             named = law is not None
             if law is None and out and readable:  # "barnehageloven § 8 og § 9": the law is the one named last
                 law = (sign.start(), end, out[-1].documents) if out[-1].documents else None
             if named:
                 taken.add((law[0], law[1]))
             start, reach = min(law[0], sign.start()) if named else sign.start(), max(end, law[1] if named else end)
-            # "§ 14 a": the words go on to where the number ends, past a letter that stands alone (issue #384). ``end`` stays
-            # where it was, since readers go on from it, and what they find there decides what they tie.
-            words = max(reach, read[1]) if read else reach
-            out.append(Mention(start, reach, _spaces(text[start:words]).strip(_EDGE), law[2] if law else (),
-                               _spaces(text[law[0]:law[1]]).strip(_EDGE) if named else "", tuple(numbers), named, readable and whole and bool(numbers)))
-        out += [Mention(a, b, _spaces(text[a:b]).strip(_EDGE), d, _spaces(text[a:b]).strip(_EDGE)) for a, b, d in dict.fromkeys(laws) if (a, b) not in taken]
+            out.append(Mention(start, reach, _spaces(text[start:reach]).strip(_EDGE), law[2] if law else (),
+                               _spaces(said[law[:2]][1] if law[:2] in said else text[law[0]:law[1]]).strip(_EDGE) if named else "", tuple(numbers), named,
+                               readable and whole and bool(numbers), said[law[:2]][0] if named and law[:2] in said else ""))
+        out += [Mention(a, b, _spaces(text[a:b]).strip(_EDGE), d, _spaces(said[(a, b)][1] if (a, b) in said else text[a:b]).strip(_EDGE),
+                        qualifier=said[(a, b)][0] if (a, b) in said else "") for a, b, d in dict.fromkeys(laws) if (a, b) not in taken]
         return sorted(out, key=lambda m: (m.start, m.end))
 
     def at(self, document: str, number: str) -> list[str]:
@@ -301,13 +395,15 @@ class Sources:
         if written is None:
             return ([section], None) if section else ([], "citation_not_read")
         signed = _with_signs(written)
-        found = [m for m in self.mentions(signed) if m.numbers]
+        found = [m for m in self.mentions(signed, qualifiers=True) if m.numbers]
         if len(found) != 1 or not found[0].named or not found[0].readable:
             return [], "citation_not_read"
         at = signed.find("§§")
         if at >= 0 and (listed := read_places(signed, at, ("section",))) and _NUMBER_LATER.search(" " + _spaces(signed[listed["end"]:])):
             return [], "citation_not_read"  # "§§ 1, 2 om opptak og 99": words the reader stops at, and a number after them
         mention = found[0]
+        if not mention.documents and mention.qualifier:
+            return [], "act_meant_not_known"
         if not mention.documents:
             return [], "document_not_in_build"
         if len(mention.documents) > 1:
@@ -333,7 +429,7 @@ def premise_findings(question: str | None, sources: Sources, day: str) -> list[d
     if not question:
         return []
     question = _with_signs(question)
-    mentions = sources.mentions(question)
+    mentions = sources.mentions(question, qualifiers=True)
     gone = _said_gone(question, mentions, _REPEAL)
     knows = bool(_NOT_YET.search(question)) and not _SAYS_NOW.search(question)
     # "tredje ledd i § 1": a ledd with no § right before it belongs to the only section the question names, if there is one.
@@ -346,6 +442,11 @@ def premise_findings(question: str | None, sources: Sources, day: str) -> list[d
             out.append({"finding": finding, "mention": mention.text, "text": text})
 
     for number, m in enumerate(mentions):
+        if not m.documents and m.qualifier:
+            shared = sources.named(name_key(m.law))
+            add("act_meant_not_known", m, f"Dataene har {sources.titles(shared, with_id=True) if shared else 'ingen lov eller forskrift'} med navnet «{m.law}», "
+                                          f"og kan ikke avgjøre hvilken lov eller forskrift «{m.qualifier}» viser til.")
+            continue
         if not m.documents:
             if m.named:
                 add("document_not_in_build", m, f"Dataene har ingen gjeldende lov eller sentral forskrift med navnet «{m.law}». "
@@ -361,7 +462,7 @@ def premise_findings(question: str | None, sources: Sources, day: str) -> list[d
             passed = tuple(d for d in m.documents if d in ahead)
             verb = "er vedtatt, men er ikke i kraft ifølge dataene."
             if ahead == set(m.documents):
-                add("not_in_force", m, f"{sources.titles(passed)} {verb}")
+                add("not_in_force", m, f"{sources.titles(passed, with_id=bool(m.qualifier))} {verb}")
             else:
                 add("not_in_force", m, f"Bare {sources.titles(passed, with_id=True)} har § {', § '.join(sorted(only_ahead))}. Den {verb}")
         for n, keys in held.items():
@@ -376,7 +477,7 @@ def premise_findings(question: str | None, sources: Sources, day: str) -> list[d
                 add("ledd_not_in_section", m, f"§ {n} i {sources.titles(m.documents)} har {max(has)} ledd i Lovdatas data, og ikke noe ledd nummer {ledd}.")
         current = tuple(d for d in m.documents if d not in ahead)
         if number in gone and current:
-            shared = len(m.documents) > 1
+            shared = len(m.documents) > 1 or bool(m.qualifier)  # a name the words narrowed to one act is shared too
             standing = [n for n in held if any(sources.sections[k]["status"] != "repealed" for d in current for k in sources.at(d, n))]
             if standing:
                 signs = "§" if len(standing) == 1 else "§§"
@@ -461,11 +562,13 @@ def text_faults(text: str, cited: Mapping[str, Mapping[str, Any]], sources: Sour
     if any(not any(re.search(rf"(?<!\d){n}$", s["number"]) for s in cited.values()) for n in _ARTICLE.findall(text)):
         reasons.append("names_a_section_it_does_not_cite")
     signed = _with_signs(text)
-    mentions = sources.mentions(signed)
+    mentions = sources.mentions(signed, qualifiers=True)
     documents = {s["document_id"] for s in cited.values()}
     for m in mentions:
         if not m.readable:
             reasons.append("section_in_text_not_read")
+        elif m.named and not m.documents and m.qualifier:
+            reasons.append("act_meant_not_known")
         elif m.named and not m.documents:
             reasons.append("document_not_in_build")
         elif m.named and not documents & set(m.documents):
@@ -511,11 +614,30 @@ def check_claim(claim: Any, sources: Sources, day: str) -> tuple[dict[str, Any] 
                          "in_force_state": state, "in_force_note": OPEN_STATES.get(state or "")})
         if _lacks_ledd(_with_signs(citation.get("citation") or ""), own):
             reasons.append("ledd_not_in_section")
+        if "text_version" in citation and any(fingerprint(s["text"] or "") != citation["text_version"] for s in own):
+            reasons.append("section_changed_since_written")
         if "quote" in citation and not _stands_in(citation["quote"], own):
             reasons.append("quote_not_in_section")
     text = claim["text"]
     reasons += text_faults(text, cited, sources)
     return {"text": _spaces(text), "citations": rows}, list(dict.fromkeys(reasons))
+
+
+def is_day(value: Any) -> bool:
+    """A day written YYYY-MM-DD, and one that is in the calendar."""
+    try:
+        return date.fromisoformat(value).isoformat() == value
+    except (TypeError, ValueError):
+        return False
+
+
+def says_model(made: Any) -> bool:
+    """Whether ``generated_by`` names the model and its version. A day in the place of the version is no version (issue #976)."""
+    return isinstance(made, Mapping) and all(isinstance(made.get(k), str) and made[k].strip() for k in ("model", "version")) and not is_day(made["version"])
+
+
+def says_model_and_day(made: Any, day: Any) -> bool:
+    return says_model(made) and is_day(day)
 
 
 def marking_faults(draft: Mapping[str, Any]) -> list[str]:
@@ -524,14 +646,11 @@ def marking_faults(draft: Mapping[str, Any]) -> list[str]:
     faults = []
     if not isinstance(draft.get("id"), str) or not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,79}", draft["id"]):
         faults.append("id")
-    if not isinstance(made, Mapping) or not all(isinstance(made.get(k), str) and made[k].strip() for k in ("model", "version")):
+    if not says_model(made):
         faults.append("generated_by")
     if draft.get("review_status") != REVIEW_STATUS:
         faults.append("review_status")
-    try:
-        if date.fromisoformat(draft["written_on"]).isoformat() != draft["written_on"]:
-            faults.append("written_on")
-    except (KeyError, TypeError, ValueError):
+    if not is_day(draft.get("written_on")):
         faults.append("written_on")
     return faults
 
@@ -541,9 +660,10 @@ def day_nb(iso: str) -> str:
     return ".".join(str(int(part)) for part in reversed(iso.split("-")))
 
 
-def mark(kind: str, generated_by: Mapping[str, str], written_on: str) -> str:
-    """The words that stand beside the text: that AI wrote it, which model, when, and that nobody has checked it."""
-    return f"{MARKS[kind]} ({generated_by['model']} {generated_by['version']}, {day_nb(written_on)}). Ikke validert."
+def mark(kind: str, generated_by: Mapping[str, str], written_on: str, edited_on: str | None = None) -> str:
+    """The words that stand beside the text: that AI wrote it, which model, when, when AI changed it after that, and that nobody has checked it."""
+    edited = f", endret av KI {day_nb(edited_on)}" if edited_on else ""
+    return f"{MARKS[kind]} ({generated_by['model']} {generated_by['version']}, {day_nb(written_on)}){edited}. Ikke validert."
 
 
 def check_draft(draft: Mapping[str, Any], sources: Sources) -> tuple[dict[str, Any] | None, list[str]]:

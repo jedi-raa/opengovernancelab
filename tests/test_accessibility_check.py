@@ -20,6 +20,8 @@ import pytest
 
 from ogl_publish.portal import join
 
+from portal_no_build import NO_BUILD, READER
+
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "site" / "portal" / "src"
 SCRIPT = ROOT / "scripts" / "accessibility_check.mjs"
@@ -55,6 +57,13 @@ def test_a_page_measured_for_itself_has_one_line_with_its_own_day_and_build():
     for a in apart:
         assert set(a) == {"route", "what", "day", "build", "faults", "open", "left"}, a
         assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", a["day"]) and re.fullmatch(r"b[0-9a-f]{16}", a["build"]) and 0 <= a["left"] <= a["open"], a
+
+
+def test_the_battery_asks_for_the_order_of_the_headings_on_every_persona_page():
+    roles = (ROOT / "site" / "portal" / "src" / "front.js").read_text("utf-8")
+    roles = re.findall(r'^  ([a-z]+): \{ group: ', roles[roles.index("const ROLES = {"):], re.M)
+    assert sorted(json.loads(re.search(r"export const PERSONAS = (\[.*?\]);", CODE).group(1))) == sorted(roles) and len(roles) == 11
+    assert 'values: ["heading-order"]' in CODE and 'route.name === "for"' in CODE
 
 
 def test_the_statement_gives_the_size_of_the_battery_it_reports():
@@ -141,6 +150,18 @@ def test_a_front_page_that_draws_late_is_measured_when_it_is_there(tmp_path: Pat
 
 
 @needs_browser
+def test_only_the_part_that_a_scrolling_box_shows_can_be_covered(tmp_path: Path):
+    """An element longer than its box has points in the window that lie over other things: they are out of sight, and something over the box itself is still found."""
+    box = '<div tabindex="0" style="height:150px;overflow:auto;position:relative"><div tabindex="0" aria-label="Lang" style="height:2500px">x</div></div><p style="height:900px">Under</p>'
+    lid = '<div id="lid" style="position:absolute;inset:0;background:#fff;z-index:9"></div>'
+    page = lambda extra: CLEAN.replace("</main>", f'<div style="position:relative">{box}{extra}</div></main>')
+    said = lambda out: [f["text"] for r in out["results"] for f in r["faults"] if "«Lang»" in f["text"] and "covered" in f["text"]]
+    assert said(_run(tmp_path / "box", page(""), "--only", "front")[1]) == []
+    found = said(_run(tmp_path / "lid", page(lid), "--only", "front")[1])
+    assert len(found) == 6 and all("by div#lid" in f for f in found)
+
+
+@needs_browser
 def test_every_planted_fault_is_found(tmp_path: Path):
     done, out = _run(tmp_path / "faulty", FAULTY, "--only", "front")
     assert done.returncode == 1
@@ -148,7 +169,7 @@ def test_every_planted_fault_is_found(tmp_path: Path):
         said = [f["check"] + ": " + f["text"] for f in r["faults"]]
         for words in ("lang: lang is «en»", "h1: 2 headings", "width: the page is", "keyboard: no visible focus on a «Uten fokus»", "keyboard: outside the window when it has focus: a «Utenfor»",
                       "keyboard: covered when it has focus: a «Dekket», by div#over", "keyboard: taken out of the keyboard's order: button «Tatt ut»", "keyboard: the keyboard is caught at button#trap", "keyboard: 1 controls not reached with Tab: a «Etter fellen»",
-                      "keyboard: the search field is not reached", "keyboard: «Vis som» is not reached", "table: table «Uten hode» has no header cell", "table: table «Uten scope»: 1 of 1 header cells have no scope",
+                      "keyboard: the search field is not reached", "keyboard: «Område» is not reached", "table: table «Uten hode» has no header cell", "table: table «Uten scope»: 1 of 1 header cells have no scope",
                       "requests: the page asks another host: http://other.invalid", "picture: svg", "picture: img"):
             assert any(s.startswith(words) for s in said), (words, said)
 
@@ -211,7 +232,7 @@ frame.addEventListener("load", () => setTimeout(() => {
 
 @pytest.mark.skipif(CHROME is None and not os.environ.get("CI"), reason="Chrome or Chromium is needed to open the page")
 def test_the_form_opened_directly_has_a_page_over_it_and_a_box_in_the_picture_is_named_with_the_words_it_shows(tmp_path: Path):
-    (tmp_path / "index.html").write_text(join(SRC).replace('<script src="reader.js"></script>', ""), "utf-8")
+    (tmp_path / "index.html").write_text(join(SRC).replace(READER, NO_BUILD), "utf-8")
     (tmp_path / "run.html").write_text(PRESS, "utf-8")
     done = subprocess.run([CHROME, "--headless", "--no-sandbox", "--disable-gpu", "--no-proxy-server", "--allow-file-access-from-files", f"--user-data-dir={tmp_path / 'profile'}",
                            "--virtual-time-budget=20000", "--dump-dom", (tmp_path / "run.html").as_uri()], capture_output=True, text=True, timeout=120)
@@ -227,7 +248,7 @@ def test_the_form_opened_directly_has_a_page_over_it_and_a_box_in_the_picture_is
 def test_the_faults_the_first_run_found_stay_away():
     explore, services = (SRC / "explore.js").read_text("utf-8"), (SRC / "services.js").read_text("utf-8")
     assert 'el("th", {}' not in explore and 'el("th", {}' not in services   # every header cell has scope
-    assert '<a class="brand" href="#">' in (SRC / "page.html").read_text("utf-8")
+    assert '<a class="name" href="tvilling/"><strong>' in (SRC / "page.html").read_text("utf-8")
     assert '$("tick").addEventListener("focusin", e => e.target.scrollIntoView(' in explore   # a change with focus is not left behind the buttons
 
 
@@ -269,4 +290,4 @@ def test_the_battery_waits_for_the_route_to_move_the_keyboard_before_it_walks():
     assert opened.index("Henter …") < opened.index('document.activeElement.id === "view"') < opened.index("page.evaluate(inPage)")
     assert "(utforsk|feedback)" in opened
     share = (SRC / "share.js").read_text("utf-8")
-    assert re.search(r'name === "utforsk"\) \{ exploreView\.open\(args\[0\]\); return; \}', share) and "if (name) view.focus({ preventScroll: true }); })" in share
+    assert re.search(r'name === "utforsk"\) \{ openTwin\(args\[0\]\); return; \}', share) and "if (name && turn === turns) view.focus({ preventScroll: true }); })" in share

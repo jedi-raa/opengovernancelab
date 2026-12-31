@@ -132,6 +132,86 @@
      }
     }
    }
+  },
+  {
+   "method_version": 4,
+   "rests_on": {},
+   "labelled_on": "2026-12-27",
+   "sample": "2a9e84accf901813acb4de67b3f90084e90a9af31f56dbb644d929df42adc8c1",
+   "labels": {
+    "builder": "310bf699760a92864e2ee6005f007918fd185e62900da5f7bcfab824e9dc7f94",
+    "second_reader": "de61018defe55fb01d11f701a1f30d4b1c24b6537c49a850ffc443418a8e839e"
+   },
+   "pool": {
+    "tied": 563,
+    "newly_tied": 39
+   },
+   "figures": {
+    "builder": {
+     "tied": {
+      "yes": 40,
+      "labelled": 40,
+      "drawn": 40
+     },
+     "newly_tied": {
+      "yes": 18,
+      "labelled": 20,
+      "drawn": 20
+     }
+    },
+    "second_reader": {
+     "tied": {
+      "yes": 40,
+      "labelled": 40,
+      "drawn": 40
+     },
+     "newly_tied": {
+      "yes": 18,
+      "labelled": 20,
+      "drawn": 20
+     }
+    }
+   }
+  },
+  {
+   "method_version": 5,
+   "rests_on": {},
+   "labelled_on": "2026-12-28",
+   "sample": "8b9579da7699cc35b38a51c8498df4f0cc2ef38038b03bef62ed99481ebf6555",
+   "labels": {
+    "builder": "6096513f2fdd3271d5a5138b9b09921e17bf46159c08ffe88be14d110f1f80a7",
+    "second_reader": "fbf0ab2bb3b9967317ab98639f4b8f5969eb0c20fd5d65168a71becd12791c20"
+   },
+   "pool": {
+    "tied": 563,
+    "newly_refused": 1
+   },
+   "figures": {
+    "builder": {
+     "tied": {
+      "yes": 40,
+      "labelled": 40,
+      "drawn": 40
+     },
+     "newly_refused": {
+      "yes": 0,
+      "labelled": 1,
+      "drawn": 1
+     }
+    },
+    "second_reader": {
+     "tied": {
+      "yes": 40,
+      "labelled": 40,
+      "drawn": 40
+     },
+     "newly_refused": {
+      "yes": 0,
+      "labelled": 1,
+      "drawn": 1
+     }
+    }
+   }
   }
  ]
 }

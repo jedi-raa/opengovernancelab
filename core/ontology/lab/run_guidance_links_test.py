@@ -1,12 +1,14 @@
 """Draw the sample for the test of the links from rundskriv and veiledere to sections, and count it (issue #152).
 
-    python core/ontology/lab/run_guidance_links_test.py draw GRAPH.json LAWS.tar.bz2 REGULATIONS.tar.bz2 udir_guidance.jsonl --out DIR
+    python core/ontology/lab/run_guidance_links_test.py draw GRAPH.json LAWS.tar.bz2 REGULATIONS.tar.bz2 udir_guidance.jsonl \
+        --more bill_remarks.jsonl --more court_decisions.jsonl --out DIR
     python core/ontology/lab/run_guidance_links_test.py count [--record YYYY-MM-DD]
 
 ``draw`` ties the pages to the sections of the build made from the graph and the packs (about a minute and a half), writes the ids
 to ``guidance_links_test/sample.json`` when that file is not there, else checks that the draw is the same, and writes
 ``guidance_links_sample.jsonl`` for the readers into ``DIR``: the passage around each place and the text of the section, in an
-order that does not show the group. ``count`` prints the figures from the labels. The draw and the question are described in
+order that does not show the group. ``--more`` names other documents that the ``newly_refused`` places are drawn from beside Udir's,
+which have none of them. ``count`` prints the figures from the labels. The draw and the question are described in
 ``guidance_links_test/README.md``.
 """
 
@@ -29,26 +31,49 @@ from ogl_publish.citedin import METHOD, METHOD_VERSION, Linker  # noqa: E402
 
 HERE = Path(__file__).with_name("guidance_links_test")
 SALT = f"guidance-links-test-{METHOD_VERSION}|"
-SIZES = {1: {"tied": 60, "too_old": 20}, 2: {"tied": 40, "newly_tied": 20, "too_old": 20}, 3: {"tied": 40, "newly_refused": 20}}[METHOD_VERSION]
-NEW_REASONS = ("regulation_under_the_law", "section_repealed")  # why version 3 refuses places that version 2 tied
+SIZES = {1: {"tied": 60, "too_old": 20}, 2: {"tied": 40, "newly_tied": 20, "too_old": 20}, 3: {"tied": 40, "newly_refused": 20},
+         4: {"tied": 40, "newly_tied": 20}, 5: {"tied": 40, "newly_refused": 20}}[METHOD_VERSION]
 
 
 def order(key: str) -> str:
     return hashlib.sha256((SALT + key).encode()).hexdigest()
 
 
+def around_words(passages: list[Mapping[str, Any]], words: str, heading: str | None) -> str:
+    """The passage that has the words of a citation or of a link. The stored copy keeps the citations of a passage and, beside them, the
+    sentences they stand in (``quotes``), so those come first there."""
+    plain = " ".join(words.split())
+    for p in (p for p in passages if p["heading"] == heading):
+        quotes = [q for q in p.get("quotes", ()) if plain in " ".join(q.split())]
+        if quotes or plain in " ".join(p["text"].split()) or any(words == link["text"] for link in p.get("links", ())):
+            return " … ".join(quotes) or p["text"] or words
+    raise ValueError(f"no passage has the words {words!r}")
+
+
 def places(linker: Linker, pages: list[Mapping[str, Any]], names: Mapping[str, str]) -> dict[str, dict[str, Any]]:
-    """Every section a page is tied to, and every one it is not tied to for its age: ``{page id | section id: place}``."""
+    """Every section a page is tied to, and every one it is not tied to: ``{page id | section id: place}``."""
     found: dict[str, dict[str, Any]] = {}
     for page in pages:
         linker.refused.clear()
-        rows = [(r["section_id"], r["cited_as"], r["heading"], "tied") for r in linker.tie(page["passages"], page["last_changed"], names)]
-        rows += [(section, words, heading, "newly_refused" if reason in NEW_REASONS else "too_old") for reason, section, words, heading in linker.refused]
+        passages = [{"anchor": None, **p} for p in page["passages"]]  # a bill's have a page in the file and no anchor
+        rows = [(r["section_id"], r["cited_as"], r["heading"], "tied")
+                for r in linker.tie(passages, page.get("last_changed") or page["published"], names)]
+        rows += [(section, words, heading, "refused") for _, section, words, heading in linker.refused]
         for section, words, heading, group in rows:
-            around = next(p["text"] for p in page["passages"] if words in p["text"] and p["heading"] == heading)
+            around = around_words(passages, words, heading)
             found.setdefault(f"{page['id']}|{section}", {"group": group, "section": section, "words": words, "passage": around, "page": page["page_url"],
-                                                         "document": page["document_title"], "page_last_changed": page["last_changed"]})
+                                                         "document": page["document_title"], "page_last_changed": page.get("last_changed") or page["published"]})
     return found
+
+
+def as_version_4(linker: Linker, pages: list[Mapping[str, Any]], names: Mapping[str, str]) -> dict[str, dict[str, Any]]:
+    """The places version 4 tied. It took the last part of "kvalitet- og internkontrollforskriften" for the name (issue #1029)."""
+    linker.sources._whole = lambda before, name, found: found  # type: ignore[method-assign]
+    linker.sources.cut_names = lambda text: set()  # type: ignore[method-assign]
+    try:
+        return places(linker, pages, names)
+    finally:
+        del linker.sources._whole, linker.sources.cut_names
 
 
 def draw(found: Mapping[str, Mapping[str, Any]]) -> dict[str, Any]:
@@ -67,12 +92,17 @@ def _linker(graph: Path, laws: Path, regulations: Path) -> Linker:
     return Linker(build.rows("document"), build.rows("section"), build.rows("section_change"))
 
 
+def _records(path: Path) -> list[dict[str, Any]]:
+    return [record for line in path.read_text("utf-8").splitlines() if (record := json.loads(line)).get("passages")]
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     commands = parser.add_subparsers(dest="command", required=True)
     drawing = commands.add_parser("draw")
     for name in ("graph", "laws", "regulations", "pages"):
         drawing.add_argument(name, type=Path)
+    drawing.add_argument("--more", type=Path, action="append", default=[], help="other documents, for the newly refused places alone")
     drawing.add_argument("--out", type=Path, required=True)
     commands.add_parser("count").add_argument("--record", metavar="YYYY-MM-DD")
     args = parser.parse_args(argv)
@@ -81,7 +111,13 @@ def main(argv: list[str] | None = None) -> int:
         from ogl_publish.steps.rundskrivcomments import UDIR
 
         linker = _linker(args.graph, args.laws, args.regulations)
-        found = places(linker, [json.loads(line) for line in args.pages.read_text("utf-8").splitlines()], UDIR.names)
+        found = {}
+        for path_of_pages, names in ((args.pages, UDIR.names), *((more, {}) for more in args.more)):
+            pages = _records(path_of_pages)
+            now, before = places(linker, pages, names), as_version_4(linker, pages, names)
+            if names:
+                found |= {key: place for key, place in now.items() if place["group"] == "tied"}
+            found |= {key: {**place, "group": "newly_refused"} for key, place in before.items() if place["group"] == "tied" and key not in now}
         sample = draw(found)
         if not path.exists():
             path.write_text(json.dumps(sample, ensure_ascii=False, indent=1) + "\n", "utf-8")

@@ -2,9 +2,13 @@
 
 from __future__ import annotations
 
+import re
+import tarfile
 from pathlib import Path
 
+from law_graph_agent.eu_markers import without_markers
 from law_graph_agent.parser import parse_law_html
+from lxml import html as lxml_html
 from test_corpus_regression import NLOD_EXCERPT, _load_member, nlod_pack  # noqa: F401 - the fixture
 
 HOL_3_2 = "section:2011-06-24-30:kapittel-3-paragraf-2"
@@ -114,3 +118,70 @@ def test_words_after_a_nested_list_in_law_1972_05_12_28_section_17(nlod_pack: Pa
         ("punkt:3.", "Er det etter konvensjon domsmyndighet"), ("punkt:a.", "det foretas rettslig skritt til"), ("punkt:b.", "det settes fram rettidig begjæring"),
         ("punkt", "Blir domsmyndigheten lagt til Norge"), ("punkt:4.", "Paragrafen her gjelder ikke statens"),
     ]
+
+
+# Ekteskapsloven § 7: the anchor in Lovdata's pack counts sections within the chapter, so § 7 is the second of chapter 2.
+EL_7 = "section:1991-07-04-47:kapittel-1-kapittel-2-paragraf-2"
+
+
+def test_the_later_paragraphs_of_letters_e_and_j_in_ekteskapsloven_section_7():
+    """The section cut short: letters e and j, with paragraphs after the first. The reader of 22 December 2026 dropped those (issue #927)."""
+    e = ("Hver av brudefolkene skal erklære skriftlig på ære og samvittighet om han eller hun har inngått ekteskap eller registrert partnerskap tidligere.",
+         "Kjennelsen kan ankes av den som avgjørelsen går mot.",
+         "Hvorvidt en utenlandsk skilsmisse skal legges til grunn ved inngåelse av ekteskap her i landet, avgjøres av departementet.")
+    j = ("Hver av brudefolkene skal stille en forlover.", "Forloverne må være myndige.")
+    body = p("Til bruk for prøvingen skal brudefolkene skaffe følgende bevis:<ol>" + li("e.", "".join(map(p, e))) + li("j.", "".join(map(p, j))) + "</ol>")
+    assert paragraphs(article(body), "section:2001-01-01-1:paragraf-1")[1:] == [
+        ("punkt:e.", e[0]), ("punkt", e[1]), ("punkt", e[2]), ("punkt:j.", j[0]), ("punkt", j[1])]
+
+
+def test_ekteskapsloven_section_7_in_the_pack(nlod_pack: Path):  # noqa: F811
+    found = kinds_and_openings(nlod_pack, "nl/nl-19910704-047.xml", EL_7)
+    at_e, at_j = ([kind for kind, _ in found].index(label) for label in ("punkt:e.", "punkt:j."))
+    assert found[at_e + 1:at_e + 4] == [("punkt", "Bevis for at den tidligere"), ("punkt", "Bevis for at ekteskapet eller"), ("punkt:f.", "Hver av brudefolkene skal erklære")]
+    assert found[at_j + 1:at_j + 3] == [("punkt", "Forloverne må være myndige. I"), ("punkt:k.", "Utenlandsk statsborger som skal inngå")]
+
+
+def _signs(text: str) -> str:
+    return re.sub(r"[\s–—*-]+", "", without_markers(text))
+
+
+def _classes(element) -> set[str]:
+    return set((element.get("class") or "").split()) if isinstance(element.tag, str) else set()
+
+
+def _own_words(element) -> str:
+    """The words of a paragraph in the file, without a list or a note in it. Read with lxml, so that it is not the reader checking itself."""
+    words = [element.text or ""]
+    for child in element:
+        if isinstance(child.tag, str) and child.tag not in ("ol", "ul") and not _classes(child) & {"changesToParent", "footnote", "footnotereference"}:
+            words.append(_own_words(child))
+        words.append(child.tail or "")
+    return "".join(words)
+
+
+def test_no_law_in_the_pack_loses_a_later_paragraph_of_a_point(nlod_pack: Path):  # noqa: F811
+    """Each paragraph after the first in a list point is a line that begins where that paragraph begins (issue #927)."""
+    later, lost = 0, []
+    with tarfile.open(nlod_pack, "r:bz2") as pack:
+        for member in (m for m in pack if m.isfile() and m.name.endswith(".xml")):
+            source = pack.extractfile(member).read().decode("utf-8")
+            wanted = []
+            for section in lxml_html.document_fromstring(source.encode("utf-8"), parser=lxml_html.HTMLParser(encoding="utf-8")).iter("article"):
+                if "legalArticle" not in _classes(section):
+                    continue
+                for held in (h for point in section.iter("li") for h in point if "listArticle" in _classes(h)):
+                    own = [words for block in held if _classes(block) & {"legalP", "defaultP"} and (words := _signs(_own_words(block)))]
+                    wanted += [(section.get("id"), words) for words in own[1:]]
+            if not wanted:
+                continue
+            graph = parse_law_html(source, source=member.name)
+            anchors = {n["id"]: n["source_anchor"] for n in graph["nodes"] if n["type"] == "section"}
+            lines: dict[str, list[str]] = {}
+            for n in graph["nodes"]:
+                if n["type"] == "paragraph":
+                    lines.setdefault(anchors[n["section_id"]], []).append(_signs(n["text"]))
+            later += len(wanted)
+            lost += [(member.name, anchor, words[:60]) for anchor, words in wanted if not any(line and words.startswith(line) for line in lines.get(anchor, []))]
+    assert later > 50  # 118 in the pack of 24 December 2026
+    assert lost == []

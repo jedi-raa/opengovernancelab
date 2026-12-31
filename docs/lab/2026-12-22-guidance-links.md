@@ -5,12 +5,12 @@ date: 2026-12-22
 status: proposed
 source: "The 231 pages of the documents on Udir's two lists, read 22 December 2026; Lovdata's open packs of current laws and central regulations of the same week (NLOD 2.0)"
 related:
-  issues: [152, 191]
+  issues: [152, 191, 681]
 ---
 
 # Links from Udir's rundskriv and veiledere to sections of law
 
-Issue #152 asks for the measured share of right links before links read from running text are more than suggestions. A program (`ogl_publish.citedin`) ties a page to the sections it names. Two AI readers judged drawn places; neither is a lawyer. They agreed on every row.
+Issue #152 asks for the measured share of right links before links read from running text are more than suggestions. A program (`ogl_publish.citedin`) ties a page to the sections it names. Two AI readers judged drawn places; neither is a lawyer. They agreed on every row, also for version 4, which was drawn and judged on 27 December 2026.
 
 ## The answer
 
@@ -18,7 +18,8 @@ Issue #152 asks for the measured share of right links before links read from run
 |---|---|---|
 | 1 | 60 of 60 | 9 of 20 |
 | 2 | 37 of 40, and 17 of 17 that version 1 had refused | 1 of 20 |
-| 3, in use | 38 of 40 (95 % range 83 to 99 %) | 0 of the 14 new refusals |
+| 3 | 38 of 40 (95 % range 83 to 99 %) | 0 of the 14 new refusals |
+| 4, in use | 40 of 40 (95 % range 91 to 100 %), and 18 of 20 that only version 4 reads (70 to 97 %) | not drawn |
 
 The rules and the draw of each version were committed and pushed before anything in that draw was labelled; the commits on the branch show the order.
 
@@ -27,10 +28,12 @@ The rules and the draw of each version were committed and pushed before anything
 1. Version 1 distrusted every section changed on a day when any other section of its law was moved. That left out true links, such as barnehageloven § 26 in Udir's own guide on staffing.
 2. Version 2 distrusts it only when another section says it had that number, or when ten or more sections were moved that day.
 3. Version 3 stops reading "økonomiforskriften til barnehageloven § 7" as § 7 of the act, and leaves out repealed sections inside a range.
+4. Version 4 reads on after the letter in "§ 14 a" (issue #681): a section joined to it, and a law named after it. Udir's pages have no such place, so the 20 were drawn from the ministries' remarks in bills and the decisions of Høyesterett.
 
 ## Known faults
 
 - **A page that cites an old rule as old.** The two wrong ties of version 3: a page of 2026 that tells what barnehageloven § 14 a used to say, and a page of November 2015 that cites straffelova § 121 of the act of 1902.
+- **A section that was only proposed.** One of the two wrong ties of version 4: a bill of 2016 speaks of a committee's proposal for straffeprosessloven § 71 b, and the rule became § 71 c. The other is straffeloven § 1 in a bill of March 2010, which means the act of 1902.
 - **A changed number in a regulation is not seen**, since the build does not read the notes under regulations.
 - **A bare "§ 8" is not tied**, also when a reader can see which law is meant: 287 places.
 - **The date is the page's own.** Udir may change a page without updating its citations.

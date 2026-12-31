@@ -60,6 +60,7 @@ Rules 2, 3 and 6 there name Norwegian laws and sites. Write your own.
 
 | How often | What | Where |
 | --- | --- | --- |
+| Every night, and after a merge | Make the data the pages are built from | [`portal-data.yml`](../../.github/workflows/portal-data.yml) |
 | Every night | Build the portal from the newest law | [`nightly-build.yml`](../../.github/workflows/nightly-build.yml) |
 | Every week | Read the directorates' guides again | [`publisher-documents.yml`](../../.github/workflows/publisher-documents.yml) |
 | Every week | Read which consultations have an outcome | [`consultation-links.yml`](../../.github/workflows/consultation-links.yml) |
@@ -69,7 +70,7 @@ Rules 2, 3 and 6 there name Norwegian laws and sites. Write your own.
 | Every week | Measure each role's tasks against the targets | An agent, with [`workbench_tasks.mjs`](../../scripts/workbench_tasks.mjs) and [`persona_tasks.mjs`](../../scripts/persona_tasks.mjs) |
 | Every third hour | Look at the site, the build and the queue | The operations agent |
 
-Schedules that call an AI model cost money each time. The first five do not call one.
+Schedules that call an AI model cost money each time. The first six do not call one.
 
 ## Texts to start the agents with
 

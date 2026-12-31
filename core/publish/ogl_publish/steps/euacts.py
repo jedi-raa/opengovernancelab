@@ -327,7 +327,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         # When Lovdata last changed the pack is read from the pack: the time of its newest file.
         build.state(name, as_of=pack_date(Path(build.input(name).path)))
         # What was found in a file is kept for the next build where OGL_KEPT_DIR says so (law_graph_agent.kept).
-        for links, found in Kept.from_environment(f"eu-acts-{name.replace('_', '-')}", [Path(__file__)]).each(_members(Path(build.input(name).path)), _in_file):
+        for links, found in Kept.from_environment(f"eu-acts-{name.replace('_', '-')}", [Path(__file__)]).each_on_all_cores(_members(Path(build.input(name).path)), _in_file):
             links_in_files += links
             if found:
                 files_with_links[name] += 1

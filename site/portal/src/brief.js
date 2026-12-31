@@ -25,7 +25,7 @@ const brief = (() => {
     const part = (title, ...rows) => el("section", {}, el("h3", {}, title), rows);
     const option = o => el("li", {}, el("p", {}, kiTag("forslag"), " ", el("span", { class: "ki-field" }, o.field + ": "), el("strong", {}, o.title), refs(o.facts)), proofs(o.facts, false),
       el("p", {}, el("strong", {}, "For: "), o.gives), el("p", {}, el("strong", {}, "Mot: "), o.costs));
-    const made = b.generated_by.model + " " + b.generated_by.version + ", " + day(b.written_on), old = (Date.parse(now) - Date.parse(b.written_on)) / 864e5 > OLD_DAYS;
+    const made = kiMade(b), old = (Date.parse(now) - Date.parse(b.written_on)) / 864e5 > OLD_DAYS;
     // The short note cannot carry the links, so each line names who it rests on, with the mark and the kind of statement in words.
     const from = ids => " (Kilde: " + [...new Set(ids.map(id => b.facts[at[id] - 1].publisher))].join(", ") + ")", line = s => "[" + KI_STATEMENTS[s.kind] + "] " + s.text + from(s.facts);
     const inShort = ["Oppsummert av KI, " + made + ". [Ikke validert] «Gjengitt av KI» er det kilden sier, med KI-ens ord. Analyser og forslag er KI-ens egne." + (old ? " Oppsummeringen er mer enn tre måneder gammel." : "") + (b.council_unread ? " " + councilUnread(b.council_unread) : ""), line(b.headline), ...b.summary.map(line),
@@ -36,7 +36,7 @@ const brief = (() => {
       old ? el("p", { class: "note" }, "Oppsummeringen er mer enn tre måneder gammel. Sjekk om noe har skjedd siden.") : null,
       el("div", { class: "ki-top" }, el("div", {}, el("ul", { class: "ki-points" }, b.summary.map(s => say(s, "li", false))),
         el("p", { class: "soft" }, "«Gjengitt av KI» er det kilden sier, med KI-ens ord. Analyser og forslag er KI-ens egne. Tallene i hakeparentes er lenker til kilden. " + w.figures + " Et sitat viser hva kilden sier, noen ganger bare om en del av påstanden. Det viser ikke at KI har forstått kilden riktig. Dere vurderer og bestemmer.")),
-        part("Dette må dere ta stilling til", mattersOf(b.decisions, sheets).map(m => m.sheet ? el("div", { class: "ki-matter" }, fold(m.title, "Valgene er satt opp side om side", sheetMatterIn(m.sheet)), sheetWays(m.sheet)) : (d => fold(d.title, d.when, say(d.why), el("p", {}, el("strong", {}, "Alternativer fra ulike fag")), el("ul", { class: "ki-options" }, d.options.map(option)), wayOn ? wayOn(d) : null))(m.decision)))),
+        part((b.role === "innbygger" ? "Dette må du" : "Dette må dere") + " ta stilling til", mattersOf(b.decisions, sheets).map(m => m.sheet ? el("div", { class: "ki-matter" }, fold(m.title, "Valgene er satt opp side om side", sheetMatterIn(m.sheet)), sheetWays(m.sheet)) : (d => fold(d.title, d.when, say(d.why), el("p", {}, el("strong", {}, "Alternativer fra ulike fag")), el("ul", { class: "ki-options" }, d.options.map(option)), wayOn ? wayOn(d) : null))(m.decision)))),
       ideas(b.ideas, refs, proofs),
       el("div", { class: "ki-parts" },
         part("Dette endrer seg", b.changes.map(c => fold(c.title, c.when + " · " + (c.until && c.until < now ? "datoen er passert" : c.status), say(c.fact), say(c.here)))),

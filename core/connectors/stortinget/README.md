@@ -43,7 +43,7 @@ What the connector does to the answers:
 - **Builds ids from Stortinget's own numbers**: `storting:case:{id}` and `storting:decision:{id}`.
 - **Gives the numeric codes their names.** The JSON answer has case type, status and document group as numbers. The names are the ones the XML answer gives for the same cases.
 - **Turns the decision text into plain text**, one line per paragraph or table row.
-- **Reads chapter, post and amount out of budget decisions.** Only tables that follow "bevilges under" and have `Kap.`, `Post` and `Kroner` in the heading. The amount is the first `Kroner` column; the second is the chapter's sum. Other tables (authorisations, changes during the year) are counted and not read. A post row without an amount is left out and counted (`post_rows_without_amount`): four in the 2026 budget, all post 24 "Driftsresultat", where the parts are on the rows below.
+- **Reads chapter, post and amount out of budget decisions.** Only tables that follow "bevilges under" and have `Kap.`, `Post` and `Kroner` in the heading. The amount is the first `Kroner` column; the second is the chapter's sum. Other tables (authorisations, changes during the year) are counted and not read. A state enterprise's result (post 24, "Driftsresultat") has its amount on the last of the rows below it, and is read from there when the parts add up to it; with those four, the budgets for 2026 and 2027 balance to the krone. Any other post row without an amount is left out and counted (`post_rows_without_amount`).
 
 The run fails (`ok: false`, exit code 1) when there are no cases, when an id occurs twice, or when a code is not in the code lists (decision kinds seen so far: `ANMOD`, `BUDSJETT`, `ANNET`, `GRUNNLOV`, `RO`). Exit code 2 means an answer could not be read and nothing was written.
 
@@ -104,10 +104,12 @@ python -m stortinget audits --out data/derived/stortinget
 It lists every audit Riksrevisjonen has sent Stortinget as `Dokument 3:N` since the session 2023-2024, and reads the control committee's recommendation on each as XML (`publikasjon?publikasjonid=inns-…s`). The recommendation opens with Riksrevisjonen's own conclusions, assessment and advice. It writes `storting_audits.jsonl` and `storting_audits.manifest.json`.
 
 - **Kept, word for word:** the conclusions, the sentences of the assessment where Riksrevisjonen gives one of its grades, and the advice. The committee's remarks, the minister's answer, one board member's own remark, the background and the earlier audit that a follow-up retells are left out. A sentence where the ministry or the committee speaks gives no grade, and one that points back ("Dette er kritikkverdig.") is kept with what it points to.
-- **Ministries** are the ones the assessment or the advice names, else the conclusions, else the ones the audit says it is of; `ministries_from` says which. Two that have changed their name get today's.
+- **A point with a list of its own keeps it:** `text` is what leads the list and `items` the points under it, in `conclusions`, `advice` and `graded_sentences` (issue #707).
+- **Ministries** are the ones the assessment or the advice names, else the conclusions, else the ones the audit says it is of; `ministries_from` says which. Two that have changed their name get today's, and so does the nynorsk name Utanriksdepartementet.
+- **Findings only in the committee's remarks:** when Riksrevisjonen's own part has no conclusions, the quotes that follow "Komiteen viser til Riksrevisjonens konklusjoner:" (or "kritikk", or "overordnede vurdering") are read, and only what stands inside the quotation marks (issue #1020).
 - **Listed only:** an audit the committee has not finished, and the yearly collections (Dokument 3:1 and 3:2). `read` is false, and nothing is said of what they found.
 - riksrevisjonen.no refuses programs, and is not asked.
 
 `grades_of` gives each ministry its own grades: those of the graded passages that name it, or all when the audit is of it alone. `sentences` are the places of those passages in `graded_sentences`.
 
-The run fails when there are too few audits, when more than a tenth cannot be read, or when a ministry is not one of today's.
+The run fails when there are too few audits, when more than a tenth cannot be read, or when a ministry is not one of today's. It says on standard error which audits it read without finding a ministry or conclusions; they are in the manifest too.

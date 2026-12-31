@@ -195,6 +195,7 @@ def ssb(monkeypatch):
             return io.BytesIO(json.dumps(answer).encode())
 
         monkeypatch.setattr(http.get_json, "__defaults__", tuple(opener if d is http._default_opener else waits.append if d is time.sleep else d for d in defaults))
+        monkeypatch.setattr(http, "_default_opener", opener)  # what the paced questions of the commands go through
         return asked, waits
     return start
 
@@ -273,8 +274,10 @@ def test_figures_for_another_set_of_kommuner_do_not_stand_in(tmp_path):
 def test_every_command_the_build_asks_ssb_with_can_use_the_last_good_run():
     from ssb_pxweb import __main__ as entry
     script = (Path(__file__).resolve().parents[1] / "scripts" / "netlify_build.sh").read_text("utf-8")
-    asked = re.findall(r'-m ssb_pxweb ([a-z-]+) --out "\$SSBDIR" \$\{STORE:\+--last-good "\$STORE/ssb"\}', script)
-    assert sorted(asked) == sorted(entry.KEPT) and script.count("-m ssb_pxweb ") == len(asked)
+    asked = re.findall(r'-m ssb_pxweb (\S+) --out "\$SSBDIR" \$\{STORE:\+--last-good "\$STORE/ssb"\}', script)
+    assert asked == ['"$1"', "state-services"] and script.count("-m ssb_pxweb ") == len(asked)
+    once = re.findall(r"^ +ssb_once ([a-z-]+) (\S+) \|\| return 1$", script, re.M)  # the one place that asks for the other five (issue #951)
+    assert sorted([*(command for command, _ in once), "state-services"]) == sorted(entry.KEPT) and all(entry.KEPT[command][0] == file for command, file in once)
 
 
 def test_every_run_asks_ssb_through_the_connectors_own_way_of_asking():
@@ -288,23 +291,28 @@ def test_a_400_on_one_table_is_asked_once_more_and_then_the_last_good_file_is_us
     """Through the command itself. What is made of SSB's answers is not the point here, so that part is a stand-in."""
     from ssb_pxweb import __main__ as entry
     records, manifest = entry.KEPT[command]
+    monkeypatch.setattr(entry.together, "wanted", lambda: [])   # each question by itself; the joined ones are in test_ssb_together.py
     monkeypatch.setattr(entry.klass, "kommuner_at", lambda on, get: {"0301": "Oslo"})
+    monkeypatch.setattr(entry.klass, "earlier_numbers", lambda on, since, get: {})
     monkeypatch.setattr(pxweb, "check", lambda dataset, number: None)
     monkeypatch.setattr(entry.accounts, "function_totals", lambda dataset, url, at, number, country: [{"id": f"{number}:{n}", "year": "2025"} for n in range(entry.FEWEST_FUNCTIONS)])
 
     monkeypatch.setattr(entry.accounts, "function_spending", lambda dataset, kommuner, at: [{"id": f"functions:{code}"} for code in kommuner])
-    monkeypatch.setattr(entry.topics, "read", lambda kommuner, get, at: ([{"id": f"topics:{code}"} for code in kommuner], []))
+    monkeypatch.setattr(entry.topics, "read", lambda kommuner, get, at, earlier: ([{"id": f"topics:{code}"} for code in kommuner], []))
 
     def read(retrieved_at, get):
         get(pxweb.data_url("12005", {}))   # one of the counts of people in a service, which go in the same file
         return [{"id": "ssb:count:a", "table": "12005", "year": "2025", "provenance": {"table_updated": "2026-12-01"}}]
     monkeypatch.setattr(entry.counts, "read", read)
+    monkeypatch.setattr(entry.life_events, "read", lambda retrieved_at, get: [{"id": "ssb:life-event-count:a", "type": "life_event_count", "table": "12005", "year": "2025", "provenance": {"table_updated": "2026-12-01"}}])
+    monkeypatch.setattr(entry.breakdown, "read", lambda retrieved_at, get: [{"id": f"parts:{n}", "read": "use"} for n in range(entry.FEWEST_FUNCTIONS)])
 
-    def build(kommuner, tables, get, retrieved_at):
+    def build(kommuner, tables, get, retrieved_at, earlier=None):
         for number in tables:
             get(pxweb.data_url(number, {}))
         return [{"id": "a"}], {"tables": {}}
     monkeypatch.setattr(entry.users, "build", build)
+    monkeypatch.setattr(entry.production, "build", lambda kommuner, get, retrieved_at: ([], {}))
 
     def run(name, *more):
         return entry.main([command, "--out", str(tmp_path / name), "--last-good", str(tmp_path / "kept"), *more])

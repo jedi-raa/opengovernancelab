@@ -71,7 +71,6 @@ FAULTS = {
     "every family applies again each year": ('return {"new_decision": given["application_still_holds"]', 'return {"new_decision": False'),
     "a higher income gives a new decision": ('"income_rises": False', '"income_rises": True'),
     "the lower price of the least central kommuner is forgotten": ('"max_price_month_least_central"', '"max_price_month"'),
-    "an application on 1 August waits a month": ("asked <= start", "asked < start"),
     "core hours are taken off the agreed hours": ("fee *= (full - free) / full", 'fee *= (_exact(child["hours"]) - free) / _exact(child["hours"])'),
     "a spouse does not count": ('"applicant", "spouse", "registered_partner"', '"applicant", "registered_partner"'),
     "a registered partner does not count": ('"applicant", "spouse", "registered_partner"', '"applicant", "spouse"'),
@@ -90,6 +89,8 @@ FAULTS = {
     "no income is read as a zero that is right": ("if not income:", "if income is None:"),
     "capital income is forgotten": ('("personal_income", "capital_income")', '("personal_income",)'),
     "a complaint has two weeks": ("weeks=3", "weeks=2"),
+    "a late application is for a year that is over": ("date(first.year + (first.month > 7), 7, 31)", "date(start.year + 1 + (first > date(start.year + 1, 7, 31)), 7, 31)"),
+    "an application on 1 August waits a month": (" else asked if (asked.month, asked.day) == (8, 1)", ""),
     "a deadline may end on a Saturday": ("day.weekday() >= 5", "day.weekday() >= 6"),
     "a deadline may end at Easter": ("(-3, -2, 1, 39, 50)", "()"),
     "a deadline may end on 17 May": ("(5, 17), ", ""),
@@ -200,7 +201,7 @@ LICENCE_FAULTS = {
     "two companies share the premises": ('not given["hours_overlap"]', "True"),
     "one evening is put in the register": ('given["licence"] not in ONE_TIME}', "True}"),
     "licences go on without a review of the policy": ('given["council_reviewed_policy"] and ', ""),
-    "licences go on without written criteria": ('given["written_criteria"] and ', ""),
+    "licences go on without written criteria": ('(given["written_criteria"] or not given.get("only_some_places", True)) and ', ""),
     "licences go on without a decision in time": (' and given["decided_before_end"]', ""),
     "a festival may make its own beer": ('given["licence"] != "ordinary" or ', ""),
     "group 2 alone may be imported": (' or given["groups"] == [2]', ""),
@@ -235,7 +236,8 @@ LICENCE_FAULTS = {
     "an estate must apply": ('if given["event"] == "death":', "if False:"),
     "a kommune may go past three at night": ("< end <= LAST", "< end"),
     "spirits may be served before one in the afternoon": ('"3": 13 * 60}', '"3": 6 * 60}'),
-    "spirits may be served after wine has ended": ("legal = legal and end <= _minutes(weaker[1])", "pass"),
+    "spirits may be served after wine has ended": ("legal = legal and end <= min(_minutes((local.get(g) or NORMAL[g])[1]) for g in (\"1\", \"2\"))", "pass"),
+    "spirits may be served after beer has ended": ('for g in ("1", "2"))', 'for g in ("2",))'),
     "a guest staying the night may have spirits": ('and given["group"] != "3":', "and True:"),
     "a guest staying the night is as any other": ('if given.get("overnight_guest") and', "if False and"),
     "the closing hour is still open": ('_minutes(given["time"]) < _minutes(closes)', '_minutes(given["time"]) <= _minutes(closes)'),
@@ -243,13 +245,18 @@ LICENCE_FAULTS = {
     "there is no minimum fee": ('max(floor(fee), int(rate(basis, "fee_minimum", day)))', "floor(fee)"),
     "the fee is rounded up": ("max(floor(fee),", "max(-floor(-fee),"),
     "a lower fee is given by the system": ('"person" if given.get("asks_for_lower") else "system"', '"system"'),
+    "a lower ambulatory fee is given by the system": ('given["day"]))), "handled_by": handled_by}', 'given["day"]))), "handled_by": "system"}'),
+    "a settlement is made without a figure": ('if _unknown(given["sold"]) or', "if"),
+    "licences for everyone need written criteria": (' or not given.get("only_some_places", True)', ""),
     "an ambulatory licence costs what the kommune likes": ('min(given["local_fee"], int(rate(basis, "fee_ambulatory", given["day"])))', 'given["local_fee"]'),
     "the settlement looks past the minimum": ('return max(floor(fee), int(rate(basis, "fee_minimum", day)))', 'return floor(fee) or int(rate(basis, "fee_minimum", day))'),
     "a kommune that does not settle still sends a bill": ('if not given["kommune_settles"]:', "if False:"),
     "a place nobody has visited is not seen": ("max(unseen, 3 * len(done) - sum(done), 0)", "max(3 * len(done) - sum(done), 0)"),
     "two controls for each place are enough": ("3 * len(done)", "2 * len(done)"),
-    "the same breach twice in a control counts twice": ('POINTS[breach] for breach in set(control["breaches"]) - set(control.get("part_of_unsound_operation", [])))', 'POINTS[breach] for breach in control["breaches"] if breach not in control.get("part_of_unsound_operation", []))'),
-    "unsound operation is counted with what it rests on": ('- set(control.get("part_of_unsound_operation", []))', ""),
+    "the same breach twice in a control counts twice": ('for breach in set(control["breaches"]) - _counted_already(control))', 'for breach in control["breaches"] if breach not in _counted_already(control))'),
+    "unsound operation is counted with what it rests on": ("- _counted_already(control)", ""),
+    "a breach falls out though unsound operation gave no points": (' if "unsound_operation" in control["breaches"] else set()', ""),
+    "a control with no breach moves the two years": ('if control["breaches"]]', "]"),
     "points never expire": ("> after", "> date.min"),
     "exactly two years is within": ("> after", ">= after"),
     "a new owner inherits the points": ('and control["on"] >= (given.get("transferred_on") or "")', ""),
@@ -347,7 +354,7 @@ def test_a_file_that_breaks_a_rule_is_refused(change, words):
 
 @pytest.mark.parametrize("change, words", [
     ({"licence": None}, "open source with a licence"), ({"url": "http://example.no"}, "https"), ({"service_types": ["service_type:finnes-ikke"]}, "known service types"),
-    ({"generated_by": None}, "which model"), ({"review_status": "reviewed"}, "unreviewed")])
+    ({"generated_by": None}, "which model"), ({"generated_by": {"model": "test-model", "version": "2026-12-22"}}, "which model"), ({"written_on": None}, "and when"), ({"review_status": "reviewed"}, "unreviewed")])
 def test_a_solution_that_breaks_a_rule_is_refused(change, words):
     found = copy.deepcopy(BUILD_SOLUTIONS)
     found["solutions"][0].update(change)
@@ -368,9 +375,10 @@ def test_a_basis_put_in_lines_comes_back_the_same_and_every_line_is_marked():
 @pytest.mark.parametrize("change, words", [
     (lambda lines: lines.pop(), "a line is missing"), (lambda lines: lines.pop(0), "a line is missing"),
     (lambda lines: lines.append(lines[-1]), "there twice"), (lambda lines: lines[3].update(generated_by=None), "which model"),
+    (lambda lines: lines[3].update(generated_by={"model": "test-model", "version": "2026-12-22"}), "which model"), (lambda lines: lines[3].update(written_on=None), "and when"),
     (lambda lines: lines[3].update(review_status="reviewed"), "unreviewed"), (lambda lines: lines[3].update(part="ukjent"), "does not count"),
     (lambda lines: lines[3].update(written_on="2026-12-23"), "another model or day"),
-    (lambda lines: lines[3].update(generated_by={"model": "another", "version": "2026-12-22"}), "another model or day")])
+    (lambda lines: lines[3].update(generated_by={"model": "another", "version": "1"}), "another model or day")])
 def test_a_line_that_is_lost_or_marked_otherwise_stops_the_build(change, words):
     lines = copy.deepcopy(bases.basis_lines(BUILD_BASIS))
     change(lines)
@@ -440,7 +448,7 @@ def test_a_build_without_service_types_has_no_build_basis(tmp_path: Path):
 
 def test_every_system_and_catalogue_says_which_model_wrote_it_and_when(tmp_path: Path):
     build = rebuilt(tmp_path, BUILD_BASIS)
-    assert all(r["generated_by"] == BUILD_BASIS["generated_by"] and r["review_status"] == "unreviewed" for r in build.rows("service_solution"))
+    assert all(r["generated_by"] == BUILD_BASIS["generated_by"] and r["written_on"] == BUILD_BASIS["written_on"] and r["review_status"] == "unreviewed" for r in build.rows("service_solution"))
     named = {c["check"]: c["passed"] for c in build.checks}
     assert named["build basis: every solution is unreviewed and says which model wrote it and when"]
 
@@ -456,7 +464,7 @@ def folder(tmp_path_factory) -> Path:
 
 def test_the_exported_brief_holds_the_whole_basis_and_says_it_is_a_draft(folder: Path):
     text = (folder / "build_basis" / "proving.md").read_text("utf-8")
-    assert "Utkast fra KI, ikke validert" in text and "test-model" in text
+    assert "Utkast fra KI, ikke validert" in text and "Skrevet av test-model 1, 22.12.2026." in text and "Listen er skrevet av test-model 1, 22.12.2026 og" in text
     for words in ("## Oppdraget", "R01", "Loven skal sikre prøving.", "T01", "Pris for voksne.", "Prøvingssystemet", "Uklar alder", "syntetiske personer", "Regn alder ved årets slutt.", "Hvilket barn", "SYNTETISK-1", "Hva som er bestemt.", "Prøvingsrådet", "Fikk barnet prøving?", "Rådet skal møtes hvert år.", "«Rådet møtes årlig.»", "## Samsvarsloggen", "Til kommunen har bestemt: Ingen pris."):
         assert words in text, words
     assert json.loads((folder / "build_basis" / "proving.json").read_text("utf-8"))["brief"].strip() == text.strip()
@@ -469,7 +477,7 @@ def test_a_service_without_rules_asks_for_the_rules_and_not_for_code(folder: Pat
 
 def test_the_overview_names_every_service_and_every_system(folder: Path):
     data = json.loads((folder / "build_basis.json").read_text("utf-8"))
-    assert {s["id"]: s["has_basis"] for s in data["services"]} == {TYPE: True, TYPE_GONE: False}
+    assert {s["id"]: s["has_basis"] for s in data["services"]} == {TYPE: True, TYPE_GONE: False, "service_type:legat": False}
     assert [len(data[k]) for k in ("solutions", "shared_parts", "catalogues")] == [1, 1, 1]
     assert all(s["generated_by"]["model"] == "test-model" for k in ("solutions", "shared_parts", "catalogues") for s in data[k])
     assert [s["generated_by"] and s["generated_by"]["model"] for s in data["services"]] == ["test-model" if s["has_basis"] else None for s in data["services"]]

@@ -504,6 +504,9 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "audits":
             manifest = run_audits(args.out, retrieved_at=args.retrieved_at)
             print(json.dumps(manifest, ensure_ascii=False, indent=2))
+            for what, ids in (("no ministry, so they are on no ministry's page", manifest["read_without_a_ministry"]), ("no conclusions", manifest["read_without_conclusions"])):
+                if ids:   # the build's log repeats the lines that begin with [ministries]
+                    print(f"[ministries] audits read with {what}: {', '.join(ids)}", file=sys.stderr)
             return 0 if manifest["ok"] else 1
         if args.command == "recommendations":
             before = [json.loads(line) for line in args.before.read_text("utf-8").splitlines()] if args.before else []

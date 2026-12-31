@@ -15,7 +15,7 @@ from bs4 import BeautifulSoup, NavigableString, Tag
 from .errors import InputError
 from .eu_markers import without_markers
 from .own_numbers import names_no_other_document
-from .private_persons import PRIVATE_PERSONS, is_about_private_persons
+from .private_persons import PRIVATE_PERSONS, is_about_private_persons, without_held_names
 from .validate import assert_valid, load_schema
 
 AGENT_NAME = "law_graph_agent"
@@ -386,13 +386,16 @@ def _chapter_from_href(href: str | None) -> str | None:
 
 
 def _section_from_href(href: str | None) -> str | None:
-    """Parse target section from Lovdata href fragments like lov/.../§3-2a."""
+    """Parse target section from Lovdata href fragments like lov/.../§3-2a.
+
+    Some links in the packs end with a full stop, "lov/1814-05-17/§19.": it is not part of the number.
+    """
     if not href:
         return None
     match = HREF_SECTION_RE.search(href)
     if not match:
         return None
-    return _normalize_section_body(match.group("body"))
+    return _normalize_section_body(match.group("body").rstrip(".,;:")) or None
 
 
 def _period_is_date_or_abbr(rest: str, index: int) -> bool:
@@ -1570,10 +1573,26 @@ def _section_blocks(section: Tag, *, act: bool = False) -> list[tuple[str, str, 
 
 _PART_IN_BRACKETS_RE = re.compile(r"[\W_]*\(\w+\)\s*")  # "(1)", also "*(3)"
 _HEADING_LIMIT = 120
+# Verbs a short ledd is written with, beside those of ``_VERB``: the ones that stand most often in the packs of 26 December 2026, and
+# "-es" ("beregnes"), but not a genitive ("partenes") or "felles". Only looked for in words that end in a full stop (issue #625).
+_SENTENCE_VERB_RE = re.compile(
+    r"\b(?:avgjør|avgjer|avviser|behandler|behandlar|beholder|bekrefter|benytter|beskriver|bestemmer|betaler|betyr|bortfaller|bruker|bør|dekker|faller|fastset|fastsetter|fatter|foreligger|foreslår|foretas|forfaller|"
+    r"forstås|fremgår|framgår|fører|følger|følgjer|gir|gjev|gjer|gjør|godkjenner|heftar|hefter|hører|inneholder|inngår|innkaller|innstiller|innebærer|kommer|krever|krev|leder|legger|medfører|menes|mister|"
+    r"mottar|omfatter|omfattar|oppfyller|opphører|oppnemner|oppnevner|oppstår|plikter|pålegger|regulerer|representerer|skjer|skriv|skriver|står|sørger|søker|tas|teller|tel|tilbyr|tilfaller|tildeler|tilsvarer|"
+    r"treffer|treng|trenger|utferdiger|utgjør|utgjer|utnemner|utpeker|utsteder|uttas|velger|vert|vil|vedtar|viser|vurderer)\b|\b(?!felles\b)[a-zæøå]{2,}(?<!en)es\b")
+_SENTENCE_WORDS = 6   # with more words than this, and a full stop, it is a sentence whatever its verb
+_ENDS_AS_A_HEADING_RE = re.compile(r"\bjf\. [^.]*(?:§+ ?[\w-]+)?\.$|\b(?:m\. ?m|m\. ?v|mv|osv|o\. ?l)\.$", re.IGNORECASE)  # "Karakterforbedring jf. forskrift … § 16.", "Inngjerding m.m."
+
+
+def _is_a_sentence(words: str) -> bool:
+    """A full stop and a verb, or a full stop and more words than a heading mostly has. Not when it stands in brackets."""
+    if not words.endswith(".") or words.startswith("("):
+        return False
+    return bool(_SENTENCE_VERB_RE.search(words)) or len(words.split()) > _SENTENCE_WORDS and not _ENDS_AS_A_HEADING_RE.search(words)
 
 
 def _opens_with_a_heading(part: Tag) -> tuple[bool, Tag | None]:
-    """Whether the words after "(1)", before any block or list in the part, are a heading: short, and without a verb of ``_VERB``. And that block."""
+    """Whether the words after "(1)", before any block or list in the part, are a heading: short, without a verb of ``_VERB`` and no sentence. And that block."""
     words, after = [], None
     for child in part.children:
         if isinstance(child, Tag) and child.name in {"article", "ol", "ul", "table"}:
@@ -1581,7 +1600,7 @@ def _opens_with_a_heading(part: Tag) -> tuple[bool, Tag | None]:
             break
         words.append(child.get_text() if isinstance(child, Tag) else str(child))
     heading = _PART_IN_BRACKETS_RE.sub("", without_markers(_norm_space("".join(words))), count=1)
-    return 0 < len(heading) <= _HEADING_LIMIT and not re.search(_VERB, f" {heading}", re.IGNORECASE), after
+    return 0 < len(heading) <= _HEADING_LIMIT and not re.search(_VERB, f" {heading}", re.IGNORECASE) and not _is_a_sentence(heading), after
 
 
 def _ledd_stand_inside_parts(element: Tag) -> bool:
@@ -1617,6 +1636,15 @@ def _signs(text: str) -> str:
     return _NOT_COMPARED_RE.sub("", unescape(text))
 
 
+def _is_empty_point(li: Tag) -> bool:
+    """A point with its number and nothing in it: no words, no note and no picture, as "e." in article 58 no. 1 of forskrift 2022-04-07-636.
+
+    Under a section the readers make no text of it, so its number is not a word that is left out. (The reader of the text outside the sections
+    keeps the number.) A point with anything in it is compared as before.
+    """
+    return not li.get_text().strip() and li.find("img") is None
+
+
 def _source_signs(section: Tag) -> str:
     """The words under a section as they stand in the file, with the number of each point: no spaces, dashes or Lovdata's notes.
 
@@ -1629,7 +1657,7 @@ def _source_signs(section: Tag) -> str:
             if isinstance(child, Tag):
                 if _is_skipped(child) or _is_own_heading(child):
                     continue
-                if child.name == "li":
+                if child.name == "li" and not _is_empty_point(child):
                     found.append(str(child.get("data-name") or child.get("value") or ""))
                 walk(child)
             elif type(child) is NavigableString:
@@ -1694,7 +1722,8 @@ def _outside_texts(soup: BeautifulSoup, in_sections: set[int], document_id: str)
     under one heading: a heading or a section that comes between divides it. A heading with nothing under it is a node with no text.
     ``after_sections`` says how many of the document's sections come before it. The words are compared with the file.
 
-    A text about private persons (``private_persons``) is not carried: its node has ``withheld`` and no text. It is compared all the same.
+    A text about private persons (``private_persons``) is not carried: its node has ``withheld`` and no text. A name that was read and
+    may not be shown is taken out, and ``names_left_out`` says in how many places. Both are compared with the source's own words all the same.
     A table has one line per row, with " | " between the cells. The file's tree is taken apart here, so this is read last.
     """
     main = soup.find("main", class_="documentBody")
@@ -1779,8 +1808,11 @@ def _outside_texts(soup: BeautifulSoup, in_sections: set[int], document_id: str)
             **({"pictures": pictures} if pictures else {}),
             **({"lovdata_url": address, "lovdata_url_built_by": "connector"} if address else {}),
         })
-        if is_about_private_persons(titles[id(container)], text, len(tables), nodes[-1]["id"]):
+        shown, places = without_held_names(text, nodes[-1]["id"])
+        if is_about_private_persons(titles[id(container)], shown, len(tables), nodes[-1]["id"]):
             nodes[-1].update(text=None, tables=0, withheld=PRIVATE_PERSONS)
+        elif places:
+            nodes[-1].update(text=shown, names_left_out=places)
         # each heading once, where it first stands; one over sections is no part of what is compared
         said += [titles[id(e)] for e in [*above, container] if id(e) not in told and not over_sections[id(e)]]
         told.update(id(e) for e in [*above, container])

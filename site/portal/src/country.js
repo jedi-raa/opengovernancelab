@@ -3,7 +3,7 @@
 // mechanism weighs the whole. This page does not weigh it. It adds up what the data has (ogl_publish.country) and leads from each sum to the
 // ministry, the law or the kommune behind it. It ranks no kommune and sets no limit for good or bad. The one limit of ours, from what overspending a kommune is listed, is named as ours on the page. An AI summary stands first, in its box.
 const country = (() => {
-const PLACES = ["regler", "rundskriv", "okonomi", "robek", "tjenestene", "framover", "nytt-krav", "kommunene"];
+const PLACES = ["livskvalitet", "regler", "rundskriv", "okonomi", "robek", "tjenestene", "framover", "nytt-krav", "kommunene"];
 const GROUPS = [["Omsorgstjenester", ["cost:omsorg-aktivisering", "cost:omsorg-hjemme", "cost:omsorg-institusjon"], "80 år og eldre"], ["Barnehage", ["cost:barnehage"], "1–5 år"],
   ["Grunnskole og SFO", ["cost:grunnskole", "cost:skolefritidsordning"], "6–15 år, SFO 6–9 år"], ["Barnevern", ["cost:barnevern"], "0–17 år"], ["Helsestasjon og skolehelse", ["cost:helsestasjon-skolehelse"], "0–20 år"]];
 const AGES = [["1-5", "1–5 år"], ["6-15", "6–15 år"], ["16-18", "16–18 år"], ["19-66", "19–66 år"], ["67-79", "67–79 år"], ["80+", "80 år og eldre"]];
@@ -38,7 +38,7 @@ function rulesPart(r) {
   const both = m => m.duty_sections_law + m.duty_sections_regulation, most = Math.max(...r.ministries.map(both), 1);
   const years = (r.changes || []).slice(-10), latest = years.length ? Math.max(...years.map(y => y.sections)) : 0;
   return el("section", {}, heading("regler", "Hva krever staten av kommunene?"),
-    el("p", {}, number(both(t)) + " paragrafer kan legge en plikt på kommunen eller fylkeskommunen. De står i " + number(r.laws_with_duties) + " av " + number(t.laws) + " lover og " + number(r.regulations_with_duties) + " av " + number(t.regulations) + " sentrale forskrifter. ", notReviewed()),
+    el("p", {}, number(both(t)) + " paragrafer kan legge en plikt på kommunen eller fylkeskommunen. De står i " + number(r.laws_with_duties) + " av " + number(t.laws) + " lover og " + number(r.regulations_with_duties) + " av " + number(t.regulations) + " dokumenter i Lovdatas fil for sentrale forskrifter. ", notReviewed()),
     el("p", {}, "Et antall sier ikke hvor tungt et krav er, og ingen har regnet ut hva hvert krav koster."),
     el("h3", {}, "Paragrafer etter departement"), legend([["solid", "I lov"], ["pale", "I forskrift"]]),
     bars(r.ministries.map(m => ({ name: link("departementer/" + enc(m.ministry), m.ministry), said: number(both(m)), parts: [{ n: m.duty_sections_law, look: "solid", words: "I lov" }, { n: m.duty_sections_regulation, look: "pale", words: "I forskrift" }] })), most, "Paragrafer som kan legge en plikt på kommunen eller fylkeskommunen, etter departement"),
@@ -78,7 +78,7 @@ function economyPart(e) {
     el("p", {}, "I " + last.year + " hadde " + of(last.below_zero, last.kommuner) + " kommuner netto driftsresultat under null. Da er utgiftene større enn inntektene når renter og avdrag er med. For hele landet var resultatet " + pct(last.country) + " av inntektene."),
     el("h3", {}, "Andel kommuner under null, år for år"),
     bars(of12143.map(k => ({ name: k.year, said: share(k.below_zero, k.kommuner) + " %, " + of(k.below_zero, k.kommuner), parts: [{ n: share(k.below_zero, k.kommuner), look: "solid", words: "Prosent av kommunene med tall" }] })), most, "Andel kommuner med netto driftsresultat under null"),
-    new Set(of12143.map(k => k.kommuner)).size > 1 ? el("p", { class: "soft" }, "SSB mangler tall for noen år for kommuner som har fått nytt nummer. Derfor er det færre kommuner i de første årene.") : null,
+    new Set(of12143.map(k => k.kommuner)).size > 1 ? el("p", { class: "soft" }, "Antallet kommuner med tall er ikke det samme hvert år. Kommuner som ble til da en annen ble delt, har for eksempel ikke tall fra før det.") : null,
     el("h3", {}, "Små og store kommuner i " + last.year),
     bars(e.sizes.filter(s => s.with_result).map(s => ({ name: upper(s.label) + " innbyggere", said: share(s.below_zero, s.with_result) + " %, " + of(s.below_zero, s.with_result), parts: [{ n: share(s.below_zero, s.with_result), look: "solid", words: "Prosent av kommunene i gruppen" }] })), most, "Andel kommuner med netto driftsresultat under null, etter størrelse"),
     folded("Se nøkkeltallene i en tabell", el("div", { class: "figures-wrap", tabindex: "0", role: "region", "aria-label": "Nøkkeltall år for år" }, el("table", { class: "figures" }, el("caption", {}, "Prosent av brutto driftsinntekter"),
@@ -108,7 +108,7 @@ function robekOfCountry(e, r) {
     el("h3", {}, "Kommuner i ROBEK etter fylke"), bars(fylker.map(f => ({ name: f.name, said: of(f.n, f.all), parts: [{ n: f.n, look: "solid", words: "Kommuner i ROBEK" }] })), Math.max(...fylker.map(f => f.n), 1), "Antall kommuner i ROBEK etter fylke"),
     el("h3", {}, "Er de annerledes enn andre kommuner?"),
     el("div", { class: "figures-wrap", tabindex: "0", role: "region", "aria-label": "Kommuner i ROBEK og andre kommuner" }, el("table", { class: "figures" }, el("caption", {}, "Regnskap for " + e.year + ", og SSBs hovedalternativ for innbyggere fram til 2040"),
-      el("thead", {}, el("tr", {}, ["", "I ROBEK", "Andre"].map(h => el("th", { scope: "col" }, h)))),
+      el("thead", {}, el("tr", {}, [el("td"), ["I ROBEK", "Andre"].map(h => el("th", { scope: "col" }, h))])),
       el("tbody", {}, [["Netto renter, kommunen i midten", rows => pct(middle(rows.map(k => k.net_interest)))], ["Netto lånegjeld, kommunen i midten", rows => pct(middle(rows.map(k => k.net_loan_debt)))], ["Disposisjonsfond, kommunen i midten", rows => pct(middle(rows.map(k => k.free_reserve)))],
         ["Kommuner som får færre innbyggere", rows => fewer(rows, "residents", "whole_2040")], ["Kommuner som får færre på 19–66 år", rows => fewer(rows, "working_now", "working_2040")]].map(([words, f]) => el("tr", {}, el("th", { scope: "row" }, words), el("td", {}, f(inside)), el("td", {}, f(others))))))),
     el("p", { class: "soft" }, "Renter, gjeld og fond er i prosent av brutto driftsinntekter. Tallene viser en forskjell. De viser ikke hva som er årsaken."),
@@ -124,6 +124,7 @@ const tiedByAi = s => typesByAi(s.ties_by, "Koblet til krav");
 function servicesPart(s) {
   if (!s) return null;
   const all = s.all.gross, must = s.required.gross, rest = s.functions.filter(f => !f.required), share = n => Math.round(n / all * 100) + " %", tied = s.functions.filter(f => f.required);
+  const apart = f => link("kostra-functions/" + enc(f.code), f.label);   // the service taken apart (kostraparts.js)
   const amount = f => number(Math.round(f.gross / 1000)), same = Math.abs(s.ssb_all.gross - all) <= all / 1000;
   const lawsOf = f => f.laws.map((l, i) => [i ? "; " : null, link("document/" + enc(l.document_id), docName(l.title, l.short_title)), " ", l.sections.map((p, j) => [j ? ", " : null, link("section/" + enc(p.section_id), sectionHead(p.number))])]);
   return el("section", {}, heading("tjenestene", "Hva koster tjenestene kommunene må ha?"),
@@ -131,14 +132,14 @@ function servicesPart(s) {
     bars([{ name: "Tjenester koblet til et krav", said: kroner(must) + ", " + share(must), parts: [{ n: must, look: "solid", words: "Tusen kroner" }] }, { name: "Ikke koblet til et krav", said: kroner(all - must) + ", " + share(all - must), parts: [{ n: all - must, look: "pale", words: "Tusen kroner" }] }], all, "Kommunenes utgifter til drift, etter om tjenesten er koblet til et krav"),
     el("p", {}, el("strong", {}, "Dette er ikke det reglene koster. "), "Loven krever at tjenesten finnes, men den fastsetter ikke hva den skal koste."),
     el("p", {}, "Brukerne og andre betaler en del, for eksempel gebyrer for vann og avløp. Når alle slike inntekter er trukket fra, er tallet " + kroner(s.required.net) + "."),
-    el("h3", {}, "Tjenestene det brukes mest på"), el("p", {}, tiedByAi(s)),
-    bars(tied.slice(0, 8).map(f => ({ name: f.label, said: kroner(f.gross), parts: [{ n: f.gross, look: "solid", words: "Tusen kroner" }] })), tied.length ? tied[0].gross : 1, "Utgifter til tjenester koblet til et krav, de største først"),
-    folded("Se alle tjenestene og paragrafene bak (" + number(tied.length) + ")", dataTable(["Utgifter i " + s.year + " i millioner kroner. ", tiedByAi(s)], [{ head: "Tjeneste i regnskapet", value: f => f.label }, { head: "Utgifter", number: true, value: f => f.gross, cell: amount },
+    el("h3", {}, "Tjenestene det brukes mest på"), el("p", {}, "Velg en tjeneste for å se hva den består av og hva pengene går til."), el("p", {}, tiedByAi(s)),
+    bars(tied.slice(0, 8).map(f => ({ name: apart(f), said: kroner(f.gross), parts: [{ n: f.gross, look: "solid", words: "Tusen kroner" }] })), tied.length ? tied[0].gross : 1, "Utgifter til tjenester koblet til et krav, de største først"),
+    folded("Se alle tjenestene og paragrafene bak (" + number(tied.length) + ")", dataTable(["Utgifter i " + s.year + " i millioner kroner. ", tiedByAi(s)], [{ head: "Tjeneste i regnskapet", value: f => f.label, cell: apart }, { head: "Utgifter", number: true, value: f => f.gross, cell: amount },
       { head: "Etter inntekter", number: true, value: f => f.net, cell: f => number(Math.round(f.net / 1000)) }, { head: "Paragrafer som krever tjenesten", value: f => f.laws.map(l => l.title).join(" "), cell: lawsOf }], tied, { id: "land-tjenester", label: "Finn en tjeneste eller lov" })),
     el("h3", {}, "Departementene bak kravene"), el("p", {}, tiedByAi(s)),
     bars(s.ministries.map(m => ({ name: link("departementer/" + enc(m.ministry), m.ministry), said: kroner(m.gross), parts: [{ n: m.gross, look: "solid", words: "Tusen kroner" }] })), Math.max(...s.ministries.map(m => m.gross), 1), "Utgifter til tjenester som departementets lover og forskrifter krever"),
     el("p", { class: "soft" }, "En tjeneste med krav fra to departementer er telt hos begge. Derfor blir summen av stolpene høyere enn tallet øverst."),
-    folded("Se det som ikke er koblet til et krav (" + number(rest.length) + ")", el("p", {}, "Også noe av dette kan være krevd i lov. Vi har ikke koblet det ennå."), dataTable(["Utgifter i " + s.year + " i millioner kroner. ", tiedByAi(s)], [{ head: "Område i regnskapet", value: f => f.label }, { head: "Utgifter", number: true, value: f => f.gross, cell: amount }], rest, { id: "land-ukoblet", label: "Avgrens på navn" })),
+    folded("Se det som ikke er koblet til et krav (" + number(rest.length) + ")", el("p", {}, "Også noe av dette kan være krevd i lov. Vi har ikke koblet det ennå."), dataTable(["Utgifter i " + s.year + " i millioner kroner. ", tiedByAi(s)], [{ head: "Område i regnskapet", value: f => f.label, cell: apart }, { head: "Utgifter", number: true, value: f => f.gross, cell: amount }], rest, { id: "land-ukoblet", label: "Avgrens på navn" })),
     folded("Slik har vi regnet", el("ul", {}, ["KI har koblet " + number(s.sections) + " paragrafer til " + number(s.services) + " tjenester, og tjenestene til områder i regnskapet. " + number(s.sections_listed) + " av paragrafene står i listen over mulige plikter lenger opp. Resten av den listen er ikke med i regnestykket.",
       "Hvert område i regnskapet er telt én gang, også når mange paragrafer krever det samme. Hele området er med, også når loven bare krever en del av det.",
       "Tallene er lagt sammen fra regnskapene til " + number(s.kommuner_with_figures) + " kommuner. " + (same ? "Summen er den samme som SSBs eget tall for landet." : "SSBs eget tall for landet er " + kroner(s.ssb_all.gross) + "."),
@@ -205,17 +206,21 @@ function kommunerPart(e, s) {
 
 const unknown = () => el("section", {}, el("h2", {}, "Dette vet vi ikke"), el("ul", {}, [
   "Hva hvert krav koster. Vi kan vise hva tjenestene koster, men ikke hvor mye av det som skyldes reglene.", "Om listen over plikter er riktig og fullstendig. Ingen jurist har gått gjennom den.",
-  "Hva de fleste rundskrivene krever. Vi har bare gått gjennom noen få.", "Hvor god kvaliteten på tjenestene er. Tallene viser penger og folk, ikke resultatet for innbyggerne."].map(t => el("li", {}, t))));
+  "Hva de fleste rundskrivene krever. Vi har bare gått gjennom noen av dem.", "Hvor god kvaliteten på tjenestene er. Tallene viser penger og folk, ikke resultatet for innbyggerne."].map(t => el("li", {}, t))));
 
 async function open(place) {
+  const movedOn = pageWatch();
   const body = await api("/country"), d = body.data, e = d.economy;
+  const told = d.quality ? await fetchPart("figures").then(() => quality.countryPart(d.quality, heading), () => false) : null;   // how people have it: a part that comes when it is needed (issue #1072); false when it could not be fetched
+  if (movedOn()) return;
   visit("Hele landet");
-  const parts = [["regler", "Kravene"], d.rules.circulars && d.rules.circulars.length ? ["rundskriv", "Rundskriv"] : null, e ? ["okonomi", "Økonomien"] : null, e && d.robek ? ["robek", "ROBEK"] : null, d.services ? ["tjenestene", "Hva tjenestene koster"] : null, e && e.years.length ? ["framover", "Framover"] : null, e ? ["nytt-krav", "Prøv et nytt krav"] : null, e ? ["kommunene", "Alle kommuner"] : null].filter(Boolean);
+  const parts = [told ? ["livskvalitet", "Hvordan folk har det"] : null, ["regler", "Kravene"], d.rules.circulars && d.rules.circulars.length ? ["rundskriv", "Rundskriv"] : null, e ? ["okonomi", "Økonomien"] : null, e && d.robek ? ["robek", "ROBEK"] : null, d.services ? ["tjenestene", "Hva tjenestene koster"] : null, e && e.years.length ? ["framover", "Framover"] : null, e ? ["nytt-krav", "Prøv et nytt krav"] : null, e ? ["kommunene", "Alle kommuner"] : null].filter(Boolean);
   show(trailBar(), el("div", { class: "landet" }, el("p", { class: "overline" }, "For Stortinget"), el("h1", { class: "small" }, "Kravene til kommunene og økonomien deres, for hele landet"),
     el("p", { class: "lead" }, "Her er det som gjelder hver kommune, lagt sammen. Du kan gå fra hvert tall til departementet, loven eller kommunen bak."),
-    d.brief ? brief.draw(d.brief, "hele landet", null, null, [], { build: "tall fra denne siden eller SSB", figures: "Andre tall enn SSBs og våre egne tellinger er fortalt med ord her og står hos kilden." }) : null,
+    d.brief ? brief.draw(d.brief, "hele landet", null, null, [], { build: "tall fra denne siden eller SSB", figures: "Andre tall enn SSBs og våre egne tellinger er fortalt med ord her og står hos kilden." })
+      : d.brief_left_out ? el("p", { class: "caveat" }, "Oppsummeringen fra KI er ikke her nå. Den er tatt bort fordi noe den bygger på, har endret seg, og kommer tilbake når den er lest på nytt. Tallene under er oppdatert.") : null,
     el("nav", { class: "l-jump", "aria-label": "På denne siden" }, el("ul", {}, parts.map(([id, words]) => el("li", {}, link("landet/" + id, words))))), caveats(body),
-    rulesPart(d.rules), circularsPart(d.rules), e ? [economyPart(e), robekOfCountry(e, d.robek), servicesPart(d.services), aheadPart(e), requirementPart(e), kommunerPart(e, d.services)] : el("p", {}, "Tallene om økonomi og innbyggere finnes ikke i dataene våre akkurat nå."), unknown(),
+    told === false ? el("p", { class: "note" }, "Vi fikk ikke hentet delen som viser hvordan folk har det. Last siden på nytt.") : told, rulesPart(d.rules), circularsPart(d.rules), e ? [economyPart(e), robekOfCountry(e, d.robek), servicesPart(d.services), aheadPart(e), requirementPart(e), kommunerPart(e, d.services)] : el("p", {}, "Tallene om økonomi og innbyggere finnes ikke i dataene våre akkurat nå."), unknown(),
     el("section", {}, el("h2", {}, "Gå videre"), el("ul", {}, el("li", {}, link("horinger", "Høringer med åpen frist")), el("li", {}, link("law-decisions", "Lovvedtak i Stortinget, nyeste først")), el("li", {}, link("service-areas", "Hva tjenestene koster, for landet og hver kommune")), el("li", {}, link("lab", "Se hva som henger på en paragraf før den endres")))), reviewIt()));
   foot(body);
   const target = PLACES.includes(place) && document.getElementById("l-" + place);

@@ -5,13 +5,13 @@ from __future__ import annotations
 import itertools
 import json
 import re
-import subprocess
 import sys
 from pathlib import Path
 
 import pytest
 
-from test_rundskriv_comments_portal import NODE, needs_node
+from node_script import run_node
+from test_rundskriv_comments_portal import needs_node
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "core/connectors/kommune_outlook"))
@@ -65,7 +65,7 @@ const flat = n => n === null || n === undefined ? "" : Array.isArray(n) ? n.map(
 def shown(*measures: dict) -> str:
     parts = "".join((ROOT / "site/portal/src" / name).read_text("utf-8") for name in ("prepared.js", "health.js"))
     code = STAND_IN + parts + f"\nconsole.log(flat(healthOf({json.dumps(measures)}, 'Bergen')));"
-    return subprocess.run([NODE, "-e", code], capture_output=True, text=True, check=True, timeout=30).stdout
+    return run_node(code, check=True, timeout=30).stdout
 
 
 def measured(name: str, value: float | None, attention: str = "higher", period: str = "2025", country: float = 10) -> dict:

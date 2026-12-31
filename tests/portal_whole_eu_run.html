@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><pre id="out"></pre><script>
+// Opens one section with no EU act of its own and one that has one, in the three views that say so, and follows the link to the law's list (issue #1029).
+const out = { without: {}, with: {}, links: {} }, frame = document.createElement("iframe"); frame.style.cssText = "width:375px;height:800px";
+const wait = async (test, what) => { for (let i = 0; i < 400; i++) { if (test()) return; await new Promise(r => setTimeout(r, 25)); } throw new Error("waited for " + what); };
+const one = s => frame.contentDocument.querySelector(s), words = n => n.textContent.replace(/\s+/g, " ").trim();
+let turn = 0;
+async function open(address, ready) { frame.remove(); await new Promise(r => { frame.onload = r; frame.src = "index.html?" + ++turn + "#" + address; document.body.append(frame); }); await wait(() => one(ready), address); }
+async function run() {
+  for (const [kind, id] of [["without", "section:2001-01-01-1:paragraf-2"], ["with", "section:2001-01-01-1:paragraf-1"]])
+    for (const [page, ready] of [["section", "#view .impact"], ["arbeidsbenk/paragraf", "#view .wb-layer"], ["lab", "#view .layers"]]) {
+      await open(page + "/" + encodeURIComponent(id), ready);
+      out[kind][page] = words(one("#view"));
+      const to = one("#view a[href$='/eu']"); if (to) out.links[page] = to.getAttribute("href");
+    }
+  await open(out.links.section.slice(1), "#liste-eu");
+  await wait(() => frame.contentDocument.activeElement.id === "liste-eu", "the list");
+  out.focus = frame.contentDocument.activeElement.id; out.top = Math.abs(one("#liste-eu").getBoundingClientRect().top);
+}
+run().catch(e => { out.error = String(e); }).finally(() => { document.getElementById("out").textContent = JSON.stringify(out); });
+</script>

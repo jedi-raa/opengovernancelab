@@ -18,6 +18,7 @@ read. A store that is damaged, or cannot be opened or written, is as good as non
 from __future__ import annotations
 
 import contextlib
+import gc
 import hashlib
 import importlib.metadata
 import json
@@ -28,12 +29,13 @@ import sys
 import zlib
 from collections import deque
 from collections.abc import Callable, Iterable, Iterator
-from concurrent.futures import Executor, Future
+from concurrent.futures import Executor, Future, ProcessPoolExecutor
 from pathlib import Path
 from typing import Any
 
 ENVIRONMENT = "OGL_KEPT_DIR"
 FORMAT = "1"
+ALONE = 32  # so many unread files are read here; when there are more, the rest are read by one process per processor
 
 Item = tuple[str, str]  # the name of a file in the pack, and its text
 
@@ -123,7 +125,8 @@ class Kept:
     def each(self, items: Iterable[Item], read: Callable[[Item], Any], pool: Executor | None = None, forget: bool = True) -> Iterator[Any]:
         """``read(item)`` for every item, in their order, from the store where it has it.
 
-        With a ``pool`` the files that must be read are read in its processes. ``forget`` drops the answers no item asked
+        With a ``pool`` the files that must be read are read in its processes. Without one, a reader that meets more than
+        ``ALONE`` unread files gets a pool of its own for the rest, so ``read`` must be a function a module holds. ``forget`` drops the answers no item asked
         for once all have been given, so that the store holds the newest pack and no more. When the store is in use, an
         answer comes back as JSON gives it (a tuple as a list) whether it was kept or read now."""
         if self.path is None:
@@ -131,23 +134,43 @@ class Kept:
             return
         asked: list[str] = []
         waiting: deque[tuple[str, str | Future[str] | None, Item | None]] = deque()
-        for item in items:
-            key = self.key(item)
-            asked.append(key)
-            text = self._get(key)
-            if text is not None:
-                self.found += 1
-            else:
-                self.read += 1
-            entry = (key, text if text is not None else pool.submit(_as_text, read, item) if pool else None, None if text is not None or pool else item)
-            if pool:
-                waiting.append(entry)
-            else:
-                yield self._answer(entry, read)
-        while waiting:
-            yield self._answer(waiting.popleft(), read)  # let go of each answer as it is given
+        processors = os.cpu_count() or 1
+        own: ProcessPoolExecutor | None = None
+        try:
+            for item in items:
+                key = self.key(item)
+                asked.append(key)
+                text = self._get(key)
+                if text is not None:
+                    self.found += 1
+                else:
+                    self.read += 1
+                    if pool is None and self.read > ALONE and processors > 1:
+                        pool = own = ProcessPoolExecutor(processors, initializer=gc.freeze)  # what the parent holds is left alone, so it is not copied
+                entry = (key, text if text is not None else pool.submit(_as_text, read, item) if pool else None, None if text is not None or pool else item)
+                if pool:
+                    waiting.append(entry)
+                    if own and len(waiting) > 16 * processors:  # no more texts and answers in memory than keep the processes busy
+                        yield self._answer(waiting.popleft(), read)
+                else:
+                    yield self._answer(entry, read)
+            while waiting:
+                yield self._answer(waiting.popleft(), read)  # let go of each answer as it is given
+        finally:
+            if own:
+                own.shutdown(cancel_futures=True)
         self._finish(asked if forget else None)
         print(f"[store] {self.reader}: {self.found} of {self.found + self.read} files taken from the store", file=sys.stderr)
+
+    def each_on_all_cores(self, items: Iterable[Item], read: Callable[[Item], Any], forget: bool = True) -> Iterator[Any]:
+        """``each``, with the files that must be read shared between as many processes as there are cores (issue #900). The answers and
+        their order are the same. ``read`` must be a function of a module, so that the processes can find it."""
+        cores = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else os.cpu_count() or 1
+        if cores == 1:
+            yield from self.each(items, read, forget=forget)
+            return
+        with ProcessPoolExecutor(max_workers=cores) as pool:
+            yield from self.each(items, read, pool, forget)
 
     def _answer(self, entry: tuple[str, str | Future[str] | None, Item | None], read: Callable[[Item], Any]) -> Any:
         key, text, item = entry

@@ -9,21 +9,30 @@ function sectionsWithAccounts(areas) {
   return linked.filter((l, i) => linked.findIndex(x => x.section_id === l.section_id) === i).map(l => ({ ...l, areas: [...new Set(linked.filter(x => x.section_id === l.section_id).map(x => x.area))] }));
 }
 async function labHome() {
+  const movedOn = pageWatch();
   const areas = await api("/service-areas").catch(notThere);
+  if (movedOn()) return;
   visit("Lovlab");
   const starts = sectionsWithAccounts(areas ? areas.data : []);
   const field = el("input", { type: "search", id: "lab-q", placeholder: "for eksempel rett til plass i barnehage" });
   const form = el("form", { role: "search", "aria-label": "Finn en paragraf til laben" }, el("label", { for: "lab-q" }, "Finn en paragraf i lovteksten"), el("p", {}, field, " ", el("button", { type: "submit" }, "Søk")));
   form.addEventListener("submit", event => { event.preventDefault(); if (field.value.trim()) location.hash = "search/section/" + enc(field.value.trim()); });
+  const kept = labBench.keptSections(), cases = await labCase.wayIn();
+  if (movedOn()) return;
+  const steps = [["Se", "hva paragrafen henger sammen med, over og under i lovpyramiden"], ["Prøv", "en ny ordlyd, ledd for ledd, og se hvilke koblinger som slår ut"], ["Vurder", "hver kobling: må den endres, eller kan den stå?"], ["Se budsjettet", "med utgiftene og inntektene som ligger nærmest paragrafen, i år og neste år"], ["Spør din egen KI", "om det programmet ikke ser, og få svaret sjekket mot kildene"], ["Sammenlign", "forsøkene dine, og ta dem med videre"]];
   show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast")),
-    el("p", { class: "overline" }, "Lovlab · prøv en endring"), el("h1", { class: "small" }, "Hva berøres hvis en paragraf endres eller oppheves?"),
-    el("p", { class: "lead" }, "Velg en paragraf. Laben viser lag for lag hva som er koblet til den i dataene: forskrifter, henvisninger, skjemaer, kommunenes tjenester, brukere og kostnad. Der det finnes regnskapstall, kan du sette inn din egen forutsetning og se hva den utgjør i kroner, for landet og for én kommune."),
-    el("p", {}, "Laben regner ikke ut hva en lovendring vil bety, og den foreslår ingen endring. Den viser hva noen må se på."),
-    starts.length ? el("section", { class: "group" }, el("h2", { class: "small" }, "Start med en paragraf som har hele bildet"),
-      el("p", { class: "soft" }, "Disse paragrafene har prosjektet koblet til et tjenesteområde med brukertall og regnskap. Koblingene er ikke validert."),
+    el("p", { class: "overline" }, "Lovlab · prøv en endring"), el("h1", { class: "small" }, "Hva berøres hvis en paragraf endres?"),
+    el("p", { class: "lead" }, "Lovlab er en prøvebenk for lover og forskrifter. Du skriver en endring, og laben viser med en gang hva i regelverket noen må se på."),
+    el("ol", { class: "lab-steps" }, steps.map(([head, rest]) => el("li", {}, el("strong", {}, head), " " + rest))),
+    el("section", { class: "group" }, el("h2", { class: "small" }, "Finn en paragraf"), form, el("p", { class: "soft" }, "Åpne paragrafen i treffene, og velg «Prøv en endring i lovlaben».")),
+    el("section", { class: "group" }, el("h2", { class: "small" }, "Eller start med det du vil oppnå"), el("p", {}, link("lab/scenario", "Velg en endring for landet eller kommunene, og se hvilke lover og forskrifter KI mener berøres"), ". Listen er ikke komplett.")),
+    cases,
+    labField.wayIn(),
+    kept.length ? el("section", { class: "group" }, el("h2", { class: "small" }, "Forsøkene dine"), el("ul", { class: "list" }, kept.map(k => el("li", {}, link("lab/" + enc(k.id), k.title || k.id), " (" + number(k.tries) + " forsøk)"))), el("p", { class: "soft" }, "De er bare lagret i denne nettleseren.")) : null,
+    starts.length ? el("section", { class: "group" }, el("h2", { class: "small" }, "Eller start med en av disse"),
+      el("p", { class: "soft" }, "Disse paragrafene er koblet til et tjenesteområde med brukertall og regnskap, så du kan regne på kostnaden også. Koblingene er ikke validert."),
       el("ul", { class: "list" }, starts.map(l => el("li", {}, link("lab/" + enc(l.section_id), docName(l.document_title, l.document_short_title) + " " + sectionName(l.section_number)), el("div", {}, l.areas.map(a => el("span", { class: "tag", style: "white-space:normal" }, a))))))) : null,
-    el("section", { class: "group" }, el("h2", { class: "small" }, "Eller finn en annen paragraf"),
-      el("p", { class: "soft" }, "Søk, åpne paragrafen i treffene, og velg «Prøv en endring i lovlaben» på siden dens."), form));
+    el("p", { class: "soft" }, "Laben regner ikke ut hva en lovendring vil bety. Den viser hva noen må se på. Forslagene i den er skrevet av KI og er ikke validert, og det er mennesker som vurderer og bestemmer."));
   if (areas) foot(areas);
 }
 // The address on the screen is this section's, also when it was typed with a plain ":" where a link writes %3A.
@@ -96,55 +105,49 @@ function labAssumption(lines, address, asked) {
     el("p", { class: "limits" }, "Prosenten er din egen. Dataene sier ikke om en endring i paragrafen endrer kostnaden, eller med hvor mye. Tallene gjelder hele tjenesteområdet i kommunenes regnskap (SSB KOSTRA), ikke paragrafen, og et lavere tall er ikke en innsparing noen har funnet."));
 }
 async function labView(id, asked) {
+  const movedOn = pageWatch();
   const path = "/sections/" + enc(id);
-  const [body, incoming, acts, history, forms, duty, types, areas] = await Promise.all([api(path), all(path + "/referred-by"), api(path + "/eu-acts"), api(path + "/changes"),
-    formsOn(path + "/forms"), formsOn(path + "/duties"), api(path + "/service-types").catch(notThere), api(path + "/service-areas").catch(notThere)]);
+  const extra = of => api(path + "/" + of).then(b => b.data).catch(notThere);   // null when the build has none
+  const [body, incoming, acts, history, forms, duty, types, areas, outgoing, comments, circulars, rulings] = await Promise.all([api(path), all(path + "/referred-by"), api(path + "/eu-acts"), api(path + "/changes"),
+    formsOn(path + "/forms"), formsOn(path + "/duties"), api(path + "/service-types").catch(notThere), api(path + "/service-areas").catch(notThere), all(path + "/refers-to"), extra("comments"), extra("circular-requirements"), extra("court-decisions")]);
+  if (movedOn()) return;
   const s = body.data, d = s.document, name = sectionNameWithTitle(s.number, s.title), law = docName(d.title, d.short_title);
   visit("Lab: " + name + " " + short(law, 20));
   const basis = incoming.data.filter(issuedUnder), inText = incoming.data.filter(basisInText), refs = incoming.data.filter(r => r.type === "HENVISER_TIL");
   // what the note names; an act that marks the section while the note leaves it out (issue #206) is not counted as named by the note
   const amended = history.data.filter(r => r.role !== "commencement" && r.source !== "act_marking"), carries = acts.data.filter(a => a.carries_out).length;
   const lines = areas ? areas.data.flatMap(a => a.cost_lines.map(l => ({ ...l, area: a }))) : [];
-  const roles = types ? [...new Set(types.data.flatMap(t => t.legal_basis.filter(b => b.section_id === s.id).map(b => ROLE[b.role] || b.role)))] : [];
+  const roles = types ? [...new Set(types.data.flatMap(t => t.legal_basis.filter(b => b.section_id === s.id).map(b => roleWord(b.role, b.source === "state"))))] : [];
   // One layer: the count, what it is, and what can be said of it when the section is changed or repealed. `draft` marks the project's own unreviewed content.
   const layers = [
-    { n: new Set(basis.map(r => r.from_document_id)).size, title: "Gitt med hjemmel her", is: basis.length ? "Forskrifter som er gitt med hjemmel i denne paragrafen." : "Ingen forskrift i dataene sier at den er gitt med hjemmel i denne paragrafen.",
-      change: "De er gitt med hjemmel i ordlyden slik den er i dag.", repeal: "Hjemmelen de oppgir, peker da på en bestemmelse som ikke lenger gjelder." },
-    inText.length ? { n: fromWhere(inText), title: "Nevner paragrafen som hjemmel i teksten", is: "Bestemmelser i " + documentsOf(inText) + " der ordene «hjemmel i» står ved paragrafen. Det kan være bestemmelsens egen hjemmel eller en omtale av paragrafen; programmet skiller ikke de to.",
-      change: "Les hver av dem for å se om den hviler på ordlyden.", repeal: "Der det er bestemmelsens egen hjemmel, peker den da på en bestemmelse som ikke lenger gjelder." } : null,
-    { n: fromWhere(refs), title: "Viser hit", is: (refs.some(r => r.place) ? "Steder i " : "Bestemmelser i ") + documentsOf(refs) + " viser til paragrafen.",
-      change: "De viser til paragrafen slik den lyder i dag.", repeal: "Henvisningene peker da på en bestemmelse som ikke lenger gjelder." },
-    forms ? { n: new Set(forms.data.map(f => f.form_id)).size, title: "Skjemaer", is: forms.data.length ? formsWords(forms.data) + " oppgir paragrafen som lovhjemmel." : "Ingen rapporteringsskjemaer i Oppgaveregisteret oppgir paragrafen som lovhjemmel.",
-      change: "Etaten som eier skjemaet, er den som kan si om skjemaet må endres.", repeal: "Skjemaene oppgir da en lovhjemmel som ikke lenger gjelder." } : null,
-    types ? { n: types.data.length, title: "Tjenester lest ut av paragrafen", draft: true, is: types.data.length ? "Prosjektet har lest " + (types.data.length === 1 ? "én tjeneste" : number(types.data.length) + " tjenester") + " ut av paragrafen: " + types.data.map(t => t.label).join(", ") + ". I paragrafen har prosjektet lest: " + roles.join(" og ") + ". Lesningen er skrevet av KI (" + aiWrote(types.data) + ")." : "Prosjektet har ikke lest noen tjeneste ut av paragrafen. Listen er ikke fullstendig.",
-      change: "Tjenestene hviler på ordlyden slik den er i dag.", repeal: "Det prosjektet har lest tjenestene ut av, er da borte i denne paragrafen." } : null,
+    { n: new Set(basis.map(r => r.from_document_id)).size, title: "Gitt med hjemmel her", is: basis.length ? "Forskrifter som er gitt med hjemmel i denne paragrafen." : "Ingen forskrift i dataene sier at den er gitt med hjemmel i denne paragrafen." },
+    inText.length ? { n: fromWhere(inText), title: "Nevner paragrafen som hjemmel i teksten", is: "Bestemmelser i " + documentsOf(inText) + " der ordene «hjemmel i» står ved paragrafen. Det kan være bestemmelsens egen hjemmel eller en omtale av paragrafen; programmet skiller ikke de to." } : null,
+    { n: fromWhere(refs), title: "Viser hit", is: (refs.some(r => r.place) ? "Steder i " : "Bestemmelser i ") + documentsOf(refs) + " viser til paragrafen." },
+    forms ? { n: new Set(forms.data.map(f => f.form_id)).size, title: "Skjemaer", is: forms.data.length ? formsWords(forms.data) + " oppgir paragrafen som lovhjemmel." : "Ingen rapporteringsskjemaer i Oppgaveregisteret oppgir paragrafen som lovhjemmel." } : null,
+    types ? { n: types.data.length, title: "Tjenester lest ut av paragrafen", draft: true, is: types.data.length ? "Prosjektet har lest " + (types.data.length === 1 ? "én tjeneste" : number(types.data.length) + " tjenester") + " ut av paragrafen: " + types.data.map(t => t.label).join(", ") + ". I paragrafen har prosjektet lest: " + roles.join(" og ") + ". Lesningen er skrevet av KI (" + aiWrote(types.data) + ")." : "Prosjektet har ikke lest noen tjeneste ut av paragrafen. Listen er ikke fullstendig." } : null,
     duty ? { n: duty.data.length, title: "Kandidat til plikt for kommunen", draft: true, is: duty.data.length ? "Et program har funnet ord som «kommunen skal» i paragrafen." : "Programmet har ikke funnet ord som «kommunen skal» i paragrafen. Det finner ikke alt." } : null,
     areas ? { n: areas.data.length, title: "Tjenesteområde, brukere og kostnad", draft: true, is: areas.data.length && !lines.length ? "Prosjektet har koblet paragrafen til " + areas.data.map(a => a.label).join(" og ") + ", men har ingen regnskapstall for området" + (areas.data.every(a => a.level === "fylkeskommune") ? ": tjenesten ytes av fylkeskommunen, og bare kommunenes regnskap er lest." : ".") : areas.data.length ? lines.map(l => lineName(l) + ": " + (l.users ? number(l.users) + " brukere og " : "") + "netto " + kroner(l.net) + " i regnskapet for " + l.year).join(". ") + ". Tallene gjelder hele tjenesteområdet, ikke paragrafen." : "Prosjektet har ikke koblet paragrafen til et tjenesteområde med tall. Sju områder er koblet." } : null,
-    { n: acts.data.length, title: "EU-rettsakter", is: acts.data.length ? "Det lenkes til " + (acts.data.length === 1 ? "én rettsakt" : number(acts.data.length) + " rettsakter") + " fra paragrafen" + (carries ? ", og paragrafen sier selv at den gjennomfører " + number(carries) + " av dem." : ". Paragrafen sier ikke selv at den gjennomfører noen av dem.") : "Det lenkes ikke til noen EU-rettsakt fra paragrafen." },
-    { n: amended.length, title: "Endret før", is: d.kind === "law" ? (amended.length ? "Noten under paragrafen nevner " + (amended.length === 1 ? "én lov eller forskrift" : number(amended.length) + " lover og forskrifter") + " som har endret den." : "Noten under paragrafen nevner ingen endring.") : "Notene i forskrifter er ikke lest." },
+    { n: acts.data.length, title: "EU-rettsakter", is: acts.data.length ? "Det lenkes til " + (acts.data.length === 1 ? "én rettsakt" : number(acts.data.length) + " rettsakter") + " fra paragrafen" + (carries ? ", og paragrafen sier selv at den gjennomfører " + number(carries) + " av dem." : ". Paragrafen sier ikke selv at den gjennomfører noen av dem.") : "Det lenkes ikke til noen EU-rettsakt fra paragrafen. " + (documentCarriesOut(d, acts.page && acts.page.document_carries_out) || "") },
+    { n: amended.length, title: "Endret før", is: d.kind === "law" ? (amended.length ? "Noten under paragrafen nevner " + (amended.length === 1 ? "én lov eller forskrift" : number(amended.length) + " lover og forskrifter") + " som har endret den." : "Noten under paragrafen nevner ingen endring.") : "Vi har bare lest den siste endringen i notene i forskrifter. Historikken er ikke med her." },
   ].filter(Boolean);
-  let mode = "change";
-  const list = el("ol", { class: "layers" });
-  const choose = { change: el("button", { type: "button" }, "Paragrafen endres"), repeal: el("button", { type: "button" }, "Paragrafen oppheves") };
-  const draw = () => {
-    for (const [key, button] of Object.entries(choose)) button.setAttribute("aria-pressed", String(key === mode));
-    list.replaceChildren(...layers.map(l => el("li", {}, el("span", { class: "figure" }, number(l.n)), el("span", {}, el("strong", {}, l.title + ". "), l.draft ? [notReviewed(), " "] : null, l.is, l.n && l[mode] ? [" ", el("em", {}, l[mode])] : null))));
-  };
-  for (const [key, button] of Object.entries(choose)) button.addEventListener("click", () => { mode = key; draw(); });
-  draw();
+  const list = el("ol", { class: "layers" }, layers.map(l => el("li", {}, el("span", { class: "figure" }, number(l.n)), el("span", {}, el("strong", {}, l.title + ". "), l.draft ? [notReviewed(), " "] : null, l.is))));
+  const money = labMoney.panel({ section: s, areas: areas ? areas.data : [], lines });
+  // The answer every page about a provision shares (consequence.js). Where the lab has its own calculator, whose choices stand in the address, that one is kept and the answer comes without one.
+  const affected = consequence.block({ sections: [s.id], name: sectionHeadWithTitle(s.number, s.title) }, { id: "lab-konsekvens", calculator: !lines.length });
+  const bench = labBench.bench({ section: s, incoming: incoming.data, outgoing: outgoing.data, acts: acts.data, forms: forms && forms.data, types: types && types.data, comments, circulars, rulings, money, affected, own: lines.length ? labAssumption(lines, "lab/" + enc(id), asked) : null });
   show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast")),
     el("p", { class: "crumbs" }, link("lab", "Lovlab"), " › ", link("section/" + enc(s.id), law + " " + name)),
     el("h1", { class: "small" }, "Lovlab: hva berøres hvis " + name + " i " + law + " endres?"),
     s.status !== "in_force" ? el("p", {}, el("span", { class: "tag strong" }, "Paragrafen er merket som opphevet i kilden")) : null,
-    el("p", { class: "lead" }, "Lag for lag: det som er koblet til paragrafen i dataene. Laben sier hva noen må se på, ikke hva en endring vil bety."),
-    pictureNote(d, s),
-    el("details", { class: "lawtext", "data-in-full": "" }, el("summary", {}, "Paragrafens tekst"), sectionText(d, s, "Ingen tekst i datagrunnlaget for denne paragrafen.")),
-    el("section", { class: "group" }, el("h2", { class: "small" }, "Hva tester du?"), el("p", { role: "group", "aria-label": "Hva som skjer med paragrafen" }, choose.change, " ", choose.repeal), list,
+    el("p", { class: "lead" }, "Skriv en endring. Laben viser hva noen må se på, og du vurderer hva det betyr."),
+    pictureNote(d, s), bench.node,
+    el("details", { class: "lawtext", "data-in-full": "" }, el("summary", {}, "Paragrafens tekst i dag"), sectionText(d, s, "Vi har ikke teksten til denne paragrafen.")),
+    el("details", { class: "lawtext" }, el("summary", {}, "Alt vi vet om koblingene, lag for lag"), list,
       el("p", {}, link("section/" + enc(s.id), "Se hver liste på paragrafens side"), " · ", link("document/" + enc(d.id), "Se hele " + law))),
     el("p", {}, link("arbeidsbenk/paragraf/" + enc(id), "Lag et utkast til konsekvenskapittel om paragrafen")),
-    lines.length ? labAssumption(lines, "lab/" + enc(id), asked) : el("p", { class: "soft" }, (areas && areas.data.length ? "Tjenesteområdet paragrafen er koblet til, har ingen regnskapstall her" : "Paragrafen er ikke koblet til et tjenesteområde med regnskapstall") + ", så det er ikke noe å regne på. ", link("lab", "Se paragrafene som har tall")),
-    el("p", { class: "soft" }, "Ikke med: rundskriv, rettsavgjørelser, forarbeider, statens utgifter, og hva endringen selv går ut på."),
+    el("p", { class: "soft" }, "Ikke med: lokale forskrifter, avgjørelser fra Høyesterett før november 2021, dommer fra andre domstoler og forarbeider. Steder som bygger på paragrafen uten å vise til den, finner laben ikke."),
     caveats(incoming), areas && areas.data.length ? caveats(areas) : null);
+  bench.start(); money.start();
   foot(body, forms, areas && areas.data.length ? areas : null);
 }
 // ---- for a kommune (issues #23 and #18): what it must deliver, why (the law) and how (procedure, and how it is produced today) ----
@@ -158,7 +161,7 @@ const basisLinks = bases => bases.flatMap((b, i) => [i ? ", " : "", b.in_build ?
 async function changedAll() {   // every section with a service type resting on it, all pages, so the window can be drawn over all of them
   const rows = [];
   let body = null;
-  for (let after = null, first = true; first || after; first = false) { body = await api("/changed-sections", { on: "service-types", limit: 200, after }); rows.push(...body.data); after = body.page.next_after; }
+  for (let after = null, first = true; first || after; first = false) { body = await api("/changed-sections", { on: "service-types", kind: "law", limit: 200, after }); rows.push(...body.data); after = body.page.next_after; }
   return { data: rows, page: body.page };
 }
 // Which services a reader's words find (issue #303): every word must stand in the service's own words (name, who it is for, its area) or in
@@ -194,6 +197,7 @@ async function kommuneNames(withFigures) {
 // Without a code the page opens on the reader's own kommune, which is kept in their browser; "alle" is every kommune together. Only a
 // choice the reader makes is kept: a kommune opened from someone's link does not take the place of their own.
 async function kommuneView(asked) {
+  const movedOn = pageWatch();
   const code = asked || keep.get("kommune") || "alle";
   const [
     whole,
@@ -221,10 +225,11 @@ async function kommuneView(asked) {
   const chosen = kommuner.find(k => k.code === code) || null;
   const own = {};   // the chosen kommune's own lines of cost, per service area
   if (chosen) await Promise.all(withFigures.map(a => api("/service-areas/" + enc(a.id) + "/kommuner/" + enc(chosen.code)).then(b => { own[a.id] = b.data.lines; }).catch(notThere)));
+  if (movedOn()) return;
   if (chosen && !asked) history.replaceState(null, "", "#kommune/" + enc(chosen.code));   // the address says which kommune is shown, also when it is copied
   visit(chosen ? short(chosen.name, 28) : "Kommunens oppgaver");
   const home = mineKommune();
-  const mine = types.data.filter(t => t.level !== "fylkeskommune").sort((x, y) => x.label.localeCompare(y.label, "nb"));
+  const mine = types.data.filter(t => t.level !== "fylkeskommune" && !ofState(t) && t.legal_basis.length).sort((x, y) => x.label.localeCompare(y.label, "nb"));
   const pick = el("input", { type: "text", id: "kommune-velg", list: "kommune-navn", autocomplete: "off", placeholder: "Skriv navnet" }), pickSays = el("p", { class: "soft", role: "status" });
   // The first choice is kept as the reader's own. After that a choice only shows a kommune: a look at a neighbour must not replace it.
   const go = (k, own) => { if (own || !home) { rememberKommune(k); keep.set("lagret", k.code); } if (k === chosen) { route(); return; } pickSays.textContent = ""; location.hash = "kommune/" + enc(k.code); };
@@ -260,13 +265,13 @@ async function kommuneView(asked) {
         const users = l.users ? number(l.users) : "–";
         return el("tr", {}, cells(heads, [name, kroner(l.net), users, more])); })))),
     el("p", { class: "soft" }, "En strek betyr at SSB ikke oppgir tallet, eller at prosjektet ikke har et brukertall for linjen. Tallene gjelder hele tjenesteområdet, ikke en enkelt paragraf."));
-  const item = t => { const why = t.legal_basis.filter(b => WHY.includes(b.role)), how = t.legal_basis.filter(b => HOW.includes(b.role));
+  const item = t => { const read = t.legal_basis.filter(b => WHY.includes(b.role)), why = read.length ? read : t.legal_basis.filter(b => b.role === "named"), how = t.legal_basis.filter(b => HOW.includes(b.role));
     return el("li", {}, el("strong", {}, link("service-type/" + enc(t.id), t.label)), " ", typesByAi([t]), " ", link("service-type/" + enc(t.id), "Les lovteksten"),
       el("div", {}, el("strong", {}, "Hva: "), t.label + (t.recipients ? ", for " + t.recipients.charAt(0).toLowerCase() + t.recipients.slice(1) + "." : ". Hvem den gjelder, er ikke skrevet ned.")),
-      el("div", {}, el("strong", {}, "Hvorfor: "), why.length ? basisLinks(why) : "prosjektet har ikke lest ut en paragraf som gir retten eller plikten."),
+      el("div", {}, el("strong", {}, "Hvorfor: "), why.length ? basisLinks(why) : "vi har ikke funnet en paragraf som gir retten eller plikten."),
       how.length ? el("div", {}, el("strong", {}, "Hvordan: "), basisLinks(how)) : null); };
   const groups = [...(areas ? areas.data : []).map(a => ({ area: a, label: a.label, types: mine.filter(t => t.service_area_id === a.id) })),
-    { area: null, label: "Andre tjenester", types: mine.filter(t => !t.service_area_id || !(areas && areas.data.some(a => a.id === t.service_area_id))) }].filter(g => g.types.length)
+    ...inFields(mine.filter(t => !t.service_area_id || !(areas && areas.data.some(a => a.id === t.service_area_id)))).map(([field, rows]) => ({ area: null, label: areas && areas.data.some(a => a.label === field) ? field + ", andre tjenester" : field, types: rows }))].filter(g => g.types.length)
     .map(g => { const rows = g.types.map(t => ({ t: { ...t, area_label: g.area ? g.area.label : "" }, node: item(t) })), figure = el("span", {});
       return { rows, figure, box: el("details", { class: "servicegroup" }, el("summary", {}, g.label + " (", figure, ")"),
         g.area && !g.area.cost_lines.length ? el("p", { class: "soft" }, "Prosjektet har ingen regnskapstall for dette området.") : null, el("ul", { class: "list" }, rows.map(r => r.node))) }; });
@@ -292,8 +297,9 @@ async function kommuneView(asked) {
   const windowPick = el("select", { id: "endringer-vindu" }, WINDOWS.map(w => el("option", { value: w[0] }, w[1])));
   const touchedFigure = el("div", { class: "figure" }), touchedSub = el("div", { class: "sub" }), touchedTab = changed ? jump("k-endringer", "") : null, changedBody = el("div", {});
   const touched = changed ? changed.data.length : null;
-  const changedItem = r => el("li", {}, link("section/" + enc(r.section_id), docName(r.title, r.short_title) + " " + sectionName(r.number)),
+  const changedItem = r => el("li", {}, link("section/" + enc(r.section_id), docName(r.title, r.short_title) + " " + sectionNameWithTitle(r.number, r.section_title)),
     el("span", { class: "tag", style: "margin-left:8px" }, r.in_force ? "siste endring i loven, fra " + day(r.in_force) : "siste endring i loven, uten dato i dataene"),
+    notBegun(r.applies_from) ? el("span", { class: "tag", style: "margin-left:8px" }, "paragrafen: trer i kraft " + day(r.applies_from)) : null,
     el("div", { class: "soft" }, number(r.service_types) + (r.service_types === 1 ? " tjeneste" : " tjenester") + " bygger på paragrafen. ", el("span", { class: "not-in-note" }, link("lab/" + enc(r.section_id), "Se hva som er koblet til den"))),
     el("div", { class: "soft", "data-vedtak": r.section_id + " " + (r.act_id || "") }));
   // Stortinget's decision behind each change (issue #409): the section's own history names the act and where it came from.
@@ -328,7 +334,7 @@ async function kommuneView(asked) {
   drawAreas();
   drawChanged();
   const services = el("section", { class: "group", id: "k-tjenester", tabindex: "-1" }, el("h2", { class: "small" }, "Tjenestene og paragrafene bak dem"),
-      el("p", {}, number(mine.length) + " tjenester prosjektet har funnet i lovene. Listen er skrevet av KI" + (aiWrote(mine) ? " (" + aiWrote(mine) + ")" : "") + " ut fra lovteksten. Ingen som kjenner fagfeltet, har validert den, og den er ikke fullstendig. Rollen ved hver paragraf er prosjektets lesning."),
+      el("p", {}, number(mine.length) + " tjenester med paragrafer i lov eller forskrift. Listen er skrevet av KI" + (aiWrote(mine) ? " (" + aiWrote(mine) + ")" : "") + ". Ingen som kjenner fagfeltet, har validert den, og den er ikke fullstendig. Det som står i parentes ved hver paragraf, er KI-ens vurdering. ", link("service-types", "Se også tjenester uten paragraf")),
       el("p", { class: "finn" }, el("label", { for: "tjeneste-finn" }, "Finn en tjeneste eller en paragraf"), find), findSays, findNone,
       groups.map(g => g.box),
       el("details", { class: "servicegroup" }, el("summary", {}, "Slik er listen laget"),
@@ -353,21 +359,25 @@ async function kommuneView(asked) {
       el("p", { class: "soft" }, "Alt samlet for ett tjenesteområde får du ved å velge et av lovtallene i tabellen over.")) : null;
     const ahead = aheadOf(whole ? whole.data : null, chosen.name, withFigures, own), economy = whole ? economyOf(whole.data, chosen.name) : null, robek = whole ? robekPart(whole.data, chosen.name) : null, houses = whole ? buildingsOf(whole.data, chosen.name) : null, state = whole ? statePart(whole.data, chosen.name) : null;
     const folded = el("details", { class: "servicegroup not-in-note", id: "k-alle-tjenester" }, el("summary", {}, "Alle tjenestene og paragrafene bak (" + number(mine.length) + ")"), services);
-    const said = whole && whole.data.brief ? brief.draw(whole.data.brief, chosen.name, null, d => workbench.way(chosen.code, d), sheetsOf(sheets, chosen.code)) : null;
-    const onTheWay = coming.onKommune(comingBody);
-    const alike = side ? sameFuture(side, chosen) : null, ready = whole ? preparednessOf(whole.data.outlook, chosen.name) : null, climate = whole ? climateOf(whole.data.outlook, chosen.name, whole.provenance) : null, health = whole ? healthOf(whole.data.outlook, chosen.name) : null;
+    const said = whole && whole.data.brief ? brief.draw(whole.data.brief, chosen.name, null, d => workbenchWays.way(chosen.code, d), sheetsOf(sheets, chosen.code)) : null;
+    const onTheWay = coming.onKommune(comingBody), meetings = whole ? politicalMeetings(chosen.name, whole.data.meetings, whole.data.own_sources) : null;
+    const alike = side ? sameFuture(side, chosen) : null, ready = whole ? preparednessOf(whole.data.outlook, chosen.name) : null, hazard = whole ? hazardOf(whole.data.outlook, chosen.name, chosen.code) : null, climate = whole ? climateOf(whole.data.outlook, chosen.name, whole.provenance) : null, health = whole ? healthOf(whole.data.outlook, chosen.name) : null;
     const jumps = el("p", { class: "tabs row" },
-      whole ? el("a", { class: "open", href: "#" + workbench.address(chosen.code) }, "Lag en sak") : null,
-      el("a", { class: "open", href: "#farekart/" + enc(chosen.code) }, "Skoler og sykehjem i faresoner"),
+      whole ? el("a", { class: "open", href: "#" + workbenchWays.address(chosen.code) }, "Lag en sak") : null,
+      el("a", { class: "open", href: "#farekart/" + enc(chosen.code) }, "Farekart"),
       whole ? jump("k-varsel", "Vær oppmerksom på") : null,
-      robek ? jump("k-robek", "ROBEK") : null,
+      robek && robek.id ? jump("k-robek", whole.data.robek.listed ? "ROBEK" : "Merforbruk") : null,
       state ? jump("k-stat", "Pengene fra staten") : null,
       economy ? jump("k-okonomi", "Økonomi") : null,
       ready ? jump("k-beredskap", "Beredskap") : null,
+      hazard ? jump("k-naturfare", "Naturfare") : null,
       climate ? jump("k-klima", "Klima") : null,
       health ? jump("k-folkehelse", "Folkehelse") : null,
       onTheWay ? jump("k-kommende", "På vei") : null,
+      meetings ? jump("k-moter", "Møter") : null,
       jump("k-omrader", "Tjenesteområder"),
+      whole ? link("kommune-lokalt/" + enc(chosen.code), "Skjemaer og forskrifter") : null,
+      link("produksjon/" + enc(chosen.code), "Hva det koster å drive tjenestene"),
       houses ? jump("k-bygg", "Bygg") : null,
       alike ? jump("k-samme", "Samme framtid") : null,
       heardTab,
@@ -375,7 +385,7 @@ async function kommuneView(asked) {
       overview ? jump("k-krav", "Krav") : null,
       jump("ta-med", "Ta med videre"));
     const picture = whole ? el("div", { class: "outlook" }) : null;   // drawn when it stands on the page, since the pictures take their size from it
-    show(trailBar(), el("div", { class: "kommunehode" }, el("div", {}, el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast")), lens() === "kommuneleder" ? el("p", { class: "overline" }, "Kommuneleder" + (home && !other ? " · din kommune" : "")) : null,
+    show(trailBar(), el("div", { class: "kommunehode" }, el("div", {}, el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast")), lens() === "kommuneleder" ? el("p", { class: "overline" }, "Kommunalledelse" + (home && !other ? " · din kommune" : "")) : null,
         el("h1", { class: "small" }, chosen.name)), panel),
       other ? el("p", { class: "note not-in-note" }, "Du ser på " + chosen.name + ". Din kommune er " + home.name + ". ", link("kommune/" + enc(home.code), "Gå til " + home.name), " ", mineNow) : !home ? el("p", { class: "not-in-note" }, mineNow) : null,
       foundHere || saved ? el("p", { role: "status", class: "not-in-note" }, foundHere ? "Du ser ut til å være i " + chosen.name + ". Feil kommune? Velg «Bytt kommune». " : null, saved ? chosen.name + " er lagret som din kommune i denne nettleseren." : null) : null,
@@ -383,9 +393,11 @@ async function kommuneView(asked) {
       decisionsFor(sheets, chosen.code, !!said),
       picture || jumps,
       ready,
+      hazard,
       climate,
       health,
       onTheWay,
+      meetings,
       areaTable,
       houses,
       alike,
@@ -394,6 +406,7 @@ async function kommuneView(asked) {
       changes,
       overview,
       folded,
+      whole ? ownSources(chosen.name, whole.data.own_sources, chosen.code) : null,
       notKnown(chosen.name, !!said),
       caveats(types));
     if (picture) outlook.draw(picture, { whole: whole.data, lines: withFigures.flatMap(a => own[a.id] || []), name: chosen.name, code: chosen.code, robek, state, economy, jumps });
@@ -403,8 +416,8 @@ async function kommuneView(asked) {
   const title = el("h1", { class: "small" }, "Hva må en kommune levere, hvordan og hvorfor?");
   const what = el("p", {}, "Et oppslag til budsjett, økonomiplan og saksframlegg. Det erstatter ikke kommunens egne systemer eller en juridisk vurdering.");
   show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), notReviewed()),
-    lens() === "kommuneleder" ? el("section", { class: "workspace", "aria-label": "Arbeidsflate for kommuneleder" }, el("span", { class: "mark not-in-note", "aria-hidden": "true" }, "K"),
-      el("div", {}, el("p", { class: "overline" }, "Kommuneleder · arbeidsflate"), title, what)) : [title, what],
+    lens() === "kommuneleder" ? el("section", { class: "workspace", "aria-label": "Arbeidsflate for Kommunalledelse" }, el("span", { class: "mark not-in-note", "aria-hidden": "true" }, roleIcon("kommuneleder")),
+      el("div", {}, el("p", { class: "overline" }, "Kommunalledelse · arbeidsflate"), title, what)) : [title, what],
     kommuner.length ? picker : null,
     el("ul", { class: "stats", "aria-label": "Nøkkeltall" },
       tile("Tjenester knyttet til lovene", number(mine.length), "utkast, ikke validert"),
@@ -414,6 +427,7 @@ async function kommuneView(asked) {
     el("p", { class: "tabs" }, heardTab, accounts ? jump("k-regnskap", "Regnskap") : null, jump("k-tjenester", "Tjenester (" + number(mine.length) + ")"), touchedTab, duties ? jump("k-plikter", "Plikter (" + number(duties.page.candidates) + ")") : null),
     heard && heard.section,
     accounts,
+    el("p", {}, link("produksjon/alle", "Se hva det koster å drive tjenestene, uten det som betales ut")),
     services,
     changes,
     duties ? el("section", { class: "group", id: "k-plikter", tabindex: "-1" }, el("h2", { class: "small" }, "Plikter utenom tjenestene"),

@@ -203,13 +203,13 @@ PAGE = [page_point("1.1", doubts=[page_doubt()]), page_point("1.2", basis=[], re
 def test_the_page_opens_with_the_summary_and_names_whose_words_each_thing_is():
     node = render("checklistNode", {"__args": [{"points": PAGE}, SERVICE]})
     said = text(node)
-    assert "(DiBK) har 2 punkter" in said and "Lillestrøm kommune (1)" in said and "2 av de 3 punktene oppgir en hjemmel" in said
+    assert "(DiBK) har 2 punkter" in said and "Listene har også 1 punkt fra Lillestrøm kommune." in said and "2 av de 3 punktene oppgir en hjemmel" in said
     assert said.index("KI stiller spørsmål ved 1 hjemmel") < said.index("Hjemler KI stiller spørsmål ved (1)") < said.index("Alle sjekkpunktene (3)")
     [box] = [s for s in find(node, "section") if s["attrs"].get("class") == "ki"]
     words = text(box)
     assert "Analyse fra KI" in words and "Prøvemodell 1, 21.12.2026" in words and "Ikke validert" in words and "Prøvemodell to 2" in words
     assert "Punktet og hjemmelen er skrevet av DiBK. Hjemmelen er: prøvl. § 1." in words and "KI mener: Paragrafen handler om formålet." in words and "Står i loven: «Loven skal prøves» § 1 Formål i Prøveloven." in words and "KI foreslår: § 2 Virkeområde i Prøveloven." in words
-    assert [a["attrs"]["href"] for a in find(box, "a")] == ["#section/" + quote(S1, safe=""), "#section/" + quote(S2, safe=""), "#feedback"]
+    assert [a["attrs"]["href"] for a in find(box, "a")] == ["https://lovdata.no/lov/x/§1", "#section/" + quote(S1, safe=""), "#section/" + quote(S2, safe=""), "#feedback"]
     assert "feil hos DiBK" not in said and "Sjekklistene gjelder søknaden som kommer" not in said
     folds = [d for d in find(node, "details") if d["attrs"].get("class") == "lawtext"]
     assert [text(find(d, "summary")[0]) for d in folds] == ["Generelt (2)", "Tomten (1)"]
@@ -266,16 +266,42 @@ def test_a_sections_page_marks_the_tie_and_shows_only_the_doubts_about_that_sect
 
 def test_the_plain_page_of_the_service_has_the_points_and_the_doubts_with_their_marks(tmp_path: Path, monkeypatch):
     words = words_of(built(tmp_path / "first"), S1).split(".")[0]
-    build = built(tmp_path / "second", doubts=[doubt(quote=words)])
+    linked = [{**x, "basis": [{**b, "link": "https://dibk.no/byggeregler/sak/2/6/6-4/"} if (x["id"], n) == ("1.1", 0) else b for n, b in enumerate(x["basis"])]} for x in POINTS]
+    build = built(tmp_path / "second", points=linked, lines=[{**READINGS[0], "links": [None, "https://dibk.no/byggeregler/sak/2/6/6-4/"]}, *READINGS[1:]], doubts=[doubt(quote=words)])
     monkeypatch.setattr(plainpages, "CHECKLIST_SERVICES", (TYPE,))
     export(load(build.write(tmp_path / "builds"), tmp_path / "served"), tmp_path / "dist", None, "https://portal.example")
     page = (tmp_path / "dist/les/tjeneste/proving.html").read_text("utf-8")
     checks = page[page.index("<h2>Sjekklister for byggesak</h2>"):]
     assert "Hjemler KI stiller spørsmål ved" in checks and f"Analyse fra KI (Prøvemodell 1, 21.12.2026). {plainpages.DRAFT}" in checks
     assert words in checks and "KI har ikke funnet et sted som passer bedre." in checks
+    assert "Punktet og hjemmelen er skrevet av DiBK, sist oppdatert " in checks and checks.count("Sist oppdatert ") >= 2 and 'Hjemmel: <a href="https://dibk.no/byggeregler/sak/2/6/6-4/"' in checks and "Lenken der går til SAK10 § 6-4." in checks
     assert "1.2 Er punkt 1.2 i orden?" in checks and "(punkt fra Lillestrøm kommune)" in checks and "DiBK, sjekklister for byggesak" in checks
     others = [p for p in (tmp_path / "dist/les/tjeneste").glob("*.html") if p.name != "proving.html"]
     assert others and all("Sjekklister for byggesak" not in p.read_text("utf-8") for p in others)
+
+
+SAK, TEK, PBL = "https://dibk.no/byggeregler/sak/2/6/6-4/", "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/9/9-6/", "https://lovdata.no/lov/2008-06-27-71/§18-1"
+LINKED = [("pbl. § 6-4 første ledd bokstav h", SAK, "SAK10 § 6-4"), ("jf. pbl. § 6-4 første ledd bokstav g", PBL, "pbl. § 18-1"), ("og TEK17 § 6-4 første ledd", SAK, "SAK10 § 6-4"), ("SAK10 § 6-4", SAK, None),
+          ("SAK10 § 6-4", SAK.replace("byggeregler", "regelverk").rstrip("/") + "#panel3b", None), ("jf. § TEK17 9-6 første ledd", TEK, None), ("pbl. § 18.1", PBL, None), ("§ 18-1 tredje ledd", PBL.replace("§", "%C2%A7"), None),
+          ("pbl. § 18-10", PBL, "pbl. § 18-1"), ("Kommuneplanen", "https://www.lillestrom.kommune.no/plan.pdf", None), ("pbl. § 6-4", None, None)]
+
+
+@needs_node
+@pytest.mark.parametrize(("words", "link", "goes_to"), LINKED)
+def test_a_link_that_goes_to_another_place_than_the_words_name_is_told_beside_them(words: str, link: str | None, goes_to: str | None):
+    """Issue #717: DiBK writes "pbl. § 6-4" and links to SAK10 § 6-4. It is DiBK's own link, and it is fair to show it."""
+    basis = {"as_written": words, "link": link, "categories": ["ET"], "updated": "2019-01-01"}
+    assert plainpages.linked_place(basis) == goes_to
+    box = text(render("checklistNode", {"__args": [{"points": [page_point("1.1", basis=[basis], doubts=[page_doubt(basis_as_written=words)])]}, SERVICE]}))
+    assert (f"Hjemmelen er: {words}. Lenken der går til {goes_to}." in box) if goes_to else (f"Hjemmelen er: {words}." in box and "Lenken der" not in box)
+
+
+@needs_node
+def test_two_places_that_are_not_there_are_told_in_the_plural_and_other_owners_after_the_number():
+    lost, two = page_reading(state="not_in_build", section_id=None), "KOSTRA (Statistisk sentralbyrå)"
+    said = [text(render("checklistNode", {"__args": [{"points": [page_point("1.1", readings=[lost] * n), *(page_point(f"2.{i}", owner="1", owner_name=two) for i in range(2)), page_point("3.1", owner="2", owner_name="Prøveby")]}, SERVICE]})) for n in (1, 2)]
+    assert "1 sted de viser til, finnes ikke eller er tomt i teksten vi har." in said[0] and "2 steder de viser til, finnes ikke eller er tomme i teksten vi har." in said[1]
+    assert f"Listene har også 2 punkter fra {two} og 1 fra Prøveby." in said[0]
 
 
 def test_the_two_services_are_the_same_on_the_portal_and_on_the_plain_pages():

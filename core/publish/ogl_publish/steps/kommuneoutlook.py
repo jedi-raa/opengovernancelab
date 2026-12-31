@@ -1,4 +1,4 @@
-"""What a kommune should see coming, per kommune, from open sources: its preparedness and the climate it is to plan for (issue #636), and how its people are doing (issue #676).
+"""What a kommune should see coming, per kommune, from open sources: its preparedness, the natural hazards and the climate it is to plan for (issue #636), and how its people are doing (issue #676).
 
 The input is one file per source from ``python -m kommune_outlook``: what was measured, one row per kommune, and the sentences of
 law or of the publisher's advice that bear on a measure. ``basis`` says how a figure came to be known, and the page says it in words.
@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from collections import Counter, defaultdict
 from collections.abc import Mapping
 from pathlib import Path
@@ -26,10 +27,15 @@ from ..tables import Column, Table
 
 INPUT = "kommune_outlook_"   # and the name of the source: kommune_outlook_dsb
 # The connector's name for a source, and the name the pages know it by (SOURCE_PAGES in core.js and plainpages.py).
-SOURCES = {"dsb": "dsb-kommuneundersokelsen", "climate": "klimaservicesenter", "folkehelse": "folkehelsestatistikk"}
+SOURCES = {"dsb": "dsb-kommuneundersokelsen", "climate": "klimaservicesenter", "hazard": "nve-ssb-naturfare", "folkehelse": "folkehelsestatistikk"}
 COVERS = "the measures, the rows and the licence; not when they were fetched"
 BASES = ("self_reported", "survey", "registered", "modelled", "warnings")
 FEWEST_KOMMUNER = 300   # fewer, and the measure must say why
+
+
+def _words(text: str | None) -> str:
+    """One kind of space, and none before a comma or a full stop: Lovdata's text has one there after a link."""
+    return re.sub(r" (?=[,.;])", "", " ".join((text or "").split()))
 
 
 def document(path: str | Path) -> dict[str, Any]:
@@ -103,7 +109,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
                 row = {"measure_id": m["id"], "ordinal": len(ties), "kind": tie["kind"], "quote": tie["quote"], "document_id": None, "section_id": None, "section_number": None,
                        "url": tie["url"], "answers": tie["answers"], "link_class": "curated", "review_status": "unreviewed"}
                 if tie["kind"] == "law":
-                    found = [s for s in sections[_document_id(tie["document"]), tie["section"]] if " ".join(tie["quote"].split()) in " ".join((s["text"] or "").split())]
+                    found = [s for s in sections[_document_id(tie["document"]), tie["section"]] if _words(tie["quote"]) in _words(s["text"])]
                     if len(found) != 1:
                         gone.append(f"{m['id']}: {tie['document']} § {tie['section']}")
                         continue

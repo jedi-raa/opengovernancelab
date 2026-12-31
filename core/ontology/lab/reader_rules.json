@@ -66,7 +66,13 @@
     },
     {
      "method_version": 3,
-     "rules": "e9cdbe4958fef56d501e71152a7f490f6e15e54e1620886d448a6d4f2c3c063f"
+     "rules": "e9cdbe4958fef56d501e71152a7f490f6e15e54e1620886d448a6d4f2c3c063f",
+     "same_answers": [
+      {
+       "rules": "cc3e1afa7a89bd60c6502da0a3eab90a82500a516069aa5bbd9a6f39f17f6b7e",
+       "checked": "#970 reads a section number in a link without the full stop after it. All 1,786 HJEMMEL_IN_TEXT links and the nodes they go to are equal before and after, on the law graph from the packs of 27 Dec 2026 (e5a05ff4 23db1c71)."
+      }
+     ]
     }
    ]
   },
@@ -162,6 +168,20 @@
       {
        "rules": "2167c3ae185a70546a16bc41b3a22f418e1876b93e185dd0e6667297791740be",
        "checked": "Issue #384 lets the words of a citation go on past a letter after a space ('§ 14 a', '§ 2 A-1'); where the reading stops is untouched. Every passage of the release publisher-documents as it stood on 25 Dec 2026 (7,102 records of Udir, Nav, Bufdir, the courts, Stortinget's recommendations and the bills' remarks) was tied against the pinned packs (2668bc57, 621e94d7) with the reader on main and with this one, without the publishers' own names: 14,994 of 14,994 rows are equal in every column but cited_as, and the counts of places not tied are equal. In 17 rows cited_as now has the letter, as in 'arbeidsmiljøloven § 2 A-1'."
+      }
+     ]
+    },
+    {
+     "method_version": 4,
+     "rules": "6a04e58d491d5eed4917e60ef3a7ba8fbf466f7571dfd1a4a3b79d1afe8f7f7e"
+    },
+    {
+     "method_version": 5,
+     "rules": "da613c65c8d94c91cc6dd6b2373ceeeb2b68bdc8785803978ef174339fac7144",
+     "same_answers": [
+      {
+       "rules": "1300d76e3946b0f886668f8d6a1796d9d946f456cccc0d63e16b9d7761601412",
+       "checked": "Issue #325: Sources.mentions gained an option, qualifiers, that is False unless the model-text gate asks; with it False no qualifier is read, the names and documents are those of before, and Mention gets one more field with an empty default. tests/test_citedin.py and the rest of pytest pass unchanged."
       }
      ]
     }

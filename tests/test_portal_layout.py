@@ -153,3 +153,30 @@ def test_a_page_without_its_picture_keeps_its_lists_and_says_nothing_of_a_pictur
     assert (graphs(phone), phone["pointing"]) == ([False], 0)
     assert (graphs(office), office["pointing"]) == ([True], 1)
     assert phone["lists"] == office["lists"] > 0
+
+
+def test_the_longest_tag_of_a_section_page_breaks_and_does_not_widen_a_phone(tmp_path):
+    """"Type: …, styrer: …" was one unbroken tag, so a section page was up to 107 px wider than a phone (issue #792).
+
+    The build of the other tests has no duty with a type, so the tags stand here as `dutyItem` nests them, with the portal's own words and style."""
+    source = ROOT / "site" / "portal" / "src"
+    lists = (source / "lists.js").read_text("utf-8")
+    words = {name: re.findall(r'\w+: "([^"]*)"', re.search(rf"^const {name} = (\{{.*?\}});", lists, re.M).group(1)) for name in ("DUTY_KINDS", "CHAIN_LEVELS")}
+    longest = f"Type: {max(words['DUTY_KINDS'], key=len)}, styrer: {max(words['CHAIN_LEVELS'], key=len)}"
+    page = (f'<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>{(source / "styles.css").read_text("utf-8")}</style>'
+            f'<main class="wrap"><ul class="list"><li><ul><li class="soft">«Kommunen skal.»<div><span class="tag" id="long">{longest}</span></div>'
+            f'<div><span class="tag" id="short">Type: ikke plassert</span></div></li></ul></li></ul></main>')
+    (tmp_path / "tags.html").write_text(
+        f"""<!doctype html><meta charset="utf-8"><pre id="measured"></pre><script>(async () => {{ const rows = [];
+        for (const width of [320, 375]) {{ const f = document.createElement("iframe"); f.style.width = width + "px";
+          await new Promise(done => {{ f.onload = done; f.srcdoc = {json.dumps(page).replace("</", "<" + chr(92) + "/")}; document.body.append(f); }});
+          const d = f.contentDocument, height = id => d.getElementById(id).offsetHeight;
+          rows.push({{ width, sideways: d.documentElement.scrollWidth - d.documentElement.clientWidth, long: height("long"), short: height("short") }}); }}
+        document.getElementById("measured").textContent = JSON.stringify(rows); }})();</script>""", "utf-8")
+    done = subprocess.run([CHROME, "--headless", "--no-sandbox", "--disable-gpu", f"--user-data-dir={tmp_path / 'profile'}", "--virtual-time-budget=10000",
+                           "--dump-dom", (tmp_path / "tags.html").as_uri()], capture_output=True, text=True, timeout=60)
+    found = re.search(r'<pre id="measured">(\[.*?\])</pre>', done.stdout, re.S)
+    assert found, done.stderr[-2000:]
+    rows = json.loads(html.unescape(found.group(1)))
+    assert [row["sideways"] for row in rows] == [0, 0], rows
+    assert all(row["long"] > row["short"] for row in rows), rows   # the long one is on two lines, the short one on one

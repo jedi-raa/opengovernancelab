@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import subprocess
 from pathlib import Path
 
 import pytest
@@ -14,6 +13,7 @@ from ogl_publish.export import export
 from ogl_publish.ministry import LINES
 from ogl_publish.steps import groups as step
 from ogl_publish.store import load
+from node_script import run_node
 from test_accessibility_check import NODE
 from test_kommune_brief import with_briefs
 from test_portal_reader import run_reader
@@ -98,21 +98,18 @@ def test_the_ties_in_the_repository_are_whole_and_each_stands_once():
 
 
 @needs_node
-def test_a_bubble_is_split_by_duties_and_the_groups_stand_on_each_side():
-    found = {"list": [{"of": "people", "name": "Elever", "short": "Elever", "counts": [{"value": 600000}]}, {"of": "people", "name": "Ansatte", "short": "Ansatte", "counts": []},
-                      {"of": "organisations", "name": "Kommuner", "short": "Kommuner", "counts": [{"value": 357}]}, {"of": "organisations", "name": "Ingen", "short": "Ingen", "counts": []}],
-             "ties": [[0, 0, 0, "s", "1", "a"], [0, 0, 1, "s", "1", "b"], [0, 1, 1, None, None, "c"], [1, 0, 0, "s", "1", "d"], [2, 0, 0, "s", "1", "e"]]}
-    code = JS + f"""pyramidGroups.read({json.dumps(found)}, [{{id: "l", t: "law"}}, {{id: "t", t: "service"}}]);
-      const at = pyramidGroups.layout({{ W: 1000, small: false, outline: [[[500, 0], [200, 600], [800, 600], [500, 0]]], from: 50, to: 550 }});
-      console.log(JSON.stringify(at.map(p => ({{ short: p.g.short, part: p.g.part, x: p.x, r: p.r, left: p.left }}))));"""
-    at = {p["short"]: p for p in json.loads(subprocess.run([NODE, "-e", code], capture_output=True, text=True, check=True).stdout)}
-    assert set(at) == {"Elever", "Ansatte", "Kommuner"}   # a group nothing is tied to has no bubble
-    assert at["Elever"]["part"] == pytest.approx(1 / 3) and at["Kommuner"]["part"] == 1
-    assert at["Elever"]["left"] and at["Elever"]["x"] < 500 < at["Kommuner"]["x"] and at["Elever"]["r"] > at["Kommuner"]["r"]
+def test_a_law_says_whom_it_is_about_in_words_and_with_the_mark():
+    found = {"list": [{"name": "Elever"}, {"name": "Kommuner"}], "marks": ["Lest av KI. Ikke validert."], "ties": [[0, 0, 1, "s", "1", "Elever har rett"], [1, 0, 0, "s", "2", "Kommunen skal"]]}
+    code = JS + f"""const el = (tag, more, ...kids) => kids.flat(9).filter(k => k != null).join(""), enc = String, sectionLabel = n => "§ " + n, notReviewed = () => "Ikke validert";
+      const nodes = [{{ id: "l", t: "law", i: 0 }}, {{ id: "m", t: "law", i: 1 }}]; pyramidGroups.read({json.dumps(found)}, nodes);
+      console.log(JSON.stringify([pyramidGroups.who(nodes[0]), pyramidGroups.who(nodes[1])])); pyramidGroups.read(null, nodes); console.log(JSON.stringify(pyramidGroups.who(nodes[0])));"""
+    said, none = map(json.loads, run_node(code, check=True).stdout.splitlines())
+    assert "Elever: får en rett, en tjeneste eller penger." in said[0] and "Kommuner: får plikter eller grenser." in said[0]
+    assert "Lest av KI. Ikke validert." in said[0] and "Listen er ikke komplett." in said[0] and said[1] is None and none is None
 
 
-def test_the_page_says_that_ai_read_it_and_what_the_bubbles_do_not_say():
-    assert "data.marks.join" in JS and "notReviewed()" in JS and "Listene er ikke komplette." in JS and "Den kan gjelde noen likevel." in JS
-    assert "Vi har ikke noe tall på hvor mange de er." in JS and "striped" in JS   # the two do not rest on colour alone
-    assert "De sier ikke hvor viktig gruppen er, eller hvor mye pliktene eller rettene betyr for den." in JS
-    assert "xp-pgroups" in PYRAMID and "data-pg" in JS
+def test_the_groups_are_not_drawn_and_have_no_button():
+    """The owner on 27 December 2026: "remove grupper, its redundant now". What a law says of a group stays in the law's own text."""
+    page = "".join((ROOT / "site/portal/src" / name).read_text("utf-8") for name in ("explore.js", "twin_links.js")) + PYRAMID
+    assert "Grupper" not in page and "xp-pgroups" not in page and "data-pg" not in page + JS and "gruppe:" not in page
+    assert "pyramidGroups.who(n)" in PYRAMID and "striped" in JS   # duty and right do not rest on colour alone

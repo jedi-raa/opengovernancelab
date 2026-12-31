@@ -16,6 +16,8 @@ import pytest
 
 from ogl_publish.portal import join
 
+from portal_no_build import NO_BUILD, READER
+
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "site" / "portal" / "src"
 CHROME = next(filter(None, map(shutil.which, ("google-chrome", "chromium", "chromium-browser", "chrome"))), None)
@@ -29,7 +31,7 @@ def pressed(tmp_path_factory) -> dict:
             pytest.fail("Chrome or Chromium is needed to press the table")
         pytest.skip("Chrome or Chromium is needed to press the table")
     tmp = tmp_path_factory.mktemp("table")
-    (tmp / "index.html").write_text(join(SRC).replace('<script src="reader.js"></script>', ""), "utf-8")
+    (tmp / "index.html").write_text(join(SRC).replace(READER, NO_BUILD), "utf-8")
     shutil.copy(ROOT / "tests" / "portal_table_run.html", tmp / "run.html")
     done = subprocess.run([CHROME, "--headless", "--no-sandbox", "--disable-gpu", "--no-proxy-server", "--allow-file-access-from-files", f"--user-data-dir={tmp / 'profile'}",
                            "--virtual-time-budget=20000", "--dump-dom", (tmp / "run.html").as_uri()], capture_output=True, text=True, timeout=120)
@@ -81,6 +83,10 @@ LINKS = [
     {"form_id": "f1", "title_as_written": "Lov om noe som er avløst", "reference_as_written": None, "in_build": 0, "to_document_id": "law:1985-06-21-78", "target_status": "not_in_current_pack"},
     {"form_id": "f1", "title_as_written": None, "reference_as_written": "se rundskriv", "in_build": 0, "to_document_id": None, "target_status": "unresolved"},
     {"form_id": "f1", "title_as_written": "Luftfartsloven", "reference_as_written": "LOV-1993-06-11", "in_build": 0, "to_document_id": "law:1993-06-11-0", "target_status": "not_in_current_pack"},   # the link has a date and no number
+    # Form 17ZE: the register writes matloven with the code of personopplysningsloven (issue #1013).
+    {"form_id": "f2", "title_as_written": "Lov om matproduksjon og mattrygghet mv. (matloven)", "reference_as_written": "§§ 6 og 23", "in_build": 1, "to_id": "section:2018-06-15-38:kapittel-6-paragraf-4",
+     "to_document_id": "law:2018-06-15-38", "to_document_title": "Lov om behandling av personopplysninger (personopplysningsloven)", "to_document_short_title": "Personopplysningsloven",
+     "target_status": "current", "title_names_another_document": True},
 ]
 
 
@@ -90,12 +96,35 @@ def test_what_a_form_states_is_named_once_and_split_on_whether_it_is_in_the_data
     stand_in = ("const document = { getElementById: () => ({ addEventListener() {}, append() {}, children: [], setAttribute() {} }), createElement: () => ({ setAttribute() {}, append() {}, addEventListener() {} }),"
                 " createTextNode: t => t, querySelector: () => null, documentElement: { dataset: {} } }; const window = {}; const location = { hash: '' }; const localStorage = { getItem: () => null };\n")
     (tmp_path / "run.js").write_text(stand_in + script + f"\n;\nconst rows = formRows({json.dumps(FORMS)}, {json.dumps(LINKS)});\n"
-                                     "process.stdout.write(JSON.stringify(rows.map(r => ({ id: r.id, found: r.found, missing: r.missing, unsure: r.unsure, documents: [...r.documents].sort() }))));\n", "utf-8")
+                                     "process.stdout.write(JSON.stringify(rows.map(r => ({ id: r.id, found: r.found, missing: r.missing, unsure: r.unsure, clash: r.clash, documents: [...r.documents].sort() }))));\n", "utf-8")
     done = subprocess.run([NODE, str(tmp_path / "run.js")], capture_output=True, text=True, timeout=60)
     assert done.returncode == 0, done.stderr[-2000:]
     one, two = json.loads(done.stdout)
-    assert one == {"id": "f1", "found": "Skatteforvaltningsloven", "missing": "Lov om noe som er avløst, lov 21.6.1985 nr. 78", "unsure": "Luftfartsloven, lov 11.6.1993 uten nummer; se rundskriv (vi klarte ikke å lese henvisningen)", "documents": ["law:1985-06-21-78", "law:1993-06-11-0", "law:2016-05-27-14"]}
-    assert two == {"id": "f2", "found": "", "missing": "", "unsure": "", "documents": []}
+    assert one == {"id": "f1", "found": "Skatteforvaltningsloven", "missing": "Lov om noe som er avløst, lov 21.6.1985 nr. 78", "unsure": "Luftfartsloven, lov 11.6.1993 uten nummer; se rundskriv (vi klarte ikke å lese henvisningen)", "clash": "", "documents": ["law:1985-06-21-78", "law:1993-06-11-0", "law:2016-05-27-14"]}
+    assert two["found"] == "Lov om matproduksjon og mattrygghet mv. (matloven)" and two["missing"] == "" and two["documents"] == ["law:2018-06-15-38"]
+    assert two["clash"] == "Registeret skriver «Lov om matproduksjon og mattrygghet mv. (matloven)», men koden viser til Personopplysningsloven"
+
+
+@pytest.mark.skipif(NODE is None, reason="node is not installed")
+def test_the_page_of_the_role_counts_the_forms_to_look_at_as_the_workbench_does(tmp_path: Path):
+    """Issue #1030: a basis that could not be looked up counted on the workbench and not on the page of the role, so one agency had 46 forms on one and 47 on the other."""
+    roles, bench = (SRC / "roles.js").read_text("utf-8"), (SRC / "workbench_form.js").read_text("utf-8")
+    ready = roles[roles.index("skjemaeier: async get =>") + len("skjemaeier: "):roles.index("    // The register's own estimate")].rstrip().rstrip(",")
+    lacks = re.search(r"lacks = own\.filter\((\w+)\)", bench).group(1)
+    of = lambda form, **more: {"id": form, "title": form, "owner_name": "ETAT", "owner_organisation_number": "1", **more}  # noqa: E731
+    forms = [of("missing"), of("unsure"), of("clash"), of("found"), of("none"), of("other", owner_name="ANNEN", owner_organisation_number="2")]
+    links = [{**LINKS[2], "form_id": "missing"}, {**LINKS[3], "form_id": "unsure"}, {**LINKS[5], "form_id": "clash"}, {**LINKS[0], "form_id": "found"}, {**LINKS[0], "form_id": "other"}]
+    script = "\n;\n".join((SRC / part).read_text("utf-8") for part in ("core.js", "front.js", "lists.js", "storting.js"))
+    stand_in = ("const document = { getElementById: () => ({ addEventListener() {}, append() {}, children: [], setAttribute() {} }), createElement: () => ({ setAttribute() {}, append() {}, addEventListener() {} }),"
+                " createTextNode: t => t, querySelector: () => null, documentElement: { dataset: {} } }; const window = {}; const location = { hash: '' }; const localStorage = { getItem: () => null };\n")
+    (tmp_path / "run.js").write_text(stand_in + script + f"\n;\nconst FORMS = {json.dumps(forms)}, LINKS = {json.dumps(links)};\n"
+                                     "((el, row, several) => (" + ready + ")(async path => ({ data: { '/forms': FORMS, '/form-links': LINKS }[path] })))"
+                                     "((tag, at, ...of) => of.flat(9).join(' '), (to, name, under) => name + ': ' + under, (n, one, many) => n + ' ' + (n === 1 ? one : many))"
+                                     f".then(said => process.stdout.write(JSON.stringify([said.lead, said.more, formRows(FORMS, LINKS).filter({lacks}).map(r => r.id)])));\n", "utf-8")
+    done = subprocess.run([NODE, str(tmp_path / "run.js")], capture_output=True, text=True, timeout=60)
+    assert done.returncode == 0, done.stderr[-2000:]
+    lead, listed, bench_rows = json.loads(done.stdout)
+    assert lead.startswith("1 etat har skjemaer med en hjemmel vi ikke fant") and listed.endswith("ETAT: 3 skjemaer") and bench_rows == ["missing", "unsure", "clash"]
 
 
 def test_the_forms_view_never_says_a_basis_is_repealed_or_missing_in_law():

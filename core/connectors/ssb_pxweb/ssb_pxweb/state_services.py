@@ -80,13 +80,27 @@ def _asked(get, table: str, select: Mapping[str, Any]) -> tuple[str, dict[str, A
     return url, dataset
 
 
+def _selection(line: Mapping[str, Any]) -> dict[str, Any]:
+    variable, ages = line.get("ages", (None, {}))
+    return {**line["select"], **({variable: list(ages)} if variable else {}), "ContentsCode": [line["contents"]], "Tid": "top(41)" if line.get("quarters") else LAST_TEN}
+
+
+STAFF_SELECT = {"StatligEnhet": "*", "ContentsCode": list(STAFF_CONTENTS), "Tid": LAST_TEN}
+AGES_ASKED = (("registered", REGISTERED, {"Region": ["0"], "Kjonn": ["1", "2"], "Alder": "*", "ContentsCode": ["Personer1"], "Tid": "top(11)"}),
+              ("projected", PROJECTED, {"Kjonn": ["1", "2"], "Alder": "*", "InnvandrLandbakgr": ["00"], "Framskriv": list(ALTERNATIVES), "ContentsCode": ["Folkemengde"],
+                                        "Tid": list(PROJECTED_YEARS)}))
+
+
+def questions() -> list[tuple[str, dict[str, Any]]]:
+    return [*((line["table"], _selection(line)) for line in SERIES.values()), (STAFF_TABLE, STAFF_SELECT), *((table, select) for _, table, select in AGES_ASKED)]
+
+
 def series(retrieved_at: str, get=pxweb.ask, lines: Mapping[str, Mapping[str, Any]] = SERIES) -> list[dict[str, Any]]:
     """One record for each line and age group. A year SSB leaves without a figure is ``None`` with SSB's mark, never zero."""
     records = []
     for name, line in lines.items():
         variable, ages = line.get("ages", (None, {}))
-        select = {**line["select"], **({variable: list(ages)} if variable else {}), "ContentsCode": [line["contents"]], "Tid": "top(41)" if line.get("quarters") else LAST_TEN}
-        url, dataset = _asked(get, line["table"], select)
+        url, dataset = _asked(get, line["table"], _selection(line))
         label, marks = pxweb.labels(dataset, "ContentsCode").get(line["contents"], line["contents"]), pxweb.statuses(dataset)
         groups: dict[str | None, dict[str, Any]] = {}
         for position, (codes, value) in enumerate(pxweb.cells(dataset)):
@@ -109,7 +123,7 @@ def series(retrieved_at: str, get=pxweb.ask, lines: Mapping[str, Mapping[str, An
 
 def staff(retrieved_at: str, get=pxweb.ask) -> list[dict[str, Any]]:
     """The state in all and every ministry "med underliggende enheter", under the name SSB gives it."""
-    url, dataset = _asked(get, STAFF_TABLE, {"StatligEnhet": "*", "ContentsCode": list(STAFF_CONTENTS), "Tid": LAST_TEN})
+    url, dataset = _asked(get, STAFF_TABLE, STAFF_SELECT)
     names = pxweb.labels(dataset, "StatligEnhet")
     found: dict[str, dict[str, dict[str, Any]]] = {}
     for codes, value in pxweb.cells(dataset):
@@ -124,9 +138,7 @@ def staff(retrieved_at: str, get=pxweb.ask) -> list[dict[str, Any]]:
 def ages(retrieved_at: str, get=pxweb.ask) -> list[dict[str, Any]]:
     """The residents of every age: registered the last eleven years, and projected in the main, the low and the high alternative."""
     records = []
-    for status, table, select in (("registered", REGISTERED, {"Region": ["0"], "Kjonn": ["1", "2"], "Alder": "*", "ContentsCode": ["Personer1"], "Tid": "top(11)"}),
-                                  ("projected", PROJECTED, {"Kjonn": ["1", "2"], "Alder": "*", "InnvandrLandbakgr": ["00"], "Framskriv": list(ALTERNATIVES), "ContentsCode": ["Folkemengde"],
-                                                            "Tid": list(PROJECTED_YEARS)})):
+    for status, table, select in AGES_ASKED:
         url, dataset = _asked(get, table, select)
         found: dict[tuple[str, str], dict[str, int]] = {}
         for codes, value in pxweb.cells(dataset):

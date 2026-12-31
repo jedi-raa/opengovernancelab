@@ -31,24 +31,57 @@ function statedAct(l) {
   const words = actWords(l.to_document_id.replace(/^law:/, "lov/").replace(":", "/")), sure = / nr\. /.test(words);
   return { words: sure ? words : words + " uten nummer", sure };
 }
+// What an act says in its own words of a stated basis it repeals (issue #1014), as one sentence with the address of the words. Null where the
+// build has no such sentence: then nothing is said of a repeal. The day is the act's own, and is told only when the build knows it.
+// Some titles in Norsk Lovtidend end with a full stop, which is left out in the sentence; that of an abbreviation ("mv.") stays.
+function repealSaid(l) {
+  const r = l.repeal;
+  if (!r) return null;
+  const law = r.act_id.startsWith("law:"), href = r.act_id.replace(/^law:/, "lov/").replace(":", "/"), name = docName(r.act_title, r.act_short_title).replace(/(\p{L}{5})\.$/u, "$1"), act = name + " (" + actWords(href) + ")";
+  const place = r.section_id ? sectionHead(r.section_number) + " i " + act : act + " i Norsk Lovtidend", on = r.act_in_force_on;
+  return { law, day: r.section_id ? null : "Slik det sto i Norsk Lovtidend. " + (law ? "Loven" : "Forskriften") + " er fra " + day(href.split("/")[1].slice(0, 10)), text: place + " sier: «" + r.words + "»" + (/[.!?]$/.test(r.words) ? " " : ". ") + (on ? (law ? "Loven " : "Forskriften ") + (notBegun(on) ? "trer" : "trådte") + " i kraft " + day(on) + "." : "Vi vet ikke når opphevingen gjelder fra."),
+    title: r.section_id ? name + " " + sectionHead(r.section_number) : name + ", Norsk Lovtidend", url: (r.section_id ? r.lovdata_url : announcedAt(href)) || "https://lovdata.no/" + href };
+}
+// Why a stated basis is not in the data (issue #1273): the first cause the sources show, from a fixed list. The tag is short; the sentence
+// says what the sources show and no more. Nothing is guessed, and no cause says that the document is repealed.
+const CAUSE_TAGS = { no_rule_named: "ingen lov oppgitt", citation_not_read: "henvisningen kunne ikke leses", code_without_number: "koden mangler nummer",
+  code_says_law_and_a_regulation_has_this_number: "koden sier lov, nummeret er en forskrifts", an_act_says_it_repeals_it: "en annen regel sier at den oppheves",
+  amending_act: "endringslov", local_regulation: "lokal forskrift", announced_not_in_the_packs: "ikke blant gjeldende regler", unknown: "vi vet ikke hvorfor" };
+const causeWords = c => ({
+  no_rule_named: "Registeret oppgir verken kode eller adresse for loven eller forskriften.",
+  citation_not_read: "Registeret skriver en kode eller adresse som vi ikke klarer å lese som en lov eller forskrift hos Lovdata.",
+  code_without_number: "Koden har en dato, men ikke nummer. Flere lover eller forskrifter kan ha samme dato, så vi vet ikke hvilken registeret mener.",
+  code_says_law_and_a_regulation_has_this_number: "Koden sier lov, men ingen gjeldende lov har dette nummeret. En sentral forskrift har det" + (c.act_title ? ": «" + c.act_title + "»" : "") + ". Vi vet ikke hvilken av dem registeret mener.",
+  an_act_says_it_repeals_it: "En annen lov eller forskrift sier med egne ord at den opphever dokumentet. Et program fant setningen.",
+  amending_act: "Koden viser til en endringslov" + (c.act_title ? ", «" + c.act_title.replace(/\.$/, "") + "»" : "") + ". En endringslov endrer andre lover og står ikke selv blant gjeldende lover" + (c.changes && c.changes.length ? ". Ifølge Norsk Lovtidend endrer den " + c.changes.map(a => actWords(a.replace(/^law:/, "lov/"))).join(", ") : "") + ". Vi vet ikke hvilken lov registeret mener.",
+  local_regulation: "Forskriften er kunngjort i Norsk Lovtidend avd. II, der lokale forskrifter står. Den er ikke blant de sentrale forskriftene vi har teksten til.",
+  announced_not_in_the_packs: "Den er kunngjort i Norsk Lovtidend, men er ikke blant gjeldende lover og sentrale forskrifter. Kildene sier ikke hvorfor.",
+  unknown: "Dokumentet står ikke i noen av kildene vi leser. Norsk Lovtidend er lest fra 2001. Det betyr ikke at det er opphevet.",
+})[c.cause] || "";
 function basisItem(l) {
   const target = l.to_id
     ? link(l.to_kind === "section" ? "section/" + enc(l.to_id) : "document/" + enc(l.to_id), (l.to_kind === "section" && l.section_number ? sectionHead(l.section_number) + " " : "") + docName(l.to_document_title, l.to_document_short_title))
     : el("span", {}, l.title_as_written || l.to_document_id || "ukjent");
-  const status = l.target_status === "current" ? null
-    : l.target_status === "not_in_current_pack" && !statedAct(l).sure ? el("span", { class: "tag warn" }, "lenken mangler nummer") : l.target_status === "not_in_current_pack" ? el("span", { class: "tag warn" }, "ikke i datagrunnlaget") : el("span", { class: "tag warn" }, "hjemmelen kunne ikke leses");
+  const status = l.target_status === "current" ? null : l.not_found ? el("span", { class: "tag warn" }, CAUSE_TAGS[l.not_found.cause] || "ikke i dataene våre")
+    : l.target_status === "not_in_current_pack" && !statedAct(l).sure ? el("span", { class: "tag warn" }, "lenken mangler nummer") : l.target_status === "not_in_current_pack" ? el("span", { class: "tag warn" }, "ikke i dataene våre") : el("span", { class: "tag warn" }, "hjemmelen kunne ikke leses");
   return el("li", {}, status, target, l.to_id && l.to_kind !== "section" && l.section_number ? el("span", { class: "soft" }, " (oppgir § " + l.section_number + ", som ikke er plassert på en paragraf)") : null,
-    el("div", { class: "soft" }, "Registeret skriver: ", [l.title_as_written, l.reference_as_written].filter(Boolean).join(", ") || "ingenting", l.may_be_a_span ? " · kan være et spenn av paragrafer, som ikke er regnet ut" : "",
+    el("div", { class: "soft" }, "Registeret skriver: ", [l.title_as_written, l.reference_as_written, l.to_id ? null : l.date_code_as_written].filter(Boolean).join(", ") || "ingenting", l.may_be_a_span ? " · kan være et spenn av paragrafer, som ikke er regnet ut" : "",
       l.title_names_another_document ? " · tittelen registeret skriver, har ingen ord felles med tittelen på dokumentet koden peker på" : "",
-      !l.to_id && l.target_url ? [" · ", outside(l.target_url, "åpne adressen hos Lovdata")] : null));
+      !l.to_id && l.target_url ? [" · ", outside(l.target_url, "åpne adressen hos Lovdata")] : null), l.not_found ? el("div", {}, "Hvorfor vi ikke fant den: " + causeWords(l.not_found)) : null, repealItem(l));
+}
+function repealItem(l) {
+  const said = repealSaid(l);
+  return said ? el("div", {}, "Funnet av et program ", notReviewed(), ": " + said.text + " ", l.repeal.section_id ? [link("section/" + enc(l.repeal.section_id), "Les paragrafen"), " · "] : null, outside(said.url, "Les hos Lovdata")) : null;
 }
 // The form's own page in the register comes first: it is there for every form. The address at the body is the register's own; where the
 // last check gave no page we could be sure of, the register's name for the form stands under it, so that a reader can search (issue #424).
 const IN_FORMS = { page: "Skjemaet i Oppgaveregisteret", site: "Skjemaets side hos etaten", it: "skjemaet", body: "etaten" };
 const IN_KOR = { page: "Plikten i Kommunalt rapporteringsregister", site: "Pliktens side hos organet", it: "plikten", body: "organet" };
+// Some bodies give only the address of their whole site. That is not a page on the form (issue #1030).
+const siteOnly = address => /^(https?:\/\/)?[^\/?#]+\/*$/i.test(address);
 function formPage(f, words = IN_FORMS) {
   return [el("p", {}, f.register_page ? outside(f.register_page, words.page) : null, f.register_page && f.web_address ? " · " : null,
-      f.web_address ? outside(f.web_address, words.site) : null),
+      f.web_address ? outside(f.web_address, siteOnly(f.web_address) ? "Nettstedet til " + words.body : words.site) : null),
     f.web_address && linkNote(f.web_address) ? el("p", {}, "Registeret kaller " + words.it + " «" + f.title + "»" + (f.number ? ", nummer " + f.number : "") + ". Søk etter navnet eller nummeret hos " + (f.owner_name || words.body) + ".") : null];
 }
 const dayMonth = d => { const [m, n] = d.split("-").map(Number); return n + ". " + ["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"][m - 1]; };
@@ -85,22 +118,26 @@ function formFigures(f) {
     figureTile("Tid i året", hoursWords(f.hours_per_year), "lest som tall for hele landet, regnet ut"), figureTile("Innsendinger i året", number(f.submissions_per_year), "etatens anslag"), figureTile("Tid per innsending", each, (both ? "elektronisk, " + minutesWords(f.minutes_paper) + " på papir · " : f.minutes_electronic ? "" : "på papir · ") + "etatens anslag")), hoursAreEstimates()];
 }
 async function formView(id) {
+  const movedOn = pageWatch();
   const body = await api("/forms/" + enc(id));
-  const f = body.data, inside = f.legal_basis.filter(l => l.to_id), outside = f.legal_basis.filter(l => !l.to_id && statedAct(l).sure), unsure = f.legal_basis.length - inside.length - outside.length;
+  if (movedOn()) return;
+  const f = body.data, inside = f.legal_basis.filter(l => l.to_id), outside = f.legal_basis.filter(l => !l.to_id && statedAct(l).sure), unsure = f.legal_basis.length - inside.length - outside.length, untold = outside.filter(l => !l.repeal).length;
   visit(short(f.number || f.title, 26));
   const picture = focusGraph({ label: f.number || f.title, sub: "Skjema" }, [
     { key: "skjemahjemmel", nodes: inside.map(l => ({ label: l.to_kind === "section" ? sectionHead(l.section_number) : docName(l.to_document_title, l.to_document_short_title),
       sub: l.to_kind === "section" ? docName(l.to_document_title, l.to_document_short_title) : (KIND[l.to_kind] || ""), hash: l.to_kind === "section" ? "section/" + enc(l.to_id) : "document/" + enc(l.to_id) })), max: 8 }]);
-  show(trailBar(), el("p", {}, el("span", { class: "tag strong" }, "Skjema"), f.number ? el("span", { class: "tag" }, f.number) : null),
+  const small = await smallFormOf(f);
+  if (movedOn()) return;
+  show(trailBar(), el("div", { class: "formtop" }, el("div", {}, el("p", {}, el("span", { class: "tag strong" }, "Skjema"), f.number ? el("span", { class: "tag" }, f.number) : null),
     el("h1", { class: "small" }, f.title),
     el("p", { class: "soft" }, f.owner_name || "", f.units_stated ? " · gjelder " + number(f.units_stated) + " enheter ifølge registeret" : ""),
     f.purpose ? el("p", {}, f.purpose) : null,
-    formPage(f), el("p", {}, link("arbeidsbenk/skjema/" + enc(f.id), "Lag en melding om hjemmelen")), formFigures(f),
+    formPage(f), el("p", {}, link("arbeidsbenk/skjema/" + enc(f.id), "Lag en melding om hjemmelen"))), small), formFigures(f),
     el("h2", { class: "small" }, "Hva skjemaet krever"), formFacts(f),
     inside.length ? [el("p", { class: "overline" }, "Utforsker"), el("h2", { class: "small" }, "Skjemaet og lovhjemlene det oppgir"), picture] : null,
     el("h3", { id: "liste-skjemahjemmel", tabindex: "-1" }, "Lovhjemler skjemaet oppgir (" + number(f.legal_bases) + ")"),
     el("ul", { class: "list" }, f.legal_basis.map(basisItem)),
-    outside.length ? el("p", { class: "soft" }, number(outside.length) + " av hjemlene er ikke i datagrunnlaget. Det betyr ikke at loven eller forskriften er opphevet.") : null,
+    outside.length ? el("p", { class: "soft" }, number(outside.length) + " av hjemlene er ikke i dataene våre. " + (untold === outside.length ? "Det betyr ikke at loven eller forskriften er opphevet." : untold ? "For " + number(untold) + " av dem fant vi ingen lov eller forskrift som opphever hjemmelen. Det betyr ikke at den er opphevet." : "")) : null,
     unsure ? el("p", { class: "soft" }, "Vi vet ikke om " + number(unsure) + " av hjemlene er i dataene. Lenken i registeret mangler nummer eller kunne ikke leses.") : null,
     caveats(body));
   foot(body);
@@ -111,19 +148,24 @@ async function everyRow(path, params) {
   for (let next = first.page && first.page.next_after; next; ) { const more = await api(path, { ...params, limit: 200, after: next }); first.data.push(...more.data); next = more.page && more.page.next_after; }
   return first;
 }
+// A form somebody should look at: a stated basis was not found, could not be looked up, or has a name and a code that lead to two acts. The page of the role and the workbench count by it.
+const toLookAt = r => !!(r.missing || r.unsure || r.clash);
 // What a form states as legal basis, by name as the register writes it: the names found in the data, and those not found.
 // `unsure` is those nobody can look up: the link has no number, or could not be read against a document at all. Nothing is called repealed.
 function formRows(forms, links) {
   const stated = new Map();
   for (const l of links) {
-    const row = stated.get(l.form_id) || stated.set(l.form_id, { found: new Set(), missing: new Set(), unsure: new Set(), documents: new Set() }).get(l.form_id);
+    const row = stated.get(l.form_id) || stated.set(l.form_id, { found: new Set(), missing: new Set(), unsure: new Set(), clash: new Set(), documents: new Set() }).get(l.form_id);
     // One not in the data stands with the act the register leads to: an act of today may have the same name.
     const name = l.title_as_written || l.reference_as_written, act = statedAct(l);
-    if (name) (l.in_build ? row.found : act.sure ? row.missing : row.unsure).add(name + (l.in_build ? "" : act.words ? ", " + act.words : " (vi klarte ikke å lese henvisningen)"));
+    if (name) (l.in_build ? row.found : act.sure ? row.missing : row.unsure).add(name + (l.in_build ? "" : act.words ? ", " + act.words : " (vi klarte ikke å lese henvisningen)")
+      + (!l.in_build && l.not_found && act.sure ? " (" + CAUSE_TAGS[l.not_found.cause] + ")" : ""));
+    // The title and the code name two acts (issue #1013): told as that, and the data does not say which is wrong.
+    if (l.title_names_another_document && l.title_as_written && l.to_id) row.clash.add("Registeret skriver «" + l.title_as_written + "», men koden viser til " + docName(l.to_document_title, l.to_document_short_title));
     if (l.to_document_id) row.documents.add(l.to_document_id);
   }
-  return forms.map(f => { const s = stated.get(f.id) || { found: new Set(), missing: new Set(), unsure: new Set(), documents: new Set() };
-    return { ...f, found: [...s.found].sort().join("; "), missing: [...s.missing].sort().join("; "), unsure: [...s.unsure].sort().join("; "), documents: s.documents }; });
+  return forms.map(f => { const s = stated.get(f.id) || { found: new Set(), missing: new Set(), unsure: new Set(), clash: new Set(), documents: new Set() };
+    return { ...f, found: [...s.found].sort().join("; "), missing: [...s.missing].sort().join("; "), unsure: [...s.unsure].sort().join("; "), clash: [...s.clash].sort().join("; "), documents: s.documents }; });
 }
 // What the forms take and ask for, counted over the rows on the page: by body, and by the register's kinds of information.
 function formsAnalysis(rows) {
@@ -147,12 +189,29 @@ function formsAnalysis(rows) {
     el("details", {}, el("summary", {}, "Se timene for hver av de " + number(bodies.length) + " etatene"),
       table("etater", "Etatene og tiden skjemaene deres tar.", "Avgrens på etat", "Etat", bodies, { head: "Prosent av timene", number: true, value: r => total ? 100 * r.hours / total : null, cell: r => percent(r.hours) })));
 }
+// How many stated bases, and on how many forms, are not in the data, by cause (issue #1273). Counts only; nothing is ranked or guessed.
+function causeCounts(links, forms) {
+  const missing = links.filter(l => l.not_found);
+  if (!missing.length) return null;
+  const order = Object.keys(CAUSE_TAGS), by = new Map(order.map(c => [c, { links: 0, forms: new Set() }]));
+  for (const l of missing) { const c = by.get(l.not_found.cause); if (c) { c.links += 1; c.forms.add(l.form_id); } }
+  const formsMissing = new Set(missing.map(l => l.form_id)).size, used = order.filter(c => by.get(c).links);
+  return el("section", { class: "group", id: "skjema-grunner", "aria-label": "Hvorfor vi ikke fant hjemmelen" }, el("h2", { class: "small" }, "Hvorfor vi ikke fant hjemmelen"),
+    el("p", {}, number(formsMissing) + " av " + number(forms) + " skjemaer oppgir minst én hjemmel som ikke er i dataene våre, til sammen " + number(missing.length) + " hjemler. Hver har fått den første grunnen kildene viser, fra en fast liste. Vi gjetter ikke hvilken lov registeret mener."),
+    el("div", { class: "figures-wrap" }, el("table", { class: "figures" }, el("caption", {}, "Hjemler vi ikke fant, etter grunn"),
+      el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "Grunn"), el("th", { scope: "col", class: "num" }, "Hjemler"), el("th", { scope: "col", class: "num" }, "Skjemaer"))),
+      el("tbody", {}, used.map(c => el("tr", {}, el("th", { scope: "row" }, el("strong", {}, CAUSE_TAGS[c]), el("div", { class: "soft" }, causeWords({ cause: c }))),
+        el("td", { class: "num", "data-head": "Hjemler" }, number(by.get(c).links)), el("td", { class: "num", "data-head": "Skjemaer" }, number(by.get(c).forms.size))))))),
+    el("p", { class: "soft" }, "Et skjema kan ha hjemler med flere grunner, så skjemaene kan ikke legges sammen. «En annen regel sier at den oppheves» er funnet av et program ", notReviewed(), "."));
+}
 // One table for both addresses (issue #302): #forms, and #forms-outside with the box ticked. What stands after #forms/ narrows
 // it: a document's id gives the forms whose stated basis was placed on that document or a section of it (the same forms a
 // law's page counts), and any other text is put in the field.
 async function formsView(outside, narrowed) {
+  const movedOn = pageWatch();
   const onDocument = /^(law|forskrift):/.test(narrowed || "") ? narrowed : null;
   const [body, links, named] = await Promise.all([everyRow("/forms"), everyRow("/form-links"), onDocument ? api("/documents/" + enc(onDocument)).catch(notThere) : null]);
+  if (movedOn()) return;
   const all = formRows(body.data, links.data), rows = onDocument ? all.filter(r => r.documents.has(onDocument)) : all;
   const documentName = named ? docName(named.data.title, named.data.short_title) : onDocument;
   const owners = [...new Set(rows.map(r => r.owner_name).filter(Boolean))].sort((a, b) => a.localeCompare(b, "nb"));
@@ -166,17 +225,17 @@ async function formsView(outside, narrowed) {
     { head: "Oppgitt hjemmel vi ikke fant i dataene", value: r => [r.missing, r.unsure ? "Vi vet ikke om denne er i dataene: " + r.unsure : ""].filter(Boolean).join(". ") },
     { head: "Hjemler oppgitt", number: true, value: r => r.legal_bases },
     { head: "Timer i året", number: true, value: r => r.hours_per_year, cell: r => r.hours_per_year === null || r.hours_per_year === undefined ? "–" : r.hours_per_year > 0 && r.hours_per_year < 1 ? "under 1" : number(Math.round(r.hours_per_year)) },
-  ], rows, { id: "skjema", label: "Avgrens på lov, forskrift eller skjema", hint: "f.eks. skatteforvaltning", text: onDocument ? "" : narrowed || "",
+  ], rows, { id: "skjema", also: formWords, alsoSaid: formWordsSaid, label: "Avgrens på lov, forskrift eller skjema", hint: "f.eks. skatteforvaltning", text: onDocument ? "" : narrowed || "",
     of: all.length, keep: r => (!owner.value || r.owner_name === owner.value) && (!asks.value || r.asks_for.includes(asks.value)) && (!only.checked || r.missing !== "" || r.unsure !== ""),
     extra: [el("label", { for: "skjema-etat" }, "Etat", owner), el("label", { for: "skjema-spor" }, "Spør om", asks), el("label", { class: "check", for: "skjema-utenfor" }, only, " Bare skjemaer med en oppgitt hjemmel vi ikke fant i dataene")],
     empty: "Ingen skjemaer oppgir dette i dataene. Det sier ikke at ingen skjemaer hviler på loven: registeret kan mangle opplysningen, eller skrive lovens navn på en annen måte." });
   owner.addEventListener("change", table.redraw); asks.addEventListener("change", table.redraw); only.addEventListener("change", table.redraw);
-  visit(onDocument ? "Skjemaer: " + documentName : outside ? "Hjemler utenfor datagrunnlaget" : "Skjemaer");   // the narrowed view has a name of its own in the trail
+  visit(onDocument ? "Skjemaer: " + documentName : outside ? "Hjemler utenfor dataene våre" : "Skjemaer");   // the narrowed view has a name of its own in the trail
   show(trailBar(), el("p", { class: "overline" }, "Skjemaer til næringslivet"), el("h1", { class: "small" }, outside ? "Skjemaer som oppgir en hjemmel vi ikke fant i dataene" : "Rapporteringsskjemaer og lovhjemlene de oppgir"),
     el("p", { class: "lead" }, "Skjemaene statlige etater bruker for å hente inn opplysninger fra næringslivet, slik de står i Oppgaveregisteret, med lovhjemlene hvert skjema selv oppgir. En hjemmel som vi ikke har, kan være en lokal forskrift, en lov som er avløst, eller en opplysning i registeret som ikke er oppdatert."),
     onDocument ? el("p", { class: "cite" }, "Viser bare skjemaene som oppgir ", link("document/" + enc(onDocument), documentName), " eller en paragraf i det som lovhjemmel: " + number(rows.length) + " av " + number(all.length) + ". ", link(outside ? "forms-outside" : "forms", "Vis alle skjemaene"), ".") : null,
     outside ? el("p", {}, link("arbeidsbenk/skjema", "Eier du et av skjemaene? Velg etat, og lag en melding som retter hjemmelen")) : null,
-    formsAnalysis(rows), el("h2", { class: "small" }, "Alle skjemaene"),
+    causeCounts(links.data, all.length), formsAnalysis(rows), el("h2", { class: "small" }, "Alle skjemaene"),
     el("p", { class: "soft" }, "Rekkefølgen er din egen: tabellen sorterer på det du velger, og vurderer ingenting."),
     table, caveats(links));
   foot(body, links);
@@ -289,9 +348,19 @@ const kindWords = k => DUTY_KINDS[k.kind] + (k.chain_level === "unknown" ? "" : 
 const dutyKindWords = r => { const all = sentencesOf(r.statements).flatMap(st => st.kinds.filter(k => k.kind)), known = all.filter(k => k.kind !== "unknown");
   return [...new Set((known.length ? known : all).map(kindWords))].join("; "); };
 const dutyRemarks = r => [r.also_states_a_right ? "har også ord om en rettighet" : null, r.every_statement_followed_by_not ? "«ikke» rett etter verbet i hver setning" : null].filter(Boolean).join("; ");
+// How many of a law's rows can lie on the kommune, the figure every link to the page has, and how many the words put on the fylkeskommune
+// alone (issue #894). A section for both counts for the kommune, as in kommune_duty_sections (steps/hearings.py).
+const onlyCounty = rows => rows.filter(r => r.levels === "fylkeskommune").length;
+const dutyWhom = rows => onlyCounty(rows) ? "kommunen eller fylkeskommunen" : "kommunen";
+function dutyLead(rows, sections) {
+  const county = onlyCounty(rows), own = rows.length - county;
+  // What the program found, not what the law says: it misses some, and a second list can stand under this one.
+  return (own ? "Et program har funnet " + number(own) + " av " + number(sections) + " paragrafer som kan legge en plikt på kommunen. " : "Programmet har ikke funnet noen paragraf som kan legge en plikt på kommunen. ")
+    + (county ? number(county) + (own ? " til" : " av " + number(sections) + " paragrafer") + " ser ut til å gjelde bare fylkeskommunen. " : "") + (rows.length ? "Setningen programmet reagerte på, står i hver rad. " : "");
+}
 function dutyTable(rows, name) {
   const kinds = rows.some(r => r.statements.some(st => st.kind));   // a build from before the kinds has no such column
-  return dataTable(name + ": paragrafer der et program har funnet ord som kan legge en plikt på kommunen. Ingen rad er validert av en person. Velg en overskrift for å sortere.", [
+  return dataTable(name + ": paragrafer der et program har funnet ord som kan legge en plikt på " + dutyWhom(rows) + ". Ingen rad er validert av en person. Velg en overskrift for å sortere.", [
     { head: "Paragraf", value: r => sectionLabel(r.section_number, r.section_title), cell: r => link("section/" + enc(r.section_id), sectionLabel(r.section_number, r.section_title)) },
     { head: "Kapittel", value: r => r.chapter_title },
     { head: "Gjelder", value: r => LEVELS[r.levels] || r.levels },
@@ -343,6 +412,7 @@ const moreLead = (p, words) => el("p", { class: "lead" }, number(p.found) + " pa
       + (p.borderline ? number(p.borderline) + (p.borderline === 1 ? " er et grensetilfelle. " : " er grensetilfeller. ") : "")
       + "Ingen er validert av en person.");
 async function moreDutiesView(asked) {
+  const movedOn = pageWatch();
   const kind = asked === "forskrift" ? "forskrift" : "law", words = DUTY_KIND[kind], list = el("ol", { class: "list" }), wrap = el("div", {}, list);
   const load = async (after, button) => {
     const body = await api("/more-duties", { limit: 100, after, kind });
@@ -353,6 +423,7 @@ async function moreDutiesView(asked) {
     return body;
   };
   const body = await load(null, null), p = body.page;
+  if (movedOn()) return;
   visit("Flere pliktkandidater (utkast)");
   show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), p.found_by_a_model ? el("span", { class: "tag draft merke-ki" }, "Funnet av KI") : null, notReviewed()),
     el("p", { class: "overline" }, words.over), el("h1", { class: "small" }, "Flere paragrafer i " + (kind === "law" ? "lov" : "sentrale forskrifter") + " som kan legge en plikt på kommunen"),
@@ -398,6 +469,7 @@ function dutyCounts(kind, page, others) {
       page.outside_counts.map(c => line(c.id, c.source, "minst " + number(c.value), "oppgaver", () => [(COUNTED_BY[c.counter] || (() => null))(), c.url ? el("p", {}, outside(c.url, "Åpne kilden: " + c.found_in)) : null]))]));
 }
 async function dutiesView(asked) {
+  const movedOn = pageWatch();
   const kind = asked === "forskrift" ? "forskrift" : "law", words = DUTY_KIND[kind];
   const list = el("ol", { class: "list" }), wrap = el("div", {}, list);
   const load = async (after, button) => {
@@ -407,7 +479,8 @@ async function dutiesView(asked) {
     const next = more(body, load); if (next) wrap.append(next);
     return body;
   };
-  const body = await load(null, null), others = await api("/more-duties", { limit: 1, kind }).catch(notThere);   // null when the build has none
+  const body = await load(null, null), others = await api("/more-duties", { limit: 1, kind }).catch(notThere), meets = kind === "law" ? await dutyServicesOf("") : null;   // null when the build has none
+  if (movedOn()) return;
   visit(kind === "law" ? "Pliktkandidater (utkast)" : "Pliktkandidater i forskrift (utkast)");
   show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), notReviewed()),
     el("p", { class: "overline" }, words.over), el("h1", { class: "small" }, words.title),
@@ -416,7 +489,7 @@ async function dutiesView(asked) {
       others.page.found_by_a_model ? ", de fleste funnet av KI. Ingen er validert." : ", funnet av " + PROGRAM + ". Ingen er validert.") : null,
     el("p", {}, "Vis: ", kind === "law" ? el("strong", {}, "lover") : link(DUTY_KIND.law.address, "lover"), " · ", kind === "forskrift" ? el("strong", {}, "sentrale forskrifter") : link(DUTY_KIND.forskrift.address, "sentrale forskrifter")),
     el("p", {}, link("supervision", "Se paragrafer som kan gi staten tilsyn med kommunen"), " · ", link("reporting", "Se hva kommunen skal rapportere"), " · ", link("departementer", "Se hvilke departementer pliktene kommer fra"),
-      kind === "law" && await dutyServicesOf("") ? [" · ", link("duty-services", "Se hvilke plikter vi ikke fant en tjeneste til")] : null), reviewIt(), caveats(body), dutyKinds(body.page, kind), dutyCounts(kind, body.page, others && others.page), el("h2", { class: "small" }, kind === "law" ? "Lov for lov" : "Forskrift for forskrift"), wrap);
+      meets ? [" · ", link("duty-services", "Se hvilke plikter vi ikke fant en tjeneste til")] : null), reviewIt(), caveats(body), dutyKinds(body.page, kind), dutyCounts(kind, body.page, others && others.page), el("h2", { class: "small" }, kind === "law" ? "Lov for lov" : "Forskrift for forskrift"), wrap);
   foot(body);
 }
 // The words about them on a law's or a regulation's own page: in the lead, and over their table.
@@ -424,14 +497,16 @@ const moreFound = rows => "I tillegg har " + foundIn(rows) + (rows.some(byWords)
 const moreSection = (further, name) => el("section", { class: "group", id: "flere-plikter" }, el("h2", { class: "small" }, "Flere paragrafer, funnet av " + foundIn(further.data) + " (" + number(further.data.length) + ") ", notReviewed()),
       el("p", {}, "Disse står for seg fordi de er funnet på en annen måte. Ordene er paragrafens egne." + (further.data.some(byModel) ? " Der KI har funnet paragrafen, står modellen og datoen i raden." : "")), caveats(further), moreDutyTable(further.data, name));
 async function dutiesDocument(id) {
+  const movedOn = pageWatch();
   const [doc, body, others] = await Promise.all([api("/documents/" + enc(id)), all("/documents/" + enc(id) + "/duties"), all("/documents/" + enc(id) + "/more-duties").catch(notThere)]);
   const d = doc.data, further = others && others.data.length ? others : null, meets = await dutyServicesOf(id);
+  if (movedOn()) return;
   visit(short(docName(d.title, d.short_title), 24) + " · pliktkandidater");
   show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), notReviewed(), " ", inForceTag(d.in_force_state, d.in_force_next, d.kind, d.in_force_decree || d.in_force_decrees)),
-    el("p", { class: "overline" }, "Paragrafer som kan legge en plikt på kommunen"), el("h1", { class: "small" }, docName(d.title, d.short_title)),
-    el("p", { class: "lead" }, number(body.data.length) + " av " + number(d.sections) + " paragrafer er kandidater. Setningen programmet reagerte på, står i hver rad. " + (further ? moreFound(further.data) : "") + "Ingen er validert av en person."),
+    el("p", { class: "overline" }, "Paragrafer som kan legge en plikt på " + dutyWhom(body.data)), el("h1", { class: "small" }, docName(d.title, d.short_title)),
+    el("p", { class: "lead" }, dutyLead(body.data, d.sections) + (further ? moreFound(further.data) : "") + "Ingen er validert av en person."),
     el("p", {}, link("document/" + enc(id), d.kind === "law" ? "Åpne loven" : "Åpne forskriften"), " · ", link(DUTY_KIND[kindOfId(id)].address, DUTY_KIND[kindOfId(id)].back)), atLovdata(d),
-    dutyNote(id), dutyServiceLine(meets, id),
+    dutyNote(id), el("p", {}, link("arbeidsbenk/jurist/" + enc(id), "Gå gjennom listen, og merk det som er plikter for dere")), dutyServiceLine(meets, id),
     caveats(body),
     el("p", { class: "soft" }, "Rekkefølgen er din egen: tabellen sorterer på det du velger, og vurderer ingenting. Typen er satt av faste regler over ordene i setningen, ikke av en person."),
     body.data.length ? dutyTable(body.data, docName(d.title, d.short_title)) : el("p", {}, "Det første programmet har ikke funnet noen kandidater her."),
@@ -456,8 +531,10 @@ function ministryFinding(rows, page) {
     most.length ? el("p", {}, "Flest slike paragrafer utenom har ", most.map((r, i) => [i ? (i === most.length - 1 ? " og " : ", ") : "", link("departementer/" + enc(r.ministry), r.ministry), " (" + number(r.law_duty_candidates) + ")"]), ".") : null);
 }
 async function ministriesView() {
+  const movedOn = pageWatch();
   const body = await api("/ministries"), page = body.page, duties = page.law_duty_candidates !== null;
   const others = duties ? await api("/more-duties", { limit: 1, kind: "law" }).catch(notThere) : null;   // the second list is not counted by ministry
+  if (movedOn()) return;
   const withShare = (part, whole) => r => number(r[part]) + (r[whole] ? " (" + share(r[part], r[whole]) + ")" : "");
   visit("Departementer");
   const pages = ministry.cards(body.data);
@@ -466,7 +543,8 @@ async function ministriesView() {
     pages ? el("h2", { class: "small" }, "Hvilke departementer kommer kommunens plikter fra?") : null,
     ministryFinding(body.data, page), caveats(body), duties ? el("p", {}, link("duties", "Se paragrafene, lov for lov")) : null,
     others && others.page.found ? el("p", {}, others.page.found_by_a_model ? el("span", { class: "tag draft merke-ki" }, "Funnet av KI") : null, link(moreAddress("law"), "Se " + number(others.page.found) + " paragrafer i lov til"), " som er funnet senere" + (others.page.found_by_a_model ? ", de fleste av KI" : "") + ". De er ikke validert, og de er ikke med i tallene her.") : null,
-    dataTable("Departementene Lovdata oppgir for lover og sentrale forskrifter. «Kan gi plikt» er dokumenter med minst én paragraf der et program har funnet ord som kan legge en plikt på kommunen eller fylkeskommunen. Ingen av dem er validert av en person.", [
+    el("p", { class: "soft" }, REGULATIONS_HOLD),
+    dataTable("Departementene Lovdata oppgir for lover og sentrale forskrifter. «Kan gi plikt» er dokumenter med minst én paragraf der et program har funnet ord som kan legge en plikt på kommunen eller fylkeskommunen. " + (others && others.page.found ? "Tallene gjelder bare den første listen over mulige plikter. " : "") + "Ingen av dem er validert av en person.", [
       { head: "Departement", value: r => r.ministry, cell: r => link("departementer/" + enc(r.ministry), r.ministry) },
       { head: "Lover", number: true, value: r => r.laws },
       duties ? { head: "Lover som kan gi plikt", number: true, value: r => r.laws_with_duty_candidates, cell: withShare("laws_with_duty_candidates", "laws") } : null,
@@ -477,19 +555,39 @@ async function ministriesView() {
     ].filter(Boolean), body.data, { id: "departement", label: "Avgrens på navn", hint: "f.eks. helse", empty: "Ingen departementer passer med det du har skrevet." }), duties || pages ? reviewIt() : null));
   foot(body);
 }
+// A document's sections on the second list of possible duties (/v1/more-duties). They are counted beside the first list, never in it.
+const laterFound = d => d.more_duties ? d.more_duties.found : 0;
+const laterBy = rows => whoFound(rows.some(d => d.more_duties.found_by_a_model), rows.some(d => d.more_duties.found_by_words));
+function ministryDutyCell(d) {
+  const first = d.duty_candidates, later = laterFound(d);
+  if (!first && !later) return "ingen funnet";
+  return link("duties-doc/" + enc(d.id), later ? number(first) + " på den første listen, " + number(later) + " funnet senere" : number(first) + (first === 1 ? " paragraf" : " paragrafer"));
+}
+// How many of the ministry's documents have sections on the second list only: without this the counts before it read as all there is.
+function ministryLater(documents) {
+  const only = documents.filter(d => !d.duty_candidates && laterFound(d));
+  if (!only.length) return null;
+  const of = (kind, one, many) => { const n = only.filter(d => (d.kind === "law") === (kind === "law")).length; return n ? number(n) + (n === 1 ? one : many) : null; };
+  return [" " + [of("law", " lov", " lover"), of("forskrift", " forskrift", " forskrifter")].filter(Boolean).join(" og ") + " til har bare paragrafer på den andre listen, funnet senere av " + laterBy(only) + ". ",
+    only.some(d => d.more_duties.found_by_a_model) ? [el("span", { class: "tag draft merke-ki" }, "Funnet av KI"), " "] : null, notReviewed()];
+}
+const ministryAsks = (m, name) => m.own_page && m.documents.some(d => d.duty_candidates || laterFound(d))
+  ? el("p", { class: "go" }, link("arbeidsbenk/departement/" + enc(name) + "/kommunekrav", "Se hvilke krav til kommunene som kan bli enklere")) : null;
 // The laws and regulations of one ministry, under everything else on its page (ministry.js).
 function ministryLaws(m, name) {
-  const duties = m.law_duty_candidates !== null;
+  const duties = m.law_duty_candidates !== null, later = m.documents.filter(laterFound);
   const table = (kind, head, id) => {
-    const rows = m.documents.filter(d => d.kind === kind);
+    // Most on the first list first; then those found only on the second list, before those with none (issue #1227). The table keeps this order among equals.
+    const rows = m.documents.filter(d => d.kind === kind).sort((a, b) => (b.duty_candidates || 0) - (a.duty_candidates || 0) || !!laterFound(b) - !!laterFound(a));
     return rows.length ? el("details", {}, el("summary", {}, (kind === "law" ? "Lover" : "Sentrale forskrifter") + " (" + number(rows.length) + ")"),
-      dataTable((kind === "law" ? "Lover" : "Sentrale forskrifter") + " der Lovdata oppgir " + name + "." + (duties ? " De med flest paragrafer som kan legge en plikt på kommunen eller fylkeskommunen, står først. Paragrafene er ikke validert." : ""), [
+      dataTable((kind === "law" ? "Lover" : "Sentrale forskrifter") + " der Lovdata oppgir " + name + "." + (duties ? " De med flest paragrafer " + (later.length ? "på den første listen over mulige plikter for" : "som kan legge en plikt på") + " kommunen eller fylkeskommunen, står først. " + (rows.some(d => !d.duty_candidates && laterFound(d)) ? "Etter dem kommer de som bare har paragrafer funnet senere. " : "")
+        + (later.length ? "«Funnet senere» er paragrafer funnet av " + laterBy(later) + ". De er ikke med i det første tallet. " : "") + "Paragrafene er ikke validert." : ""), [
         { head, value: d => docName(d.title, d.short_title), cell: d => [link("document/" + enc(d.id), docName(d.title, d.short_title)), " ", inForceTag(d.in_force_state, d.in_force_next, d.kind, d.in_force_decree)] },
-        duties ? { head: "Kan gi plikt", number: true, value: d => d.duty_candidates, cell: d => d.duty_candidates ? link("duties-doc/" + enc(d.id), number(d.duty_candidates) + (d.duty_candidates === 1 ? " paragraf" : " paragrafer")) : "ingen funnet" } : null,
+        duties ? { head: "Kan gi plikt", number: true, value: d => d.duty_candidates, cell: ministryDutyCell } : null,
         rows.some(d => d.ministries.length > 1) ? { head: "Også under", value: d => d.ministries.filter(x => x !== name).join(", ") } : null,
       ].filter(Boolean), rows, { id, label: "Avgrens på navn", hint: "et ord i navnet", empty: "Ingen passer med det du har skrevet." })) : null; };
-  return [el("p", {}, number(m.laws) + (m.laws === 1 ? " lov" : " lover") + " og " + number(m.regulations) + (m.regulations === 1 ? " sentral forskrift" : " sentrale forskrifter") + ".",
-    duties ? [" " + number(m.laws_with_duty_candidates) + " av lovene og " + number(m.regulations_with_duty_candidates) + " av forskriftene har paragrafer som kan legge en plikt på kommunen eller fylkeskommunen. ", notReviewed()] : null),
+  return [el("p", {}, number(m.laws) + (m.laws === 1 ? " lov" : " lover") + " og " + number(m.regulations) + (m.regulations === 1 ? " sentral forskrift" : " sentrale forskrifter") + ". " + REGULATIONS_HOLD,
+    duties ? [" " + number(m.laws_with_duty_candidates) + " av lovene og " + number(m.regulations_with_duty_candidates) + " av forskriftene har paragrafer " + (later.length ? "på den første listen over mulige plikter for" : "som kan legge en plikt på") + " kommunen eller fylkeskommunen. ", notReviewed(), ministryLater(m.documents)] : null),
     table("law", "Lov", "lover"), table("forskrift", "Forskrift", "forskrifter")];
 }
 
@@ -532,7 +630,9 @@ function supervisionCaveats(body) {
       "At radene stemmer, viser ikke at listen er fullstendig.", ...body.caveats_nb_short.slice(kept)] : undefined });
 }
 async function supervisionView() {
+  const movedOn = pageWatch();
   const [body, general] = await Promise.all([api("/supervision-powers", { over: "kommune", limit: 200 }), api("/supervision-powers", { over: "law", limit: 1 })]);
+  if (movedOn()) return;
   const sections = new Set(body.data.map(r => r.section_id)).size;
   visit("Statlig tilsyn (utkast)");
   show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), notReviewed()),
@@ -566,7 +666,9 @@ function reportingOnSection(body) {
     body.data.map(r => [el("p", {}, "Ber om: " + asksWords(r) + (recipientWords(r) ? ". Mottaker, slik teksten sier det: " + recipientWords(r) : "") + "."), reportingSentences(r)]), el("p", {}, link("reporting", "Se alle paragrafene")), caveats(body));
 }
 async function reportingView() {
+  const movedOn = pageWatch();
   const [kor, drafts] = await Promise.all([everyRow("/kor-duties").catch(notThere), everyRow("/reporting-duties").catch(notThere)]);
+  if (movedOn()) return;
   if (!kor && !drafts) throw new Error("Dette bygget har ingen rapporteringsplikter");
   visit("Rapportering fra kommunen");
   const choice = (id, label, values, words) => { const s = el("select", { id }, el("option", { value: "" }, "Alle"), values.map(v => el("option", { value: v }, words ? words[v] : v))); return [s, el("label", { for: id }, label, s)]; };
@@ -602,7 +704,9 @@ async function reportingView() {
   foot(...[kor, drafts].filter(Boolean));
 }
 async function korDutyView(id) {
+  const movedOn = pageWatch();
   const body = await everyRow("/kor-duties"), r = body.data.find(d => d.id === id);
+  if (movedOn()) return;
   if (!r) throw new Error("Ingen rapporteringsplikt har id " + id + " i dette bygget");
   visit(short(r.title, 26));
   const line = (name, ...what) => [el("dt", {}, name), el("dd", {}, ...what)], on = korOn(r), marked = r.legal_basis.filter(b => b.on_the_reporting_list).length;
@@ -630,6 +734,7 @@ function countChoice(base, by, withForms, withDuties) {
       key === by ? el("strong", { class: "tag strong", "aria-current": "true" }, label) : el("a", { class: "tag", href: "#" + base + "/" + key }, label)));
 }
 async function screeningView(by, kind) {
+  const movedOn = pageWatch();
   by = COUNTS[by] ? by : "regulations_under";
   const list = el("ol", { class: "list" }), wrap = el("div", {}, list);
   const load = async (after, button) => {
@@ -641,6 +746,7 @@ async function screeningView(by, kind) {
     return body;
   };
   const body = await load(null, null);
+  if (movedOn()) return;
   const withForms = body.data.some(r => r.forms !== null && r.forms !== undefined) || body.provenance.some(p => p.input === "forms");
   visit("Hva henger det mest på");
   show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast")),
@@ -654,8 +760,10 @@ async function screeningView(by, kind) {
   foot(body);
 }
 async function screeningDocument(id, by) {
+  const movedOn = pageWatch();
   by = COUNTS[by] ? by : "regulations_under";
   const [doc, body] = await Promise.all([api("/documents/" + enc(id)), all("/documents/" + enc(id) + "/screening", { by })]);
+  if (movedOn()) return;
   const d = doc.data, withForms = body.data.some(r => r.forms !== null && r.forms !== undefined);
   visit(short(docName(d.title, d.short_title), 26) + " · tellinger");
   show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast")),

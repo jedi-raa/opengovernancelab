@@ -5,6 +5,8 @@ law or a regulation stands with the ministry or ministries Lovdata's header name
 ministry of law: each stands with the ministry of the documents it names most, which is worked out here and said so. Guidance
 that is known by its title only stands with the ministry that published it, or that the publisher belongs to in the state budget.
 Every link is one the build holds. Nothing is scored or ranked.
+
+``picture`` is the part of it the small pyramid on the front page draws (issue #1072).
 """
 
 from __future__ import annotations
@@ -14,9 +16,10 @@ import re
 import sqlite3
 from collections import Counter
 from collections.abc import Mapping
+from itertools import groupby
 from typing import Any
 
-from . import groups, ministry
+from . import groups, ministry, perspectives, statebudget
 
 LAYERS = ("law", "forskrift", "guidance", "service", "form")
 
@@ -26,16 +29,18 @@ def _has(db: sqlite3.Connection, table: str) -> bool:
 
 
 def tables(db: sqlite3.Connection) -> tuple[str, ...]:
-    return ("document", "reference", *(t for t in ("document_change", "rundskriv_comment", "circular_requirement", "published_guidance", "service_type", "service_type_basis", "form", "form_link", "ministry_budget") if _has(db, t)), *groups.tables(lambda t: _has(db, t)))
+    return ("document", "reference", "section", "outside_text", *(t for t in ("document_change", "rundskriv_comment", "circular_requirement", "published_guidance", "service_type", "service_type_basis", "form", "form_link", "ministry_budget", statebudget.TABLE) if _has(db, t)), *groups.tables(lambda t: _has(db, t)), *perspectives.tables(lambda t: _has(db, t)))
 
 
 def _budget(db: sqlite3.Connection, ministries: list[str]) -> dict[str, Any] | None:
-    """What Stortinget granted each ministry for the newest year, in the order of ``ministries``: the same total as on the ministry's own page. None when the
+    """What Stortinget granted each ministry for the newest year and the one before it, in the order of ``ministries``, where the income comes from and who gets the money first: the same total as on the ministry's own page. None when the
     build has no budget; a ministry with no total of its own (Statsministerens kontor and Stortinget) has None."""
     held = {m: budget for m, rows in _by_ministry(db).items() if (budget := ministry.budget_of(rows))}
     if not held:
         return None
-    return {"year": max(b["year"] for b in held.values()), "amounts": [held[m]["now"] if m in held else None for m in ministries]}
+    first, whole = next(iter(held.values())), statebudget.of(ministry.rows_of(db)(statebudget.TABLE)) or {}
+    return {"year": first["year"], "year_before": first["year_before"], "amounts": [held[m]["now"] if m in held else None for m in ministries], "amounts_before": [held[m]["before"] if m in held else None for m in ministries],
+            "income": whole.get("income", []), "receivers": whole.get("receivers", []), "receivers_by": whole.get("receivers_by"), "balance": whole.get("balance", [])}
 
 
 def _by_ministry(db: sqlite3.Connection) -> dict[str, list[dict[str, Any]]]:
@@ -105,11 +110,15 @@ def of(db: sqlite3.Connection, decrees: Mapping[str, Any]) -> dict[str, Any]:
         at[key], named[key] = len(nodes), ministries
         nodes.append({"id": key, **{k: v for k, v in node.items() if v is not None}})
 
+    # What the source has as a picture is not carried, and the window over the document says so (issues #516 and #619). One in a text held back is not told of.
+    pictures = dict(db.execute('SELECT document_id, SUM(pictures) FROM (SELECT document_id, pictures FROM "section" UNION ALL SELECT document_id, pictures FROM "outside_text" WHERE withheld IS NULL) '
+                               'GROUP BY document_id HAVING SUM(pictures) > 0'))
     documents = db.execute('SELECT id, kind, title, short_title, ministries, eli, in_force_state, in_force_next FROM "document" ORDER BY kind != \'law\', id').fetchall()
     changed = dict(db.execute('SELECT document_id, MAX(in_force) FROM "document_change" GROUP BY document_id')) if _has(db, "document_change") else {}
     for d in documents:
         waits = {} if d["in_force_state"] == "in_force" else {"in_force_state": d["in_force_state"], "in_force_next": d["in_force_next"], "in_force_decree": api.brief_decree(decrees, d["id"])}
-        add(d["id"], json.loads(d["ministries"]) if d["ministries"] else [], t=d["kind"], name=api.docName(d["title"], d["short_title"]), eli=d["eli"], changed=changed.get(d["id"]), **waits)
+        add(d["id"], json.loads(d["ministries"]) if d["ministries"] else [], t=d["kind"], name=api.docName(d["title"], d["short_title"]), eli=d["eli"], changed=changed.get(d["id"]), **waits,
+            **({"pictures": pictures[d["id"]]} if d["id"] in pictures else {}))
     links = {(at[r[0]], at[r[1]]) for r in db.execute('SELECT DISTINCT from_document_id, to_document_id FROM "reference" WHERE type = \'HJEMLER\' AND to_document_id IS NOT NULL '
                                                      "AND from_document_id <> to_document_id") if r[0] in at and r[1] in at}
     left_out = Counter()
@@ -134,7 +143,7 @@ def of(db: sqlite3.Connection, decrees: Mapping[str, Any]) -> dict[str, Any]:
     for key, g in sorted(_guidance(db).items()):
         under(key, g["names"], g.get("ministries"), **g["node"])
     if _has(db, "service_type"):
-        for st in api.service_types_of(db):
+        for st in api.service_types_of(db, "WHERE level <> 'stat'"):   # the state's own services are not drawn yet
             under(st["id"], Counter(b["document_id"] for b in st["legal_basis"] if b["in_build"] and b["document_id"]), t="service", name=st["label"],
                   unreviewed=st["review_status"] == "unreviewed", generated_by=st["generated_by"], drafted=st["drafted"])
     if _has(db, "form"):
@@ -147,5 +156,40 @@ def of(db: sqlite3.Connection, decrees: Mapping[str, Any]) -> dict[str, Any]:
     place = {m: i for i, m in enumerate(ministries)}
     for node in nodes:
         node["m"] = [place[m] for m in named[node["id"]]]
-    return {"ministries": ministries, "nodes": nodes, "links": [list(pair) for pair in sorted(links)], "budget": _budget(db, ministries), "groups": groups.of(db, at, lambda t: _has(db, t)), "left_out": {"forms": left_out["form"], "services": left_out["service"], "guidance": left_out["guidance"]},
+    return {"ministries": ministries, "nodes": nodes, "links": [list(pair) for pair in sorted(links)], "budget": _budget(db, ministries), "groups": groups.of(db, at, lambda t: _has(db, t)), "perspectives": perspectives.of(db, at, lambda t: _has(db, t)), "left_out": {"forms": left_out["form"], "services": left_out["service"], "guidance": left_out["guidance"]},
             "without_a_ministry": sum(not n["m"] for n in nodes)}
+
+
+TOP = "law:1814-05-17-0"  # Grunnloven stands alone at the top, as in site/portal/src/pyramid_shape.js
+MARKS = ("tied_by_ai", "generated_by", "read_on", "drafted")
+
+
+def picture(whole: Mapping[str, Any]) -> dict[str, Any]:
+    """What the small pyramid on the front page draws, out of what ``of`` gives (issue #1072): the same items in the same order, without what the picture does not show.
+    A first visit fetches it, so it is kept small: ``kinds`` is how many items there are of each kind in turn, and ``m`` and ``up`` (the ministries and the ties of each
+    item) hold a number where there is only one. ``names`` has only the laws with more than one item under them and the regulations with more than four laws over them,
+    which are those that can light up. ``made`` says who made the ties nobody has checked, each way once, and ``made_of`` which of them an item has."""
+    nodes = whole["nodes"]
+    up: list[list[int]] = [[] for _ in nodes]
+    under: Counter[int] = Counter()
+    for a, b in whole["links"]:
+        up[a].append(b)
+        under[b] += 1
+    made: list[dict[str, Any]] = []
+    made_of: dict[str, int] = {}
+    for i, node in enumerate(nodes):
+        if node.get("unreviewed"):
+            marks = {k: node[k] for k in MARKS if node.get(k)}
+            if marks not in made:
+                made.append(marks)
+            made_of[str(i)] = made.index(marks)
+
+    def lights(i: int, node: Mapping[str, Any]) -> bool:
+        return under[i] > 1 if node["t"] == "law" else node["t"] == "forskrift" and sum(nodes[j]["t"] == "law" for j in up[i]) > 4
+
+    def short(some: list[int]) -> int | list[int]:
+        return some[0] if len(some) == 1 else some
+
+    return {"ministries": whole["ministries"], "amounts": whole["budget"]["amounts"] if whole["budget"] else None, "top": next((i for i, n in enumerate(nodes) if n["id"] == TOP), None),
+            "kinds": [[kind, sum(1 for _ in some)] for kind, some in groupby(n["t"] for n in nodes)], "m": [short(n["m"]) for n in nodes], "up": [short(some) for some in up],
+            "names": {str(i): n["name"] for i, n in enumerate(nodes) if lights(i, n)}, "made": made, "made_of": made_of}

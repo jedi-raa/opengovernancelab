@@ -15,7 +15,14 @@ function demoNode(d, heading) {
       + (counted ? "Første gang besto den " + ofTests(first) + "." : "Hvor mange den besto første gang, er ikke talt.") + (first.gaps === null ? "" : first.gaps ? " KI-en meldte om " + number(first.gaps) + " hull i det den bygde fra." : " KI-en meldte ikke om noen hull.")),
     d.gaps_nb.length ? fold(first.gaps > d.gaps_nb.length ? "Noen av hullene KI-en møtte (" + number(d.gaps_nb.length) + " av " + number(first.gaps) + ")" : "Hull KI-en møtte (" + number(d.gaps_nb.length) + ")", el("ul", { class: "list" }, d.gaps_nb.map(x => el("li", {}, x)))) : null,
     d.open_nb.length ? fold("Dette må en fagperson avgjøre (" + number(d.open_nb.length) + ")", el("ul", { class: "list" }, d.open_nb.map(x => el("li", {}, x)))) : null,
+    el("p", { class: "not-in-note" }, "Vet du svaret, eller har du funnet en feil? ", link("feedback/demo/" + d.path.split("/")[1], "Si fra, og vis hvor det står"), "."),
     el("p", { class: "actions not-in-note" }, el("a", { href: d.path }, "Åpne demoen")));
+}
+// Demos of whole cases that share one engine and one overview (demo/saksbehandling/): what the system can settle, and what a person must.
+const CASEWORK = ["dagpenger", "statsborgerskap", "skoleskyss", "byggesak", "sosialhjelp"].map(slug => "demo/" + slug + "/");
+function caseworkLine(rows) {
+  const shown = rows.filter(d => kiMarked(d) && CASEWORK.includes(d.path));
+  return shown.length ? el("p", {}, el("a", { href: "demo/saksbehandling/" }, "Se hva systemet kan avgjøre, og hva et menneske må avgjøre"), ", i demoer av " + shown.map(d => d.title_nb.split(",")[0]).join(", ") + ". " + DEMO_WARNING, " ", notReviewed(), el("span", { class: "soft" }, "Bygd av KI (" + aiWrote(shown.map(d => ({ generated_by: d.generated_by, drafted: d.first_built_on }))) + ").")) : null;
 }
 // The demos of one service, or null when it has none. A request that is lost is told as that, with a new try.
 async function demoBlock(id, heading = "h3") {

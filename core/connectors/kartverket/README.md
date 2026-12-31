@@ -17,6 +17,7 @@ It writes `kommunegrenser.json` (not committed) and `kommunegrenser.manifest.jso
 
 - **Simplified.** Each ring keeps the points needed for the line to be within 100 metres. Two neighbours are simplified apart, so their lines do not meet exactly. The page asks the reader when the place is within 300 metres of a line. Do not measure on it.
 - **Licence:** CC BY 4.0, as Kartverket states in the dataset's metadata in [Geonorge](https://kartkatalog.geonorge.no/metadata/administrative-enheter-kommuner/041f1e6e-bdbc-4091-b48f-8a5990f3cc5b). The page names Kartverket and says the lines are simplified.
+- **When Kartverket cannot be read.** A request is tried again after 2, 10 and 30 seconds. After that the areas an earlier run kept in `OGL_KEPT_DIR` are used, whatever their age, when they are whole, made by the same code and of the same kommuner (or, when the list of kommuner cannot be read either, from the same calendar year). The log says which day they are from. With nothing kept, nothing is written (issue #1071).
 - **New kommune numbers.** Kartverket and SSB can change on different days. The page offers only kommuner the build has figures for.
 
 ## On 22 December 2026

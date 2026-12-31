@@ -8,6 +8,8 @@ async function run() {
   for (const [name, hash] of Object.entries(PAGES)) {
     frame.remove(); await new Promise(r => { frame.onload = r; frame.src = "index.html?" + name + "#" + hash; document.body.append(frame); });
     await wait(() => at("#view .takeaway"), name);
+    // The buttons come with the page, but what rests on a section is fetched after it. A copy made before it has come does not hold it (issue #898).
+    await Promise.all([...frame.contentDocument.querySelectorAll("#view .consequence")].map(n => n.ready));
     const w = frame.contentWindow, copied = []; w.faults = []; w.addEventListener("unhandledrejection", e => w.faults.push(String(e.reason && e.reason.stack || e.reason)));
     // Plain stand-ins: a real Blob is read outside the clock that Chrome runs fast here, and the wait below could end first.
     w.Blob = class { constructor(parts) { this.words = parts.join(""); } }; w.ClipboardItem = class { constructor(held) { Object.assign(this, held); } };
@@ -16,6 +18,48 @@ async function run() {
     const short = await press("Kopier kort notat"), all = await press("Kopier alt på siden");
     out[name] = { short: short[0], shortHtml: short[1] || "", all: all[0], allHtml: all[1] || "" };
   }
+  const copied = []; frame.contentWindow.navigator.clipboard.writeText = async t => { copied.push(t); }; frame.contentWindow.navigator.clipboard.write = async items => { copied.push(items[0]["text/plain"].words); };
+  // Parts of a page put together here, with the page's own functions: a list of facts, and an AI block that fits or does not (issue #1026).
+  const w = frame.contentWindow;
+  out.parts = {};
+  for (const [name, length] of [["fits", 100], ["cut", 1000]]) out.parts[name] = w.eval(`(() => {
+    const row = { generated_by: { model: "Modell", version: "1" }, written_on: "2026-12-26", review_status: "unreviewed" };
+    view.replaceChildren(el("h1", {}, "Kommunen"),
+      el("section", {}, el("h2", {}, "Status nå"), el("dl", {}, el("div", {}, el("dt", {}, "Økonomien"), el("dd", {}, el("strong", {}, "Overskudd på driften."), el("p", {}, "Året før var det mindre."))),
+        el("div", {}, el("dt", {}, "Innbyggerne"), el("dd", {}, "100 innbyggere.")))),
+      el("section", {}, el("h2", {}, "Tallene"), el("p", {}, "Tall fra SSB. " + "x".repeat(${length}))),
+      kiBlock("proposal", row, {}, el("h2", {}, "Muligheter"), el("h3", {}, "Omsorg"), el("p", {}, "En vei å gå. " + "y".repeat(200), el("a", { href: "#section/x" }, "Se paragrafen"))),
+      el("section", {}, el("p", {}, "Etter blokken.")));
+    return { short: shortText(), all: asText(view) };
+  })()`);
+  // A caveat first in an AI block, as on a topic page, and a block whose own text is all closed (issue #1107).
+  for (const [name, length, closed] of [["caveat", 100, false], ["caveatCut", 1200, false], ["closed", 100, true]]) out.parts[name] = w.eval(`(() => {
+    const row = { generated_by: { model: "Modell", version: "1" }, written_on: "2026-12-26", review_status: "unreviewed" };
+    const way = el("article", {}, el("h3", {}, "Omsorg"), el("p", {}, "En vei å gå. " + "y".repeat(200), el("a", { href: "#section/x" }, "Se paragrafen")), el("h4", {}, "For"), el("ul", {}, el("li", {}, "Det taler for.")));
+    view.replaceChildren(el("h1", {}, "Kommunen"),
+      el("section", {}, el("h2", {}, "Tallene"), el("p", {}, "Tall fra SSB. " + "x".repeat(${length}))),
+      kiBlock("proposal", row, {}, el("h2", {}, "Veier videre"), el("p", { class: "soft" }, "Rekkefølgen er ikke en rangering."), ${closed} ? el("details", {}, el("summary", {}, "Vis veiene"), way) : way),
+      el("section", {}, el("p", {}, "Etter blokken.")));
+    return { short: shortText(), all: asText(view) };
+  })()`);
+  // An AI block where what stands under its first heading is closed, and so left out of the note.
+  out.parts.emptied = w.eval(`(() => {
+    const row = { generated_by: { model: "Modell", version: "1" }, written_on: "2026-12-26", review_status: "unreviewed" };
+    view.replaceChildren(el("h1", {}, "Kommunen"),
+      kiBlock("proposal", row, {}, el("h2", {}, "Muligheter"), el("section", {}, el("h3", {}, "Valgene"), el("details", {}, el("summary", {}, "Vis valgene"), el("p", {}, "Et valg."))),
+        el("section", {}, el("h3", {}, "Sammenheng"), el("ul", {}, el("li", {}, "En sak til: ", el("a", { href: "#section/x" }, "se paragrafen"))))));
+    return { short: shortText(), all: asText(view) };
+  })()`);
+  // A heading in a part of its own, as on several pages, one part deep and two, and a page with nothing but its heading and source (issue #1098).
+  out.parts.wrapped = w.eval(`(() => {
+    view.replaceChildren(el("div", {}, el("div", { class: "hero" }, el("p", { class: "overline" }, "Over tittelen."), el("h1", {}, "Tittel"), el("p", { class: "lead" }, "Ingressen.")),
+      el("section", {}, el("p", {}, "Under delen.")), el("div", { class: "note" }, el("strong", {}, "Les dette først"), el("p", {}, "Forbeholdet."))));
+    return { short: shortText() };
+  })()`);
+  w.eval(`view.replaceChildren(el("div", {}, el("h1", {}, "Bare tittel"), el("p", { class: "sources" }, "Kilde: SSB."))); takeAway("annet")`);
+  copied.length = 0; [...w.document.querySelectorAll(".takeaway button")].find(b => b.textContent === "Kopier kort notat").click();
+  const status = () => w.document.querySelector(".takeaway [role=status]").textContent;
+  await wait(() => status(), "the answer to the copy"); out.parts.bare = { said: status(), short: copied[0] };
 }
 run().catch(e => { out.error = String(e) + " on " + Object.keys(out).length + " done; faults: " + (frame.contentWindow.faults || []).join(" | "); }).finally(() => { document.getElementById("out").textContent = JSON.stringify(out); });
 </script>

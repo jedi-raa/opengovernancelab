@@ -52,11 +52,19 @@ COUNTS: dict[str, tuple[str, str, Mapping[str, list[str]]]] = {
 }
 
 
+def _selection(contents: str, select: Mapping[str, list[str]]) -> dict[str, Any]:
+    return {**select, "ContentsCode": [contents], "Tid": "top(1)"}
+
+
+def questions() -> list[tuple[str, dict[str, Any]]]:
+    return [(table, _selection(contents, select)) for table, contents, select in COUNTS.values()]
+
+
 def read(retrieved_at: str, get=pxweb.ask, counts: Mapping[str, tuple[str, str, Mapping[str, list[str]]]] = COUNTS) -> list[dict[str, Any]]:
     """One record for each count. A cell SSB leaves without a figure is ``None`` with SSB's mark, never zero."""
     records = []
     for name, (table, contents, select) in counts.items():
-        url = pxweb.data_url(table, {**select, "ContentsCode": [contents], "Tid": "top(1)"})
+        url = pxweb.data_url(table, _selection(contents, select))
         dataset = get(url)
         pxweb.check(dataset, table)
         if len(dataset["value"]) != 1:

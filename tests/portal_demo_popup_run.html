@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><pre id="out"></pre><script>
+// Opens a demo in the pop-up and follows the demo's own link back to the portal (QA on PR 911). It is done from the address the demo links to, and from
+// another one before the #, as when the bar shows a plain page's address: there the link loads the portal anew, and a step back in the history could undo it.
+// Which of the two wins is up to the browser, and differs from run to run. So the page looks at what decides it: the pop-up steps back when it closes on a
+// step of its own, and that step must be gone from the history when the demo's link closes it.
+const out = {}, DEMO = JSON.parse(decodeURIComponent(location.hash.slice(1)));
+// Chrome runs the clock fast here, and a page in a frame can take longer than any number of its seconds on a busy machine. So each try waits for a real answer from the server.
+const turn = () => fetch("run.html", { cache: "no-store" }).then(r => r.text()).then(() => new Promise(r => setTimeout(r, 5)));
+const wait = async (test, what) => { for (let i = 0; i < 2000; i++) { if (test()) return; await turn(); } throw new Error("waited for " + what); };
+async function from(start) {
+  const frame = document.createElement("iframe"); frame.style.cssText = "width:1200px;height:800px";
+  await new Promise(r => { frame.onload = r; frame.src = start + "#losninger"; document.body.append(frame); });
+  const w = frame.contentWindow, d = w.document;
+  await wait(() => d.querySelector("#view .takeaway"), "the page");
+  let own = null; const close = w.HTMLDialogElement.prototype.close; w.HTMLDialogElement.prototype.close = function () { own = Boolean(w.history.state && w.history.state.popup); close.call(this); };
+  w.openDemoPreview(DEMO);
+  const inner = d.querySelector(".popup-frame"), back = () => inner.contentDocument && inner.contentDocument.readyState === "complete" && inner.contentDocument.querySelector(".demo-band a");
+  await wait(back, "the demo");
+  back().click();
+  await wait(() => frame.contentWindow.location.hash !== "#losninger" && frame.contentDocument.readyState === "complete" && !frame.contentDocument.getElementById("popup"), "the service");
+  out[start] = [decodeURIComponent(frame.contentWindow.location.hash), own];
+  frame.remove();
+}
+from("./").then(() => from("index.html")).catch(e => { out.error = String(e); }).finally(() => { document.getElementById("out").textContent = JSON.stringify(out); });
+</script>

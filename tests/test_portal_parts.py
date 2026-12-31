@@ -22,6 +22,19 @@ def test_every_part_is_included_once_and_nothing_is_left_unjoined():
     assert joined.count("<script>") == 1 and joined.count("<style>") == 1
 
 
+def test_another_page_may_take_a_part_of_the_portal(tmp_path: Path):
+    """What two pages use is one file. It is looked for in site/portal/src and nowhere else."""
+    for folder, parts in {"portal": {"m.js": "model()"}, "new": {"page.html": "<script>\n<!-- include: portal/m.js -->\n<!-- include: a.js -->\n</script>\n", "a.js": "a()\n"}}.items():
+        (tmp_path / folder / "src").mkdir(parents=True)
+        for name, text in parts.items():
+            (tmp_path / folder / "src" / name).write_text(text, "utf-8")
+    assert page(tmp_path / "new") == "<script>\nmodel()\na()\n</script>\n"
+    (tmp_path / "portal" / "src" / "m.js").unlink()
+    with pytest.raises(FileNotFoundError):
+        page(tmp_path / "new")
+    assert not INCLUDE.search("<!-- include: other/m.js -->\n") and not INCLUDE.search("<!-- include: portal/../m.js -->\n")
+
+
 def test_the_page_is_not_committed_as_a_whole():
     """The joined page is made, not kept: two copies would drift apart."""
     ignored = (ROOT / ".gitignore").read_text("utf-8")

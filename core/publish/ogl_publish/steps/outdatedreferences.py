@@ -126,7 +126,8 @@ _OLD_LAW = re.compile(
 _OLD_LAW_HEADING = re.compile(r"ikraft|iverksett|overgang|opphev|endring i andre|endringer i|sluttføresegn|gjennomføring av lov|i kraft", re.IGNORECASE)
 _DECISIONS_LIE_IN = ("del", "ins", "stv")  # the folders of the regulations pack for delegations, instructions and decisions of Stortinget
 _DECISION = re.compile(r"^(?:delegering|ikraft|iverkset|endring|oppheving|fastsett|overføring)", re.IGNORECASE)
-_NUMBER_NEAR = re.compile(r"§|\d{4}|kap", re.IGNORECASE)
+# A chapter is "kap." or "kapittel", also inside "delkapittel". "kap" inside "ekteskap" or "selskap", and "kapital", are other words (issue #988).
+_NUMBER_NEAR = re.compile(r"§|\d{4}|\bkap(?!ital|asit)|kapit(?:tel|l)", re.IGNORECASE)
 
 
 def _classes(element: Any) -> set[str]:
@@ -135,6 +136,11 @@ def _classes(element: Any) -> set[str]:
 
 def _text(element: Any) -> str:
     return " ".join(element.text_content().split())
+
+
+def _without_marks(element: Any) -> str:
+    """The words without the numbers of footnotes: "§§ 13-2 og 13-7" with a mark for note 1 is not "13-71"."""
+    return " ".join("".join(element.xpath(".//text()[not(ancestor::sup[contains(@class, 'footnotereference')])]")).split())
 
 
 def _norm(part: str) -> str:
@@ -201,7 +207,7 @@ def read_file(item: tuple[str, str]) -> dict[str, Any] | None:
             parent = None
         if parent is not main:
             continue
-        around, cited = _text(block if block is not None else link.getparent()), " ".join(link.text_content().split())
+        around, cited = _without_marks(block if block is not None else link.getparent()), _without_marks(link)
         at = max(0, around.find(cited))
         links.append([href, article.get("id") if article is not None else None, cited, around[max(0, at - 250): at + 250], around[max(0, at - 70): at + len(cited) + 25]])
     return {"document": document, "file": name, "title": field.get("title") or "", "units": units, "links": links}
@@ -250,6 +256,11 @@ def set_aside(kind: str, words: str, near: str, heading: str, title: str, file: 
     return None
 
 
+def strength(repeal: Mapping[str, Any]) -> tuple[bool, bool, str]:
+    """Which of several acts that repeal one document is told of: Lovdata's own marking before the words, a law before a regulation when it is a law that goes, and then the newest."""
+    return repeal["how"] == "marking", repeal["act"].split(":")[0] == repeal["document"].split(":")[0], repeal["act"].split(":")[1]
+
+
 def find(files: list[Mapping[str, Any]], repeals: Iterable[Mapping[str, Any]]) -> tuple[list[dict[str, Any]], Counter[str]]:
     """The rows, and a count of the links read and of those left out."""
     law, said, count = Law(files), defaultdict(list), Counter()
@@ -280,8 +291,7 @@ def find(files: list[Mapping[str, Any]], repeals: Iterable[Mapping[str, Any]]) -
             evidence = None
             if kind == "document_not_in_packs" and said.get(document):
                 kind = "document_repealed"
-                # Lovdata's own marking before the words, a law before a regulation when it is a law that goes, and then the newest.
-                best = max(said[document], key=lambda r: (r["how"] == "marking", r["act"].split(":")[0] == document.split(":")[0], r["act"].split(":")[1]))
+                best = max(said[document], key=strength)
                 evidence = {"from": "lovtidend", "words": best["words"], "act_id": best["act"], "act_title": best["act_title"], "date_in_force_raw": best["date_in_force_raw"], "how": best["how"]}
             elif kind in REPEALED and unit:
                 evidence = {"from": "note_under_the_section", "words": unit["note"]} if unit["note"] else {"from": "heading", "words": unit["said"]}
@@ -335,7 +345,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     documents, sections = {r["id"]: r for r in build.rows("document")}, {r["id"]: r for r in build.rows("section")}
     files, unread = [], 0
     for name in PACKS:
-        for found in Kept.from_environment(f"outdated-references-{name.replace('_', '-')}", [Path(__file__)]).each(_members(Path(build.input(name).path)), read_file):
+        for found in Kept.from_environment(f"outdated-references-{name.replace('_', '-')}", [Path(__file__)]).each_on_all_cores(_members(Path(build.input(name).path)), read_file):
             if found is None:
                 unread += 1
             # Two files can give one document (the Constitution in bokmål and nynorsk). The one the graph was made from is read.
@@ -359,7 +369,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.check("outdated references: the connector's run passed its own checks", manifest.get("ok") is True, "ok is " + repr(manifest.get("ok")))
     build.check("outdated references: Lovtidend's packs were read whole", len(repeals) >= options.get("fewest_repeals", FEWEST_REPEALS), f"{len(repeals)} repeals; at least {options.get('fewest_repeals', FEWEST_REPEALS)}")
     build.check("outdated references: the links of both packs were read", count["links"] >= options.get("fewest_links", FEWEST_LINKS), f"{count['links']} links; at least {options.get('fewest_links', FEWEST_LINKS)}")
-    build.check_none("outdated references: every row called repealed has the words that say so", [r["id"] for r in kept if r["kind"] in REPEALED and not _says_repealed(r["evidence"])])
+    build.check_none("outdated references: every row called repealed has the words that say so", [r["id"] for r in kept if r["kind"] in REPEALED and not says_repealed(r["evidence"])])
     build.check_none("outdated references: a row without such words is not called repealed", [r["id"] for r in kept if r["kind"] not in KINDS or (r["kind"] not in REPEALED and r["evidence"])])
     build.check_none("outdated references: no document called gone is in the build", [r["id"] for r in kept if r["kind"].startswith("document") and r["cited_document_id"] in documents])
     build.check_none("outdated references: every row is unreviewed", [r["id"] for r in kept if r["review_status"] != "unreviewed"])
@@ -373,5 +383,5 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     }
 
 
-def _says_repealed(evidence: Mapping[str, Any] | None) -> bool:
+def says_repealed(evidence: Mapping[str, Any] | None) -> bool:
     return bool(evidence and evidence["words"] and re.search(r"opph", evidence["words"], re.IGNORECASE))

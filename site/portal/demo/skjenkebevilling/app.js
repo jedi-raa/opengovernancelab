@@ -110,13 +110,13 @@
   const list = items => `<ul>${items.map(item => `<li>${item}</li>`).join("")}</ul>`;
   /** kind er ok, wait eller stop. Uten kind er boksen nøytral. */
   const box = (kind, ...paragraphs) => `<div class="box ${kind}">${paragraphs.map(text => (text.startsWith("<ul>") ? text : `<p>${text}</p>`)).join("")}</div>`;
-  const law = section => `<a href="https://lovdata.no/lov/1989-06-02-27/%C2%A7${section}">alkoholloven § ${section}</a>`;
-  const regulation = section => `<a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A7${section}">alkoholforskriften § ${section}</a>`;
-  const administrationAct = section => `<a href="https://lovdata.no/lov/1967-02-10/%C2%A7${section}">forvaltningsloven § ${section}</a>`;
+  const law = section => `<a href="https://lovdata.no/lov/1989-06-02-27/%C2%A7${section}" target="_blank" rel="noopener">alkoholloven § ${section}</a>`;
+  const regulation = section => `<a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A7${section}" target="_blank" rel="noopener">alkoholforskriften § ${section}</a>`;
+  const administrationAct = section => `<a href="https://lovdata.no/lov/1967-02-10/%C2%A7${section}" target="_blank" rel="noopener">forvaltningsloven § ${section}</a>`;
   const GUIDE = "https://www.helsedirektoratet.no/rundskriv/alkoholloven/";
-  const guide1 = `<a href="${GUIDE}kapittel-1-alminnelige-bestemmelser">Helsedirektoratets rundskriv, kapittel 1</a>`;
-  const guide4 = `<a href="${GUIDE}kapittel-4-kommunale-skjenkebevillinger">Helsedirektoratets rundskriv, kapittel 4</a>`;
-  const bergenGuidelines = "<a href=\"https://www.bergen.kommune.no/api/rest/filer/V51903878\">Bergens retningslinjer</a>";
+  const guide1 = `<a href="${GUIDE}kapittel-1-alminnelige-bestemmelser" target="_blank" rel="noopener">Helsedirektoratets rundskriv, kapittel 1</a>`;
+  const guide4 = `<a href="${GUIDE}kapittel-4-kommunale-skjenkebevillinger" target="_blank" rel="noopener">Helsedirektoratets rundskriv, kapittel 4</a>`;
+  const bergenGuidelines = "<a href=\"https://www.bergen.kommune.no/api/rest/filer/V51903878\" target=\"_blank\" rel=\"noopener\">Bergens retningslinjer</a>";
 
   /** Skriver bare når noe er nytt, så skjermlesere ikke får det samme to ganger og fokus blir stående. */
   const written = new Map();
@@ -590,7 +590,7 @@
       <h4 id="warning-title">Varsel: vi vurderer å inndra skjenkebevillingen</h4>
       <p>Dette har skjedd de siste to årene:</p>
       ${list(points.counted.map(control => `${dateText(control.on)}: ${control.breaches.map(breach => breachLine(control, breach)).join("; ")}`))}
-      <p>Til sammen er det ${pointsText(points.in_two_years)}. Tolv prikker eller flere på to år gir inndragning. ${capital(pointsText(points.in_two_years))} gir ${daysText(points.withdrawn_days)} uten bevilling. Det følger av ${regulation("10-2")} og ${regulation("10-3")}, og av <a href="https://www.helsedirektoratet.no/rundskriv/alkoholforskriften-med-kommentarer/kapittel-10-inndragning-av-salgs-og-skjenkebevillinger">Helsedirektoratets tabell over dager</a>.</p>
+      <p>Til sammen er det ${pointsText(points.in_two_years)}. Tolv prikker eller flere på to år gir inndragning. ${capital(pointsText(points.in_two_years))} gir ${daysText(points.withdrawn_days)} uten bevilling. Det følger av ${regulation("10-2")} og ${regulation("10-3")}, og av <a href="https://www.helsedirektoratet.no/rundskriv/alkoholforskriften-med-kommentarer/kapittel-10-inndragning-av-salgs-og-skjenkebevillinger" target="_blank" rel="noopener">Helsedirektoratets tabell over dager</a>.</p>
       <p>Dere kan svare før vi bestemmer noe. Fristen er to uker fra dere fikk varselet. Dere kan se dokumentene i saken.</p>
       <p>Hilsen Eksempel kommune</p>${STAMP}</article>`);
   }
@@ -623,11 +623,11 @@
   function showContinuation() {
     const needs = [
       ["policy-reviewed", "kommunestyret må gå gjennom alkoholpolitikken"],
-      ["criteria-written", "kommunen må skrive kriterier"],
+      ...(checked("only-some-places") ? [["criteria-written", "kommunen må skrive kriterier"]] : []),
       ["decided-in-time", "stedet må få sitt eget vedtak i tide"],
     ];
     const { allowed } = Engine.answer("event", {
-      what: "goes_on_without_application", council_reviewed_policy: checked("policy-reviewed"),
+      what: "goes_on_without_application", council_reviewed_policy: checked("policy-reviewed"), only_some_places: checked("only-some-places"),
       written_criteria: checked("criteria-written"), decided_before_end: checked("decided-in-time"),
     });
     const missing = needs.filter(([id]) => !checked(id)).map(([, text]) => text);

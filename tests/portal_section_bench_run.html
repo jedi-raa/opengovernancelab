@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><pre id="out"></pre><script>
+// Opens the workbench of some sections and reads the shared answer at the top, the list under it and the draft the reader copies (issue #1028).
+const out = {}, frame = document.createElement("iframe"); frame.style.cssText = "width:1400px;height:900px";
+const wait = async (test, what) => { for (let i = 0; i < 400; i++) { if (test()) return; await new Promise(r => setTimeout(r, 25)); } throw new Error("waited for " + what); };
+const every = s => [...frame.contentDocument.querySelectorAll(s)], words = n => n.textContent.replace(/\s+/g, " ").trim();
+async function run() {
+  for (const id of JSON.parse(decodeURIComponent(location.hash.slice(1)))) {
+    frame.remove(); await new Promise(r => { frame.onload = r; frame.src = "index.html?" + id + "#arbeidsbenk/paragraf/" + encodeURIComponent(id); document.body.append(frame); });
+    await wait(() => every("#view .wb-layer").length, id);
+    await Promise.all(every("#view .consequence").map(n => n.ready));
+    out[id] = { top: every("#view .consequence .answer").map(words), layers: every("#view .wb-layer").map(words), all: words(frame.contentDocument.getElementById("view")) };
+  }
+}
+run().catch(e => { out.error = String(e); }).finally(() => { document.getElementById("out").textContent = JSON.stringify(out); });
+</script>

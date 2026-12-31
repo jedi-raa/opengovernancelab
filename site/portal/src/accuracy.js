@@ -22,14 +22,16 @@ const accuracyPlace = r => [r.document_in_build ? link("document/" + enc(r.docum
   r.from_section_id ? [", ", link("section/" + enc(r.from_section_id), sectionName(r.from_section_number))] : r.place === "header" ? ", oppgitt som hjemmel øverst i dokumentet" : r.place === "outside" ? ", utenfor paragrafene" : ""];
 const accuracySection = s => s.in_build ? link("section/" + enc(s.id), s.document_title + " " + sectionName(s.number)) : s.document_title + " " + sectionName(s.number);
 const ACCURACY_OUTCOME = { right: "Lander på en paragraf skjemaet oppgir", wrong: "Lander feil", missed: "Paragrafen finnes, men lenken går bare til dokumentet",
-  right_document: "Skjemaet oppgir hele loven eller forskriften, og lenken går dit", not_in_the_packs: "Det skjemaet oppgir, er ikke i datagrunnlaget", unsure: "Kan ikke avgjøres" };
+  right_document: "Skjemaet oppgir hele loven eller forskriften, og lenken går dit", not_in_the_packs: "Det skjemaet oppgir, er ikke i dataene våre", unsure: "Kan ikke avgjøres" };
 function accuracyLink(r) {
   return el("li", {}, el("strong", {}, r.form), el("div", {}, "Oppgitt: " + [r.title_as_written, /^https?:/.test(r.reference_as_written || "") ? null : r.reference_as_written].filter(Boolean).join(", ")),
     el("div", { class: "soft" }, r.landed_number ? "Lander på " + sectionName(r.landed_number) + "." : r.landed_document ? "Lander på dokumentet." : "Lander ikke.",
       r.not_covered && r.not_covered.length ? " Ingen lenke for " + r.not_covered.map(sectionName).join(", ") + "." : ""));
 }
 async function accuracyView() {
+  const movedOn = pageWatch();
   const body = await api("/accuracy"), { figures: f, sections, links, about } = body.data;
+  if (movedOn()) return;
   visit("Hvor godt treffer lovgrafen?");
   const all = sections.flatMap(s => s.references.map(r => ({ ...r, target: s }))), differ = all.filter(r => r.found_by !== "both"), counted = sections.map(s => s.both + s.only_count);
   const total = counted.reduce((a, b) => a + b, 0), top = sections[counted.indexOf(Math.max(...counted))], none = sections.filter(s => !s.both && !s.only_count).length;

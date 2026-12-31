@@ -157,17 +157,17 @@ def test_the_field_opens_the_groups_with_a_hit_and_says_when_there_is_none(used:
 
 @needs_chrome
 def test_the_banner_is_the_kommuneleders_own(used: dict):
-    assert used["banner"] == "Kommuneleder · din kommune"
+    assert used["banner"] == "Kommunalledelse · din kommune"
     assert used["draftBesideTheName"]   # the mark stands with the name it is about, not loose beside the buttons (#764)
 
 
 @needs_chrome
 def test_the_roles_are_buttons_on_the_start_page_and_the_same_choice_as_in_the_header(used: dict):
-    """The owner did not find the roles on a phone, where "Vis som" lies behind "Meny" (22 Dec 2026)."""
+    """The owner did not find the roles on a phone, where the choice of role lay behind "Meny" (22 Dec 2026)."""
     roles = used["roles"]
-    assert roles["names"] == ["Alle", "Kommuneleder", "Folkevalgt", "Departementsleder", "Utreder", "Høringsinstans", "Stortingsrådgiver", "Næringsrådgiver", "Kommunejurist", "Skjemaeier"] and roles["before"]
+    assert roles["names"] == ["Alle", "Kommunalledelse", "Kommunalpolitikk", "Juss og internkontroll", "Stortingspolitikk", "Statlig styring", "Regelutvikling", "Skjemaforvaltning", "Bedriftsledelse", "Næringsrådgivning", "Rettigheter og tjenester", "Demokrati og medbestemmelse"] and roles["before"]
     assert roles["start"]["pressed"] == ["Alle"] and roles["start"]["header"] == "" and roles["start"]["banner"] is None
-    assert roles["chosen"] == {"pressed": ["Kommuneleder"], "header": "kommuneleder", "focus": "rolle-kommuneleder", "banner": "Kommuneleder · arbeidsflate"}
+    assert roles["chosen"] == {"pressed": ["Kommunalledelse"], "header": "kommuneleder", "focus": "rolle-kommuneleder", "banner": "Kommunalledelse · arbeidsflate"}
 
 
 @needs_chrome
@@ -298,8 +298,24 @@ def test_nothing_about_the_hearings_stands_above_the_kommunes_own_picture(used: 
 @needs_node
 def test_a_kommune_without_a_summary_says_so_first_and_leads_on():
     """Most kommuner have no summary from AI (issue #635). One line says so, and a request that failed is not told as that."""
-    line = render('((name, code) => { const workbench = { address: c => "arbeidsbenk/" + c }; return eval("(" + noSummary.toString() + ")")(name, code); })', {"__args": ["Prøvestad", "9999"]})
+    line = render('((name, code) => { const workbenchWays = { address: c => "arbeidsbenk/" + c }; return eval("(" + noSummary.toString() + ")")(name, code); })', {"__args": ["Prøvestad", "9999"]})
     assert text(line) == "Siden har ikke en oppsummering fra KI for Prøvestad nå. Du kan se hvordan det står til i alle kommuner eller lage en sak med tallene for kommunen."
     assert [a["attrs"]["href"] for a in find(line, "a")] == ["#landet", "#arbeidsbenk/9999"]
     view = LAB.read_text("utf-8")
     assert "said || (whole ? noSummary(chosen.name, chosen.code) : null)" in view and view.index("said || (whole") < view.index("decisionsFor(sheets, chosen.code")
+
+
+@needs_chrome
+def test_the_services_that_are_not_sorted_are_counted_found_and_fetched_only_when_they_are_looked_for(used: dict):
+    """The page of all services (issue #943), with two of the state's services that stand in no area."""
+    seen, count = used["services"], lambda said: [int(n) for n in re.findall(r"\d+", said)]
+    assert count(seen["lead"])[:2] == [seen["dots"] + 2, seen["dots"]] and not seen["before"] and seen["after"] == 1   # the file is asked for once, by the search
+    assert count(seen["found"]["count"]) == [2, seen["dots"] + 2] and all(w in seen["found"]["rest"] for w in ("Løyve til romferd", "Tilskudd til romferd", "Ikke validert"))
+    assert count(seen["empty"]["count"]) == [seen["dots"]] and seen["empty"]["rest"] is None
+
+
+@needs_chrome
+def test_home_and_end_go_to_the_first_and_the_last_service_and_do_not_scroll_the_page(used: dict):
+    seen = used["services"]
+    assert seen["dots"] > 1 and seen["first"] != seen["last"]
+    assert seen["keys"] == {"end": [True, seen["last"]], "home": [True, seen["first"]]}

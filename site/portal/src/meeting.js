@@ -59,10 +59,12 @@ function meetingNote(sheet, name, steps) {
 }
 // With no matter in the address: the matters there is a page for, the reader's own kommune first.
 async function meetingList() {
+  const movedOn = pageWatch();
   const [body, all] = await Promise.all([api("/decision-sheets").catch(notThere), api("/kommuner").catch(notThere)]), home = mineKommune();
+  if (movedOn()) return;
   const sheets = (body ? body.data : []).filter(s => s.region_code && kiMarked(s)), name = Object.fromEntries((all ? all.data : []).map(k => [k.region_code, k.region_name]));
   const one = s => el("li", {}, link(meetingAddress(s), s.question), el("div", { class: "soft" }, name[s.region_code] || "")), own = home ? sheets.filter(s => s.region_code === home.code) : [], others = sheets.filter(s => !own.includes(s));
-  show(el("p", { class: "overline" }, "For deg som er folkevalgt"), el("h1", { class: "small" }, "Før møtet"), el("p", { class: "lead" }, "Få saken kort, spørsmål å ta med, og hva du kan gjøre i møtet."),
+  show(el("p", { class: "overline" }, "Kommunalpolitikk"), el("h1", { class: "small" }, "Før møtet"), el("p", { class: "lead" }, "Få saken kort, spørsmål å ta med, og hva du kan gjøre i møtet."),
     el("section", { class: "group" }, el("h2", { class: "small" }, "Sjekk saken du har fått"), el("p", {}, "Gå gjennom sakspapirene med seks spørsmål, og få en tekst med det du vil spørre om. Det virker i alle kommuner."), el("p", { class: "go" }, link(caseAt(home ? home.code : ""), "Sjekk saken" + (home && home.name ? " i " + home.name : "")))),
     !sheets.length ? el("p", {}, "Ingen saker er skrevet ennå.") : null,
     home && sheets.length ? el("section", { class: "group" }, el("h2", { class: "small" }, home.name), own.length ? el("ul", { class: "list" }, own.map(one)) : el("p", {}, "Vi har ingen sak for " + home.name + " ennå. ", link("kommune/" + enc(home.code), "Se hva som er på vei i kommunen"))) : null,
@@ -71,8 +73,10 @@ async function meetingList() {
   foot(...[body, all].filter(Boolean));
 }
 async function meetingView(id) {
+  const movedOn = pageWatch();
   if (!id) return meetingList();
   const [body, all, can] = await Promise.all([api("/decision-sheets").catch(notThere), api("/kommuner").catch(notThere), api("/meeting-steps").catch(notThere)]);
+  if (movedOn()) return;
   const sheet = body ? body.data.find(s => s.id === id && kiMarked(s)) : null;
   if (!sheet) {
     const gone = leftOutOf(body).find(x => x.id === id);

@@ -72,6 +72,22 @@ def test_only_404_and_410_are_dead_and_every_other_answer_has_its_own_word(answe
     assert (record["verdict"], record["http_status"]) == (verdict, status)
 
 
+@pytest.mark.parametrize("answer, verdict", [(200, "ok"), (400, "unclear"), (404, "unclear"), (403, "refused"), (500, "error"), (None, "error")])
+def test_a_page_that_is_the_same_for_every_form_is_settled_by_what_its_script_asks(answer, verdict):
+    """skjema.no answers 200 with an empty page for a form that does not exist: that alone is no yes (issue #866)."""
+    form, api = "https://skjema.no/loppa/701660", "https://api.skjema.no/loppa/cultures/701660"
+    record, web = ask(form, {form: page(""), **({api: Reply(answer, {})} if answer else {})})
+    assert record["verdict"] == verdict and web.asked[-1] == ("GET", api)
+    closed, web = ask(form, {form: page(""), api: Reply(200, {}), "https://api.skjema.no/robots.txt": Reply(200, {}, b"User-agent: *\nDisallow: /")})
+    assert closed["verdict"] == "refused" and ("GET", api) not in web.asked
+    login = "https://skjema.no/loppa/confirmprivacylogin?shortname=701660"
+    assert ask(login, {login: page("")})[0]["verdict"] == "unclear"
+
+
+def test_the_page_of_a_form_supplier_that_says_the_form_is_not_there_is_not_ok():
+    assert ask(A, {A: page("Kan ikke finne skjemaet Skjemaet finnes ikke")})[0]["verdict"] == "unclear"
+
+
 def test_a_page_that_only_has_the_words_of_an_error_page_in_a_script_is_not_dead():
     record, _ = ask(A, {A: Reply(200, HTML, b"<title>Skjema</title><script>const t = 'Page not found'</script><p>Velkommen</p>")})
     assert record["verdict"] == "ok" and record["page_title"] == "Skjema"
@@ -360,6 +376,9 @@ def test_every_outside_link_of_the_export_is_collected_with_the_page_that_carrie
     assert links[A].carried_by[0] == {"file": "data/forms.json", "field": "web_address", "id": "form:1", "page": "#form/form:1"}
     assert links["https://ut.example.no/side"].carried_by == [{"file": "data/doc/law-2001-01-01-1.json", "field": "refers_to", "id": "law:2001-01-01-1", "page": "#document/law:2001-01-01-1"}]
     assert links["https://register.example.no/1"].forms == []
+    (dist / "data" / "kommune_local").mkdir()
+    (dist / "data" / "kommune_local" / "1820.json").write_text(json.dumps({"service_forms": [{"id": "s", "forms": [{"url": "https://form.example.no/1"}]}]}), "utf-8")
+    assert outsidelinks.collect(dist)["https://form.example.no/1"].carried_by[0]["page"] == "#kommune-lokalt/1820"
 
 
 def test_an_address_the_page_builds_itself_is_in_the_list_as_a_reader_would_open_it(dist):
@@ -373,6 +392,21 @@ def test_an_address_the_page_builds_itself_is_in_the_list_as_a_reader_would_open
     assert figure.replace("{code}", "0301") in links and not any("{" in url for url in links)
     assert links[table].places == 2 and links[table].carried_by[0]["file"] == "les/kommune/0301.html"
     assert "https://annet.example.no/x" not in links   # the other links of the plain pages come from the data files, which are read
+
+
+def test_an_address_other_files_repeat_does_not_make_the_list_grow(dist):
+    """Two folders say again what other files say, and an address keeps its first places."""
+    pages = [{"url": f"https://kommune.example.no/{n}"} for n in range(4)]
+    (dist / "data" / "kommune_local").mkdir()
+    for code in ("0301", "1103", "1820", "4601", "5610"):
+        (dist / "data" / "kommune_local" / f"{code}.json").write_text(json.dumps({"service_pages": pages}), "utf-8")
+    before = outsidelinks.rows(outsidelinks.collect(dist))
+    row = next(r for r in before if r["url"] == pages[0]["url"])
+    assert row["places"] == 5 and [c["page"] for c in row["carried_by"]] == ["#kommune-lokalt/0301", "#kommune-lokalt/1103", "#kommune-lokalt/1820"]
+    for folder, name in (("service_pages", "barnehage"), ("section_state", "2001")):
+        (dist / "data" / folder).mkdir()
+        (dist / "data" / folder / f"{name}.json").write_text(json.dumps(pages), "utf-8")
+    assert outsidelinks.rows(outsidelinks.collect(dist)) == before
 
 
 def test_the_list_does_not_grow_with_the_sections_of_the_laws(dist):
@@ -391,12 +425,82 @@ def test_a_page_that_does_not_name_the_form_is_marked_and_still_ok(words, named)
     assert ask(A, {A: page(words, 404)}, [("LDIR-910", "Skogfond")])[0]["names_the_form"] is None
 
 
+def in_parts(dist: Path) -> Path:
+    """The list as the export writes it."""
+    said, texts = outsidelinks.in_parts(outsidelinks.rows(outsidelinks.collect(dist)))
+    (dist / outsidelinks.PARTS).mkdir(exist_ok=True)
+    for name, text in {**texts, outsidelinks.FILE: json.dumps(said)}.items():
+        (dist / name).write_text(text, "utf-8")
+    return dist / outsidelinks.FILE
+
+
+def many(count: int, words: str = "") -> list[dict]:
+    return [{"url": f"https://a.example.no/{n:06}{words}", "carried_by": [], "places": 1, "forms": [["X-1", "Skjønn"]]} for n in range(count)]
+
+
+def test_the_parts_hold_every_link_once_and_none_is_over_the_size(monkeypatch):
+    """Issue #1049: the size is counted in bytes, and a list of any length is cut."""
+    monkeypatch.setattr(outsidelinks, "PART_BYTES", 1000)
+    rows = many(40, "/æøå")
+    said, texts = outsidelinks.in_parts(rows)
+    assert [row for text in texts.values() for row in json.loads(text)] == rows and said["links"] == 40
+    assert [p["file"] for p in said["parts"]] == list(texts) == [f"data/outside_links/{n}.json" for n in range(1, len(texts) + 1)] and len(texts) == 5
+    assert all(p["bytes"] == len(texts[p["file"]].encode("utf-8")) <= 1000 and p["links"] == len(json.loads(texts[p["file"]])) for p in said["parts"])
+    assert outsidelinks.in_parts([]) == ({"links": 0, "parts": []}, {})
+    big = many(3, "x" * 2000)                                              # a row over the size alone has a part alone; none is lost
+    assert [len(json.loads(text)) for text in outsidelinks.in_parts(big)[1].values()] == [1, 1, 1]
+
+
+def test_the_check_fetches_the_parts_from_the_site_as_the_workflow_runs_it(dist, tmp_path, monkeypatch, capsys):
+    """The workflow fetches one file, into a folder without the parts, and names the site in SITE."""
+    step = next(s["run"] for s in yaml.safe_load((ROOT / ".github/workflows/link-status.yml").read_text("utf-8"))["jobs"]["check"]["steps"] if "link_status.py check" in s.get("run", ""))
+    assert "check outside_links.json --out out" in step
+    monkeypatch.setattr(outsidelinks, "PART_BYTES", 400)
+    links = outsidelinks.collect(dist)
+    alone = tmp_path / "runner" / "outside_links.json"
+    alone.parent.mkdir()
+    alone.write_bytes(in_parts(dist).read_bytes())
+    asked, asker = [], link_status.Asker
+
+    def site(address: str) -> bytes | None:
+        asked.append(address)
+        file = dist / address.removeprefix("https://portal.example/")
+        return file.read_bytes() if file.is_file() else None
+
+    monkeypatch.setattr(link_status, "download", site)
+    monkeypatch.setattr(link_status, "Asker", lambda: asker(Web({url: page("Her") for url in links}), pause=0))
+    monkeypatch.setenv("SITE", "https://portal.example")
+    command = ["check", str(alone), "--out", str(tmp_path / "out")]
+    assert link_status.main(command) == 0
+    records = [json.loads(line) for line in (tmp_path / "out" / "link_status.jsonl").read_text("utf-8").splitlines()]
+    assert {r["url"]: r["carried_by"] for r in records} == {url: link.carried_by for url, link in links.items()}
+    assert len(asked) > 1 and asked[0] == "https://portal.example/data/outside_links/1.json"
+
+    # A part that is gone, or is from another build, stops the check: the links it held must not vanish unseen.
+    last = dist / asked[-1].removeprefix("https://portal.example/")
+    last.write_text("[]", "utf-8")
+    assert link_status.main(command) == 1 and "is not the part the list names" in capsys.readouterr().err
+    last.unlink()
+    assert link_status.main(command) == 1 and "is not on https://portal.example" in capsys.readouterr().err
+    monkeypatch.delenv("SITE")
+    assert link_status.main(command) == 1 and "the parts are not beside" in capsys.readouterr().err
+    said = json.loads(alone.read_text("utf-8"))
+    said["parts"][0]["file"] = "data/outside_links/../../../x.json"
+    alone.write_text(json.dumps(said), "utf-8")
+    assert link_status.main(command) == 1 and "is not the name of a part" in capsys.readouterr().err
+
+
+def test_a_list_from_before_the_parts_is_still_read(tmp_path):
+    """The site that is live has the list in one file until the next publish."""
+    (tmp_path / "outside_links.json").write_text(json.dumps(many(3)), "utf-8")
+    assert list(outsidelinks.read(tmp_path / "outside_links.json")) == [r["url"] for r in many(3)]
+
+
 def run(dist: Path, out: Path, monkeypatch, answers: dict) -> tuple[int, Web]:
     web = Web(answers)
     asker = link_status.Asker
     monkeypatch.setattr(link_status, "Asker", lambda: asker(web, pause=0))
-    listed = dist / outsidelinks.FILE
-    listed.write_text(json.dumps(outsidelinks.rows(outsidelinks.collect(dist))), "utf-8")
+    listed = in_parts(dist)
     assert outsidelinks.read(listed) == outsidelinks.collect(dist)          # what is written is what is read, and the list itself is left out
     return link_status.main(["check", str(listed), "--out", str(out)]), web
 

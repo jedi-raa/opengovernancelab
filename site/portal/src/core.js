@@ -1,7 +1,21 @@
 "use strict";
 const view = document.getElementById("view");
-// What a tool that runs no script reads instead of the page (ogl_publish.plainpages): taken away before the first view is drawn.
-{ const front = document.getElementById("plain-front"); if (front && front.remove) front.remove(); }
+// Two regions with one name cannot be told apart in a screen reader's list of them: two AI boxes about the same, or the same answer under two
+// laws in a list. The second and later get a number (issue #1046). Views fill in as their data comes, so this follows every change.
+function numberRegions() {
+  const seen = new Map();
+  for (const region of view.querySelectorAll("section[aria-label], [role=region][aria-label]")) {
+    const name = region.dataset.name || region.getAttribute("aria-label"), n = (seen.get(name) || 0) + 1, said = n > 1 ? name + ", nr. " + n : name;
+    seen.set(name, n);
+    if (n > 1) region.dataset.name = name;
+    if (region.getAttribute("aria-label") !== said) region.setAttribute("aria-label", said);
+  }
+}
+if (view && typeof MutationObserver === "function") new MutationObserver(numberRegions).observe(view, { childList: true, subtree: true });
+// What a tool that runs no script reads instead of the page (ogl_publish.plainpages): taken away before the first view is drawn. A script waits
+// for the page's style, so the style is here by now, or it did not come at the first try: then the intro is kept, hidden, for the page to show
+// if the style never comes (ogl_publish.portal GUARD).
+{ const front = document.getElementById("plain-front"); if (front && front.remove && getComputedStyle(document.body).visibility !== "hidden") front.remove(); }
 const TYPE = { HENVISER_TIL: "viser til", HJEMLER: "har hjemmel i", HJEMMEL_IN_TEXT: "nevner som hjemmel i teksten", ENDRER: "endrer", OPPHEVER: "opphever" };
 const TYPE_IN = { HENVISER_TIL: "henvisninger", HJEMLER: "hjemler (fra forskriftens hode)", HJEMMEL_IN_TEXT: "steder der ordene «hjemmel i» står i teksten", ENDRER: "endringer", OPPHEVER: "opphevelser" };
 // A legal basis is of two types (issue #174). A regulation's header names the provisions it is issued under (HJEMLER):
@@ -10,17 +24,6 @@ const TYPE_IN = { HENVISER_TIL: "henvisninger", HJEMLER: "hjemler (fra forskrift
 const issuedUnder = r => r.type === "HJEMLER";
 const basisInText = r => r.type === "HJEMMEL_IN_TEXT";
 const KIND = { law: "Lov", forskrift: "Forskrift" };
-
-// ---- the search field's own words (issue #298) --------------------------------------------------------------
-// The search covers laws and regulations, and the field says so in the words that fit: the whole phrase where the field is
-// long (from 2016 pixels, in the first row), and the two nouns where it is short. The label a screen reader
-// is given is the same everywhere and is not these words.
-{
-  const field = document.getElementById("q"), wide = field && typeof window !== "undefined" && window.matchMedia ? window.matchMedia("(min-width: 126rem)") : null;
-  if (field && wide) { const say = () => { field.setAttribute("placeholder", wide.matches ? "Søk i lover og forskrifter" : "Lov, forskrift"); }; say(); wide.addEventListener("change", say);
-    // Asked once more when the page has its size: a frame or a window that is still being laid out can answer for the wrong width.
-    window.addEventListener("resize", say); window.addEventListener("load", say); if (window.requestAnimationFrame) window.requestAnimationFrame(say); }
-}
 
 // ---- the folded menu on a phone (issue #298) --------------------------------------------------------------
 // On a narrow screen the menu and the tools lie behind the button "Meny". It opens and closes them, says which with
@@ -32,7 +35,7 @@ const KIND = { law: "Lov", forskrift: "Forskrift" };
     const set = open => { top.classList.toggle("open", open); button.setAttribute("aria-expanded", String(open)); };
     button.addEventListener("click", () => set(!top.classList.contains("open")));
     window.addEventListener("hashchange", () => set(false));
-    // A role chosen in "Vis som" on the start page changes the page and not the address, and the page would lie under the open menu.
+    // A role chosen in the menu "Område" on the start page changes the page and not the address, and the page would lie under the open menu.
     document.getElementById("vis-som").addEventListener("change", () => { if (top.classList.contains("open")) { set(false); button.focus(); } });
     // Escape closes the menu from the button or from inside what it opened. In the search field Escape is the field's own.
     document.addEventListener("keydown", event => { const at = document.activeElement;
@@ -70,12 +73,25 @@ const theme = {
   }
 }
 
+// Every link that leaves the portal opens in a window of its own (the owner's order, 25 Dec 2026, issue #710), so the reader keeps the
+// place: the open folds, the point in the pyramid, the text in a workbench. styles.css draws the mark and says it to a screen reader;
+// a link with a name of its own (aria-label) says it there, since that name is read in place of what is drawn.
+const NEW_WINDOW = "åpnes i nytt vindu";
+function outward(a) {
+  const to = a.getAttribute("href");
+  if (!/^https?:\/\//i.test(to || "") || to.split(/[/?#]/)[2] === location.host || a.getAttribute("target")) return;
+  a.setAttribute("target", "_blank");
+  a.setAttribute("rel", "noopener");
+  const name = a.getAttribute("aria-label");
+  if (name) a.setAttribute("aria-label", name + " (" + NEW_WINDOW + ")");
+}
 function el(tag, attrs, ...children) {
   const node = document.createElement(tag);
   for (const [key, value] of Object.entries(attrs || {})) {
     if (value === null || value === undefined || value === false) continue;
     if (key === "class") node.className = value; else if (key === "onclick") node.addEventListener("click", value); else node.setAttribute(key, value);
   }
+  if (tag === "a") outward(node);
   for (const child of children.flat(Infinity)) if (child !== null && child !== undefined && child !== false) node.append(child.nodeType ? child : document.createTextNode(String(child)));
   return node;
 }
@@ -127,9 +143,16 @@ function sectionLabel(number, title, art) {
   const n = String(number || ""), t = String(title || "").trim(), part = sectionPart(n), head = sectionHead(n, art);
   if (part) {
     const [word, own] = part;
+    if (t === own && /^[A-Z]$/.test(own)) return word + " " + own;   // "kapI" titled "I": the title says the letter is the number (issue #1076)
     if (!t || t === own || t.toLowerCase() === head.toLowerCase()) return head;
     if (t.toLowerCase().startsWith(word.toLowerCase())) return t;   // "Vedlegg 3 Skjema …"
-    if (own && t.startsWith(own) && !/[0-9A-Za-zÆØÅæøå]/.test(t.charAt(own.length))) return word + " " + t;   // "3. Delegering …"
+    // "I akuttfasen av en hendelse": Lovdata names the part "kapI" after the title's first word, the preposition (issue #1114)
+    if (own === "I" && /^I\s+[a-zæøå]/.test(t)) return t;
+    if (own && t.startsWith(own)) {
+      const rest = t.slice(own.length);
+      if (!/^[0-9A-Za-zÆØÅæøå]/.test(rest)) return word + " " + t;   // "3. Delegering …"
+      if (/^[A-ZÆØÅ][a-zæøå]{2}/.test(rest)) return word + " " + own + " " + rest;   // "3Delegering …": a word glued to the numeral (issue #1116)
+    }
     // The title does not carry the part's number, and the name may not be a number at all: Lovdata makes "kapR" from the
     // title "Råd og utvalg". The title alone is the publisher's own words; no chapter is made up (QA on PR 237).
     return t;
@@ -189,8 +212,11 @@ const LICENCE_NOTES = {
 const SOURCE_PAGES = [
   ["lovdata", "Lovdata", "https://api.lovdata.no/"],
   ["brreg-oppgaveregisteret", "Oppgaveregisteret", "https://data.brreg.no/oppgaveregisteret/oppslag/"],
+  ["altinn-apps", "Altinn, skjemadefinisjoner", "https://docs.altinn.studio/nb/altinn-studio/v8/reference/ux/"],
   ["brreg-kor", "Kommunalt rapporteringsregister", "https://data.brreg.no/kommunalt-rapporteringsregister/oppslag/rapporteringsplikter"],
+  ["brreg-enhetsregisteret", "Enhetsregisteret", "https://virksomhet.brreg.no/nb/oppslag/enheter"],
   ["ssb-kostra", "SSB, KOSTRA", "https://www.ssb.no/offentlig-sektor/kostra"],
+  ["kdd-kostra-veileder", "Veileder til kontoplanen i KOSTRA", "https://www.regjeringen.no/contentassets/42f1f4bc92904f65abf65a7a355d7d57/veileder-til-kontoplanen-i-kostra-for-2025.docx"],
   ["ssb", "SSB, Statistikkbanken", "https://www.ssb.no/statbank"],
   ["stortinget", "Stortinget", "https://data.stortinget.no/"],
   ["dfo", "DFØ, statsregnskapet", "https://statsregnskapet.dfo.no/"],
@@ -202,12 +228,24 @@ const SOURCE_PAGES = [
   ["nav_no", "Nav", "https://www.nav.no/samarbeidspartner/tolkning-sosialtjenesteloven"],
   ["bufdir", "Bufdir", "https://www.bufdir.no/fagstotte/produkter/"],
   ["kudos", "Kudos (DFØ)", "https://kudos.dfo.no/"],
+  ["eurlex", "EUR-Lex", "https://eur-lex.europa.eu/"],
   ["dibk", "DiBK, sjekklister for byggesak", "https://sjekkliste-bygg.ft.dibk.no/"],
+  ["regel-ide-kommune", "Regel-IDE, kommunetjenester", "https://finnuro.github.io/regel-ide/kommunetjenester/"],
+  ["regel-ide", "Regel-IDE, tjenestekatalog", "https://finnuro.github.io/regel-ide/katalog/tjenester/"],
   ["domstol", "Høyesterett", "https://www.domstol.no/no/hoyesterett/avgjorelser/"],
   ["klimaservicesenter", "Norsk klimaservicesenter", "https://klimaservicesenter.no/kss/klimaprofiler/kommunevise-klimaprofiler"],
+  ["nve-ssb-naturfare", "NVE og SSB, naturfare", "https://www.varsom.no/flom-og-jordskred/varsling/"],
   ["dsb-kommuneundersokelsen", "DSB, Kommuneundersøkelsen", "https://www.dsb.no/ros-og-beredskap/kommuner/kommuneundersokelsen/"],
+  ["norskpetroleum", "Norskpetroleum.no", "https://www.norskpetroleum.no/"],
+  ["nve-kraftmarkedsanalyse", "NVE, langsiktig kraftmarkedsanalyse", "https://www.nve.no/energi/analyser-og-statistikk/langsiktig-kraftmarkedsanalyse/"],
+  ["statnett", "Statnett, langsiktig markedsanalyse", "https://www.statnett.no/planer-for-stromnettet/langsiktig-markedsanalyse/"],
+  ["fiskeridir", "Fiskeridirektoratet, statistikk", "https://www.fiskeridir.no/statistikk-tall-og-analyse"],
+  ["dirmin", "Direktoratet for mineralforvaltning, Harde fakta", "https://www.dirmin.no/hardefakta"],
   ["folkehelsestatistikk", "Helsedirektoratet, folkehelsestatistikk", "https://statistikk.fhi.no/nokkel"],
   // Several documents from several publishers: a page that shows them names each with its own link (circularsOf in lists.js), and this is where all of them are listed.
+  ["kommune_own_sites", "Kommunenes egne nettsteder", "https://github.com/yazzamanz/opengovernancelab/blob/main/core/publish/sources/kommune_sources.jsonl"],
+  // SIM Norge's figures read by hand: several bodies, each linked at its figure, and this is where all of them are listed.
+  ["public bodies' own pages", "Andre offentlige organer, med lenke ved hvert tall", "https://github.com/yazzamanz/opengovernancelab/blob/main/core/publish/sources/simulator_figures.json"],
   ["circulars_read", "Rundskriv og veiledere lest av KI", "https://github.com/yazzamanz/opengovernancelab/blob/main/docs/lab/2026-12-22-circular-requirements.md"],
 ];
 const sourcePage = source => SOURCE_PAGES.find(([key]) => String(source || "").includes(key)) || null;
@@ -217,10 +255,9 @@ const pageOf = p => p.page || sourcePage(p.source);   // a view can name the pag
 // "tabell 12367, 12364" in SSB's own line: each number opens its table in Statistikkbanken.
 const withTables = text => /^Kilde: Statistisk sentralbyrå/.test(text) ? text.split(/\b(\d{5})\b/).map((part, i) => i % 2 ? outside("https://www.ssb.no/statbank/table/" + part, part) : part) : [text];
 // The day SSB's figures were read (issue #547). A build can use figures from an earlier day when SSB does not answer, so it is always said.
-const figuresRead = provenance => {
-  const days = [...new Set(provenance.filter(p => p.source === "ssb-kostra" && p.retrieved_at).map(p => p.retrieved_at.slice(0, 10)))].sort().map(day);
-  return days.length ? "Tall hentet fra SSB " + days.join(" og ") + "." : null;
-};
+// `ssbDays` is the day or days alone, in words ("30.12.2026"), and empty when the answer does not say: the workbench puts it beside each figure (issue #1012).
+const ssbDays = provenance => [...new Set((provenance || []).filter(p => p.source === "ssb-kostra" && p.retrieved_at).map(p => p.retrieved_at.slice(0, 10)))].sort().map(day).join(" og ");
+const figuresRead = provenance => ssbDays(provenance) ? "Tall hentet fra SSB " + ssbDays(provenance) + "." : null;
 // The sources of the view, under its heading, each with the way to it. The footer has them again with their licences.
 function openableSources(provenance) {
   const pages = [...new Map(provenance.map(pageOf).filter(Boolean).map(page => [page[1] + page[2], page])).values()];
@@ -241,7 +278,23 @@ const REUSE_GROUNDS = {
   "åndsverkloven § 14 første ledd; offentleglova § 7; åndsverkloven § 29": "forslag og uttalelser fra offentlige organer om loven og hvordan den brukes, er uten opphavsrett (åndsverkloven § 14), og dokumentene er åpne (offentleglova § 7)",
   "offentleglova/vidarebruk": "dokumenter fra offentlige organer er åpne (offentleglova § 7)",
   "åndsverkloven § 14": "lover, forskrifter, vedtak og rettsavgjørelser er uten opphavsrett (åndsverkloven § 14)",
+  "åndsverkloven § 29": "korte sitater fra det som er publisert, er lov når kilden er oppgitt (åndsverkloven § 29)",
 };
+
+// Lovdata's pack of regulations holds other kinds of document too (issue #570). plainpages.py has the same words.
+const REGULATION_KINDS = { SF: ["forskrift", "forskrifter"], DEL: ["delegering eller ikraftsetting", "delegeringer og ikraftsettinger"],
+  INS: ["instruks eller lignende", "instrukser og lignende"], STV: ["stortingsvedtak", "stortingsvedtak"] };
+const REGULATIONS_HOLD = "Forskrifter telles her som alle dokumenter i Lovdatas fil for sentrale forskrifter. Den fila har også delegeringer, ikraftsettinger, instrukser og stortingsvedtak.";
+// "781 lover, … og 116 stortingsvedtak": the laws and each kind of the rest, which add up to all the documents. Null when the build does not say.
+function documentsByKind(documents, notes) {
+  const held = ((notes || {}).law_graph || {}).regulations_by_dokid;
+  if (!held) return null;
+  const words = k => REGULATION_KINDS[k] || [k ? "merket " + k + " i Lovdatas dokumentnummer" : "uten dokumentnummer fra Lovdata"].flatMap(rest => ["dokument " + rest, "dokumenter " + rest]);
+  const laws = documents - Object.values(held).reduce((sum, n) => sum + n, 0);
+  const keys = [...Object.keys(REGULATION_KINDS), ...Object.keys(held).filter(k => !REGULATION_KINDS[k]).sort()];
+  const said = [number(laws) + (laws === 1 ? " lov" : " lover"), ...keys.map(k => number(held[k] || 0) + " " + words(k)[held[k] === 1 ? 0 : 1])];
+  return said.slice(0, -1).join(", ") + " og " + said[said.length - 1];
+}
 const licenceNote = licence => { if (!licence) return "prosjektet har ikke funnet noen lisens fra utgiveren"; const m = /\((.*)\)\s*$/.exec(licence || ""); return (m && LICENCE_NOTES[m[1]]) || "ikke kontrollert av prosjektet"; };
 // The terms of one source. A licence is named only where the publisher states one; without it the line gives the ground for
 // reuse and no warning, since what a public body has published itself needs no licence (the owner's rule, AGENTS.md rule 6).
@@ -254,6 +307,8 @@ function termsOf(p) {
   return [statesNone(p) ? null : "Lisens: " + (p.licence_verified ? bare + " (bekreftet)." : bare + " (" + licenceNote(p.licence) + ")."),
     ground ? "Vi kan bruke innholdet fordi " + ground + ". " + OUR_READING : null].filter(Boolean).join(" ");
 }
+// The view's own line of sources, as openableSources and the views that write their own draw it.
+const SOURCE_LINE = ".sources:not(details)";
 function foot(body, ...others) {
   const footer = document.getElementById("foot");
   footer.replaceChildren();
@@ -265,7 +320,9 @@ function foot(body, ...others) {
   const dates = body.build.law_data_as_of || {};
   const heading = view.querySelector("h1"), sources = openableSources([body, ...others.filter(Boolean)].flatMap(b => b.provenance));
   const place = view.querySelector("[data-sources-here]");   // where the text under the heading is this project's own, the line stands at what does come from there
-  if (heading && sources && !view.querySelector(".sources, [data-own-sources]")) { if (place) place.replaceChildren(sources); else heading.after(sources); }
+  // A folded list of sources under one claim (details.sources, buildbasis.js) is not the view's line of sources: the reader sees
+  // none of it until they open it, so the line still stands under the heading (issue #1177).
+  if (heading && sources && !view.querySelector(SOURCE_LINE + ", [data-own-sources]")) { if (place) place.replaceChildren(sources); else heading.after(sources); }
   footer.append(
     el("p", {}, el("strong", {}, "Betaversjon. Forvaltningstvilling Norge er et privat initiativ og et åpent kildekodeprosjekt, ikke en tjeneste fra en offentlig myndighet.")),
     el("p", {}, "Lovdata endret sist lovene ", (dates.laws || "ukjent").slice(0, 10), " og forskriftene ", (dates.regulations || "ukjent").slice(0, 10),
@@ -297,44 +354,75 @@ function dataTable(caption, columns, rows, options) {
   function draw() {
     const needle = text.trim().toLowerCase();
     seen = o.keep ? rows.filter(o.keep) : rows;
-    if (needle) seen = seen.filter(r => columns.some(c => String(c.value(r) === null || c.value(r) === undefined ? "" : c.value(r)).toLowerCase().includes(needle)));
+    // `also` (words.js, formWords) reads the text with a list of everyday words too. A row the list alone gives is shown, and the line under the field says so.
+    const has = (r, words) => columns.some(c => String(c.value(r) === null || c.value(r) === undefined ? "" : c.value(r)).toLowerCase().includes(words)), also = needle && o.also ? o.also(needle) : null;
+    const byList = also ? seen.filter(r => !has(r, needle) && has(r, also.text)).length : 0;
+    if (needle) seen = seen.filter(r => has(r, needle) || (also && has(r, also.text)));
     if (sort !== null) {
       const c = columns[sort];
       seen = [...seen].sort((a, b) => { const x = c.value(a), y = c.value(b);   // a row without the value comes last, whichever way the column is ordered
         if (x === null || x === undefined || x === "") return 1; if (y === null || y === undefined || y === "") return -1;
         return (down ? -1 : 1) * (c.number ? x - y : String(x).localeCompare(String(y), "nb", { numeric: true })); });   // numbers inside words by their size: § 2 before § 10
     }
-    heads.forEach((h, i) => h.setAttribute("aria-sort", sort === i ? (down ? "descending" : "ascending") : "none"));
+    heads.forEach((h, i) => h.setAttribute("aria-sort", sort === i ? (down ? "descending" : "ascending") : "none")); if (o.sorted) o.sorted(sort, down);
     const pages = Math.max(1, Math.ceil(seen.length / TABLE_ROWS)); if (page >= pages) page = 0;
     body.replaceChildren(...seen.slice(page * TABLE_ROWS, (page + 1) * TABLE_ROWS).map(r => el("tr", {}, columns.map((c, i) =>
       el(i ? "td" : "th", { scope: i ? null : "row", class: c.number ? "num" : null, "data-head": i ? c.head : null }, c.cell ? c.cell(r) : c.number ? said(c.value(r) === null || c.value(r) === undefined ? null : number(c.value(r))) : said(c.value(r)))))));
     body.setAttribute("data-rows", seen.length);   // all of them, also those on other pages of the table: the short note counts from it
     if (!seen.length) body.append(el("tr", {}, el("td", { colspan: columns.length }, o.empty || "Ingen rader passer.")));
-    count.replaceChildren(number(seen.length) + " av " + number(o.of === undefined ? rows.length : o.of) + " rader");   // "of" is the whole list when the rows given are already a part of it
+    count.replaceChildren(number(seen.length) + " av " + number(o.of === undefined ? rows.length : o.of) + " rader", ...(byList ? [". " + o.alsoSaid(also)] : []));   // "of" is the whole list when the rows given are already a part of it
     pager.replaceChildren(...(pages > 1 ? [el("button", { type: "button", disabled: page === 0 ? "" : null, onclick: () => { page--; draw(); } }, "Forrige"),
       " Side " + (page + 1) + " av " + pages + " ", el("button", { type: "button", disabled: page >= pages - 1 ? "" : null, onclick: () => { page++; draw(); } }, "Neste")] : []));
   }
   field.addEventListener("input", () => { text = field.value; page = 0; draw(); });
-  const node = el("div", { class: "datatable" }, el("div", { class: "tablebar" }, el("label", { for: id + "-filter" }, o.label || "Avgrens", field), o.extra || null, count),
+  const node = el("div", { class: "datatable" }, el("div", { class: "tablebar" }, o.bare ? null : el("label", { for: id + "-filter" }, o.label || "Avgrens", field), o.extra || null, count),
     el("div", { class: "figures-wrap" }, el("table", { class: "rows" }, el("caption", {}, caption), el("thead", {}, el("tr", {}, heads)), body)), pager);
   node.redraw = () => { page = 0; draw(); };
+  node.order = (i, turn) => { down = turn ? !down : !!columns[i].number; sort = i; page = 0; draw(); };   // the same as pressing a heading; `turn`: the other way round
   node.rows = () => seen;   // every row the reader has narrowed to, in the order shown, also those on other pages
   draw();
   return node;
 }
+// A view waits for its data, and the reader can move on meanwhile (issue #1045). The router turns the page before it opens a view.
+// A view that waits takes `const movedOn = pageWatch()` first and asks `if (movedOn()) return;` after its last wait, before it draws,
+// names the page (visit) or writes the address. So a late answer never draws over the page the reader has moved to.
+let pagesTurned = 0;
+function turnPage() { pagesTurned++; }
+function pageWatch() { const mine = pagesTurned; return () => mine !== pagesTurned; }
 function show(...nodes) { view.replaceChildren(...nodes.flat(4).filter(n => n !== null && n !== undefined && n !== false)); }
 // A view that could not be made is a view too: it has a heading, so the tab and a screen reader say that it failed.
 // A part of a view that a build may lack is asked for with .catch(notThere): null when it is not there. A request that did
 // not get through is passed on, so the view fails as a whole and says so (issue #449); it is never shown as "not in the data".
 function notThere(error) { if (error && error.failed) throw error; return null; }
 // The same for one part of a view: plain words and a button that asks for that part again.
-const notFetched = (what, again) => el("div", { class: "notfetched" }, el("p", { class: "error", role: "alert" }, "Vi fikk ikke hentet " + what + " akkurat nå. Det betyr ikke at noe mangler."),
-  el("p", {}, el("button", { type: "button", onclick: again }, "Prøv igjen")));
+const notFetched = (what, again, label = "Prøv igjen") => el("div", { class: "notfetched" }, el("p", { class: "error", role: "alert" }, "Vi fikk ikke hentet " + what + " akkurat nå. Det betyr ikke at noe mangler."),
+  el("p", {}, el("button", { type: "button", onclick: again }, label)));
 function fail(error) {
-  const again = error && error.failed ? el("p", {}, el("button", { type: "button", onclick: () => route() }, "Prøv igjen")) : null;
+  const again = error && error.failed ? el("p", {}, el("button", { type: "button", onclick: () => route() }, "Prøv igjen")) : error && error.reload ? el("p", {}, el("button", { type: "button", onclick: () => location.reload() }, "Last siden på nytt")) : null;
   show(el("h1", { class: "small" }, error && error.failed ? "Vi fikk ikke hentet siden" : "Det gikk ikke"),
     el("p", { class: "error", role: "alert" }, error && error.failed ? "Vi fikk ikke hentet dataene akkurat nå. Det kan være en feil hos oss eller i nettforbindelsen din. Det betyr ikke at opplysningene mangler. Prøv igjen om litt." : error.message), again);
   foot(null);
+}
+
+// Large parts that few readers open are files of their own and come when they are opened (issue #1072). page.html says which, and the
+// build writes the files of each part here (ogl_publish.portal.split). LATER is empty where the page is joined whole: the part is here
+// already. The name of a file holds a mark of what is in it, so a page that has stood open since before the portal was updated asks for a
+// file that is gone, and says so.
+const LATER = {};
+const partsAsked = new Map();
+function fetchPart(name) {
+  const get = file => new Promise((done, lost) => {
+    const node = file.endsWith(".css") ? el("link", { rel: "stylesheet", href: file }) : el("script", { src: file });
+    node.addEventListener("load", done);
+    node.addEventListener("error", () => { node.remove(); lost(file); });
+    document.head.append(node);
+  });
+  const again = file => new Promise(done => setTimeout(done, 400)).then(() => get(file));   // a fault in passing is tried once more, as for the data
+  if (!partsAsked.has(name)) partsAsked.set(name, Promise.all((LATER[name] || []).map(file => get(file).catch(again))).catch(() => {
+    partsAsked.delete(name);
+    throw Object.assign(new Error("Vi fikk ikke hentet denne delen av portalen. Portalen kan være oppdatert siden du åpnet den. Last siden på nytt."), { reload: true });
+  }));
+  return partsAsked.get(name);
 }
 
 // Whether a law or regulation was in force on the day of Lovdata's pack (issue #255). The build reads Lovdata's own field
@@ -342,6 +430,9 @@ function fail(error) {
 // A law that is passed and not in force is never shown as current law without these words beside it.
 const IT = { law: ["loven", "Loven"], forskrift: ["forskriften", "Forskriften"] };
 const itOf = d => IT[d.kind] || ["dokumentet", "Dokumentet"];
+// A section with no EU act of its own can stand in a document that says it carries some out (issue #1029). `n` is how many; null when there are none.
+const documentCarriesOut = (d, n) => !n ? null : itOf(d)[1] + " sier selv at den gjennomfører " + number(n) + (n === 1 ? " EU-rettsakt. Vi vet ikke om den har noe med paragrafen å gjøre." : " EU-rettsakter. Vi vet ikke hvilke av dem paragrafen gjelder.");
+const euListOf = d => link("document/" + enc(d.id) + "/eu", "Se EU-rettsaktene " + itOf(d)[0] + " lenker til");
 const kindOfId = id => String(id || "").startsWith("law:") ? "law" : "forskrift";
 // A decree in Norsk Lovtidend can have set the law in force while the field lags (issue #283): decree is {state, date, in_part}.
 // "set" replaces the words "ikke i kraft"; "ahead" gives the date the field lacks. Neither says that the whole law is meant.

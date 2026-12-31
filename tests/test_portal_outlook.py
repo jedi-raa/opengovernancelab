@@ -84,6 +84,39 @@ def test_little_maintenance_is_a_warning_only_under_half_of_the_country_without_
 
 
 @needs_node
+def test_the_warning_on_maintenance_says_when_the_area_moved_by_more_than_a_quarter(tmp_path: Path):
+    """Issue #778: the figure per square metre falls when the area grows, also when as much is spent."""
+    def areas(*owned: int | None, first: int = 2023) -> dict:
+        case = kommune()
+        case["whole"]["buildings"] = [{"year": str(first + i), "maintenance_per_m2": 37, "maintenance_per_m2_without_oslo": 112, "owned_m2": n} for i, n in enumerate(owned)]
+        return case
+    gap = areas(100, 200)
+    gap["whole"]["buildings"][0]["year"] = "2021"   # not the year before: what lies between is not known
+    said = run(tmp_path, "outlook.watchOf(m)[0].text.split('uten Oslo. ')[1] || null", areas(12921, 8528, 12976), areas(200, 100, 100), areas(100, 125), areas(100, 126), areas(100, 74), areas(100, None, 200), gap)
+    assert said[0] == "Arealet kommunen har rapportert til SSB, gikk fra 8\u00a0528 kvadratmeter i 2024 til 12\u00a0976 i 2025. Da kan tallet endre seg uten at dere bruker mer eller mindre. Sjekk arealet dere har rapportert."
+    assert [bool(s) for s in said] == [True, False, False, True, True, False, False]   # the second moved the year before the one warned about
+
+
+NUMBERS = {"renumbered": [{"old_code": "3823", "old_name": "Fyresdal", "changed_on": "2024-01-01", "how": "new_number"}], "kept": [],
+           "split": [{"old_code": "1507", "old_name": "Ålesund", "changed_on": "2024-01-01", "how": "split"}]}
+
+
+@needs_node
+def test_the_notes_tell_an_old_number_a_split_and_a_figure_ssb_lacks_apart(tmp_path: Path):
+    """Issue #777: a renumbered kommune, one that kept its number, and Ålesund and Haram."""
+    source = (ROOT / "site" / "portal" / "src" / "kommune.js").read_text("utf-8")
+    body = source[source.index("function numberNotes("):source.index("// The economy: the latest year")]
+    old = [{"year": y, "number_then": "3823"} for y in ("2022", "2023")] + [{"year": "2024", "number_then": None}]
+    cases = [[{"earlier_numbers": NUMBERS["renumbered"]}, old, ["2021"]], [{"earlier_numbers": NUMBERS["kept"]}, old[2:], ["2021"]], [{"earlier_numbers": NUMBERS["split"]}, old[2:], ["2021", "2022", "2023", "2025"]]]
+    (tmp_path / "notes.js").write_text(body + f"process.stdout.write(JSON.stringify({json.dumps(cases)}.map(c => numberNotes(...c))));", "utf-8")
+    renumbered, kept, split = json.loads(subprocess.run([shutil.which("node"), str(tmp_path / "notes.js")], capture_output=True, text=True, timeout=60, check=True).stdout)
+    assert renumbered == {"before": [], "missing": ["2021"], "words": ["Tallene for 2022 og 2023 har SSB under kommunens gamle nummer, 3823."]}
+    assert kept == {"before": [], "missing": ["2021"], "words": []}
+    assert split["before"] == ["2021", "2022", "2023"] and split["missing"] == ["2025"]
+    assert split["words"] == ["Kommunen fikk nytt nummer i 2024, da Ålesund (nummer 1507) ble delt. SSBs tall fra før det gjelder hele den gamle kommunen. Derfor viser vi dem ikke her."]
+
+
+@needs_node
 def test_the_head_says_which_way_and_never_how_bad(tmp_path: Path):
     asked = {-.6: "mindre", -.05: "mindre", -.004: "like mye", 0: "like mye", .004: "like mye", .05: "mer", .6: "mer"}
     (said, amounts), = run(tmp_path, f"[{json.dumps(list(asked))}.map(x => outlook.wayOf(x).word), [.1, .25, -.33, .5, 1, 2].map(outlook.amountWords)]", kommune())
@@ -97,7 +130,7 @@ def test_the_head_says_which_way_and_never_how_bad(tmp_path: Path):
     (kommune(figures={"net_operating_result": (-.1, 2), "free_reserve": (4.9, 10), "net_loan_debt": (113, 90)}), ["Driften gikk i minus", "Disposisjonsfond: 4,9 prosent her, 10,0 i landet", "Netto lånegjeld: 113,0 prosent her, 90,0 i landet"]),
     (kommune(figures={"net_operating_result": (0, 2), "free_reserve": (5, 10), "net_loan_debt": (112, 90)}), []),
     (kommune(figures={"net_operating_result": (None, 2), "free_reserve": (None, 10), "net_loan_debt": (200, None)}), []),
-    (kommune(people={"80+": {2030: .2}}), ["Mange flere over 80 år"]),
+    (kommune(people={"80+": {2030: .2}}), ["Mange flere på 80 år og eldre"]),
     (kommune(people={"80+": {2030: .19, 2040: .49}}), []),
     (kommune(people={"6-15": {2040: -.15}, "1-5": {2030: .1}}), ["Flere barnehagebarn", "Færre skolebarn"]),   # the nearest in time first
     (kommune(cost={2030: -.02, 2040: .15, 2050: .15}), ["Mindre å bære først, mer siden"]),
@@ -133,7 +166,7 @@ def test_the_page_says_what_the_picture_is_not():
 def test_a_reader_can_choose_a_year_and_repack_the_sack(used: dict):  # noqa: F811
     way = used["outlook"]
     assert way["start"].startswith("Mot 2040 får hver i arbeidsfør alder mer å bære") and way["year"].startswith("Mot 2030 får hver i arbeidsfør alder like mye å bære")
-    assert way["warned"] == ["Like mye å bære først, mer siden", "Mange flere over 80 år"] and way["link"] == "#service-area-kommune/service_area%3Aomsorgstjenester/0301"
+    assert way["warned"] == ["Like mye å bære først, mer siden", "Mange flere på 80 år og eldre"] and way["link"] == "#service-area-kommune/service_area%3Aomsorgstjenester/0301"
     assert way["packed"].startswith("Valget gir hver mindre å bære.") and "med endringene du har valgt" in way["lead"] and "eldreomsorg −5 % per innbygger" in way["table"]
     assert way["reset"].startswith("Trykk pluss eller minus") and way["wide"] <= 0
     assert "Mot 2040 får hver i arbeidsfør alder mer å bære" in way["note"] and "Pakk om sekken" not in way["note"] and "Dette er ikke en budsjettprognose" in way["note"]
@@ -143,3 +176,17 @@ def test_the_words_on_the_hill_have_an_edge_so_that_no_line_runs_through_them():
     source, styles = (ROOT / "site" / "portal" / "src" / "outlook.js").read_text("utf-8"), (ROOT / "site" / "portal" / "src" / "styles.css").read_text("utf-8")
     assert 'class: "halo on-hill" }, "Brattest her")' in source
     assert ".o-land .halo{paint-order:stroke;" in styles and ".o-land .on-hill{stroke:var(--hill-2)}" in styles
+
+
+@needs_chrome
+def test_the_box_with_figures_goes_away_when_the_page_is_scrolled_or_another_place_is_tapped(used: dict):  # noqa: F811
+    tip = used["tip"]
+    assert tip["tapped"] and tip["mouse"], "a tap and a resting mouse both show the figures"
+    assert not tip["scrolled"] and not tip["elsewhere"] and not tip["escaped"] and not tip["left"]
+
+
+@needs_chrome
+def test_the_row_of_ways_is_one_line_high_on_a_phone(used: dict):  # noqa: F811
+    row = used["phoneRow"]
+    assert len(row["heights"]) > 2 and all(44 <= height <= 48 for height in row["heights"]), row
+    assert row["sideways"] <= 0

@@ -30,6 +30,7 @@ from collections import Counter
 from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
+from urllib.parse import parse_qs, urlsplit
 
 from ..build import Build
 from ..tables import Column, Table
@@ -49,7 +50,7 @@ FORM = Table(
         Column("owner_organisation_number", description="that body's organisation number"),
         Column("purpose", description="the purpose as the register states it"),
         Column("units_stated", "integer", description="how many units the register says the form applies to"),
-        Column("web_address", description="the first web address the register gives for the form, not tried by this step"),
+        Column("web_address", description="the first web address the register gives for the form, not tried by this step. A Microsoft Safe Links wrapper is taken off"),
         Column("register_page", description="the form's page in the register, for a person to read"),
         Column("approved_on", description="the day the register last approved the form"),
         Column("purposes", "json", nullable=False, description="the register's kinds of purpose: control, statistics, tax, other"),
@@ -87,8 +88,12 @@ FORM_LINK = Table(
         Column("target_status", nullable=False, description="current, not_in_current_pack or unresolved, as the resolver gives it"),
         Column("section_number", description="the section the basis states, as read"),
         Column("reference_as_written"), Column("title_as_written"),
+        Column("title_names_another_document", "boolean", description="the title the register writes and the title and short title of the document its code names share no word; "
+               "null when there is nothing to compare. It marks and decides nothing: the register may have the wrong code or the wrong title, or only a misspelt one"),
         Column("may_be_a_span", "boolean", nullable=False, description="the reference is or may be a span of sections, which is not expanded"),
         Column("target_url", description="the address on lovdata.no the register writes or that follows from its date code; for a person to open"),
+        Column("date_code_as_written", description="the register's date code for the law or regulation (LOV-…, FOR-…), as written; null where it gives none"),
+        Column("regulation_with_the_same_number", description="where the code says law and no current law has its number: the central regulation that has it. The link still follows the code"),
     ))
 
 TABLES = (FORM, FORM_LINK)
@@ -126,10 +131,26 @@ _VALUES = ("asks_for_as_written", "attachments_as_written", "minutes_electronic"
            "hours_per_year", "medium", "eea", "audience_note")
 
 
+def plain_address(address: str | None) -> str | None:
+    """The page an address goes to, when it was copied out of an e-mail through Microsoft's Safe Links (issue #1046).
+
+    Such an address goes by Microsoft's link check and can carry the recipient of the e-mail in its parameters. The register's
+    fault stands on the list of errors in sources; the link shown is the address it wraps.
+    """
+    try:
+        parts = urlsplit(address or "")
+    except ValueError:   # an address the register has wrong, such as a bracket in the host, is shown as it stands
+        return address
+    if not (parts.hostname or "").endswith(".safelinks.protection.outlook.com"):
+        return address
+    wrapped = parse_qs(parts.query).get("url", [""])[0]
+    return wrapped if wrapped.startswith(("https://", "http://")) else address
+
+
 def _content(form: dict[str, Any]) -> dict[str, Any]:
     content = form.get("content") or {}
     return {**{k: content.get(k) or [] for k in _LISTS}, **{k: content.get(k) for k in _VALUES}, "only_with_employees": bool(content.get("only_with_employees")),
-            "web_address": (form.get("web_addresses") or [None])[0], "register_page": form.get("register_page"), "approved_on": _as_day(form.get("approved_as_written"))}
+            "web_address": plain_address((form.get("web_addresses") or [None])[0]), "register_page": form.get("register_page"), "approved_on": _as_day(form.get("approved_as_written"))}
 
 
 def _newest_approval(forms: list[dict[str, Any]]) -> str | None:
@@ -157,7 +178,9 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
             "to_kind": (target or "").split(":")[0] or None if target else None, "to_document_id": document, "in_build": document in documents,
             "target_status": link.get("target_status") or "unresolved", "section_number": link.get("section_number"),
             "reference_as_written": link.get("reference_as_written"), "title_as_written": link.get("title_as_written"),
+            "title_names_another_document": link.get("title_as_written_names_another_document"),
             "may_be_a_span": bool(link.get("reference_may_be_a_span")), "target_url": link.get("target_url"),
+            "date_code_as_written": link.get("date_code_as_written"), "regulation_with_the_same_number": (link.get("regulation_with_the_same_number") or {}).get("id"),
         })
     stated, landing = Counter(r["form_id"] for r in rows), Counter(r["form_id"] for r in rows if r["to_id"])
     build.add(FORM, ({

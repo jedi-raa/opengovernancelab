@@ -48,7 +48,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.add(replace(ROLE_BRIEF, sources=sources_of(build, ROLE_BRIEF, KIND)), list(rows.values()))
     # What was written is read again, apart from the code that let it in.
     build.check_none(MARKS_HELD_BY[KIND], [r["role"] for r in rows.values() if not (r["generated_by"].get("model") and r["generated_by"].get("version") and r["review_status"] == REVIEW_STATUS
-                                                                                     and r["mark"] == mark("summary", r["generated_by"], r["written_on"]))])
+                                                                                     and r["mark"] == mark("summary", r["generated_by"], r["written_on"], r.get("edited_on")))])
     build.check_none("role brief: every statement rests on a fact with a publisher, an address and the source's own words",
                      [r["role"] for r in rows.values() if any(not set(names) or not set(names) <= {f["id"] for f in r["facts"] if f["publisher"] and f["url"] and f["passages"]} for names in _named(r))])
     build.notes[KIND] = {

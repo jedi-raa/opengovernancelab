@@ -12,7 +12,7 @@ import os
 import re
 from collections.abc import Callable, Iterable, Mapping
 from dataclasses import asdict, dataclass, field, replace
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -32,9 +32,14 @@ class BuildFailed(RuntimeError):
 PUBLIC_STATEMENTS = "åndsverkloven § 14 første ledd; offentleglova § 7; åndsverkloven § 29"
 OPEN_DOCUMENTS = "offentleglova/vidarebruk"  # § 7: what the public may see may be reused, unless another law or a third party's right stands in the way
 NOT_PROTECTED = "åndsverkloven § 14"  # laws, regulations, decisions, and statements and the like on the exercise of public authority have no copyright
-REUSE_BASES = (PUBLIC_STATEMENTS, OPEN_DOCUMENTS, NOT_PROTECTED)
+SHORT_QUOTES = "åndsverkloven § 29"  # the right to quote from a published work with the source named: for publishers who are not Norwegian public bodies
+REUSE_BASES = (PUBLIC_STATEMENTS, OPEN_DOCUMENTS, NOT_PROTECTED, SHORT_QUOTES)
 REUSE_NOTE = "The ground is this project's reading of the law. It is not a lawyer's opinion, and the publisher has not stated it."
 _NOT_FOR_THESE = re.compile(r"\(.*\b(?:not stated|not confirmed|not marked verified for these pages)\b.*\)")
+
+
+# The dates in an input's ``as_of`` or ``retrieved_at``: whole days, and a year where that is all the source says.
+_DATES = re.compile(r"(?<![\d-])\d{4}(?:-\d{2}-\d{2}|(?![\d-]))")
 
 
 def licence_stated(licence: str | None) -> bool:
@@ -145,6 +150,13 @@ class Build:
         return [{"check": "terms: every input has a licence its publisher states, or names the ground on which it is reused", "passed": not without, "detail": ", ".join(without)},
                 {"check": "terms: a ground for reuse stands only where the publisher states no licence", "passed": not both, "detail": ", ".join(both)}]
 
+    def _date_checks(self) -> list[dict[str, Any]]:
+        """One hard check no step has to ask for (issue #971): no input says it was changed or read on a day that has not come."""
+        now = datetime.now(timezone.utc) + timedelta(hours=2)  # Norway's day is never later than this one
+        found = [f"{i.name} {term} {day}" for i in self.inputs for term in ("as_of", "retrieved_at")
+                 for day in _DATES.findall(getattr(i, term) or "") if day > now.strftime("%Y-%m-%d")[:len(day)]]
+        return [{"check": "dates: no input's as_of or retrieved_at is after the day of the build", "passed": not found, "detail": "; ".join(found[:5])}]
+
     def write(self, root: Path) -> Path:
         """Write the build under ``root`` in a folder named by its id. Raises BuildFailed after writing when a check failed."""
         scratch = root / f".writing-{os.getpid()}"
@@ -154,7 +166,7 @@ class Build:
         stated = [dict({k: v for k, v in asdict(i).items() if k != "content_sha256"}, path=Path(i.path).name, sha256=self.input_sha256[i.name])
                   for i in self.inputs]
         code = code_sha256()
-        checks = self.checks + self._terms_checks() + self._privacy_checks()
+        checks = self.checks + self._terms_checks() + self._date_checks() + self._privacy_checks()
         identity = json.dumps({"code": code, "inputs": stated, "tables": {w["table"]: w["sha256"] for w in written},
                                "checks": checks, "notes": self.notes}, sort_keys=True, ensure_ascii=False)
         build_id = "b" + hashlib.sha256(identity.encode("utf-8")).hexdigest()[:16]

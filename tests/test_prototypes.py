@@ -59,7 +59,7 @@ def test_the_route_the_file_and_the_reader_give_the_same_and_the_folder_is_copie
     assert body["caveats"] == [PROTOTYPES_ARE] and PROTOTYPES_ARE in NORWEGIAN and len(NORWEGIAN_SHORT[PROTOTYPES_ARE].split()) <= 20
     assert json.loads((dist / "data/service_prototypes.json").read_text("utf-8")) == body["data"]
     assert sorted(p.name for p in (dist / "demo/prove").iterdir()) == ["engine.js", "index.html", "tests.json"]
-    links = {r["url"]: r for r in json.loads((dist / "data/outside_links.json").read_text("utf-8"))}
+    links = {r["url"]: r for r in json.loads((dist / "data/outside_links/1.json").read_text("utf-8"))}
     assert links["https://www.example.no/veileder"]["carried_by"][0]["file"] == "demo/prove/index.html"
     assert "Disallow: /demo/" in (dist / "robots.txt").read_text("utf-8") and "/demo/" not in (dist / "sitemap.xml").read_text("utf-8")
     if NODE is None:
@@ -137,10 +137,19 @@ def test_the_block_says_that_it_is_a_demo_and_who_built_it_before_the_link():
     said = text(node)
     order = ["Prøv en demo: Prøvetjenesten", "Demo med oppdiktede saker. Ingen fagperson har kontrollert reglene.", "Ikke validert", "Bygd av KI (Prøvemodell 1, 22.12.2026) fra byggegrunnlaget",
              "Demoen består 10 av 10 testtilfeller, sist prøvd 24.12.2026. Første gang besto den 9 av 10 testtilfeller. KI-en meldte om 2 hull", "Noen av hullene KI-en møtte (1 av 2)Satsen manglet.",
-             "Dette må en fagperson avgjøre (1)Hvem vurderer unntak?", "Åpne demoen"]
+             "Dette må en fagperson avgjøre (1)Hvem vurderer unntak?", "Vet du svaret, eller har du funnet en feil? Si fra, og vis hvor det står.", "Åpne demoen"]
     assert [said.index(words) for words in order] == sorted(said.index(words) for words in order)
-    [link] = find(node, "a")
-    assert link["attrs"]["href"] == "demo/prove/"
+    report, link = find(node, "a")
+    assert report["attrs"]["href"] == "#feedback/demo/prove" and link["attrs"]["href"] == "demo/prove/"
+
+
+@needs_node
+def test_the_solutions_page_leads_to_the_overview_of_whole_cases_only_when_it_has_demos_of_them():
+    assert render("caseworkLine", {"__args": [[page_demo()]]}) is None
+    node = render("caseworkLine", {"__args": [[page_demo(), page_demo(path="demo/dagpenger/", title_nb="Dagpenger, fra søknad til svar")]]})
+    assert [a["attrs"]["href"] for a in find(node, "a")] == ["demo/saksbehandling/"]
+    said = text(node)
+    assert "i demoer av Dagpenger. Demo med oppdiktede saker. Ingen fagperson har kontrollert reglene." in said and "Ikke validert" in said and "Bygd av KI (Prøvemodell 1" in said
 
 
 @needs_node

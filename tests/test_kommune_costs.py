@@ -8,9 +8,10 @@ import pytest
 
 from ogl_ontology import groups
 from ogl_ontology.groups import costs
-from ssb_pxweb import accounts, users
+from public_services.http import SourceError
+from ssb_pxweb import accounts, klass, pxweb, users
 from ssb_pxweb.__main__ import ACCOUNTS_FILE, ACCOUNTS_MANIFEST, run_accounts
-from test_ssb_service_users import FakeSsb, number
+from test_ssb_service_users import REGIONS, FakeSsb, number
 
 BASE = {"region_klass": 131, "region_name": "Testvik", "region_valid_from": "2024-01-01", "status": {}}
 
@@ -156,7 +157,7 @@ def test_a_function_cannot_be_counted_twice(monkeypatch):
 def test_connector_writes_accounts(tmp_path):
     manifest = run_accounts(tmp_path, "2026-01-01", "2026-12-19T12:00:00Z", FakeSsb())
     per_kommune = len(accounts.FUNCTIONS) * len(accounts.ARTS) + len(accounts.FINANCING) + len(accounts.KEY_FIGURES)
-    assert manifest["ok"] and manifest["records"] == 2 * (per_kommune + 2 + 1 + 1)   # the two of the buildings, one record with every function, and one with the figures of the topics
+    assert manifest["ok"] and manifest["records"] == 2 * (per_kommune + 3 + 1 + 1 + 1)   # the three of the buildings, one record with every function, one with the figures of the topics, and one with what its services cost to run
     assert manifest["tables"]["12367"]["cells_expected_per_kommune"] == 128
     lines = (tmp_path / ACCOUNTS_FILE).read_text(encoding="utf-8").splitlines()
     first = json.loads(lines[0])
@@ -164,6 +165,15 @@ def test_connector_writes_accounts(tmp_path):
     assert json.loads((tmp_path / ACCOUNTS_MANIFEST).read_text())["klass_date"] == "2026-01-01"
     records = costs.kommune_costs([json.loads(l) for l in lines])
     assert len(records) == 2 and all(l["gross"] is not None for r in records for l in r["lines"])
+
+
+def test_a_kommune_missing_in_two_kinds_of_tables_is_one_failure(tmp_path):
+    whole, short = FakeSsb(), FakeSsb([r for r in REGIONS if r != "3101"])
+    missing_in = {"12364", "12160"}   # one of the accounts, and one of the counts of what the services deliver
+    manifest = run_accounts(tmp_path, "2026-01-01", "2026-12-19T12:00:00Z", lambda url: (short if any(f"/tables/{t}/" in url for t in missing_in) else whole)(url))
+    for kind in ("tables", "production_tables"):
+        assert any(t["kommuner_not_in_table"] for t in manifest[kind].values()), kind
+    assert manifest["failures"] == ["kommune_missing_in_table"] and not manifest["ok"]
 
 
 def spending(*cells):
@@ -212,9 +222,74 @@ def test_the_buildings_are_kept_year_by_year_beside_the_country_without_oslo(tmp
     assert without_oslo != number("12051", "EAK", accounts.MAINTENANCE, [])
     assert record["buildings"]["2024"]["maintenance_per_m2"] is None and list(record["buildings"]) == ["2024", "2025"]
     assert record["buildings"]["2025"] == {"maintenance_per_m2": number("12051", "3101", accounts.MAINTENANCE, []), "maintenance_per_m2_without_oslo": without_oslo,
-                                           "owned_m2": number("11906", "3101", accounts.OWNED_AREA, ["KOKeieform0000=eid", "KOKfunksjon0000=FGK6"])}
+                                           "owned_m2": number("11906", "3101", accounts.OWNED_AREA, ["KOKeieform0000=eid", "KOKfunksjon0000=FGK6"]),
+                                           "maintenance_1000_kr": number("12905", "3101", "KOSbelop0000", ["KOKart0000=AGD36", "KOKfunksjon0000=FGK6"])}
     assert record["year"] == "2025" and set(costs.BUILDINGS) <= set(record["sources"])
     assert costs.kommune_costs(barnehage("3101"))[0]["buildings"] == {}   # accounts kept from before have none
+
+
+class NewNumber(FakeSsb):
+    """SSB and Klass when 3101 got its number in 2025: 2024 stands under 0101, and 3101 has SSB's mark for the year."""
+
+    def __init__(self, *changes):
+        super().__init__()
+        self.changes = [dict(zip(("oldCode", "oldName", "newCode", "newName", "changeOccurred"), (*c, "2025-01-01"))) for c in changes]
+
+    def __call__(self, url):
+        if "changes.json" in url:
+            return {"codeChanges": self.changes}
+        answer = super().__call__(url)
+        if "/klass/" in url and "codesAt" not in url:
+            next(c for c in answer["codes"] if c["code"] == "3101")["validFromInRequestedRange"] = "2025-01-01"
+            answer["codes"].append({"code": "0101", "name": "Halden", "validFromInRequestedRange": "1838-01-01", "validToInRequestedRange": "2025-01-01"})
+        elif users.REGION in answer.get("dimension", {}) and "2024" in answer["dimension"]["Tid"]["category"]["index"]:
+            for position, (codes, _) in enumerate(pxweb.cells(answer)):
+                cell = dict(zip(answer["id"], codes))
+                if (cell[users.REGION], cell["Tid"]) in (("3101", "2024"), ("0101", "2025")):
+                    answer["value"][position], answer["status"][str(position)] = None, "."
+        return answer
+
+
+def of_halden(tmp_path, ssb):
+    assert run_accounts(tmp_path, "2026-01-01", "2026-12-26T12:00:00Z", ssb)["ok"]
+    return {r["region_code"]: r for r in costs.kommune_costs([json.loads(line) for line in (tmp_path / ACCOUNTS_FILE).read_text("utf-8").splitlines()])}
+
+
+def test_years_ssb_has_under_the_old_number_are_read_there_and_say_so(tmp_path):
+    """Issue #777."""
+    found = of_halden(tmp_path, NewNumber(("0101", "Halden", "3101", "Halden")))
+    halden, oslo = found["3101"], found["0301"]
+    assert halden["earlier_numbers"] == [{"code": "0101", "name": "Halden", "changed_on": "2025-01-01", "how": "new_number"}] and oslo["earlier_numbers"] == []
+    reserve = next(f for f in halden["key_figures"] if f["figure"] == "free_reserve")["years"]
+    assert reserve["2024"]["value"] == number("12143", "0101", "KOSbelopbrinv0000", ["KOKartkap0000=56"]) and reserve["2024"]["number"] == "0101"
+    assert reserve["2025"]["value"] == number("12143", "3101", "KOSbelopbrinv0000", ["KOKartkap0000=56"]) and "number" not in reserve["2025"]
+    assert halden["buildings"]["2024"]["owned_m2"] == number("11906", "0101", accounts.OWNED_AREA, ["KOKeieform0000=eid", "KOKfunksjon0000=FGK6"])
+    assert halden["buildings"]["2024"]["number"] == "0101" and "number" not in halden["buildings"]["2025"]
+    assert not any("number" in y for f in oslo["key_figures"] for y in f["years"].values())
+
+
+@pytest.mark.parametrize(("changes", "how"), [([("0101", "Gamle", "3101", "Halden"), ("0101", "Gamle", "3102", "Nabo")], "split"), ([("0101", "Gamle", "3101", "Halden"), ("0102", "Nabo", "3101", "Halden")], "merger")])
+def test_the_figures_of_a_kommune_that_was_split_or_merged_are_not_taken_for_the_new_ones(tmp_path, changes, how):
+    halden = of_halden(tmp_path, NewNumber(*changes))["3101"]
+    assert {n["how"] for n in halden["earlier_numbers"]} == {how}
+    assert all(f["years"]["2024"]["value"] is None and "number" not in f["years"]["2024"] for f in halden["key_figures"])
+    assert halden["buildings"]["2024"]["owned_m2"] is None and halden["buildings"]["2024"]["maintenance_1000_kr"] is None
+
+
+def test_a_number_is_followed_back_only_while_it_is_the_same_kommune():
+    """Rows as Klass gives them: the changes of 2024, and some land moved from one kommune to another in 2026."""
+    periods = [("3014", "2020", "2024"), ("3118", "2024", "9999"), ("3207", "2024", "9999"), ("3020", "2020", "2024"), ("1507", "2020", "2024"), ("1508", "2024", "9999"), ("1580", "2024", "9999"), ("0127", "1838", "2020"), ("0128", "1838", "2020")]
+    changes = [("0127", "3014", "2020"), ("0128", "3014", "2020"), ("3014", "3118", "2024"), ("3020", "3207", "2024"), ("1507", "1508", "2024"), ("1507", "1580", "2024"), ("3118", "3207", "2026")]
+    answers = {"changes.json": {"codeChanges": [{"oldCode": a, "oldName": a, "newCode": b, "newName": b, "changeOccurred": f"{y}-01-01"} for a, b, y in changes]},
+               "codes.json": {"codes": [{"code": c, "validFromInRequestedRange": f"{a}-01-01", "validToInRequestedRange": f"{b}-01-01"} for c, a, b in periods]}}
+    found = klass.earlier_numbers("2026-06-01", "2020-01-01", lambda url: next(v for k, v in answers.items() if "/" + k in url))
+    assert [(n["code"], n["how"]) for n in found["3118"]] == [("3014", "new_number"), ("0127", "merger"), ("0128", "merger")]
+    assert [(n["code"], n["how"]) for n in found["3207"]] == [("3020", "new_number")]   # the land it got in 2026 gave it no new number
+    assert [n["how"] for code in ("1508", "1580") for n in found[code]] == ["split", "split"]
+    assert [klass.number_in("3118", found["3118"], y) for y in ("2025", "2024", "2023", "2020", "2019")] == ["3118", "3118", "3014", "3014", None]
+    assert klass.number_in("1580", found["1580"], "2023") is None and klass.number_in("0301", [], "2021") == "0301"
+    with pytest.raises(SourceError):
+        klass.earlier_numbers("2026-06-01", "2020-01-01", lambda url: {})
 
 
 def test_the_whole_kommune_is_every_age_once():

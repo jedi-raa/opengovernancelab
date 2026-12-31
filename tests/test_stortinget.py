@@ -2,7 +2,11 @@
 
 from __future__ import annotations
 
+import contextlib
+import http.client
+import io
 import json
+import urllib.error
 
 import pytest
 
@@ -130,6 +134,15 @@ def test_only_tables_after_bevilges_under_are_read_and_the_first_kroner_column_i
         ("0954", "70", 471303000), ("1800", "01", 250000), ("4800", "10", 700000)]
     assert rows[0]["kapittel_name"] == "Petoro AS"
     assert records.appropriations("<p>ingen tabell</p>") == ([], 0, 0)
+
+
+@pytest.mark.parametrize("last, found", [("-20 000 000", [("2470", "24", -20000000), ("2470", "45", 165037000)]), ("-19 000 000", [("2470", "45", 165037000)])])
+def test_the_result_of_a_state_enterprise_is_read_under_its_row_when_the_parts_add_up(last, found):
+    row = lambda *cells: "<tr>" + "".join(f"<td>{c}</td>" for c in cells) + "</tr>"
+    markup = "<p>På statsbudsjettet for 2027 bevilges under:</p><table>" + row("Kap.", "Post", "Formål", "", "Kroner", "Kroner") + row("2470", "", "Statens pensjonskasse", "", "", "") + row("", "24", "Driftsresultat:", "", "", "") \
+        + row("", "", "1 Driftsinntekter", "-900 000 000", "", "") + row("", "", "2 Driftsutgifter", "880 000 000", last, "") + row("", "45", "Utstyr", "", "165 037 000", "") + "</table>"
+    rows, _, without_amount = records.appropriations(markup)
+    assert [(r["kapittel"], r["post"], r["amount"]) for r in rows] == found and without_amount == 2 - len(found)
 
 
 def test_the_run_writes_both_files_and_a_manifest(tmp_path):
@@ -291,3 +304,62 @@ def test_a_redirect_to_another_host_is_not_read_as_stortingets_answer(monkeypatc
     with pytest.raises(api.SourceError, match="elsewhere.org"):
         api.http_get(api.url("sesjoner"))
     assert len(asked) == 1   # and it is not asked again
+
+
+# --- a service in trouble (issue #832): the calls are made to a stand-in, never to Stortinget ---------------------------------
+
+def _service(monkeypatch, *answers) -> list[str]:
+    """Stands in for data.stortinget.no: each call gets the next answer, a number being an HTTP error, and the last one goes on for ever."""
+    asked: list[str] = []
+
+    def answer(request, timeout):
+        asked.append(request.full_url)
+        said = answers[min(len(asked), len(answers)) - 1]
+        if isinstance(said, tuple):
+            raise urllib.error.HTTPError(request.full_url, said[0], "error", {"Retry-After": said[1]}, None)
+        if isinstance(said, int):
+            raise urllib.error.HTTPError(request.full_url, said, "error", {}, None)
+        if isinstance(said, Exception):
+            raise said
+        return contextlib.nullcontext(io.BytesIO(said))
+    monkeypatch.setattr(api, "OPEN", answer)
+    return asked
+
+
+@pytest.mark.parametrize("answers, waited", [
+    ((503, 503, b"{}"), [5, 20]), ((429, b"{}"), [5]), (((503, "45"), b"{}"), [45]), (((503, "Wed, 21 Oct"), b"{}"), [5]),
+    ((TimeoutError("slow"), http.client.IncompleteRead(b"{"), ConnectionResetError("gone"), 500, b"{}"), [5, 20, 60, 120]), ((404, 404, b"{}"), [2, 4]),
+])
+def test_a_call_that_fails_and_then_answers_does_not_stop_the_build(monkeypatch, answers, waited):
+    asked, slept = _service(monkeypatch, *answers), []
+    assert api.http_get("https://data.stortinget.no/x", sleep=slept.append, patience=api.Patience(600)) == b"{}"
+    assert slept == waited and len(asked) == len(answers)
+
+
+@pytest.mark.parametrize("error, tries", [(503, 5), (404, 3), (403, 1)])
+def test_a_call_that_goes_on_failing_is_an_error_and_never_an_empty_answer(monkeypatch, error, tries):
+    asked = _service(monkeypatch, error)
+    with pytest.raises(api.SourceError, match=f"HTTP {error}"):
+        api.http_get("https://data.stortinget.no/x", sleep=lambda _: None, patience=api.Patience(600))
+    assert len(asked) == tries
+
+
+def test_a_run_waits_only_so_long_on_all_its_calls_together(monkeypatch):
+    asked, slept, patience = _service(monkeypatch, 503), [], api.Patience(600)
+    for _ in range(50):
+        with pytest.raises(api.SourceError):
+            api.http_get("https://data.stortinget.no/x", sleep=slept.append, patience=patience)
+    assert sum(slept) <= 600 and len(asked) < 70
+    now = iter(range(0, 10_000, 400))   # a service that lets each call hang uses up the patience too
+    with pytest.raises(api.SourceError, match="waited long enough"):
+        api.http_get("https://data.stortinget.no/x", sleep=lambda _: None, patience=api.Patience(600), clock=lambda: next(now))
+
+
+def test_one_case_of_a_session_that_cannot_be_read_stops_the_run_and_no_file_is_written(monkeypatch, tmp_path):
+    """A build must never publish the law cases with some of them missing."""
+    from stortinget.__main__ import run_law_cases
+    cases = json.dumps({"saker_liste": [{"id": 1, "type": 3}, {"id": 2, "type": 3}]}).encode()
+    _service(monkeypatch, cases, 503)
+    with pytest.raises(api.SourceError):
+        run_law_cases(tmp_path / "out", "2025-2026", get=lambda address: api.http_get(address, waits=(), patience=api.Patience(0)), pause=0)
+    assert not list(tmp_path.rglob("*.jsonl"))

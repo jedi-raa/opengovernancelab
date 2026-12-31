@@ -110,7 +110,7 @@ def test_the_note_has_the_questions_the_steps_and_every_source():
 def test_the_page_can_be_found_and_what_is_folded_opens_on_paper():
     share, decision, front = ((SRC / part).read_text("utf-8") for part in ("share.js", "decision.js", "front.js"))
     assert 'name === "formotet" ? meetingView(args[0])' in share and share.count('formotet: "kommune"') == 2
-    assert decision.count('"Før møtet")') == 2 and 'folkevalgt: { letter: "F"' in front
+    assert decision.count('"Før møtet")') == 2 and 'folkevalgt: { group: "kommune"' in front
     assert 'querySelectorAll("details.opens-in-print:not([open])")' in share and "afterprint" in share
 
 

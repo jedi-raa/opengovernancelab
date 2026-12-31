@@ -32,7 +32,7 @@ def test_the_box_says_before_and_after_the_text_that_ki_wrote_it_with_model_day_
 
 @needs_node
 @pytest.mark.parametrize("change", [
-    {"generated_by": None}, {"generated_by": {}}, {"generated_by": "Prøvemodell 1.0"}, {"generated_by": {"model": "Prøvemodell"}}, {"generated_by": {"model": " ", "version": "1.0"}},
+    {"generated_by": None}, {"generated_by": {}}, {"generated_by": "Prøvemodell 1.0"}, {"generated_by": {"model": "Prøvemodell"}}, {"generated_by": {"model": " ", "version": "1.0"}}, {"generated_by": {"model": "Prøvemodell", "version": "2026-12-22"}},
     {"written_on": None}, {"written_on": "i dag"}, {"review_status": None}, {"review_status": "reviewed"}, {"review_status": ""}])
 def test_a_text_that_does_not_say_how_it_was_made_is_not_drawn(change):
     drawn = block({**ROW, **change})
@@ -91,7 +91,7 @@ SOURCE = {"url": "https://eksempel.test/side", "publisher": "Prøveetaten", "tit
 @needs_node
 def test_a_source_is_a_link_with_its_name_and_a_dead_one_is_told_and_is_no_link():
     alive = render("((f) => kiSource(f, 3))", {"__args": [SOURCE]})
-    assert alive["tag"] == "a" and alive["attrs"]["href"] == SOURCE["url"] and alive["attrs"]["aria-label"] == "Kilde 3: Prøveetaten, Side" and text(alive) == "[3]"
+    assert alive["tag"] == "a" and alive["attrs"]["href"] == SOURCE["url"] and alive["attrs"]["aria-label"] == "Kilde 3: Prøveetaten, Side (åpnes i nytt vindu)" and text(alive) == "[3]"
     dead = render('((f, row) => { linksNoted.set(f.url, row); return kiSource(f, 3); })', {"__args": [SOURCE, {"verdict": "dead", "http_status": 404, "checked_on": "2026-12-22"}]})
     assert dead["tag"] == "span" and text(dead) == "[3]" and "svarte 404" in dead["attrs"]["title"]
 

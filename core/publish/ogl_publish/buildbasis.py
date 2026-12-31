@@ -53,7 +53,7 @@ def overview(db: sqlite3.Connection) -> dict[str, Any]:
     labels = {r["id"]: r for r in map(dict, db.execute('SELECT id, label, level, generated_by, drafted FROM "service_type"'))}
     services = [{"id": r["service_type_id"], "label": labels[r["service_type_id"]]["label"], "level": labels[r["service_type_id"]]["level"], "parts": json.loads(r["parts"]),
                  "has_basis": r["basis"] is not None, "quotes": r["quotes"], "quotes_not_found": len(json.loads(r["quotes_not_found"])),
-                 "generated_by": json.loads(r["basis"])["generated_by"] if r["basis"] else None, "review_status": r["review_status"],
+                 "generated_by": json.loads(r["generated_by"]) if r["generated_by"] else None, "written_on": r["written_on"], "review_status": r["review_status"],
                  "service_type_generated_by": json.loads(labels[r["service_type_id"]]["generated_by"]), "service_type_drafted": labels[r["service_type_id"]]["drafted"]}
                 for r in map(dict, db.execute('SELECT * FROM "service_build_basis" ORDER BY service_type_id'))]
     everything = _solutions(db)
@@ -247,12 +247,17 @@ def _log(data: Mapping[str, Any]) -> list[str]:
             "```json", json.dumps(record, ensure_ascii=False, indent=1), "```", "", "Kontrollen kan finne dette:", ""] + [f"- `{code}` ({'brudd' if grade == 'breach' else 'ikke vist'}): {words}." for code, (grade, words) in WHAT.items()] + [""]
 
 
+def _wrote(rows: list[Mapping[str, Any]]) -> str:
+    """The models that wrote the rows, each with its version and the day."""
+    return "; ".join(sorted({f"{r['generated_by']['model']} {r['generated_by']['version']}, {day_nb(r['written_on'])}" for r in rows}))
+
+
 def brief(data: Mapping[str, Any]) -> str:
     """The whole basis as one Markdown text."""
     b = data["basis"]
     out = [f"# {data['label']}: grunnlag for å bygge tjenesten", ""]
     if b:
-        out += [f"> **Utkast fra KI, ikke validert.** Skrevet av {b['generated_by']['model']} {b['generated_by']['version']}. Ingen fagperson eller jurist har lest det. "
+        out += [f"> **Utkast fra KI, ikke validert.** Skrevet av {_wrote([b])}. Ingen fagperson eller jurist har lest det. "
                 f"{data['quotes'] - len(data['quotes_not_found'])} av {data['quotes']} sitater fra lov og forskrift er funnet ordrett i Lovdatas tekst i dette bygget.", ""]
     else:
         out += ["> **Utkast, ikke validert.** Satt sammen av et program fra det portalen har om tjenesten. Reglene er ikke skrevet ennå.", ""]
@@ -270,8 +275,7 @@ def brief(data: Mapping[str, Any]) -> str:
     out += [f"- KOSTRA-funksjon {f['code']} {f['label']}: kommunene brukte {_number(round(f['net_operating_expenditure'] / 1000))} mill. kroner netto i {f['year']}. Tallet gjelder hele funksjonen, ikke bare denne tjenesten. Kilde: SSB, tabell 12367."
             for f in data["functions"]] or ([] if b else ["Ingen tall funnet."])
     listed = data["solutions"] + data["shared_parts"] + data["catalogues"]
-    written = sorted({f"{s['generated_by']['model']} {s['generated_by']['version']}" for s in listed})
-    out += ["", "## Løsninger som finnes", ""] + ([f"Utkast fra KI, ikke validert. Listen er skrevet av {', '.join(written)} og er ikke fullstendig.", ""] if listed else [])
+    out += ["", "## Løsninger som finnes", ""] + ([f"Utkast fra KI, ikke validert. Listen er skrevet av {_wrote(listed)} og er ikke fullstendig.", ""] if listed else [])
     out += [f"- **{s['title']}** ({s['owner']}, {KIND_NB[s['kind']]}{', ' + s['licence'] if s['licence'] else ''}). {s['does']}{' ' + s['note'] if s['note'] else ''} {s['url']}" for s in data["solutions"]] or ["Ingen funnet ennå. Det betyr ikke at det ikke finnes noen."]
     if b and b.get("in_use"):
         out += ["", b["in_use"]["text"], ""] + [f"- {name}: {n} kommuner" for name, n in b["in_use"]["counted"]]
@@ -282,7 +286,7 @@ def brief(data: Mapping[str, Any]) -> str:
         out += ["", f"### {_document(s)} {section_head(s['number'])}" + (f" {s['title']}" if s["title"] and not s["title"].startswith("§") else ""), ""]
         if s["in_force_state"] == "not_in_force":
             out += ["**Ikke satt i kraft.**", ""]
-        out += [s["text"] or "Teksten er ikke i datagrunnlaget."] + (["", f"Adresse: {s['lovdata_url']}"] if s["lovdata_url"] else [])
+        out += [s["text"] or "Teksten er ikke i dataene våre."] + (["", f"Adresse: {s['lovdata_url']}"] if s["lovdata_url"] else [])
     out += ["", "## Forskrifter til paragrafene", ""] + ([f"- {r['title'] or r['id']} (`{r['id']}`)" for r in data["regulations"]] or ["Ingen funnet."])
     out += ["", "## Rundskriv og veiledning som nevner paragrafene", ""]
     seen = dict.fromkeys(f"- {g['issuer']}: {g['rundskriv_title'] or g['heading']}, «{g['heading']}»{' (' + g['last_changed'] + ')' if g['last_changed'] else ''}. {g['section_url']}" for g in data["guidance"])

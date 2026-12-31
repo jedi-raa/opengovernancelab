@@ -18,7 +18,7 @@ pytestmark = pytest.mark.skipif(shutil.which("node") is None, reason="node is ne
 
 def test_a_law_and_a_regulation_get_a_link_that_says_it_leads_to_the_whole_document():
     law = render("atLovdata", {"kind": "law", "eli": "https://lovdata.no/eli/lov/2001/01/01/1"})
-    assert find(law, "a")[0]["attrs"] == {"href": "https://lovdata.no/eli/lov/2001/01/01/1", "rel": "noopener"}
+    assert find(law, "a")[0]["attrs"] == {"href": "https://lovdata.no/eli/lov/2001/01/01/1", "target": "_blank", "rel": "noopener"}
     assert text(law) == "Les hele loven hos Lovdata (lovdata.no). Lovteksten og paragrafene her er lest fra Lovdatas åpne datasett."
     assert text(render("atLovdata", {"kind": "forskrift", "eli": "https://lovdata.no/eli/forskrift/2002/02/02/2"})).startswith("Les hele forskriften hos Lovdata")
 
@@ -85,14 +85,14 @@ def test_a_section_the_marks_of_an_eu_act_are_taken_out_of_says_so_and_another_d
 
 def test_a_section_with_nothing_but_a_mark_is_not_said_to_lack_text_we_should_have():
     """forskrift 2005-11-30-1347 artikkel 1 is "► M7 M7 ◄" in the pack: no words are missing here (QA on #540)."""
-    both = '((d, s) => { const box = document.createElement("div"); box.append(...sectionText(d, s, "Ingen tekst i datagrunnlaget.").filter(Boolean)); return box; })'
+    both = '((d, s) => { const box = document.createElement("div"); box.append(...sectionText(d, s, "Ingen tekst i dataene våre.").filter(Boolean)); return box; })'
     address = {"lovdata_url": "https://lovdata.no/lov/2001-01-01-1/a5"}
     only_a_mark = render(both, {"__args": [DOC, {**address, "text": None, "eu_markers_removed": True, "only_eu_markers": True}]})
     assert text(only_a_mark) == ("Denne paragrafen har ingen ord i Lovdatas datasett, bare merket for en EØS-rettsakt som har endret den. Merket er tatt bort her. Se paragrafen hos Lovdata")
-    assert text(render(both, {"__args": [DOC, {**address, "text": None, "eu_markers_removed": False}]})) == "Ingen tekst i datagrunnlaget."
+    assert text(render(both, {"__args": [DOC, {**address, "text": None, "eu_markers_removed": False}]})) == "Ingen tekst i dataene våre."
     # "►M1 Vedlegg VII (opphevet) ◄M1" with nothing under it: the mark was in the heading, and that is what the page says
     title_only = text(render(both, {"__args": [DOC, {**address, "text": None, "eu_markers_removed": True, "only_eu_markers": False}]}))
-    assert title_only == "Ingen tekst i datagrunnlaget.Overskriften hadde et merke for en EØS-rettsakt. Merket er tatt bort her. Se overskriften hos Lovdata"
+    assert title_only == "Ingen tekst i dataene våre.Overskriften hadde et merke for en EØS-rettsakt. Merket er tatt bort her. Se overskriften hos Lovdata"
     assert text(render(both, {"__args": [DOC, {**address, "text": "Ord.", "eu_markers_removed": True}]})).startswith("Ord.Teksten er satt sammen av flere")
 
 

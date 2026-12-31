@@ -16,6 +16,8 @@ import pytest
 
 from ogl_publish.portal import join
 
+from portal_no_build import NO_BUILD, READER
+
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "site" / "portal" / "src"
 CSS = (SRC / "styles.css").read_text("utf-8")
@@ -104,7 +106,7 @@ frame.addEventListener("load", () => { setTimeout(() => {
 
 @pytest.mark.skipif(CHROME is None and not os.environ.get("CI"), reason="Chrome or Chromium is needed to press the button")
 def test_the_button_switches_keeps_the_choice_over_a_reload_and_switches_back(tmp_path: Path):
-    (tmp_path / "index.html").write_text(join(SRC).replace('<script src="reader.js"></script>', ""), "utf-8")
+    (tmp_path / "index.html").write_text(join(SRC).replace(READER, NO_BUILD), "utf-8")
     (tmp_path / "run.html").write_text(RUN, "utf-8")
     done = subprocess.run([CHROME, "--headless", "--no-sandbox", "--disable-gpu", "--no-proxy-server", "--allow-file-access-from-files", f"--user-data-dir={tmp_path / 'profile'}",
                            "--virtual-time-budget=20000", "--dump-dom", (tmp_path / "run.html").as_uri()], capture_output=True, text=True, timeout=120)

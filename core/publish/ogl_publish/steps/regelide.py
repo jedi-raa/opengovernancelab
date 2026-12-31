@@ -101,11 +101,13 @@ def generated_by(pinned: Mapping[str, Any]) -> str:
 
 
 def place(eli: str, documents: Mapping[str, str], sections: Mapping[tuple[str, str], list[str]]) -> dict[str, Any]:
-    """Where an ELI address lands in this build, or why it does not. Exact matches only."""
+    """Where an ELI address lands in this build, or why it does not. Exact matches only, but for a leading zero in the document's number."""
     match = ELI_RE.match(urllib.parse.unquote(eli))
     if not match or not match["number"]:
         return {"document_id": None, "section_number": None, "section_id": None, "not_mapped": "not_a_section_eli"}
-    number, document = match["number"].strip(), documents.get(match["document"])
+    # Lovdata's packs write a document number under ten with two digits (.../03/13/06), the lists we read write it with one.
+    head, _, serial = match["document"].rpartition("/")
+    number, document = match["number"].strip(), documents.get(match["document"]) or documents.get(f"{head}/{int(serial):02d}")
     if document is None:
         return {"document_id": None, "section_number": number, "section_id": None, "not_mapped": "document_not_in_build"}
     found = sections.get((document, number), [])

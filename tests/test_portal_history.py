@@ -18,6 +18,7 @@ import pytest
 from ogl_publish.export import export
 from ogl_publish.store import load
 
+from node_script import run_node
 from test_guidance_documents import S1
 from test_portal_kommune import needs_chrome
 from test_portal_layout import CHROME, Quiet
@@ -262,5 +263,5 @@ def test_a_line_break_is_said_in_words_in_a_note():
     share = (ROOT / "site" / "portal" / "src" / "share.js").read_text("utf-8")
     line = next(row for row in share.splitlines() if 'node.matches("del, ins")' in row)
     script = "const say = inner => { const node = { matches: () => true, closest: () => null };" + line + "\n }; console.log(JSON.stringify([say('satt inn:  ¶\\n'), say('tatt ut:  Første ledd.¶\\n')]));"
-    done = subprocess.run([NODE, "-e", script], capture_output=True, text=True, check=True)
+    done = run_node(script, check=True)
     assert json.loads(done.stdout) == [" [satt inn: linjeskift] ", " [tatt ut: Første ledd.] "]

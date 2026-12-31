@@ -14,6 +14,7 @@ from test_rundskriv_comments_portal import NODE, needs_node
 
 ROOT = Path(__file__).resolve().parents[1]
 DEMOS = sorted(p for p in (ROOT / "site/portal/demo").glob("*") if p.is_dir())
+SERVICES = [p for p in DEMOS if (p / "tests.json").exists()]   # the others are an overview of demos: the same marks, but no case of their own
 DRAFTS = ROOT / "core/publish/drafts/model_drafts.jsonl"
 BAND = "Demo med oppdiktede saker."
 NOT_CHECKED = "Ingen fagperson har kontrollert reglene."
@@ -24,6 +25,7 @@ const path = process.argv[1], Engine = require(path + "/engine.js"), { tests } =
 console.log(JSON.stringify(tests.map(t => { try { return { id: t.id, answer: Engine.answer(t.kind, t.given) }; } catch (error) { return { id: t.id, error: String(error) }; } })));
 """
 each_demo = pytest.mark.parametrize("folder", DEMOS, ids=lambda p: p.name)
+each_service = pytest.mark.parametrize("folder", SERVICES, ids=lambda p: p.name)
 
 
 class Markup(HTMLParser):
@@ -62,7 +64,11 @@ def ran(folder: Path) -> list[tuple[str, bool, object]]:
 
 
 def test_there_are_demos():
-    assert DEMOS
+    assert SERVICES
+    # An overview has no cases to run, so it has to lead to demos that have.
+    for folder in set(DEMOS) - set(SERVICES):
+        page = (folder / "index.html").read_text("utf-8")
+        assert set(re.findall(r'src="\.\./([a-z0-9-]+)/engine\.js"', page)) & {p.name for p in SERVICES}, folder.name
 
 
 @each_demo
@@ -70,8 +76,9 @@ def test_the_page_says_first_and_without_script_that_it_is_a_demo(folder: Path):
     page, tags = markup(folder)
     after = page[page.index("<body"):]
     first = Markup(after).tags[1]
-    assert first[0] == "div" and "demo-band" in (first[1].get("class") or "").split() and first[1].get("role") == "note"
-    words = " ".join(re.sub(r"<[^>]+>", " ", after[:after.index("</div>")]).split())
+    # A landmark of its own, so that no text on the page lies outside one (issue #1046).
+    assert first[0] == "aside" and "demo-band" in (first[1].get("class") or "").split() and first[1].get("aria-label") == "Dette er en demo"
+    words = " ".join(re.sub(r"<[^>]+>", " ", after[:after.index("</aside>")]).split())
     assert BAND in words and NOT_CHECKED in words
     assert re.search(r"<title>Demo: \S", page) and ("html", {"lang": "nb"}) in tags
     assert any(tag == "meta" and a.get("name") == "robots" and "noindex" in (a.get("content") or "") for tag, a in tags)
@@ -96,20 +103,20 @@ def test_no_real_case_can_be_typed_in(folder: Path):
 @each_demo
 def test_nothing_is_loaded_from_another_site_sent_or_kept(folder: Path):
     page, tags = markup(folder)
-    assert sorted({p.suffix for p in folder.iterdir()}) == [".html", ".js", ".json"]
+    assert {".html", ".js"} <= {p.suffix for p in folder.iterdir()} <= {".html", ".js", ".json", ".css"}
     for tag, attrs in tags:
         assert "action" not in attrs and "formaction" not in attrs, tag
         for name in ("src", "srcset", "data", "poster", "href", "xlink:href"):
             if name in attrs and not (tag == "a" and name == "href"):
                 assert not re.match(r"\s*(?:[a-z]+:)?//", attrs[name] or "", re.I), (tag, attrs)
-    for path in (folder / "index.html", *folder.glob("*.js")):
+    for path in (folder / "index.html", *folder.glob("*.js"), *folder.glob("*.css")):
         text = path.read_text("utf-8")
         assert not SENDS_OR_KEEPS.search(text), (path.name, SENDS_OR_KEEPS.search(text))
         assert not re.search(r"@import|url\(\s*[\"']?(?:https?:)?//", text), path.name
 
 
 @needs_node
-@each_demo
+@each_service
 def test_the_engine_gives_the_answer_of_every_test_case(folder: Path):
     results = ran(folder)
     assert results and [(name, got) for name, ok, got in results if not ok] == []
@@ -120,8 +127,8 @@ def test_the_drafts_say_what_the_run_gave():
     lines = {line["path"]: line for line in map(json.loads, DRAFTS.read_text("utf-8").splitlines()) if line["kind"] == "service_prototype"}
     if not lines:
         pytest.skip("no line of kind service_prototype in the drafts yet: no page leads to the demos, and there is no count to hold to the run")
-    assert set(lines) == {f"demo/{p.name}/" for p in DEMOS}
-    for folder in DEMOS:
+    assert set(lines) == {f"demo/{p.name}/" for p in SERVICES}
+    for folder in SERVICES:
         results, now = ran(folder), lines[f"demo/{folder.name}/"]["now"]
         assert (now["passed"], now["of"]) == (sum(ok for _, ok, _ in results), len(results)), folder.name
 

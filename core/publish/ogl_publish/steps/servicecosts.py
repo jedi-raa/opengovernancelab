@@ -143,6 +143,16 @@ KOMMUNE_KEY_FIGURE = Table(
         Column("year", nullable=False, description="the accounting year"),
         Column("value", "real", description="per cent of the kommune's gross operating income; empty when SSB gives none, for example for the years before the kommune got its number"),
         Column("country", "real", description="the same figure for the kommuner of the whole country, as SSB gives it"),
+        Column("number_then", description="the kommune's old number, when SSB has the year's figure under that; empty when it is under today's number"),
+    ))
+KOMMUNE_EARLIER_NUMBER = Table(
+    name="kommune_earlier_number", sources=(COSTS,),
+    description="The number a kommune had before today's, for those that got a new one within the years of the key figures (SSB Klass, classification 131). SSB keeps the figures of the years before under the old number.",
+    key=("region_code", "old_code"),
+    columns=(
+        Column("region_code", nullable=False, description="today's number"), Column("region_name", nullable=False), Column("old_code", nullable=False), Column("old_name", nullable=False),
+        Column("changed_on", nullable=False, description="the first day of the number that came after"),
+        Column("how", nullable=False, description="new_number (the same kommune, so the years before are shown), split or merger (the old number is another area, so they are not)"),
     ))
 
 KOMMUNE_POPULATION = Table(
@@ -168,13 +178,15 @@ KOMMUNE_FUNCTION_SPENDING = Table(
     ))
 KOMMUNE_BUILDINGS = Table(
     name="kommune_buildings", sources=(COSTS,),
-    description="What a kommune spends on maintaining the buildings it owns, per year, as SSB gives it (KOSTRA tables 12051 and 11906): offices, barnehager, schools, institutions, sports and culture.",
+    description="What a kommune spends on maintaining the buildings it owns, per year, as SSB gives it (KOSTRA tables 12051, 11906 and 12905): offices, barnehager, schools, institutions, sports and culture.",
     key=("region_code", "year"),
     columns=(
         Column("region_code", nullable=False), Column("region_name", nullable=False), Column("year", nullable=False, description="the accounting year"),
         Column("maintenance_per_m2", "integer", description="kroner per square metre the kommune owns, in the operating accounts; empty when SSB gives none"),
         Column("maintenance_per_m2_without_oslo", "integer", description="the same figure for the kommuner of the country without Oslo, as SSB gives it"),
         Column("owned_m2", "integer", description="square metres the kommune owns; what it rents is not in it"),
+        Column("maintenance_1000_kr", "integer", description="what was spent on the maintenance in all, 1000 kr, as SSB gives it (table 12905)"),
+        Column("number_then", description="the kommune's old number, when SSB has the year's figures under that; empty when it is under today's number"),
     ))
 KEY_FIGURES = ("net_operating_result", "free_reserve", "net_loan_debt", "uncovered_overspending", "net_interest")
 WHOLE = "group:age:all"
@@ -203,7 +215,7 @@ def _whole_kommune(build: Build, kommuner: list[dict[str, Any]]) -> None:
     for kommune in kommuner:
         who = {"region_code": kommune["region_code"], "region_name": kommune["region_name"]}
         for figure in kommune.get("key_figures") or []:
-            figures += [{**who, "figure": figure["figure"], "year": year, "value": v["value"], "country": v["country"]} for year, v in sorted(figure["years"].items())]
+            figures += [{**who, "figure": figure["figure"], "year": year, "value": v["value"], "country": v["country"], "number_then": v.get("number")} for year, v in sorted(figure["years"].items())]
         population = kommune.get("population") or {"groups": []}
         for group in population["groups"]:
             if group["registered"] is not None:
@@ -212,12 +224,19 @@ def _whole_kommune(build: Build, kommuner: list[dict[str, Any]]) -> None:
                        for alternative, years in sorted(group["projected"].items()) for year, residents in sorted(years.items()) if residents is not None]
     build.add(KOMMUNE_KEY_FIGURE, figures)
     houses = [{"region_code": kommune["region_code"], "region_name": kommune["region_name"], "year": year,
-               **{f: v.get(f) for f in ("maintenance_per_m2", "maintenance_per_m2_without_oslo", "owned_m2")}}
+               **{f: v.get(f) for f in ("maintenance_per_m2", "maintenance_per_m2_without_oslo", "owned_m2", "maintenance_1000_kr")}, "number_then": v.get("number")}
               for kommune in kommuner for year, v in sorted((kommune.get("buildings") or {}).items())]
     if houses:   # accounts kept from a run before the connector read the buildings have none, as with the functions below
         build.add(KOMMUNE_BUILDINGS, houses)
         build.check_none("kommune: no figure for the buildings is below zero",
-                         [f"{r['region_code']} {r['year']}" for r in houses if min(r["maintenance_per_m2"] or 0, r["owned_m2"] or 0) < 0])
+                         [f"{r['region_code']} {r['year']}" for r in houses if min(r["maintenance_per_m2"] or 0, r["owned_m2"] or 0, r["maintenance_1000_kr"] or 0) < 0])
+    numbers = [{"region_code": kommune["region_code"], "region_name": kommune["region_name"], "old_code": n["code"], "old_name": n["name"], "changed_on": n["changed_on"], "how": n["how"]}
+               for kommune in kommuner for n in kommune.get("earlier_numbers") or ()]
+    if numbers:
+        build.add(KOMMUNE_EARLIER_NUMBER, numbers)
+    same = {(n["region_code"], n["old_code"]): n["changed_on"][:4] for n in numbers if n["how"] == "new_number"}
+    build.check_none("kommune: a figure from an old number is from before the change, and the kommune only changed its number",
+                     [f"{r['region_code']} {r['year']}" for r in (*figures, *houses) if r["number_then"] and r["year"] >= same.get((r["region_code"], r["number_then"]), "")])
     spending = [{"region_code": kommune["region_code"], "function": code, "year": kommune["year"], "net": v.get("net"), "gross": v.get("gross")}
                 for kommune in kommuner for code, v in sorted((kommune.get("functions") or {}).items())]
     if spending:   # accounts kept from a run before the connector read every function have none, and the build then has no such table

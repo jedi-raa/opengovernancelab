@@ -35,7 +35,7 @@ pytestmark = pytest.mark.skipif(CHROME is None and not os.environ.get("CI"), rea
 # could not be made has a heading too.
 ROUTER = (SRC / "share.js").read_text("utf-8")
 NAMES = sorted(set(re.findall(r'name === "([a-z-]+)"', ROUTER)) - {"utforsk", "feedback"})
-ARGS = {"for": "utreder", "search": "section/barnehage*", "section": S1, "document": LAW, "eu-act": "32016r0679", "lab": S1, "kommune": "0301", "changed-doc": LAW, "duties-doc": LAW,
+ARGS = {"for": "utreder", "search": "section/barnehage*", "section": S1, "document": LAW, "eu-act": "32016r0679", "lab": S1, "kommune": "0301", "konsekvens": S1, "changed-doc": LAW, "duties-doc": LAW,
         "service-type": "service_type:proving", "service-area": "service_area:proving", "service-area-kommune": "service_area:proving/0301", "law-decision": "vedtak-202627-001",
         "screening-doc": f"{LAW}/regulations_under", "form": "service:brreg:1", "screening": "forms"}
 WITH_DUTY = "section/" + S2   # a section the build has a duty candidate on: its page lists the candidate
@@ -146,5 +146,5 @@ def test_a_report_names_the_page_where_the_reader_pressed_si_fra(found):
     """The link to the form changes the address to #feedback, and that address was what the report carried."""
     sent = [(report["page"], report["view"]) for report in found["__walk"]["sent"]]
     assert [page for page, _ in sent] == ["#bidra", "#om-dataene", "#lover", "#utforsk"]
-    assert sent[3][1] == "Utforsk" and all(view for _, view in sent) and sent[0][1] != sent[2][1]
+    assert sent[3][1] == "Tvillingen" and all(view for _, view in sent) and sent[0][1] != sent[2][1]
     assert found["__walk"]["sent"][2]["area"] == found["__walk"]["sent"][0]["area"] == ""

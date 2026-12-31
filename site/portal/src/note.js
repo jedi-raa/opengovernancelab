@@ -15,29 +15,47 @@ const onlyLinks = node => { const words = [...node.childNodes].map(n => n.nodeTy
 function shortGroups(root) {
   const always = [], groups = [{ lines: [] }], add = line => groups[groups.length - 1].lines.push(line);
   const told = [...root.querySelectorAll("[data-short]")].filter(n => !n.closest(LEFT_OUT));
+  // What an AI block says itself: the small print round it (`.soft`: a caveat, the closing line) and its headings are not its text (issue #1107). The mark is one of these lines.
+  const said = g => g.lines.filter(l => l.kind !== "head" && !l.soft).length;
   const boxWords = box => [...box.querySelectorAll(":scope > p")].map(oneLine).filter(Boolean);
-  for (const box of root.querySelectorAll(":scope > .note")) for (const text of boxWords(box)) if (!always.includes(text)) always.push(text);
+  const h1 = root.querySelector("h1"), holds = node => node === root || Boolean(h1 && node.contains(h1));   // the page itself, or a part round its heading
+  for (const box of [...root.querySelectorAll(".note")].filter(n => holds(n.parentNode) && !n.closest(LEFT_OUT))) for (const text of boxWords(box)) if (!always.includes(text)) always.push(text);
   if (told.length) { for (const n of told) for (const text of n.getAttribute("data-short").split("\n")) text.startsWith("## ") ? groups.push({ head: text.slice(3), lines: [] }) : add({ kind: "li", text }); return { always, groups: groups.filter(g => g.lines.length), whole: true }; }
   const walk = node => {
-    if (node.nodeType !== 1 || node.matches(LEFT_OUT) || node.matches(SHORT_OUT)) return;
-    if (node.matches(".note")) { if (node.parentNode !== root) for (const text of boxWords(node)) add({ kind: "p", text }); return; }
+    if (node.nodeType !== 1 || node.matches(LEFT_OUT) || node.matches(SHORT_OUT) || node.matches("[data-waiting]")) return;   // what has not come is said at the end, where it is never cut
+    if (node.matches(".note")) { if (!holds(node.parentNode)) for (const text of boxWords(node)) add({ kind: "p", text }); return; }
     if (node.matches("table")) { const of = { name: oneLine(node.querySelector("thead tr:last-child th") || node.querySelector("th") || node).slice(0, 60), rows: Number((node.querySelector("tbody[data-rows]") || node).getAttribute("data-rows")) || 0 };
       for (const tr of node.querySelectorAll("tr")) { if (tr.closest("[hidden], [data-in-full]") || (tr.closest("thead") && tr.nextElementSibling)) continue;   // of two rows of heads, the last has the names
         const cells = [...tr.children].slice(0, SHORT_COLUMNS).map(oneLine); if (cells.some(Boolean)) add({ kind: "row", head: Boolean(tr.closest("thead")), item: true, of, cells, text: cells.join(" | ") }); }
       return; }
+    if (node.matches("dl")) { for (const [name, said] of factRows(node)) if (said.length) add({ kind: "li", item: true, text: oneLine(name) + ": " + said.map(oneLine).join(" ") }); return; }
+    if (kiHead(node)) {   // the mark is kept or cut together with the block's own text (issue #1026)
+      const at = groups.push({ ki: true, lines: [] }) - 1; for (const child of node.children) walk(child);
+      if (said(groups[at]) < 2) groups.splice(at, 1);   // nothing but the mark: a block with all its text closed is left out
+      groups.push({ lines: [] }); return;
+    }
     if (node.matches("li.stat")) { const part = c => { const n = node.querySelector("." + c); return n ? oneLine(n) : ""; };
       add({ kind: "li", item: true, text: part("label") + ": " + part("figure") + (part("sub") ? " (" + part("sub") + ")" : "") }); return; }
     if (node.matches(BLOCK) || ![...node.children].some(c => c.matches(HOLDS_BLOCKS))) {
       const text = oneLine(node);
       if (!text || (node.matches("p, div") && onlyLinks(node))) return;
-      if (node.matches("h2, h3, h4, summary")) { groups.push({ head: text, lines: [] }); return; }
-      add(node.matches("li") ? { kind: "li", item: true, text } : { kind: "p", item: Boolean(node.closest(".text, .lawquote")), law: Boolean(node.closest(".text, .lawquote")), text, loose: node.parentNode === root && node.matches(".soft") });
+      if (node.matches("h2, h3, h4, summary")) {
+        const here = groups[groups.length - 1];   // an AI block with only its mark so far takes the headings before its text
+        const before = here.lines[here.lines.length - 1];   // and of two headings in a row only the last: what stood under the first is left out
+        if (!here.ki || said(here) > 1) groups.push({ head: text, lines: [] }); else if (!here.head) here.head = text; else if (before && before.kind === "head") before.text = text; else add({ kind: "head", text });
+        return;
+      }
+      add(node.matches("li") ? { kind: "li", item: true, text } : { kind: "p", item: Boolean(node.closest(".text, .lawquote")), law: Boolean(node.closest(".text, .lawquote")), text, soft: node.matches(".soft"), loose: node.parentNode === root && node.matches(".soft") });
       return;
     }
     for (const child of node.children) walk(child);
   };
-  const h1 = root.querySelector("h1");   // what stands before the heading is the page's marks and the way to it
-  for (const child of root.children) if (!(h1 && h1.compareDocumentPosition(child) & 2) && !child.matches(".kommunehode")) walk(child);
+  // What stands before the heading is the page's marks and the way to it. A part that holds the heading is read from the heading on (issue #1098).
+  const fromHeading = node => { for (const child of node.children) {
+    if (child.matches(".kommunehode")) continue;
+    if (h1 && child !== h1 && child.contains(h1)) fromHeading(child); else if (!(h1 && h1.compareDocumentPosition(child) & 2)) walk(child);
+  } };
+  fromHeading(root);
   // Small print that ends the page, outside its sections, is said of the whole page.
   const last = groups[groups.length - 1].lines, ending = [];
   while (groups.length > 1 && last.length && last[last.length - 1].loose) ending.unshift(last.pop().text);
@@ -45,7 +63,7 @@ function shortGroups(root) {
   return { always, groups: groups.filter(g => g.lines.length) };
 }
 function shortSource() {
-  const pill = document.getElementById("status"), from = view.querySelector(".sources"), plain = plainAddress(location.hash, documentHere());
+  const pill = document.getElementById("status"), from = view.querySelector(SOURCE_LINE), plain = plainAddress(location.hash, documentHere());
   return (from ? oneLine(from).replace(/\.$/, "") + ". " : "") + "Hentet via Forvaltningstvilling Norge, et privat initiativ: " + hereIs() + " (" + new Date().toLocaleDateString("nb-NO") + (pill && !pill.hidden ? "; " + pill.textContent.replace(" · ", ", ") : "") +
     ")." + (plain ? " For en KI-assistent: " + plain + " ." : "") + " «Ikke validert» betyr at ingen fagperson har gått gjennom det. Notatet er ikke en juridisk vurdering.";
 }
@@ -56,7 +74,7 @@ function shortLines() {
   const h1 = view.querySelector("h1"), marks = [...view.querySelectorAll(".tag")].filter(t => (h1.contains(t) || (h1.compareDocumentPosition(t) & 2) || headOf(h1).contains(t)) && !t.closest(LEFT_OUT)).map(t => "[" + t.textContent.trim() + "]");
   const { always, groups, whole } = shortGroups(view), size = lines => lines.reduce((n, l) => n + l.text.length + 4, 0);
   const head = [{ kind: "h1", text: headingText(h1) }, ...(marks.length ? [{ kind: "p", text: marks.join(" ") }] : [])];
-  const ends = [...[...view.querySelectorAll("[data-short-end]")].map(n => n.getAttribute("data-short-end")), ...(always.length ? ["Les dette først: " + always.join(" ")] : []), shortSource()].map(text => ({ kind: "p", text }));
+  const ends = [...[...view.querySelectorAll("[data-short-end]")].map(n => n.getAttribute("data-short-end")), ...notCome(), ...(always.length ? ["Les dette først: " + always.join(" ")] : []), shortSource()].map(text => ({ kind: "p", text }));
   const kept = [];
   let left = whole ? Infinity : SHORT_AIM - size(head) - 60, cut = false;
   for (const [i, g] of groups.entries()) {

@@ -26,6 +26,7 @@ from typing import Any
 from ogl_ontology.services.build_basis import BASIS, PLACES, SOLUTION, bases_of, check_basis, check_solutions, duty_sentences, quotes, solutions_of
 
 from ..build import Build
+from ..modeltext import says_model_and_day
 from ..tables import Column, Table
 from .modeltext import INPUT as DRAFTS, MARKS_HELD_BY, drafts_of, sources_of
 
@@ -43,8 +44,9 @@ SERVICE_BUILD_BASIS = Table(
         Column("section_ids", "json", nullable=False, description="the sections the service is read from, then those the basis quotes"),
         Column("regulation_ids", "json", nullable=False, description="regulations the service is read from, and those whose header names one of its sections as their basis"),
         Column("functions", "json", nullable=False, description="KOSTRA functions of the service with SSB's figure for the whole function, in 1000 kr"),
-        Column("basis", "json", description="the build basis; null when nobody has written one. With generated_by, and unreviewed"),
-        Column("generated_by", "json", description="the model that wrote the basis and the day it did; null when nobody has written one"),
+        Column("basis", "json", description="the build basis; null when nobody has written one. With generated_by and written_on, and unreviewed"),
+        Column("generated_by", "json", description="the model that wrote the basis, and its version; null when nobody has written one"),
+        Column("written_on", description="the day the model wrote the basis (YYYY-MM-DD); null when nobody has written one"),
         Column("quotes", "integer", nullable=False, description="quotes from laws and regulations in the basis"),
         Column("quotes_not_found", "json", nullable=False, description="those that do not stand word for word in the section they name in this build"),
         Column("requirements_not_placed", "json", nullable=False, description="sentences with a duty word, in the sections the basis quotes, that none of its requirements holds"),
@@ -63,7 +65,8 @@ SERVICE_SOLUTION = Table(
         Column("licence", description="as it was read; null when none was recognised"), Column("licence_basis", description="where the licence was read"),
         Column("note"), Column("checked_on", nullable=False, description="the day the page was looked at"),
         Column("service_types", "json", nullable=False, description="the service types the draft says it belongs to"),
-        Column("generated_by", "json", nullable=False, description="the model that wrote the row and the day it did; a hard check holds both there"),
+        Column("generated_by", "json", nullable=False, description="the model that wrote the row, and its version; a hard check holds both there"),
+        Column("written_on", nullable=False, description="the day the model wrote the row (YYYY-MM-DD); a hard check holds it there"),
         Column("review_status", nullable=False, description="unreviewed on every row; a hard check holds it there"),
     ))
 TABLES = (SERVICE_BUILD_BASIS, SERVICE_SOLUTION)
@@ -79,14 +82,14 @@ def _solution_rows(found: Mapping[str, Any]) -> list[dict[str, Any]]:
         for ordinal, e in enumerate(found[part], 1):
             rows.append({"id": e["id"], "place": place, "ordinal": ordinal, "title": e["title"], "owner": e["owner"], "kind": e.get("kind") or e["state"], "country": e.get("country"),
                          "url": e["url"], "does": e.get("does") or e["holds"], "licence": e.get("licence"), "licence_basis": e.get("licence_basis"), "note": e.get("note"),
-                         "checked_on": e["checked_on"], "service_types": list(e.get("service_types") or []), "generated_by": e["generated_by"], "review_status": e["review_status"]})
+                         "checked_on": e["checked_on"], "service_types": list(e.get("service_types") or []), "generated_by": e["generated_by"], "written_on": e["written_on"], "review_status": e["review_status"]})
     return rows
 
 
 def run(build: Build, options: Mapping[str, Any]) -> None:
     if "service_type" not in build.tables:
         return
-    types = {r["id"]: r for r in build.rows("service_type")}
+    types = {r["id"]: r for r in build.rows("service_type") if r["level"] != "stat"}   # what a kommune or fylkeskommune needs to build one
     bases = {k: v for k, v in bases_of(drafts_of(build, BASIS)).items() if k in types}
     found = solutions_of(drafts_of(build, SOLUTION))
     listed = any(found.values())   # with no list at all, nobody has looked for a system
@@ -136,16 +139,16 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
                  "costs": _part(len(functions), "missing", "partly"),
                  "solutions": _part(sum(id_ in s["service_types"] for s in found["solutions"]), "none_found" if listed else "missing")}
         rows.append({"service_type_id": id_, "parts": [{"part": p, **parts[p]} for p in PARTS], "section_ids": sections, "regulation_ids": regulations, "functions": functions,
-                     "basis": basis, "generated_by": basis and basis["generated_by"], "quotes": len(cited), "quotes_not_found": lost, "requirements_not_placed": not_placed, "review_status": "unreviewed"})
+                     "basis": basis, "generated_by": basis and basis["generated_by"], "written_on": basis and basis["written_on"], "quotes": len(cited), "quotes_not_found": lost, "requirements_not_placed": not_placed, "review_status": "unreviewed"})
     build.add(replace(SERVICE_BUILD_BASIS, sources=sources_of(build, SERVICE_BUILD_BASIS, BASIS)), rows)
     solutions = _solution_rows(found)
     build.add(replace(SERVICE_SOLUTION, sources=sources_of(build, SERVICE_SOLUTION, SOLUTION)), solutions)
 
     build.check_none(MARKS_HELD_BY[BASIS],
                      [r["service_type_id"] for r in rows if r["review_status"] != "unreviewed" or bool(r["basis"]) != bool(r["generated_by"]) or r["basis"] and (
-                         r["basis"]["review_status"] != "unreviewed" or r["generated_by"] != r["basis"]["generated_by"] or not r["generated_by"].get("model") or not r["generated_by"].get("version"))])
+                         r["basis"]["review_status"] != "unreviewed" or any(r[k] != r["basis"][k] for k in ("generated_by", "written_on")) or not says_model_and_day(r["generated_by"], r["written_on"]))])
     build.check_none(MARKS_HELD_BY[SOLUTION],
-                     [r["id"] for r in solutions if r["review_status"] != "unreviewed" or not r["generated_by"].get("model") or not r["generated_by"].get("version")])
+                     [r["id"] for r in solutions if r["review_status"] != "unreviewed" or not says_model_and_day(r["generated_by"], r["written_on"])])
     build.check_none("build basis: every part is one the page knows", [r["service_type_id"] for r in rows if [p["part"] for p in r["parts"]] != list(PARTS) or any(p["state"] not in STATES for p in r["parts"])])
     build.notes["build_basis"] = {
         "service_types": len(rows), "with_a_build_basis": len(bases), "quotes": sum(r["quotes"] for r in rows), "quotes_not_found": sum(len(r["quotes_not_found"]) for r in rows),

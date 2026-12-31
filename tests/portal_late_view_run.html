@@ -1,0 +1,59 @@
+<!doctype html><meta charset="utf-8"><pre id="out"></pre><script>
+// Opens a view, holds back what it reads, moves to another page, lets the answers go, and writes what then stands (issue #1045).
+const out = { fetched: {}, late: {}, unguarded: {} }, frame = document.createElement("iframe"); frame.style.cssText = "width:1280px;height:900px";
+const tick = (ms = 10) => new Promise(r => setTimeout(r, ms));
+const wait = async (test, what) => { for (let i = 0; i < 600; i++) { if (test()) return; await tick(); } throw new Error("waited for " + what); };
+let w, d;
+const words = n => n ? n.textContent.replace(/\s+/g, " ").trim() : null, view = () => d.getElementById("view");
+const ready = () => view().querySelector("h1") && !/Henter …/.test(view().firstElementChild.textContent) && d.title;
+const go = hash => { w.location.hash = hash; };
+const stands = () => ({ hash: w.location.hash, title: d.title, heading: words(view().querySelector("h1")), view: words(view()), foot: words(d.getElementById("foot")), seen: w.localStorage.getItem("lovgraf.sist") });
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const load = async hash => { frame.remove(); await new Promise(r => { frame.onload = r; frame.src = "index.html?" + Math.random() + "#" + hash; document.body.append(frame); }); w = frame.contentWindow; d = frame.contentDocument; await wait(ready, "the first view"); await tick(60); };
+
+// 1. The fetch itself is held back. What the page has read is forgotten first, all but what the next page needs.
+async function heldFetch(first, next, heading) {
+  await load(next);
+  w.eval("for (const name of [...files.keys()]) if (name !== 'build.json') files.delete(name)");
+  const real = w.fetch; let release, held = 0; const gate = new Promise(r => { release = r; });
+  w.fetch = (...a) => { held++; return gate.then(() => real.apply(w, a)); };
+  go(first); await wait(() => held, "a fetch for " + first);
+  w.fetch = real; const waited = words(view());
+  go(next); await wait(() => ready() && words(view().querySelector("h1")).includes(heading), next); await tick(60);
+  const before = stands(); release(); await tick(700);
+  out.fetched[first] = { held, waited, before, after: stands() };
+}
+// 2. The same for every address of the page: each answer of api() is held back, whether it was read before or not.
+async function heldAnswers(first, next, guarded) {
+  let release, held = 0, busy = 0; const gate = new Promise(r => { release = r; }), drawn = [];
+  w.__hold = async ask => { held++; busy++; try { return await ask(); } finally { await gate; busy--; } };
+  go(first); await tick(15);
+  w.__hold = null; go(next); await wait(ready, next); await tick(40);
+  const before = stands(); w.__drawn = name => drawn.push(name);
+  release(); await wait(() => !busy && !w.__busy(), "the late answers of " + first); await tick(30); w.__drawn = null;
+  (guarded ? out.late : out.unguarded)[first] = { held, drawn, moved: !same(before, stands()), heading: [before.heading, stands().heading] };
+}
+async function sweep(guarded) {
+  await load("tilgjengelighet");
+  w.eval(`{ const ask = api; let busy = 0; window.__busy = () => busy; api = async (...a) => { busy++; try { return await (window.__hold ? window.__hold(() => ask(...a)) : ask(...a)); } finally { busy--; } };
+    for (const name of ["show", "visit", "foot"]) { const real = window[name]; window[name] = (...a) => { if (window.__drawn) window.__drawn(name); return real(...a); }; } ${guarded ? "" : "pageWatch = () => () => false;"} }`);
+  for (const first of ADDRESSES) await heldAnswers(first, first === "tilgjengelighet" ? "personvern" : "tilgjengelighet", guarded);
+}
+// 3. The form lies under the view that is on its way: that view still comes, and the reader keeps the place in the form.
+async function underTheForm() {
+  await load("tilgjengelighet");
+  w.eval("files.delete('hearings.json')");
+  const real = w.fetch; let release; const gate = new Promise(r => { release = r; }); let held = 0;
+  w.fetch = (...a) => { held++; return gate.then(() => real.apply(w, a)); };
+  go("horinger"); await wait(() => held, "the hearings' fetch"); w.fetch = real;
+  go("feedback"); await tick(60); const focus = d.activeElement.id; release(); await wait(ready, "the hearings"); await tick(60);
+  out.form = { hash: w.location.hash, heading: words(view().querySelector("h1")), focus: [focus, d.activeElement.id] };
+}
+const ADDRESSES = /*addresses*/[];
+const PART = new URLSearchParams(location.search).get("part");
+async function run() {
+  if (PART === "fetched") { await heldFetch("section/section:2001-01-01-1:paragraf-1", "tilgjengelighet", "Tilgjengelighet"); await heldFetch("horinger", "tilgjengelighet", "Tilgjengelighet"); await underTheForm(); }
+  else await sweep(PART === "late");
+}
+run().catch(e => { out.error = String(e && e.stack || e); }).finally(() => { document.getElementById("out").textContent = JSON.stringify(out); });
+</script>

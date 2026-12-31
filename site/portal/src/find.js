@@ -3,48 +3,15 @@
 // hits stand a kommune whose name is searched for, and services whose name or recipients hold the words. Nothing here is
 // ranked by a model: a word is met by its letters, or by the short lists under.
 //
-// The two lists under are a DRAFT, written by an AI session (the UI session) on 22 Dec 2026; the commit names the model.
-// Nobody who knows the field has checked them. The page says so where a line is used. The nynorsk words were looked up in
-// Nynorskordboka (ordbokene.no) the same day. Which service an everyday word belongs to is the session's own reading of
-// the names in our list of services, and has no other source. A line never hides what the word's own letters find.
-const WORD_LISTS = { generated_by: "UI session (AI)", written_on: "2026-12-22", review_status: "unreviewed", source: "Nynorskordboka for the nynorsk words; the rest is the session's own reading" };
-// The same word in nynorsk and in the bokmål our services and most laws are written in.
-const ALSO_WRITTEN = { sjukeheim: "sykehjem", sjukeheimen: "sykehjem", sjukeheimar: "sykehjem", heimesjukepleie: "hjemmesykepleie", heimehjelp: "hjemmehjelp", heimeteneste: "hjemmetjeneste", heimetenesta: "hjemmetjenesten",
-  skule: "skole", skulen: "skolen", skular: "skoler", byggeløyve: "byggetillatelse", skjenkeløyve: "skjenkebevilling", drikkevatn: "drikkevann", vatn: "vann", avlaup: "avløp", veg: "vei", vegen: "veien", vegar: "veier",
-  aldersheim: "aldershjem", gamleheim: "gamlehjem", eldreomsorga: "eldreomsorgen", flyktningar: "flyktninger" };
-// Everyday words for a service that is called something else here: [what a reader may write], [how a word in the name begins].
-const SAME_SERVICE = [
-  [["aldershjem", "gamlehjem", "eldrehjem"], ["sykehjem"]],
-  [["eldreomsorg", "eldreomsorgen"], ["sykehjem", "helsetjenester i hjemmet", "dagaktivitetstilbud"]],
-  [["hjemmehjelp", "hjemmesykepleie", "hjemmetjeneste", "hjemmetjenesten"], ["helsetjenester i hjemmet"]],
-  [["skole", "skolen", "skoler"], ["grunnskoleopplæring"]],
-  [["mobbing"], ["trygt og godt skolemiljø"]],
-  [["lege", "legen", "fastlege", "fastlegen", "fastleger"], ["fastlegeordning"]],
-  [["tannlege", "tannlegen"], ["den offentlige tannhelsetjenesten"]],
-  [["helsesøster", "helsesykepleier"], ["helsestasjons-"]],
-  [["byggesak", "byggesaker", "byggetillatelse"], ["behandling av byggesøknader", "forhåndskonferanse før byggesøknad"]],
-  [["vei", "veien", "veier", "brøyting"], ["kommunale veier"]],
-  [["vann", "drikkevann", "kloakk"], ["vannforsyning"]],
-  [["søppel", "avfall", "renovasjon"], ["innsamling av husholdningsavfall"]],
-  [["skjenkebevilling"], ["bevilling til skjenking"]],
-  [["rus", "rusomsorg"], ["tjenester til personer med rusmiddelproblemer"]],
-  [["nav", "sosialkontor"], ["økonomisk stønad", "kvalifiseringsprogram", "midlertidig botilbud", "opplysning, råd og veiledning"]],
-  [["flyktning", "flyktninger", "integrering"], ["introduksjonsprogram", "opplæring i norsk"]],
-  [["biblioteket"], ["folkebibliotek"]],
-];
+// The two lists of everyday words are in words.js, which /tvilling/ reads too (issue #1302).
 // Words that say nothing of which service is meant.
 const SMALL_WORDS = new Set("alle andre denne dette eller etter for fra hva hvem hvor hvordan ikke ingen inn kan krav kommune kommunen kommuner kommunar kommunal kommunale lov loven lova med mot når plikt rett rettigheter skal som til ut ved være over under".split(" "));
 // Words many services share. Beside a word that says more they find nothing alone: "byggesak dispensasjon" is not about kindergartens.
 const SHARED_WORDS = new Set("barn unge voksne personer elever helse tjeneste tjenester tilbud plass hjelp støtte klage melding søknad tilsyn kontroll godkjenning tillatelse bevilling dispensasjon opplæring".split(" "));
 const wordsIn = text => String(text || "").toLowerCase().split(/[^\p{L}\p{N}-]+/u).filter(Boolean);
 const tellingWords = q => [...new Set(wordsIn(q))].filter(w => w.length >= 3 && !SMALL_WORDS.has(w));
-// A word meets a name's word when it is it, also with an ending ("barnehagen", "barnehageloven", "programmet"), begins it
-// (four letters or more, so that "tid" is not "tidlig"), or stands inside it (six or more, so that "eldre" is not found in
-// "foreldre"). Who a service is for is met by whole words alone: "skole" is not "skolestart".
-const ENDING = /^(?:e?n|e?t|a|e?r|e?ne|s|met|mer|mene|s?lov(?:en|a)?|s?plass(?:en|er)?)$/;
-const isWord = (asked, word) => word === asked || (word.length >= 6 && asked.startsWith(word) && ENDING.test(asked.slice(word.length)));
+// isWord, ENDING and lineOf are in words.js.
 const meets = (asked, word) => isWord(asked, word) || (asked.length >= 4 && word.startsWith(asked)) || (asked.length >= 6 && word.includes(asked));
-const lineOf = word => SAME_SERVICE.find(([said]) => said.includes(ALSO_WRITTEN[word] || word)) || null;
 function nameMeets(asked, label) {
   const line = lineOf(asked), word = ALSO_WRITTEN[asked] || asked;
   if (wordsIn(label).some(x => meets(word, x))) return "letters";
@@ -112,13 +79,22 @@ function besideBlock(found, q) {
 }
 // Word hits, but no service and no kommune: one line says so, with the ways on.
 const nothingBeside = () => el("p", { class: "soft" }, "Vi fant ingen tjeneste eller kommune med disse ordene. ", link("service-types", "Se alle tjenestene"), " · ", link("kommune", "Finn en kommune"));
+const longWord = w => /^\p{L}{5,}$/u.test(w);
+function spellingHint(where, asked) {
+  const box = el("div", { role: "status" });
+  fetchPart("search").then(() => showSpellings(box, where, asked))
+    .catch(() => { if (box.isConnected) box.append(notFetched("staveforslagene", () => location.reload(), "Last siden på nytt")); });
+  return box;
+}
 // No word hits: what to try, and, when nothing stands above either, the ways in. Never a dead end.
-function noHits(where, q, areas, near) {
+function noHits(where, q, areas, near, sectionsOnly) {
   const words = tellingWords(q), again = [...words.filter(w => ALSO_WRITTEN[w]).map(w => ALSO_WRITTEN[w]), ...(wordsIn(q).length > 1 ? words.filter(w => !ALSO_WRITTEN[w]) : [])];
+  const asked = near || sectionsOnly || CITES.test(q) ? [] : words.filter(longWord);
   return el("div", { class: "nohits" },
-    el("p", {}, "Ingen treff. Søket i lovteksten finner ord slik de er skrevet der, på bokmål eller nynorsk, og gjetter ikke på andre former. En stjerne til slutt finner ord som begynner slik. Vedlegg og annen tekst utenfor paragrafene er ikke med i søket."),
+    asked.length ? spellingHint(where, asked) : null,
+    el("p", {}, "Ingen treff. Søket i lovteksten finner ord slik de er skrevet der, på bokmål eller nynorsk, og gjetter ikke på andre former. En stjerne til slutt finner ord som begynner slik." + (sectionsOnly ? " Vedlegg og annen tekst utenfor paragrafene er ikke med i dette søket." : "")),
     again.length ? el("p", {}, again.length > 1 ? "Prøv ett ord om gangen: " : "Prøv også ", again.map((w, i) => [i ? ", " : "", link("search/" + where + "/" + enc(w), "«" + w + "»")]), ".") : null,
     near ? null : el("p", {}, "Eller velg herfra:"),
     near ? null : el("ul", { class: "list" }, areas.map(a => el("li", {}, link("service-area/" + enc(a.id), a.label))),
-      el("li", {}, link("service-types", "Alle tjenestene, med paragrafene bak")), el("li", {}, link("kommune", "Finn en kommune")), el("li", {}, link("lover", "Lover og forskrifter"))));
+      el("li", {}, link("service-types", "Alle tjenestene, med paragrafene bak")), el("li", {}, link("kommune", "Finn en kommune")), el("li", {}, link("forms", "Skjemaer til næringslivet")), el("li", {}, link("lover", "Lover og forskrifter"))));
 }

@@ -8,6 +8,8 @@ const tell = (field, value, event) => { field.value = value; field.dispatchEvent
 const now = () => ({ percent: at("#lab-pct").value, kommune: at("#lab-kommune").value, results: [...frame.contentDocument.querySelectorAll(".labresult")].map(words), says: words(at("[aria-labelledby=lab-own] [role=status]")), hash: hash() });
 async function run() {
   await open("#LAB"); out.fresh = now();
+  await wait(() => at("#lab-konsekvens .answer"), "who and what rests on the section"); out.order = [...frame.contentDocument.querySelectorAll("#lab-folger, #lab-konsekvens, [aria-labelledby=lab-own], #lab-penger")].map(n => n.id || n.getAttribute("aria-labelledby")); out.percents = frame.contentDocument.querySelectorAll("#lab-konsekvens input[type=number]").length; out.affected = words(at("#lab-konsekvens")); await wait(() => !words(at("#lab-penger")).includes("Henter"), "the budget step"); out.budget = words(at("#lab-penger"));
+  let paper = null; Object.defineProperty(frame.contentWindow.navigator, "clipboard", { configurable: true, value: { writeText: t => { paper = t; return Promise.resolve(); } } }); [...frame.contentDocument.querySelectorAll("#lab-sammen button")].find(b => b.textContent.startsWith("Kopier forsøket")).click(); await wait(() => paper, "the copy"); out.paper = paper;
   tell(at("#lab-pct"), "2.5", "input"); tell(at("#lab-kommune"), at("#lab-kommune").options[1].value, "change"); out.chosen = now();
   await open(hash()); out.again = now();
   tell(at("#lab-pct"), "", "input"); out.emptied = now();

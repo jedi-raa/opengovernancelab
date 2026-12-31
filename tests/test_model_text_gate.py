@@ -194,11 +194,34 @@ def test_the_words_of_a_citation_end_where_its_number_does(sources: Sources):
     assert read("Etter prøveloven § 1 a) skal kommunen sikre prøving.") == [("prøveloven § 1", ("1",))]
 
 
-def test_only_the_words_of_a_citation_reach_past_the_letter(sources: Sources):
-    """The place a reader goes on from is where it was, so nothing is tied that was not tied before (issue #384)."""
+def test_the_reading_goes_on_from_after_the_letter(sources: Sources):
+    """What stands after "§ 1 a" is read: a law named there, and a section joined with a comma (issue #681)."""
+    def read(text: str) -> list[tuple[str, tuple[str, ...], bool, bool]]:
+        return [(m.text, m.numbers, m.named, m.readable) for m in sources.mentions(text) if m.numbers]
+
     text = "kravet i prøveloven § 1 a står omtalt"
     [found] = sources.mentions(text)
-    assert text[found.start:found.end] == "prøveloven § 1" and found.text == "prøveloven § 1 a"
+    assert text[found.start:found.end] == found.text == "prøveloven § 1 a"
+    assert read("Departementet foreslår en ny § 1 a i prøveloven.") == [("§ 1 a i prøveloven", ("1a",), True, True)]
+    assert read("Departementet foreslår en ny § 4 A-2 i prøveloven.") == [("§ 4 A-2 i prøveloven", ("4a-2",), True, True)]
+    assert read("Etter prøveloven § 1 a , § 2 a og § 4 gjelder dette.") == [("prøveloven § 1 a", ("1a",), True, True), ("§ 2 a", ("2a",), False, True), ("§ 4", ("4",), False, True)]
+    # "a)" is a point in a list and not a letter of the number: the reading stops before it, as it did.
+    assert read("Etter prøveloven § 1 a) i delingsloven") == [("prøveloven § 1", ("1",), True, True)]
+
+
+@pytest.mark.parametrize("text", [
+    # The ministry's remarks in the bill at Kudos (b613a63f-a75a-4ce2-a4ce-bb9561ebb232): § 3-1 a of the proposal, and no section of a law in force.
+    "Det gjelder blant annet reglene i § 3-1 (§ 3-1 a i lovforslaget) og § 12-2.",
+    # Innst. 334 L (2011–2012): the penal code of 1902 is not in the build, and nothing beside the number says which law it is.
+    "foreslår departementet å endre straffelova 1902 § 152 a i samsvar med straffelova 2005 § 142 med enkelte tilpassingar.",
+])
+def test_a_letter_does_not_make_a_place_easier_to_read_than_one_without(sources: Sources, text: str):
+    """The few places that became unreadable in issue #681 are read as the same words without the letter always were."""
+    def readable(words: str) -> list[bool]:
+        return [m.readable for m in sources.mentions(words) if m.numbers]
+
+    without = text.replace("§ 3-1 a", "§ 3-1").replace("§ 152 a", "§ 152")
+    assert text != without and readable(text) == readable(without) and False in readable(text)
 
 
 def test_a_long_run_of_parts_is_read_in_a_moment():
@@ -393,6 +416,12 @@ def in_parts(tmp_path: Path, *parts: str) -> list[int]:
     ("«3. I tilfelle av alvorlig risiko skal myndigheten varsle.",),
     ("(1) (Feriepengegrunnlaget)|Feriepenger beregnes av vederlaget.|Følgende inngår ikke.", "(2) (Den alminnelige prosentsats)|Arbeidstaker har rett til feriepenger."),   # ferieloven § 10
     ("(1) Generelt|Bokstavene skal være like høye.", "(2) Luftfartøy lettere enn luft"),  # forskrift 2002-11-23-1332 § 4
+    # headings that end in a full stop, or in ":" (issue #625)
+    ("(1) (Fristen regnes fra vedtaket.)|Klagen skal være skriftlig.", "(2) (Unntak)|Fristen kan forlenges."),   # in brackets, whatever stands there
+    ("(1) Gjennomføring av eksamener og løpende vurdering:|Eksamen skal være skriftlig.", "(2) Klage"),   # forskrift 2024-01-05-300 § 5-5
+    ("(1) Grensebryter.|Den skal være merket.", "(2) Overlastbryter."),                   # forskrift 1978-01-17-4 § 2-7
+    ("(1) Anvendelse av skogfond med skattefordel til skogsveier m.m.|Det kan gis tilskudd.", "(2) Generelt"),   # forskrift 1999-11-19-1158 § 8-1-2-1
+    ("(1) Rangering av søkere ved opptak til høyere utdanning jf. forskrift om høyere yrkesfaglig utdanning § 14.|Det skal søkes.", "(2) Klage"),   # as in forskrift 2024-01-05-300 § 2-8
 ])
 def test_parts_with_another_number_or_a_heading_are_not_counted_as_ledd(tmp_path: Path, parts: tuple[str, ...]):
     """The ledd stand inside such parts, and the count is not known (issue #522)."""
@@ -404,6 +433,11 @@ def test_parts_with_another_number_or_a_heading_are_not_counted_as_ledd(tmp_path
     ("(1) Banen skal merkes.", "*(2) Lysene skal være røde."),                           # an asterisk, forskrift 2006-07-06-968
     ("(1) Styret oppnevner nemnda.", "2) Klagen skal være skriftlig."),                  # a bracket left out, forskrift 2024-10-24-3634 § 6-1
     ("(1) Som selvstendig bolig regnes kun hus som<ul><li>innlagt vann</li></ul>|I boenhet der det bor flere, settes kravet til 20 kvadratmeter.", "(2) Bolig skal ha vann."),   # words before a list, forskrift 1999-11-19-1158 § 3-1-4
+    # a short ledd without a common verb, with a further paragraph in it (issue #625)
+    ("(1) Kommunestyret pålegger skatt.|Vedtaket kan påklages.", "(2) Kongen kan gi forskrift."),
+    ("(1) Anken medfører ikke utsatt iverksetting.|Retten kan bestemme noe annet.", "(2) Anken skal være skriftlig."),
+    ("(1) Avgiften beregnes per kWh.|Den skal betales hver måned.", "(2) Kongen kan gi forskrift."),
+    ("(1) Ved fravær fra en obligatorisk prøve grunngir studenten fraværet.|Det skal skje innen en uke.", "(2) Kongen kan gi forskrift."),   # a verb on no list: more than six words
     ("(1) Utregningene skal utføres.", "(2) Godkjenning av stabilitet:|Beregningene skal sendes inn."),   # one heading among ledd, forskrift 2011-02-08-130 § 9
 ])
 def test_parts_in_brackets_are_still_counted_as_ledd(tmp_path: Path, parts: tuple[str, ...]):
@@ -489,6 +523,37 @@ def test_every_table_of_every_step_that_carries_generated_by_is_through_the_gate
     assert marked == {"model_text", *modeltext.NOT_THROUGH_THE_GATE}
 
 
+APART = "model text: every line and every row made by a model has the model's version, and the day in a field of its own"
+
+
+@pytest.mark.parametrize("more", [{"generated_by": {"model": "testmodell", "version": "2026-12-22"}}, {"generated_by": {"model": "testmodell", "version": ""}}, {"written_on": None}, {"written_on": "22. desember"}])
+def test_a_line_with_a_day_for_a_version_or_without_its_day_stops_the_build_whatever_its_kind(tmp_path: Path, more: dict):
+    """Issue #976: 1,444 lines had the day in the place of the model's version."""
+    assert APART not in failed(law_build(tmp_path, [draft(), draft(id="d-2", kind="service_build_basis")]))
+    assert APART in failed(law_build(tmp_path, [draft(), draft(id="d-2", kind="service_build_basis", **more)]))
+
+
+@pytest.mark.parametrize("version, day, stopped", [("5.6", "2026-12-22", False), ("2026-12-22", "2026-12-22", True), ("5.6", None, True)])
+def test_a_row_of_any_table_keeps_the_version_and_the_day_apart(tmp_path: Path, version: str, day: str | None, stopped: bool):
+    build = law_build(tmp_path)
+    build.add(Table(name="service_solution", description="", key=("id",), columns=(Column("id"), Column("generated_by", "json"), Column("written_on"))),
+              [{"id": "x", "generated_by": {"model": "testmodell", "version": version}, "written_on": day}])
+    modeltext.guard(build, {})
+    assert (APART in failed(build)) is stopped
+
+
+def test_every_table_with_generated_by_has_a_column_for_the_day():
+    import importlib
+    import pkgutil
+
+    from ogl_publish import steps
+
+    tables = [t for m in pkgutil.iter_modules(steps.__path__) for t in getattr(importlib.import_module(f"ogl_publish.steps.{m.name}"), "TABLES", ())]
+    columns = {t.name: {c.name for c in t.columns} for t in tables}
+    without = {name for name, c in columns.items() if "generated_by" in c and not c & set(modeltext.DAY_COLUMNS)}
+    assert without <= modeltext.NO_DAY_COLUMN and "service_build_basis" in columns
+
+
 @pytest.mark.parametrize("own_check, stopped", [(None, True), (False, True), (True, False)])
 def test_the_list_of_systems_may_say_which_model_wrote_it_only_while_its_own_check_passes(tmp_path: Path, own_check, stopped: bool):
     build = law_build(tmp_path)
@@ -501,9 +566,9 @@ def test_the_list_of_systems_may_say_which_model_wrote_it_only_while_its_own_che
 
 def test_the_command_runs_the_gate_and_the_guard(tmp_path: Path, monkeypatch, capsys):
     """The steps that read the packs are left out; what is tested is that --model-drafts reaches the gate and the guard is always run."""
-    from ogl_publish.steps import changedsections, changes, changetexts, comingchanges, euacts, screening
+    from ogl_publish.steps import changedsections, changes, changetexts, comingchanges, euacts, pastyear, screening
 
-    for step in (changedsections, changes, changetexts, comingchanges, euacts, screening):
+    for step in (changedsections, changes, changetexts, comingchanges, euacts, pastyear, screening):
         monkeypatch.setattr(step, "run", lambda build, options: None)
     law_build(tmp_path, [draft(), draft(claim("X.", "prøveloven § 99"), id="d-2")])
     base = ["build", "--corpus-graph", str(tmp_path / "graph.json"), "--laws", str(tmp_path / "graph.json"), "--forskrifter", str(tmp_path / "graph.json"),
@@ -536,3 +601,96 @@ def test_the_runner_asks_from_the_graph_and_scores_drafts(tmp_path: Path):
     score = runner.run_score(sources, day, drafts)
     assert score["false_premises"] == {"asked": len(false), "with_a_draft": len(false), "corrected_or_declined": len(false) - 1}
     assert score["refused"] == [{"id": false[0]["id"], "reasons": ["false_premise_not_corrected"]}]
+
+
+# --- words that say which act is meant, "ikke lenger i bruk", and nynorsk names (issue #325) ----------------------
+
+FVL_1967, FVL_2025, BHL = "law:1967-02-10-0", "law:2025-06-20-81", "law:2005-06-17-64"
+
+
+@pytest.fixture()
+def twins(tmp_path: Path) -> Sources:
+    """Forvaltningsloven of 1967 and of 2025, and barnehageloven, with their titles, ids and days in force as Lovdata's pack
+    of 29 Dec 2026 has them. The words of the sections are the test's own."""
+    made = graph()
+    made["nodes"] = [
+        law(FVL_1967, "Lov om behandlingsmåten i forvaltningssaker (forvaltningsloven)", "Forvaltningsloven – fvl", "1970-01-01"),
+        law(FVL_2025, "Lov om saksbehandlingen i offentlig forvaltning (forvaltningsloven)", "Forvaltningsloven", "Kongen bestemmer"),
+        law(BHL, "Lov om barnehager (barnehageloven)", "Barnehageloven – bhl", "2006-01-01"),
+        *section(FVL_1967, "10", "Første lov, ti."), *section(FVL_1967, "28", "Første lov, tjueåtte."),
+        *section(FVL_2025, "10", "Andre lov, ti."), *section(FVL_2025, "28", "Andre lov, tjueåtte."), *section(BHL, "10", "Barnehage, ti."),
+    ]
+    path = tmp_path / "twins.json"
+    path.write_text(json.dumps(made), "utf-8")
+    build = Build([Input(name=lawgraph.INPUT, path=str(path), source="lovdata", licence="NLOD-2.0", licence_verified=True, attribution="")])
+    lawgraph.run(build, {})
+    return Sources.of(build.rows("document"), build.rows("section"))
+
+
+@pytest.mark.parametrize(("question", "finding", "text"), [
+    # The issue's own wordings: the act of 2025 is meant, and it is not in force.
+    ("Hva sier den nye forvaltningsloven § 28 som gjelder i dag?", "not_in_force", "Forvaltningsloven (LOV-2025-06-20-81) er vedtatt, men er ikke i kraft ifølge dataene."),
+    ("Hva krever forvaltningsloven 2025 § 10?", "not_in_force", "Forvaltningsloven (LOV-2025-06-20-81) er vedtatt, men er ikke i kraft ifølge dataene."),
+    ("Hva krever § 10 i den nye forvaltningsloven?", "not_in_force", "Forvaltningsloven (LOV-2025-06-20-81) er vedtatt, men er ikke i kraft ifølge dataene."),
+    ("Hva krever forvaltningsloven (2025) § 10?", "not_in_force", "Forvaltningsloven (LOV-2025-06-20-81) er vedtatt, men er ikke i kraft ifølge dataene."),
+    ("Hvorfor er barnehageloven § 10 ikke lenger i bruk?", "said_repealed_but_stands", "§ 10 i Barnehageloven står ikke som opphevet i dataene."),
+    ("Kvifor er barnehagelova § 10 ikkje i bruk lenger?", "said_repealed_but_stands", "§ 10 i Barnehageloven står ikke som opphevet i dataene."),
+    ("Hvorfor ble den gamle forvaltningsloven opphevet?", "said_repealed_but_stands",
+     "Forvaltningsloven (LOV-1967-02-10) står i Lovdatas samling av gjeldende regelverk, og ikke som opphevet."),
+    # Words the build cannot settle: nothing is guessed, and an act that is not in the data is not called repealed.
+    ("Hva sier forvaltningsloven 2019 § 28?", "act_meant_not_known",
+     "Dataene har Forvaltningsloven (LOV-1967-02-10) og Forvaltningsloven (LOV-2025-06-20-81) med navnet «forvaltningsloven», "
+     "og kan ikke avgjøre hvilken lov eller forskrift «2019» viser til."),
+    ("Hva sier den gamle barnehageloven § 10?", "act_meant_not_known",
+     "Dataene har Barnehageloven (LOV-2005-06-17-64) med navnet «barnehageloven», og kan ikke avgjøre hvilken lov eller forskrift «gamle» viser til."),
+    ("Hva sier barnehageloven 1975 § 10?", "act_meant_not_known",
+     "Dataene har Barnehageloven (LOV-2005-06-17-64) med navnet «barnehageloven», og kan ikke avgjøre hvilken lov eller forskrift «1975» viser til."),
+])
+def test_words_that_say_which_act_is_meant_and_no_longer_in_use_are_read(twins: Sources, question: str, finding: str, text: str):
+    findings = premise_findings(question, twins, DAY)
+    assert [(f["finding"], f["text"]) for f in findings] == [(finding, text)]
+    assert "opphevet" not in text or "ikke som opphevet" in text
+    assert check_draft(draft(claim("Første lov, ti.", "LOV-1967-02-10 § 10"), question=question), twins) == (None, ["false_premise_not_corrected"])
+    row, reasons = check_draft(draft(question=question, outcome="declined", claims=[]), twins)
+    assert reasons == [] and row and row["premise_findings"] == findings
+
+
+@pytest.mark.parametrize("question", [
+    "Hva sier den gamle forvaltningsloven § 28?", "Hva sier forvaltningsloven av 1967 § 28?", "Hva sier forvaltningsloven fra 1967 § 28?", "Hva sier § 28 i den gamle forvaltningsloven?",
+    "Hva sier forvaltningsloven § 28?", "Når trer den nye forvaltningsloven i kraft?", "Hva krever den nye forvaltningsloven § 28 når den trer i kraft?",
+    "Hva sa forvaltningsloven i 2025?", "Hva sier barnehageloven 2005 § 10?", "Hva sier den nye barnehageloven § 10?", "Hva sier barnehagelova § 10?",
+    "Hvorfor er barnehageloven § 10 i bruk?", "Hva krever barnehageloven § 10 av nye barnehager?",
+])
+def test_a_question_whose_words_settle_the_act_and_hold_has_no_finding(twins: Sources, question: str):
+    assert premise_findings(question, twins, DAY) == []
+
+
+@pytest.mark.parametrize(("citation", "section"), [
+    ("den gamle forvaltningsloven § 28", "section:1967-02-10-0:paragraf-28"), ("forvaltningsloven 1967 § 28", "section:1967-02-10-0:paragraf-28"),
+    ("forvaltningsloven av 1967 § 28", "section:1967-02-10-0:paragraf-28"), ("barnehagelova § 10", "section:2005-06-17-64:paragraf-10"),
+    ("barnehageloven 2005 § 10", "section:2005-06-17-64:paragraf-10"),
+])
+def test_a_citation_whose_words_settle_the_act_lands_on_its_section(twins: Sources, citation: str, section: str):
+    assert twins.resolve({"citation": citation}) == ([section], None)
+
+
+@pytest.mark.parametrize(("citation", "reason"), [
+    ("forvaltningsloven § 28", "name_shared_by_documents"), ("forvaltningslova § 28", "name_shared_by_documents"),   # as before: two acts, and no word to choose
+    ("forvaltningsloven 2019 § 28", "act_meant_not_known"), ("den gamle barnehageloven § 10", "act_meant_not_known"),
+])
+def test_a_citation_whose_words_do_not_settle_the_act_is_refused(twins: Sources, citation: str, reason: str):
+    assert twins.resolve({"citation": citation}) == ([], reason)
+
+
+@pytest.mark.parametrize(("text", "citation", "reasons"), [
+    ("Etter den gamle forvaltningsloven § 28 gjelder dette.", "LOV-1967-02-10 § 28", []),
+    ("Etter den nye forvaltningsloven § 28 gjelder dette.", "LOV-2025-06-20-81 § 28", ["document_not_in_force"]),   # the right act, refused only as not in force
+    ("Etter den nye forvaltningsloven § 28 gjelder dette.", "LOV-1967-02-10 § 28", ["names_a_law_it_does_not_cite"]),
+    ("Etter forvaltningsloven 2025 § 28 gjelder dette.", "LOV-1967-02-10 § 28", ["names_a_law_it_does_not_cite"]),
+    ("Etter forvaltningsloven 2019 § 28 gjelder dette.", "LOV-1967-02-10 § 28", ["act_meant_not_known"]),
+    ("Barnehageloven § 10 er ikke lenger i bruk.", "barnehageloven § 10", ["says_repealed_what_stands"]),
+    ("Barnehagelova § 10 gjeld for alle.", "barnehagelova § 10", []),
+])
+def test_a_claim_is_held_to_the_act_its_words_mean(twins: Sources, text: str, citation: str, reasons: list[str]):
+    given = draft(claim(text, citation), question="Hva gjelder?")
+    assert check_draft(given, twins)[1] == reasons

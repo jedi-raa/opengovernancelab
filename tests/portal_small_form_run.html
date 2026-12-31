@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><pre id="out"></pre><script>
+// Opens the page of a form, reads the form in small at the top, presses it and reads the pop-up.
+const out = {}, GIVEN = JSON.parse(decodeURIComponent(location.hash.slice(1)));
+// Each try waits for a real answer from the server: Chrome runs the clock fast here (see portal_demo_popup_run.html).
+const turn = () => fetch("run.html", { cache: "no-store" }).then(r => r.text()).then(() => new Promise(r => setTimeout(r, 5)));
+const wait = async (test, what) => { for (let i = 0; i < 2000; i++) { if (test()) return; await turn(); } throw new Error("waited for " + what); };
+async function run() {
+  const frame = document.createElement("iframe"); frame.style.cssText = "width:1200px;height:800px";
+  await new Promise(r => { frame.onload = r; frame.src = "./#form/" + encodeURIComponent(GIVEN.form); document.body.append(frame); });
+  const d = frame.contentDocument;
+  await wait(() => d.querySelector(".smallform button"), "the form in small");
+  out.small = d.querySelector(".smallform > p").textContent;
+  d.querySelector(".smallform button").click();
+  await wait(() => d.querySelector("#popup .fp-page"), "the pop-up");
+  out.large = d.querySelector("#popup .popup-body").textContent;
+  out.links = [...d.querySelectorAll("#popup a")].map(a => a.href);
+}
+run().catch(e => { out.error = String(e); }).finally(() => { document.getElementById("out").textContent = JSON.stringify(out); });
+</script>

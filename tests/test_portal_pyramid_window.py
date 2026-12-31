@@ -1,13 +1,14 @@
 """The window over one point in the pyramid (issue #711): what it holds, AI's part marked, and never "none" when the answer did not come."""
 
 import json
-import subprocess
 from pathlib import Path
 
 import pytest
 
 from ogl_publish.portal import page
+from node_script import run_node
 from test_accessibility_check import NODE
+from test_rundskriv_comments_portal import find, render, text
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "site" / "portal" / "src"
@@ -31,7 +32,7 @@ ASKED = [{"section_id": "section:1", "section_number": "2", "section_title": "An
 
 def shown(n, answers, up=(), down=()) -> str:
     code = f"const ANSWERS = {json.dumps(answers)};{STUB}{JS}\nconst part = pyramidWindow.aiPart({json.dumps(n)}, {json.dumps(list(up))}, {json.dumps(list(down))}); setTimeout(() => console.log(part.words), 20);"
-    return subprocess.run([NODE, "-e", code], capture_output=True, text=True, check=True).stdout
+    return run_node(code, check=True).stdout
 
 
 needs_node = pytest.mark.skipif(NODE is None, reason="node is needed to run the page's own code")
@@ -67,6 +68,14 @@ def test_a_point_without_ai_text_says_so(kind, word):
 def test_an_answer_that_did_not_come_is_not_called_none():
     said = shown(LAW, "down")
     assert "Vi fikk ikke hentet KI-analysen" in said and "ingen KI-analyse" not in said
+
+
+@needs_node
+def test_the_window_over_a_document_with_pictures_says_that_they_are_left_out():
+    """Issue #619: the same line as on the page of a section, with the way to Lovdata."""
+    assert "n.pictures ? pictureNote({ kind: n.t, eli: n.eli }, n) : null" in PYRAMID
+    drawn = render("pictureNote", {"__args": [{"kind": "forskrift", "eli": "https://lovdata.no/eli/forskrift/2013/04/08/391"}, {"pictures": 109}]})
+    assert text(drawn) == "Her har forskriften 109 bilder eller figurer som ikke vises her. Se dem hos Lovdata" and find(drawn, "a")[0]["attrs"]["href"].endswith("/2013/04/08/391")
 
 
 def test_the_window_opens_from_the_panel_the_picture_and_the_keyboard_and_gives_the_focus_back():

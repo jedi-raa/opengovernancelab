@@ -19,8 +19,12 @@ is no longer in the data. So a page is not tied to a section when, after the pag
   (``section_moved_since``). In barnehageloven 29 did on 1 January 2021. § 10 got other content that day, and its note says
   only that it was changed.
 
-Notes under regulations are not read by the build, so for a regulation only the first is known. A section that was
+Of the notes under regulations the build reads only the last change, and it is not used here, so for a regulation only the first is known. A section that was
 changed later but kept its number is tied, and the row carries the date of the latest change (``section_changed_since``).
+
+**The last part of a longer name is not the name** (issue #1029). "kvalitet- og internkontrollforskriften § 5" is not § 5 of
+internkontrollforskriften, and when the build has no document with the whole name, the place is ``document_not_in_build``. A page that
+writes the name so in one place and "kvalitet og internkontrollforskriften" in another means the same by both.
 
 **Two more places are not tied.** "Økonomiforskriften til barnehageloven § 7" is § 7 of the regulation, not of the act, and
 "forskrift til opplæringsloven § 3-2" can be either (``regulation_under_the_law``). A repealed section inside a range
@@ -42,7 +46,7 @@ from .inforce import read as read_in_force
 from .modeltext import Sources
 
 METHOD = "section_named_in_a_public_bodys_document"
-METHOD_VERSION = 3  # the count of how often it is right is in core/ontology/lab/guidance_links_test
+METHOD_VERSION = 5  # the count of how often it is right is in core/ontology/lab/guidance_links_test
 
 MONTHS = {m: n for n, months in enumerate(("jan januar", "feb februar", "mars mar", "apr april", "mai", "juni", "juli", "aug august", "sep sept september",
                                            "okt oktober", "nov november", "des desember"), start=1) for m in months.split()}
@@ -158,8 +162,11 @@ class Linker:
             documents = tuple(d for d in documents if self.sources.documents[d].get("in_force_state") != "not_in_force")
         return documents[0] if len(documents) == 1 else None
 
-    def _named(self, passage: Mapping[str, Any], names: Mapping[str, str]) -> Iterable[tuple[str, str | None, tuple[str, ...], str]]:
-        """(basis, document, numbers, words) for each place the passage names; the document is None with the reason counted."""
+    def _named(self, passage: Mapping[str, Any], names: Mapping[str, str], cut: Iterable[str] = ()) -> Iterable[tuple[str, str | None, tuple[str, ...], str]]:
+        """(basis, document, numbers, words) for each place the passage names; the document is None with the reason counted.
+
+        ``cut`` holds the names the page writes "kvalitet- og internkontrollforskriften", which no document has.
+        """
         other_law = []
         for link in passage.get("links", ()):
             if not (target := _LOVDATA.match(link["href"])):
@@ -174,6 +181,8 @@ class Linker:
                     self.not_tied["document_not_in_build"] += 1
             other_law.append((link["text"], document))
         text, start, end, document, basis = passage["text"], 0, -1, None, ""  # of the last citation, and what it was tied to
+        for name in cut:  # the same name without its hyphens is read as the page writes it elsewhere
+            text = re.sub(rf"(?<![\w-]){re.escape(re.sub('-(?=[ ,])', '', name))}(?!\w)", lambda _, name=name: name, text, flags=re.IGNORECASE)
         for mention in self.sources.mentions(text):
             if not mention.numbers:
                 continue
@@ -205,8 +214,10 @@ class Linker:
         """
         found: dict[str, dict[str, Any]] = {}
         self.places.clear()
+        passages = list(passages)
+        cut = sorted(name for name in {n for passage in passages for n in self.sources.cut_names(passage["text"])} if name_key(name) not in (names or {}))
         for passage in passages:
-            for basis, document, numbers, words in self._named(passage, names or {}):
+            for basis, document, numbers, words in self._named(passage, names or {}, cut):
                 for number in numbers:
                     at = self.sources.at(document, number) if document else []
                     if len(at) != 1:

@@ -152,7 +152,7 @@ def test_the_committed_draft_keeps_the_rules_and_holds_no_decision_yet():
     assert len(draft["service_types"]) == 95 and reviews["decisions"] == {}
     # Each names the model the history shows, and its day. The entries of 21 December 2026 (issues #9 and #191) have a function each.
     assert Counter((entry["generated_by"]["model"], entry["generated_by"]["version"], entry["written_on"]) for entry in draft["service_types"]) == {
-        ("Claude Fable", "5.2", "2026-12-19"): 48, ("Claude Opus", "5.5", "2026-12-21"): 10, ("Claude Opus", "5.6", "2026-12-22"): 37}
+        ("Claude Fable", "5.2", "2026-12-19"): 47, ("Claude Opus", "5.5", "2026-12-21"): 10, ("Claude Opus", "5.6", "2026-12-22"): 37, ("Claude Opus", "5.6", "2026-12-27"): 1}   # one got a section more on 27 December (issue #994)
     assert all(entry["kostra_functions"] for entry in draft["service_types"] if entry["written_on"] == "2026-12-21")
 
 
@@ -305,3 +305,40 @@ def test_a_description_without_a_source_or_with_a_models_words_outside_the_gate_
     change(draft["descriptions"])
     with pytest.raises(ValueError):
         check_descriptions(draft)
+
+
+# --- "Innsyn i egne personopplysninger" from the law itself (issue #518) ------------------------------------------------
+
+INNSYN = "service_type:innsyn-i-egne-personopplysninger"
+LAWS_PACK = Path(__import__("os").environ.get("NLOD_PACK") or "/tmp/nlod/gjeldende-lover.tar.bz2")
+
+
+def test_the_right_of_access_is_told_from_the_law_with_what_the_person_gets_and_the_time_limit():
+    """Datatilsynet's robots.txt could not be read, so nothing is taken from its site: the text is the law's own words."""
+    entry = load_draft()["descriptions"][INNSYN]
+    assert entry["source_type"] == "law"
+    said = [(p["ref"].split(" § ")[1], " ".join(p["quotes"])) for p in entry["passages"]]
+    assert [ref for ref, _ in said] == ["gdpr-a15", "gdpr-a15", "gdpr-a12", "20"]   # the right, the copy, the time limit, who oversees it
+    assert "innsyn i personopplysningene" in said[0][1] and "kopi av personopplysningene" in said[1][1]
+    assert "senest én måned etter mottak av anmodningen" in said[2][1] and said[3][1].startswith("Datatilsynet er tilsynsmyndighet")
+    assert "datatilsynet.no" not in json.dumps(entry)
+
+
+@pytest.mark.skipif(not LAWS_PACK.exists(), reason="needs Lovdata's open pack of laws")
+def test_every_quote_on_the_right_of_access_stands_in_lovdatas_pack():
+    import tarfile
+
+    from law_graph_agent.parser import parse_law_html
+    from ogl_publish.steps.lawgraph import _line
+    from ogl_publish.steps.services import quoted
+
+    with tarfile.open(LAWS_PACK) as pack:
+        member = next(m for m in pack.getmembers() if m.name.endswith("nl-20180615-038.xml"))
+        graph = parse_law_html(pack.extractfile(member).read().decode("utf-8"), source=member.name, validate=False)   # type: ignore[union-attr]
+    numbers = {n["number"]: n["id"] for n in graph["nodes"] if n["type"] == "section"}
+    paragraphs = sorted((n for n in graph["nodes"] if n["type"] == "paragraph"), key=lambda n: n["ordinal"])
+    for passage in load_draft()["descriptions"][INNSYN]["passages"]:
+        section = numbers[passage["ref"].split(" § ")[1]]
+        text = "\n".join(filter(None, (_line(n) for n in paragraphs if n["section_id"] == section)))   # as the build writes a section's text
+        shown = quoted(text, passage["quotes"])
+        assert shown and shown.count("[…]") == (1 if "a. formålene med behandlingen," in passage["quotes"] else 0), passage["ref"]   # points d to h are left out of the list

@@ -50,23 +50,27 @@ const caseCheck = (() => {
 })();
 const CASE_RULES = { duty: ["section:2018-06-22-83:kapittel-4-kapittel-1-paragraf-1", "Kommunedirektøren skal påse at saker som legges fram for folkevalgte organer, er forsvarlig utredet.", "Kommuneloven § 13-1 sier: "],
   asks: ["section:2016-02-19-184:kapittel-2-kapittel-1", "En utredning skal besvare følgende spørsmål:", "Utredningsinstruksen har seks slike spørsmål. Den sier: "] };
-const caseAt = code => "arbeidsbenk/motet" + (code ? "/" + enc(code) : "");
 
 async function caseChoose(says) {
+  const movedOn = pageWatch();
   const body = await api("/kommuner"), home = mineKommune(), pick = el("select", { id: "wb-kommune" }, el("option", { value: "" }, "Velg kommune"), body.data.slice().sort((a, b) => a.region_name.localeCompare(b.region_name, "nb")).map(k => el("option", { value: k.region_code, selected: home && home.code === k.region_code ? "" : null }, k.region_name)));
+  if (movedOn()) return;
   const told = el("p", { role: "status", class: "soft" }), form = el("form", {}, el("p", { class: "wb-p" }, el("label", { for: "wb-kommune" }, "Hvilken kommune sitter du i kommunestyret for?"), pick), el("p", {}, el("button", { type: "submit", class: "primary" }, "Sjekk saken")), told);
   form.addEventListener("submit", e => { e.preventDefault(); if (pick.value) location.hash = caseAt(pick.value); else { told.textContent = "Velg en kommune først."; pick.focus(); } });
   visit("Sjekk saken");
-  show(el("p", {}, link("formotet", "Før møtet")), el("p", { class: "overline" }, "Arbeidsbenk · folkevalgt"), el("h1", { class: "small" }, "Sjekk saken før du stemmer"), says ? el("p", { class: "note" }, says) : null,
+  show(el("p", {}, link("formotet", "Før møtet")), el("p", { class: "overline" }, "Arbeidsbenk · Kommunalpolitikk"), el("h1", { class: "small" }, "Sjekk saken før du stemmer"), says ? el("p", { class: "note" }, says) : null,
     el("p", { class: "lead" }, "Gå gjennom sakspapirene med seks spørsmål. Du får en tekst med det du vil spørre om i møtet."), form);
   foot(body);
 }
 async function caseBench(code) {
+  const movedOn = pageWatch();
   if (!code) return caseChoose();
   const [all, places, sheets, can] = await Promise.all([api("/service-areas"), api("/kommuner"), api("/decision-sheets").catch(notThere), api("/meeting-steps").catch(notThere)]), kommune = places.data.find(k => k.region_code === code);
+  if (movedOn()) return;
   if (!kommune) return caseChoose("Vi fant ikke kommunen i adressen.");
   const dated = lawDated(all.build), name = kommune.region_name, areas = all.data.filter(a => a.cost_lines.length), C = caseCheck, cited = [...new Set((can ? can.data : []).flatMap(r => r.steps.flatMap(x => x.sections.map(c => c.section_id))))];
   const [duty, asks, ...found] = await Promise.all([quotedRule(CASE_RULES.duty, dated), quotedRule(CASE_RULES.asks, dated), ...cited.map(id => api("/sections/" + enc(id)).catch(notThere))]), urls = new Map(found.filter(Boolean).map(b => [b.data.id, b.data.lovdata_url || "https://api.lovdata.no/"]));
+  if (movedOn()) return;
   const cases = (sheets ? sheets.data : []).filter(x => x.region_code === code && kiMarked(x));
   const m = { name, kommune: name, code, areas, figures: null, duties: null, lawSource: {}, duty, asks, steps: C.stepsOf(can && can.data, urls, dated) }; let questions = [];
   const parts = ui => {

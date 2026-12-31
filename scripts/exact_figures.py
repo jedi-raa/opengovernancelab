@@ -16,6 +16,7 @@ import json
 import random
 import sys
 import time
+import urllib.parse
 import urllib.request
 from collections.abc import Callable, Iterator, Mapping
 from pathlib import Path
@@ -23,6 +24,7 @@ from typing import Any
 
 SHEETS = "data/decision_sheets.json"
 COUNTRY = "data/country.json"
+MINISTRIES = "data/ministries.json"   # which file each ministry has
 PAUSE = 2.1
 
 
@@ -41,11 +43,11 @@ def parts_in(value: Any) -> Iterator[Mapping[str, Any]]:
             yield from parts_in(inner)
 
 
-def total(answer: bytes) -> float | None:
-    """The rows of SSB's CSV added up; None when a row has no figure, so that a gap is never taken for a nought."""
+def total(answer: bytes, columns: int = 1) -> float | None:
+    """The rows of SSB's CSV added up, with the last ``columns`` of each, since SSB sets every time in a column of its own; None when a row has no figure, so that a gap is never taken for a nought."""
     rows = list(csv.reader(io.StringIO(answer.decode("latin-1"))))[1:]
     try:
-        return round(sum(float(row[-1]) for row in rows), 6) if rows else None
+        return round(sum(float(cell) for row in rows for cell in row[-columns:]), 6) if rows else None
     except ValueError:
         return None
 
@@ -54,7 +56,8 @@ def differs(part: Mapping[str, Any], ask: Callable[[str], bytes]) -> str | None:
     """What is wrong with a part, or None when SSB gives our figure."""
     if not part["url"].startswith("https://data.ssb.no/"):
         return "the address is not SSB's"
-    found = total(ask(part["url"].replace("outputFormat=html&outputFormatParams=IncludeTitle", "outputFormat=csv")))
+    times = 1 if part["value"] is None else len(dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(part["url"]).query)).get("valueCodes[Tid]", "").split(","))
+    found = total(ask(part["url"].replace("outputFormat=html&outputFormatParams=IncludeTitle", "outputFormat=csv")), times)
     if part["value"] is None:   # told in words: the address must give figures, and there is none of ours to hold against them
         return None if found is not None else "SSB gives no figure there"
     return None if found is not None and abs(found - part["value"]) < 1e-6 else f"SSB gives {found}, we show {part['value']}"
@@ -75,7 +78,8 @@ def main(argv: list[str] | None = None) -> int:
     sheets = read(SHEETS)
     codes = sorted({s["region_code"] for s in sheets["sheets"] if s.get("region_code")})   # the kommuner with a sheet have a brief too
     country = [] if folder and not (folder / COUNTRY).exists() else [read(COUNTRY)]
-    for answer in (sheets, *country, *(read(f"data/kommune/{code}.json") for code in codes)):
+    ministries = [] if folder and not (folder / MINISTRIES).exists() else [read("data/" + m["file"]) for m in read(MINISTRIES)["files"]]
+    for answer in (sheets, *country, *ministries, *(read(f"data/kommune/{code}.json") for code in codes)):
         parts |= {p["url"]: p for p in parts_in(answer)}
     chosen = random.Random(args.seed).sample(sorted(parts), min(args.sample, len(parts)))
     wrong = []

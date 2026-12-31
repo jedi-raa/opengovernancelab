@@ -1,10 +1,12 @@
 """Command line entry.
 
     python -m altinn_resources resources --out data/derived/services [--fdk FDK/fdk_services.jsonl]
+    python -m altinn_resources forms --services FDK/fdk_services.jsonl [--register FORMS/oppgaveregisteret_forms.jsonl] --out OUT
 
 Reads Altinn's resource registry in one request, and Enhetsregisteret once per owner. Writes
 ``altinn_resources.jsonl`` and ``altinn_resources.manifest.json``. With ``--fdk`` the manifest also sets the
-registry against the services Felles datakatalog has harvested from it.
+registry against the services Felles datakatalog has harvested from it. ``forms`` reads the open definitions of the forms the
+project already lists (``forms.py``), and writes ``altinn_forms.jsonl`` and its manifest.
 
 Exit codes: 0 all hard checks pass; 1 a hard check failed (files are still written, with ``ok: false``);
 2 a source could not be read (nothing is written).
@@ -24,7 +26,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
 
-from . import __version__, resources
+from . import __version__, forms, resources
 
 PAUSE_SECONDS = 0.2
 MAX_UNITS_ABOVE = 6
@@ -160,9 +162,14 @@ def main(argv: list[str] | None = None) -> int:
     one.add_argument("--out", type=Path, required=True)
     one.add_argument("--fdk", type=Path, help="fdk_services.jsonl, to set the registry against the catalogue")
     one.add_argument("--retrieved-at")
+    two = commands.add_parser("forms", help="the open definitions of the forms the project already lists, as pages with fields")
+    two.add_argument("--services", type=Path, required=True, help="fdk_services.jsonl from python -m public_services fdk")
+    two.add_argument("--register", type=Path, help="oppgaveregisteret_forms.jsonl from python -m oppgaveregisteret forms")
+    two.add_argument("--out", type=Path, required=True)
+    two.add_argument("--retrieved-at")
     args = parser.parse_args(argv)
     try:
-        manifest = run(args.out, retrieved_at=args.retrieved_at, fdk=args.fdk)
+        manifest = forms.run(args.services, args.register, args.out, retrieved_at=args.retrieved_at) if args.command == "forms" else run(args.out, retrieved_at=args.retrieved_at, fdk=args.fdk)
     except (SourceError, OSError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 2

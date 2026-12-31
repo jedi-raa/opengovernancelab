@@ -24,6 +24,8 @@ from ogl_publish.citedin import Linker  # noqa: E402
 from ogl_publish.quoting import quotable  # noqa: E402
 from ogl_publish.steps import rundskrivcomments  # noqa: E402
 
+from node_script import run_node  # noqa: E402
+
 P17 = "/_/attachment/inline/cb7cf144-4462-4df6-82cb-2fbff6919597:9ae20cf3725f9bf44c57ef48cbe428682f9bae02/veileder-sosialtjenesteloven-17-om-opplysning-rad-og-veiledning-oppdatert%20november%202026.pdf"
 EOS = "/_/attachment/inline/80563c44-286a-42e1-8ec9-91db6d550fd5:dc395905a17d7b2151de9d960756d8e24f5d6d91/veileder-navkontoret-lovlig-opphold-eos.pdf"
 OKON = "/_/attachment/inline/27abf543-9f27-4701-b4e2-03f0f92e681c:c1af9ee41f8007e955d49fd914bf55128860c38d/Veileder%20%C3%B8konomisk%20st%C3%B8nad%202022%20-%20oppdatert%20januar%202026.pdf"
@@ -206,16 +208,17 @@ COSTLY = {
 
 @pytest.mark.parametrize("name", COSTLY)
 def test_a_file_that_costs_far_more_than_its_size_is_read_or_refused_in_little_time_and_memory(name, tmp_path):
-    """With a fifth of the real limit, to be quick; at the real one each took under 11 s on 22 Dec 2026."""
+    """With a fifth of the real limit, to be quick; at the real one each took under 11 s on 22 Dec 2026.
+    The time is what the reader's own process uses, so that a busy machine does not fail the test."""
     path = tmp_path / "costly.pdf"
     path.write_bytes(COSTLY[name]())
-    code = ("import resource, sys; resource.setrlimit(resource.RLIMIT_AS, (1_000_000_000,) * 2)\nfrom nav_no import pdftext\npdftext.MOST_WORK = 4_000_000\n"
+    code = ("import resource, sys; resource.setrlimit(resource.RLIMIT_AS, (1_000_000_000,) * 2); resource.setrlimit(resource.RLIMIT_CPU, (15, 15))\nfrom nav_no import pdftext\npdftext.MOST_WORK = 4_000_000\n"
             "try: pdftext.read_pdf(open(sys.argv[1], 'rb').read()); print('read')\nexcept pdftext.NotReadable as error: print('memory' if 'MemoryError' in str(error) else 'refused')")
-    done = subprocess.run([sys.executable, "-c", code, str(path)], capture_output=True, timeout=15, env={"PYTHONPATH": str(ROOT / "core/connectors/nav_no")})
-    assert done.stdout.strip() in (b"read", b"refused"), done.stderr.decode()[-500:]
+    done = subprocess.run([sys.executable, "-c", code, str(path)], capture_output=True, timeout=120, env={"PYTHONPATH": str(ROOT / "core/connectors/nav_no")})
+    assert done.stdout.strip() in (b"read", b"refused"), (done.returncode, done.stderr.decode()[-500:])
 
 
-def test_a_file_from_the_net_is_read_in_a_process_that_is_stopped_at_its_limits(monkeypatch):
+def test_a_file_from_the_net_is_read_in_a_process_that_is_stopped_at_its_limits(monkeypatch, tmp_path):
     good = pdf([["Økt råd"]], links=["https://lovdata.no/x"])
     assert pdftext.read_apart(good) == pdftext.read_pdf(good)
     with pytest.raises(pdftext.NotReadable, match="not a PDF"):
@@ -223,8 +226,11 @@ def test_a_file_from_the_net_is_read_in_a_process_that_is_stopped_at_its_limits(
     monkeypatch.setattr(pdftext, "MOST_MEMORY", 60_000_000)                      # whatever the budget misses
     with pytest.raises(pdftext.NotReadable):
         pdftext.read_apart(COSTLY["one unpacked stream on very many pages"]())
-    monkeypatch.setattr(pdftext, "MOST_SECONDS", 0.001)
-    with pytest.raises(pdftext.NotReadable, match="took more than 0.001 seconds"):
+    # A reader that does not end by itself: a quick one could be done before the timer here goes off (issue #848).
+    (tmp_path / "reader.py").write_text("import time; time.sleep(60)", "utf-8")
+    monkeypatch.setattr(pdftext, "__file__", str(tmp_path / "reader.py"))
+    monkeypatch.setattr(pdftext, "MOST_SECONDS", 0.2)
+    with pytest.raises(pdftext.NotReadable, match="took more than 0.2 seconds"):
         pdftext.read_apart(good)
 
 
@@ -362,7 +368,7 @@ def test_a_written_citation_that_names_its_law_ties_the_section_and_is_unreviewe
 def test_the_page_shows_a_month_as_a_month_and_makes_up_no_day():
     source = (ROOT / "site/portal/src/front.js").read_text("utf-8")
     code = source[source.index("const MONTH_NAMES"):source.index("const REPO")] + 'console.log(["2026-11", "2026-01-05", "2026-11-3", null].map(day).join("|"))'
-    assert subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout.strip() == "november 2026|5.1.2026|ukjent dato|ukjent dato"
+    assert run_node(code, check=True).stdout.strip() == "november 2026|5.1.2026|ukjent dato|ukjent dato"
 
 
 def _site(third: bytes) -> dict[str, tuple[int, bytes]]:

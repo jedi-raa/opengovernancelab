@@ -14,10 +14,11 @@ from __future__ import annotations
 import re
 from collections.abc import Iterable, Mapping, Sequence
 from typing import Any
-from urllib.parse import quote
+from urllib.parse import parse_qsl, quote, urlsplit
 
 BASE = "https://data.ssb.no/api/pxwebapi/v2/tables/"
 REGISTERED, PROJECTED, ACCOUNTS, KEY_FIGURES = "07459", "14746", "12367", "12143"
+NATIONAL = "14740"   # the projection for the whole country, whose alternatives have three letters
 COUNTRY_OF_KOMMUNER = "EAK"  # SSB's code for all the kommuner in its accounts
 _CONTENTS = {"MMMM": "Personer", "LLML": "Personer1", "HHMH": "Personer2"}  # SSB's alternatives in table 14746
 _SERIES = {"MMMM": "hovedalternativet", "LLML": "lav vekst", "HHMH": "høy vekst"}
@@ -44,7 +45,7 @@ def _in_words(group: str) -> str:
     if group == "all":
         return "Innbyggere i alt"
     first, last = _ages(group)
-    return f"Innbyggere {first} år og eldre" if last is None else f"Innbyggere {first}–{last} år"
+    return f"Innbyggere {first} år og eldre" if last is None else f"Innbyggere {first} år" if first == last else f"Innbyggere {first}–{last} år"
 
 
 def _ages(group: str) -> tuple[str, str | None]:
@@ -74,6 +75,31 @@ def residents(region: str, group: str, year: str, value: float, alternative: str
     return {"label": f"{label}, {year}" + (f", {_SERIES[alternative]}" if alternative else ""), "url": _address(PROJECTED if alternative else REGISTERED, select), "value": value, "rows": rows}
 
 
+def national_ahead(group: str, year: str, value: float) -> dict[str, Any]:
+    """Residents of the whole country of one age group in a coming year, in SSB's main alternative (table 14740). SSB adds women and men; the ages are rows."""
+    select = [("valueCodes[InnvandrLandbakgr]", "00"), ("valueCodes[Framskriv]", "MMM"), ("valueCodes[ContentsCode]", "Folkemengde"), ("valueCodes[Tid]", year)]
+    label, rows = _in_words(group), 1
+    if group != "all":
+        first, last = _ages(group)
+        ages = [f"{age:03d}" for age in range(int(first), int(last or 104) + 1)] + ([] if last else ["105+"])
+        select, rows = [("valueCodes[Alder]", ",".join(ages)), *select], len(ages)
+        label += ", alder for alder" if rows > 1 else ""
+    return {"label": f"{label}, {year}, {_SERIES['MMMM']}", "url": _address(NATIONAL, select), "value": value, "rows": rows}
+
+
+def as_asked(asked: str, label: str, times: Sequence[str], value: float) -> dict[str, Any] | None:
+    """The figure behind the very question the connector asked SSB (``asked``, its address), for ``times`` and no others (the four quarters of a year are added up). None when another choice than the time is open:
+    then the address would give more than the figure."""
+    chosen = [(k, v) for k, v in parse_qsl(urlsplit(asked).query, keep_blank_values=True) if k.startswith("valueCodes[") and k != "valueCodes[Tid]"]
+    table = re.search(r"/tables/(\d{5})/data$", urlsplit(asked).path)
+    if not table or not chosen or not times or any(not v or re.search(r"[*?()]", v) for _, v in chosen):
+        return None
+    rows = len(times)
+    for _, v in chosen:
+        rows *= len(v.split(","))
+    return {"label": label + (f", {rows} kvartaler som legges sammen" if rows == len(times) > 1 else f", {rows} rader som legges sammen" if rows > 1 else ""), "url": _address(table[1], [*chosen, ("valueCodes[Tid]", ",".join(times))]), "value": value, "rows": rows}
+
+
 def spending(region: str, functions: Sequence[str], column: str, year: str, value: float) -> dict[str, Any] | None:
     """What the kommune spent on the KOSTRA functions of one line of cost, in 1000 kroner."""
     if column not in ARTS or not functions:
@@ -94,12 +120,21 @@ def key_figure(region: str, figure: str, year: str, value: float) -> dict[str, A
             "value": value, "rows": 1}
 
 
-def topic_figure(region: str, table: str, contents: str, choice: str | None, years: Iterable[str]) -> dict[str, Any]:
+def topic_country(contents: str) -> str:
+    """SSB's code for the whole country in the table of a topic's figure. KOSTRA's codes for figures start with KOS, and no others do."""
+    return COUNTRY_OF_KOMMUNER if contents.startswith("KOS") else "0"
+
+
+def topic_figure(region: str, table: str, contents: str, choice: Mapping[str, Sequence[str]], years: Iterable[str]) -> dict[str, Any]:
     """One key figure of a topic for the last five of ``years``, the years SSB has it for: SSB answers 400 to a year the table does not have (issue #801).
-    ``choice`` is the value of the key figure table's own variable. No value is given: the reader sees several years."""
+    ``choice`` is the values of the table's own variables. A share has two rows a year, the part and the whole. No value is given: the reader sees several years."""
     asked = sorted(years)[-5:]
-    return {"label": f"Tallet de siste årene, til {asked[-1]}" if len(asked) > 1 else f"Tallet for {asked[-1]}", "value": None, "rows": len(asked),
-            "url": _address(table, [("valueCodes[KOKkommuneregion0000]", region), *([("valueCodes[KOKartkap0000]", choice)] if choice else []), ("valueCodes[ContentsCode]", contents), ("valueCodes[Tid]", ",".join(asked))])}
+    where = "KOKkommuneregion0000" if topic_country(contents) == COUNTRY_OF_KOMMUNER else "Region"
+    cells = len(contents.split(","))
+    for values in choice.values():
+        cells *= len(values)
+    return {"label": f"Tallet de siste årene, til {asked[-1]}" if len(asked) > 1 else f"Tallet for {asked[-1]}", "value": None, "rows": len(asked) * cells,
+            "url": _address(table, [(f"valueCodes[{where}]", region), *((f"valueCodes[{name}]", ",".join(values)) for name, values in choice.items()), ("valueCodes[ContentsCode]", contents), ("valueCodes[Tid]", ",".join(asked))])}
 
 
 def maintenance(region: str, year: str, value: float) -> dict[str, Any]:
@@ -113,6 +148,13 @@ def owned_area(region: str, year: str, value: float) -> dict[str, Any]:
     return {"label": f"Areal kommunen eier, {year}", "value": value, "rows": 1,
             "url": _address("11906", [("valueCodes[KOKkommuneregion0000]", region), ("valueCodes[KOKeieform0000]", "eid"), ("valueCodes[KOKfunksjon0000]", "FGK6"),
                                       ("valueCodes[ContentsCode]", "KOSareal0000"), ("valueCodes[Tid]", year)])}
+
+
+def maintenance_spending(region: str, year: str, value: float) -> dict[str, Any]:
+    """What the kommune spent on maintenance of the buildings it owns, in 1000 kroner."""
+    return {"label": f"Vedlikehold i alt, {year}", "value": value, "rows": 1,
+            "url": _address("12905", [("valueCodes[KOKkommuneregion0000]", region), ("valueCodes[KOKart0000]", "AGD36"), ("valueCodes[KOKfunksjon0000]", "FGK6"),
+                                      ("valueCodes[ContentsCode]", "KOSbelop0000"), ("valueCodes[Tid]", year)])}
 
 
 def users(region: str, cost_id: str, year: str, value: float) -> dict[str, Any] | None:

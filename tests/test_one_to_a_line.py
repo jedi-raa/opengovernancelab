@@ -42,3 +42,24 @@ def test_the_builds_steps_and_the_paged_lists_stand_one_to_a_line():
     paged = _entries(check, "PAGED = (\n", "\n)")
     assert len(steps) > 20 and steps == sorted(set(steps)) and all(step.isidentifier() for step in steps)
     assert len(paged) > 5 and paged == sorted(set(paged)) and all(re.fullmatch(r'"/[a-z-]+"', route) for route in paged)
+
+
+@pytest.mark.parametrize("path, start", [
+    ("tests/test_publish.py", "from ogl_publish.steps import"),
+    ("core/publish/ogl_publish/export.py", "from . import"),
+    ("core/publish/ogl_publish/steps/modeltext.py", "from .. import"),
+    ("core/publish/ogl_publish/steps/modeltext.py", "from ..api import"),
+])
+def test_the_imports_every_new_part_adds_to_stand_one_to_a_line(path: str, start: str):
+    names = _entries((ROOT / path).read_text("utf-8"), f"\n{start} (  # one to a line, in alphabetical order (issue #620)\n", "\n)")
+    assert len(names) > 5 and names == sorted(set(names)) and all(name.isidentifier() for name in names)
+
+
+def test_what_the_export_says_of_each_view_stands_one_to_a_line():
+    export = (ROOT / "core/publish/ogl_publish/export.py").read_text("utf-8")
+    entries = _entries(export, '"statements": {  # one to a line, in alphabetical order (issue #620); those that depend on the build come last\n', "\n        },")
+    plain = [entry for entry in entries if not entry.startswith("**")]
+    keys = [re.fullmatch(r'"([a-z_]+)": [^",]+', entry) for entry in plain]
+    assert len(plain) > 50 and all(keys), plain
+    names = [key.group(1) for key in keys]
+    assert names == sorted(set(names)) and entries[:len(plain)] == plain

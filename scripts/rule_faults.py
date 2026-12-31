@@ -31,13 +31,14 @@ from urllib.parse import urlsplit
 
 from lxml import html
 
-from ogl_publish.rulefaults import BASES, CLOSED, KIND, TYPES, line_id, place_key, shape_faults, stands_in
+from ogl_publish.rulefaults import BASES, CLOSED, HARMS, KIND, TYPES, line_id, place_key, shape_faults, stands_in
 
 LIST = Path(__file__).resolve().parents[1] / "core/publish/drafts/rule_faults.jsonl"
 PACKS = {"law": "gjeldende-lover.tar.bz2", "forskrift": "gjeldende-sentrale-forskrifter.tar.bz2"}
 NOT_THE_TEXT = {"changesToParent", "document-change", "futureLegalArticle", "footnotereference", "footnote", "footnotes"}  # notes on changes, wording not in force yet, and Lovdata's footnotes
 TEMPLATE = {
     "type": " | ".join(TYPES), "weight": "1 (can lead to a wrong answer or act), 2 (sends the reader wrong or leaves a doubt) or 3 (tidying)", "basis": " | ".join(BASES),
+    "harm": {"kind": " | ".join(HARMS) + " (only with weight 1; leave harm out when you do not know)", "sorted_on": "YYYY-MM-DD", "generated_by": {"model": "Claude Opus", "version": "5.6"}},
     "mentions_kommune": False,
     "where": {"document_id": "law:2008-06-27-71 or forskrift:2010-03-26-488", "place": "§ 4-3"},
     "where, for any other source": {"title": "", "publisher": "", "responsible": "", "url": "https://… to the exact place", "place": "chapter and page", "read_on": "YYYY-MM-DD"},
@@ -91,8 +92,9 @@ def texts(packs: Path, documents: set[str]) -> dict[str, dict[str, str]]:
 
 
 def stands(found: Mapping[str, Mapping[str, str]], document_id: str, place: str | None, quote: str | None) -> bool:
+    """Words in an annex are looked for in the whole document, as the build does: an annex has no address of its own in the packs."""
     document = found.get(document_id)
-    return document is not None and (quote is None or stands_in(quote, document.get(place_key(place or ""), "")))
+    return document is not None and (quote is None or stands_in(quote, document.get(place_key(place or "") if (place or "").startswith("§") else "", "")))
 
 
 def documents_of(lines: Iterable[Mapping[str, Any]]) -> set[str]:
@@ -130,7 +132,7 @@ def add(args: argparse.Namespace) -> int:
         print("\n".join(faults), file=sys.stderr)
         return 1
     order = ("id", "kind", "type", "weight", "basis", "mentions_kommune", "where", "quote", "wrong_nb", "why_nb", "against", "against_note_nb", "fix", "fix_nb", "coming_nb", "written_on", "generated_by", "checked_by", "review_status", "closed")
-    write(args.list, [*lines, {k: line[k] for k in order}])
+    write(args.list, [*lines, {**{k: line[k] for k in order}, **({"harm": line["harm"]} if line.get("harm") else {})}])
     print(line["id"] + (" is on the list" if "document_id" in line["where"] else f" is on the list. No program has read {line['where']['url']}: whoever adds it stands for the words"))
     return 0
 
@@ -149,7 +151,7 @@ def report(lines: list[dict[str, Any]], found: Mapping[str, Mapping[str, str]], 
         if not there and not line["closed"]:
             changed.append({"id": line["id"], "where": f"{where['document_id']} {where['place']}", "quote": line["quote"], "wrong_nb": line["wrong_nb"], "fix": line["fix"],
                             "text_now": None if document is None else document.get(place_key(where["place"])) and " ".join(document[place_key(where["place"])].split()),
-                            "corrected_as_proposed": bool(document and line["fix"] and stands_in(line["quote"].replace(line["fix"]["from"], line["fix"]["to"], 1), document.get(place_key(where["place"]), "")))})
+                            "corrected_as_proposed": bool(line["fix"]) and stands(found, where["document_id"], where["place"], line["quote"].replace(line["fix"]["from"], line["fix"]["to"], 1))})
         elif there and line["closed"] and line["closed"]["how"] == "fixed":
             changed.append({"id": line["id"], "where": f"{where['document_id']} {where['place']}", "quote": line["quote"], "note": "closed as fixed, but the words stand again"})
         gone = [f"{a['document_id']} {a['place']}" for a in line["against"] if not stands(found, a["document_id"], a["place"], a["quote"])]

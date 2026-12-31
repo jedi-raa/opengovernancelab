@@ -9,6 +9,7 @@ from pathlib import Path
 
 import pytest
 
+import test_publish
 from ogl_publish import privacy
 from ogl_publish.build import BuildFailed
 from ogl_publish.export import ExportError, export
@@ -17,6 +18,8 @@ from ogl_publish.store import load
 from ogl_publish.tables import Column, Table
 
 from test_checklists_portal import READINGS, with_points
+from test_form_previews import with_preview
+from test_kommune_old_number import FYRESDAL
 from test_kostra_indicators import number_of, records, tie, with_indicators
 from test_publish import S1, make_build
 from test_robek import with_register
@@ -69,6 +72,21 @@ def test_a_protected_trait_as_a_field_stops_the_build(tmp_path: Path, field: str
         built_with(tmp_path, "score", (Column(field, "integer"),), {field: 40})
 
 
+def test_the_only_traits_let_through_are_the_four_fields_of_the_demos_invented_cases():
+    """The owner's decision of 28 December 2026. Each is used, and none is let through anywhere else, under another name or as a feature."""
+    demos = "demo/*/tests.json"
+    assert set(privacy.INVENTED_TRAITS) == {(demos, field) for field in ("health", "healthDoc", "healthEnd", "healthOpen")}
+    contract = (ROOT / "docs/contract/CONTRACT.md").read_text("utf-8")
+    assert "`health`, `healthDoc`, `healthEnd` and `healthOpen` in `demo/*/tests.json`" in contract
+    written = "".join(p.read_text("utf-8") for p in (ROOT / "site/portal/demo").glob("*/tests.json"))
+    for place, field in privacy.INVENTED_TRAITS:
+        assert f'"{field}"' in written
+        assert list(privacy.value_faults(place, {field: "x"})) == []
+        assert any("protected trait" in fault for fault in privacy.value_faults("data/new.json", {field: "x"}))
+        assert any("protected trait" in fault for fault in privacy.value_faults(place, {"features": [field]}))
+    assert any("protected trait" in fault for fault in privacy.value_faults(demos, {"religion": "x", "healthNote": "x"}))
+
+
 def test_a_protected_trait_among_a_models_features_stops_the_build(tmp_path: Path):
     with pytest.raises(BuildFailed, match="'applicant_nationality' is a protected trait and is listed under 'features'"):
         built_with(tmp_path, "score", (Column("features", "json"),), {"features": ["income", "applicant_nationality"]})
@@ -117,7 +135,14 @@ def test_every_map_by_a_value_in_the_notes_is_listed_as_keyed_by_data(tmp_path: 
                 yield ("data/build.json", key)
             yield from maps(inner)
     found = set(maps(make_build(tmp_path).notes))
-    assert len(found) >= 5 and found == privacy.KEYED_BY_DATA
+    assert len(found) >= 5 and found == privacy.KEYED_BY_DATA - privacy.TVILLING_MAPS
+
+
+def test_the_maps_of_tvilling_open_for_their_own_keys_and_nothing_else():
+    """A ministry's name and a figure's id are values of the data. The map's own name is judged, and so is what stands under each key, and every other file."""
+    assert list(privacy.value_faults("tvilling/data.json", {"depadm": {"Helse- og omsorgsdepartementet": [1]}, "kom": {"m": {"people": {"0301": 1}}}})) == []
+    assert len(list(privacy.value_faults("tvilling/data.json", {"m": {"people": {"religion": 1}}, "health": 1, "people": 1}))) == 3
+    assert len(list(privacy.value_faults("tvilling/org.json", {"depadm": {"Helse- og omsorgsdepartementet": [1]}}))) == 1
 
 
 def test_a_duty_sentence_may_hold_a_mailbox_and_the_european_union_is_no_trait():
@@ -149,13 +174,15 @@ def test_a_split_with_a_hidden_cell_gives_no_total_to_work_it_out_from():
 def database(tmp_path_factory) -> Path:
     folder = tmp_path_factory.mktemp("privacy")
     fewest, kostraindicators.FEWEST_KOMMUNER = kostraindicators.FEWEST_KOMMUNER, 1   # the bound is for the country whole
+    costs, test_publish.KOMMUNE_COSTS = test_publish.KOMMUNE_COSTS, [*test_publish.KOMMUNE_COSTS, FYRESDAL]   # a kommune with an old number, whose name is in the list
     try:
         build = with_register(with_indicators(folder, [tie("kostra_indicator:a", number_of(S1, folder), "X")], records()), folder)
         with_grants(build, folder)
     finally:
-        kostraindicators.FEWEST_KOMMUNER = fewest
+        kostraindicators.FEWEST_KOMMUNER, test_publish.KOMMUNE_COSTS = fewest, costs
     with (folder / "drafts.jsonl").open("a", encoding="utf-8") as drafts:
         drafts.writelines(json.dumps(line) + "\n" for line in READINGS)
+    with_preview(build, folder)   # a form drawn from its definition: where it and the form are opened
     with_points(build, folder)   # the checklists, whose points and owners are in the list of names
     return load(build.write(folder / "builds"), folder / "served")
 
@@ -178,6 +205,8 @@ def test_the_export_reads_the_whole_folder_and_stops_on_a_fault_in_any_file_of_i
     ("data/new.json", '{"readers": {"Kari ba om dette": 40}}', "text from readers as the name of a field"),
     ("data/telemetry.json", '[["front", 2]]', "a count from readers below 10"),
     ("data/documents.json", '[["law:1", "a.b@example.org"]]', "holds an e-mail address"),
+    ("data/new.json", '[{"url": "https://ut.example.no/?data=05%7Ca.b%40example.org%7C1"}]', "holds an e-mail address"),
+    ("data/new.json", '[{"url": "https://ut.example.no/?url=https%3A%2F%2Fa.no%2F%3Fd%3Da.b%2540example.org"}]', "holds an e-mail address"),
     ("data/search/w-ab.json", '{"abc": "a word file holds only numbers", "navn": "x"}', "'navn' can be about a person"),
     ("feed/new.xml", "<feed><entry><email>x</email></entry></feed>", "the field 'email' can be about a person"),
     ("picture.png", None, "is not text, so it cannot be checked"),
@@ -187,6 +216,85 @@ def test_each_kind_of_file_is_read(tmp_path: Path, file: str, text: str | None, 
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(b"\x89PNG\xff" if text is None else text.encode("utf-8"))
     assert any(fault in f for f in privacy.folder_faults(tmp_path)), privacy.folder_faults(tmp_path)
+
+
+def _own_address_faults(own_address: dict[str, str], root: Path) -> list[str]:
+    """What the privacy check finds, with ``own_address`` as its rows, in the two pages and in places the address may not stand."""
+    own = own_address["tvilling/index.html"]
+    page = f'<a href="mailto:{own}">{own}</a>'
+    found = []
+    for where in ("tvilling/index.html", "tvilling/en.html", "index.html", "en.html", "tvilling/en/index.html", "les/index.html"):
+        path = root / where
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(page, "utf-8")
+        found += [(where, f) for f in privacy.folder_faults(root)]
+        path.unlink()
+    return found
+
+
+def test_the_owners_address_stands_on_both_pages_of_tvilling_and_nowhere_else(tmp_path: Path, monkeypatch):
+    """The owner gave it for the Norwegian page (28 December 2026) and for the English one (30 December 2026)."""
+    assert sorted(privacy.OWN_ADDRESS) == ["tvilling/en.html", "tvilling/index.html"]
+    assert len(set(privacy.OWN_ADDRESS.values())) == 1, "both pages have the same address"
+    found = {where for where, _ in _own_address_faults(privacy.OWN_ADDRESS, tmp_path)}
+    assert found == {"index.html", "en.html", "tvilling/en/index.html", "les/index.html"}, sorted(found)
+    # A mutant without the English row: the check then refuses the English page, so the row is what lets it through.
+    mutant = {"tvilling/index.html": privacy.OWN_ADDRESS["tvilling/index.html"]}
+    monkeypatch.setattr(privacy, "OWN_ADDRESS", mutant)
+    assert "tvilling/en.html" in {where for where, _ in _own_address_faults(mutant, tmp_path)}
+
+
+@pytest.mark.parametrize("file", ["tvilling/index.html", "tvilling/en.html"])
+def test_the_owners_own_address_stands_in_the_contact_window_and_nowhere_else(tmp_path: Path, file: str):
+    """The owner chose to give it. The door is open for that address in those files, and for nothing beside it."""
+    own = privacy.OWN_ADDRESS[file]
+
+    def faults(where: str, text: str) -> list[str]:
+        path = tmp_path / where
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, "utf-8")
+        found = privacy.folder_faults(tmp_path)
+        path.unlink()
+        return found
+
+    page = f'<a href="mailto:{own}">{own}</a>'
+    assert faults(file, page) == []
+    for other in ("kari@example.org", "x" + own, own + ".example.org", own.replace("@", "+a@"), "kari%40example.org"):
+        assert any("holds an e-mail address" in f for f in faults(file, page + " " + other)), other
+        assert any("holds an e-mail address" in f for f in faults(file, other)), other
+    for elsewhere in ("index.html", "tvilling/data.json", "data/documents.json", "les/index.html"):
+        text = f'["{own}"]' if elsewhere.endswith(".json") else page
+        assert any("holds an e-mail address" in f for f in faults(elsewhere, text)), elsewhere
+
+
+def test_a_markdown_twin_is_read_as_its_page_is_and_lets_through_only_what_its_page_may(tmp_path: Path):
+    """The twins of /les/ (issue #1331): an address in one is refused, but in the twins of the pages that may quote an official text."""
+    own = privacy.OWN_ADDRESS["tvilling/index.html"]
+
+    def faults(where: str, text: str) -> list[str]:
+        path = tmp_path / where
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, "utf-8")
+        found = privacy.folder_faults(tmp_path)
+        path.unlink()
+        return found
+
+    for where in ("les/index.md", "les/kommune/0301.md", "les/departement/x.md", "les/tjenester.md", "les/mulige-feil.md"):
+        for text in ("Skriv til kari@example.org.", f"[{own}](mailto:{own})", "kari%40example.org"):
+            assert any("holds an e-mail address" in f for f in faults(where, text)), (where, text)
+    for where in ("les/dokument/law-2005-06-17-64.md", "les/tjeneste/x.md", "les/skjemaer/974760673.md", "les/utdaterte-henvisninger-forskrifter-2.md", "les/rapportering.md"):
+        assert privacy.place_of(where) in privacy.ADDRESSES, where
+        assert faults(where, "Søknaden sendes til postmottak@example.no.") == [], where
+    assert any("national id" in f for f in faults("les/dokument/law-1.md", synthetic_id())), "a twin is read for national ids too"
+
+
+def test_a_large_folder_is_read_whole_by_several_processes(tmp_path: Path, monkeypatch):
+    for n in range(80):
+        (tmp_path / f"{n}.json").write_text('{"first_name": "x"}' if n in (3, 70) else '{"id": 1}', "utf-8")
+    alone = privacy.folder_faults(tmp_path)
+    monkeypatch.setattr(privacy, "MANY_FILES", 50)
+    monkeypatch.setattr(privacy.os, "cpu_count", lambda: 2)
+    assert alone and privacy.folder_faults(tmp_path) == alone
 
 
 def test_the_words_of_the_law_in_the_word_index_are_not_names_of_fields(tmp_path: Path):
@@ -233,4 +341,8 @@ def test_every_exception_is_used_by_a_table_or_a_file(database: Path, tmp_path: 
     for path in (Path(__file__).resolve().parents[1] / "site/portal/demo").glob("*/tests.json"):   # an export with a site copies these
         place, text = privacy.place_of(f"demo/{path.parent.name}/tests.json"), path.read_text("utf-8")
         there |= {(place, field) for (where, field) in privacy.NAMED if where == place and f'"{field}":' in text}
+    # A small build has no /tvilling/ (issue #1153): its fields are looked for in the program that writes them.
+    root = Path(__file__).resolve().parents[1]
+    written = "".join(p.read_text("utf-8") for folder in ("core/publish/ogl_publish/tvilling", "core/connectors/tvilling_pack/tvilling_pack") for p in (root / folder).glob("*.py"))
+    there |= {(where, field) for (where, field) in privacy.NAMED if where.startswith("tvilling/") and f'"{field}":' in written}
     assert set(privacy.NAMED) <= there

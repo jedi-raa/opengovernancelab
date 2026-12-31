@@ -164,4 +164,4 @@ def test_a_build_without_the_table_says_so_and_writes_no_file(tmp_path: Path):
 
 def test_the_build_script_fetches_the_figures_before_the_build():
     script = (ROOT / "scripts/netlify_build.sh").read_text("utf-8")
-    assert script.index("-m ssb_pxweb duty-indicators") < script.index("-m ogl_publish build") < script.index('--kostra-indicators "$SSBDIR/ssb_duty_indicators.jsonl"')
+    assert script.index("ssb_once duty-indicators ssb_duty_indicators.jsonl") < script.index("-m ogl_publish build") < script.index('--kostra-indicators "$SSBDIR/ssb_duty_indicators.jsonl"')

@@ -18,6 +18,8 @@ bodies have published, so what is checked is another thing.
 4. The figures of the build are the ones the model read: the brief carries a fingerprint of them. When SSB's figures change,
    an analysis may no longer follow, so the brief goes out until it is read and written again.
 5. A pattern rests on at least two sources, and a decision has at least two alternatives, from different fields.
+6. In the summary of a kommune, of the country and of a ministry, every outside fact has its proof (``ogl_publish.factwords``): the source's own words, or the
+   address of exactly its figures at SSB, or a plain reason why there is none. A fact with none of them stops the build (issues #669 and #1050).
 
 **What the gate cannot see.** Whether an outside page says what the fact says it does, whether an analysis follows from its
 facts, whether a word ("dobles") fits the figures, and whether a proposal is wise. Text that passes is still unreviewed,
@@ -33,7 +35,7 @@ from dataclasses import dataclass
 from datetime import date
 from typing import Any
 
-from . import ssbexact
+from . import factwords, ssbexact
 from .decisionsheet import _is_day, are_passages
 from .modeltext import REVIEW_STATUS, mark
 
@@ -44,7 +46,7 @@ STATUSES = ("vedtatt", "på høring", "foreslått", "pågår", "ventet", "uavkla
 FIELDS = {"id", "kind", "region_code", "written_on", "generated_by", "review_status", "headline", "summary", "changes", "patterns", "decisions", "unsure",
           "facts", "sources", "figures_sha256"}
 UNREAD = "council_unread"   # only on a kommune's brief, and only when the council's own decision on the budget could not be read (issue #635)
-NOT_TEXT = FIELDS - {"headline", "summary", "changes", "patterns", "decisions", "unsure"} | {"facts", "until", "ministry", UNREAD}   # ids, dates and marks
+NOT_TEXT = FIELDS - {"headline", "summary", "changes", "patterns", "decisions", "unsure"} | {"facts", "until", "ministry", "edited_on", UNREAD}   # ids, dates and marks
 NBSP = "\u00a0"
 STATBANK = "https://www.ssb.no/statbank/table/"
 CARE = ("cost:omsorg-aktivisering", "cost:omsorg-hjemme", "cost:omsorg-institusjon")
@@ -176,8 +178,9 @@ class Figures:
         if kind in ("key", "land"):
             row = self.key[(code, parts[1], parts[2])]
             value = row["value"] if kind == "key" else row["country"]
+            region = (row.get("number_then") or code) if kind == "key" else ssbexact.COUNTRY_OF_KOMMUNER   # SSB keeps the years before a new number under the old one
             return Figure(value, number(value, 1), f"{KEY[parts[1]]} i {parts[2]}{'' if kind == 'key' else ', landet'}: {number(value, 1)} prosent av brutto driftsinntekter.", "12143", "Nøkkeltall for kommunens økonomi",
-                          tuple(p for p in [ssbexact.key_figure(code if kind == "key" else ssbexact.COUNTRY_OF_KOMMUNER, parts[1], parts[2], value)] if p))
+                          tuple(p for p in [ssbexact.key_figure(region, parts[1], parts[2], value)] if p))
         if kind in LINES and parts[1] == "add":
             label, lines = LINES[kind]
             net, change = sum(self.net[(code, line)] for line in lines), sum(self.change[(code, line, parts[2])] for line in lines)
@@ -194,8 +197,15 @@ def loose_digits(text: str) -> list[str]:
 
 
 def fingerprint(values: Mapping[str, float]) -> str:
-    """One hash of the figures a brief rests on, so the file can say which ones were read without holding any of them."""
-    return hashlib.sha256("\n".join(f"{name}={values[name]!r}" for name in sorted(values)).encode()).hexdigest()
+    """One hash of the figures a brief rests on, so the file can say which ones were read without holding any of them.
+
+    A whole float is the same figure as the integer: SSB gives 7, and the database's ``real`` column gives it back as 7.0. Each is
+    written as the build holds it: a whole number as 7, but ``per80``, a quotient the build works out to one decimal, as 12.0.
+    A ``per80`` with no value raises ``ValueError``: there is no figure for the text to have been read against."""
+    if missing := sorted(name for name, v in values.items() if name.startswith("per80:") and v is None):
+        raise ValueError(f"no value for {', '.join(missing)}: a figure that is missing cannot be fingerprinted")
+    plain = {name: float(v) if name.startswith("per80:") else int(v) if isinstance(v, float) and v.is_integer() else v for name, v in values.items()}
+    return hashlib.sha256("\n".join(f"{name}={plain[name]!r}" for name in sorted(plain)).encode()).hexdigest()
 
 
 def _is_basis(told: Any) -> bool:
@@ -260,6 +270,12 @@ def marking_faults(brief: Mapping[str, Any]) -> list[str]:
         date.fromisoformat(brief["written_on"])
     except (KeyError, TypeError, ValueError):
         faults.append("written_on")
+    if "edited_on" in brief:   # some of the text was changed after it was written (issues #709 and #841); a text written again has a new written_on in its place
+        try:
+            if date.fromisoformat(brief["edited_on"]) <= date.fromisoformat(brief["written_on"]):
+                faults.append("edited_on")
+        except (KeyError, TypeError, ValueError):
+            faults.append("edited_on")
     return faults
 
 
@@ -283,20 +299,27 @@ def names_council_decision(title: str, written_on: str) -> bool:
     return str(year) in (_BUDGET_YEAR.findall(title) or _PLAN_FROM.findall(title)) and bool(_DECIDED.search(title)) and not _NOT_DECIDED.search(title)
 
 
-def check(brief: Mapping[str, Any], figures: Any, key: str = "region_code", more: tuple[str, ...] = ()) -> tuple[dict[str, Any] | None, list[str]]:
+def proof_faults(brief: Mapping[str, Any]) -> list[str]:
+    """The outside facts of a draft that show no proof and do not say why. A fault here stops the build (issue #669)."""
+    facts = brief.get("facts")
+    return [f"{fault}: {name}" for name, fact in facts.items() for fault in (factwords.faults(fact) if isinstance(fact, Mapping) else ["fact_without_proof"])] if isinstance(facts, Mapping) else []
+
+
+def check(brief: Mapping[str, Any], figures: Any, key: str = "region_code", more: tuple[str, ...] = (), words: factwords.Words | None = None) -> tuple[dict[str, Any] | None, list[str]]:
     """``(row, [])`` for a brief that may be shown, or ``(None, reasons)``. It is taken whole or not at all.
 
     ``key`` is the field that says whom the brief is for (a kommune here, a role in ``ogl_publish.rolebrief``, a ministry in
-    ``ogl_publish.ministrybrief``), and ``more`` the parts this kind has beside the common ones."""
-    if set(brief) - ({UNREAD} if brief.get("kind") == KIND else set()) != FIELDS - {"region_code"} | {key, *more} or not isinstance(brief["facts"], Mapping):
+    ``ogl_publish.ministrybrief``), and ``more`` the parts this kind has beside the common ones. ``words`` finds the source's
+    words for a fact that says where they stand (``find``); without it such a fact is shown with no proof."""
+    if set(brief) - ({UNREAD} if brief.get("kind") == KIND else set()) - {"edited_on"} != FIELDS - {"region_code"} | {key, *more} or not isinstance(brief["facts"], Mapping):
         return None, ["brief_not_read"]   # a text in a field nothing checks would pass unread
     try:
-        return _check(brief, figures, key, more)
+        return _check(brief, figures, key, more, words or factwords.Words())
     except (AttributeError, KeyError, TypeError):
         return None, ["brief_not_read"]
 
 
-def _check(brief: Mapping[str, Any], figures: Any, key: str, more: tuple[str, ...]) -> tuple[dict[str, Any] | None, list[str]]:
+def _check(brief: Mapping[str, Any], figures: Any, key: str, more: tuple[str, ...], words: factwords.Words) -> tuple[dict[str, Any] | None, list[str]]:
     outside, sources, code = brief["facts"], brief["sources"], brief[key]
     statements = list(_statements(brief))
     reasons: list[str] = []
@@ -322,16 +345,22 @@ def _check(brief: Mapping[str, Any], figures: Any, key: str, more: tuple[str, ..
                 reasons.append(f"figures_not_named: {name}")
                 continue
             comes_from[name] = document_of(source["url"])
-            facts.append({"id": name, "statement": fact["statement"], "from": "source", **{k: source[k] for k in ("publisher", "title", "url", "read_on")}, **{k: fact[k] for k in ("url", "read_on") if k in fact}, "exact": [ssbexact.looked_at(fact["ssb"], str(fact.get("url", source["url"])))] if "ssb" in fact else [], "passages": list(fact.get("passages", [])), "worked_out": False})
+            if "find" in fact and (factwords.faults(fact) or words.moved_law(fact)):
+                reasons.append(f"{'place_not_read' if factwords.faults(fact) else 'law_in_another_state'}: {name}")
+            seen = words.of(fact, str(fact.get("url", source["url"])), code, source) if factwords.faults(fact) == [] and "find" in fact else {"passages": list(fact.get("passages", [])), "no_proof": fact.get("no_proof"), "also": [], "places": [], "audit": []}
+            proof = "words" if seen["passages"] else "ssb" if "ssb" in fact else None
+            facts.append({"id": name, "statement": fact["statement"], "from": "source", **{k: source[k] for k in ("publisher", "title", "url", "read_on")}, **{k: fact[k] for k in ("url", "read_on") if k in fact}, "exact": [ssbexact.looked_at(fact["ssb"], str(fact.get("url", source["url"])))] if "ssb" in fact else [], "worked_out": False, "proof": proof, **seen, **({"asked_on": fact["asked_on"]} if "asked_on" in fact else {})})
             continue
         figure = figures.of(name, code)
         if figure is None:
             reasons.append(f"fact_not_held: {name}")
             continue
         read[name], comes_from[name] = figure, figure.origin or (figure.source["url"] if not figure.url else f"{figure.publisher}-{figure.table}".lower())
-        facts.append({"id": name, "statement": figure.statement, "from": "build", **figure.source, "read_on": None, "exact": list(figure.exact), "passages": [],
-                      "worked_out": not figure.given if figure.given is not None else name.split(":")[0] not in GIVEN_BY_SSB or any(p["rows"] > 1 for p in figure.exact),
+        ours = not figure.given if figure.given is not None else name.split(":")[0] not in GIVEN_BY_SSB or any(p["rows"] > 1 for p in figure.exact)
+        facts.append({"id": name, "statement": figure.statement, "from": "build", **figure.source, "read_on": None, "exact": list(figure.exact), "passages": [], "worked_out": ours,
+                      "proof": "worked_out" if ours else "ssb" if figure.exact else None, "no_proof": None, "also": [], "places": [],
                       **({"calculated": True} if figure.calculated else {})})
+    reasons += getattr(figures, "faults", lambda _: [])(brief)   # what one kind of brief may not say (ogl_publish.ministrybrief)
     for where, kind, names, text in statements:
         if kind not in KINDS:
             reasons.append(f"kind_not_known: {where}")
@@ -343,7 +372,8 @@ def _check(brief: Mapping[str, Any], figures: Any, key: str, more: tuple[str, ..
             reasons.append(f"figure_not_among_its_facts: {where}: {', '.join(strange)}")
     reasons += [f"figure_not_among_its_facts: unsure: {n}" for text in brief["unsure"] for n in _PLACE.findall(text)]
     reasons += [f"figure_typed_in: {', '.join(loose)}: {text[:60]}" for text in _texts(brief) if (loose := loose_digits(text))]
-    if not any(r.startswith("fact_not_held") for r in reasons) and (now := fingerprint({n: f.value for n, f in read.items()})) != brief["figures_sha256"]:
+    as_read = getattr(figures, "as_read", lambda _, value: value)   # the country's own counts are held to their first digits (ogl_publish.countrybrief)
+    if not any(r.startswith("fact_not_held") for r in reasons) and (now := fingerprint({n: as_read(n, f.value) for n, f in read.items()})) != brief["figures_sha256"]:
         reasons.append(f"figures_changed: {now}")
     for p in brief["patterns"]:
         if len({comes_from[n] for n in p["facts"] if n in comes_from}) < 2:
@@ -369,6 +399,6 @@ def _check(brief: Mapping[str, Any], figures: Any, key: str, more: tuple[str, ..
 
     made = {k: brief["generated_by"][k] for k in ("model", "version")}
     changes = [{k: c.get(k) for k in ("title", "when", "status", "until", "fact", "here")} for c in brief["changes"]]
-    return {key: code, "written_on": brief["written_on"], "generated_by": made, "review_status": REVIEW_STATUS, "mark": mark("summary", made, brief["written_on"]),
-            **{k: filled(brief[k]) for k in ("headline", "summary")}, "changes": filled(changes), **{k: filled(brief[k]) for k in ("patterns", "decisions", "unsure", *more)},
+    return {key: code, "written_on": brief["written_on"], "generated_by": made, "review_status": REVIEW_STATUS, "mark": mark("summary", made, brief["written_on"], brief.get("edited_on")),
+            "edited_on": brief.get("edited_on"), **{k: filled(brief[k]) for k in ("headline", "summary")}, "changes": filled(changes), **{k: filled(brief[k]) for k in ("patterns", "decisions", "unsure", *more)},
             "facts": facts, **({UNREAD: brief.get(UNREAD)} if brief["kind"] == KIND else {})}, []

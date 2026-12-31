@@ -24,7 +24,7 @@ def cite(name, numbers=("4-5",), chapters=()):
 def test_a_law_that_is_not_in_the_build_is_said_so_in_plain_words():
     block = render(BLOCK, cite("barnevernloven"))
     said = text(block)
-    assert said.startswith("«barnevernloven» er ikke i datagrunnlaget.")
+    assert said.startswith("«barnevernloven» er ikke i dataene våre.")
     assert "fra Lovdatas samling av gjeldende regelverk" in said
     assert "som gjelder nå" not in said and "i gjeldende lover" not in said, "the data also holds laws that are passed and not in force (QA on PR 408)"
     assert "siden kan ikke si hvor bestemmelsen står nå" in said
@@ -48,7 +48,7 @@ def test_the_reader_is_given_a_search_among_the_names_and_nothing_is_chosen_for_
 @pytest.mark.parametrize("name", ["barnevernloven", "opplæringslova", "lov om barneverntjenester", "byggesaksforskriften", "forskrift om byggesak", "LOV-1992-07-17-100",
                                   "plan- og bygningsloven", "helse- og omsorgstjenesteloven", "fantasi- og tullloven", "lov om sosiale tjenester"])
 def test_a_name_that_reads_as_a_laws_or_a_regulations_gets_the_words(name):
-    assert "er ikke i datagrunnlaget" in text(render(BLOCK, cite(name)))
+    assert "er ikke i dataene våre" in text(render(BLOCK, cite(name)))
 
 
 @pytest.mark.parametrize("name", ["barnehage", "en setning med", "kommunen skal etter", "", None,
@@ -72,7 +72,7 @@ def test_a_regulation_is_called_a_regulation():
 def test_an_id_is_answered_as_an_id_with_no_search_for_a_name():
     block = render(BLOCK, cite("lov-1992-07-17-100"))
     said = text(block)
-    assert said.startswith("«LOV-1992-07-17-100» er ikke i datagrunnlaget.") and "Ingen lov eller forskrift med denne id-en er i samlingen." in said
+    assert said.startswith("«LOV-1992-07-17-100» er ikke i dataene våre.") and "Ingen lov eller forskrift med denne id-en er i samlingen." in said
     assert "kan hete noe annet" not in said and find(block, "a") == []
     # An id that is not there may be mistyped or a local regulation; the page does not lean towards "repealed" (QA on PR 408).
     assert "Den kan være skrevet feil, være en lokal forskrift, eller være opphevet eller avløst." in said
@@ -86,14 +86,14 @@ def test_the_search_among_names_is_never_a_search_for_everything():
 
 def test_a_name_without_a_section_or_a_chapter_gets_nothing_and_a_chapter_alone_is_enough():
     assert render(BLOCK, cite("barnevernloven", numbers=()))["tag"] == "nothing"
-    assert "er ikke i datagrunnlaget" in text(render(BLOCK, cite("barnevernloven", numbers=(), chapters=("4",))))
+    assert "er ikke i dataene våre" in text(render(BLOCK, cite("barnevernloven", numbers=(), chapters=("4",))))
 
 
 def test_a_law_that_is_in_the_build_is_answered_as_before():
     found = {**cite("matloven", ("7",)), "documents": [{"id": "law:2003-12-19-124", "kind": "law", "title": "Lov om matproduksjon", "short_title": "Matloven", "in_force_state": "in_force", "in_force_next": None}],
              "sections": [{"id": "section:2003-12-19-124:p7", "document_id": "law:2003-12-19-124", "number": "7", "title": "Tittel", "status": "in_force",
                            "document_title": "Lov om matproduksjon", "document_short_title": "Matloven", "document_in_force_state": "in_force", "document_in_force_next": None}]}
-    assert "er ikke i datagrunnlaget" not in text(render(BLOCK, found))
+    assert "er ikke i dataene våre" not in text(render(BLOCK, found))
 
 
 # --- a law that is in the data is never said not to be (QA on PR 408, round 4) --------------------------------------
@@ -104,10 +104,43 @@ NAV_TITLE = "Lov om arbeids- og velferdsforvaltningen (arbeids- og velferdsforva
 
 def test_the_python_side_reads_the_name_in_brackets_when_square_brackets_follow_it():
     from ogl_ontology.ids.citation import cite_names
-    own, read = cite_names("law", "2006-06-16-20", NAV_TITLE, "Nav-loven")
+    own, read, _ = cite_names("law", "2006-06-16-20", NAV_TITLE, "Nav-loven")
     assert "nav-loven" in own and {"arbeids- og velferdsforvaltningsloven", "lov om arbeids- og velferdsforvaltningen"} <= read
-    _, plain = cite_names("law", "2005-06-17-64", "Lov om barnehager (barnehageloven)", "Barnehageloven")
-    assert "barnehageloven" in plain
+    _, plain, more = cite_names("law", "2005-06-17-64", "Lov om barnehager (barnehageloven)", "Barnehageloven")
+    assert "barnehageloven" in plain and not more   # nothing is left out of a title that has no "m.m."
+
+
+# Issue #1004: a reader leaves "m.m." out, and was told that a law in force may be repealed. Titles as Lovdata's packs write them, and the name without the ending.
+AND_MORE = [("Lov om kommunale helse- og omsorgstjenester m.m. (helse- og omsorgstjenesteloven)", "lov om kommunale helse- og omsorgstjenester"),
+            ("Lov om arbeidsmiljø, arbeidstid og stillingsvern mv. (arbeidsmiljøloven)", "lov om arbeidsmiljø, arbeidstid og stillingsvern"),
+            ("Lov om spesialisthelsetjenesten m.m. (spesialisthelsetjenesteloven)", "lov om spesialisthelsetjenesten"),
+            ("Res. om Kongeflaget m.v.", "res. om kongeflaget"), ("Prøvelov om fisk m. m. [prøven]", "prøvelov om fisk"), ("Prøvelov om fisk, m.fl.", "prøvelov om fisk"),
+            ("Lov om rom", None),
+            # an act about another one: others outside the build have the title without the ending (QA on PR 1038)
+            ("Lov om endringer i skatte- og avgiftslovgivningen mv.", None), ("Lov om endringer i markedsføringsloven mv.", None), ("Lov om endringar i opplæringslova m.m.", None), ("Midl. lov om endring i prøveloven m.v.", None),
+            ("Delegering av myndighet etter prøveloven m.v.", None), ("Endr. i prøveforskriften m.m.", None), ("Forskrift om opphevelse av prøveforskriften mv.", None)]
+
+
+@pytest.mark.parametrize(("title", "name"), AND_MORE)
+def test_a_title_is_also_found_without_the_words_for_and_more_at_its_end(title, name):
+    from ogl_ontology.ids.citation import cite_names, match_cited
+    names = cite_names("law", "2011-06-24-30", title, "Prøven")
+    assert names[2] == ({name} if name else set())
+    assert not name or match_cited(name, [("it", names)]) == ["it"]
+
+
+def test_a_name_that_is_one_documents_whole_title_never_gives_another_that_adds_and_more():
+    from ogl_ontology.ids.citation import cite_names, match_cited
+    both = [("whole", cite_names("law", "2009-06-05-32", "Forskrift om skattefrie fondsavsetninger.", None)), ("more", cite_names("law", "2011-12-16-59", "Forskrift om skattefrie fondsavsetninger m.v.", None))]
+    assert match_cited("forskrift om skattefrie fondsavsetninger", both) == ["whole"] and match_cited("forskrift om skattefrie fondsavsetninger m.v", both) == ["more"]
+
+
+def test_an_amending_act_outside_the_build_is_not_told_as_the_one_inside_whose_title_adds_and_more():
+    """The acts of 2001 are not in the build. Their titles stay unread, and the page says that they are not in the data (QA on PR 1038)."""
+    from ogl_ontology.ids.citation import cite_names, match_cited
+    inside = [("2004-12-10-77", "Lov om endringer i skatte- og avgiftslovgivningen mv."), ("more", "Lov om endringer i markedsføringsloven mv.")]
+    documents = [(i, cite_names("law", i, title, None)) for i, title in inside]
+    assert [match_cited(name, documents) for name in ("lov om endringer i skatte- og avgiftslovgivningen", "lov om endringer i markedsføringsloven")] == [[], []]
 
 
 def test_the_static_reader_reads_the_same_names_as_the_python_side():
@@ -117,14 +150,14 @@ def test_the_static_reader_reads_the_same_names_as_the_python_side():
     from ogl_ontology.ids.citation import cite_names
     reader = Path(__file__).resolve().parents[1] / "site" / "portal" / "reader.js"
     cases = [["law", "2006-06-16-20", NAV_TITLE, "Nav-loven"], ["law", "2005-06-17-64", "Lov om barnehager (barnehageloven)", "Barnehageloven"],
-             ["forskrift", "2010-03-26-488", "Forskrift om byggesak (byggesaksforskriften)", "Byggesaksforskriften (SAK 10)"]]
+             ["forskrift", "2010-03-26-488", "Forskrift om byggesak (byggesaksforskriften)", "Byggesaksforskriften (SAK 10)"],
+             *(["law", "2011-06-24-30", title, "Prøven"] for title, _ in AND_MORE)]
     script = ('const vm = require("vm"), fs = require("fs"); const c = vm.createContext({ fetch: () => Promise.reject(new Error("nothing is fetched")), URLSearchParams, console, module: { exports: {} } });'
               'vm.runInContext(fs.readFileSync(process.argv[1], "utf8"), c);'
               'console.log(JSON.stringify(JSON.parse(process.argv[2]).map(a => vm.runInContext("citeNames", c)(...a).map(s => [...s].sort()))));')
     done = subprocess.run([shutil.which("node"), "-e", script, str(reader), json.dumps(cases)], capture_output=True, text=True, check=True)
-    for case, (own, read) in zip(cases, json.loads(done.stdout)):
-        there_own, there_read = cite_names(*case)
-        assert (own, read) == (sorted(there_own), sorted(there_read)), case
+    for case, answer in zip(cases, json.loads(done.stdout)):
+        assert answer == [sorted(names) for names in cite_names(*case)], case
     assert "arbeids- og velferdsforvaltningsloven" in json.loads(done.stdout)[0][1]
 
 

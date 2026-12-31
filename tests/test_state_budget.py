@@ -1,198 +1,246 @@
-"""DFØ appropriations connector and the state budget view (issues #10 and #12, first part). No network."""
+"""The state budget as one shared set of figures, and the money round the pyramid (the owner, 26 December 2026). No network.
 
-from __future__ import annotations
+The figures are made up and small, so that every sum can be done in the head.
+"""
 
-import io
 import json
-import zipfile
+import re
+from pathlib import Path
 
 import pytest
 
-from dfo_statsregnskap import appropriations
-from dfo_statsregnskap.__main__ import LINES_FILE, MANIFEST_FILE, SourceError, main, run
-from ogl_ontology import budget, groups
-from ogl_ontology.ids.builders import budget_id_from_post_id
+from ogl_publish import statebudget
+from ogl_publish.api import STATE_BUDGET_STATEMENTS
+from ogl_publish.modeltext import marking_faults
 
-TYPE = {p: name for low, high, _, name in appropriations.POST_GROUPS for p in range(low, high + 1)}
+from node_script import run_node
+from test_accessibility_check import NODE
+from test_ministry import built as made, served  # noqa: F401  (a small build with a budget)
+from test_portal_reader import run_reader
+from test_publish import get
 
-
-def row(year, post_id, label, granted="0", name="Post", kapittel_name="Kapittel", post_type=None, carried="0"):
-    return {"År": str(year), "Periode": f"{year}01", "Tildelings_periode": f"{year}01", "Programområde_id": "07",
-            "Programområde": "Kunnskap", "Programkategori_id": "0730", "Programkategori": "Barnehager",
-            "Fagdepartement_id": "02", "Fagdepartement": "Kunnskapsdepartementet", "Kapittel_id": post_id[:4],
-            "Kapittel": kapittel_name, "Post_id": post_id, "Post": name,
-            "Post_type": post_type or TYPE[int(post_id[4:])], "Bevilgning_beløp": f"{granted},000",
-            "Bevilgning_overføres_beløp": ",000", "Bevilgning_overført_beløp": f"{carried},000", "Bevilgning": label}
+SRC = Path(__file__).resolve().parents[1] / "site" / "portal" / "src"
+MONEY, PYRAMID, RIVER = ((SRC / name).read_text("utf-8") for name in ("pyramid_money.js", "pyramid.js", "budget_river.js"))
+needs_node = pytest.mark.skipif(NODE is None, reason="node is needed to run the page's own code")
 
 
-ROWS = [
-    row(2026, "023121", "2026.01.01 Saldert budsjett 2026", "700", kapittel_name="Barnehager"),
-    row(2026, "023160", "2026.01.01 Saldert budsjett 2026", "500", kapittel_name="Barnehager"),
-    row(2026, "023160", "2026.01.01 Saldert budsjett 2026", "300", kapittel_name="Barnehager"),
-    row(2026, "023160", "2026.05.12 Prp: p1/25-26 i2/25-26", "-100", kapittel_name="Barnehager"),
-    row(2026, "023160", "Overført fra 2025", carried="40", kapittel_name="Barnehager"),
-    row(2026, "023161", "2026.01.01 Saldert budsjett 2026", "200", kapittel_name="Barnehager"),
-    row(2026, "057160", "2026.01.01 Saldert budsjett 2026", "9000", kapittel_name="Rammetilskudd til kommuner"),
-    row(2026, "057121", "2026.01.01 Saldert budsjett 2026", "24", kapittel_name="Rammetilskudd til kommuner"),
-    row(2026, "084570", "2026.01.01 Saldert budsjett 2026", "2120", kapittel_name="Barnetrygd"),
-    row(2026, "084550", "2026.01.01 Saldert budsjett 2026", "11", kapittel_name="Barnetrygd"),
-    row(2026, "384501", "2026.01.01 Saldert budsjett 2026", "-5", kapittel_name="Inntekter"),
-    row(2025, "084570", "2025.01.01 Saldert budsjett 2025", "2000", kapittel_name="Barnetrygd"),
-]
+def dfo(year: int, chapter: str, post: str, amount: int) -> dict:
+    income = chapter >= "3000"
+    return {"year": year, "kapittel": chapter, "kapittel_name": f"Kapittel {chapter}", "post": post, "post_name": "Post", "fagdepartement": {"name": "Finansdepartementet"},
+            "side": "income" if income else "expenditure", "adopted": -amount if income else amount, "adopted_rows": 1}
 
 
-def zipped(rows, columns=appropriations.COLUMNS):
-    text = ";".join(columns) + "\n" + "".join(";".join(r[c] for c in appropriations.COLUMNS) + "\n" for r in rows)
-    buffer = io.BytesIO()
-    with zipfile.ZipFile(buffer, "w") as archive:
-        archive.writestr("bevilgninger_full_historikk.csv", text.encode("iso-8859-1"))
-    return buffer.getvalue()
+def decided(chapter: str, post: str, amount: int) -> dict:
+    return {"kapittel": chapter, "kapittel_name": f"Kapittel {chapter}", "post": post, "post_name": "Post, kan overføres ...", "amount": amount}
 
 
-def lines_2026():
-    records, _ = appropriations.build(ROWS)
-    return records
+# Ordinary spending 100, of which tax 60, fees 10 and 30 from the fund. Oil gives 50, takes 5 and leaves 45 for the fund.
+YEAR = [("0100", "01", 100), ("2440", "30", 5), ("2800", "50", 45), ("2650", "90", 7), ("5501", "70", 40), ("5501", "74", 20), ("5521", "70", 6), ("5536", "71", 4), ("5800", "50", 30), ("5440", "24", 20), ("5507", "71", 30), ("5310", "90", 7)]
+OLD = [dfo(2026, *r) for r in YEAR]
+NEW = [{"kind": "budget", "session": "2026-2027", "provenance": {"source_page": "https://www.stortinget.no/vedtak"}, "appropriations": [decided(c, p, 2 * n) for c, p, n in YEAR]}]
 
 
-def test_amounts_are_whole_kroner():
-    assert appropriations.amount("1234567,000") == 1234567
-    assert appropriations.amount(",000") == 0 and appropriations.amount("-5,000") == -5
-    for bad in ("12,500", "12", "tolv,000"):
-        with pytest.raises(appropriations.FormatError):
-            appropriations.amount(bad)
+def test_the_budget_balances_and_oil_the_fund_and_loans_stand_apart():
+    found = statebudget.of(statebudget.post_rows(OLD, NEW))
+    assert (found["year_before"], found["year"], found["total"], found["adopted_by"]) == (2026, 2027, {"before": 105, "now": 210}, "stortinget")
+    for year, times in zip(found["balance"], (1, 2)):
+        assert year == {"year": 2025 + times, "spending": 100 * times, "income": 70 * times, "from_fund": 30 * times, "left_over": 0, "petroleum_income": 50 * times, "petroleum_spending": 5 * times,
+                        "to_fund": 45 * times, "petroleum_left_over": 0, "lent": 7 * times, "paid_back_and_borrowed": 7 * times}
+    held = {g["id"]: g for g in found["income"]}
+    assert {k: g["before"] for k, g in held.items() if g["before"]} == {"vat": 6, "tax_people": 40, "tax_companies": 20, "fees": 4, "fund": 30, "petroleum": 50}
+    assert [k for k, g in held.items() if not g["counted"]] == ["petroleum"] and sum(g["now"] for g in held.values() if g["counted"]) == 200
 
 
-def test_post_number_decides_the_group():
-    assert [appropriations.post_group(p)[0] for p in (1, 29, 30, 50, 59, 60, 69, 70, 89, 90)] == [
-        "operations", "operations", "investment", "transfers_within_state", "transfers_within_state",
-        "transfers_to_kommuner", "transfers_to_kommuner", "transfers_to_others", "transfers_to_others", "loans_and_capital"]
-    with pytest.raises(appropriations.FormatError):
-        appropriations.post_group(0)
+def test_every_year_is_summed_the_same_way_and_a_year_that_does_not_balance_says_so():
+    older = [dfo(2014, c, p, n) for c, p, n in YEAR] + [dfo(2015, c, p, n) for c, p, n in YEAR if c != "5800"]
+    assert {r["year"] for r in statebudget.post_rows(older + OLD, NEW)} == {2026, 2027}
+    rows = statebudget.year_rows(statebudget.post_rows(older + OLD, NEW, every_year=True))
+    found, now = statebudget.through_time(rows), statebudget.of(statebudget.post_rows(OLD, NEW))
+    assert found["years"] == [2014, 2015, 2026, 2027] and found["left_over"] == [0, -30, 0, 0] and found["sources"] == ["dfo", "dfo", "dfo", "stortinget"]
+    for key in ("income", "receivers"):
+        assert {g["id"]: g["amounts"][2:] for g in found[key]} == {g["id"]: [g["before"], g["now"]] for g in now[key] if g["id"] != "petroleum"}
+    assert found["ministries"] == [{"id": "Finansdepartementet", "amounts": [105, 105, 105, 210]}] and not marking_faults({"id": "by", **found["receivers_by"]})
+    assert statebudget.through_time([]) is None
 
 
-def test_decisions_are_read_from_the_label():
-    assert appropriations.decision("2026.01.01 Saldert budsjett 2026") == {
-        "date": "2026-01-01", "kind": "adopted", "label": "2026.01.01 Saldert budsjett 2026"}
-    assert appropriations.decision("2025.11.21 Prp: p11/25-26 i75/25-26")["kind"] == "change"
-    assert appropriations.decision("Overført fra 2025") == {"date": None, "kind": "carried_in", "label": "Overført fra 2025"}
-    assert appropriations.decision("Overføres til 2027")["kind"] == "carried_out"
-    assert appropriations.decision("noe annet")["kind"] == "other"
+def test_military_support_to_ukraine_is_sorted_the_same_way_before_and_after_it_had_a_chapter_of_its_own():
+    """Post 79 of the defence ministry's chapter until 2025, chapter 1750 from 2026: else defence seems to shrink by the amount."""
+    of = lambda chapter, post: statebudget.receiver(chapter, post, "transfers_to_others", "Forsvarsdepartementet")
+    assert of("1700", 79) == of("1750", 79) == "abroad" and of("1700", 78) == "defence"
 
 
-def test_lines_sum_the_decisions_per_year_and_post():
-    records, facts = appropriations.build(appropriations.read_rows(zipped(ROWS)), {"source": "dfo"})
-    assert facts["rows"] == len(ROWS) and facts["lines"] == len(records) == 9
-    assert len({r["id"] for r in records}) == 9
-    line = next(r for r in records if r["id"] == "budget:state:2026:0231:60")
-    assert line["id"] == budget_id_from_post_id(2026, "023160")  # the same id the ontology builds
-    assert (line["adopted"], line["adopted_rows"], line["changes"], line["appropriation"], line["carried_in"]) == (800, 2, -100, 700, 40)
-    assert line["post_group"] == "transfers_to_kommuner" and line["side"] == "expenditure" and line["year"] == 2026
-    assert [d["kind"] for d in line["decisions"]] == ["adopted", "adopted", "change", "carried_in"]
-    assert line["provenance"] == {"source": "dfo"}
-    assert next(r for r in records if r["kapittel"] == "3845")["side"] == "income"
-    year = facts["years"]["2026"]
-    assert year["lines"] == 8 and year["lines_with_several_adopted_rows"] == 1
-    assert year["adopted_expenditure"] == 700 + 800 + 200 + 9000 + 24 + 2120 + 11 and year["adopted_income"] == -5
-    assert year["adopted_expenditure_by_post_group"]["transfers_to_kommuner"] == 10000
-    assert facts["years"]["2025"]["adopted_expenditure"] == 2000
+def test_a_figure_that_is_lost_shows_in_the_balance():
+    short = [{**NEW[0], "appropriations": [a for a in NEW[0]["appropriations"] if a["kapittel"] != "5440"]}]
+    before, now = statebudget.of(statebudget.post_rows(OLD, short))["balance"]
+    assert before["petroleum_left_over"] == 0 and now["petroleum_left_over"] == -40
 
 
-def test_a_post_type_that_disagrees_with_the_number_fails_the_run(tmp_path):
-    rows = ROWS + [row(2026, "090001", "2026.01.01 Saldert budsjett 2026", "1", post_type="Overføringer til andre")]
-    manifest = run(tmp_path, zipped(rows), "file", "2026-12-19T12:00:00Z")
-    assert not manifest["ok"] and manifest["failures"] == ["post_type_disagrees_with_post_number"]
-    assert manifest["type_mismatches"] == ["2026:090001"]
+def test_a_line_joins_on_chapter_and_post_and_names_its_source():
+    found = statebudget.of(statebudget.post_rows(OLD, NEW, {"0100": "Kunnskapsdepartementet"}))
+    first = found["spending_lines"][0]
+    assert first == {"chapter": "0100", "post": 1, "chapter_title": "Kapittel 0100", "post_title": "Post, kan overføres", "ministry": "Kunnskapsdepartementet", "post_group": "operations", "part": "ordinary", "receiver": "state", "receiver_by": statebudget.RECEIVERS_BY,
+                     "before": 100, "now": 200, "source": "stortinget", "source_url": "https://www.stortinget.no/vedtak", "source_url_before": statebudget.post_rows(OLD, [])[0]["source_url"]}
+    assert first["source_url_before"] != first["source_url"]
+    assert {line["part"] for line in found["income_lines"]} == set(statebudget.PARTS) and all(line["now"] > 0 for line in found["income_lines"])
+    assert statebudget.of([]) is None and statebudget._title("Avgifter mv. ...") == "Avgifter mv."
 
 
-def test_run_writes_lines_and_manifest(tmp_path):
-    manifest = run(tmp_path, zipped(ROWS), "file", "2026-12-19T12:00:00Z")
-    assert manifest["ok"] and manifest["lines"] == 9 and manifest["unit"] == "NOK"
-    assert manifest["licence"]["verified"] is False and manifest["licence"]["claimed"] is None
-    first = json.loads((tmp_path / LINES_FILE).read_text("utf-8").splitlines()[0])
-    assert first["provenance"]["source_sha256"] == manifest["source_sha256"] and len(manifest["source_sha256"]) == 64
-    assert json.loads((tmp_path / MANIFEST_FILE).read_text("utf-8"))["years"]["2026"]["lines"] == 8
+@pytest.mark.parametrize("chapter, post, group", [("5700", 71, "social_security"), ("5700", 72, "employers"), ("5701", 71, "other"), ("5502", 71, "tax_companies"), ("5565", 70, "fees"), ("5583", 70, "fees"), ("5351", 85, "returns"),
+                                                  ("5685", 85, "petroleum"), ("5656", 85, "returns"), ("3400", 1, "other"), ("5999", 90, None), ("5509", 70, "petroleum")])
+def test_where_an_income_is_sorted(chapter, post, group):
+    assert statebudget.income_group(chapter, post) == group
 
 
-def test_another_file_is_refused(tmp_path):
-    with pytest.raises(SourceError):
-        run(tmp_path, zipped(ROWS, columns=["År", "Noe"] + appropriations.COLUMNS[2:]), "file")
-    assert not (tmp_path / LINES_FILE).exists()
-    bad = tmp_path / "x.zip"
-    bad.write_bytes(b"not a zip")
-    assert main(["appropriations", "--out", str(tmp_path / "o"), "--zip", str(bad)]) == 2
+def test_the_route_the_file_and_the_page_have_the_same_figures(served):
+    dist, api = served
+    body, file = get(api, "/v1/state-budget"), json.loads((dist / "data" / "state_budget.json").read_text("utf-8"))
+    assert body["data"] == file and file["total"]["now"] == sum(m["now"] for m in file["ministries"]) + 5   # the new chapter 2950 has no ministry, and is in the sum
+    assert body["provenance"] and all(nb != c for c, nb in zip(body["caveats"], body["caveats_nb"])) and set(body["statements"]) >= {"link_class", "review_status"}
+    pyramid = get(api, "/v1/pyramid")["data"]["budget"]
+    assert pyramid["income"] == file["income"] and pyramid["receivers"] == file["receivers"] and pyramid["balance"] == file["balance"]
+    answers, outside = run_reader(dist, [("/state-budget", {})])
+    assert outside == [] and answers[0]["body"]["data"] == file and any("oljefondet" in c for c in answers[0]["body"]["caveats_nb"])
 
 
-def test_curated_links_load_and_are_checked(monkeypatch):
-    rows = budget.load_links()
-    assert len(rows) == 11 and {r["kind"] for r in rows} == set(budget.KINDS)
-    assert all(not r["target"] for r in rows if r["kind"] == "general_grant")
-    child = next(r for r in rows if r["id"] == "budget-link:barnetrygd")
-    assert child["group_id"] == "group:age:0-17" and child["basis"] == "age_in_law"
-    assert next(r for r in rows if r["id"] == "budget-link:kontantstotte")["group_id"] == ""
+# --- the page -----------------------------------------------------------------------------------------------------------
+
+def _run(code: str):
+    stub = "const kroner = n => n + ' tusen', el = (tag, more, ...inside) => ({ tag, more, inside }), outside = (url, words) => words;"
+    return json.loads(run_node(stub + MONEY + RIVER + code, check=True).stdout)
 
 
-@pytest.mark.parametrize("change", [
-    {"kind": "guess"}, {"level": "bydel"}, {"posts": "60", "post_group": "operations"}, {"posts": "", "post_group": ""},
-    {"post_group": "everything"}, {"basis": "age_in_law", "group_id": ""}, {"basis": "", "group_id": "group:age:0-17"},
-    {"group_id": "group:age:nope", "basis": "age_in_law"}, {"kind": "general_grant", "target": "service_area:barnehage"},
-    {"kind": "household_benefit", "target": "service_area:barnehage"}, {"target": "service_area:nope"},
-])
-def test_a_bad_link_row_is_refused(monkeypatch, change):
-    row_ = {"id": "budget-link:x", "kind": "earmarked_grant", "target": "service_area:barnehage", "level": "kommune",
-            "kapittel": "0231", "posts": "", "post_group": "transfers_to_kommuner", "group_id": "", "basis": "",
-            "legal_basis": "", "label_nb": "x", "evidence": "x", **change}
-    monkeypatch.setattr(budget, "_rows", lambda: [dict(row_)])
-    with pytest.raises(ValueError):
-        budget.load_links()
+def _budget() -> dict:
+    """What the page gets: every source of income and every receiver, each with an amount of its own, and the two sides equal."""
+    income = [{"id": key, "title": title, "what": "", "counted": key != "petroleum", "note": None, "before": 20e9 + i * 1e9, "now": 25e9 + i * 1e9} for i, (key, title, _) in enumerate(statebudget.GROUPS)]
+    paid = {year: sum(g[year] for g in income if g["counted"]) for year in ("before", "now")}
+    receivers = [{"id": key, "title": title, "what": "", "before": 5e9, "now": 5e9} for key, title, _ in statebudget.RECEIVERS]
+    receivers[0].update({year: paid[year] - 5e9 * (len(receivers) - 1) for year in paid})
+    return {"year": 2027, "year_before": 2026, "amounts": [110, 90, None], "amounts_before": [100, 100, None], "balance": [], "income": income, "receivers": receivers, "receivers_by": statebudget.RECEIVERS_BY}
 
 
-def profiles(code, each):
-    age_codes = [f"{a:03d}" for a in range(105)] + ["105+"]
-    series = {"type": "population_by_age", "region_klass": 131, "region_code": code, "region_name": "T",
-              "region_valid_from": "2024-01-01", "age_codes": age_codes, "table": "ssb:table:07459",
-              "series": "registered", "alternative": None, "years": {"2026": [each] * 106}}
-    return groups.kommune_profiles([series], groups.group_links())
+@needs_node
+def test_the_rim_follows_the_change():
+    got = _run(f"""pyramidMoney.read({json.dumps(_budget())});
+      console.log(JSON.stringify({{ rims: [pyramidMoney.rim(0, 110), pyramidMoney.rim(1, 90), pyramidMoney.rim(2, null)], said: [[110, 100], [90, 100], [5, 0], [10000, 10001]].map(([a, b]) => pyramidMoney.words.change(a, b)) }}));""")
+    more, less, none = got["rims"]
+    assert more["deep"] == pytest.approx(less["deep"]) and not more["less"] and less["less"] and none is None
+    assert got["said"] == ["+10,0\u00a0%", "−10,0\u00a0%", "ny", "0,0\u00a0%"]
 
 
-def test_split_and_links_for_one_year():
-    costs = [{"year": "2025", "financing": {"general_grant": 8}}, {"year": "2025", "financing": {"general_grant": None}}]
-    record = budget.view(lines_2026(), 2026, profiles("0301", 5) + profiles("3101", 5), costs)
-    split = record["split"]
-    assert split["adopted_expenditure"] == 12855 and split["expenditure_lines"] == 7  # income and 2025 are left out
-    assert split["by_post_group"]["transfers_to_kommuner"] == {"adopted": 10000, "share_pct": 77.8}
-    assert split["operations_and_investment"] == 724 and split["transfers_to_kommuner_and_others"] == 12120
-    assert split["transfers_to_others_includes_state_owned_bodies"] is True
-    assert split["moved_inside_the_state_or_lent"] == 11
-    by = {l["source_row"]: l for l in record["links"]}
-    grant = by["budget-link:rammetilskudd-kommuner"]
-    assert grant["type"] == "OVERFOERES_TIL" and grant["to"] == "level:kommune"
-    assert grant["from"] == ["budget:state:2026:0571:60"] and grant["adopted"] == 9000  # post 21 is not a transfer
-    area = by["budget-link:barnehage-tilskudd"]
-    assert area["type"] == "FINANSIERES_AV" and area["from"] == "service_area:barnehage"
-    assert area["to"] == ["budget:state:2026:0231:60", "budget:state:2026:0231:61"]
-    assert (area["adopted"], area["appropriation"]) == (1000, 900) and area["kapittel_names"] == ["Barnehager"]
-    assert by["budget-link:barnehage-stat"]["adopted"] == 700
-    assert "3855" in by["budget-link:barnevern-statlig"]["evidence"] and "legges ikke sammen" in by["budget-link:barnevern-statlig"]["evidence"]
-    child = by["budget-link:barnetrygd"]
-    assert child["adopted"] == 2120 and child["from"] == "benefit:barnetrygd"  # post 50 is not paid to households
-    assert child["per_resident_in_group"] == {"residents": 180, "residents_year": "2026", "adopted_kroner": 12,
-                                              "is_what_a_recipient_gets": False}
-    assert child["legal_basis"]["document"] == "law:2002-03-08-4" and child["legal_basis"]["section_number"] == "2"
-    missing = by["budget-link:sfo-gratis-halvdagsplass"]
-    assert missing["adopted"] is None and missing["posts_not_in_budget"] == ["62"] and missing["per_resident_in_group"] is None
-    assert {(l["link_class"], l["review_status"], l["confidence"]) for l in record["links"]} == {("curated", "unreviewed", None)}
-    assert len({l["id"] for l in record["links"]}) == 11
-    twice = record["general_grant_seen_twice"]
-    assert twice["state_budget_adopted_general_grant_to_kommuner"] == 9000 and twice["kommune_accounts_general_grant"] == 8000
-    assert "Never add" in twice["note"] and twice["kommune_accounts_year"] == "2025"
-    summary = budget.summarise(record)
-    assert "budget-link:sfo-gratis-halvdagsplass" in summary["links_without_a_budget_line"]
-    assert summary["adopted_by_kind"]["general_grant"] == 9000
-    assert summary["linked_share_of_adopted_expenditure_pct"] == round(100 * (9000 + 1000 + 700 + 2120) / 12855, 1)
+@needs_node
+def test_without_last_years_figures_there_is_no_money_to_show():
+    assert _run("pyramidMoney.read({ year: 2027, amounts: [1] }); budgetRiver.read(pyramidMoney.budget); console.log(JSON.stringify([pyramidMoney.there, budgetRiver.rows]));") == [False, {"from": [], "to": []}]
 
 
-def test_view_without_profiles_or_accounts():
-    record = budget.view(lines_2026(), 2025)
-    assert record["split"]["adopted_expenditure"] == 2000 and record["general_grant_seen_twice"] is None
-    assert all(l["per_resident_in_group"] is None for l in record["links"])
-    assert "tax deductions (skatteutgifter)" in record["not_covered"]
+@needs_node
+@pytest.mark.parametrize("wide, high", [(1100, 600), (1180, 690), (1520, 850), (2160, 920)])
+def test_the_bands_are_as_wide_as_their_amounts_and_stand_clear_of_each_other(wide, high):
+    budget = _budget()
+    at = _run(f"budgetRiver.read({json.dumps(budget)}); console.log(JSON.stringify(budgetRiver.wide({wide}, {high})));")
+    total = sum(g["now"] for g in budget["receivers"])
+    for side in (at["from"], at["to"]):
+        assert sum(p["r"]["now"] for p in side) == pytest.approx(total) and sum(p["h"] for p in side) == pytest.approx(at["deep"])   # both sides fill the treasury
+        assert all(p["h"] / p["r"]["now"] == pytest.approx(at["k"]) for p in side)   # one scale for all
+        assert all(a["mid"] + a["slot"] / 2 < b["mid"] - b["slot"] / 2 for a, b in zip(side, side[1:])) and side[-1]["mid"] + side[-1]["slot"] / 2 <= high
+    assert at["top"] >= 0 and at["top"] + at["deep"] <= high and 0 < at["left"] < at["gates"][0] < at["gates"][1] < at["right"] < wide
+    assert at["mid"][1] >= 480   # room for the pyramid between the two gates
+
+
+@needs_node
+def test_every_group_of_the_build_has_a_row_and_one_the_page_does_not_know_is_not_lost():
+    budget = _budget()
+    rows = _run(f"budgetRiver.read({json.dumps(budget)}); console.log(JSON.stringify(budgetRiver.rows));")
+    assert [len(rows["from"]), len(rows["to"])] == [6, 15]
+    assert sorted(i for r in rows["to"] for i in r["of"]) == sorted(key for key, _, _ in statebudget.RECEIVERS)
+    assert sorted(i for r in rows["from"] for i in r["of"]) == sorted(key for key, _, _ in statebudget.GROUPS if key != "petroleum")
+    budget["receivers"].append({"id": "new", "title": "Ny", "what": "", "before": 1, "now": 1})
+    assert _run(f"budgetRiver.read({json.dumps(budget)}); console.log(JSON.stringify(budgetRiver.rows.to.at(-1)));")["title"] == "Ny"
+
+
+def test_the_page_says_what_the_money_does_not_mean():
+    assert "er ikke justert for prisstigning" in MONEY and "Størrelsen sier ikke hvor viktig et departement er." in MONEY
+    assert "går inn i oljefondet" in RIVER and "går ikke opp" in RIVER and "ikke det som faktisk ble betalt" in RIVER and "Budsjettet sier ikke hvilken inntekt som betaler hvilken utgift." in RIVER
+    assert "ikke én person" in RIVER and "netto" not in RIVER.lower()   # the two ways are not subtracted
+
+
+def test_the_sorting_is_marked_as_ais_where_it_stands():
+    assert "KI har sortert utgiftene etter hvem som får dem" in RIVER and "Ikke validert." in RIVER and "sortert av KI, ikke validert" in RIVER and "wrote(paid.receivers_by)" in RIVER and "wrote(g.note)" in RIVER
+    assert statebudget.RECEIVERS_BY["review_status"] == "unreviewed" and statebudget.RECEIVERS_BY["generated_by"]["model"]
+
+
+def test_every_part_of_the_picture_can_be_hidden():
+    for part in ('"data-pl": layer', "xp-pcross", "xp-pmoney"):
+        assert part in PYRAMID
+    assert re.search(r'role: "group", "aria-label": "Vis eller skjul deler av bildet"', PYRAMID) and "hidden.delete(n.layer)" in PYRAMID   # what the reader chooses in a list is shown again
+    assert 'chip("from", "Inntekter")' in RIVER and 'chip("to", "Utgifter")' in RIVER
+
+
+def test_the_river_calls_no_other_site_and_every_name_in_it_is_a_button():
+    assert "fetch(" not in RIVER and "innerHTML" not in RIVER and 'api("/state-budget")' in RIVER
+    assert 'el("button", { type: "button", class: `rname' in RIVER and '"aria-hidden": "true", focusable: "false"' in RIVER
+
+
+# --- who gets the money first -------------------------------------------------------------------------------------------
+
+@pytest.mark.parametrize("chapter, post, group, name, to", [
+    ("0571", 60, "transfers_to_kommuner", "Kommunal- og distriktsdepartementet", "kommuner"), ("0732", 72, "transfers_to_others", "Helse- og omsorgsdepartementet", "hospitals"), ("2670", 70, "transfers_to_others", "Arbeids- og inkluderingsdepartementet", "pension"),
+    ("1750", 21, "operations", "Forsvarsdepartementet", "abroad"), ("1720", 1, "operations", "Forsvarsdepartementet", "defence"), ("0440", 1, "operations", "Justis- og beredskapsdepartementet", "state"), ("1820", 1, "operations", "Energidepartementet", "state"),
+    ("1820", 77, "transfers_to_others", "Energidepartementet", "power"), ("0260", 50, "transfers_within_state", "Kunnskapsdepartementet", "schools"), ("0634", 1, "operations", "Arbeids- og inkluderingsdepartementet", "state"), ("0634", 76, "transfers_to_others", "Arbeids- og inkluderingsdepartementet", "jobless"),
+    ("1150", 74, "transfers_to_others", "Landbruks- og matdepartementet", "farming"), ("0335", 79, "transfers_to_others", "Kultur- og likestillingsdepartementet", "associations"), ("9998", 70, "transfers_to_others", None, "others"),
+    ("2440", 30, "investment", "Energidepartementet", None), ("2800", 50, "transfers_within_state", "Finansdepartementet", None), ("2410", 90, "loans_and_capital", "Kunnskapsdepartementet", None)])
+def test_who_gets_the_money_first(chapter, post, group, name, to):
+    assert statebudget.receiver(chapter, post, group, name) == to
+
+
+def test_every_receiver_carries_the_mark_and_a_build_where_one_does_not_is_stopped(tmp_path, monkeypatch):
+    found = statebudget.of(statebudget.post_rows(OLD, NEW))
+    assert found["receivers"] and all(not marking_faults(r) and r["generated_by"] == found["receivers_by"]["generated_by"] for r in found["receivers"])
+    lines = found["spending_lines"]
+    assert any(line["receiver"] for line in lines) and all(line["receiver_by"] == (found["receivers_by"] if line["receiver"] else None) for line in lines), "a line read alone is marked too"
+    assert (STATE_BUDGET_STATEMENTS["link_class"], STATE_BUDGET_STATEMENTS["review_status"]) == ("mixed", "unreviewed")
+    failed = lambda build: [c["check"] for c in build.checks if not c["passed"] and "who gets the money first" in c["check"]]  # noqa: E731
+    for name in ("marked", "unmarked", "one-line"):
+        (tmp_path / name).mkdir()
+    assert not failed(made(tmp_path / "marked"))
+    monkeypatch.setattr(statebudget, "RECEIVERS_BY", {**statebudget.RECEIVERS_BY, "review_status": "reviewed"})
+    assert failed(made(tmp_path / "unmarked"))
+    monkeypatch.undo()
+    whole = statebudget.of
+
+    def one_line_bare(rows):
+        budget = whole(rows)
+        next(line for line in budget["spending_lines"] if line["receiver"])["receiver_by"] = None
+        return budget
+    monkeypatch.setattr(statebudget, "of", one_line_bare)
+    assert failed(made(tmp_path / "one-line"))
+
+
+def test_the_receivers_add_up_to_what_the_state_spends():
+    found = statebudget.of(statebudget.post_rows([*OLD, dfo(2026, "0571", "60", 30), dfo(2026, "5800", "51", 30)], NEW))
+    for year, balance in zip(("before", "now"), found["balance"]):
+        assert sum(r[year] for r in found["receivers"]) == balance["spending"] == balance["income"] + balance["from_fund"]
+    held = {r["id"]: r["before"] for r in found["receivers"] if r["before"]}
+    assert held == {"state": 100, "kommuner": 30} and {line["receiver"] for line in found["spending_lines"] if line["part"] != "ordinary"} == {None}
+    assert all("receiver" not in line for line in found["income_lines"]) and len({key for key, _, _ in statebudget.RECEIVERS}) == len(statebudget.RECEIVERS)
+
+
+def test_the_notes_are_for_the_year_they_were_written_for():
+    for (year, group), note in statebudget.NOTES.items():
+        assert group in {key for key, _, _ in statebudget.GROUPS} and str(year) in note["links"][0]["words"] and all(link["url"].startswith("https://www.stortinget.no/") for link in note["links"])
+
+
+def test_a_new_post_has_no_source_for_the_year_before():
+    new = [{**NEW[0], "appropriations": [*NEW[0]["appropriations"], decided("0999", "01", 5)]}]
+    line = next(r for r in statebudget.of(statebudget.post_rows(OLD, new))["spending_lines"] if r["chapter"] == "0999")
+    assert (line["before"], line["source_url_before"]) == (0, None) and line["source_url"]
+
+
+def test_a_note_says_that_ai_wrote_it():
+    group = next(g for g in statebudget.of(statebudget.post_rows(OLD, NEW))["income"] if g["id"] == "tax_people")
+    assert group["note"]["review_status"] == "unreviewed" and group["note"]["generated_by"]["model"] and " Skrevet av KI" in RIVER and "Ikke validert." in RIVER
+
+
+def test_a_budget_is_spending_and_income():
+    """The owner on 26 December 2026: "Change 'penger' to Utgifter. I think a 'budsjett' consist of inntekter and utgifter"."""
+    assert 'chip({ id: "xp-pmoney" }, "--accent", "Utgifter per departement")' in PYRAMID and '"Penger"' not in PYRAMID + RIVER
+    assert 'el("h3", {}, "Inntekter")' in RIVER and 'el("h3", {}, "Utgifter")' in RIVER

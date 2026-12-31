@@ -42,6 +42,7 @@ Statistics offices in several countries [use the same system as Norway, PxWeb](h
 | The gazette: each act as it was announced | Norsk Lovtidend | [lovtidend](../../core/connectors/lovtidend/README.md) |
 | Bills, committee work, votes and hearings | Stortinget's open data | [stortinget](../../core/connectors/stortinget/README.md) |
 | The government's remarks to each section of a bill | Kudos | [kudos](../../core/connectors/kudos/README.md) |
+| New EU acts on their way in (for a country in the EU or the EEA) | EUR-Lex' data at the EU's Publications Office | [eurlex](../../core/connectors/eurlex/README.md) |
 | Consultations open for comment | regjeringen.no | [regjeringen](../../core/connectors/regjeringen/README.md) |
 | Circulars and guides from the directorates | Health, schools, labour and welfare, children and family | [helsedirektoratet](../../core/connectors/helsedirektoratet/README.md), [udir](../../core/connectors/udir/README.md), [nav_no](../../core/connectors/nav_no/README.md), [bufdir](../../core/connectors/bufdir/README.md) |
 | Decisions of the supreme court | domstol.no | [domstol](../../core/connectors/domstol/README.md) |
@@ -51,6 +52,7 @@ Statistics offices in several countries [use the same system as Norway, PxWeb](h
 | What you need | In Norway | Connector |
 | --- | --- | --- |
 | Forms businesses must fill in, with their legal basis | Oppgaveregisteret | [oppgaveregisteret](../../core/connectors/oppgaveregisteret/README.md) |
+| What each form asks, page by page | The open definitions of apps in Altinn 3 | [altinn_resources](../../core/connectors/altinn_resources/README.md) |
 | What municipalities must report to the state | KOR | [kor](../../core/connectors/kor/README.md) |
 | The state budget, line by line | DFØ | [dfo_statsregnskap](../../core/connectors/dfo_statsregnskap/README.md) |
 | Digital services in use | Altinn's resource registry | [altinn_resources](../../core/connectors/altinn_resources/README.md) |

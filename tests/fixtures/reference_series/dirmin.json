@@ -1,0 +1,44 @@
+{
+ "Figur 2 - Salgsverdi mineralgrupper": [
+  "Salgsverdi per år fordelt på mineralgruppe siste ti år",
+  ";2016;2017;2018;2019;2020;2021;2022;2023;2024;2025",
+  "Byggeråstoff;6 012;6 436;6 757;7158;7012;7022;7078;7207;7348;7399",
+  "Industrimineral;1 571;1 805;1 609;1510;1615;2001;2492;2483;2387;2457",
+  "Metallisk malm;1 174;1 495;1 426;1851;2292;2671;2854;3329;3392;2908",
+  "Naturstein;901;943;924;946;993;1080;1095;1133;1099;1021",
+  "Energimineral;559;91;118;96;47;93;105;96;183;79",
+  "Alle råstoff;10217;10770;10834;11561;11960;12867;13625;14249;14409;13864",
+  "Kpi-justert total;13586;14060;13766;14379;14674;15263;15274;15143;14839;13864",
+  "Kpi;75,2;76,6;78,7;80,4;81,5;84,3;89,2;94,1;97,1;100",
+  "Målt i millioner kr"
+ ],
+ "Figur 5 - Byggeråstoff": [
+  "Salgsverdi og solgte tonn byggeråstoff siste ti år",
+  ";2016;2017;2018;2019;2020;2021;2022;2023;2024;2025",
+  "Salgsverdi, prisjustert (2025-priser), millioner kroner;7995;8402;8586;8903;8604;8329;7935;7659;7568;7399",
+  "Salgsverdi, nominell, millioner kroner;6012;6436;6757;7158;7012;7022;7078;7207;7348;7399",
+  "Solgt knust fjell, millioner tonn;85;75,8;80,3;84,4;78,1;77,5;75,5;70,7;71,6;70,6",
+  "Solgt sand/grus, millioner tonn;0;14,7;13,5;13,9;14;13,2;12,3;10,7;9,7;8,7",
+  "Kpi;75,2;76,6;78,7;80,4;81,5;84,3;89,2;94,1;97,1;100",
+  "Målt i millioner tonn og millioner kroner",
+  "Sand/grus er slått sammen med knust fjell i 2016"
+ ],
+ "Figur 8 - Industrimineral": [
+  "Salgsverdi og solgte tonn industrimineraler siste ti år",
+  ";2016;2017;2018;2019;2020;2021;2022;2023;2024;2025",
+  "Salgsverdi, prisjustert (2015-priser);2089;2356;2044;1878;1439;2374;2794;2639;2458;2457",
+  "Salgsverdi, nominell;1571;1805;1609;1510;1615;2001;2492;2483;2387;2457",
+  "Solgt tonn;10,1;10,1;10,3;9,2;8,9;9,5;9,8;8,1;8,1;8,3",
+  ";75,2;76,6;78,7;80,4;81,5;84,3;89,2;94,1;97,1;100",
+  "Målt i millioner tonn og millioner kroner"
+ ],
+ "Figur 9 - Metallisk malm": [
+  "Salgsverdi og solgte tonn metallisk malm siste ti år",
+  ";2016;2017;2018;2019;2020;2021;2022;2023;2024;2025",
+  "Salgsverdi, prisjustert;1564;1952;1812;2302;2812;3168;3199;3538;3493;2908",
+  "Salgsverdi, nominell;1176;1495;1426;1851;2292;2671;2854;3329;3392;2908",
+  "Solgt tonn;2,3;2,2;2,2;2,2;2,2;2,3;2,2;2,5;2,7;2,4",
+  "Kpi;75,2;76,6;78,7;80,4;81,5;84,3;89,2;94,1;97,1;100",
+  "Målt i millioner tonn og millioner kroner"
+ ]
+}

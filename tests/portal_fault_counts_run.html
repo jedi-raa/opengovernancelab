@@ -1,0 +1,33 @@
+<!doctype html><meta charset="utf-8"><pre id="out"></pre><script>
+// Open the summaries for possible faults and follow each shortcut to the full list (#1094).
+const frame = document.createElement("iframe");
+const at = s => frame.contentDocument.querySelector(s);
+const count = () => frame.contentDocument.querySelectorAll(".datatable .faults > details.fault").length;
+async function run() {
+  frame.src = "index.html#mulige-feil";
+  document.body.append(frame);
+  for (let i = 0; i < 400 && !at("#feil-status"); i++) await new Promise(r => setTimeout(r, 25));
+  const status = at("#feil-status");
+  const lead = Number(at(".fault-head .lead").textContent.match(/\d+/)[0]);
+  const out = { lead, all: count(), sums: [], picks: [] };
+  status.value = "not_a_fault";
+  status.dispatchEvent(new Event("change"));
+  out.rejected = count();
+  const choices = ["#feil-type", "#feil-vekt", "#feil-grunnlag"];
+  for (const [i, table] of frame.contentDocument.querySelectorAll(".fault-kinds table").entries()) {
+    let total = 0;
+    for (const line of table.querySelectorAll("tr.opens")) {
+      const n = Number(line.lastElementChild.textContent), open = line.querySelector(".openline");
+      total += n;
+      open.click();
+      const button = at("#" + open.getAttribute("aria-controls") + " button");
+      button.click();
+      const selected = at(choices[i]).selectedOptions[0].textContent.replace(/ \(\d+\)$/, "");
+      out.picks.push([open.textContent, selected, n, button.textContent, status.value, count()]);
+    }
+    out.sums.push(total);
+  }
+  return out;
+}
+run().catch(error => ({ error: String(error) })).then(out => document.querySelector("#out").textContent = JSON.stringify(out));
+</script>

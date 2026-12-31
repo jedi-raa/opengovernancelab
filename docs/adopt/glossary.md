@@ -42,19 +42,23 @@ Table names, ids and fields use some Norwegian words. This is what they mean. Th
 | Digdir | The directorate for digitalisation | Digital government agency |
 | DFØ | The directorate for public finance | Treasury services |
 
-## The roles on the portal
+## The areas of work on the portal
+
+Each has a page, `#for/<key>`. The keys are older than the names and stay as they are.
 
 | Word | Meaning |
 | --- | --- |
-| Kommuneleder | Leader of a municipality |
-| Folkevalgt | Elected member of a council |
-| Departementsleder | Leader in a ministry |
-| Utreder | Someone who prepares a proposal for new rules |
-| Høringsinstans | An organisation that answers consultations |
-| Stortingsrådgiver | Adviser in parliament |
-| Næringsrådgiver | Business adviser |
-| Kommunejurist | Lawyer in a municipality |
-| Skjemaeier | Owner of a form the public must fill in |
+| Kommunalledelse (`kommuneleder`) | Management of a municipality |
+| Kommunalpolitikk (`folkevalgt`) | Local politics, for elected members of a council |
+| Juss og internkontroll (`jurist`) | Law and internal control in a municipality |
+| Stortingspolitikk (`storting`) | Work in parliament |
+| Statlig styring (`departement`) | How a ministry steers its agencies |
+| Regelutvikling (`utreder`) | Preparing a proposal for new rules |
+| Skjemaforvaltning (`skjemaeier`) | Owning a form the public must fill in |
+| Bedriftsledelse (`bedrift`) | Management of a business |
+| Næringsrådgivning (`naering`) | Advice to businesses, such as accounting |
+| Rettigheter og tjenester (`innbygger`) | A citizen's rights and services |
+| Demokrati og medbestemmelse (`horingsinstans`) | How citizens and organisations influence a decision |
 
 ## Link types in the graph
 

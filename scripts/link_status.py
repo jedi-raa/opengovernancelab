@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Does every outside link on the portal open what it points to? (issue #424)
 
-    python scripts/link_status.py check LINKS --out FOLDER [--before FILE] [--minutes N] [--only TEXT]
+    python scripts/link_status.py check LINKS --out FOLDER [--site URL] [--before FILE] [--minutes N] [--only TEXT]
     python scripts/link_status.py read --out FOLDER [--address URL]
 
 **check** is run by the workflow ``link-status``, once a week. **read** is run by ``scripts/netlify_build.sh``, and by the
@@ -9,7 +9,9 @@ workflow for its ``--before``: it fetches the file the workflow keeps, checks th
 than ``OLD_DAYS``, and asks no site for anything.
 
 LINKS is ``data/outside_links.json`` from a folder ``ogl_publish export`` wrote, or from the site that is live: every outside
-address but Lovdata's with the places that carry it. Each address is asked once, and two files are written in FOLDER:
+address but Lovdata's with the places that carry it. That file names the parts the list is in (issue #1049). They are read from the folder
+``outside_links`` beside it, and when there is none, from the site in ``--site`` or in the environment's ``SITE``, which the workflow
+sets. A part that is missing or is another than the file names stops the check. Each address is asked once, and two files are written in FOLDER:
 
     link_status.jsonl   one record per address: what answered, when it was asked, and which pages carry it
     link_status.json    the day, the counts, and the checksum of the first file
@@ -43,6 +45,9 @@ not have its addresses. regjeringen.no is not asked either: rule 2 leaves it to 
     refused     401, 403 or 429, robots.txt, or a certificate this program cannot verify: a person must look
     skipped     never asked, see above
 
+A page of skjema.no is the same for every form, also for one that is not there, so for those the site is asked one thing more:
+what its own script asks first.
+
 A verdict says what one request saw on one day. It does not say that a page or a form is withdrawn.
 
 Exit codes: 0 the check was made, however many links are dead. 1 the checker itself failed: no links in the list, or
@@ -60,6 +65,7 @@ import http.client
 import http.cookiejar
 import ipaddress
 import json
+import os
 import re
 import ssl
 import sys
@@ -308,9 +314,12 @@ def _target(url: str, reply: Reply) -> str | None:
 _MISSING = re.compile(r"page (?:you are looking for )?(?:does not|doesn.t) exist|page not found|siden (?:finnes|eksisterer) ikke|fant ikke siden|"
                       r"finner ikke siden|(?:beklager,? )(?:vi )?fant ikke|404 ?[-–|:] |\b404\b.{0,40}(?:ikke funnet|not found)|"
                       r"siden du (?:leter etter|ser etter|prøvde å nå) (?:finnes|eksisterer) ikke|kan ikke finne siden|denne siden f(?:ant|inner) vi ikke|"
-                      r"\bside(?:n)? ikke funnet", re.IGNORECASE)
+                      r"\bside(?:n)? ikke funnet|skjemaet finnes ikke|kan ikke finne skjemaet", re.IGNORECASE)
 # Some sites answer 200 after sending the reader to a page that is there for this alone: ".../ugyldigskjema.aspx".
 _MISSING_PLACE = re.compile(r"/(?:404|not-?found|page-?not-?found|ikke-?funnet|ugyldig-?skjema)(?:\.\w+)?/?$", re.IGNORECASE)
+# skjema.no answers 200 with the same empty page whatever form is asked for, and a script fills it in. The address that script asks
+# first, for the languages of the form, answers 200 for a form that is there and 400 for one that is not (tried on 26 Dec 2026).
+_ON_SKJEMA_NO = re.compile(r"https?://skjema\.no/([\w-]+)/([\w-]+)/?", re.IGNORECASE)
 _TITLE = re.compile(r"<title[^>]*>(.*?)</title>", re.IGNORECASE | re.DOTALL)
 # Scripts are left out: a site keeps the words of its error page in the scripts of every page.
 _UNSEEN = re.compile(r"<(script|style|noscript|template)\b.*?(?:</\1\s*>|\Z)|<!--.*?-->", re.IGNORECASE | re.DOTALL)
@@ -358,6 +367,25 @@ def _kept_address(asked: str, final: str) -> str | None:
     query = parts.query if parts.query == urllib.parse.urlsplit(asked).query else ""
     usual = {"http": ":80", "https": ":443"}.get(parts.scheme, "")
     return urllib.parse.urlunsplit((parts.scheme, parts.netloc.removesuffix(usual), parts.path, query, ""))
+
+
+def _empty_page_says(url: str, asker: Asker) -> tuple[str, str] | None:
+    """For a page a script fills in: the verdict and why, where the site does not say that the form is there. None where it does, and for every other page."""
+    if not _ON_SKJEMA_NO.match(url):
+        return None
+    form = _ON_SKJEMA_NO.fullmatch(url)
+    if form is None:
+        return "unclear", "the page is filled in by a script, and the address does not name one form"
+    api = f"https://api.skjema.no/{form[1]}/cultures/{form[2]}"
+    rules = asker.rules_of(api)
+    if isinstance(rules, str) or not rules.allows(api):
+        return "refused", "the page is filled in by a script, and this program may not ask what it asks"
+    status = asker.ask("GET", api, http.cookiejar.CookieJar()).status
+    if status in REFUSED:
+        return "refused", "the page is filled in by a script, and the site does not let this program ask what it asks"
+    if status >= 500:
+        return "error", f"the page is filled in by a script, and what the script asks answered {status}"
+    return None if status == 200 else ("unclear", f"the page is filled in by a script, and the site does not know the form ({status})")
 
 
 def check(link: Link, asker: Asker) -> dict[str, Any]:
@@ -426,6 +454,12 @@ def check(link: Link, asker: Asker) -> dict[str, Any]:
         return found("unclear", "leads to a page the site has for addresses it cannot show", reply.status, title)
     if _is_front(url) and not _is_front(asked):
         return found("moved_home", "leads to the front page of a site", reply.status, title)
+    try:
+        doubt = _empty_page_says(url, asker)
+    except NoAnswer as error:
+        doubt = "error", f"no answer: {error}"
+    if doubt:
+        return found(*doubt, reply.status, title)
     return found("ok", None, reply.status, title, text)
 
 
@@ -487,6 +521,16 @@ def download(address: str, tries: int = 3, wait: float = 20.0, sleep: Callable[[
                 raise
         sleep(wait)
     return None
+
+
+def parts_from(site: str) -> Callable[[str], bytes]:
+    """Fetches a part of the list of links from the site the list came from."""
+    def fetch(name: str) -> bytes:
+        data = download(f"{site.rstrip('/')}/{name}")
+        if data is None:
+            raise ValueError(f"{name} is not on {site}")
+        return data
+    return fetch
 
 
 def unpack(packed: bytes) -> list[dict[str, Any]]:
@@ -554,7 +598,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     commands = parser.add_subparsers(dest="command", required=True)
     checker = commands.add_parser("check", help="ask for every outside link the portal carries")
-    checker.add_argument("links", type=Path, help="data/outside_links.json from an exported folder")
+    checker.add_argument("links", type=Path, help="data/outside_links.json from an exported folder or from the site")
+    checker.add_argument("--site", default=os.environ.get("SITE", ""), help="where the parts of the list are fetched when they are not beside it (default: the environment's SITE)")
     checker.add_argument("--out", type=Path, required=True, help="the folder to write link_status.jsonl and link_status.json in")
     checker.add_argument("--only", default="", help="only addresses that hold this text, for a look at one site")
     checker.add_argument("--before", type=Path, help="link_status.jsonl from the last check; a file that is not there is no check")
@@ -566,10 +611,10 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "read":
         return read_stored(args.address, args.out, datetime.now(timezone.utc).date().isoformat())
     try:
-        links = {url: link for url, link in read(args.links).items() if args.only in url}
+        links = {url: link for url, link in read(args.links, parts_from(args.site) if args.site else None).items() if args.only in url}
         lines = args.before.read_text("utf-8").splitlines() if args.before and args.before.is_file() else []
         before = {record["url"]: record for record in map(json.loads, lines)}
-    except (OSError, ValueError, KeyError, TypeError) as error:
+    except (OSError, ValueError, KeyError, TypeError, http.client.HTTPException) as error:
         print(f"link_status: the list of links or the last check could not be read: {type(error).__name__}: {error}", file=sys.stderr)
         return 1
     if not links:
