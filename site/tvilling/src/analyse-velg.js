@@ -57,10 +57,6 @@ function anaMenu() {
   const n = anaNow(),
     on = isAna(),
     names = n.fl ? ANAFFIG : ANAFIG,
-    done = () => {
-      ANA.key = "";
-      $("vb").focus();
-    },
     one = (k, t, f) =>
       el(
         "button",
@@ -70,8 +66,8 @@ function anaMenu() {
           title: names[k][1],
           onclick: () => {
             $("vp").hidePopover();
-            f();
-            done();
+            f(); // it draws the figure, and ANA.key then says which one stands there; without it a press in the table is not shown (detail)
+            $("vb").focus();
           },
         },
         thumb(figThumb(k)),
