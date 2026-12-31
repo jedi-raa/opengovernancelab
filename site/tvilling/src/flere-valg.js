@@ -550,7 +550,7 @@ function subRail() {
     L = (n?.[1] || []).filter((x) => (!IMPS.includes(x) || (!has && !!surf(x))) && (!x.startsWith("alt-") || x === A.id)),
     can2 = has && IMPHOMES.includes(n?.[0]),
     AN = anaIn(n?.[0]), // Kommune has its analysis among its surfaces, so there it is no tab of its own
-    ana = isAna() && AN.length > 0,
+    ana = anaMenuOn() && AN.length > 0, // the map and the dots of Kommune stand under the same tab
     tab = AN.length > 0 && !L.includes("kommune"),
     // Which surfaces stand over the tabs for what one does with them, when all of them have no room in one row
     two = tab && can2 && L.length > 1 && L.length < 4,

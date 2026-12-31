@@ -268,8 +268,10 @@ function anaNow() {
     all = A.rows.filter((r) => r.level === lev),
     V = vis.filter((r) => r.level === lev),
     G = V.length >= 8 ? V : all,
-    own = lev === "k" ? all.find((r) => r.code === ownC()) || null : null,
-    hi = [...new Set([own, ...S.hl.map((id) => all.find((r) => r.id === id)), ...(V.length < 8 ? V : []), sel?.level === lev ? sel : null, ...V.filter((r) => checked.has(r.id))])].filter(Boolean).slice(0, 8),
+    home = lev === "k" ? all.find((r) => r.code === ownC()) || null : null,
+    pick = sel?.level === lev && all.includes(sel) ? sel : null,
+    own = pick || home, // the one pressed in the table or the figure is the one the figure and the words are about
+    hi = [...new Set([own, home, ...S.hl.map((id) => all.find((r) => r.id === id)), ...(V.length < 8 ? V : []), ...V.filter((r) => checked.has(r.id))])].filter(Boolean).slice(0, 8),
     q = {
       x,
       mix: !!Y.mix && x !== "tall",
@@ -283,7 +285,8 @@ function anaNow() {
     figs = figsFor(q),
     X2 = x === "tall" ? X : null,
     xy = X2 ? (X2.years.includes(S.xy) ? S.xy : nearY(X2.years, y)) : null;
-  return { Y, X: X2, x, y, xy, all, G, own, hi, figs, fig: figs.includes(S.fig) ? S.fig : figs[0], q, part: G.length < all.length };
+  // A press gives no other figure than the one that stands there
+  return { Y, X: X2, x, y, xy, all, G, own, pick, hi, figs, fig: figs.includes(S.fig) ? S.fig : figsFor({ ...q, one: !!home })[0], q, part: G.length < all.length };
 }
 const aval = (r, x, y) => DATA.kom.m[x.id]?.[r.code]?.[y] ?? null,
   anaColOf = (n, r) => {
@@ -491,7 +494,7 @@ function anaDraw() {
       w,
       B.clientHeight,
       ANA.loaded,
-      ANA.fan[ownC()]?.length,
+      ANA.fan[n.own?.code]?.length,
       stamp,
     ]).join("|"),
     now = key + "|" + n.y;
@@ -507,6 +510,9 @@ function anaDraw() {
   ANA.key = key;
   ANA.step = null;
   const top = B.scrollTop,
+    is = [A.id, anaTitle(n), n.fig].join("|"),
+    stays = ANA.is === is,
+    fresh = !!n.pick && ANA.pick !== n.pick.id,
     h = clamp((wide ? B.clientHeight : 520) - 226, 270, 620),
     svg = (n.fl ? FDRAW : ANADRAW)[n.fig](n, w, h);
   B.replaceChildren(
@@ -555,7 +561,15 @@ function anaDraw() {
   ANA.tip = $("anap");
   anaWordsIn(n);
   ANA.step?.(n);
-  B.scrollTop = same ? top : 0;
+  B.scrollTop = same || stays ? top : 0;
+  [ANA.is, ANA.pick] = [is, n.pick?.id];
+  if (fresh) {
+    svg.classList.add("pop");
+    const m = svg.querySelector(".pk"),
+      a = m?.getBoundingClientRect(),
+      b = B.getBoundingClientRect();
+    if (wide && a && (a.bottom > b.bottom - 12 || a.top < b.top + 12)) B.scrollTop += (a.top + a.bottom) / 2 - (b.top + b.bottom) / 2;
+  }
 }
 /* One button for all that can be taken along, so that the figure has the room */
 function anaTake() {

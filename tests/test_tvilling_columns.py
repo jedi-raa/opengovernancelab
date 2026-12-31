@@ -152,6 +152,7 @@ YEARS = {
     "analyse-figur.js": {'"http://www.w3.org/2000/svg"', '", for 2030, 2040 og 2050. Vi har trukket rette linjer mellom dem"'},
     "analyse-flater.js": set(),
     "analyse-flater-figur.js": set(),
+    "analyse-velg.js": set(),
     "trykk.js": set(),
     "hvem-hvor.js": set(),
     "vindu-ramme.js": set(), "tilbake.js": set(),
