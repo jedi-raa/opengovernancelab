@@ -481,7 +481,7 @@ function anaDraw() {
     w0 = B.clientWidth || $("stage").clientWidth || 600,
     w = Math.max(280, Math.floor(w0 - (wide ? 36 : 28))),
     names = n.fl ? ANAFFIG : ANAFIG,
-    key = (n.fl ? [A.id, n.ym.id, n.xm?.id || n.cat?.id || n.x, n.by?.id, n.fig, n.R.length, n.R[0]?.id, n.sum, S.from, S.t, n.hi.map((r) => r.id).join(), w, B.clientHeight, stamp] : [
+    key = (n.fl ? [A.id, n.ym.id, n.xm?.id || n.cat?.id || n.x, (n.by || n.pb)?.id, n.sz?.id, fReady(), n.fig, n.R.length, n.R[0]?.id, n.sum, S.from, S.t, n.hi.map((r) => r.id).join(), w, B.clientHeight, stamp] : [
       n.Y.id,
       n.x,
       n.X?.id,
@@ -513,7 +513,7 @@ function anaDraw() {
     is = [A.id, anaTitle(n), n.fig].join("|"),
     stays = ANA.is === is,
     fresh = !!n.pick && ANA.pick !== n.pick.id,
-    h = clamp((wide ? B.clientHeight : 520) - 226, 270, 620),
+    h = clamp((wide ? B.clientHeight : 520) - (n.fl ? 262 : 226), 270, 620),
     svg = (n.fl ? FDRAW : ANADRAW)[n.fig](n, w, h);
   B.replaceChildren(
     el(
@@ -521,6 +521,7 @@ function anaDraw() {
       { class: "anh" },
       el("h2", { id: "anat" }, anaTitle(n)),
       el("p", { class: "soft", id: "anas" }),
+      n.fl ? el("p", { id: "anl" }) : null,
     ),
     el(
       "div",
@@ -550,7 +551,7 @@ function anaDraw() {
     ),
     el(
       "figure",
-      { class: "anb" },
+      { class: "anb" + (n.fl && (n.by || n.pb) ? " top" : "") },
       svg,
       el("figcaption", { id: "anak" }, anaLegend(n)),
       el("div", { id: "anap", hidden: "" }),

@@ -13,7 +13,7 @@ from ogl_publish import english
 from node_script import run_node
 
 SRC = Path(__file__).resolve().parents[1] / "site" / "tvilling" / "src"
-CODE = {name: (SRC / name).read_text("utf-8") for name in ("analyse-regne.js", "analyse.js", "analyse-figur.js", "analyse-flater.js", "sporsmal.js", "tilstand.js", "pyramide.js", "olje.js", "samme-tid.js")}
+CODE = {name: (SRC / name).read_text("utf-8") for name in ("analyse-regne.js", "analyse.js", "analyse-figur.js", "analyse-variabler.js", "analyse-flater.js", "sporsmal.js", "tilstand.js", "pyramide.js", "olje.js", "samme-tid.js")}
 
 
 def _js(expression: str):
@@ -191,16 +191,25 @@ def test_each_analysis_to_begin_with_uses_axes_its_surface_has():
     assert done.returncode == 0, done.stderr
     surfaces, ministry = json.loads(done.stdout)
     assert {"lover", "lovendringer", "tjenester", "skjemaer", "krav", "departement"} <= surfaces.keys()
+    known = set()
     for name, s in [*surfaces.items(), ("dep", ministry)]:
         y = {c[0] for c in s["y"]} | ({"n"} if s.get("count") != 0 else set())
         x = {c[0] for c in s["x"]} | {c[0] + ":" + c[1] for c in s["x"] if len(c) > 1} | {"rad"}
-        assert 3 <= len(s["try"]) <= 5, name
+        x |= {f"#{c[0]}" for c in s["y"]}  # a number gives the colours in levels
+        known |= {c[0] for c in [*s["y"], *s["x"]] if c[0].startswith("@")}
+        assert 3 <= len(s["try"]) <= 12, name
+        assert len({t[3]["ask"] for t in s["try"]}) >= 3, (name, "more than one thing to wonder about")
         for question, up, along, *more in s["try"]:
             assert up in y and along in x | {c[0] for c in s["y"]}, (name, question)
             assert up != "n" or along != "rad", (name, question)
-            assert (more or [{}])[0].get("by") in {None, *s["by"]}, (name, question)
+            by = more[0].get("by")
+            assert by in {None, *s["by"]} or by in x and by[0] == "#", (name, question)
+            assert more[0].get("sz") in {None, *(c[0] for c in s["y"])}, (name, question)
+            assert more[0]["ask"] in {"na", "fram", "prob", "valg"} and more[0]["next"].endswith("?"), (name, question)
+            assert not more[0].get("look") or by, (name, question)
         assert set(s["by"]) <= {c[0] for c in s["x"]}, name
         assert all(url.startswith("https://") for _, url in s["src"]) and s["src"], name
+    assert known == set(re.findall(r'^    "(@\w+)": \{', CODE["analyse-variabler.js"], re.M)), "each one worked out from several sources is used, and there"
 
 
 def test_the_report_of_a_surface_says_what_is_left_out_and_what_ai_made():
@@ -212,8 +221,8 @@ def test_the_report_of_a_surface_says_what_is_left_out_and_what_ai_made():
 
 
 def test_a_link_to_a_surface_carries_the_axes_the_colours_and_the_chart():
-    assert "fOf2() ? { y: S.y, x: S.x, by: S.by, fig: S.fig }" in CODE["tilstand.js"]
-    assert 'for (const f of ["y", "x", "by"])' in FLATER["analyse-flater.js"]
+    assert "fOf2() ? { y: S.y, x: S.x, by: S.by, sz: S.sz, fig: S.fig }" in CODE["tilstand.js"]
+    assert 'for (const f of ["y", "x", "by", "sz"])' in FLATER["analyse-flater.js"]
 
 
 def test_hours_on_forenkle_are_named_by_the_form():
@@ -302,7 +311,7 @@ def test_the_menu_finds_axes_for_the_other_figures_and_puts_all_back():
     code = MENU[MENU.index("function fOthers(n) {") : MENU.index("/* The same on Kommune")]
     done = run_node(CODE["analyse-regne.js"] + """
 const YL = [{ id: "n", how: "n" }, { id: "Timer", how: "sum" }, { id: "Tid", how: "med" }], XL = [{ id: "Eier", h: "Eier" }, { id: "Form", h: "Form" }], F = { by: ["Form"], try: [["", "Timer", "rad"]] };
-const S = { y: "Timer", x: "rad", by: "", fig: "spredt" }, fTitle = (m) => m.t;
+const S = { y: "Timer", x: "rad", by: "", sz: "Tid", fig: "spredt" }, fTitle = (m) => m.t;
 function fNow() {
   const ym = YL.find((c) => c.id === S.y), cat = XL.find((c) => c.id === S.x), xm = YL.find((c) => c.id === S.x && c !== ym && c.how !== "n" && ym.how !== "n"), by = cat && ym.how !== "med" && XL.find((c) => c.id === S.by && c !== cat);
   return (fNow.n = { ym, xm, cat, by, YL, XL, F, has: [1, 2, 3], G: cat ? [1, 2, 3] : null, t: [S.y, S.x, S.by].join(), figs: fFigs({ x: cat ? "cat" : xm ? "tall" : "rad", how: ym.how, by: !!by, g: 3, n: 50 }) });
@@ -310,9 +319,57 @@ function fNow() {
 """ + code + """
 const n = fNow(), O = fOthers(n);
 const right = O.every((o) => { Object.assign(S, o.go); return fNow().figs.includes(o.k); });
-Object.assign(S, { y: "Timer", x: "rad", by: "" }); fOthers(n);
+Object.assign(S, { y: "Timer", x: "rad", by: "", sz: "Tid" }); fOthers(n);
 console.log(JSON.stringify([O.map((o) => o.k).sort(), right, S, fNow.n === n || fNow.n.t]));""")
     assert done.returncode == 0, done.stderr[-500:]
     figs, right, kept, _ = json.loads(done.stdout)
     assert figs == sorted(["stolpef", "delt", "rute", "kakef", "prikkf", "punktf"]), "no year here, so neither columns nor a line"
-    assert right and kept == {"y": "Timer", "x": "rad", "by": "", "fig": "spredt"}
+    assert right and kept == {"y": "Timer", "x": "rad", "by": "", "sz": "Tid", "fig": "spredt"}
+
+
+def _vars(expression: str):
+    """The variables worked out from several sources, with a small law graph: rule 0 is an act, rule 1 a regulation."""
+    if not shutil.which("node"):
+        pytest.skip("node is not here")
+    done = run_node("""
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), nf = (v, d = 0) => v.toFixed(d), noV = (v) => v == null || v === "";
+const num = (s) => Math.round(Date.parse(s) / 864e5), TODAY = num("2026-12-31"), fv = (v) => String(v), colH = (h) => A.cols.find((c) => c.h === h);
+const DATA = { docs: [["Loven", 0, 0, null, "law:1997-02-28-19"], ["Forskriften", 1, 0, null, "regulation:2021-01-01-1"]] };
+const ORG = { an: ["Eldre", "Familier"], eu: { 0: 7 } }, KOM = { duty: { 0: 30 } }, who = () => ({ a: new Set([0, 1]), f: new Set() });
+const law = [{ i: 0, hits: [TODAY - 9000, TODAY - 40, TODAY + 60], changed: TODAY - 40, size: 12 }, { i: 1, hits: [], changed: null, size: 0 }];
+const U = [{ id: "lover", rows: law, cols: [{ h: "Venter", v: (r) => 0 }] }, { id: "feil", rows: [{ doc: { i: 0 } }, { doc: { i: 0 } }, { doc: { i: 1 } }] }], surf = (id) => U.find((u) => u.id === id);
+let A = { ...U[0] };
+""" + CODE["analyse-regne.js"] + CODE["analyse-variabler.js"] + f"\nconsole.log(JSON.stringify({expression}));")
+    assert done.returncode == 0, done.stderr[-800:]
+    return json.loads(done.stdout)
+
+
+def test_what_is_worked_out_from_several_sources():
+    of = 'law.map((r) => ["@eu", "@alder", "@laget", "@bygger", "@plikt", "@kommer", "@feil", "@ti"].map((h) => varH(h).v(r)))'
+    assert _vars(of) == [
+        ["5–19 EU-regler", "Siste år", "1980–1999", "10–49", "20 eller flere", "Innen et halvt år", 2, 1],
+        ["Viser ikke til EU-regler", "Ingen endring i dataene", "2020 eller senere", "Ingenting", "Ingen funnet", "Ingen endring på vei", 1, 0],
+    ]
+    assert _vars('varH("@hvem").v(law[0])') == ["Eldre", "Familier"], "a rule can be for several groups"
+
+
+def test_the_notice_is_counted_only_where_both_days_are_known():
+    row = "{ act: 'law:2026-06-19-48', changed: num('2026-07-01') }"
+    assert _vars(f'[FV["@varseld"].v({row}), FV["@varsel"].v({row}), FV["@varseld"].v({{ ...{row}, byAdoption: true }}), FV["@varseld"].v({{ changed: 3 }}), FV["@varsel"].v({{ ...{row}, changed: 0 }})]') == [12, "1–14 dager før", None, None, "Samme dag eller etterpå"]
+
+
+def test_a_number_as_colour_has_as_many_in_each_level_and_none_is_its_own():
+    even = _vars("((l) => [l.L.length, [1, 2, 3, 4, 5, 6, 7, 8, 9].map((v) => l.L.indexOf(l.of(v)))])(fLevels({ val: (r) => r, unit: '' }, [1, 2, 3, 4, 5, 6, 7, 8, 9]))")
+    assert even[0] == 3 and [even[1].count(i) for i in range(3)] == [3, 3, 3]
+    zero = _vars("((l) => [l.L[0], l.of(0), l.of(null), l.L.length])(fLevels({ val: (r) => r, unit: '' }, [0, 0, 0, 1, 2, 3, 4]))")
+    assert zero == ["0", "0", None, 3]
+
+
+def test_the_dots_have_a_shape_for_each_colour():
+    assert _vars('new Set(FSHAPE.map((k) => shapeD(k, 7, 7, 5).replace(/[\\d.\\s-]/g, ""))).size') == 4
+
+
+def test_groups_that_overlap_are_never_a_whole():
+    code = FLATER["analyse-flater.js"]
+    assert "neg: !!cat?.many ||" in code, "no cake and no equal bars of groups a row can be in twice"
+    assert "En rad kan stå i flere grupper, så gruppene kan til sammen bli mer enn alt." in code
