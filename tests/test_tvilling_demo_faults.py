@@ -70,3 +70,13 @@ def test_the_search_is_one_press_away_on_a_phone():
     assert "onfocus: () => setTimeout(searchUp, 0)" in _read("tabell.js")
     css = _read("stil-meny.css")
     assert re.search(r"#top #topq \{\n  display: none;", css) and re.search(r"max-width: 760px\) \{\n  #top #topq \{\n    display: grid;", css)
+
+
+@pytest.mark.parametrize("q, found", [("tromso", ["Tromsø"]), ("4601", ["Bergen"]), ("bergen kommune", ["Bergen"]), ("aalesund", ["Ålesund"]),
+                                      ("barnehage i Tromsø", ["Tromsø"]), ("en time", []), ("Oslo", ["Oslo - Oslove"])])
+def test_the_portals_search_finds_a_kommune_by_number_and_without_norwegian_letters(q: str, found: list[str]):
+    code = (SRC.parents[1] / "portal" / "src" / "find.js").read_text("utf-8")
+    kommuner = [{"code": c, "name": n} for c, n in (("4601", "Bergen"), ("5501", "Tromsø"), ("1508", "Ålesund"), ("1121", "Time"), ("0301", "Oslo - Oslove"))]
+    got = _node(code[code.index("function kommunerFor("):code.index("async function allKommuner(")]
+                + f"console.log(JSON.stringify(kommunerFor({json.dumps(kommuner)}, {json.dumps(q)}).map((k) => k.name)));")
+    assert got == found
