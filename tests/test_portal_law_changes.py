@@ -181,3 +181,23 @@ def test_every_older_address_is_still_an_address():
     assert all(re.search(rf'"?{name}"?\s*:', routes) or f'"{name}"' in routes for name in ("horinger", "kommende-endringer", "changes", "changed-sections"))
     page = (SRC / "lawchanges.js").read_text("utf-8")
     assert "#horinger" in page and "Si din mening" in page
+
+
+# --- issue #1002: a law decision names the sections its act changes, and the days ---
+
+def test_a_law_decision_lists_the_sections_its_act_changes_and_from_when():
+    """storting-3: Lovvedtak 30 named no section and no day, though the build has §§ 7-3 and 9-5 from 1.1.2027 and § 8-50 from 1.4.2027."""
+    doc = {"document_id": "law:1997-02-28-19", "title": "Lov om folketrygd", "short_title": "Folketrygdloven", "act_id": "law:2026-12-21-93"}
+    sec = lambda n, i: part(id=f"p{i}", number=n, part="§ " + n, section_id=f"section:1997-02-28-19:paragraf-{i}", duty=None, duty_levels=[])
+    coming = [entry(**doc, date="2027-04-01", parts=[sec("8-50", 3)]), entry(**doc, date="2027-01-01", parts=[sec("7-3", 1), sec("9-5", 2)]), entry(**doc, date=None, parts=[sec("1-1", 4) | {"change": "repeal", "timing": "not_decided"}])]
+    changed = [{"document_id": "law:1997-02-28-19", "title": "Lov om folketrygd", "short_title": "Folketrygdloven", "section_id": f"section:1997-02-28-19:paragraf-{i}", "number": f"3-{i}", "act_id": "law:2026-12-21-93"} for i in [1, *range(20, 34)]]   # § 7-3 stands in both lists and is said once
+    node = render("actChanges", {"__args": [coming, changed]})
+    lines = [" ".join(text(li).split()) for li in find(node, "li")]
+    assert lines == ["Folketrygdloven: § 7-3 og § 9-5 endres fra 1.1.2027. Se hva som endres.", "Folketrygdloven: § 8-50 endres fra 1.4.2027. Se hva som endres.", "Folketrygdloven: § 1-1 oppheves. Datoen er ikke bestemt. Se hva som endres.",
+                     "Folketrygdloven: " + ", ".join(f"§ 3-{i}" for i in range(20, 31)) + " og § 3-31 og 2 til."]
+    hrefs = [a["attrs"]["href"] for a in find(node, "a")]
+    assert "#kommende-endringer/alle/law%3A1997-02-28-19/2027-01-01" in hrefs and "#section/section%3A1997-02-28-19%3Aparagraf-1" in hrefs and "#section/section%3A1997-02-28-19%3Aparagraf-20" in hrefs
+    assert "Lest fra Lovdatas noter under paragrafene." in text(node)
+    assert render("actChanges", {"__args": [[], []]}) is None   # an act with nothing in either list says nothing, not "ingen endringer"
+    page = (SRC / "storting.js").read_text("utf-8")
+    assert "actChanges((comingRows || []).filter(e => e.act_id === a.act_id), (changedRows || []).filter(r => r.act_id === a.act_id))" in page

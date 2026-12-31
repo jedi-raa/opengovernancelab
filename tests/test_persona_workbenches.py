@@ -1716,3 +1716,28 @@ def test_only_rows_with_ais_mark_that_the_program_lacks_are_offered_as_ais():
     kept = section_report("(() => {" + PAGE + f" return [workbench.aiRows({json.dumps([PLACE_16, by_words, unmarked, county])}, [], '3427'), workbench.aiRows({json.dumps([PLACE_16])}, {json.dumps([known])}, '3427')].map(r => r.map(d => d.section_id)); }})()")
     assert kept == [[PLACE_16["section_id"]], []]
     assert 'everyRowOf("/duties"), everyRowOf("/more-duties")' in PAGE and 'el("summary", {}, "Funnet av KI ("' in PAGE and "aiSaid(d) + \"» \" : null, d.mark)" in PAGE
+# --- issue #1002: a bill before Stortinget that names the law is told of, and never as being about the section ---
+
+PENDING = {"title": "Endringer i prøveloven (tidsfrister)", "reference": "Prop. 35 L (2026–2027)", "url": "https://www.stortinget.no/sak/1", "step": "Komitebehandling", "read": "2026-12-27T04:00:00Z"}
+
+
+@needs_node
+def test_a_bill_that_names_the_law_is_told_of_and_the_note_says_it_may_not_be_about_the_section():
+    told, note = background("[n.pending.map(f => [f.text, f.refs[0].url, f.refs[0].date]), note()]", [act(1)], bills=[PENDING])
+    assert told == [["Til behandling i Stortinget: «Endringer i prøveloven (tidsfrister)» (Prop. 35 L (2026–2027)). Stortinget oppgir trinnet «Komitebehandling». Et program har funnet at saken nevner loven. "
+                     "Det er ikke validert. Vi vet ikke om forslaget gjelder denne paragrafen.", "https://www.stortinget.no/sak/1", "Lest 27.12.2026"]]
+    at = next(i for i, line in enumerate(note) if "Til behandling i Stortinget: «Endringer i prøveloven" in line)
+    assert note.index("2. HVA HAR ENDRET PARAGRAFEN?") < at < note.index("3. HVA HENGER SAMMEN MED PARAGRAFEN?")
+    assert any("Om lovforslaget i Stortinget gjelder denne paragrafen." in line for line in note) and not any("Om det ligger et forslag om paragrafen i Stortinget nå." in line for line in note)
+
+
+@needs_node
+@pytest.mark.parametrize("more", [{"bills": []}, {"bills": None}, {}])
+def test_a_law_no_bill_names_keeps_the_sentence_that_the_data_does_not_say(more):
+    pending, note = background("[n.pending, note()]", [act(1)], **more)
+    assert pending == [] and any("Om det ligger et forslag om paragrafen i Stortinget nå." in line for line in note) and not any("Til behandling i Stortinget" in line for line in note)
+
+
+def test_the_workbench_reads_the_bills_before_stortinget_that_name_the_law_without_the_members_names():
+    code = (ROOT / "site" / "portal" / "src" / "workbench_storting.js").read_text("utf-8")
+    assert 'api("/pending-bills").catch(notThere)' in code and 'b.state === "in_storting" && b.laws.some(l => l.document_id === d.id)' in code and "title: lawChanges.matter(b.title)" in code
