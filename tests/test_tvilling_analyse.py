@@ -157,6 +157,13 @@ def test_more_places_for_the_old_are_the_share_of_today_times_how_many_more_ther
     assert _kommune('(kMeas(), [m.plass["1100"]["2040"], m.d80["1100"]["2040"], m.d18["1100"]["2040"], m.dwork["1100"]["2040"], m.plass["1100"]["2026"]])') == [5, 100, -25, -10, 0]
 
 
+def test_places_and_help_at_home_are_said_to_be_our_own_sum_and_no_projection():
+    code = CODE["analyse-kommune.js"]
+    start = code.index('["plass", "fig-sykehjem"')
+    said = re.search(r'note: "([^\n]*?), src:', code[start:]).group(1)
+    assert said.startswith("Regnet ut av siden: ") and "Det er ikke en prognose." in said
+
+
 def test_the_change_since_the_first_year_is_the_last_minus_the_first():
     assert _kommune('(kMeas(), kYears(), [m["siden-free_reserve"]["1105"], measOf("siden-free_reserve").unit, measOf("siden-free_reserve").name])') == [{"2025": 2}, "prosentpoeng", "Endring i sparepenger fra 2021 til 2025"]
 
