@@ -221,3 +221,9 @@ def test_hours_on_forenkle_are_named_by_the_form():
     assert '/^Skjemaet «(.+)» tar /' in CODE["analyse-flater.js"]
     made = (SRC.parents[2] / "core/publish/ogl_publish/simplification.py").read_text("utf-8")
     assert "Skjemaet «{" in made and "» tar {" in made  # the words the page takes the name from
+
+
+def test_one_year_ahead_does_not_open_as_one_column():
+    """Lovendringer opens on what is ahead. Live on 31 December that was one column for 2027 with 100 per cent of all."""
+    assert re.search(r'one = x0\?\.as === "year" && new Set\(vis\.map\(x0\.val\)', CODE["analyse-flater.js"])
+    assert "S.x : one ? one.id :" in CODE["analyse-flater.js"]

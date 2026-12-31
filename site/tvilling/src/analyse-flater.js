@@ -322,20 +322,23 @@ function fHues(by) {
 }
 /* What is on the axes now, and the rows put together. It is worked out once for each selection. */
 function fNow() {
-  const k = [A.id, S.y, S.x, S.by, S.fig, S.t, S.from].join("|");
+  const k = [A.id, S.y, S.x, S.by, S.fig, S.t, S.from, S.to].join("|");
   if (fNow.vis === vis && fNow.k === k && fNow.sel === sel) return fNow.n;
   const { F, Y: YL, X: XL } = fAxes(),
     t0 = F.try[0],
     y = YL.find((c) => c.id === S.y) || YL.find((c) => c.id === t0[1]) || YL[0],
     nums = YL.filter((c) => c.how !== "n" && c.h !== y.h),
     xs = [...XL.map((c) => c.id), ...(y.how === "n" ? [] : ["rad", ...nums.map((c) => c.id)])],
-    xid = xs.includes(S.x) ? S.x : xs.includes(t0[2]) ? t0[2] : xs[0],
+    x0 = XL.find((c) => c.id === t0[2]),
+    // Lovendringer opens on what is ahead. When that is one year only, years as the axis would say nothing, so the rows are divided by something else.
+    one = x0?.as === "year" && new Set(vis.map(x0.val).filter((v) => v != null)).size < 2 && XL.find((c) => !c.as),
+    xid = xs.includes(S.x) ? S.x : one ? one.id : xs.includes(t0[2]) ? t0[2] : xs[0],
     cat = XL.find((c) => c.id === xid),
     xm = cat ? null : nums.find((c) => c.id === xid),
     x = cat ? (cat.as === "year" ? "tid" : cat.as === "month" ? "maned" : "cat") : xm ? "tall" : "rad",
     byL = x === "tall" ? [] : F.by.map((h) => XL.find((c) => c.h === h && !c.as)).filter((c) => c && c !== cat),
     canBy = y.how !== "med" && x !== "rad",
-    by = canBy ? byL.find((c) => c.id === (S.y ? S.by : t0[3]?.by)) || null : null,
+    by = canBy ? byL.find((c) => (S.y ? c.id === S.by : c.id === t0[3]?.by && vis.some((r) => c.val(r) != null))) || null : null,
     R = vis,
     hi = [...new Set([sel, ...R.filter((r) => checked.has(r.id))])].filter((r) => r && R.includes(r)).slice(0, 8),
     n = { fl: 1, F, YL, XL, nums, ym: y, xm, x, cat, by, byL: canBy ? byL : [], R, hi, y: iso(S.t).slice(0, 4), all: A.rows.length, own: null };
@@ -385,6 +388,8 @@ function fGroups(n) {
 const fv = (v, c) => (v == null ? "ikke tall" : nf(v, c.how === "n" || Math.abs(v) >= 100 ? 0 : v % 1 ? (Math.abs(v) < 1 ? 2 : 1) : 0) + (c.unit === "%" ? " %" : c.unit ? " " + c.unit : "")),
   fU = (c) => c.name + (c.unit ? " (" + c.unit + ")" : ""),
   fCount = (k, F) => nf(k) + " " + asShown(k === 1 ? F.one : F.many),
+  /* The last day in the figure. What is ahead is shown whole, before the time runs. */
+  fEnd = () => (ahead() ? S.to : S.t),
   /* What the surface is narrowed to at left, in words */
   fKinds = () => (S.kinds.size && S.kinds.size < A.kinds.length ? [...S.kinds].sort((a, b) => a - b).map((i) => A.kinds[i][0]) : []),
   fTitle = (n) =>
@@ -396,7 +401,7 @@ const fv = (v, c) => (v == null ? "ikke tall" : nf(v, c.how === "n" || Math.abs(
   fSub = (n) =>
     (n.R.length < n.all ? nf(n.R.length) + " av " + fCount(n.all, n.F) : fCount(n.all, n.F)) +
     (fKinds().length ? ". Valgt: " + listW(fKinds().map(asShown).map(lower1)) : "") +
-    (n.F.time ? ". Fra " + say(S.from) + " til " + say(S.t) : "") +
+    (n.F.time ? ". Fra " + say(S.from) + " til " + say(fEnd()) : "") +
     ".",
   fWords2 = (n) =>
     [
@@ -541,7 +546,7 @@ function fCare(n) {
   if (out2) L.push(nf(out2) + " av " + fCount(n.R.length, n.F) + " er ikke med i figuren, fordi det ikke står noe om dette for dem.");
   if (n.F.time && n.x === "tid") {
     const a = S.from,
-      b = S.t;
+      b = fEnd();
     if (iso(a).slice(5) !== "01-01" || iso(b).slice(5) !== "12-31") L.push("Perioden går fra " + say(a) + " til " + say(b) + ". Det første og det siste året kan derfor være ufullstendig.");
   }
   if (n.x === "tid" && /sist endret/i.test(n.cat.h)) L.push("Hver er med én gang, i det siste året den ble endret. Figuren viser altså ikke alle endringene.");
