@@ -396,7 +396,7 @@ const THUMB = {
     t.setAttribute("aria-hidden", "true");
     t.innerHTML =
       THUMB[k] ||
-      (k === "desk" || k === "easy"
+      (k === "desk" || k === "easy" || k === "nasjon"
         ? '<g fill="var(--accent)"><rect x="8" y="8" width="20" height="11" rx="2"/><rect x="32" y="8" width="20" height="11" rx="2" opacity=".55"/><rect x="8" y="22" width="20" height="11" rx="2" opacity=".55"/><rect x="32" y="22" width="20" height="11" rx="2" opacity=".3"/></g>'
         : THUMB.groups);
     return t;

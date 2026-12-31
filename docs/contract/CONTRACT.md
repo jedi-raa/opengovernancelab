@@ -697,6 +697,14 @@ One line per table, route or export, so that pull requests that add one touch di
     The export adds to `oil.json` the state's income from petroleum (`money`) and to `lag-ref.json` the forecast for oil and gas, both from the build.
     Without a pack, or with one that lacks something, the export goes on and `om.json` names what is missing.
     Such a file is not made empty or filled with a guess.
+  - `landet.json` is the surface «Landet»: how it goes with the country, from `perspectives` in `data/pyramid.json`.
+    `p` has the three ways to see the country, each with AI's `brief` and its mark, or null when the brief no longer fits the figures.
+    `t` has the themes (`p`, `name`, `gap`), and `f` the figures: `t` (the theme's place), `name`, `unit`, `d` (decimals), `note`, `y` (year to figure, in the unit shown),
+    `ahead` (the years SSB projects), `sum` (1 when this project added or divided SSB's figures), `table` and `url`.
+    `laws` is `[theme, number of the law, section, section number, its words]`. AI chose the laws.
+    The page (`landet.js`) counts which way each figure went over one year, five years or all of them; under two per cent is called unchanged.
+    Which way is the better one is AI's choice and stands in `LANDF`, 0 where people would disagree. A figure in kroner or øre of the day is always 0. Each figure says in words which way is better and why, and the sentence that counts them says that AI chose.
+    A build without the figures has no such file; `om.json` names it as missing and the tab is not there.
   - `forenkling.json` is the workbench "Forenkle": `lanes`, `guards`,
     `signs` (`[name, lane, what, for, against, [read, both yes, both no, split, remade]]`),
     `rows` and `proposals`, made from `data/simplification.json`.
@@ -920,6 +928,7 @@ What a build and an exported file may hold about people, readers and protected t
 | `table checklist_point` | `owner_name` | the public body that owns a checklist point: DiBK, KOSTRA or a kommune |
 | `data/building_checklists.json` | `owner_name` | the public body that owns a checklist point: DiBK, KOSTRA or a kommune |
 | `tvilling/data.json` | `names` | groups of services that a kommune spends money on |
+| `tvilling/landet.json` | `name` | a figure about the whole country, a theme, or one of the three ways to see it |
 | `tvilling/lag-kabel.json` | `name` | a power link between Norway and another country |
 | `tvilling/lag-ref.json` | `name` | a series of figures, such as the electricity made each year |
 | `tvilling/life.json` | `birth` | how many people in the whole country, by SSB, or SSB's own names for the kinds of household |

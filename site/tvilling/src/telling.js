@@ -2,7 +2,7 @@
    The same counter as the portal's (portal/src/counter.js has the rules, netlify/lib/teller.mjs what is kept). Only the name of the surface is sent.
    No kommune: here it is the one the reader has chosen, and that stays in the browser. Nor which ministry, improvement or selection it is. */
 const SURFACE_NAMES = [
-    "tvillingen", "borgerreisen", "lover", "lovendringer", "stortinget", "feil", "forenkling", "forbedring", "forbedring-sak", "prototyper", "lovlab",
+    "tvillingen", "landet", "borgerreisen", "lover", "lovendringer", "stortinget", "feil", "forenkling", "forbedring", "forbedring-sak", "prototyper", "lovlab",
     "tjenester", "skjemaer", "losninger", "forvaltningen", "departement", "administrasjon", "kommune", "krav", "min", "utvalg", "simnorge",
   ],
   countedAs = (id) =>

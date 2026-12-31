@@ -65,8 +65,8 @@ PLACES: dict[tuple[str, str], tuple[str, ...]] = {
     ("pyramid.json", "/budget/receivers_by"): NOT_COPIED,
     ("pyramid.json", "/groups"): NOT_COPIED,
     ("pyramid.json", "/nodes[]"): ("data.json docs",),
-    ("pyramid.json", "/perspectives"): NOT_COPIED,
-    ("pyramid.json", "/perspectives/list[]/brief"): NOT_COPIED,
+    ("pyramid.json", "/perspectives"): ("landet.json laws",),  # which laws carry a theme
+    ("pyramid.json", "/perspectives/list[]/brief"): ("landet.json p.brief",),
     ("rule_faults.json", "[]"): ("six.json feil", "win.json feil"),
     ("rule_faults.json", "[]/harm"): ("win.json feil",),
     ("section_services.json", "/services/*"): ("kom.json cost",),
