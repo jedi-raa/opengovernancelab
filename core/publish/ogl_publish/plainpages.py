@@ -109,6 +109,7 @@ SOURCE_PAGES = [
     ("domstol", "Høyesterett", "https://www.domstol.no/no/hoyesterett/avgjorelser/"),
     ("klimaservicesenter", "Norsk klimaservicesenter", "https://klimaservicesenter.no/kss/klimaprofiler/kommunevise-klimaprofiler"),
     ("nve-ssb-naturfare", "NVE og SSB, naturfare", "https://www.varsom.no/flom-og-jordskred/varsling/"),
+    ("vann-og-nett", "Helsedirektoratet og Nkom, vann og nett", "https://nkom.no/statistikk/nedlasting-av-datasett"),
     ("dsb-kommuneundersokelsen", "DSB, Kommuneundersøkelsen", "https://www.dsb.no/ros-og-beredskap/kommuner/kommuneundersokelsen/"),
     ("norskpetroleum", "Norskpetroleum.no", "https://www.norskpetroleum.no/"),
     ("nve-kraftmarkedsanalyse", "NVE, langsiktig kraftmarkedsanalyse", "https://www.nve.no/energi/analyser-og-statistikk/langsiktig-kraftmarkedsanalyse/"),
@@ -774,6 +775,18 @@ def _hazard(pages: _Pages, here: str, outlook: list[dict[str, Any]], name: str) 
             p(f"Dette sier loven og NVE om det. KI har valgt ut setningene {DRAFT}."), ul(told(t) for m in asked for t in m["ties"])]
 
 
+def _supply(pages: _Pages, here: str, outlook: list[dict[str, Any]], name: str) -> list[str]:
+    """How drinking water, mobile networks and broadband reach the residents (issue #636). Coverage says nothing of a power cut."""
+    asked = [m for m in outlook if m["topic"] == "supply"]
+    if not asked:
+        return []
+    said = lambda f: escape(f["mark"].rstrip(".")) if f["value"] is None else f"<strong>{number(f['value'])} prosent</strong>"  # noqa: E731
+    told = lambda t: f"{pages.section(here, t['section_id'], _basis_name(t))} sier: «{escape(t['quote'])}»" if t["kind"] == "law" else f"{a(t['url'], 'Nkom')} skriver: «{escape(t['quote'])}»"  # noqa: E731
+    return ["<h2>Vann, mobil og internett</h2>", p(f"Hvordan drikkevannet og nettet når fram i {escape(name)}. Tallene om vann bygger på det vannverkene har meldt inn. Tallene om dekning er regnet ut, og de sier ikke om nettet virker når strømmen går."),
+            ul(f"{a(m['page'], m['label'])} ({escape(m['figures'][-1]['period'])}, {escape(m['publisher'])}): {said(m['figures'][-1])}" + (f". {escape(m['note'])}" if m["note"] else "") for m in asked),
+            p(f"Dette sier forskriften og Nkom om det. KI har valgt ut setningene {DRAFT}."), ul(told(t) for m in asked for t in m["ties"])]
+
+
 def _climate(pages: _Pages, here: str, outlook: list[dict[str, Any]], name: str) -> list[str]:
     """The climate the kommune is to plan for, as Norsk klimaservicesenter computes it for high emissions (issue #636)."""
     asked = [m for m in outlook if m["topic"] == "climate"]
@@ -951,6 +964,7 @@ def _kommuner(pages: _Pages, areas: list[dict[str, Any]], figures: dict[str, lis
             *(_economy_and_residents(pages, whole, names[code]) if whole else []),
             *_preparedness(pages, here, whole.get("outlook") or [], names[code]),
             *_hazard(pages, here, whole.get("outlook") or [], names[code]),
+            *_supply(pages, here, whole.get("outlook") or [], names[code]),
             *_climate(pages, here, whole.get("outlook") or [], names[code]),
             *_health(whole.get("outlook") or [], names[code]),
             *_local(pages, here, code, names[code]),
