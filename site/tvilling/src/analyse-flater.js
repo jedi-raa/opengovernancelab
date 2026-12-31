@@ -341,8 +341,9 @@ function fNow() {
     by = canBy ? byL.find((c) => (S.y ? c.id === S.by : c.id === t0[3]?.by && vis.some((r) => c.val(r) != null))) || null : null,
     R = vis,
     hi = [...new Set([sel, ...R.filter((r) => checked.has(r.id))])].filter((r) => r && R.includes(r)).slice(0, 8),
-    n = { fl: 1, F, YL, XL, nums, ym: y, xm, x, cat, by, byL: canBy ? byL : [], R, hi, y: iso(S.t).slice(0, 4), all: A.rows.length, own: null };
+    n = { fl: 1, pick: null, F, YL, XL, nums, ym: y, xm, x, cat, by, byL: canBy ? byL : [], R, hi, y: iso(S.t).slice(0, 4), all: A.rows.length, own: null };
   n.has = R.filter((r) => y.val(r) != null && (!cat || cat.val(r) != null) && (!xm || xm.val(r) != null));
+  n.pick = sel && n.has.includes(sel) ? sel : null;
   if (by) n.hue = fHues(by);
   if (cat) n.G = fGroups(n);
   n.sum = y.how === "med" ? null : add(n.has.map(y.val));
@@ -402,6 +403,7 @@ const fv = (v, c) => (v == null ? "ikke tall" : nf(v, c.how === "n" || Math.abs(
     (n.R.length < n.all ? nf(n.R.length) + " av " + fCount(n.all, n.F) : fCount(n.all, n.F)) +
     (fKinds().length ? ". Valgt: " + listW(fKinds().map(asShown).map(lower1)) : "") +
     (n.F.time ? ". Fra " + say(S.from) + " til " + say(fEnd()) : "") +
+    (n.pick ? ". Uthevet: " + rowN(n.pick) + (n.cat && n.x !== "tall" && n.ym.how !== "med" ? ", som er én av dem i «" + ((g2) => (g2?.old ? "Før " + g2.old : (g2?.name ?? "")))(n.G.find((g2) => g2.R.includes(n.pick))) + "»" : "") : sel && n.R.includes(sel) ? ". " + rowN(sel) + " har ikke tall her" : "") +
     ".",
   fWords2 = (n) =>
     [

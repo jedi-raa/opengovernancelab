@@ -249,3 +249,28 @@ const at = (nav, id) => ((A = { id }), anaIn(nav));
 console.log(JSON.stringify([at("Lovverk", "lover"), at("Lovverk", "lovlab"), at("Lovverk", "forbedring"), at("Kommune", "krav"), at("Borgerreisen", "borgerreisen"), at("SIM Norge", "simnorge")]));""")
     assert done.returncode == 0, done.stderr[-500:]
     assert json.loads(done.stdout) == [["lover", "forenkling", "feil"], ["lover", "forenkling", "feil"], ["lover", "forenkling", "feil", "forbedring"], ["kommune", "krav"], ["borgerreisen"], []]
+
+
+def test_what_is_pressed_in_the_table_is_shown_in_every_figure():
+    """The owner on 31 December: a press on a row in the table shall make its mark in the figure stand out."""
+    detail = CODE["pyramide.js"][CODE["pyramide.js"].index("function detail() {") :][:300]
+    assert "requestAnimationFrame(anaDraw)" in detail, "the figure was drawn anew only when the selection of rows changed"
+    figs = FLATER["analyse-flater-figur.js"]
+    parts = re.split(r"^  (\w+)\(n[^)]*\) \{$", figs[figs.index("const FDRAW = {") :], flags=re.M)
+    drawn = dict(zip(parts[1::2], parts[2::2]))
+    assert set(drawn) == {"stolpef", "soyler", "linjef", "kakef", "rute", "prikkf", "punktf", "rangf", "spredt"}
+    assert not [k for k, code in drawn.items() if not re.search(r"n\.pick|fPale\(n|fOn\(n", code)]
+    assert "own = pick || home" in CODE["analyse.js"], "on Kommune the pressed one is the one the figure and the words are about"
+    assert "figsFor({ ...q, one: !!home })[0]" in CODE["analyse.js"], "and a press does not give another figure"
+
+
+def test_the_pressed_row_marks_its_group_and_its_part():
+    figs = FLATER["analyse-flater-figur.js"]
+    code = figs[figs.index("  fOn = (n, g2)") : figs.index("  fOpen = (r)")].rstrip().rstrip(",")
+    done = run_node("""
+const asShown = (x) => x;
+const """ + code + """;
+const a = { t: "Lov" }, b = { t: "Sjelden" }, g1 = { R: [a] }, g2 = { R: [b] }, by = { val: (r) => r.t }, hue = { col: new Map([["Lov", "law"], ["Forskrift", "reg"]]) };
+console.log(JSON.stringify([fPale({ pick: null }, g1), fPale({ pick: a }, g1), fPale({ pick: a }, g2), fPale({ pick: a, by, hue }, g1, "Lov"), fPale({ pick: a, by, hue }, g1, "Forskrift"), fPale({ pick: b, by, hue }, g2, "Andre")]));""")
+    assert done.returncode == 0, done.stderr[-500:]
+    assert json.loads(done.stdout) == ["", " pk", " pale", " pk", " pale", " pk"]

@@ -211,6 +211,58 @@
 .anv .br.pale {
   fill-opacity: 0.45;
 }
+.anv .bp.pale,
+.anv .sl.pale {
+  fill-opacity: 0.45;
+}
+/* What is pressed: a ring round a point, a line round a bar or a box */
+.anv circle.pk {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.anv :is(.br, .bp, .bx, .sl).pk {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.anv line.pk {
+  stroke-width: 3;
+}
+.anv .gd {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+  opacity: 0.6;
+}
+.anv.pop circle.pk {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pkr 0.7s ease-out;
+}
+.anv.pop :is(.br, .bp, .bx, .sl, line).pk {
+  animation: pkb 0.7s ease-out;
+}
+.anv.pop .still .pk {
+  animation: none;
+}
+@keyframes pkr {
+  from {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(0.85);
+    opacity: 1;
+  }
+}
+@keyframes pkb {
+  0%,
+  50% {
+    fill-opacity: 0.35;
+    stroke-width: 6;
+  }
+}
 .anv .wh {
   fill: none;
   stroke: var(--ink);
@@ -389,6 +441,9 @@
 @media (prefers-reduced-motion: reduce) {
   .anv .pt {
     transition: none;
+  }
+  .anv.pop .pk.pk {
+    animation: none;
   }
 }
 /* On paper there is only the report */
