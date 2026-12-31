@@ -235,6 +235,7 @@ const SOURCE_PAGES = [
   ["domstol", "Høyesterett", "https://www.domstol.no/no/hoyesterett/avgjorelser/"],
   ["klimaservicesenter", "Norsk klimaservicesenter", "https://klimaservicesenter.no/kss/klimaprofiler/kommunevise-klimaprofiler"],
   ["nve-ssb-naturfare", "NVE og SSB, naturfare", "https://www.varsom.no/flom-og-jordskred/varsling/"],
+  ["nve-dsb-hendelser", "NVE og DSB, skred og oppdrag for brannvesenet", "https://brannstatistikk.no/search"],
   ["vann-og-nett", "Helsedirektoratet og Nkom, vann og nett", "https://nkom.no/statistikk/nedlasting-av-datasett"],
   ["dsb-kommuneundersokelsen", "DSB, Kommuneundersøkelsen", "https://www.dsb.no/ros-og-beredskap/kommuner/kommuneundersokelsen/"],
   ["norskpetroleum", "Norskpetroleum.no", "https://www.norskpetroleum.no/"],
