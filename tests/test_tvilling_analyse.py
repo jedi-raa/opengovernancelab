@@ -368,6 +368,31 @@ def test_what_is_worked_out_from_several_sources():
     assert _vars('varH("@hvem").v(law[0])') == ["Eldre", "Familier"], "a rule can be for several groups"
 
 
+def test_every_measure_of_what_ai_or_a_program_found_is_marked_as_that():
+    """AGENTS.md, rule 4. The list is written out, so that a mark taken off is seen; a new measure of the same finds is caught by what it reads and says."""
+    marked = {"@plikt", "@feil", "@enkel", "@rydd", "@perplikt", "@feilper", "@depenkel"}
+    assert set(_vars("Object.keys(FV).filter((h) => FV[h].ki)")) == marked
+    reads = r"/\.duty|\.err\b|\.easy|faults|plikt|\"(feil|forenkling)\"/i.test(String(FV[h].v)) || /\bKI\b|Ikke validert/.test(FV[h].tip || '')"
+    assert set(_vars(f"Object.keys(FV).filter((h) => {reads})")) == marked
+
+
+def test_a_figure_with_one_of_them_says_so_whichever_part_it_is():
+    marks = _vars("""((plain) => Object.keys(FV).filter((h) => FV[h].ki).flatMap((h) => [0, 1, 2, 3, 4].map((at) => fAi(Object.assign([plain, null, plain, null, null], { [at]: varH(h) })))))(varH("@alder"))""")
+    assert len(marks) == 35 and all(marks)
+    assert _vars('[fAi([varH("@alder"), null, varH("@eu")]), fAi([{ h: "Mulige plikter for kommuner" }])]') == [False, True]
+    code = FLATER["analyse-flater.js"]
+    assert '!A.mark && fAi([n.ym, n.xm, n.cat, fHueW(n), n.sz]) ? el("p", { class: "soft" }, "Et program og KI har funnet pliktene, feilene og forenklingene. Ikke validert.")' in code
+    axes = code[code.index("function fAxes("):code.index("/* The colours of the parts.")]
+    assert axes.count("ki: c.ki") == 3, "the y-axis, the x-axis and a number as colour all carry the mark on"
+
+
+def test_no_axis_is_named_by_a_question_or_by_what_it_does():
+    """The name is put into the title of the figure, «Antall mulige feil etter ...»."""
+    code = FLATER["analyse-flater.js"]
+    named = re.findall(r'\["[^"]+", "[^"]*", "([^"]+)"[\],]', code)
+    assert len(named) > 30 and not [name for name in named + _vars("Object.values(FV).map((d) => d.name)") if re.search(r"\?$|^(Har|Henter|Endres|Er) ", name)]
+
+
 def test_the_notice_is_counted_only_where_both_days_are_known():
     row = "{ act: 'law:2026-06-19-48', changed: num('2026-07-01') }"
     assert _vars(f'[FV["@varseld"].v({row}), FV["@varsel"].v({row}), FV["@varseld"].v({{ ...{row}, byAdoption: true }}), FV["@varseld"].v({{ changed: 3 }}), FV["@varsel"].v({{ ...{row}, changed: 0 }})]') == [12, "1–14 dager før", None, None, "Samme dag eller etterpå"]

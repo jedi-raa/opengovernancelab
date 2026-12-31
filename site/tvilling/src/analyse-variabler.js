@@ -131,7 +131,7 @@ const FAGE = ["Siste år", "1–5 år siden", "5–10 år siden", "Mer enn 10 å
       tip: "Bare tjenester kommunen gir. Vi har lett på kommunenes nettsider. Skjemaer bak innlogging finner vi ikke.",
     },
     "@klage": { name: "Hvor man klager", v: (r) => (r.ro ? (fColV("Klage til", r) === "Vet ikke" ? "Ikke funnet" : "Funnet") : null), tip: "Om vi har funnet hvem man klager til i reglene bak tjenesten." },
-    "@nyttar": { name: "Endres 1. januar", v: (r) => (noV(fColV("Endres 1. januar", r)) ? "Nei" : "Ja"), tip: "Om en av reglene bak tjenesten endres 1. januar." },
+    "@nyttar": { name: "Endring 1. januar", v: (r) => (noV(fColV("Endres 1. januar", r)) ? "Nei" : "Ja"), tip: "Om en av reglene bak tjenesten endres 1. januar." },
     /* Forms */
     "@tid": {
       name: "Tid per skjema",
@@ -140,7 +140,7 @@ const FAGE = ["Siste år", "1–5 år siden", "5–10 år siden", "Mer enn 10 å
     },
     "@antall": { name: "Hvor ofte det sendes inn", L: ["Under 100 i året", "100–999 i året", "1 000–9 999 i året", "10 000 eller flere i året"], v: (r) => (r.subs == null ? null : fClass(+r.subs, [99, 999, 9999], FV["@antall"].L)) },
     "@godkjent": { name: "Hvor lenge siden skjemaet ble godkjent", L: ["Under 2 år", "2–5 år", "Mer enn 5 år"], v: (r) => (r.changed == null ? null : fClass((TODAY - r.changed) / FYEAR, [2, 5], FV["@godkjent"].L)) },
-    "@gjenbruk": { name: "Henter opplysninger staten har fra før", v: (r) => (+r.re ? "Ja" : "Ingen oppgitt"), tip: "Om skjemaet bruker opplysninger på nytt fra et register, slik Oppgaveregisteret oppgir det." },
+    "@gjenbruk": { name: "Gjenbruk av opplysninger staten har", v: (r) => (+r.re ? "Ja" : "Ingen oppgitt"), tip: "Om skjemaet bruker opplysninger på nytt fra et register, slik Oppgaveregisteret oppgir det." },
     /* Ministries */
     "@retning": {
       name: "Hvor budsjettet går",
@@ -209,6 +209,8 @@ function varH(h) {
   }
   return C.get(h);
 }
+/* Whether something in a figure counts what AI or a program has found, so that the figure must say so */
+const fAi = (L) => L.some((c) => c?.ki || /^Mulige|KI$/.test(c?.h || ""));
 /* What has come from the server so far. What builds on it is worked out anew when more is there. */
 const fReady = () => [!!ORG, !!KOM, fHas("feil"), fHas("forenkling")].join();
 /* The list of simplifications is fetched when somebody opens an analysis that can use it */
