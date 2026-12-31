@@ -255,10 +255,9 @@ const pageOf = p => p.page || sourcePage(p.source);   // a view can name the pag
 // "tabell 12367, 12364" in SSB's own line: each number opens its table in Statistikkbanken.
 const withTables = text => /^Kilde: Statistisk sentralbyrå/.test(text) ? text.split(/\b(\d{5})\b/).map((part, i) => i % 2 ? outside("https://www.ssb.no/statbank/table/" + part, part) : part) : [text];
 // The day SSB's figures were read (issue #547). A build can use figures from an earlier day when SSB does not answer, so it is always said.
-const figuresRead = provenance => {
-  const days = [...new Set(provenance.filter(p => p.source === "ssb-kostra" && p.retrieved_at).map(p => p.retrieved_at.slice(0, 10)))].sort().map(day);
-  return days.length ? "Tall hentet fra SSB " + days.join(" og ") + "." : null;
-};
+// `ssbDays` is the day or days alone, in words ("30.12.2026"), and empty when the answer does not say: the workbench puts it beside each figure (issue #1012).
+const ssbDays = provenance => [...new Set((provenance || []).filter(p => p.source === "ssb-kostra" && p.retrieved_at).map(p => p.retrieved_at.slice(0, 10)))].sort().map(day).join(" og ");
+const figuresRead = provenance => ssbDays(provenance) ? "Tall hentet fra SSB " + ssbDays(provenance) + "." : null;
 // The sources of the view, under its heading, each with the way to it. The footer has them again with their licences.
 function openableSources(provenance) {
   const pages = [...new Map(provenance.map(pageOf).filter(Boolean).map(page => [page[1] + page[2], page])).values()];

@@ -715,15 +715,15 @@ def care_lines() -> list[dict]:
             for net, first, last in [(14831, 3389, 12455), (86535, 19772, 72669), (78659, 17973, 66055)]]
 
 
-def kommune_texts(area: dict, lines: list[dict], name: str = "Tynset", *, omit_same: bool = False) -> list[str]:
+def kommune_texts(area: dict, lines: list[dict], name: str = "Tynset", *, omit_same: bool = False, read: str = "") -> list[str]:
     """The two texts as copied from the workbench, with the same area selected."""
     meeting = (ROOT / "site/portal/src/workbench_case.js").read_text("utf-8")
-    node = render("((area, lines, name, out) => {" + PAGE + meeting + """
-      const m = { name, title: area.label, areas: [area], options: [], steps: [], figures: workbench.figuresOf(area, lines, name) };
+    node = render("((area, lines, name, out, read) => {" + PAGE + meeting + """
+      const m = { name, title: area.label, areas: [area], options: [], steps: [], figures: workbench.figuresOf(area, lines, name, read) };
       const paper = { area: area.id, title: "", when: "", out, ideas: [], same: {}, own: { title: "" } };
       const check = { ...caseCheck.empty(), area: area.id };
       return [workbench.textOf(m, paper, "2026-12-27"), caseCheck.textOf(m, check, "2026-12-27")].map(workbench.plainOf);
-    })""", {"__args": [area, lines, name, ["same"] if omit_same else []]})
+    })""", {"__args": [area, lines, name, ["same"] if omit_same else [], read]})
     assert len(node["children"]) == 2
     return node["children"]
 
@@ -1634,3 +1634,49 @@ def test_only_changes_that_began_to_apply_in_the_last_twelve_months_are_listed()
     other_role = noted("2026-06-19-60", "Endret ved lov 19 juni 2026 nr. 60 (i kraft 1 juli 2026).", role="commencement")
     assert last_year({1: [ahead], 2: [open_day], 3: [before], 4: [other_role]}, then="year") == []
     assert "D.lastYearOf(listed" in (ROOT / "site/portal/src/workbench_duties.js").read_text("utf-8")
+# --- issue #1012: the amounts the source gives, and the day SSB's figures were fetched -------------------------------------------
+
+PLAN_FACT = {"id": "o-inndekning", "from": "source", "publisher": "Prøve kommune", "title": "Budsjett og økonomiplan", "url": "https://example.no/plan", "read_on": "2026-12-25",
+             "statement": "Forslaget setter av penger til det i 2028, mer i 2029 og mest i 2030.", "passages": ["Økonomiplan 2027 2028 2029 2030", "Dekning av tidl. års meirforbruk 21 109 0 15 000 30 000 41 400"]}
+SSB_FACT = {"id": "key:free_reserve:2025", "from": "build", "publisher": "SSB", "title": "Tabell 12143", "url": "https://www.ssb.no/statbank/table/12143", "read_on": None,
+            "statement": "Disposisjonsfond i 2025: 0,5 prosent av brutto driftsinntekter.", "passages": []}
+
+
+def case_text(read: str | None) -> str:
+    """The copied text of a case from a brief, with one fact from the kommune's own plan and one figure of SSB's."""
+    node = render("((facts, read) => {" + PAGE + """
+      const why = { kind: "analyse", text: "Prøveanalyse.", facts: facts.map(f => f.id) };
+      const m = { name: "Prøve", title: "Hvordan skal dere sikre inndekningen?", decision: true, when: "", why, options: [], facts, areas: [], figures: null, duties: null, lawSource: {}, read };
+      return workbench.plainOf(workbench.textOf(m, { v: 1, title: "", when: "", area: "", ai: true, out: [], ideas: [], duties: [], same: { gives: "", costs: "" }, own: { title: "", gives: "", costs: "" }, choice: "", why: "" }, "2026-12-27"));
+    })""", {"__args": [[PLAN_FACT, SSB_FACT], read]})
+    return text(node) if isinstance(node, dict) else node
+
+
+@needs_node
+def test_a_fact_of_the_brief_has_the_sources_own_words_with_the_amounts():
+    """Ørsta on 27 Dec 2026: the case retold the plan without one amount, though the brief held the line with them."""
+    said = case_text(None)
+    assert "mest i 2030. Kilden sier: «Økonomiplan 2027 2028 2029 2030» «Dekning av tidl. års meirforbruk 21 109 0 15 000 30 000 41 400»" in said
+    assert "0,5 prosent av brutto driftsinntekter. Kilden sier" not in said   # SSB's figure is the statement itself
+
+
+@needs_node
+def test_the_day_ssbs_figures_were_fetched_is_in_the_source_list_and_only_without_one_is_it_called_unknown():
+    assert "Hentet fra SSB 30.12.2026" in case_text("30.12.2026") and "Vi vet ikke hvilken dag tallet ble hentet" not in case_text("30.12.2026")
+    assert "Hentet da nettsiden ble bygget. Vi vet ikke hvilken dag tallet ble hentet" in case_text("") and "Hentet fra SSB" not in case_text("")
+    assert "Lest 25.12.2026" in case_text("30.12.2026")   # the kommune's own page keeps the day it was read
+
+
+@needs_node
+def test_the_case_and_the_meeting_text_say_the_day_the_areas_figures_were_fetched():
+    """Issue #1012, points 2 and 3: the page head gave the day while both texts said that it is unknown."""
+    lines = [service_line("1-5", 294, 77863, ("MMMM", "2030", 343, 12977), ("MMMM", "2040", 299, 1324))]
+    for words in kommune_texts(NURSERY, lines, read="27.12.2026"):
+        assert "Tall for 2025. Hentet fra SSB 27.12.2026" in words and "Vi vet ikke hvilken dag tallet ble hentet" not in words
+    for words in kommune_texts(NURSERY, lines):
+        assert "Tall for 2025. Vi vet ikke hvilken dag tallet ble hentet" in words and "Hentet fra SSB" not in words
+    days = re.search(r"const ssbDays = .+?\n", (ROOT / "site/portal/src/core.js").read_text("utf-8")).group(0)
+    said = section_report(f"""(() => {{ const day = d => d.split("-").reverse().map(Number).join("."); {days}
+      return [ssbDays([{{ source: "ssb-kostra", retrieved_at: "2026-12-27T03:00:00Z" }}, {{ source: "lovdata", retrieved_at: "2026-12-24" }}]), ssbDays([{{ source: "ssb-kostra", retrieved_at: null }}]), ssbDays(undefined)]; }})()""")
+    assert said == ["27.12.2026", "", ""]
+    assert "read: ssbDays(r.provenance)" in PAGE and "figuresOf(area, figures.lines, m.kommune, figures.read)" in PAGE and "read: ssbDays((sheet ? sheets : whole).provenance)" in PAGE
