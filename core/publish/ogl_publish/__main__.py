@@ -54,6 +54,7 @@ def _build(args: argparse.Namespace) -> int:
         groups,
         hearings,
         inforcedecrees,
+        kommuneahead,
         kommunebrief,
         kommunegrants,
         kommunemeetings,
@@ -203,12 +204,12 @@ def _build(args: argparse.Namespace) -> int:
             print("--kommune-outlook needs --kommune-costs: the figures stand on the page of a kommune that has figures of its own", file=sys.stderr)
             return 2
         # What a kommune should see coming (issue #636), one file per source. The licence flag is the connector's: true only when the publisher states it for these data.
-        # The kommuner's coming meetings (issue #822) are read by the same connector and come in the same way, in a shape of their own, and so do the schemes they can apply to for money.
+        # The kommuner's coming meetings (issue #822) are read by the same connector and come in the same way, in a shape of their own, and so do the schemes they can apply to for money and the changes on their way.
         figures = 0
         for path in args.kommune_outlook:
             found = kommuneoutlook.document(path)
             terms = found["licence"]
-            own = {step.TYPE: step for step in (kommunemeetings, kommunegrants)}.get(found["type"])
+            own = {step.TYPE: step for step in (kommunemeetings, kommunegrants, kommuneahead)}.get(found["type"])
             if own:
                 inputs.append(Input(name=own.INPUT, path=str(path), source=own.SOURCE, licence=None, licence_verified=False, reuse_basis=OPEN_DOCUMENTS,
                                     attribution=terms["attribution"], retrieved_at=found["retrieved_at"][:10],

@@ -3447,7 +3447,7 @@ def scenario_laws(request: Request) -> Answer:
 
 
 TOPIC_STATEMENTS = {"link_class": "asserted", "review_status": None, "meaning": "figures from SSB's KOSTRA tables on topics this project has defined; the texts are a language model's, carry their own mark and are unreviewed"}
-TOPIC_TABLES = ("topic", "topic_figure", "topic_figure_size", "topic_figure_kommune", "kommune_earlier_number", "kommune_population", "model_text", "section", "document", "kommune_grant")
+TOPIC_TABLES = ("topic", "topic_figure", "topic_figure_size", "topic_figure_kommune", "kommune_earlier_number", "kommune_population", "model_text", "section", "document", "kommune_grant", "kommune_ahead")
 
 
 def has_topics(db: sqlite3.Connection) -> bool:
@@ -3505,6 +3505,10 @@ def topics_of(db: sqlite3.Connection) -> dict[str, Any]:
         for t in out:
             t["grants"] = [{**{k: r[k] for k in ("id", "title", "publisher", "url", "says", "deadline", "ends_on", "yearly", "read_on", "link_class", "review_status")}, "money": json.loads(r["money"])}
                            for r in db.execute('SELECT * FROM "kommune_grant" WHERE topic_id = ? ORDER BY ordinal', (t["id"],))]
+    if _has_table(db, "kommune_ahead"):
+        for t in out:
+            t["ahead"] = [{**{k: r[k] for k in ("id", "title", "publisher", "url", "said_on", "read_again", "read_on", "link_class", "review_status")}, "says": json.loads(r["says"])}
+                          for r in db.execute('SELECT * FROM "kommune_ahead" WHERE topic_id = ? ORDER BY ordinal', (t["id"],))]
     people = _topic_residents(db)
     return {"topics": out, "sizes": [words for _, words in country.SIZES], "residents_year": max((y for _, _, y in people.values()), default=None)}
 
