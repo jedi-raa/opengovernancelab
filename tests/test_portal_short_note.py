@@ -243,6 +243,24 @@ def test_a_note_with_nothing_from_the_page_does_not_say_it_holds_the_most_import
 
 
 @needs_chrome
+@pytest.mark.parametrize("copy", ["short", "all"])
+def test_a_section_with_links_gives_each_number_its_words(notes, copy):
+    """Issue #981: «Hva henger sammen» was copied as bare numbers, since the words of each stand in a button that leads down the page."""
+    links = notes["section"]["links"]
+    assert len(links) > 2
+    lines = notes["section"]["linksShort" if copy == "short" else "all"].split("\n")
+    for figure, words, *_ in links:
+        assert any(line.startswith(f"- {figure} {words}") for line in lines), (figure, words)
+
+
+@needs_chrome
+@pytest.mark.parametrize("copy", ["short", "all"])
+def test_no_other_buttons_words_come_into_a_note(notes, copy):
+    said = notes["parts"]["jumps"][copy]
+    assert "- 7 skjemaer oppgir paragrafen" in said and "Vis mer" not in said and "Skjult" not in said
+
+
+@needs_chrome
 def test_the_whole_page_is_still_there_as_the_second_choice(notes):
     assert all(len(notes[page]["all"]) > len(notes[page]["short"]) for page in PAGES)
     assert "Om dataene:" in notes["care"]["all"] and "data-short" not in notes["care"]["allHtml"]

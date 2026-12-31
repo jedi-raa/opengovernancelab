@@ -7,7 +7,7 @@ const BLOCK = "p, li, h1, h2, h3, h4, tr, summary, figcaption, caption";
 const HOLDS_BLOCKS = BLOCK + ", div, section, ul, ol, table, tbody, thead, details, figure, dl";
 function plain(node) {   // the text of a node; a mark such as "Ikke validert" is kept in brackets, a block inside starts a new line
   if (node.nodeType === 3) return node.nodeValue;
-  if (node.nodeType === 1 && node.matches("thead th button, .openline, .chip")) return node.textContent;   // a heading that sorts is still the column's name, and a line that opens the line's
+  if (node.nodeType === 1 && node.matches("thead th button, .openline, .chip, button.jump:not([hidden])")) return node.textContent;   // a heading that sorts is still the column's name, a line that opens the line's, and a button that leads down the page says what stands there (issue #981)
   if (node.nodeType !== 1 || node.matches(LEFT_OUT)) return "";
   const inner = [...node.childNodes].map(plain).join("");
   if (node.matches("del, ins")) return node.closest(".difflegend") ? inner : " [" + inner.replace(/\s+/g, " ").trim().replace(/: ¶$/, ": linjeskift").replace(/ ?¶/g, "") + "] ";   // lines through and under words are lost in a note; the word for them stands first
