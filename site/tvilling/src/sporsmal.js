@@ -305,7 +305,7 @@ const QS = {
       n: "Lov og penger",
       t: "Hvilke lover styrer mest penger?",
       who: "Stortingspolitikk",
-      a: "Lovene KI har koblet til poster i statsbudsjettet, med de største summene øverst.",
+      a: "Lovene KI har koblet til poster i statsbudsjettet. Beløpet er postene, ikke det loven koster.",
       view: "Flater",
       cf: { "Kroner i {Y}": { min: 0.001 } },
       kinds: ["Lov"],

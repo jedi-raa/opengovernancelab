@@ -32,7 +32,7 @@ PLACES: dict[tuple[str, str], tuple[str, ...]] = {
     ("duties.json", "[]"): ("krav.json p",),
     ("eu_changes.json", "/acts[]"): ("data.json eu",),
     ("eu_changes.json", "/acts[]/norwegian_title"): ("data.json eu",),  # the Norwegian working title, AI's (issue #1366)
-    ("form_links.json", "[]/repeal"): NOT_COPIED,
+    ("form_links.json", "[]/repeal"): ("win.json forms.law",),  # what an act says of a stated basis it repeals, found by a program (issue #1306)
     ("kommune/", "/brief"): NOT_COPIED,
     ("kommune/", "/outlook[]/ties[]"): ("km.json o",),
     ("kommune/", "/own_sources[]"): NOT_COPIED,
@@ -93,7 +93,7 @@ PLACES: dict[tuple[str, str], tuple[str, ...]] = {
     ("simulator.json", "/plans[]"): ("six.json sim.plans",),
     ("state_demands.json", "/demands[]"): ("krav.json d",),
     ("state_demands.json", "/grant_changes[]/tie"): ("krav.json g.r",),   # what a model tied each change in the general grant to (issue #1269)
-    ("state_budget.json", "/income[]/note"): NOT_COPIED,
+    ("state_budget.json", "/income[]/note"): ("data.json money.in",),  # why a group of income moves, AI's words (issue #1309)
     ("state_budget.json", "/receivers[]"): ("data.json money.out",),
     ("state_budget.json", "/receivers_by"): ("data.json money.aout",),
     ("state_budget.json", "/spending_lines[]/receiver_by"): ("budsjett.json g",),
