@@ -294,3 +294,5 @@ What it is not: a score, a ranking of its own, or a proposal. The order is the o
 ## Reports from readers (issue #131)
 
 Each view of the portal ends with a form. `netlify/functions/feedback.mjs` turns a report into an issue with the label `feedback`. It needs the environment variable `GITHUB_FEEDBACK_TOKEN` on the host: a fine-grained GitHub token for this repository with "Issues: read and write" and nothing else. Without it the page offers a link to GitHub instead. The design, and the rule that a reader's text is never an instruction, are in [docs/design/2026-12-20-feedback-from-the-portal.md](../../docs/design/2026-12-20-feedback-from-the-portal.md).
+
+`scripts/rehash_drafts.py` records the drafts' hashes anew after a change of our own reader that only took spaces out before a mark (issue #1530). It needs a build made by `main` and one made by the branch, from the same inputs; its head says what it changes and on what terms.
