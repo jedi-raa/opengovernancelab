@@ -13,7 +13,7 @@ from ogl_publish import english
 from node_script import run_node
 
 SRC = Path(__file__).resolve().parents[1] / "site" / "tvilling" / "src"
-CODE = {name: (SRC / name).read_text("utf-8") for name in ("analyse-regne.js", "analyse.js", "analyse-figur.js", "sporsmal.js", "tilstand.js", "pyramide.js", "olje.js", "samme-tid.js")}
+CODE = {name: (SRC / name).read_text("utf-8") for name in ("analyse-regne.js", "analyse.js", "analyse-figur.js", "analyse-flater.js", "sporsmal.js", "tilstand.js", "pyramide.js", "olje.js", "samme-tid.js")}
 
 
 def _js(expression: str):
@@ -134,6 +134,7 @@ def test_what_the_page_reckons_is_not_called_the_words_of_the_source():
     assert "Den er ikke en feilmargin." in CODE["analyse.js"]
     # what must be seen without unfolding anything stands in the text or by the colours
     assert "mellom de to tallene, men figuren viser ikke årsaken" in CODE["analyse.js"]
+    assert "mellom de to tallene, men figuren viser ikke årsaken" in CODE["analyse-flater.js"]
     assert "Vår framskriving: åtte av ti utfall ventes i feltet" in CODE["analyse-figur.js"]
     assert '" ", el("span", { class: "soft" }, "Regnet ut av siden.")' in CODE["analyse.js"]
 
@@ -213,3 +214,38 @@ def test_the_report_of_a_surface_says_what_is_left_out_and_what_ai_made():
 def test_a_link_to_a_surface_carries_the_axes_the_colours_and_the_chart():
     assert "fOf2() ? { y: S.y, x: S.x, by: S.by, fig: S.fig }" in CODE["tilstand.js"]
     assert 'for (const f of ["y", "x", "by"])' in FLATER["analyse-flater.js"]
+
+
+def test_hours_on_forenkle_are_named_by_the_form():
+    """Two forms can stand under one rule. Named by the rule, the same name stood twice in the ranking (QA on PR 1496)."""
+    assert '/^Skjemaet «(.+)» tar /' in CODE["analyse-flater.js"]
+    made = (SRC.parents[2] / "core/publish/ogl_publish/simplification.py").read_text("utf-8")
+    assert "Skjemaet «{" in made and "» tar {" in made  # the words the page takes the name from
+
+
+def test_one_year_ahead_does_not_open_as_one_column():
+    """Lovendringer opens on what is ahead. Live on 31 December that was one column for 2027 with 100 per cent of all."""
+    assert re.search(r'one = x0\?\.as === "year" && new Set\(vis\.map\(x0\.val\)', CODE["analyse-flater.js"])
+    assert "S.x : one ? one.id :" in CODE["analyse-flater.js"]
+
+
+def test_analyser_is_a_tab_at_left():
+    """The owner did not find it beside the pictures at right, and asked for it in the row of tabs, as on Kommune (31 December)."""
+    page, tabs = (SRC / "page.html").read_text("utf-8"), (SRC / "flere-valg.js").read_text("utf-8")
+    assert 'id="anab"' not in page and "anab" not in (SRC / "tidslinje.js").read_text("utf-8")
+    assert tabs.index('["Analyser", "chart"]') < tabs.index('["Forbedre", "up"]')
+    assert 'tab = AN.length > 0 && !L.includes("kommune")' in tabs, "Kommune has it among its surfaces, and gets no second one"
+
+
+def test_the_row_under_the_tab_holds_the_surfaces_that_have_an_analysis():
+    code = CODE["analyse-flater.js"]
+    code = code[code.index("const anaIn = ") : code.index("/* To the analysis of a surface")]
+    done = run_node("""
+const NAV = [["Lovverk", ["lover", "forenkling", "forbedring", "feil", "prototyper", "lovlab"]], ["Kommune", ["krav", "kommune"]], ["Borgerreisen", ["borgerreisen"]], ["SIM Norge", ["simnorge"]]];
+const ANAF = { lover: 1, forenkling: 1, feil: 1, forbedring: 1, krav: 1, borgerreisen: 1 }, IMPS = ["forbedring", "feil", "prototyper", "lovlab"], hasJourney = () => true, partOf = (x) => x;
+let A = { id: "lover" };
+""" + code + """
+const at = (nav, id) => ((A = { id }), anaIn(nav));
+console.log(JSON.stringify([at("Lovverk", "lover"), at("Lovverk", "lovlab"), at("Lovverk", "forbedring"), at("Kommune", "krav"), at("Borgerreisen", "borgerreisen"), at("SIM Norge", "simnorge")]));""")
+    assert done.returncode == 0, done.stderr[-500:]
+    assert json.loads(done.stdout) == [["lover", "forenkling", "feil"], ["lover", "forenkling", "feil"], ["lover", "forenkling", "feil", "forbedring"], ["kommune", "krav"], ["borgerreisen"], []]

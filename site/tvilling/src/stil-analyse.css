@@ -33,19 +33,41 @@
   line-height: 1.2;
   margin: 0;
 }
-#anab {
+/* The tabs at left. Four or five have no room beside each other in the rail: the surfaces stand over, and what one can do with them under. */
+#sub {
+  container-type: inline-size;
+}
+#rail .seg.two {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.seg.two .do {
+  grid-column: span 3;
+  flex-direction: row;
   gap: 7px;
-  font-weight: 500;
+  min-height: 38px;
 }
-#anab[aria-pressed="true"] {
-  background: var(--tint);
-  border-color: var(--accent);
+@container (min-width: 330px) {
+  #rail .seg.two {
+    grid-auto-flow: column;
+    grid-template-columns: none;
+  }
+  #rail .seg.two button {
+    grid-column: auto !important;
+    flex-direction: column;
+    gap: 4px;
+  }
 }
-#anab[hidden] {
-  display: none;
+/* What is analysed, under the tab */
+#rail .seg.an {
+  display: flex;
+  flex-wrap: wrap;
 }
-#stage.ana:has(#anab:not([hidden])) .anh {
-  padding-right: 330px;
+.seg.an button {
+  flex: 1 1 21%;
+  min-width: min-content;
+  min-height: 34px;
+  padding: 4px 2px;
 }
 .ank {
   display: flex;
@@ -338,23 +360,15 @@
   height: 28px;
 }
 @media (max-width: 760px) {
-  /* Room for «Hva nå?», the analysis and the pictures beside each other */
-  #views:has(#anab:not([hidden])) {
-    gap: 5px;
-  }
-  #views:has(#anab:not([hidden])) .btn {
-    padding-inline: 9px;
-  }
-  #anab:not([hidden]) ~ #vb .th {
-    display: none;
-  }
   #ana {
     position: relative;
     inset: auto;
     padding: 14px;
   }
-  .anh,
-  #stage.ana:has(#anab:not([hidden])) .anh {
+  .seg.an button {
+    min-height: 44px;
+  }
+  .anh {
     padding: 46px 0 0;
   }
   #stage.ana {
