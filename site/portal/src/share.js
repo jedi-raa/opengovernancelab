@@ -677,6 +677,7 @@ document.getElementById("feedback-form").addEventListener("submit", async event 
   const wishes = [report.credit ? "å bli nevnt i endringen på GitHub" : "", report.kudos ? "å bli takket offentlig på nett" : ""].filter(Boolean).join(" og ");
   button.disabled = true;
   result.replaceChildren("Sender …");
+  let why = "";
   try {
     const response = await fetch("/api/feedback", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(report) });
     const body = await response.json();
@@ -691,11 +692,11 @@ document.getElementById("feedback-form").addEventListener("submit", async event 
       form.elements.notify.checked = form.elements.questions.checked = false; form.elements.email.value = ""; form.elements.email.disabled = document.getElementById("feedback-notice-more").hidden = true;
     } else if (response.status === 400) {
       result.replaceChildren(el("span", { class: "error" }, body.error || "Meldingen ble ikke tatt imot."));
-    } else throw new Error(body.error || "ikke tilgjengelig");
-  } catch (error) {
+    } else { why = String(body.error || ""); throw new Error(why); }   // the function's own words on what went wrong (issue #969)
+  } catch {
     const title = "[Portalen] " + report.message.replace(/\s+/g, " ").slice(0, 70);
     const text = "Side: " + report.page + "\nBygg: " + report.build + (report.kommune ? "\nKommunenummer: " + report.kommune : "") + (report.row ? "\nRad: " + report.row + "\nSvar: " + (CHECKED[report.answer] || "") : "") + (report.source ? "\nKilde: " + report.source + "\nKilden sier: " + report.says : "") + (wishes ? "\nSier ja til " + wishes : "") + "\n\n" + report.message;
-    result.replaceChildren("Meldingen kunne ikke sendes herfra. Du kan legge den inn selv: ",
+    result.replaceChildren("Meldingen kunne ikke sendes herfra. ", why ? why + " " : "", "Teksten din står fortsatt i skjemaet. Du kan også legge den inn selv: ",
       el("a", { href: REPOSITORY + "/issues/new?labels=feedback&title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(text), rel: "noopener" }, "åpne en ny sak på GitHub med teksten ferdig utfylt"),
       " (krever en GitHub-konto).", told ? " Da får du ikke varsel på e-post fra oss." : "");
   } finally { button.disabled = false; }
