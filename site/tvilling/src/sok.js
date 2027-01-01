@@ -290,9 +290,8 @@ function sokCol(i) {
 }
 /* ---- The words of every section. The build has an index of them (data/search/, docs/contract/CONTRACT.md): a file for the first letters of a word says in which sections it
    stands. It is fetched when the reader asks for it, for it is large. A word of four letters or more is also met where a longer word begins so. ---- */
-const SOKD = "../data/search/";
 async function sokSections(q) {
-  const I = await getF(SOKD + "index.json"),
+  const I = await getF("../data/search/index.json"),
     key = (w, n) => ((k) => (/^[a-z0-9æøå]+$/.test(k) ? k : "_"))(w.slice(0, n)),
     asked = [...new Set((sokCore(q) || q).toLowerCase().match(/[\p{L}\p{N}_]+/gu) || [])],
     words = asked.filter((w) => w.length > 1 && !I.too_common.includes(w));
@@ -300,7 +299,7 @@ async function sokSections(q) {
   for (const w of words) {
     const two = key(w, 2),
       name = I.files[two] !== null ? I.files[two] : w.length > 2 && key(w, 3) !== "_" ? I.files[key(w, 3)] : I.files[two + "_"],
-      F = name ? await getF(SOKD + name) : {},
+      F = name ? await getF("../data/search/" + name) : {},
       at = new Set();
     for (const [x, L] of Object.entries(F))
       if (x === w || (w.length > 3 && x.startsWith(w))) {
@@ -313,7 +312,7 @@ async function sokSections(q) {
     per = I.sections_per_file,
     parts = [...new Set(N.map((n) => Math.floor(n / per)))],
     docs = await getF("../data/documents.json"),
-    P2 = new Map(await Promise.all(parts.map(async (k) => [k, await getF(SOKD + "s-" + k + ".json")])));
+    P2 = new Map(await Promise.all(parts.map(async (k) => [k, await getF("../data/search/s-" + k + ".json")])));
   const rows = N.map((n) => {
     const [id, d, no, title] = P2.get(Math.floor(n / per))[n % per],
       D = docs[d],
@@ -366,12 +365,10 @@ function sokDraw(q) {
     few = SOKN.few,
     was = sokAt >= 0 ? sokLines()[sokAt]?.dataset.k : null,
     line = (x, g) => {
-      const o = el(
-        x.href ? "a" : "div",
-        { role: "option", "aria-selected": "false", "data-k": g + "|" + x.w + "|" + (x.sub || []).join(), class: x.all ? "all" : "", ...(x.href ? { href: x.href, target: "_blank", rel: "noopener", tabindex: "-1" } : {}) },
-        el("span", { class: "sw", lang: x.nb && EN ? "nb" : null }, x.all ? x.w : sokBold(x.w, words)),
-        x.sub?.some(Boolean) ? el("small", {}, x.sub.filter(Boolean).join(" · ")) : null,
-      );
+      const at = { role: "option", "aria-selected": "false", "data-k": g + "|" + x.w + "|" + (x.sub || []).join(), class: x.all ? "all" : "", ...(x.href ? { href: x.href, target: "_blank", rel: "noopener", tabindex: "-1" } : {}) },
+        in2 = [el("span", { class: "sw", lang: x.nb && EN ? "nb" : null }, x.all ? x.w : sokBold(x.w, words)),
+        x.sub?.some(Boolean) ? el("small", {}, x.sub.filter(Boolean).join(" · ")) : null],
+        o = x.href ? el("a", at, in2) : el("div", at, in2);
       o.addEventListener("click", () => sokGo(x, q));
       return o;
     },
@@ -423,8 +420,8 @@ function sokDraw(q) {
   const made = el("div", {}, out2);
   made.querySelectorAll("[role=option]").forEach((o, i) => (o.id = "soko" + i));
   // A list that is the same is left as it stands, so that a line is not taken away under a finger
-  if (sokDraw.html !== made.innerHTML || sokDraw.for !== q) {
-    sokDraw.html = made.innerHTML;
+  if (sokDraw.text !== made.textContent || sokDraw.for !== q) {
+    sokDraw.text = made.textContent;
     sokDraw.for = q;
     $("sokl").replaceChildren(...made.childNodes);
   } else sokLines().forEach((o) => o.setAttribute("aria-selected", "false"));

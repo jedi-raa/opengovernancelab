@@ -646,17 +646,7 @@ const TITLES = { of: null, asked: 0 },
     if (!TITLES.of) titles();
     return [d[4], (d[1] ? "for-" : "lov-") + d[4], TITLES.of?.get((d[1] ? "forskrift:" : "law:") + d[4])];
   },
-  /* The words of a row are put together once, and again when the titles have come. The English page gets more words while it stands open, so there they are made each time. */
   wordsIn = (r) => {
-    const was = HAY.of === TITLES.of && !EN && HAY.rows.get(r);
-    if (was) return was;
-    if (HAY.of !== TITLES.of) [HAY.of, HAY.rows] = [TITLES.of, new WeakMap()];
-    const t = wordsOfRow(r);
-    HAY.rows.set(r, t);
-    return t;
-  },
-  HAY = { of: null, rows: new WeakMap() },
-  wordsOfRow = (r) => {
     const L = [r.name, r.nb, r.area, r.who, r.komite, r.e?.k, r.slug, ...demandWords(r), ...placeWords(r), ...servicesOf(r), ...lawWords(r)].filter(Boolean);
     return (EN ? [...L, ...L.map(asShown)] : L).join("\n").toLowerCase();
   },
