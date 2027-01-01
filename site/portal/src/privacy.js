@@ -76,7 +76,7 @@ async function privacyView() {
       items(KEPT.filter(([names]) => window.testPeriod || names[0] !== "testkode").map(([, words]) => words)),
       el("p", {}, "Det ligger der til du sletter det. Bruker du en felles maskin, bør du slette det når du er ferdig."), forgetButton()),
     window.testPeriod ? part("Når du ber om en kode",
-      el("p", {}, "I testperioden må du ha en kode for å komme inn. Alle testere får den samme, så den viser ikke hvem du er. Ber du om den på e-post eller LinkedIn, får vi navnet og adressen din og det du skriver. Vi bruker det bare til å svare deg om testen. Det blir liggende i postkassen eller på LinkedIn til vi sletter det, og du kan be oss slette det. E-posten går gjennom Gmail, som er levert av Google.")) : null,
+      el("p", {}, "I testperioden må du ha en kode for å komme inn. Alle testere får den samme, så den viser ikke hvem du er. Ber du om den på LinkedIn, får vi navnet ditt og det du skriver. Vi bruker det bare til å svare deg om testen. Det blir liggende på LinkedIn til vi sletter det, og du kan be oss slette det.")) : null,
     part("Når du åpner en side",
       el("p", {}, "Nettstedet ligger hos Netlify, et amerikansk selskap. Netlify får IP-adressen din og hvilke filer nettleseren henter. Filene kan vise omtrent hva du ser på eller søker etter."),
       el("p", {}, "Netlify logger IP-adresser for å finne feil og stoppe angrep, og loggingen kan ikke slås av. I 2021 opplyste Netlify at loggene lagres i mindre enn 30 dager. ", out("https://answers.netlify.com/t/can-access-logs-be-turned-off/34557", "Les svaret fra Netlify"), " eller ", out("https://www.netlify.com/privacy/", "Netlifys personvernerklæring"), "."),

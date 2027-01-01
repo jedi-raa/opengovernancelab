@@ -107,7 +107,7 @@ function omBody(t) {
       // Only while a code is asked for (core/publish/ogl_publish/testgate.py)
       window.testPeriod &&
         p(
-          "I testperioden husker nettleseren også at koden du skrev, var riktig. Alle testere får den samme koden, så den viser ikke hvem du er. Ber du om den på e-post eller LinkedIn, bruker vi navnet og adressen din bare til å svare deg om testen.",
+          "I testperioden husker nettleseren også at koden du skrev, var riktig. Alle testere får den samme koden, så den viser ikke hvem du er. Ber du om den på LinkedIn, bruker vi navnet ditt og det du skriver, bare til å svare deg om testen.",
         ),
       omForget(),
       h("Når noe forlater nettleseren"),

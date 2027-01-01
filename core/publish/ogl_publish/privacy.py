@@ -245,7 +245,7 @@ ADDRESSES: dict[str, str] = {
 # The page in English got the same row on 30 December 2026, the owner's words as QA relayed them from its chat: "add my contact info in the
 # English version as well. I want us to go global."
 _OWNER = "DanielsenDigital@gmail.com"
-OWN_ADDRESS = {"tvilling/index.html": _OWNER, "tvilling/en.html": _OWNER, "velkommen/index.html": _OWNER}
+OWN_ADDRESS = {"tvilling/index.html": _OWNER, "tvilling/en.html": _OWNER}
 
 SIX_PURPOSE = 7  # the place of the purpose in a row of ``skjema`` in tvilling/six.json
 
