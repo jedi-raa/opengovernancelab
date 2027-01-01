@@ -58,14 +58,38 @@ console.log(JSON.stringify(sokCite({json.dumps(q)})));""") is None
 
 def test_a_question_is_searched_by_what_it_is_about_and_the_list_says_so():
     program = f"""
-const sokFind = (x) => (x === "barnehageplass" ? [1] : []);
+const sokFind = (x) => (x === "barnehageplass" ? [{{ near: 1 }}] : []);
 {_between("const SOKSMALL", "function sokCol")}
 console.log(JSON.stringify([sokCore("Hvor søker jeg om barnehageplass?"), sokBest("Hvor søker jeg om barnehageplass?"), sokBest("zzzz")]));"""
     core, best, none = _run(program)
     assert core == "søker barnehageplass"
-    assert best == {"x": "barnehageplass", "G": [1]}
+    assert best == {"x": "barnehageplass", "G": [{"near": 1}]}
     assert none == {"x": "zzzz", "G": []}
     assert "Ingen navn har alle ordene. Her er treffene på «" in CODE
+
+
+def test_a_word_that_begins_a_name_goes_before_a_longer_one_found_inside_another():
+    """«hvem må rydde snø»: «rydde» stands only inside «utrydde»."""
+    program = f"""
+const sokFind = (x) => ({{ rydde: [{{ near: 2 }}], snø: [{{ near: 1 }}], utstyr: [{{ near: 2 }}] }}[x] || []);
+{_between("const SOKSMALL", "function sokCol")}
+console.log(JSON.stringify(["hvem må rydde snø", "rydde utstyr"].map((q) => sokBest(q).x)));"""
+    assert _run(program) == ["snø", "utstyr"]
+
+
+def test_a_named_section_is_not_followed_by_hits_on_half_of_its_name():
+    """«pbl 29-5» is the section; what only has «pbl», or the number inside a date, is not what was asked for."""
+    assert "G2 = cited && words !== q ? [] : found2.G" in CODE
+    assert 'cited && g.near > 1 && g.h === "Lover og forskrifter"' in CODE
+
+
+def test_a_life_event_ai_chose_says_so_in_its_own_line():
+    """Digdir has some of the life events on its list (d), AI chose the others, as chosenBy in liv.js says on Borgerreisen."""
+    program = f"""
+const OPUS = "M", LDAY = "D", sokLife = () => 0, EVF = {{ e: [{{ id: "a", w: "A", k: "", d: ["Digdir", "x"] }}, {{ id: "b", w: "B", k: "" }}] }};
+const L = {_between("EVF.e.map((e) => ({ w: e.w", chr(10)).rstrip().rstrip(",")};
+console.log(JSON.stringify(L.map((x) => x.ai)));"""
+    assert _run(program) == ["", "Valgt av KI (M, D). Ikke validert"]
 
 
 def test_the_rows_ai_wrote_say_so_in_the_list():

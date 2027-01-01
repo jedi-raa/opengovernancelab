@@ -217,7 +217,8 @@ function sokFind(q) {
         w: r.name,
         near,
         nb: id === "lover",
-        sub: [...say2(r), id === "losninger" && r.ai && !/\b(KI|AI)\b/.test(r.by || "") ? "Laget av KI" : ""],
+        sub: say2(r),
+        ai: id === "losninger" && r.ai && !/\b(KI|AI)\b/.test(r.by || "") ? "Laget av KI" : "",
         go: sokRow(id, r),
       })),
       {
@@ -236,7 +237,8 @@ function sokFind(q) {
     put(
       "Livshendelser",
       sokIn(
-        EVF.e.map((e) => ({ w: e.w, more: [e.k, ...(e.b || [])].join(" "), sub: ["Borgerreisen"], go: () => sokLife(e.id) })),
+        // An event without Digdir behind it was chosen by AI, and says so in its own line (chosenBy in liv.js)
+        EVF.e.map((e) => ({ w: e.w, more: [e.k, ...(e.b || [])].join(" "), sub: ["Borgerreisen"], ai: e.d ? "" : "Valgt av KI (" + OPUS + ", " + LDAY + "). Ikke validert", go: () => sokLife(e.id) })),
         q,
       ),
     );
@@ -265,17 +267,23 @@ async function sokLife(id) {
   const i = $("rpro") ? LIV.findIndex((e) => e.at === id) : -1;
   if (i >= 0) lifeGo("h" + i);
 }
-/* A question in whole words («hvem må rydde snø») fits no name. Then the words that only make it a question are left out, and last the longest word that finds something
-   stands alone. The list says which words it shows. */
+/* A question in whole words («hvem må rydde snø») fits no name. Then the words that only make it a question are left out, and last one word
+   stands alone: the longest that a name begins with, or else the longest that finds something. The list says which words it shows. */
 const SOKSMALL = new Set("hva hvem hvor hvordan hvorfor hvilke hvilken hvilket når er har kan må skal vil får gjør jeg du vi man de meg oss min mitt mine og eller i på om for til av fra med en et den det som ikke finnes what who where how why which when is are can must do does i my the a an and or in on of to for from with".split(" ")),
   sokCore = (q) => q.split(/\s+/).filter((w) => !SOKSMALL.has(w.toLowerCase().replace(/[?.,!]/g, ""))).map((w) => w.replace(/[?.,!]+$/, "")).join(" ");
 function sokBest(q) {
   const core = sokCore(q);
-  for (const x of new Set([q, core, ...core.split(" ").filter((w) => w.length > 2).sort((a, b) => b.length - a.length)])) {
+  for (const x of new Set([q, core])) {
     const G = x ? sokFind(x) : [];
     if (G.length) return { x, G };
   }
-  return { x: q, G: [] };
+  let far = null; // «rydde» stands only inside «utrydde»; «snø» begins a name
+  for (const x of core.split(" ").filter((w) => w.length > 2).sort((a, b) => b.length - a.length)) {
+    const G = sokFind(x);
+    if (G.length && G[0].near <= 1) return { x, G };
+    if (G.length) far ??= { x, G };
+  }
+  return far || { x: q, G: [] };
 }
 function sokCol(i) {
   const L = shownCols();
@@ -367,7 +375,8 @@ function sokDraw(q) {
     line = (x, g) => {
       const at = { role: "option", "aria-selected": "false", "data-k": g + "|" + x.w + "|" + (x.sub || []).join(), class: x.all ? "all" : "", ...(x.href ? { href: x.href, target: "_blank", rel: "noopener", tabindex: "-1" } : {}) },
         in2 = [el("span", { class: "sw", lang: x.nb && EN ? "nb" : null }, x.all ? x.w : sokBold(x.w, words)),
-        x.sub?.some(Boolean) ? el("small", {}, x.sub.filter(Boolean).join(" · ")) : null],
+        x.sub?.some(Boolean) ? el("small", {}, x.sub.filter(Boolean).join(" · ")) : null,
+        x.ai ? el("small", { class: "ai" }, x.ai) : null], // never cut short
         o = x.href ? el("a", at, in2) : el("div", at, in2);
       o.addEventListener("click", () => sokGo(x, q));
       return o;
@@ -390,8 +399,12 @@ function sokDraw(q) {
   let n = 0;
   const found2 = sokDraw.q === q && sokDraw.found ? sokDraw.found : (sokDraw.found = sokBest(q));
   words = found2.x;
-  if (words !== q) out2.push(el("p", { class: "soft" }, "Ingen navn har alle ordene. Her er treffene på «" + words + "»."));
-  for (const g of found2.G) {
+  // A section is named, and it stands above. Then hits on half of the name, and laws that only have its number in their date, are not what was asked for.
+  const cited = c?.q === q && c.rows.length > 0,
+    G2 = cited && words !== q ? [] : found2.G;
+  if (words !== q && !cited) out2.push(el("p", { class: "soft" }, "Ingen navn har alle ordene. Her er treffene på «" + words + "»."));
+  for (const g of G2) {
+    if (cited && g.near > 1 && g.h === "Lover og forskrifter") continue;
     const L = g.rows.slice(0, g.near > 1 ? SOKN.far : g.few || few).map((x) => line(x, g.h));
     n += g.n;
     if (g.all && g.n > L.length) L.push(line({ all: 1, w: "Vis alle " + nf(g.n) + " under " + asShown(g.where), go: g.all }, g.h));

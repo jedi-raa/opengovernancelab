@@ -55,6 +55,10 @@
   -webkit-line-clamp: 1;
   overflow: hidden;
 }
+/* The mark of AI is read whole, also on a phone */
+#sokl [role="option"] small.ai {
+  display: block;
+}
 #sokl [role="option"].all .sw {
   color: var(--accent);
 }
