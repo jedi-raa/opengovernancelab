@@ -17,6 +17,7 @@ const LAWSRC = [
     ["Lovdata, gjeldende-sentrale-forskrifter.tar.bz2 (stor fil)", "https://api.lovdata.no/v1/publicData/get/gjeldende-sentrale-forskrifter.tar.bz2"],
   ],
   FORMSRC = ["Oppgaveregisteret, skjema", "https://data.brreg.no/oppgaveregisteret/api/skjema"],
+  BODYSRC = ["Enhetsregisteret, overordnet enhet", "https://data.brreg.no/enhetsregisteret/api/enheter"],
   KRRSRC = ["Kommunalt rapporteringsregister, rapporteringsplikter", "https://data.brreg.no/kommunalt-rapporteringsregister/api/rapporteringsplikter"],
   KOMFORM = {
     src: [["Regel-IDE, kommunetjenester", "https://finnuro.github.io/regel-ide/kommunetjenester/"]],
@@ -244,7 +245,7 @@ const LAWSRC = [
         ["@depneste", "sum"],
         ["Tjenester", "sum"],
         ["Skjemaer", "sum"],
-        ["@deptimer", "sum", "", "1 000 timer"],
+        ["@deptimer", "sum", "", "tusen timer"],
         ["Veiledere", "sum"],
         ["Mulige plikter for kommuner", "sum"],
         ["@perplikt", "med", "", "mill. kr"],
@@ -263,11 +264,12 @@ const LAWSRC = [
         ["Hvem har flest EU-regler som venter?", "EU-regler som venter", "rad", { ask: "fram", by: "@retning", next: "Hva koster det å være sent ute?" }],
         ["Får kommunene penger der de får plikter?", "Til kommunene", "Mulige plikter for kommuner", { ask: "prob", by: "@retning", next: "Hvilke plikter må kommunen dekke med egne penger?" }],
         ["Hvem har flest mulige feil for hver regel?", "@feilper", "rad", { ask: "prob", by: "#Årsverk", next: "Er reglene i alle felt lest like grundig?" }],
-        ["Hvem kan spare bedriftene for mest tid?", "@deptimer", "Skjemaer", { ask: "valg", by: "@retning", next: "Hvilke skjemaer spør om det samme?" }],
+        /* Each form has the ministry Enhetsregisteret has above its owner; the forms of an owner with none are counted in the answer (issue #1562) */
+        ["Hvem står bak skjemaene som tar mest tid for bedriftene?", "@deptimer", "rad", { ask: "valg", by: "@retning", say: () => formsWithoutDep(), next: "Hvilke skjemaer spør om det samme?" }],
         ["Hvem har mest å forenkle?", "@depenkel", "Ord i reglene", { ask: "valg", by: "@retning", sz: "Årsverk", next: "Hvilket departement kan gå foran og vise de andre?" }],
       ],
       src: [["Stortinget", "https://www.stortinget.no/no/Saker-og-publikasjoner/"], ["SSB tabell 12623", "https://www.ssb.no/statbank/table/12623"], ...LAWSRC],
-      srcBy: { "@deptimer": { src: [FORMSRC] } },
+      srcBy: { "@deptimer": { src: [FORMSRC, BODYSRC], note: "Departementet til et skjema er det Enhetsregisteret har over etaten som eier skjemaet." } },
     },
     krav: {
       one: "krav",
