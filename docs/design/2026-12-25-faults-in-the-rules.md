@@ -121,7 +121,9 @@ Lovdata's packs of 1 January 2027 were read the same morning. Nobody but an AI h
 | Repealed, but still in Lovdata's pack that morning, so it stays open until the pack drops it: `bca9d8d23f` | 1 |
 | Added: two paragraphs numbered 3 in finansforetaksloven § 12-29 | 1 |
 
-Notes that said what would happen on 1 January now say what did happen. Two things wait for the next weekly check: Kartverket's pages on document duty still named the act and the regulation of 1975 that morning, a public holiday, and references in other regulations to the acts repealed that day are not searched for yet.
+Notes that said what would happen on 1 January now say what did happen. One thing waits for the next weekly check: Kartverket's pages on document duty still named the act and the regulation of 1975 that morning, a public holiday.
+
+**References to what was repealed.** The same day every act and regulation that left the packs since 29 December was searched for in the rest, by date and number and by short name. That gave 36 findings: 17 in the admission rules of universities and colleges, which still name the admission regulation of 2017, and 19 that name the old acts on excise duties, petroleum tax, CO2 tax and others, or the wrong section of the new ones. Left out: transition rules, schemes that are over, and references that only tell history. Another 14 findings on older dead references and old names come from the leads in the third reading of the kommune duties (`docs/lab/2026-12-31-kommune-duties-rows-1801-1839.md`). A second AI reader went through all 50: four were corrected after it, and none was dropped.
 
 ## Add a finding
 
