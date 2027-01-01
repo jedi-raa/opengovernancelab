@@ -5,6 +5,7 @@ What the laws say of supervision is read by a program (``supervisors.py``), and 
 
 from __future__ import annotations
 
+import json
 import re
 from collections import Counter, defaultdict
 from collections.abc import Iterator
@@ -84,7 +85,9 @@ def form_ministries(source: Source) -> dict[str, list[Any]]:
     ministries, found, torn = source.pyramid["ministries"], {}, set()
     for f in source.read("forms.json"):
         owner = _from_capitals(f["owner_name"])
-        tie = [ministries.index(f["ministry"]), (f["ministry_source"] or {}).get("url")] if f.get("ministry") in ministries else None
+        said = f.get("ministry_source") or {}
+        said = json.loads(said) if isinstance(said, str) else said   # a json column: the export writes it as the database keeps it, as text
+        tie = [ministries.index(f["ministry"]), said.get("url")] if f.get("ministry") in ministries else None
         if owner in found and found[owner] != tie:
             torn.add(owner)
         found.setdefault(owner, tie)

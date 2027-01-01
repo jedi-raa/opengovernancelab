@@ -114,6 +114,23 @@ def test_the_page_gets_the_ministry_of_each_owner_by_the_name_it_shows(tmp_path:
     assert found == {"Helfo": [1, "h"], "Skatteetaten": [0, "https://virksomhet.brreg.no/nb/oppslag/enheter/1"]}
 
 
+def test_the_tie_is_read_from_the_forms_file_the_real_export_writes(tmp_path: Path):
+    """The export writes ``ministry_source`` as the database keeps a json column, as text: the page's data reads it from there (QA on #1588)."""
+    from ogl_publish.export import export
+    from ogl_publish.store import load
+
+    export(load(make_build(tmp_path / "b").write(tmp_path / "builds"), tmp_path / "served"), tmp_path / "dist")
+    # the small build's laws name two ministries only; Finansdepartementet is added to them, and the forms file stays as the export wrote it
+    pyramid = tmp_path / "dist" / "data" / "pyramid.json"
+    whole = json.loads(pyramid.read_text("utf-8"))
+    pyramid.write_text(json.dumps({**whole, "ministries": [*whole["ministries"], "Finansdepartementet"]}), "utf-8")
+    source = Source(tmp_path / "dist")
+    tax = next(f for f in source.read("forms.json") if f["owner_name"] == "SKATTEETATEN")
+    assert tax["ministry"] == "Finansdepartementet" and isinstance(tax["ministry_source"], str)
+    found = bodies.form_ministries(source)
+    assert found["Skatteetaten"] == [source.pyramid["ministries"].index("Finansdepartementet"), "https://virksomhet.brreg.no/nb/oppslag/enheter/" + SKATTEETATEN]
+
+
 # ---- The page: the forms, the analysis and its answer ----
 FORMS_ROW = re.search(r"dep: (DATA\.fdep\?\.\[f\[1\]\]\?\.\[0\] \?\? -1),\n\s*depAt: (DATA\.fdep\?\.\[f\[1\]\]\?\.\[1\] \|\| null),", STROMMER)
 WITHOUT = re.search(r"function formsWithoutDep\(\) \{.*?\n\}\n", VARS, re.S)
