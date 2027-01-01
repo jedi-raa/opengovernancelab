@@ -84,6 +84,7 @@ def test_a_column_copied_to_another_surface_keeps_what_it_says_of_itself():
 # Every year that stands in the text of the parts below, and why it may. A year of the state's money is never one of them.
 YEARS = {
     "nedlasting.js": set(),
+    "sok.js": set(),
     "flater.js": {
         # from when a source tells something
         '" Fram til 2018 er det meste av skatten fra selskaper regnet med hos folk, for budsjettet skiller dem ikke."',

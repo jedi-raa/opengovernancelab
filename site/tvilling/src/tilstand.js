@@ -646,7 +646,17 @@ const TITLES = { of: null, asked: 0 },
     if (!TITLES.of) titles();
     return [d[4], (d[1] ? "for-" : "lov-") + d[4], TITLES.of?.get((d[1] ? "forskrift:" : "law:") + d[4])];
   },
+  /* The words of a row are put together once, and again when the titles have come. The English page gets more words while it stands open, so there they are made each time. */
   wordsIn = (r) => {
+    const was = HAY.of === TITLES.of && !EN && HAY.rows.get(r);
+    if (was) return was;
+    if (HAY.of !== TITLES.of) [HAY.of, HAY.rows] = [TITLES.of, new WeakMap()];
+    const t = wordsOfRow(r);
+    HAY.rows.set(r, t);
+    return t;
+  },
+  HAY = { of: null, rows: new WeakMap() },
+  wordsOfRow = (r) => {
     const L = [r.name, r.nb, r.area, r.who, r.komite, r.e?.k, r.slug, ...demandWords(r), ...placeWords(r), ...servicesOf(r), ...lawWords(r)].filter(Boolean);
     return (EN ? [...L, ...L.map(asShown)] : L).join("\n").toLowerCase();
   },
@@ -668,10 +678,12 @@ const TITLES = { of: null, asked: 0 },
     return (isWord(b, x) || (x.length >= 6 && b.startsWith(x) && HELP.test(b.slice(x.length)))) && (!tail || t.includes(tail[1]));
   },
   meetsIn = (w, t, name) => {
-    const b = lawForm(w),
-      words = t.split(/[^\p{L}\p{N}]+/u);
-    if (t.includes(w) || t.includes(b) || (b.length >= 7 && words.some((x) => joined(b, x, t)))) return 1;
-    const a = ALSO_WRITTEN[w];
+    const b = lawForm(w);
+    if (t.includes(w) || t.includes(b)) return 1;
+    // Most rows hold neither, so a row is taken apart only where a word could be met by its beginning (isWord and joined ask for six letters of it)
+    const a = ALSO_WRITTEN[w],
+      words = [b, a].some((x) => x?.length >= 6 && t.includes(x.slice(0, 6))) || a ? t.split(/[^\p{L}\p{N}]+/u) : [];
+    if (b.length >= 7 && words.some((x) => joined(b, x, t))) return 1;
     if (a && words.some((x) => x === a || joined(a, x, t))) return 2;
     const line = lineOf(w) || SAME_STATE_SERVICE.find(([said]) => said.includes(w));
     return line && line[1].some((s) => name.startsWith(s) || name.includes(" " + s)) ? 2 : 0;
