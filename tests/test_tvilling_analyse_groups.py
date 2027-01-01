@@ -23,6 +23,7 @@ let A = { id: "tjenester", rows: [], kinds: [] }, S = { kinds: new Set() }, sel 
   DATA = { services: [["a", "Helse og omsorg", "kommune"], ["b", "Helse og sykdom", "stat"], ["c", "Barnehage", "kommune"], ["d", "Skatt", "stat"]] };
 """
 SPLIT = "Statens og kommunenes tjenester har hver sin liste over områder"
+AI = "Det som er talt, bygger på det KI har funnet eller sortert, og er ikke validert. "
 
 
 def _node(tail: str, code: str = FLATER):
@@ -45,13 +46,14 @@ console.log(JSON.stringify([fSays(n), fSub(n)]));""")
 def test_a_share_says_it_is_of_those_in_the_figure_when_some_rows_cannot_be_placed():
     """Feil: «1 081 mulige feil», bars of 987, «71 prosent av alt». Fewer than a fifth were left out, so the line named none of them."""
     says, line = _says([["Ingen endring på vei", 698], ["Endring på vei", 289]], 987, 1081, surface="feil", cat="@kommer")
-    assert says[0] == "Størst er «Ingen endring på vei»: 698, eller 71 prosent av de 987 i figuren. Så følger «Endring på vei» med 29 prosent."
+    # Feil counts possible errors AI found, so the answer opens by saying so (part B, rule 4)
+    assert says[0] == AI + "Størst er «Ingen endring på vei»: 698, eller 71 prosent av de 987 i figuren. Så følger «Endring på vei» med 29 prosent."
     assert line == "1081 mulige feil. 987 er med i figuren, og prosentene er av dem. 94 kan ikke plasseres."
 
 
 def test_where_every_row_is_in_the_figure_the_share_is_of_all_and_nothing_more_is_said():
     says, line = _says([["Ingen endring på vei", 698], ["Endring på vei", 383]], 1081, 1081, surface="feil", cat="@kommer")
-    assert says[0].startswith("Størst er «Ingen endring på vei»: 698, eller 65 prosent av alt.")
+    assert says[0].startswith(AI + "Størst er «Ingen endring på vei»: 698, eller 65 prosent av alt.")
     assert line == "1081 mulige feil."
 
 

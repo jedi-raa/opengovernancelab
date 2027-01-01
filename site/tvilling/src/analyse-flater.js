@@ -6,7 +6,9 @@
    A name that begins with «@» is worked out from more than one source (analyse-variabler.js).
    by: what the colours can show, the most telling first. A number the surface has can give the colours too, in levels: «#» and its name.
    try: [the question, y, x, {ask: which of the four things one wonders about (FASK), by: the colours, sz: the size of the dots, kinds: what the surface is narrowed to (null: all), span: the period,
-   look: the part the question is about, few: the question is about the smallest groups, fig: another figure than the first, next: what to look into with the answer}]. The questions after the answer are there to be thought about: the page does not answer them. */
+   look: the part the question is about, few: the question is about the smallest groups, fig: another figure than the first, next: what to look into with the answer,
+   say: what the answer must say besides, of what is counted and what it does not show (words, or a function of the figure)}].
+   kiRows: which rows AI found or wrote, so that an answer that counts them says so in its own words (issue #1556, rule 4 in AGENTS.md). The questions after the answer are there to be thought about: the page does not answer them. */
 /* Each source names the file, table or address the figures are read from, never a front page (issue #1556). The laws and regulations are Lovdata's two open packs.
    srcBy: the source of one column, put first when the figure shows it; with «alone» the surface's own sources are left out, since every row shown comes from it.
    A «note» stands after the sources, where a figure is the page's own reckoning or the source has a limit one must know. */
@@ -25,6 +27,12 @@ const LAWSRC = [
   LAST10 = () => [num(+iso(Y10).slice(0, 4) + 1 + "-01-01"), TODAY], // whole years, and this one so far,
   AHEAD = () => [TODAY, A.max],
   RULES = ["Lov", "Forskrift"],
+  /* What keeps the early years low on Lovendringer, in the data's own words (issue #1556): the notes of the export say that of a regulation only the last change is read,
+     and the packs hold only the rules in force today, so the changes of those repealed since are not there. The count is not changed. */
+  FEARLY =
+    "Årene kan ikke sammenlignes: av en forskrift kjenner vi bare den siste endringen, og endringer i regler som er opphevet siden, er ikke med. Derfor er de tidlige årene ufullstendige, og figuren viser ikke om reglene endres oftere enn før.",
+  /* The rules with no change in the data are not among those last changed long ago, though they may have stood still longest (issue #1556) */
+  FNOCHW = (n) => ((k) => (k ? nf(k) + " regler har ingen endring i dataene, så vi vet ikke når de sist ble endret. De er ikke talt med her, men noen av dem kan ha stått urørt enda lenger." : ""))(n.R.filter((r) => n.by?.val(r) === FNOCH).length),
   ANAF = {
     lover: {
       one: "lov eller forskrift",
@@ -54,7 +62,7 @@ const LAWSRC = [
         ["Hvilke regler er på vei til å endres?", "n", "Departement", { ask: "fram", by: "@kommer", kinds: null, look: "Innen et halvt år", next: "Vet de som må følge reglene, at endringen kommer?" }],
         ["Hvem treffer endringene som kommer?", "n", "@hvem", { ask: "fram", by: "@kommer", kinds: null, look: "Innen et halvt år", next: "Hvem trenger å få vite om endringen i god tid?" }],
         ["Hvor er det mest som er vedtatt, men ikke gjelder?", "Venter", "rad", { ask: "fram", by: "Type", kinds: null, next: "Hva venter vi på før reglene kan begynne å gjelde?" }],
-        ["Hvilke regler er lengst siden noen så på?", "n", "Departement", { ask: "prob", by: "@alder", kinds: null, look: "Mer enn 10 år siden", next: "Er regelen gammel fordi den virker godt, eller fordi den er glemt?" }],
+        ["Hvilke regler ble sist endret for lengst siden?", "n", "Departement", { ask: "prob", by: "@alder", kinds: null, look: "Mer enn 10 år siden", say: FNOCHW, next: "Er regelen gammel fordi den virker godt, eller fordi den er glemt?" }],
         ["Har lange regler flere mulige feil?", "@feil", "Ord", { ask: "prob", by: "@eu", kinds: ["Lov"], next: "Er det lengden som gir feilene, eller at andre regler er endret rundt dem?" }],
         ["Hvem gir kommunene flest mulige plikter?", "Mulige plikter for kommuner", "Departement", { ask: "prob", by: "@laget", kinds: null, next: "Følger det penger og folk med pliktene?" }],
         ["Hvor er det mest å rydde i?", "@rydd", "Departement", { ask: "valg", by: "@bygger", kinds: null, next: "Bør vi begynne der det er flest, eller der flest andre regler bygger på dem?" }],
@@ -84,7 +92,7 @@ const LAWSRC = [
       ],
       by: ["Endringen kom fra", "@varsel", "@naar", "@plikt", "@eu", "@bygger", "@hvem", "Type", "Departement"],
       try: [
-        ["Endres reglene oftere enn før?", "n", "Dag", { ask: "na", by: "Endringen kom fra", kinds: RULES, span: LAST10, next: "Klarer de som må følge reglene, å holde tritt?" }],
+        ["Endres reglene oftere enn før?", "n", "Dag", { ask: "na", by: "Endringen kom fra", kinds: RULES, span: LAST10, say: FEARLY, next: "Klarer de som må følge reglene, å holde tritt?" }],
         ["Hvem endrer mest?", "n", "Departement", { ask: "na", by: "Endringen kom fra", kinds: RULES, span: LAST10, next: "Er det vi selv som vil endre, eller følger vi opp EU?" }],
         ["Når på året begynner endringene å gjelde?", "n", "Dag:month", { ask: "na", by: "Endringen kom fra", kinds: RULES, span: LAST10, next: "Kunne arbeidet vært spredt mer ut over året?" }],
         ["Hva kommer framover?", "n", "Departement", { ask: "fram", by: "@naar", kinds: RULES, span: AHEAD, next: "Hva må være klart før den første dagen?" }],
@@ -101,9 +109,10 @@ const LAWSRC = [
     },
     feil: {
       one: "mulig feil",
+      kiRows: () => true,
       many: "mulige feil",
-      y: [["Bygger på regelen", "med", "Hvor mange som bygger på regelen"], ["Ord", "med", "Lengde på regelen i ord"], ["@ti", "med", "Endringer i regelen siste ti år"], ["Mulige plikter for kommuner", "med"]],
-      x: [["Departement"], ["Slags feil", "", "Type feil"], ["Har ny tekst", "", "Forslag til ny tekst"], ["@kommer"], ["@bygger"], ["@alder"], ["@laget"], ["@hvem"], ["@tema"], ["@plikt"], ["@eu"]],
+      y: [["Bygger på regelen", "med", "Hvor mye som bygger på loven eller forskriften feilen står i"], ["Ord", "med", "Lengde på regelen i ord"], ["@ti", "med", "Endringer i regelen siste ti år"], ["Mulige plikter for kommuner", "med"]],
+      x: [["Departement"], ["Slags feil", "", "Type feil"], ["Har ny tekst", "", "Forslag til ny tekst fra KI"], ["@kommer"], ["@bygger"], ["@alder"], ["@laget"], ["@hvem"], ["@tema"], ["@plikt"], ["@eu"]],
       by: ["Slags feil", "Har ny tekst", "@kommer", "@bygger", "@alder", "@plikt", "@laget", "@eu"],
       try: [
         ["Hva slags feil er det?", "n", "Slags feil", { ask: "na", by: "Har ny tekst", kinds: null, next: "Hvilke av dem kan et program finne før regelen blir vedtatt?" }],
@@ -111,8 +120,14 @@ const LAWSRC = [
         ["Hvilke feil kan rettes i en endring som kommer?", "n", "@kommer", { ask: "fram", by: "Slags feil", kinds: null, next: "Hvem må få vite om feilen før endringen er ferdig skrevet?" }],
         ["Kommer feilene i gamle eller nye regler?", "n", "@laget", { ask: "prob", by: "Slags feil", kinds: null, next: "Blir vi flinkere, eller gjør vi de samme feilene om igjen?" }],
         ["Hvem kan feilene gå ut over?", "n", "@hvem", { ask: "prob", by: "Slags feil", kinds: null, next: "Kan noen få feil svar på grunn av feilen?" }],
-        ["Hvilke mulige feil kan ramme mest?", "Bygger på regelen", "rad", { ask: "valg", by: "Slags feil", kinds: null, next: "Hva skjer hvis vi ikke retter den?" }],
-        ["Hva er klart til å rettes?", "n", "Departement", { ask: "valg", by: "Har ny tekst", kinds: null, look: "Ja", next: "Hvem kan si om den nye teksten er riktig?" }],
+        ["Hvilke mulige feil står i regler som mye bygger på?", "Bygger på regelen", "rad", {
+          ask: "valg",
+          by: "Slags feil",
+          kinds: null,
+          say: "Tallet er hvor mye som bygger på hele loven eller forskriften feilen står i, ikke på paragrafen. Figuren viser altså hvilke regler mye bygger på, ikke hvilken feil som betyr mest.",
+          next: "Hva skjer hvis vi ikke retter den?",
+        }],
+        ["Hvilke har et forslag til ny tekst fra KI?", "n", "Departement", { ask: "valg", by: "Har ny tekst", kinds: null, look: "Ja", say: "Teksten er KIs forslag. Ingen har sjekket at den er riktig.", next: "Hvem kan si om den nye teksten er riktig?" }],
       ],
       src: LAWSRC,
     },
@@ -150,7 +165,13 @@ const LAWSRC = [
         ["Hvilke tjenester får nye regler 1. januar?", "n", "Område", { ask: "fram", by: "@nyttar", kinds: null, look: "Ja", next: "Er skjemaer, brev og nettsider oppdatert?" }],
         ["Hvem merker at reglene endres?", "n", "@hvem", { ask: "fram", by: "@kommer", kinds: null, look: "Innen et halvt år", next: "Hva blir annerledes for den som skal søke?" }],
         ["Hvor har vi ikke funnet skjema på nett?", "n", "Område", { ask: "prob", by: "@skjema", kinds: ["Kommune", "Kommune og fylke"], look: "Ingen funnet", next: "Hvordan søker folk om dette i dag?" }],
-        ["Hvor er det uklart hvem man klager til?", "n", "Område", { ask: "prob", by: "@klage", kinds: null, look: "Ikke funnet", next: "Står det i vedtaket folk får?" }],
+        ["Hvor har vi ikke funnet hvem man klager til?", "n", "Område", {
+          ask: "prob",
+          by: "@klage",
+          kinds: null,
+          look: "Ikke funnet i reglene bak tjenesten",
+          say: "Et program har lett etter hvem som avgjør klagen i reglene bak tjenesten. Der det ikke fant noe, er det ikke sagt at det er uklart for den som klager.",
+          next: "Står det i vedtaket folk får?" }],
         ["Endres reglene bak noen tjenester ofte?", "@ti", "Område", { ask: "prob", by: "Hvem gir den", kinds: null, next: "Er det endringene som gjør tjenesten vanskelig å gi likt?" }],
         ["Hvilke tjenester har flest kommuner skjema for?", "Kommuner med skjema", "rad", { ask: "valg", by: "Område", kinds: null, next: "Hva kan de som ikke har skjemaet, gjenbruke fra dem som har?" }],
         ["Hvor kan enklere regler hjelpe mest?", "@enkel", "Kommuner med skjema", { ask: "valg", by: "@kommer", kinds: null, next: "Hvilken regel er i veien for en enklere tjeneste?" }],
@@ -167,10 +188,23 @@ const LAWSRC = [
       try: [
         ["Hvem bruker mest av bedriftenes tid?", "Timer i året", "Eier", { ask: "na", by: "Sendes inn", kinds: null, next: "Får bedriftene eller samfunnet noe igjen for tiden?" }],
         ["Er det tiden per skjema eller antallet som teller?", "Timer i året", "@tid", { ask: "na", by: "@antall", kinds: null, next: "Skal vi gjøre skjemaet kortere, eller spørre sjeldnere?" }],
-        ["Hvilke skjemaer er det lenge siden noen så på?", "n", "Eier", { ask: "fram", by: "@godkjent", kinds: null, look: "Mer enn 5 år", next: "Trenger vi fortsatt alt vi spør om?" }],
+        ["Hvilke skjemaer ble godkjent for lenge siden?", "n", "Eier", {
+          ask: "fram",
+          by: "@godkjent",
+          kinds: null,
+          look: "Mer enn 5 år",
+          say: "Dagen er den Oppgaveregisteret oppgir at skjemaet ble godkjent. Den sier ikke om noen har sett på skjemaet siden.",
+          next: "Trenger vi fortsatt alt vi spør om?" }],
         ["Når ble skjemaene godkjent?", "n", "Godkjent", { ask: "fram", by: "Sendes inn", kinds: null, next: "Blir de nye skjemaene laget for nett fra starten?" }],
         ["Hvor går det fortsatt på papir?", "n", "Eier", { ask: "prob", by: "Sendes inn", kinds: null, look: "På papir", next: "Hva hindrer at det kan sendes inn på nett?" }],
-        ["Hvem henter ikke det staten vet fra før?", "Timer i året", "Eier", { ask: "prob", by: "@gjenbruk", kinds: null, look: "Ingen oppgitt", next: "Hvilket register har svaret allerede?" }],
+        ["Hvor sier registeret ikke noe om gjenbruk?", "Timer i året", "Eier", {
+          ask: "prob",
+          by: "@gjenbruk",
+          kinds: null,
+          look: "Ikke oppgitt i registeret",
+          say: "Oppgaveregisteret sier ikke om disse skjemaene bruker opplysninger staten har fra før. Det betyr ikke at etaten ikke gjør det.",
+          next: "Henter etaten opplysninger fra andre registre likevel?",
+        }],
         ["Hvilke skjemaer tar mest tid?", "Timer i året", "rad", { ask: "valg", by: "@tid", kinds: null, next: "Hvor mye ville det hjelpe å halvere de ti øverste?" }],
         ["Hvilke skjemaer er både lange og vanlige?", "Minutter på nett", "Innsendinger i året", { ask: "valg", by: "Sendes inn", sz: "Timer i året", kinds: null, next: "Hvilke felt kan fylles ut på forhånd?" }],
       ],
@@ -228,7 +262,7 @@ const LAWSRC = [
         ["Hvem har flest endringer på vei?", "@depneste", "rad", { ask: "fram", by: "@retning", next: "Hvilke av dem treffer de samme menneskene samtidig?" }],
         ["Hvem har flest EU-regler som venter?", "EU-regler som venter", "rad", { ask: "fram", by: "@retning", next: "Hva koster det å være sent ute?" }],
         ["Får kommunene penger der de får plikter?", "Til kommunene", "Mulige plikter for kommuner", { ask: "prob", by: "@retning", next: "Hvilke plikter må kommunen dekke med egne penger?" }],
-        ["Hvem har flest mulige feil for hver regel?", "@feilper", "rad", { ask: "prob", by: "#Årsverk", next: "Hva gjør de med færrest feil annerledes?" }],
+        ["Hvem har flest mulige feil for hver regel?", "@feilper", "rad", { ask: "prob", by: "#Årsverk", next: "Er reglene i alle felt lest like grundig?" }],
         ["Hvem kan spare bedriftene for mest tid?", "@deptimer", "Skjemaer", { ask: "valg", by: "@retning", next: "Hvilke skjemaer spør om det samme?" }],
         ["Hvem har mest å forenkle?", "@depenkel", "Ord i reglene", { ask: "valg", by: "@retning", sz: "Årsverk", next: "Hvilket departement kan gå foran og vise de andre?" }],
       ],
@@ -237,6 +271,7 @@ const LAWSRC = [
     },
     krav: {
       one: "krav",
+      kiRows: (r) => r.kind !== 4, // AI wrote every demand in its own words but the reports, which are the register's (krav.js)
       many: "krav",
       y: [["Minutter per rapport", "med", "Tid per rapport", "minutter"], ["Ganger i året", "med", "Rapporter i året"], ["@ti", "med", "Endringer i loven bak siste ti år"], ["@feil", "med", "Mulige feil i loven bak"]],
       x: [
@@ -274,6 +309,7 @@ const LAWSRC = [
     },
     forenkling: {
       one: "mulig forenkling",
+      kiRows: () => true,
       many: "mulige forenklinger",
       called: (r, y) => (y === "Timer i året" ? r.why.match(/^Skjemaet «(.+)» tar /)?.[1] : ""),
       y: [["Timer i året", "sum", "Timer skjemaene tar i året", "timer"], ["Regler som viser hit", "med", "Regler som viser til den"], ["Tegn på samme regel", "med"], ["@feil", "med"], ["@ti", "med"]],
@@ -357,6 +393,7 @@ const LAWSRC = [
       ],
       x: [["Gruppe", "", "Type arbeid"], ["@sektor"]],
       by: ["Gruppe", "@sektor"],
+      kiCols: ["Gruppe"], // AI sorted the occupations into the groups (the surface's mark)
       try: [
         ["Hva slags arbeid koster mest?", "Milliarder kroner", "Gruppe", { ask: "na", by: "@sektor", next: "Hvor mye av pengene går til dem som møter folk?" }],
         ["Hvilke yrker er størst?", "Årsverk", "rad", { ask: "na", by: "Gruppe", next: "Hvilke av dem blir det vanskelig å ansette i?" }],
@@ -525,6 +562,8 @@ function fNow() {
   // The part a question is about stands first in every bar, where the lengths can be compared. Rows we do not know the part of are left out, for they would make every share too small.
   const t = by && F.try.find((t) => t[1] === y.id && t[2] === xid && t[3].by === by.id && t[3].look),
     known = !!t && !!by.L;
+  // the colours count as the question's whether they divide the bars (by) or colour the dots and ranked bars (pb)
+  n.t = F.try.find((t) => t[1] === y.id && t[2] === xid && (t[3].by || "") === (hue?.id || "")) || null;
   n.has = R.filter((r) => (!known || by.val(r) != null) && y.val(r) != null && (!cat || cat.val(r) != null) && (!xm || xm.val(r) != null));
   n.pick = sel && n.has.includes(sel) ? sel : null;
   if (by) n.hue = fHues(by);
@@ -774,6 +813,10 @@ const fThumb = (n, y, x) => {
     c = n.XL.find((z) => z.id === x);
   return x === "rad" ? "bars" : !c ? "scatter" : c.as ? "cols" : Y.how === "med" ? "swarm" : "bars";
 };
+/* Whether AI found, wrote or sorted what these columns show, or, with rows, the rows that are counted. Kommune's figures share the legend and have no surface (n.F). */
+function fKi(n, C, rows) {
+  return C.some((c) => c && (c.ki || /^Mulige|KI$/.test(c.h || "") || n.F?.kiCols?.includes(c.h))) || (!!rows && !!n.F?.kiRows && !!n.has?.some(n.F.kiRows));
+}
 /* The services of the state and those of the kommuner have each their own list of areas, so one field can stand twice under two names, as «Helse og sykdom» and «Helse og omsorg».
    No source says which are the same, so they are not joined; where a figure of the areas has both lists, the answer says the order may change (issue #1556). */
 function fSplitW(n) {
@@ -820,7 +863,14 @@ function fSays(n) {
         Q = [...T].sort((a, b) => b.p.get(n.look) - a.p.get(n.look)),
         Z = G.filter((g2) => !g2.old && g2.v);
       if (n.x === "tid") L.push("«" + asShown(n.look) + "» er " + p1(Z[0]) + (Z.length > 1 ? " og " + p1(Z.at(-1)) : "") + ".");
-      else L.push("Øverst for «" + asShown(n.look) + "» er " + Q[0].name + ": " + of(Q[0]) + (Q[1] ? ". Så følger " + Q[1].name + " med " + of(Q[1]) : "") + ".");
+      else
+        L.push(
+          // where AI has read which part a row is in, the sentence that names the first says so itself (rule 4 in AGENTS.md)
+          (fKi(n, [n.by]) ? "Etter KIs lesning, som ikke er validert, er " + Q[0].name + " øverst for «" + asShown(n.look) + "»: " : "Øverst for «" + asShown(n.look) + "» er " + Q[0].name + ": ") +
+            of(Q[0]) +
+            (Q[1] ? ". Så følger " + Q[1].name + " med " + of(Q[1]) : "") +
+            ".",
+        );
       const all = add(has.filter((r) => n.by.val(r) === n.look).map(y.val));
       L.push("Til sammen er det " + fv(all, { ...y, unit: "" }) + " av " + fv(n.sum, y) + ", eller " + pc(all) + ".");
     }
@@ -847,6 +897,11 @@ function fSays(n) {
   }
   const sp = fSplitW(n);
   if (sp) L.splice(Math.min(1, L.length), 0, sp);
+  // What the question needs said besides, and that AI found or sorted what is counted, in the first sentence of the answer (issue #1556)
+  const say = n.t?.[3].say,
+    w = typeof say === "function" ? say(n) : say;
+  if (w) L.splice(Math.min(1, L.length), 0, w);
+  if (L.length && !L[0].startsWith("Etter KIs lesning") && fKi(n, [y, n.xm || n.cat], true)) L[0] = "Det som er talt, bygger på det KI har funnet eller sortert, og er ikke validert. " + L[0];
   return L;
 }
 function fCare(n) {
@@ -953,7 +1008,7 @@ function fLegend(n) {
         w,
       );
     },
-    all = (H, c, more) => [el("span", { class: "lk" }, c.name + ":"), ...[...(n.by ? n.PL : H.L), ...(more ? [""] : [])].map((l) => part(H, c, l))],
+    all = (H, c, more) => [el("span", { class: "lk" }, c.name + (fKi(n, [c]) ? " (KIs lesning, ikke validert)" : "") + ":"), ...[...(n.by ? n.PL : H.L), ...(more ? [""] : [])].map((l) => part(H, c, l))],
     hot = n.hi.length ? k("ink", "Den du har valgt", "dot ring2") : null,
     size = n.sz ? el("span", { class: "lk soft" }, "Jo større prikk, jo høyere tall for " + lower1(n.sz.name)) : null;
   if (n.by && n.fig !== "rute") return all(n.hue, n.by, n.hue.rest || n.G.some((g2) => g2.p.get("") > 0));
