@@ -162,7 +162,7 @@ const FAGE = ["Siste år", "1–5 år siden", "5–10 år siden", "Mer enn 10 å
     "@deptimer": {
       name: "Tid bedriftene bruker på skjemaene",
       v: (r) => ((h) => (h == null ? null : h / 1000))(fDep("skjemaer", (x) => +x.hours, "t", (x) => +x.hours > 0).get(r.dep)),
-      tip: "Skjemaer fra departementet og etatene under det, i Oppgaveregisteret. Departementer der vi ikke har funnet noe skjema med tid, er ikke med.",
+      tip: "Skjemaer fra departementet og etatene under det, i Oppgaveregisteret. Departementet er det Enhetsregisteret har over etaten som eier skjemaet. Departementer der vi ikke har funnet noe skjema med tid, er ikke med.",
     },
     /* Simplifications and improvements */
     "@varsom": { name: "Hvorfor det krever varsomhet", many: 1, v: (r) => (r.guards?.length ? r.guards.map((g) => GUARD[g]?.[0] || g) : ["Ingen grunn funnet"]) },
@@ -184,6 +184,18 @@ const FAGE = ["Siste år", "1–5 år siden", "5–10 år siden", "Mer enn 10 å
   };
 /* What the rows of another surface come to for each ministry */
 /* With «only», a row counts only where it has the figure, so a ministry with none has no value */
+/* The forms with no ministry, in words: their owner has none in Enhetsregisteret, or none the page knows (issue #1562) */
+function formsWithoutDep() {
+  const R = surf("skjemaer")?.rows || [],
+    L = R.filter((r) => r.dep < 0);
+  if (!L.length) return "";
+  const O = [...new Set(L.map((r) => r.owner))].sort((a, b) => a.localeCompare(b, "nb"));
+  return (
+    nf(L.length) + " av " + nf(R.length) + " skjemaer er ikke med, fordi Enhetsregisteret ikke har noe departement over etaten som eier dem" +
+    (O.length <= 8 ? ": " + O.join(", ") : "") +
+    ". De har til sammen " + nf(L.reduce((n, r) => n + r.hours, 0)) + " timer i året."
+  );
+}
 function fDep(id, f, k = "", only = () => true) {
   const at = id + k + fHas(id),
     M = (fDep.m ||= new Map());
