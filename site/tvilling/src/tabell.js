@@ -238,8 +238,8 @@ function bar() {
             el("input", {
               id: "q",
               type: "search",
-              "aria-label": "Søk i tabellen og bildet",
-              placeholder: A.measures ? "Søk kommune" : "Søk",
+              "aria-label": "Søk i alt. Tabellen og bildet følger søket",
+              placeholder: "Søk i alt",
               value: S.q,
               onfocus: () => setTimeout(searchUp, 0),
               oninput: (e) => {
@@ -326,6 +326,7 @@ function bar() {
       el("div", { id: "fl", role: "group", "aria-label": "Filtre som er på" }),
     ].filter(Boolean),
   );
+  if ($("q")) sokOn($("q"));
   $("colb").onclick = () => (colAt = $("colb"));
   fitTip($("get"));
   aspBar();
@@ -840,6 +841,7 @@ function table() {
                   ),
                 )
               : []),
+            S.q.length > 1 ? el("button", { type: "button", class: "btn", onclick: () => ($("q").focus({ preventScroll: true }), sokLook(S.q)) }, "Se treff i alt") : null,
             el("button", { type: "button", class: "btn", onclick: clearAll }, "Nullstill"),
             // The portal's own search reads the words of every section, which this table does not (issue #1302)
             S.q && !EN
