@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Mapping
 from typing import Any
 
-from . import alcohol_licence, building_case, care_home_fees, complaint, fees, financial_support, home_help_fees, kindergarten_place, school_transport, sfo_fees
+from . import alcohol_licence, building_case, care_home_fees, complaint, fees, financial_support, home_help_fees, kindergarten_place, school_environment, school_transport, sfo_fees
 
 ENGINES = {
     "service_type:redusert-foreldrebetaling-i-barnehage": fees,
@@ -18,6 +18,7 @@ ENGINES = {
     "service_type:skoleskyss": school_transport,
     "service_type:klage-paa-vedtak": complaint,
     "service_type:oekonomisk-stoenad": financial_support,
+    "service_type:trygt-og-godt-skolemiljoe": school_environment,
 }
 
 
