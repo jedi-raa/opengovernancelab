@@ -53,6 +53,32 @@
   box-shadow: inset 3px 0 0 var(--accent);
   font-weight: 700;
 }
+/* On a laptop and a phone the flag stands under a smaller drawing, so the menu keeps its room */
+@media (max-width: 1500px) {
+  #top .brand.brand {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-content: center;
+    gap: 0;
+  }
+  #top .brand .code {
+    padding: 1px 0;
+  }
+  #top .brand .kim.kim {
+    width: 34px;
+    height: 22px;
+  }
+  #top .brand .name {
+    grid-area: 1 / 2 / 3;
+    align-self: center;
+    margin-left: 8px;
+  }
+  #top .brand .flag {
+    grid-area: 2 / 1;
+    padding: 0 4px;
+    line-height: 1.2;
+  }
+}
 @media (max-width: 760px) {
   #top.few {
     padding: 0 8px;
@@ -84,10 +110,6 @@
   }
   #navm .day {
     display: block;
-  }
-  #top.few .brand .kim.kim {
-    width: 34px;
-    height: 22px;
   }
 }
 /* The code is reached from «Om» too */
