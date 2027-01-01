@@ -104,6 +104,11 @@ function omBody(t) {
       p(
         "Nettstedet bruker nettleserens lokale lagring til å huske hvor du var: flaten du sist så på, kommunen du har låst til, filtre, søk og kolonner, visninger du har lagret, størrelsen på rutene, veien din i SIM Norge og utkast i Lovlab. Verktøyene husker også utkastene du skriver der. Alt ligger der til du sletter det.",
       ),
+      // Only while a code is asked for (core/publish/ogl_publish/testgate.py)
+      window.testPeriod &&
+        p(
+          "I testperioden husker nettleseren også at koden du skrev, var riktig. Alle testere får den samme koden, så den viser ikke hvem du er. Ber du om den på e-post eller LinkedIn, bruker vi navnet og adressen din bare til å svare deg om testen.",
+        ),
       omForget(),
       h("Når noe forlater nettleseren"),
       ul([

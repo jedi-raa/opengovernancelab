@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "site" / "portal" / "src"
 STATEMENT = (SRC / "privacy.js").read_text("utf-8")
 PAGES = {p.name: p.read_text("utf-8") for p in [*SRC.glob("*.js"), SRC / "page.html", SRC.parent / "reader.js"] if p.name != "privacy.js"}
+PAGES["velkommen.html"] = (ROOT / "site" / "velkommen" / "page.html").read_text("utf-8")   # the code in the test period
 NEW = {f"tvilling/{p.name}": p.read_text("utf-8") for p in sorted((ROOT / "site" / "tvilling" / "src").iterdir())}   # the page at /tvilling/ (issue #1153)
 FEEDBACK = (ROOT / "netlify" / "functions" / "feedback.mjs").read_text("utf-8")
 
